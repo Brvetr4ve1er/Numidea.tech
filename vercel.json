@@ -32,6 +32,30 @@
       "permanent": true
     },
     {
+      "source": "/hub/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/hub/",
+      "permanent": true
+    },
+    {
+      "source": "/hub/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ar"
+        }
+      ],
+      "destination": "/ar/hub/",
+      "permanent": true
+    },
+    {
       "source": "/hub/:path*",
       "has": [
         {
