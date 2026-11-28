@@ -259,6 +259,11 @@ export function bakeLang(html, lang, dict = loadDicts()[lang], { depth = lang ==
   html = once(html, /(<script src=")(?:\.\.\/)*assets\/i18n\/[a-z]{2}\.js(\?v=\d+" defer><\/script>)/, `$1${I18N_FILES[lang]}$2`, 'the dictionary <script>');
 
   if (depth) html = relocate(html, lang, depth);
+  // LEGACY THEME (2026-11-28): this page's frozen twin under classique/ (the same path, one folder in), named by the head
+  // script's redirect and by the .idbar button, which asks that page to store the choice
+  const legacy = '../'.repeat(depth) + 'classique/' + path;
+  html = once(html, /(\bvar LEGACY = ')[^']*(')/, `$1${legacy}$2`, "the head script's var LEGACY");
+  html = once(html, /(<a class="idbar-a" href=")[^"]*(")/, `$1${legacy}?identity=classique$2`, 'the LEGACY THEME button');
   if (lang !== 'fr') {
     // the head script without the French page's block, baked for this language
     html = once(html, /[ \t]*\/\* LANG:fr-only[\s\S]*?\/\* \/LANG:fr-only \*\/\r?\n/, '', 'the LANG:fr-only block of the head script');

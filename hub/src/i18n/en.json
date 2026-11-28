@@ -48,6 +48,54 @@
     "replay": "REPLAY",
     "replayL": "Replay the intro"
   },
+  "menu": {
+    "aria": "@home:menu.aria",
+    "nav": "@home:menu.nav",
+    "line": "@home:menu.line",
+    "skip": "@home:menu.skip",
+    "replay": "@home:menu.replay",
+    "cut": "@home:menu.cut",
+    "kuroName": "@home:menu.kuroName",
+    "arcana": "@home:menu.arcana",
+    "tarifs": {
+      "label": "@home:menu.tarifs.label",
+      "sub": "@home:menu.tarifs.sub",
+      "say": "@home:menu.tarifs.say",
+      "kuro": "@home:menu.tarifs.kuro"
+    },
+    "contact": {
+      "label": "@home:menu.contact.label",
+      "sub": "@home:menu.contact.sub",
+      "say": "@home:menu.contact.say",
+      "kuro": "@home:menu.contact.kuro",
+      "wa": "@home:wa.hello"
+    },
+    "travaux": {
+      "label": "@home:menu.travaux.label",
+      "sub": "@home:menu.travaux.sub",
+      "say": "@home:menu.travaux.say",
+      "kuro": "@home:menu.travaux.kuro"
+    },
+    "lanterne": {
+      "label": "@home:menu.lanterne.label",
+      "sub": "@home:menu.lanterne.sub",
+      "say": "@home:menu.lanterne.say",
+      "kuro": "@home:menu.lanterne.kuro",
+      "back": "@home:menu.lanterne.back"
+    },
+    "bible": {
+      "label": "@home:menu.bible.label",
+      "sub": "@home:menu.bible.sub",
+      "say": "@home:menu.bible.say",
+      "kuro": "@home:menu.bible.kuro"
+    },
+    "apercu": {
+      "label": "The Preview",
+      "sub": "Your page, before you pay",
+      "say": "Your home page first, with your content, in 5 working days. Free.",
+      "kuro": "waits"
+    }
+  },
   "rig": {
     "alt": "Yasser, Numidea’s founder, with his coffee, and Kūro, his black cat",
     "poke": "Make Yasser talk",
@@ -6371,7 +6419,7 @@
         "max": "Top rank reached. The Lantern is yours.",
         "up": "Rank reached: {name}. A drawing joins your notebook.",
         "close": "Close",
-        "code": "Code {code}: −5% on a first project, once per client. Confirm it with Yasser on WhatsApp.",
+        "code": "Code {code}: −5% off your bag at the counter, once per client.",
         "comK": "Commission",
         "comT": "You finished “{b}”. The studio does the same thing for real, for you.",
         "comPrice": "See the prices",
@@ -6438,7 +6486,8 @@
         },
         "find": "Found",
         "sound": "Sound",
-        "soundK": "Play a sound on each find"
+        "soundK": "Play a sound on each find",
+        "codeGo": "Put it in the bag →"
       }
     },
     "cast": {
@@ -8779,7 +8828,10 @@
               "chat": "Messenger"
             }
           }
-        }
+        },
+        "toBag": "Or right now: one hour with Yasser to sort out your bank, at a fixed price.",
+        "toBagGo": "Put the call in the bag →",
+        "ogAlt": "My bank, no traps, book VIII of the Lantern Library: a drawing of Yasser reading an alert on the phone, a red hook above the screen, and Kūro the black cat reaching out a paw"
       }
     },
     "stub": {

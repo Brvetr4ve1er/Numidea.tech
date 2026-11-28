@@ -1,0 +1,89 @@
+/* ============================================================
+   NUMIDEA LABS — THEMES
+   Every theme is ONE block that sets the SAME tokens, and nothing else.
+   No selectors, no layout, no exceptions: styles.css reads only these
+   tokens, so a theme can change how the page looks but cannot break it.
+
+   The contract (token list, contrast pairs) lives in
+   scripts/themes-check.mjs and runs with `npm run check`:
+     - a theme that misses a token, or adds one, fails
+     - text/surface pairs below WCAG AA (4.5:1) fail
+     - any [data-theme] selector in styles.css fails
+   Two themes since 2026-11-08 (owner decision): Arcanum, dark, the default,
+   and Daylight, light, which a first visit gets when the OS asks for light.
+   The header's button toggles between them. To add a third: copy a block,
+   change the values, add its name to THEMES in scripts/site.mjs, and the
+   toggle becomes a menu again.
+
+   Roles behind the historical names:
+     --void page ground · --navy card surface · --plum raised surface
+     --ice primary text · --body-strong long copy · --muted/--faint secondary
+       (two steps, 1.37:1 apart or more in every theme: at 1.13-1.18 they
+       were one grey under two names)
+     --crimson primary accent (buttons, rules) · --teal secondary accent
+     --*-text accent as text · --on-crimson/--on-teal text on those fills
+     --field-border the edge of a form field or an estimator chip: a quarter
+       of the way from --faint to the card, so it reads at 3:1 or better on
+       --navy and --void in every theme (the hairlines are 1.5–1.8:1, which
+       is fine for a rule and fails for a control)
+   The wordmark is drawn (scripts/lib/wordmark.mjs), so no theme sets a logo
+   face any more.
+   ============================================================ */
+
+/* ----- ARCANUM — arcane blue and brass, engraved Cinzel (primary) ----- */
+:root[data-theme="arcanum"]{
+  --void:#0A1420; --navy:#0F1E30; --plum:#13283E;
+  --ice:#EAF1F8; --body-strong:#C7D5E2; --muted:#9DB2C6; --faint:#7D92A6;
+  --crimson:#E6B450; --crimson-hi:#F4D27A; --on-crimson:#0A1420; --crimson-text:#E6B450;
+  --teal:#34D0E8; --teal-text:#34D0E8; --on-teal:#0A1420;
+  --hairline:#1C3550; --hairline-2:#27496B;
+  --band:rgba(19,40,62,.34); --shade:0 0 0; --shade-k:1;
+  --grad-blood:linear-gradient(135deg,#F4D27A 0%,#B07E2A 52%,#13283E 110%);
+  --grad-noir:radial-gradient(120% 120% at 20% 0%,#15293F 0%,#0F1E30 45%,#0A1420 100%);
+  --glow-teal:0 0 0 1px rgba(52,208,232,.4);
+  --glow-crimson:0 0 0 1px rgba(230,180,80,.45);   /* a ring: the 34px bloom was an ambient glow */
+  --btn-glow:0 1px 0 color-mix(in srgb,var(--on-crimson) 25%,transparent),0 8px 20px -14px rgb(var(--shade) / .6);
+  /* flat navy: the gold and cyan corner washes read as a SaaS gradient and
+     tinted the capture's surround (Fleet 5, A2) */
+  --atmos:none;
+  --grid-color:rgba(230,180,80,.5); --grid-opacity:.035; --grid-size:64px;
+  --vista-far:rgba(176,160,128,.30); --vista-mid:rgba(230,180,80,.40); --vista-near:rgba(212,196,160,.24);   /* Fleet 7 round 4: the engraving in brass, as the dune strips, not a teal tower (the one cyan on the page is the wordmark) */
+  --nav-glass:rgba(10,20,32,.96); --glass:rgba(23,54,79,.35); --field-bg:rgba(10,20,32,.6);
+  --field-border:color-mix(in srgb,var(--faint) 75%,var(--navy));
+  --font-head:var(--font-deco); --font-head-em:var(--font-deco-dec); --head-weight:700; --head-tracking:.01em;
+  /* 32px on a phone, not 27: the hero tops the 24px section heading by a
+     third (it stood 28 against 27). 32 and 4.3vw are sizes where Cinzel and
+     its metric fallback break the French and English hero alike. */
+  --hero-fs:clamp(32px,12.67px + 3.98vw,70px); --hero-fs-wide:clamp(44px,4.3vw,80px); --hero-lh:1.03;
+  --r-sm:8px; --r-md:14px; --kicker-node:0px;   /* the ◆ after every kicker was the theme button's own mark, nine times over */
+}
+
+/* ----- DAYLIGHT — warm paper, ink, ochre and deep teal ----- */
+:root[data-theme="daylight"]{
+  --void:#F6F3EC; --navy:#FFFFFF; --plum:#EFEADF;
+  --ice:#15181D; --body-strong:#2B3038; --muted:#4B515E; --faint:#606671;
+  /* Fleet 5 (D3): an ochre-gold nearer Arcanum's brass than the brown it was.
+     #8A5B00 on the paper #F6F3EC is 5.30:1 (text), the cream #FFF8EC on it
+     5.56:1 (the button); the hover darkens (#7A4F06), as a pressed brass does */
+  --crimson:#8A5B00; --crimson-hi:#7A4F06; --on-crimson:#FFF8EC; --crimson-text:#8A5B00;
+  --teal:#0E6E78; --teal-text:#0B5F68; --on-teal:#FFFFFF;
+  --hairline:#E4DED2; --hairline-2:#D2C9B8;
+  --band:rgba(140,94,10,.045); --shade:60 45 20; --shade-k:.28;
+  --grad-blood:linear-gradient(135deg,#A8741A 0%,#8C5E0A 55%,#5C3D06 100%);
+  --grad-noir:linear-gradient(#FFFFFF,#FFFFFF);   /* one card surface: white, as --navy (it was a radial wash to #F1ECE1) */
+  --glow-teal:0 0 0 1px rgba(14,110,120,.35);
+  --glow-crimson:0 0 0 1px rgba(140,94,10,.35);
+  --btn-glow:0 1px 0 color-mix(in srgb,var(--on-crimson) 25%,transparent),0 8px 20px -14px rgb(var(--shade) / .6);
+  --atmos:none;   /* paper, untinted: the ochre and teal washes are gone */
+  --grid-color:var(--ice); --grid-opacity:.028; --grid-size:64px;
+  /* Fleet 7 round 2: the engraving in the brass and umber of the dune strips, not the page's blue-grey at .6 (a grey smear with a cyan tower) */
+  --vista-far:rgba(122,106,74,.5); --vista-mid:rgba(138,91,0,.62); --vista-near:rgba(58,44,18,.5);   /* .045 read as graph paper through the lede */
+  --nav-glass:rgba(246,243,236,.96); --glass:#FFFFFF; --field-bg:rgba(255,255,255,.9);
+  --field-border:color-mix(in srgb,var(--faint) 75%,var(--navy));
+  /* the engraved headings, as Arcanum: one brand face on both default-worthy
+     themes, at Cinzel's sizes and leading (it runs wider than Geist) */
+  --font-head:var(--font-deco); --font-head-em:var(--font-deco-dec); --head-weight:700; --head-tracking:.01em;
+  --hero-fs:clamp(32px,12.67px + 3.98vw,70px); --hero-fs-wide:clamp(44px,4.3vw,80px); --hero-lh:1.03;
+  --r-sm:10px; --r-md:16px; --kicker-node:0px;
+}
+

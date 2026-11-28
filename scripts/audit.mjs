@@ -183,6 +183,10 @@ const runNow=async(label,path,o={})=>{
     for(const e of document.querySelectorAll('.reveal,[data-reveal]')){const cs=getComputedStyle(e);if(cs.display==='none'||parseFloat(cs.opacity)>=0.5)continue;e.scrollIntoView({block:'center'});await frame();await new Promise(r=>setTimeout(r,60))}
     scrollTo(0,0)});
   await p.waitForTimeout(1800);   // reveals run 1s plus a stagger delay
+  // 2026-11-28: a reveal the pass above started is judged at its end: the Studio's sections are content-visibility:auto, so a
+  // rise started there stands still once the page is back at the top (now a full screen of game menu above them), and axe,
+  // scrolling it back in, read its fade at 0.6 (the Aperçu's steps, 2.9:1). Finite animations inside a reveal are finished.
+  await p.evaluate(()=>{for(const a of document.getAnimations()){const t=a.effect&&a.effect.target;if(t&&t.closest&&t.closest('[data-reveal],.reveal')&&a.effect.getComputedTiming().iterations!==Infinity)a.finish()}});
   const m=await p.evaluate(()=>{
     const dw=document.documentElement.clientWidth;const of=[];
     for(const e of document.querySelectorAll('*')){const r=e.getBoundingClientRect();if(!r.width)continue;
@@ -207,7 +211,9 @@ const runNow=async(label,path,o={})=>{
     // 2026-11-26: the game menu is the home's first screen (assets/menu/), and the offer it must reach is its
     // Tarifs slab (always a link, never dimmed or locked), so the slab is what has to start inside the first viewport.
     // 2026-11-27: the old hero left the home, and its .lede with it (it was the fallback here): the slab alone is measured.
-    const L=document.querySelector('.nl-menu .nl-item.big[data-id="tarifs"]');
+    // 2026-11-28: the menu moved to the Studio (hub/); the home's first screen is the offer's hero again, and what it must
+    // reach is the offer's first button (the Aperçu). On the Studio the menu's Tarifs slab is measured, as it was on the home.
+    const L=document.querySelector('.hero-pro .offer-cta .btn-primary')||document.querySelector('.nl-menu .nl-item.big[data-id="tarifs"]');
     return {cls:window.__cls,of:[...new Set(of)],hidden,small,imgs,hscroll:document.documentElement.scrollWidth>dw+1,ledeTop:L?Math.round(L.getBoundingClientRect().top+scrollY):null,
       // the webfont files this page fetched, as the browser counted them (the Arabic page carries its own faces)
       fontBytes:performance.getEntriesByType('resource').filter(r=>/\.woff2(\?|$)/.test(r.name)).reduce((a,r)=>a+(r.encodedBodySize||0),0)};});
@@ -538,8 +544,9 @@ console.log('— desktop 1280×900 —');
 const D={lcpBudget:DESKTOP_LCP};
 // hub/ is the Studio (French, English and Arabic: its own switch, the site's stored language);
 // hub/bible/ is the founder's character bible, one paper palette (no void-theme since 56f29c1)
-await run('hub fr','/hub/index.html',{...D,lang:'fr'});
-await run('hub ar','/hub/index.html',{...D,lang:'ar'});
+// (2026-11-28: the game menu is the Studio's first screen: lede holds its Tarifs slab inside the first viewport, as it did on the home)
+await run('hub fr','/hub/index.html',{...D,lang:'fr',lede:true});
+await run('hub ar','/hub/index.html',{...D,lang:'ar',lede:true});
 // the manual beside the Studio (hub/manuel.html, 2026-11-16): the lessons, the coaching services, the radio; same sheet and script
 // the Librairie Lanterne (hub/lanterne/, 2026-11-21) took the manual's place: the shelf and the atlases (hub/manuel.html is a stub)
 await run('hub lanterne fr','/hub/lanterne/',{...D,lang:'fr'});
@@ -583,8 +590,8 @@ await run('index estimator open fr',HOME('fr'),{lang:'fr',act:openEstimator});
 for(const t of ['arcanum','daylight'])
   for(const l of ['fr','en','ar']) await run(`tarifs ${t}/${l}`,TARIFS(l),{...D,theme:t,lang:l});
 console.log('— phone 390×844 —');
-await run('hub fr m','/hub/index.html',{lang:'fr',w:390,h:844});
-await run('hub ar m','/hub/index.html',{lang:'ar',w:390,h:844});
+await run('hub fr m','/hub/index.html',{lang:'fr',w:390,h:844,lede:true});
+await run('hub ar m','/hub/index.html',{lang:'ar',w:390,h:844,lede:true});
 await run('hub en m','/hub/index.html',{lang:'en',w:390,h:844});
 // a fold's cover screen (2026-11-14, the mobile pass): the layout may not be wider than the screen
 await run('hub fr xs','/hub/index.html',{lang:'fr',w:280,h:653});

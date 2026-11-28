@@ -23,6 +23,8 @@ var I18N = {
   'offer.title': 'See your homepage <em>before you pay.</em>',
   'offer.lede': 'Before you pay anything, we build your new site’s homepage with your own content in 5 working days.<span class="offer-who"> Yasser Hamisse, founder, designs, codes and delivers it himself.</span>',
   'offer.terms': 'Free Preview\u00a0· registered businesses only\u00a0· at most 4 a month',
+  'offer.shot.cap': 'industry, B2B site delivered and online',
+  'offer.shot.link': 'See the project <span aria-hidden="true">→</span>',
   'tb.lang': 'Languages', 'tb.liveV': '4 client sites', 'tb.live': 'Live', 'tb.previewV': 'Free\u00a0· 5 working days\u00a0· 4/month', 'tb.preview': 'Preview', 'tb.replyV': 'The next working day', 'tb.reply': 'Reply', 'tb.langV': 'EN\u00a0· FR\u00a0· AR', 'tb.place': 'Bordj\u00a0Bou\u00a0Arréridj, Algeria', 'tb.studio': 'Studio',
   'proof.kicker': 'Proof',
   'proof.line': '<span class="pc">4 sites delivered</span>\u00a0· <span class="pc">reply the next working day</span>\u00a0· <span class="pc nb">FR\u00a0· EN\u00a0· AR</span>',
@@ -328,4 +330,6 @@ var I18N = {
   'menu.cut': 'On stage',
   'menu.kuroName': 'Kūro',
   'menu.arcana': 'Justice',
+  'identity.nav': 'Site theme',
+  'identity.legacyAria': 'LEGACY THEME: see the site in its former theme, clean and professional',
 };

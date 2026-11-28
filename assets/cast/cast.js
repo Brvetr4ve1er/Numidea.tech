@@ -132,8 +132,12 @@
     life();
     watchStages();
     lift(); setInterval(lift, 1500);
-    // in after a short wait, or as soon as the visitor moves
-    var go = function () { if (el.shown) return; el.shown = 1; show(); setTimeout(opening, M(10)); };
+    // a bottom bar that shows or hides itself (the Studio's dock) moves Yasser in the same frame, not a beat later
+    if (W.MutationObserver) { var lo = new MutationObserver(function () { lift(); }); [].forEach.call(d.querySelectorAll('.st-dock,.cookie-card,.consent'), function (b) { lo.observe(b, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] }); }); }
+    // in after a short wait, or as soon as the visitor moves. With reduced motion he is simply there, and only
+    // speaks when spoken to: nothing on the page changes on its own.
+    var go = function () { if (el.shown) return; el.shown = 1; show(); if (!RM) setTimeout(opening, M(10)); };
+    if (RM) go();
     setTimeout(go, 3500);
     W.addEventListener('scroll', function once() { W.removeEventListener('scroll', once); setTimeout(go, 600); }, { passive: true });
   }
@@ -178,6 +182,10 @@
   /* ---------- idle life ---------- */
   var lastAct = now(), slept = false, idleSaid = false;
   function life() {
+    if (!RM) idle();
+    hooks();
+  }
+  function idle() {
     (function blink() {
       setTimeout(function () {
         if (!talking && now() >= holdTo && cur === mood && mood !== 'yawn') {
@@ -208,6 +216,9 @@
       if (q > 60000 && !slept && !talking) { slept = true; hold('yawn', M(10)); setTimeout(function () { setMood('half'); }, M(10)); }
       else if (q > 12000 && q < 60000 && !talking && cur === mood && Math.random() < .25) hold('sip', M(10));
     }, 4000);
+  }
+  function hooks() {
+    var night = (function () { var h = new Date().getHours(); return h >= 23 || h < 5; })();
     var wake = function () {
       // breathing runs six slow breaths (no endless loops on the site); any activity starts six more
       if (!RM && el.root && now() - lastAct > 8000) { el.root.classList.remove('cast-breathe'); void el.root.offsetWidth; el.root.classList.add('cast-breathe'); }
@@ -256,7 +267,7 @@
     clearTimeout(sayT); sayT = setTimeout(hideSay, Math.max(4200, l[0].length * 70));
   }
   function once(key) { if (onceKeys[key]) return; if (!canAsk()) return; onceKeys[key] = 1; speak(key); }
-  function hideSay() { if (el.say) el.say.hidden = true; }
+  function hideSay() { if (el.say && !el.say.hidden) el.say.hidden = true; }
   // types a line into `into`, the mouth flapping, then holds the face; Kūro reacts at the start
   function perform(text, fc, kr, into, before) {
     clearInterval(typeT); before && before();
@@ -377,11 +388,13 @@
     d.addEventListener('numidea:mark', function () { lastAct = now(); hold('laugh', M(10)); setTimeout(function () { kreact('smug'); }, M(3)); });
     d.addEventListener('numidea:gain', function () { lastSay = Math.min(lastSay, now() - 16000); hold('laugh', M(12)); speak('gain'); });
     var sT = 0;
+    var lT = 0;
     W.addEventListener('scroll', function () {
+      if (!lT) lT = requestAnimationFrame(function () { lT = 0; lift(); });
       if (sT) return; sT = setTimeout(function () {
-        sT = 0; lift();
+        sT = 0;
         var h = d.documentElement.scrollHeight;
-        if (h > innerHeight * 2.5 && scrollY + innerHeight >= h - 60) once('bottom');
+        if (!RM && h > innerHeight * 2.5 && scrollY + innerHeight >= h - 60) once('bottom');
       }, 200);
     }, { passive: true });
     W.addEventListener('resize', lift, { passive: true });
@@ -400,7 +413,7 @@
   /* ---------- staying out of the way ---------- */
   var away = {}, shownOnce = false;
   function show() { shownOnce = true; apply(); }
-  function apply() { if (!el.root) return; var hide = !shownOnce || Object.keys(away).some(function (k) { return away[k]; }); el.root.classList.toggle('is-away', hide); if (hide) { hideSay(); } }
+  function apply() { if (!el.root) return; var hide = !shownOnce || Object.keys(away).some(function (k) { return away[k]; }); if (el.root.classList.contains('is-away') !== hide) el.root.classList.toggle('is-away', hide); if (hide) { hideSay(); } }
   function watchStages() {
     // the big stagings of the same characters: while one is on screen, the dock steps out
     var sel = ['.nl-menu', '#talks', '.st-pad', '.st-hero'];
@@ -425,6 +438,6 @@
         if (r.bottom >= innerHeight - 4 - 40 && r.top < innerHeight && r.right > x0 && r.left < x1) up = Math.max(up, innerHeight - r.top + 6);
       });
     });
-    el.root.style.setProperty('--cast-lift', Math.round(up) + 'px');
+    var v = Math.round(up) + 'px'; if (el.root.style.getPropertyValue('--cast-lift') !== v) el.root.style.setProperty('--cast-lift', v);
   }
 })();

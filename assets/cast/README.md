@@ -10,6 +10,7 @@ The dock is a small companion card in the corner of every page. Yasser breathes,
 | `cast.css` | The dock, the bubble and the talk panel. Numidea palette, 90 BPM motion tokens. |
 | `lines.json` | Every written line, in FR, EN and AR, under the same keys in each language. |
 | `npc.js` | The home menu's big Yasser as a talking NPC: emotes, a dialogue box with his face as a portrait, written choice trees (`npc` in lines.json, written by `scripts/npc-lines.py`), Kūro's arcana on the tarot. Only "ask your own question" reaches the talk route. Loaded by `cast.js` on the home only. |
+| `yasser-faces.webp` | The dialogue portrait: 12 expressions (neutral, smirk, surprised, annoyed, laugh, tired, grin, side-eye, shocked, sheepish, scheming, soft), 168×160 each on the portrait red, cut from the original expression board (Magnific Lwt1l00swO). `npc.js` maps the line faces onto them. |
 | `rooms.js` | The home menu's "En scène" card as a live preview of the room you point at (browser of real client screens, printing receipt, night workshop, fanning book covers with your rank, turnaround, phone chat). Words in `rooms` in lines.json. Home only, desktop only. |
 | `yasser.webp`, `kuro-face.webp`, `kuro-react.webp` | Sprite strips cut from `hub/bible/art/rig-*` and `kuro-*` by `scripts/cast-art.py`. |
 

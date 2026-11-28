@@ -535,7 +535,12 @@ export function lanterne(ctx) {
     const loPage = ids.some((id) => A.districts[id].object || A.districts[id].objectEx || A.districts[id].panel || A.districts[id].panelEx) || /img\/lanterne\/panels\//.test(['_sac', '_end', '_hero', '_journal'].map(part).join(''));
     const title = fr(ak(A, 'title1')) + ' ' + fr(ak(A, 'title2'));
     /* an atlas's own sheet (2026-11-27, « Ma banque, sans piège »: "css": its labs' blocks, after lanterne.css), so the shared sheet keeps its budget */
-    const atlasHead = (h) => (A.css ? swap(h, '<link rel="stylesheet" href="../css/lanterne.css?v={{stamp}}">', `<link rel="stylesheet" href="../css/lanterne.css?v={{stamp}}">\n<link rel="stylesheet" href="../css/${A.css}?v={{stamp}}">`, 1, `${P}'s sheet`) : h);
+    const atlasSheet = (h) => (A.css ? swap(h, '<link rel="stylesheet" href="../css/lanterne.css?v={{stamp}}">', `<link rel="stylesheet" href="../css/lanterne.css?v={{stamp}}">\n<link rel="stylesheet" href="../css/${A.css}?v={{stamp}}">`, 1, `${P}'s sheet`) : h);
+    /* an atlas's own share card (2026-11-28, « Ma banque, sans piège »: "og": {src, alt}, drawn by scripts/build-og.mjs) in place of the Studio's */
+    if (A.og) { if (!existsSync(join(HUB, A.og.src))) fail(`${P}.json: og.src ${A.og.src} is not a file`); need(A.og.alt, `${P}.json og.alt`); }
+    const atlasHead = (h) => { h = atlasSheet(h); if (!A.og) return h;
+      h = swap(h, '{{base}}hub/og.jpg', `{{base}}hub/${A.og.src}`, 2, `${P}'s share card`);
+      return swap(h, 'data-i18n-content="ui.ogAlt"', `data-i18n-content="${A.og.alt}"`, 1, `${P}'s share card's words`); };
     const html = `${atlasHead(headFor(`${P}.html`, `lant.page.${P}`, page, [['La Librairie Lanterne', ''], [title.replace(/\.$/, ''), `${P}.html`]]))}
 <body class="lt lt-atlas" data-lt-atlas="${P}">
 <a class="skip" href="#quartiers" data-i18n="lant.ui.skip"></a>
