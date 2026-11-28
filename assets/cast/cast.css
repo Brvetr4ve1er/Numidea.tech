@@ -276,3 +276,22 @@
 [dir=rtl] .rm-phone{right:auto;left:16px}
 [dir=rtl] .rm-b,[dir=rtl] .rm-ptop{font-family:'NL Arabic',var(--font-ar-body,system-ui),sans-serif;font-size:13px}
 @media (prefers-reduced-motion:reduce){.nl-room,.nl-room.on{transition:none}.rm-shot.pan,.rm-receipt.print,.rm-stamp.slam,.rm-scr.type .rm-code,.rm-caret,.rm-fan.open .rm-book,.rm-track i.grow,.rm-b{animation:none}}
+
+/* Kūro's marks (marks.js, the Zelda-feel plan Z2): small felt-tip oddities in the margins; a tap finds one */
+.ck-mark{position:absolute;z-index:40;width:32px;height:32px;padding:0;margin:0;border:0;background:none;color:#211E1B;opacity:.42;cursor:pointer;transform:rotate(var(--ck-r,0deg));-webkit-tap-highlight-color:transparent}
+.ck-mark[hidden]{display:none}
+.ck-mark svg{display:block;width:100%;height:100%;fill:currentColor}
+.ck-mark--stamp{color:#A34135;opacity:.5}
+.ck-mark--lamp{color:#8A5A16;opacity:.5}
+.ck-mark--on-dark{color:#F3ECE1;opacity:.38}.ck-mark--on-dark.ck-mark--stamp{color:#E8A79C}.ck-mark--on-dark.ck-mark--lamp{color:#F0B05A}
+.ck-mark:focus-visible{outline:3px solid #A34135;outline-offset:3px;opacity:1}
+@media (hover:hover){.ck-mark:hover{opacity:.85}}
+html:not(.motion-off) .ck-mark{transition:opacity 250ms linear}
+html:not(.motion-off) .ck-mark.is-found{animation:ckFound 520ms cubic-bezier(.34,1.56,.64,1) 1 both}
+@keyframes ckFound{0%{transform:rotate(var(--ck-r,0deg)) scale(1);opacity:.9}45%{transform:rotate(calc(var(--ck-r,0deg) - 14deg)) scale(1.7);opacity:1;color:#F0B05A}100%{transform:rotate(var(--ck-r,0deg)) scale(.2);opacity:0}}
+.ck-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ck-tally{margin:16px 0 0;font:500 13px/1.4 'Geist Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#6B6157}
+.ck-tally::before{content:"\1F43E" / "";margin-inline-end:8px}
+.ck-tally.is-all::after{content:" · zZz" / "";color:#A34135}
+:lang(ar) .ck-tally{letter-spacing:0;text-transform:none}
+@media (prefers-reduced-motion:reduce){.ck-mark.is-found{animation:none}.ck-mark{transition:none}}

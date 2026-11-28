@@ -72,6 +72,8 @@
   var cssOk = new Promise(function (r) { css.onload = r; css.onerror = r; });
   d.head.appendChild(css);
   // the home menu's big Yasser talks too (npc.js): same lines, same talk route
+  // Kūro's marks and the glance (marks.js, the Zelda-feel plan Z2): on every page the dock runs on
+  var mk2 = d.createElement('script'); mk2.src = BASE + 'marks.js' + Q; mk2.async = true; d.head.appendChild(mk2);
   if (d.querySelector('.nl-menu')) { var npc = d.createElement('script'); npc.src = BASE + 'npc.js' + Q; npc.async = true; d.head.appendChild(npc);
     var rooms = d.createElement('script'); rooms.src = BASE + 'rooms.js' + Q; rooms.async = true; d.head.appendChild(rooms); }
   Promise.all([fetch(BASE + 'lines.json' + Q).then(function (r) { return r.json(); }), cssOk])
@@ -210,6 +212,15 @@
       if (slept) { slept = false; setMood(night ? 'half' : 'base'); hold('up', M(5)); khold('wide', M(4)); }
     };
     ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) { W.addEventListener(e, wake, { passive: true }); });
+    // the glance (marks.js): eyes toward a box on screen, held a moment; false when he can't look now
+    W.__castLook = function (r) {
+      if (!el.shown || talking || slept || now() < holdTo || el.root.classList.contains('is-away') || el.root.classList.contains('is-min')) return false;
+      var y = el.y.getBoundingClientRect(), dx = r.left + r.width / 2 - (y.left + y.width / 2), dy = r.top + r.height / 2 - (y.top + y.height / 3);
+      var s = dy < -Math.abs(dx) * 1.6 ? 'up' : dx > 0 ? 'glance' : 'glance-r';
+      hold(s, M(14));
+      if (now() >= kTo && !el.kb.hidden) khold(s === 'glance' ? 'right' : s === 'glance-r' ? 'left' : 'wide', M(14));
+      return true;
+    };
     // eyes follow the pointer: right of him, above him, left of him
     var lastLook = 0, side = '';
     W.addEventListener('pointermove', function (e) {
@@ -356,6 +367,8 @@
       if (d.hidden) hiddenAt = now();
       else if (hiddenAt && now() - hiddenAt > 20000) { hold('up', M(6)); khold('wide', M(4)); once('tabback'); }
     });
+    // a mark of Kūro found (marks.js): Yasser laughs, Kūro looks smug, no bubble
+    d.addEventListener('numidea:mark', function () { lastAct = now(); hold('laugh', M(10)); setTimeout(function () { kreact('smug'); }, M(3)); });
     d.addEventListener('numidea:gain', function () { lastSay = Math.min(lastSay, now() - 16000); hold('laugh', M(12)); speak('gain'); });
     var sT = 0;
     W.addEventListener('scroll', function () {
