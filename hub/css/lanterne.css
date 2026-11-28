@@ -960,10 +960,7 @@ html:not(.motion-off) .gm-card.is-in[data-gm-up] .gm-rank .gm-rank__seal::after{
    halftone) prints over it like the plate; one soft ink shadow falls away from the plate's sun; no sticker edge */
 .book__cin{position:absolute;inset-inline-start:var(--x,0);bottom:var(--b,0);height:calc(var(--s) * 100%);width:auto;max-width:none;filter:saturate(.9) sepia(.07) contrast(1.03) drop-shadow(-6px 3px 5px rgba(33,30,27,.38))}
 .book__cover:dir(rtl)>.book__cin{inset-inline-start:auto;left:var(--x,0)}
-/* the site's doors on the masthead (2026-11-28, owner's pick « doors on top, chapters below »): from 1011px the
-   mark, the Studio's command bar (.cmd-bar, hub/style.css) and the language switch are the first row, and the
-   page's own links (the way back, its name, its chapters, its button) the row under it; under 1011px the doors are
-   the Menu sheet's first block */
+/* the site's doors (2026-11-28): row one from 1011px, the Menu's first block under it */
 .lt-doors{display:none}
 .lt-doors .cmd-slab{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}
 @media (min-width:1011px){
@@ -984,3 +981,8 @@ html:not(.motion-off) .gm-card.is-in[data-gm-up] .gm-rank .gm-rank__seal::after{
 .menu__doors a:hover{background:#F6E2BF}
 .menu__doors a[aria-current]:hover{background:var(--ink)}
 .menu{overflow-y:auto}
+.lt-size{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:0 0 12px;border-bottom:2px solid var(--ink)}
+.lt-size__l{font-weight:700;font-size:var(--fs-small);margin-inline-end:6px}
+.lt-size .ts-btn{min-width:48px;min-height:44px;padding:0 8px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);font-weight:800;cursor:pointer}
+.lt-size .ts-btn[data-ts="1"]{font-size:var(--fs-body)}.lt-size .ts-btn[data-ts="2"]{font-size:var(--fs-lead)}
+.lt-size .ts-btn[aria-pressed="true"]{background:var(--ink);color:var(--cream)}

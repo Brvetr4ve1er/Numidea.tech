@@ -524,9 +524,10 @@ if(!i||!i.complete||!i.naturalWidth)return;i.style.viewTransitionName='case-shot
     <li><a href="../" class="hud-logo" aria-label="Numidea Labs">${LOCKUP}</a></li>
     <li aria-current="page"><span ${T('ui.crumb')}>${esc(ui('crumb'))}</span></li>
   </ol></nav>
-  <nav class="hud-nav" aria-label="${esc(home('ui.navPrimary'))}" ${T('ui.navPrimary', '-aria')}>
-    ${[['../#work', 'nav.work'], ['../#services', 'nav.services'], ['../#apercu', 'nav.about'], ['../tarifs/', 'nav.pricing'], ['../#founder', 'nav.team'], ['../#faq', 'nav.faq'], ['../#contact', 'nav.contact']]
-      .map(([h, key]) => `<a href="${h}" ${T(key)}>${esc(home(key))}</a>`).join('\n    ')}
+  <!-- the site's five doors (2026-11-28, thread "navbar for all ages"), named as the home's command bar names them -->
+  <nav class="hud-nav cmd-bar" aria-label="${esc(home('ui.navPrimary'))}" ${T('ui.navPrimary', '-aria')}>
+    ${[['../#work', 'menu.travaux.label'], ['../tarifs/', 'nav.pricing'], ['../hub/lanterne/', 'menu.lanterne.label'], ['../hub/', 'menu.atelier.label'], ['../#contact', 'nav.contact']]
+      .map(([h, key]) => `<a class="cmd-slab" href="${h}" ${T(key)}>${esc(home(key))}</a>`).join('\n    ')}
   </nav>
   <div class="hud-end">
     <div class="lang" role="group" aria-label="${esc(ui('langs'))}" ${T('ui.langs', '-aria')}>

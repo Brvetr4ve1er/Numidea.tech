@@ -25,7 +25,7 @@
     "groupSite": "I want a website",
     "groupWorld": "The world",
     "groupLearn": "Learn",
-    "manual": "The Bookshop",
+    "manual": "The Lantern",
     "fab": "The making"
   },
   "sting": {
@@ -766,7 +766,7 @@
       "k": "03 · THE BOOKSHOP",
       "t": "I’m learning",
       "d": "Getting paid from far away, preparing your brand, seeing clearly in web3, working from anywhere: {atlases} atlases, {services} fixed-price services, and the workshop radio.",
-      "go": "Enter the Bookshop",
+      "go": "Enter the Lantern",
       "lessons": "The lessons",
       "nomad": "Nomad",
       "radio": "The radio",
@@ -810,7 +810,7 @@
           "n": "Kūro",
           "t": "BLACK CAT",
           "d": "The workshop’s cat. He is its gate and its quality check: he judges every commit, then falls asleep on the keyboard. In the Bookshop he sleeps on the counter and comes to sit by whatever you are reading.",
-          "go": "Kūro, alive, in the Bookshop",
+          "go": "Kūro, alive, in the Lantern",
           "ep": "Play his episode: “The Last Run”"
         },
         "atelier": {
@@ -846,7 +846,7 @@
           "n": "The Lantern Bookshop",
           "t": "PLACE",
           "d": "The night bookshop of the Numidea world. Every book in it is an atlas you play district by district: money, the brand, web3, the road, fair play, and the Lantern’s own case. The lessons are free; the keepsakes have to be earned.",
-          "go": "Enter the Bookshop"
+          "go": "Enter the Lantern"
         },
         "traveler": {
           "t": "WORLD",
@@ -6258,7 +6258,7 @@
   "lant": {
     "ui": {
       "skip": "Go to the district",
-      "library": "The Bookshop",
+      "library": "The Lantern",
       "journal": "Journal",
       "sac": "Kit",
       "motion": "Motion",
@@ -6333,7 +6333,7 @@
       },
       "unknown": "Keepsake not earned yet",
       "side": "side route",
-      "footerBack": "Back to the Bookshop",
+      "footerBack": "Back to the Lantern",
       "studio": "The Studio",
       "rightNext": "Right. Do the field exercise to add it to the journal",
       "rightUp": "Right. Do the exercise above to add it to the journal",
@@ -6343,9 +6343,9 @@
       "skipNote": "exercise not done",
       "leaveEmpty": "Leave this box empty",
       "menuLabel": "Atlas menu",
-      "back": "The Bookshop",
+      "back": "The Lantern",
       "fiche": "My brief",
-      "soonK": "Coming to the Bookshop",
+      "soonK": "Coming to the Lantern",
       "soonD": "This atlas is on its way to the shelves. Meanwhile, the other books are open.",
       "toRead": "Read before you answer",
       "ex": {
@@ -6514,7 +6514,7 @@
       "vol2": "Vol. 2 · The nine modules",
       "kept": "Latest keepsakes",
       "passK": "/ THE PASSPORT",
-      "passH": "The Bookshop passport",
+      "passH": "The Lantern passport",
       "passLead": "The keepsakes earned in every atlas, together. They stay in this browser.",
       "treeHint": "The tree of knowledge: every leaf is a quarter, and it lights up when you finish its exercise.",
       "treeGot": "{q} · {b} · keepsake earned",
@@ -6532,7 +6532,7 @@
       "passPrint": "Print my passport",
       "shopK": "/ IN THE SHOP",
       "lantPitch": "Lantern Bookshop has a night class to fill. Follow Yasser and the crew as they take it from a handwritten brief to a working booking system.",
-      "menuLabel": "Bookshop menu",
+      "menuLabel": "Lantern menu",
       "comptoirK": "/ THE COUNTER",
       "world": "The world",
       "fab": "The workshop floor",
@@ -8810,7 +8810,7 @@
       "title": "The manual is now the Lantern Bookshop | Numidea Labs",
       "desc": "The Numidea Labs manual has moved: its courses are now the atlases of the Lantern Bookshop. You are being taken there.",
       "t": "The manual has moved: its courses are now the atlases of the Lantern Bookshop.",
-      "go": "Enter the Bookshop"
+      "go": "Enter the Lantern"
     },
     "tools": {
       "title": "The toolbox · Lantern Bookshop | Numidea Labs",

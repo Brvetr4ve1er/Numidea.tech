@@ -800,3 +800,12 @@ html[dir="rtl"] .visit{letter-spacing:0;text-transform:none;font-family:var(--ar
 /* 2026-11-28 integration: on phones and touch screens the band is 45px so its link is a 44px tap target (vbugs SMALLTAP) */
 @media (max-width:680px),(pointer:coarse){.idbar{height:45px}}
 @media print{.idbar{display:none}}
+/* the site's five doors (2026-11-28, thread "navbar for all ages"): the home's command bar, its slanted plates
+   in this page's ink; 44px tall, the body face at 16px, from 1360px as before (the Menu-less phone bar is unchanged) */
+.hud-nav.cmd-bar{gap:10px}
+.hud-nav.cmd-bar .cmd-slab{position:relative;isolation:isolate;padding:0 14px;font:700 1rem/1 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+.hud-nav.cmd-bar .cmd-slab::before{content:"";position:absolute;inset:4px 0;z-index:-1;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);transform:skewX(-10deg)}
+html[dir="rtl"] .hud-nav.cmd-bar .cmd-slab{font-family:var(--ar);font-size:1rem}
+html[dir="rtl"] .hud-nav.cmd-bar .cmd-slab::before{transform:skewX(10deg);box-shadow:-3px 3px 0 var(--ink)}
+.hud-nav.cmd-bar .cmd-slab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.hud-nav.cmd-bar .cmd-slab:hover::before{transform:skewX(-10deg) translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}}

@@ -251,6 +251,7 @@ export function lanterne(ctx) {
     <div class="menu__top"><p class="menu__h" id="lt-menu-h" data-i18n="nav.menu"></p><button type="button" class="btn" data-lt-menu-close><span data-i18n="nav.menuClose"></span></button></div>${motion ? `
     ${motionBtn(' menu__motion')}` : ''}
     ${doorList}
+    <div class="lt-size" role="group" aria-labelledby="lt-size-l"><span class="lt-size__l" id="lt-size-l" data-i18n="door.textSize"></span><button type="button" class="ts-btn" data-ts="0" aria-pressed="true" data-i18n-aria="door.textSize0">A</button><button type="button" class="ts-btn" data-ts="1" aria-pressed="false" data-i18n-aria="door.textSize1">A+</button><button type="button" class="ts-btn" data-ts="2" aria-pressed="false" data-i18n-aria="door.textSize2">A++</button></div>
     <ul class="menu__list">${links.map(([href, key]) => `<li><a href="${href}"${href.startsWith('https:') ? ext : ''}><span data-i18n="${key}"></span>${href.startsWith('https:') ? '<span class="sr" data-i18n="case.newTab"></span>' : ''}</a></li>`).join('')}</ul>
   </dialog>`;
   /* the Studio's wordmark (hub/src/page.html), to the site's root as its name says (« Numidea Labs, le site ») */

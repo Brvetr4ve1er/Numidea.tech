@@ -1457,7 +1457,7 @@ runtimeDeps.length
     'assets/cv_yasser_hamisse_2026.pdf': 378 * kB,   // 343,053 on 2026-10-31
     // the Librairie's shell and kit, its sheet and the radio moved out of hub/app.js (2026-11-21, measured + 10%)
     'hub/lanterne.js': 60 * kB,        // 57,791 on 2026-11-27 (3D atlases, the tree of knowledge); was a byte-exact ceiling
-    'hub/css/lanterne.css': 86 * kB,   // 85,883 on 2026-11-28: the site's doors on the masthead and in the Menu (84,232 before: the game UI polish)
+    'hub/css/lanterne.css': 87 * kB,   // 86,160 on 2026-11-28: the site's doors and the text size in the Menu (84,232 before: the game UI polish)
     // « Le web3, sans fumée » vol. 2, the nine modules (2026-11-22, measured + 10%): 33 districts in 9 acts, each with its lab's
     // markup in its resting state (SPEC 3.13 had guessed 420 kB); its two dictionaries and the labs' French lines, fetched with
     // the labs; the labs' script, loaded when an exercise comes near
@@ -1470,7 +1470,7 @@ runtimeDeps.length
     // hub/lanterne, hub/css and hub/lanterne/i18n budgets above; named here so they cannot grow unseen)
     'hub/lanterne/outils.html': 71 * kB,          // 64,226 on 2026-11-22 (review round 3: the free option boxed first, the terms line per card, the two disclosure states; before: 60 kB at 53,661)
     'hub/css/outils.css': 12 * kB,                // 11,221 on 2026-11-24 (L-06 the one-link other way, L-23 the glyph's floor and Arabic gap)
-    'hub/lanterne/i18n/outils.ar.js': 15 * kB,    // 13,715 on 2026-11-22 (review round 3; before: 14 kB at 12,245)
+    'hub/lanterne/i18n/outils.ar.js': 16 * kB,    // 15,011 on 2026-11-28 (the site's doors and the text size in the Menu); 13,715 on 2026-11-22
     'hub/lanterne/i18n/outils.en.js': 11 * kB,    // 9,840 on 2026-11-22 (review round 3; before: 10 kB at 8,732)
     // « Les enquêtes de nuit » (2026-11-23, measured + 10%): the night stall as a game. Its engine (the rules and the view),
     // its sheet, its page (the French lines the engine writes ride in it) and its two dictionaries; no new image, font or
