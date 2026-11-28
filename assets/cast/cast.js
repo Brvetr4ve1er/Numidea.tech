@@ -83,7 +83,7 @@
   var mk = function (tag, cls, parent) { var n = d.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; };
 
   function build() {
-    var root = el.root = mk('aside', 'cast is-away');
+    var root = el.root = mk('aside', 'cast-dock is-away');
     root.setAttribute('aria-label', 'Yasser · Kūro');
     root.setAttribute('data-nosnippet', '');
     root.setAttribute('dir', html.getAttribute('dir') === 'rtl' ? 'rtl' : 'ltr');
@@ -251,10 +251,13 @@
     clearInterval(typeT); before && before();
     if (kr && kr !== 'none') setTimeout(function () { kreact(kr); }, M(2));
     if (RM) { into.textContent = text; hold(fc || 'base', M(20)); return; }
+    // the whole line is laid out from the start (the untyped rest kept invisible), so the box never grows while typing
     talking = true; into.textContent = '';
+    var shown = d.createTextNode(''), rest = d.createElement('span'); rest.className = 'cast-ghost'; rest.textContent = text;
+    into.appendChild(shown); into.appendChild(rest);
     var chars = Array.from ? Array.from(text) : text.split(''), i = 0, flap = 0, step = lang() === 'ar' ? 34 : 26;
     typeT = setInterval(function () {
-      i += 1; into.textContent = chars.slice(0, i).join('');
+      i += 1; shown.nodeValue = chars.slice(0, i).join(''); rest.textContent = chars.slice(i).join('');
       if (i % 4 === 0) { flap ^= 1; face(flap ? 'talk-a' : 'talk-b'); }
       if (i >= chars.length) { clearInterval(typeT); talking = false; hold(fc || 'base', M(22)); }
     }, step);

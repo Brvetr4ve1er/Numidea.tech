@@ -185,10 +185,12 @@
     emote(l[2]); if (l[3]) setTimeout(function () { kuro(l[3]); }, M(3));
     stop(); el.more.hidden = true;
     if (RM) { el.text.textContent = txt; face(fc); fin(); return; }
-    var n = 0; el.text.textContent = '';
+    // the full line is laid out at once, the untyped rest invisible, so the box never grows under the reader
+    var n = 0, shown = d.createTextNode(''), rest = d.createElement('span'); rest.className = 'cast-ghost'; rest.textContent = txt;
+    el.text.textContent = ''; el.text.appendChild(shown); el.text.appendChild(rest);
     flapT = setInterval(function () { face(cur === 'talk-a' ? 'talk-b' : 'talk-a'); }, M(1.5));
     typeT = setInterval(function () {
-      n += 2; el.text.textContent = txt.slice(0, n);
+      n += 2; shown.nodeValue = txt.slice(0, n); rest.textContent = txt.slice(n);
       if (n >= txt.length) { stop(); face(fc); fin(); }
     }, 28);
     function fin() { if (queue.length) el.more.hidden = false; else next(done); }

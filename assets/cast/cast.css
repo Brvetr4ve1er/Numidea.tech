@@ -1,14 +1,17 @@
 /* Numidea Labs — the dock cast: Yasser and Kūro in the corner of every page (assets/cast/cast.js builds it).
    Numidea palette only; times on the site's 90 BPM grid (beat 667 ms, eighth 83 ms). */
-.cast{--ink:#211E1B;--paper:#F3ECE1;--paper-2:#D8CBB8;--red:#A34135;--e8:83ms;--d3:250ms;--d5:420ms;--out:cubic-bezier(.16,1,.3,1);--snap:cubic-bezier(.34,1.56,.64,1);
-  position:fixed;z-index:60;inset-inline-end:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom) + var(--cast-lift,0px));
-  display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none;font:500 15px/1.35 Geist,system-ui,sans-serif;color:var(--ink);
-  transition:bottom var(--d3) var(--out),transform var(--d5) var(--out),opacity var(--d3) linear}
-.cast *{box-sizing:border-box}
-.cast[hidden]{display:none}
-.cast.is-away{transform:translateY(calc(100% + 40px));opacity:0}
-.cast.is-away .cast-btn,.cast.is-away .cast-kb{pointer-events:none}
-[dir=rtl] .cast{align-items:flex-start;font-family:'IBM Plex Sans Arabic','NL Arabic',system-ui,sans-serif}
+.cast-dock{--ink:#211E1B;--paper:#F3ECE1;--paper-2:#D8CBB8;--red:#A34135;--e8:83ms;--d3:250ms;--d5:420ms;--out:cubic-bezier(.16,1,.3,1);--snap:cubic-bezier(.34,1.56,.64,1);
+  position:fixed;z-index:60;inset-inline-end:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));
+  display:block;transform:translateY(calc(-1 * var(--cast-lift,0px)));pointer-events:none;font:500 15px/1.35 Geist,system-ui,sans-serif;color:var(--ink);
+  transition:transform var(--d5) var(--out),opacity var(--d3) linear}
+.cast-dock *{box-sizing:border-box}
+/* the bubble and the panel sit above the figure out of flow, so the dock's own box never moves (no layout shift) */
+.cast-say,.cast-panel{position:absolute;bottom:calc(100% + 10px);inset-inline-end:0;z-index:1}
+.cast-panel{z-index:2}
+.cast-dock[hidden]{display:none}
+.cast-dock.is-away{transform:translateY(calc(100% + 40px));opacity:0}
+.cast-dock.is-away .cast-btn,.cast-dock.is-away .cast-kb{pointer-events:none}
+[dir=rtl] .cast-dock{align-items:flex-start;font-family:'IBM Plex Sans Arabic','NL Arabic',system-ui,sans-serif}
 
 /* the figure: a tilted paper card with a sticker outline, Kūro on its shoulder */
 .cast-stage{position:relative;width:104px;height:100px;pointer-events:none}
@@ -39,15 +42,16 @@
 .cast-min:focus-visible{outline:3px solid var(--red);outline-offset:-6px}
 
 /* minimized for this visit: only Kūro peeks from the corner */
-.cast.is-min .cast-card,.cast.is-min .cast-tag,.cast.is-min .cast-min,.cast.is-min .cast-say{display:none}
-.cast.is-min .cast-stage{width:64px;height:52px}
-.cast.is-min .cast-kb{top:auto;bottom:0;inset-inline-start:2px}
-.cast.is-min .cast-btn{display:none}
+.cast-dock.is-min .cast-card,.cast-dock.is-min .cast-tag,.cast-dock.is-min .cast-min,.cast-dock.is-min .cast-say{display:none}
+.cast-dock.is-min .cast-stage{width:64px;height:52px}
+.cast-dock.is-min .cast-kb{top:auto;bottom:0;inset-inline-start:2px}
+.cast-dock.is-min .cast-btn{display:none}
 
 /* the speech bubble: an ink box with a red shadow, the game's dialogue box */
-.cast-say{position:relative;max-width:min(300px,calc(100vw - 28px));padding:12px 34px 12px 14px;background:var(--ink);color:var(--paper);border:3px solid var(--paper);box-shadow:6px 6px 0 var(--red);pointer-events:auto;transform-origin:100% 100%}
+.cast-say{max-width:min(300px,calc(100vw - 28px));padding:12px 34px 12px 14px;background:var(--ink);color:var(--paper);border:3px solid var(--paper);box-shadow:6px 6px 0 var(--red);pointer-events:auto;transform-origin:100% 100%}
 [dir=rtl] .cast-say{padding:12px 14px 12px 34px;transform-origin:0 100%}
 .cast-say[hidden]{display:none}
+.cast-ghost{visibility:hidden}
 .cast-say.is-in{animation:castPop var(--d3) var(--out) both}
 @keyframes castPop{0%{transform:scale(.86);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:none}}
 .cast-say::after{content:"";position:absolute;bottom:-14px;inset-inline-end:34px;width:18px;height:14px;background:var(--paper);clip-path:polygon(0 0,100% 0,70% 100%)}
@@ -98,9 +102,9 @@
   .cast-say-t{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
-  .cast,.cast *{animation:none!important;transition-duration:1ms!important}
+  .cast-dock,.cast-dock *{animation:none!important;transition-duration:1ms!important}
 }
-@media print{.cast{display:none}}
+@media print{.cast-dock{display:none}}
 
 /* ---- the home menu's big Yasser as a talking NPC (npc.js, 2026-11-28) ---- */
 .npc-hit{position:absolute;z-index:3;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:40% 40% 12px 12px}
