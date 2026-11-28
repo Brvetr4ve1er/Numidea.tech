@@ -149,7 +149,7 @@
 </head>
 <body>
 
-<a class="skip" href="#main" data-i18n="ui.skip">Skip to content</a>
+<a class="skip" href="?lang=en#main" data-i18n="ui.skip">Skip to content</a>
 <!-- LEGACY THEME (the home page's: see index.html); bakeLang points it at this page's classique/ twin -->
 <nav class="idbar" aria-label="Site theme" data-i18n-aria="identity.nav"><a class="idbar-a" href="../../classique/en/tarifs/?identity=classique" aria-label="LEGACY THEME: see the site in its former theme, clean and professional" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></nav>
 <div class="progress" aria-hidden="true"></div>
@@ -159,17 +159,17 @@
 <header class="navbar">
   <div class="nav-inner">
     <div class="bar">
-      <a class="logo" href="../" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
+      <a class="logo" href="../?lang=en" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
       <!-- phones fold the links into the menu; this names the section you are in -->
       <span class="crumb" id="crumb" aria-hidden="true"><i>/</i><b id="crumbNow"></b></span>
       <nav class="nav-links" aria-label="Main navigation" data-i18n-aria="ui.navPrimary">
-        <a href="../#work" data-i18n="nav.work">Work</a>
-        <a href="../#services" data-i18n="nav.services">Services</a>
-        <a href="../#apercu" data-i18n="nav.about">Free Preview</a>
+        <a href="?lang=en#work" data-i18n="nav.work">Work</a>
+        <a href="?lang=en#services" data-i18n="nav.services">Services</a>
+        <a href="?lang=en#apercu" data-i18n="nav.about">Free Preview</a>
         <a href="../tarifs/" data-i18n="nav.pricing" aria-current="page">Pricing</a>
-        <a href="../#founder" data-i18n="nav.team">Founder</a>
-        <a href="../#faq" data-i18n="nav.faq">FAQ</a>
-        <a href="../#contact" data-i18n="nav.contact">Contact</a>
+        <a href="?lang=en#founder" data-i18n="nav.team">Founder</a>
+        <a href="?lang=en#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="?lang=en#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="nav-right">
         <div class="theme-switch js-only">
@@ -194,7 +194,7 @@
              the script ran, and hiding it moved the whole bar (a layout
              shift of 0.01 at 1280). js-only, since a bar this full needs
              the script's measure. -->
-        <a class="nav-cta js-only" href="../#contact" data-apercu data-i18n="mbar.cta" hidden>Free Preview</a>
+        <a class="nav-cta js-only" href="?lang=en#contact" data-apercu data-i18n="mbar.cta" hidden>Free Preview</a>
         <!-- the menu's open and close marks are drawn (24-grid, stroke 1.5),
              not typed: the system's ☰ and × came in whatever face the
              platform had for them, at a different weight on every phone -->
@@ -227,18 +227,18 @@
     <button type="button" class="close" aria-label="Close" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <nav aria-label="Sections" data-i18n-aria="ui.sections">
-  <a href="../#work" data-i18n="nav.work">Work</a>
-  <a href="../#services" data-i18n="nav.services">Services</a>
-  <a href="../#apercu" data-i18n="nav.about">Free Preview</a>
-  <a href="../#pricing" data-i18n="nav.pricing">Pricing</a>
-  <a href="../#founder" data-i18n="nav.team">Founder</a>
-  <a href="../#faq" data-i18n="nav.faq">FAQ</a>
-  <a href="../#contact" data-i18n="nav.contact">Contact</a>
+  <a href="?lang=en#work" data-i18n="nav.work">Work</a>
+  <a href="?lang=en#services" data-i18n="nav.services">Services</a>
+  <a href="?lang=en#apercu" data-i18n="nav.about">Free Preview</a>
+  <a href="../?lang=en#pricing" data-i18n="nav.pricing">Pricing</a>
+  <a href="?lang=en#founder" data-i18n="nav.team">Founder</a>
+  <a href="?lang=en#faq" data-i18n="nav.faq">FAQ</a>
+  <a href="?lang=en#contact" data-i18n="nav.contact">Contact</a>
   <!-- the other two parts of the site, under a rule (journey-01): the home had no way to them but the footer's Studio link -->
   <span class="menu-sep" aria-hidden="true"></span>
-  <a class="menu-far" href="../../hub/lanterne/?lang=en" data-i18n="nav.librairie">The Lantern</a>
-  <a class="menu-far" href="../../hub/monde.html?lang=en" data-i18n="nav.monde">The world</a>
-  <a class="menu-far" href="../../hub/?lang=en" data-i18n="menu.atelier.label">Workshop</a>
+  <a class="menu-far" href="../hub/lanterne/" data-i18n="nav.librairie">The Lantern</a>
+  <a class="menu-far" href="../hub/monde.html" data-i18n="nav.monde">The world</a>
+  <a class="menu-far" href="../hub/" data-i18n="menu.atelier.label">Workshop</a>
   <a class="menu-far" href="../../hub/bible/" data-i18n="menu.bible.label">The Bible</a>
   </nav>
   <img class="menu-kuro" src="../../assets/kit/art/kuro/react/loaf.webp" alt="" width="240" height="240" loading="lazy">
@@ -247,7 +247,7 @@
        opened the menu to act with nothing to press. The same two links as
        the phone bar (.m-contact), which is hidden while the menu is open. -->
   <div class="menu-acts">
-    <a class="btn btn-primary" href="../#contact" data-apercu data-i18n="mbar.cta">Free Preview</a>
+    <a class="btn btn-primary" href="?lang=en#contact" data-apercu data-i18n="mbar.cta">Free Preview</a>
     <a class="btn wa-link btn-teal" href="https://wa.me/213672412578?text=Hello%20Numidea%20Labs%20%E2%80%94%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">
       <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
       <span data-i18n="footer.wa">WhatsApp</span>
@@ -268,15 +268,15 @@
       <h1 class="sec font-swap-display" id="pricing-h" data-i18n="tarifs.h1">The price of a website <em>in Algeria, in 2026.</em></h1>
       <div class="t-receipt">
       <ul class="t-ans">
-        <li><a href="#pricing-tiers"><span class="t-ans-n" data-i18n="price.t1name">Essential</span> <span class="t-range" data-tier="vitrine"><b>90,000⁠–⁠160,000</b> <span class="cur" data-i18n="price.cur">DZD</span></span> <span class="t-time" data-i18n="price.t1time">2 to 4 weeks</span></a></li>
-        <li><a href="#pricing-tiers"><span class="t-ans-n" data-i18n="price.t2name">Studio</span> <span class="t-range" data-tier="surmesure"><b>180,000⁠–⁠420,000</b> <span class="cur" data-i18n="price.cur">DZD</span></span> <span class="t-time" data-i18n="price.t2time">3 to 7 weeks</span></a></li>
-        <li><a href="#pricing-tiers"><span class="t-ans-n" data-i18n="price.t3name">Engine</span> <span class="t-range" data-tier="app"><b>450,000⁠–⁠1,200,000</b> <span class="cur" data-i18n="price.cur">DZD</span></span> <span class="t-time" data-i18n="price.t3time">8 to 16 weeks</span></a></li>
+        <li><a href="?lang=en#pricing-tiers"><span class="t-ans-n" data-i18n="price.t1name">Essential</span> <span class="t-range" data-tier="vitrine"><b>90,000⁠–⁠160,000</b> <span class="cur" data-i18n="price.cur">DZD</span></span> <span class="t-time" data-i18n="price.t1time">2 to 4 weeks</span></a></li>
+        <li><a href="?lang=en#pricing-tiers"><span class="t-ans-n" data-i18n="price.t2name">Studio</span> <span class="t-range" data-tier="surmesure"><b>180,000⁠–⁠420,000</b> <span class="cur" data-i18n="price.cur">DZD</span></span> <span class="t-time" data-i18n="price.t2time">3 to 7 weeks</span></a></li>
+        <li><a href="?lang=en#pricing-tiers"><span class="t-ans-n" data-i18n="price.t3name">Engine</span> <span class="t-range" data-tier="app"><b>450,000⁠–⁠1,200,000</b> <span class="cur" data-i18n="price.cur">DZD</span></span> <span class="t-time" data-i18n="price.t3time">8 to 16 weeks</span></a></li>
       </ul>
       <span class="t-seal" aria-hidden="true" data-i18n="tarifs.seal">Published price</span>
       </div>
       <p class="sec-lead" data-i18n="tarifs.lead">Our three packages and maintenance, in dinars, euros or dollars; the estimator for what the packages do not price; then typical rates in Algeria, France and the United States, sources included.</p>
       <p class="tarifs-next tarifs-top">
-        <a class="btn btn-primary" href="../#contact" data-apercu data-i18n="prev.cta">Request my free Preview <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="../?lang=en#contact" data-apercu data-i18n="prev.cta">Request my free Preview <span aria-hidden="true">→</span></a>
         <a class="btn btn-teal wa-link" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=Hello%20Numidea%20Labs%2C%20I%20would%20like%20a%20free%20Preview%20of%20my%20new%20website.%0ACompany%3A%20%0ABusiness%20and%20city%3A%20%0ACurrent%20site%20(if%20any)%3A%20" target="_blank" rel="noopener">
                 <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
                 <span data-i18n="prev.wa">Chat on WhatsApp</span>
@@ -287,11 +287,11 @@
          an h2 below; kept under the navbar while the page scrolls, except on
          a phone or a short screen (tarifs/style.css) -->
     <nav class="t-jump" aria-label="Pricing">
-      <a href="#pricing-tiers" data-i18n="tarifs.jTiers">Packages</a>
-      <a href="#est-h" data-i18n="tarifs.jEst">Estimator</a>
-      <a href="#market" data-i18n="tarifs.jMk">Markets</a>
-      <a href="#models" data-i18n="tarifs.jMd">Models</a>
-      <a href="#faq-t" data-i18n="tarifs.jFaq">FAQ</a>
+      <a href="?lang=en#pricing-tiers" data-i18n="tarifs.jTiers">Packages</a>
+      <a href="?lang=en#est-h" data-i18n="tarifs.jEst">Estimator</a>
+      <a href="?lang=en#market" data-i18n="tarifs.jMk">Markets</a>
+      <a href="?lang=en#models" data-i18n="tarifs.jMd">Models</a>
+      <a href="?lang=en#faq-t" data-i18n="tarifs.jFaq">FAQ</a>
     </nav>
 
     <!-- Numidea's own prices, in dinars: the home page's tiers and estimator,
@@ -342,7 +342,7 @@
               <li data-i18n="price.t1e">1 month of support included</li>
             </ul>
           </details>
-          <p class="actions-row"><a class="btn btn-teal" href="../#contact" data-apercu="vitrine" data-i18n="prev.cta">Request my free Preview <span aria-hidden="true">→</span></a></p>
+          <p class="actions-row"><a class="btn btn-teal" href="?lang=en#contact" data-apercu="vitrine" data-i18n="prev.cta">Request my free Preview <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
 
@@ -365,7 +365,7 @@
               <li data-i18n="price.t2f">3 months of support included</li>
             </ul>
           </details>
-          <p class="actions-row"><a class="btn btn-primary" href="../#contact" data-apercu="surmesure" data-i18n="prev.cta">Request my free Preview <span aria-hidden="true">→</span></a></p>
+          <p class="actions-row"><a class="btn btn-primary" href="?lang=en#contact" data-apercu="surmesure" data-i18n="prev.cta">Request my free Preview <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
 
@@ -386,7 +386,7 @@
               <li data-i18n="price.t3e">6 months of support included</li>
             </ul>
           </details>
-          <p class="actions-row"><a class="btn btn-teal" href="../#contact" data-apercu="app" data-i18n="prev.cta">Request my free Preview <span aria-hidden="true">→</span></a></p>
+          <p class="actions-row"><a class="btn btn-teal" href="?lang=en#contact" data-apercu="app" data-i18n="prev.cta">Request my free Preview <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
     </div>
@@ -482,7 +482,7 @@
             </div>
             <ul class="eo-sum" id="est-summary"></ul>
             <p class="eo-fine" data-i18n="price.estFine">An indicative range, not a quote. The firm price follows once we have scoped it together — and it does not move after that.</p>
-            <a class="btn btn-primary" id="est-cta" href="../#contact" data-i18n="price.estCta">Request my firm price <span aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" id="est-cta" href="?lang=en#contact" data-i18n="price.estCta">Request my firm price <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -574,7 +574,7 @@
       <span class="t-pl" aria-hidden="true"></span>
       <h2 class="sec font-swap-display" id="md-h" data-i18n="md.h">How a project is priced</h2>
       <!-- the Studio's price console, framed at the head of the models (W06b): one link to it -->
-      <a class="t-console" href="../../hub/?lang=en#pricing"><span class="t-console__art"><img src="../../hub/img/studio/douro-kuro.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="t-console__cap" data-i18n="tarifs.console">DOURO·8 · The Studio’s console</span></a>
+      <a class="t-console" href="../hub/#pricing"><span class="t-console__art"><img src="../../hub/img/studio/douro-kuro.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="t-console__cap" data-i18n="tarifs.console">DOURO·8 · The Studio’s console</span></a>
       <p class="sec-lead" data-i18n="md.p">There are four ways to bill a project. Each one is the norm somewhere.</p>
       <div class="md-grid">
         <article class="md-card md-ours">
@@ -643,7 +643,7 @@
 
     <!-- the way on: the Aperçu and WhatsApp, as the home's offer band has them -->
     <p class="tarifs-next">
-      <a class="btn btn-primary" href="../#contact" data-apercu data-i18n="prev.cta">Request my free Preview <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary" href="../?lang=en#contact" data-apercu data-i18n="prev.cta">Request my free Preview <span aria-hidden="true">→</span></a>
       <a class="btn btn-teal wa-link" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=Hello%20Numidea%20Labs%2C%20I%20would%20like%20a%20free%20Preview%20of%20my%20new%20website.%0ACompany%3A%20%0ABusiness%20and%20city%3A%20%0ACurrent%20site%20(if%20any)%3A%20" target="_blank" rel="noopener">
               <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
               <span data-i18n="prev.wa">Chat on WhatsApp</span>
@@ -663,18 +663,18 @@
 <!-- ================= FOOTER (the home page's) ================= -->
 <footer class="footer wrap">
   <div class="footer-top">
-    <a class="logo" href="../" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
+    <a class="logo" href="../?lang=en" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
     <nav aria-label="Footer" data-i18n-aria="footer.navAria">
-      <a href="../#work" data-i18n="nav.work">Work</a>
-      <a href="../#services" data-i18n="nav.services">Services</a>
-      <a href="../#apercu" data-i18n="nav.about">Free Preview</a>
+      <a href="?lang=en#work" data-i18n="nav.work">Work</a>
+      <a href="?lang=en#services" data-i18n="nav.services">Services</a>
+      <a href="?lang=en#apercu" data-i18n="nav.about">Free Preview</a>
       <a href="../tarifs/" data-i18n="nav.pricing" aria-current="page">Pricing</a>
-      <a href="../#founder" data-i18n="nav.team">Founder</a>
-      <a href="../#faq" data-i18n="nav.faq">FAQ</a>
-      <a href="../#contact" data-i18n="nav.contact">Contact</a>
-      <a href="../../hub/?lang=en" data-i18n="footer.studio">The Studio</a>
-      <a href="../../hub/lanterne/?lang=en" data-i18n="nav.librairie">The Lantern</a>
-      <a href="../../hub/monde.html?lang=en" data-i18n="nav.monde">The world</a>
+      <a href="?lang=en#founder" data-i18n="nav.team">Founder</a>
+      <a href="?lang=en#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="?lang=en#contact" data-i18n="nav.contact">Contact</a>
+      <a href="../hub/" data-i18n="footer.studio">The Studio</a>
+      <a href="../hub/lanterne/" data-i18n="nav.librairie">The Lantern</a>
+      <a href="../hub/monde.html" data-i18n="nav.monde">The world</a>
       <a href="../../workspacehq/" data-i18n="footer.whq">WorkspaceHQ, our tool</a>
     </nav>
     <!-- how to reach the studio, as #contact gives it (home-19): the number, the address, the town -->
@@ -696,7 +696,7 @@
 <!-- phones: the two ways to start, kept in reach past the first screen (the
      home page's bar; both lead to the home page's #contact and WhatsApp) -->
 <nav class="m-contact" aria-label="Quick contact" data-i18n-aria="mbar.aria">
-  <a class="btn btn-primary m-main" href="../#contact" data-apercu data-i18n="mbar.cta">Free Preview</a>
+  <a class="btn btn-primary m-main" href="?lang=en#contact" data-apercu data-i18n="mbar.cta">Free Preview</a>
   <a class="btn wa-link btn-teal" href="https://wa.me/213672412578?text=Hello%20Numidea%20Labs%20%E2%80%94%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">
     <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
     <span data-i18n="footer.wa">WhatsApp</span>
@@ -706,7 +706,7 @@
        #est-cta): the estimate is in view whichever option the thumb is on,
        and nothing else is stuck to the top of the screen -->
   <p class="m-price" aria-hidden="true"><b class="mp-n"></b><span class="mp-w"></span></p>
-  <a class="btn btn-primary m-estgo" href="../#contact" data-i18n="price.estCtaShort" tabindex="-1">Firm price <span aria-hidden="true">→</span></a>
+  <a class="btn btn-primary m-estgo" href="?lang=en#contact" data-i18n="price.estCtaShort" tabindex="-1">Firm price <span aria-hidden="true">→</span></a>
 </nav>
 
 <!-- this page's dictionary (one language), then the script that reads it;

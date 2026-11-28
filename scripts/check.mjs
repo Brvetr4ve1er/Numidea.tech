@@ -99,7 +99,7 @@ import { runInNewContext } from 'node:vm';
 import { join, dirname, normalize, basename, extname, posix } from 'node:path';
 import { ROOT, PAGES, EXTRA_PAGES, LEGACY_PAGES, DEPLOY, isDeploySkipped, NOT_DEPLOYED, BASE, PAGES_BASE, LANGS, LEGAL_PUBLISHED, LANTERNE_PAGES } from './site.mjs';
 import { SCENE_HTML } from './build-scene.mjs';
-import { renderSitemap, STATIC_LANG, TARIFS_LANG, NOINDEX_PAGES } from './build-sitemap.mjs';
+import { renderSitemap, STATIC_LANG, TARIFS_LANG, HUB_LANG, NOINDEX_PAGES } from './build-sitemap.mjs';
 import { renderTarifs } from './build-tarifs.mjs';
 import { applyVoices } from './build-voices.mjs';
 import { renderLegal, markerRegions } from './build-legal.mjs';
@@ -433,7 +433,10 @@ problems.length ? problems.forEach(bad) : ok(`deploy set covers every page and l
 // fold the versions together. A page that is one language (its head script
 // reads no ?lang=: en/, ar/, written static by build-lang.mjs, hub/,
 // workspacehq/) carries a static one naming itself, read without scripts.
-// 404.html has none.
+// The Studio's pages and the Librairie's are one language each since
+// 2026-11-28 (hub/…, en/hub/…, ar/hub/…, HUB_LANG): their head script reads
+// ?lang= only to send an old address to its page, so they are held as
+// one-language pages. 404.html has none.
 const canonErr = [];
 let canonStatic = 0, canonScripted = 0;
 for (const f of [...PAGES, ...LEGACY_PAGES]) {
@@ -442,7 +445,7 @@ for (const f of [...PAGES, ...LEGACY_PAGES]) {
   const scripted = /\.rel\s*=\s*(['"])canonical\1|setAttribute\(\s*(['"])rel\2\s*,\s*(['"])canonical\3/.test(inline) ? 1 : 0;
   const links = src.replace(/<script\b[\s\S]*?<\/script>/gi, '').match(/<link\b[^>]*\brel\s*=\s*["']?[^"'>]*\bcanonical\b[^>]*>/gi) || [];
   // the old manual (hub/manuel.html) is a noindex stub that forwards to the Librairie since 2026-11-21: like 404.html, it names none
-  const want = f === '404.html' || f === 'hub/manuel.html' ? 0 : 1, self = BASE + (dirname(f) === '.' ? '' : dirname(f) + '/');
+  const want = f === '404.html' || f === 'hub/manuel.html' ? 0 : 1, self = BASE + (HUB_LANG[f] ? f.replace(/(^|\/)index\.html$/, '$1') : dirname(f) === '.' ? '' : dirname(f) + '/');
   // a legacy theme page (classique/) names its main page, the one search should keep (it is noindex)
   const own = LEGACY_PAGES.includes(f) ? self.replace(BASE + 'classique/', BASE) : self;
   // a page with language versions (hreflang alternates) whose head script
@@ -450,7 +453,7 @@ for (const f of [...PAGES, ...LEGACY_PAGES]) {
   // static canonical alone would name the French page on every ?lang= view.
   // One that reads no ?lang= is one language: it needs the static one.
   const multi = /<link\b[^>]*\bhreflang\s*=/i.test(src);
-  const readsLang = /get\((['"])lang\1\)|[?&]lang=/.test(inline);
+  const readsLang = !HUB_LANG[f] && /get\((['"])lang\1\)|[?&]lang=/.test(inline);
   if (multi && readsLang && !scripted) canonErr.push(`${f} has language versions and reads ?lang=, but its head script sets no canonical`);
   if (multi && !readsLang && !links.length) canonErr.push(`${f} has language versions and reads no ?lang= (it is one language): it needs a static canonical naming itself`);
   if (multi && readsLang && links.length) canonErr.push(`${f} has language versions, reads ?lang= and has a static canonical (remove the <link>)`);
@@ -1497,7 +1500,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 80 * MB; // a declared cap, not a measurement; raised by the owner 2026-11-28 from 74 MB (74.09 MB published). A merge never raises it; the owner does, on purpose
+  const TOTAL = 85 * MB; // a declared cap, not a measurement; raised by the owner 2026-11-28 to 85 MB for the English and Arabic Studio and Librairie pages. A merge never raises it; the owner does, on purpose
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
@@ -1568,7 +1571,7 @@ runtimeDeps.length
     [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
     [/^(classique\/)?(en\/|ar\/)?tarifs\//, 210 * kB, 'price guide'],          // 187 kB (ar)
     [/^404\.html$/, 120 * kB, '404'],                              // 105 kB
-    [/^hub\/(index|monde|fabrique)\.html$|^hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 341 kB (web3-modules)
+    [/^((en|ar)\/)?hub\/(index|monde|fabrique)\.html$|^((en|ar)\/)?hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 354 kB (ar web3-modules)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];
   const cache = new Map();

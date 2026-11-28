@@ -55,7 +55,7 @@
  * no dates, so two runs leave no diff.
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync } from 'node:fs';
-import { join, dirname, relative } from 'node:path';
+import { join, dirname, relative, posix } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BASE } from './site.mjs';
 import { withCsp, cspKind } from './lib/csp.mjs';
@@ -321,9 +321,9 @@ const headFor = (file, ui, crumb) => {
   h = swap(h, '{{caseCss}}\n', '', 1, 'the cases\' sheets');
   h = swap(h, '"ui.title"', `"${ui}.title"`, 3, 'the title key');
   h = swap(h, '"ui.desc"', `"${ui}.desc"`, 3, 'the description key');
-  const at = /\{\{base\}\}hub\/(?=["'?])/g, n = (h.match(at) || []).length;
-  if (n !== 7) fail(`the head of ${file}: the Studio's address found ${n} times in page.html's head, 7 expected (og:url, four hreflang, the canonical script, the breadcrumb)`);
-  h = h.replace(at, `{{base}}hub/${file}`);
+  const at = /\{\{base\}\}((?:en|ar)\/)?hub\/(?=["'?])/g, n = (h.match(at) || []).length;
+  if (n !== 7) fail(`the head of ${file}: the Studio's address found ${n} times in page.html's head, 7 expected (og:url, the canonical, four hreflang, the breadcrumb)`);
+  h = h.replace(at, (all, l) => `{{base}}${l || ''}hub/${file}`);
   return swap(h, `{"@type":"ListItem","position":2,"name":"Studio","item":"{{base}}hub/${file}"}]}`,
     `{"@type":"ListItem","position":2,"name":"Studio","item":"{{base}}hub/"},{"@type":"ListItem","position":3,"name":"${crumb}","item":"{{base}}hub/${file}"}]}`, 1, 'the breadcrumb');
 };
@@ -412,12 +412,15 @@ const holes = {
 };
 const used = new Set(), PAGE_KEYS = {};
 // holes, then the dictionary's French: the same steps for the Studio and for the manual
-function fill(html, name) {
+function fill(html, name, lang = 'fr') {
   html = html.replace(/\{\{([a-zA-Z][a-zA-Z0-9.]*)\}\}/g, (all, k) => { if (k === 'fr' && name === 'manuel.html') k = 'frManual'; if (holes[k] == null) { fail(`${name}: unknown hole {{${k}}}`); return all; } return holes[k]; });
   // a template line that is all hole (caseCss with no case css yet) leaves no blank line
   html = html.replace(/\n\n(?=<script type="application\/ld\+json">)/, '\n');
   const mine = new Set();
-  const fr = (k, where) => { used.add(k); mine.add(k); if (DICT.fr[k] == null) { fail(`${name}, ${where}: no key ${k}`); return ''; } return DICT.fr[k]; };
+  const fr = (k, where) => {
+    if (lang !== 'fr') { mine.add(k); return DICT[lang][k] ?? DICT.fr[k] ?? ''; }   // the English and Arabic pages: their own words (check.mjs holds the dictionaries to the same keys)
+    used.add(k); mine.add(k); if (DICT.fr[k] == null) { fail(`${name}, ${where}: no key ${k}`); return ''; } return DICT.fr[k];
+  };
   // text and markup: the element is written empty, the build fills it
   html = html.replace(/<([a-z][a-z0-9]*)\b([^>]*?\sdata-i18n(-html)?="([^"]+)"[^>]*)><\/\1>/g,
     (all, tag, attrs, isHtml, k) => `<${tag}${attrs}>${isHtml ? fr(k, `<${tag} data-i18n-html>`) : esc(fr(k, `<${tag} data-i18n>`))}</${tag}>`);
@@ -428,14 +431,56 @@ function fill(html, name) {
   for (const [a, to] of [['alt', 'alt'], ['aria', 'aria-label'], ['title', 'title'], ['ph', 'placeholder']])
     html = html.replace(new RegExp(`(\\sdata-i18n-${a}="([^"]+)")`, 'g'), (all, whole, k) => `${whole} ${to}="${attr(fr(k, `data-i18n-${a}`))}"`);
   for (const m of html.matchAll(/\sdata-i18n(?:-html)?="([^"]+)"/g)) if (!mine.has(m[1])) fail(`${name}: an element with data-i18n="${m[1]}" is not empty in the template (the build fills it)`);
-  PAGE_KEYS[name] = mine;
+  if (lang === 'fr') PAGE_KEYS[name] = mine;
   return html;
 }
+/* one page per language (2026-11-28): the Studio, the world, la fabrique and every page of the Librairie are written again
+   under en/ and ar/ (en/hub/, ar/hub/lanterne/…) with the text baked in that language, so a search engine or an answer
+   engine that runs no script reads each language at its own address. The templates are kept before the French fill. */
+const PRE = [['hub/index.html', 'page.html', html], ['hub/monde.html', 'monde.html', monde], ['hub/fabrique.html', 'fabrique.html', fab], ...LPAGES.map((o) => [o.file, o.name, o.html])];
 html = fill(html, 'page.html');
 manual = fill(manual, 'manuel.html');
 monde = fill(monde, 'monde.html');
 fab = fill(fab, 'fabrique.html');
 for (const o of LPAGES) o.html = fill(o.html, o.name);
+const L10N = ['en', 'ar'];
+const LOCALIZED = new Set(['index.html', 'tarifs/index.html', ...PRE.map(([f]) => f)]);   // the pages that exist in the three languages
+const urlOf = (lang, f) => (lang === 'fr' ? '' : lang + '/') + f.replace(/(^|\/)index\.html$/, '$1');
+const relTo = (fromDir, to) => { const r = posix.relative(fromDir, to.replace(/\/$/, '') || '.'); return to.endsWith('/') || to === '' ? (r ? r + '/' : './') : r; };
+/* a page's links, written for its language: a language link (?lang=xx) goes to that language's page; on an English or
+   Arabic page, a link to another page that exists in the three languages stays relative (it lands on the same
+   language's), and any other address (art, sheets, scripts, the pages kept in French) is re-pointed at the French tree */
+function relink(h, frFile, lang) {
+  const frDir = posix.dirname(frFile), myDir = lang === 'fr' ? frDir : posix.join(lang, frDir);
+  const one = (u) => {
+    const lq = /^\?lang=(fr|en|ar)(#.*)?$/.exec(u);
+    if (lq) return relTo(myDir, urlOf(lq[1], frFile)) + (lq[2] || '');
+    if (lang === 'fr' || !u || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\/|\?|\{\{)/i.test(u)) return u;
+    const m = /^([^?#]*)(.*)$/.exec(u), dirish = /(^|\/)(\.\.?)?$/.test(m[1]);
+    const to = posix.normalize(posix.join(frDir, m[1]));
+    const page = dirish ? posix.join(to, 'index.html') : to;
+    if (LOCALIZED.has(page.replace(/^\.\//, ''))) return u;
+    return relTo(myDir, dirish ? (to === '.' ? '' : to + '/') : to) + m[2];
+  };
+  h = h.replace(/(\s(?:href|src|poster|data-href|data-src|data-zoom|data-lt-zoom|data-full|data-anim)=")([^"]*)"/g, (all, a, u) => `${a}${one(u)}"`);
+  return h.replace(/(\ssrcset=")([^"]*)"/g, (all, a, v) => `${a}${v.split(',').map((c) => c.replace(/^(\s*)(\S+)/, (x, sp, u) => sp + one(u))).join(',')}"`);
+}
+function localize(h, frFile, lang) {
+  const at = (l) => BASE + urlOf(l, frFile);
+  const once = (from, to, what) => { const n = h.split(from).length - 1; if (n !== 1) fail(`${lang}/${frFile}: ${what} found ${n} times, 1 expected`); h = h.split(from).join(to); };
+  once('<html lang="fr" dir="ltr"', `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}" data-l10n="${lang}"`, 'the html tag');
+  once(`<meta property="og:url" content="${at('fr')}">`, `<meta property="og:url" content="${at(lang)}">`, 'og:url');
+  once(`<link rel="canonical" href="${at('fr')}">`, `<link rel="canonical" href="${at(lang)}">`, 'the canonical');
+  once('<meta property="og:locale" content="fr_FR">', `<meta property="og:locale" content="${lang === 'ar' ? 'ar_DZ' : 'en_US'}">`, 'og:locale');
+  // the breadcrumb walks the same language's pages
+  h = h.replace(/("item":")([^"]+)"/g, (all, a, u) => { const f = u.startsWith(BASE) && u.slice(BASE.length); if (f === false) return all; const page = f === '' || f.endsWith('/') ? f + 'index.html' : f; return LOCALIZED.has(page) ? `${a}${BASE}${urlOf(lang, page)}"` : all; });
+  // the Arabic faces the head script preloads, named in script: re-pointed as the markup's are
+  h = h.replace(/'((?:\.\.\/)*(?:fonts|assets)\/[^'"]+\.woff2)'/g, (all, u) => `'${relTo(posix.join(lang, posix.dirname(frFile)), posix.normalize(posix.join(posix.dirname(frFile), u)))}'`);
+  return relink(h, frFile, lang);
+}
+for (const [f] of PRE) for (const l of L10N) GENERATED.add(`../${l}/${f}`);   // relative to hub/, as gen() reads them
+const LPRE = PRE.flatMap(([f, name, tpl]) => L10N.map((lang) => [`${lang}/${f}`, localize(fill(tpl, name, lang), f, lang)]));
+for (const o of LPAGES) o.html = relink(o.html, o.file, 'fr');
 // (la carte's WhatsApp lines are named by data-carte-wa, which hub/app.js 14b reads)
 for (const k of Object.keys(DICT.fr)) if (!used.has(k) && !RUNTIME.test(k) && !/^cases\./.test(k) && !W3X_LATER.test(k) && !/^carte\.(items\.[a-z]+|blanche|form\.[a-z]+)\.wa$/.test(k))
   notes.push(`key ${k} is in the dictionaries but no markup names it (app.js may)`);
@@ -581,6 +626,7 @@ const manualPage = withCsp(withGtag(tidy(manual)), cspKind('hub/manuel.html'));
 const mondePage = withCsp(withGtag(tidy(monde)), cspKind('hub/monde.html'));
 const fabPage = withCsp(withGtag(tidy(fab)), cspKind('hub/fabrique.html'));
 const lantPages = LPAGES.map((o) => [o.file, withCsp(withGtag(tidy(o.html)), cspKind(o.file))]);
+const l10nPages = LPRE.map(([f, h]) => [f, withCsp(withGtag(tidy(h)), cspKind(f))]);
 /* each page of the Librairie gets its own English and Arabic dictionary (hub/lanterne/i18n/<page>.<lang>.js): the keys its
    markup names and the ones its scripts write (scripts/lib/lanterne.mjs), so an English reader of one atlas does not
    load the Studio's whole dictionary; French is baked, and its runtime lines ride in the page's #hub-fr block */
@@ -595,7 +641,7 @@ const lantDicts = LPAGES.flatMap((o) => {
    and the visible text and the text attributes of every built page (scripts and styles left out), where all three count. */
 const BADV = /\bundefined\b|\bNaN\b/;
 for (const l of LANGS) for (const [k, v] of Object.entries(DICT[l])) if (typeof v === 'string' && BADV.test(v)) fail(`${l} ${k}: « ${v.slice(0, 80)} » reads « ${v.match(BADV)[0]} »`);
-for (const [f, s] of [...lantPages, ['hub/manuel.html', manualPage]]) {
+for (const [f, s] of [...lantPages, ...l10nPages.filter(([f]) => /\/hub\/lanterne\//.test(f)), ['hub/manuel.html', manualPage]]) {
   const body = s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '').replace(/<!--[\s\S]*?-->/g, '');
   const texts = [...body.matchAll(/>([^<]+)</g)].map((m) => m[1]).concat([...body.matchAll(/\s(?:alt|title|aria-label|placeholder|content|value)="([^"]*)"/g)].map((m) => m[1]));
   for (const t of texts) { const m = t.match(/\bundefined\b|\bNaN\b|\{[A-Za-z_][\w.]*\}/); if (m) fail(`${f}: a built string reads « ${m[0]} »: « ${t.trim().slice(0, 80)} »`); }
@@ -617,10 +663,10 @@ for (const n of notes) console.log(`  · ${n}`);
 // its own dictionaries), stay out of the Studio's: hub/i18n.js keeps all of them for the gates)
 const STUDIO_OUT = /^(lant\.(?!ui\.game\.(r\.\d+|badge)$)|web3c\.(mods|x|chap|carnet)\.)/;   // the rank's name and badge stay: hub/app.js shows the game's rank on the Studio pages (2026-11-27)
 const perLang = LANGS.map((l) => [`hub/i18n.${l}.js`, `/* GENERATED by scripts/build-hub.mjs: the Studio's ${l} dictionary alone (hub/i18n.js holds the three). */\nwindow.HUB_I18N = window.HUB_I18N || {};\nwindow.HUB_I18N.${l} = ${JSON.stringify(sorted(Object.fromEntries(Object.entries(DICT[l]).filter(([k]) => !STUDIO_OUT.test(k)))))};\n`]);
-const OUT = [['hub/index.html', page], ['hub/manuel.html', manualPage], ['hub/monde.html', mondePage], ['hub/fabrique.html', fabPage], ['hub/i18n.js', i18n], ...perLang, ...FONT_FILES, ...lantPages, ...lantDicts, ...(LANT ? LANT.files : [])];
+const OUT = [['hub/index.html', page], ['hub/manuel.html', manualPage], ['hub/monde.html', mondePage], ['hub/fabrique.html', fabPage], ['hub/i18n.js', i18n], ...perLang, ...FONT_FILES, ...lantPages, ...lantDicts, ...l10nPages, ...(LANT ? LANT.files : [])];
 if (process.argv.includes('--check')) {
   const stale = OUT.filter(([f, s]) => !existsSync(join(ROOT, f)) || readFileSync(join(ROOT, f), 'utf8') !== s).map(([f]) => f);
-  console.log(stale.length ? `✗ ${stale.join(', ')} differ from hub/src (run: node scripts/build-hub.mjs)` : `✓ hub/index.html, hub/manuel.html (the stub), hub/monde.html, hub/fabrique.html, the Librairie (${lantPages.length} pages and their dictionaries) and hub/i18n.js match hub/src`);
+  console.log(stale.length ? `✗ ${stale.join(', ')} differ from hub/src (run: node scripts/build-hub.mjs)` : `✓ hub/index.html, hub/manuel.html (the stub), hub/monde.html, hub/fabrique.html, the Librairie (${lantPages.length} pages and their dictionaries), their ${l10nPages.length} English and Arabic pages and hub/i18n.js match hub/src`);
   process.exit(stale.length ? 1 : 0);
 }
 mkdirSync(join(HUB, 'lanterne', 'i18n'), { recursive: true });

@@ -30,6 +30,36 @@
       ],
       "destination": "https://www.numedialab.dev/$1",
       "permanent": true
+    },
+    {
+      "source": "/hub/:path*",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/hub/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/hub/:path*",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ar"
+        }
+      ],
+      "destination": "/ar/hub/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:lang(en|ar)/:path*",
+      "destination": "/:path*"
     }
   ],
   "headers": [
@@ -107,7 +137,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-2NT6SUetwP7Hz5nsO3uTsHjKcSpnIvEiWWGvKC9apBQ=' 'sha256-4IsLw6NbVeKll9UKd23GCuPaTjLdvFsJUAoR2EcRWUs=' 'sha256-4NjkSoQZrglW8PSxBUSfjCK3XDDMnGT45up3WnX3+lM=' 'sha256-5kNefi3pObYvlkOlEbVgtoP4noIaky0IJLOmv6sV0hI=' 'sha256-6HkJyK9+5R2fOh/cJ9sUF2wNTkEzPj9tc/TgSDNuovM=' 'sha256-89jTOQGJqVwOMv0xpMbCe6hf95nyx3kxzg5la4KhpW0=' 'sha256-CAzik8DZZSxKLaPFRNFRPr31996fb3btmI5DALfGvcU=' 'sha256-CSrxQ6kRKipYnCzCVFt3FkV1aV62Gm0K5eL2nwPw3FI=' 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-HbX7csG0d9/f1nJyq667N1tz4tz02n2PcZfreBgIgTM=' 'sha256-Nqnn8clbgv+5l0PgxcTOldg8mkMKrFn4TvPL+rYUUGg=' 'sha256-OdR4Lqu2Ftxdm65p/fbLOdw49K5W9cJuvMioeE/+KLE=' 'sha256-PbRcjV9cec9763tLj3VIwcMmL/8iO3B6j+eLptyUZDA=' 'sha256-VkU+bIKdK+DEvOSQr7gZwPsDqDnaiQ6DvATJfyfx7hk=' 'sha256-XCX9xgVgV/cidQ+LU4Xxynq7xYzSf27ZGhvaYEnY3v4=' 'sha256-YYvWvzDN1P+ObQJcgdoszh7klGcTM7br2hi1L00RLtI=' 'sha256-ZhHcaj660ne3gtslQ/oW2NeiVozkUEHCqvWsGYxxoOs=' 'sha256-dDRTAJlTOu5ymigCymJUUfcKK6ludACXACJJY3hDyjI=' 'sha256-dloXuaNLTNojI37gw9+2thpB5YpeE2HdodRh5IPRJAQ=' 'sha256-edE0UjZ1dqPpoVODamWznFDoeBRgSDGmXvX1V/ZOZck=' 'sha256-gthmxVz3xunefsKN99aTFtBaK+JXG8/2EZbU0kHJJms=' 'sha256-h0mzsaLptDih41dH5MEKKh3ANGhywTom6GxAGZxtyvk=' 'sha256-jqvmeaJzhI0avE/Byblgel+6lAUwtfzShFKt7DLnhME=' 'sha256-kn6I9jZc9UiUuJ7WGn8kIu/ypXhTf5wzQntpjdslVkk=' 'sha256-m/CcamRiSCEsqDNCBjFBj4yG9Pz+o7SsMHJ3cq4bSzg=' 'sha256-mkzxP4SV7FLTttGyZatwozQs0L8qpRoRgb8fQHHILGw=' 'sha256-oXacp1JjO2sb8bUWkolFmfRrxC6IM3PlEtdg6cjMRK8=' 'sha256-pLQXQxKFT+WOrJeIqclKL+txK41imYe8yH97NGd/KDw=' 'sha256-pxIWE0WVAcd3vx3gfVSeuCR9vCWk/j0VWW6EoiBpQl4=' 'sha256-rPwPOXutvRm9KPOC3FbBy/eRnBcK7IvMgz8eCeVsy8k=' 'sha256-tJFM7ArfRg3yXeyQ/wXjikIWcjiJYOHpdB1MYIqMYr8=' 'sha256-v/K0OsUGxj/+PA2loIw1Q7bPLwlGUl/TxOUBEmHzLI8=' 'sha256-wMpumeMT/BY+uN1s8PRXBpikTLNO6mLofGsS0oL8Dns=' 'sha256-xEM4RAumntOvBdUTFoH3FBwkEr4dHqJasCSw9Sq2zxI=' 'sha256-xoqSjiyIhUGxiAffwRO+jDHOZhm3bbB1jrayIqliBfk=' 'sha256-zE0ZVZjnp+NcAu9WU7TsD1mbeKjfUH3pFg52iIuFH7I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:; frame-ancestors 'self'; upgrade-insecure-requests; report-uri /api/csp-report"
+          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-1Z1+BGkqMMYw17IyktImUQYvAktChHWsCXyN+nhFAVo=' 'sha256-4NjkSoQZrglW8PSxBUSfjCK3XDDMnGT45up3WnX3+lM=' 'sha256-4YOdFLT13z7go4fY1Get7UISCzlZU5FcdWLGfcxnJZk=' 'sha256-4qADlBBpE8QhEYIGSzaT8BX6UDXnerc7RvManFBkED4=' 'sha256-6HkJyK9+5R2fOh/cJ9sUF2wNTkEzPj9tc/TgSDNuovM=' 'sha256-89jTOQGJqVwOMv0xpMbCe6hf95nyx3kxzg5la4KhpW0=' 'sha256-9MXYWK+QnsqO7IPCutzGhU2cxxhR66hcsJnGi8bPXE8=' 'sha256-9RyLbqjMh6NE9lzldpiOJen2qIvtQcR70I63QS9u4Cc=' 'sha256-B2k0hvjQz7WHf4es3XzZNPpz12lf7ISnXZxmzkt1eZw=' 'sha256-B2vRAzBQHvapKEhQDiJeWa7lol8yvkMHFoMah7uouj0=' 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-EdTS/Yp08y+1uXjC66gWiJX0lUcG6os+2f8nWjX2fbA=' 'sha256-HJB+XcikvuP5gQ/TBAVyGktgh6/LTgvVZpRmksLqMfA=' 'sha256-HbX7csG0d9/f1nJyq667N1tz4tz02n2PcZfreBgIgTM=' 'sha256-ILmQ8N1pmWC04vG/KZ5IrZw511ogh8Z5CCeVjM5kNek=' 'sha256-Nqnn8clbgv+5l0PgxcTOldg8mkMKrFn4TvPL+rYUUGg=' 'sha256-OdR4Lqu2Ftxdm65p/fbLOdw49K5W9cJuvMioeE/+KLE=' 'sha256-PbRcjV9cec9763tLj3VIwcMmL/8iO3B6j+eLptyUZDA=' 'sha256-RW/R1Pc9kZJViuEtHomHxo7MhvgiGUxjz4OFYPxFaik=' 'sha256-Rn5nxsluMbyPKF3eN7LsB/OcBLRdPf77Ieov4+Tafx4=' 'sha256-UgVYJIBcrEKIH+82ELqF14+0bF4rVwg+l6g59d2WJ1g=' 'sha256-XCX9xgVgV/cidQ+LU4Xxynq7xYzSf27ZGhvaYEnY3v4=' 'sha256-YYvWvzDN1P+ObQJcgdoszh7klGcTM7br2hi1L00RLtI=' 'sha256-ZhHcaj660ne3gtslQ/oW2NeiVozkUEHCqvWsGYxxoOs=' 'sha256-bu6QVUrKDj/JlK2lL/C9tPiZ+7jZXnh2ZXpqcnTxjrY=' 'sha256-dloXuaNLTNojI37gw9+2thpB5YpeE2HdodRh5IPRJAQ=' 'sha256-edE0UjZ1dqPpoVODamWznFDoeBRgSDGmXvX1V/ZOZck=' 'sha256-ewoCRzJ3mH+yYWISDZL8vGx+qPIgXA/94tSAy97g0Ak=' 'sha256-fedvcawSxbIm+CBYt2kK+9sG2smyO4kGnFXQX5VAoV8=' 'sha256-gznPsrLzndW4171HT2Bh3XwYGo5Vw7xkN9hfJbR8J+0=' 'sha256-jnkyYzCmh+eyco0+Xzn0WSf4aG4vUo4FD864nf8F6zQ=' 'sha256-jqvmeaJzhI0avE/Byblgel+6lAUwtfzShFKt7DLnhME=' 'sha256-kn6I9jZc9UiUuJ7WGn8kIu/ypXhTf5wzQntpjdslVkk=' 'sha256-lXCrclX9HR2tbDP1wnSYdU+PyppUDKonYxWOqxaKMd4=' 'sha256-mkzxP4SV7FLTttGyZatwozQs0L8qpRoRgb8fQHHILGw=' 'sha256-n2iQ9MHcUvvz3yrCn3R36//218D3i9kgjBggvvifEHA=' 'sha256-oXacp1JjO2sb8bUWkolFmfRrxC6IM3PlEtdg6cjMRK8=' 'sha256-pk844UUgwRmHLkM8SeBDSdHDwZ4Obi9Fhc3GClvamrc=' 'sha256-qKX61XcOA5oDFiVDy1YLtFe41nNmi3j6A9+EVI59Yxk=' 'sha256-qdhUcvsK/Xh5SuqC//8q1zHNPE08+Gy3RaAomEVDbnQ=' 'sha256-rPwPOXutvRm9KPOC3FbBy/eRnBcK7IvMgz8eCeVsy8k=' 'sha256-sLGd+1jVvWYlG5gtC2mq4hPd9I9NTSqS99nwaYR5wmM=' 'sha256-v/K0OsUGxj/+PA2loIw1Q7bPLwlGUl/TxOUBEmHzLI8=' 'sha256-wPg8TFo7qCOsyoQ6vIc0Is/buQfpNoJS8lr6+7M/Yz0=' 'sha256-x8v6JUZkcIAic0dhRl9ZYWl5IBJ49+Y7tDP2NFCprto=' 'sha256-xoqSjiyIhUGxiAffwRO+jDHOZhm3bbB1jrayIqliBfk=' 'sha256-zE0ZVZjnp+NcAu9WU7TsD1mbeKjfUH3pFg52iIuFH7I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:; frame-ancestors 'self'; upgrade-insecure-requests; report-uri /api/csp-report"
         }
       ]
     },

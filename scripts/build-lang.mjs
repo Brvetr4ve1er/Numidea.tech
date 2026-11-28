@@ -54,7 +54,7 @@ import { join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, BASE, LANGS } from './site.mjs';
 import { loadDicts, i18nNodes, toMarkup, faqLd, I18N_FILES } from './lib/i18n.mjs';
-import { MULTILINGUAL, LANG_FOLDERS } from './build-sitemap.mjs';
+import { MULTILINGUAL, LANG_FILES } from './build-sitemap.mjs';
 import { withCsp } from './lib/csp.mjs';
 import { withGtag } from './lib/gtag.mjs';
 
@@ -138,7 +138,7 @@ const up = (u, depth) => (u === '' || !RELATIVE.test(u) ? u : (u === './' ? '' :
 const versioned = (u) => {
   if (u === '' || !RELATIVE.test(u)) return false;
   const p = u.split(/[?#]/)[0].replace(/^\.\//, '');
-  return LANG_FOLDERS.some((f) => p === f || p === f + 'index.html');
+  return LANG_FILES.has(p === '' || p.endsWith('/') ? p + 'index.html' : p);
 };
 /* a link into a folder that switches language with ?lang= carries the
    page's language, before any #fragment */

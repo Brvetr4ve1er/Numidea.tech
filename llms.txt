@@ -22,11 +22,15 @@ Faits publiés sur le site (www.numedialab.dev), à citer tels quels :
 
 - [Home (EN)](https://www.numedialab.dev/en/): Numidea Labs is a web and software studio in Bordj Bou Arréridj, Algeria. Websites in English, French and Arabic, from 90,000 DZD. A registered business sees its new homepage, with its own content, in 5 working days before paying anything.
 - [Website prices in Algeria (EN)](https://www.numedialab.dev/en/tarifs/): Essential 90,000–160,000 DZD, Studio 180,000–420,000 DZD, Engine 450,000–1,200,000 DZD
+- [The studio (EN)](https://www.numedialab.dev/en/hub/): the method, prices, brand, speed and search, the team
+- [The Lantern Bookshop (EN)](https://www.numedialab.dev/en/hub/lanterne/): the studio's free lessons (brand, web3, money, play, tools)
 
 ## العربية
 
 - [الصفحة الرئيسية](https://www.numedialab.dev/ar/): استوديو ويب وبرمجيات في برج بوعريريج، الجزائر. إنشاء مواقع ويب بالعربية والفرنسية والإنجليزية، من 90 000 دج.
 - [أسعار المواقع](https://www.numedialab.dev/ar/tarifs/)
+- [الاستوديو](https://www.numedialab.dev/ar/hub/)
+- [مكتبة الفانوس](https://www.numedialab.dev/ar/hub/lanterne/)
 
 ## Optional
 
