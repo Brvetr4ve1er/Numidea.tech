@@ -1,0 +1,37 @@
+/* ============================================================
+   NUMIDEA LABS — KIT (layer 3; 2026-11-28)
+   One version of each shared component, built only from assets/tokens.css.
+   Copied with the tokens into each sheet by scripts/build-tokens.mjs.
+   A surface themes a component through its --k-* hooks, never by
+   restyling the class: .lanterne .k-btn{--k-fill:var(--nl-amber)}
+   Every interactive part: 44px tap target, visible :focus-visible ring,
+   no motion under prefers-reduced-motion.
+   ============================================================ */
+.k-btn{--k-fill:var(--nl-red);--k-text:var(--nl-cream);--k-edge:var(--nl-ink);
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:44px;padding:var(--s-2) var(--s-5);
+  font-family:var(--f-cond,"Archivo",sans-serif);font-weight:800;font-size:var(--fs-body);line-height:var(--lh-ui);letter-spacing:var(--tr-ui);text-transform:uppercase;text-decoration:none;
+  color:var(--k-text);background:var(--k-fill);border:2px solid var(--k-edge);border-radius:var(--rad-0);box-shadow:var(--lift-s);cursor:pointer;
+  transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter)}
+.k-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--k-edge)}
+.k-btn--primary{--k-fill:var(--nl-amber);--k-text:var(--nl-ink)}
+.k-btn--quiet{--k-fill:transparent;--k-text:currentColor;box-shadow:none}
+.k-chip{--k-fill:var(--nl-cream);--k-text:var(--nl-ink);
+  display:inline-flex;align-items:center;gap:var(--s-1);padding:2px var(--s-2);
+  font-family:var(--f-mono,"Geist Mono",monospace);font-size:var(--fs-label);letter-spacing:var(--tr-label);text-transform:uppercase;
+  color:var(--k-text);background:var(--k-fill);border:1.5px solid var(--nl-ink)}
+.k-stat{display:inline-grid;gap:2px;padding:var(--s-2) var(--s-3);background:var(--nl-cream);color:var(--nl-ink);border:2px solid var(--nl-ink)}
+.k-stat>b{font-family:var(--f-cond,"Archivo",sans-serif);font-weight:900;font-size:var(--fs-h4);line-height:var(--lh-head);font-variant-numeric:tabular-nums}
+.k-card{--k-fill:var(--nl-cream);background:var(--k-fill);color:var(--nl-ink);border:2px solid var(--nl-ink);box-shadow:var(--lift);padding:var(--s-5)}
+.k-slab{--k-fill:var(--nl-cream);--k-text:var(--nl-ink);
+  display:flex;align-items:center;gap:var(--s-3);min-height:44px;padding:var(--s-3) var(--s-4);
+  color:var(--k-text);background:var(--k-fill);border:2px solid var(--nl-ink);box-shadow:var(--lift-s);text-decoration:none;
+  transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter)}
+@media (hover:hover){.k-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--k-edge)}.k-slab:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--nl-ink)}}
+.k-key{display:inline-grid;place-items:center;min-width:1.75em;padding:0 var(--s-1);
+  font-family:var(--f-mono,"Geist Mono",monospace);font-size:var(--fs-label);line-height:1.6;
+  color:var(--nl-ink);background:var(--nl-white);border:1.5px solid var(--nl-ink);border-bottom-width:3px}
+.k-head{display:flex;align-items:flex-end;gap:var(--s-4)}
+.k-head>.k-head__n{font-family:var(--f-cond,"Archivo",sans-serif);font-weight:900;font-size:var(--fs-h2);line-height:var(--lh-disp);color:transparent;-webkit-text-stroke:2px var(--nl-ink);text-shadow:4px 4px 0 var(--nl-amber)}
+.k-head>.k-head__t{font-family:var(--f-cond,"Archivo",sans-serif);font-weight:900;font-size:var(--fs-h3);line-height:var(--lh-head);text-transform:uppercase}
+:is(.k-btn,.k-slab,.k-chip):focus-visible{outline:3px solid var(--nl-teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.k-btn,.k-slab{transition:none}.k-btn:active{transform:none}}@media (prefers-reduced-motion:reduce) and (hover:hover){.k-btn:hover,.k-slab:hover{transform:none}}

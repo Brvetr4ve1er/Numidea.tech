@@ -366,6 +366,26 @@ for (const [sheet, ceil] of Object.entries(SCALE_CEIL)) {
   else console.log(`  ✓ scale: ${sheet} on the type scale`);
 }
 
+/* ---- the style system's ratchet (2026-11-28): colours come from assets/tokens.css, and
+   @media uses only its five widths (360 600 720 960 1100, or 359 599 719 959 1099 in
+   max-width form). Each sheet on the system is held at its count of hex literals written
+   outside the @tokens block and of other breakpoint widths. A count can only go down:
+   lower the ceiling when you clear some, never raise it. ---- */
+const SYS_WIDTHS = new Set([360, 600, 720, 960, 1100, 359, 599, 719, 959, 1099]);
+const SYS_CEIL = {   // [hex, breakpoints], measured 2026-11-28 when the tokens landed
+  'hub/style.css': [67, 103], 'assets/styles.css': [86, 74], 'comptoir/comptoir.css': [2, 1],
+  'assets/menu/menu.css': [5, 4], 'hub/css/lanterne.css': [44, 26], 'hub/css/carte.css': [38, 8], 'hub/css/episode.css': [12, 0],
+};
+for (const [sheet, [hexCeil, bpCeil]] of Object.entries(SYS_CEIL)) {
+  const css = readFileSync(join(ROOT, sheet), 'utf8').replace(/\/\* @tokens begin[\s\S]*?\/\* @tokens end \*\//, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  const hex = (css.match(/#[0-9A-Fa-f]{3,8}\b/g) || []).length;
+  const bps = [...css.matchAll(/@media[^{]*/g)].flatMap((m) => [...m[0].matchAll(/(\d+(?:\.\d+)?)px/g)].map((x) => +x[1])).filter((w) => !SYS_WIDTHS.has(w));
+  if (hex > hexCeil) fails.push(`tokens: ${sheet} writes ${hex} hex colours outside the token block (ceiling ${hexCeil}); use a var(--nl-*) from assets/tokens.css`);
+  if (bps.length > bpCeil) fails.push(`breakpoints: ${sheet} uses ${bps.length} widths off the five (ceiling ${bpCeil}): ${[...new Set(bps)].slice(0, 8).join(', ')}`);
+  if (hex < hexCeil || bps.length < bpCeil) above.push(`ratchet: ${sheet} is at ${hex} hex / ${bps.length} breakpoints; lower SYS_CEIL to that`);
+  else console.log(`  ✓ system: ${sheet} ${hex} hex, ${bps.length} off-list breakpoints (held)`);
+}
+
 /* ---- type, space, button, cards, gutter, paint, labels, hover ---- */
 const hoverSeen = new Set();
 let paintBoxes = 0, paintBad = [];

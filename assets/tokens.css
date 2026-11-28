@@ -1,0 +1,49 @@
+/* ============================================================
+   NUMIDEA LABS — TOKENS (the one source; 2026-11-28)
+   Primitives only: no selectors but :root, no layout. scripts/build-tokens.mjs
+   copies this block (and assets/kit.css) to the top of every sheet listed in
+   its SHEETS, between "@tokens begin" and "@tokens end". Edit HERE, then run
+   `npm run tokens`; `npm run check` fails when a copy is stale.
+
+   Layers (spec: https://claude.ai/artifact/DaorZrSE7TqMtFwcV9XuHz):
+     1 tokens   this file: palette, type, space, shape, depth, motion
+     2 roles    assets/themes.css (home) and each sheet's own :root, which map
+                roles (ink, paper, accent…) onto these primitives with var()
+     3 kit      assets/kit.css: .k-btn .k-chip .k-stat .k-card .k-slab .k-key .k-head
+     4 surfaces each page's sheet: layout and art only
+   The palette is prefixed --nl- so it never collides with the themes
+   contract's role names (--navy, --teal, --muted mean roles there).
+   Breakpoints can't be custom properties; use these widths only:
+     360 · 600 · 720 · 960 · 1100  (max-width forms: 359 · 599 · 719 · 959 · 1099)
+   design-check counts any other width, and hex written outside a token block.
+   ============================================================ */
+:root{
+  /* palette — paper is two colours with two names: cream (cards, panels) and kraft (page grounds) */
+  --nl-ink:#211E1B;--nl-ink-2:#3B332C;--nl-tile-dark:#2C2824;
+  --nl-kraft:#D8CBB8;--nl-cream:#F3ECE1;--nl-floor:#CFBFAB;--nl-stone:#A8957F;--nl-line:#937F6B;
+  --nl-muted:#4F4238;--nl-on-dark:#E4DACB;--nl-on-dark-2:#CFBFAB;--nl-white:#FFFFFF;
+  --nl-red:#A34135;--nl-red-deep:#7E2F26;--nl-red-text:#8A3127;
+  --nl-teal:#236660;--nl-teal-text:#1B5550;
+  --nl-navy:#0F1E30;--nl-navy-2:#1A2D45;--nl-on-navy:#FFE2B8;
+  --nl-amber:#F0B05A;--nl-wood:#6E4B33;--nl-wood-2:#4E3524;
+
+  /* type — the scale every sheet is held to (design-check SCALE_CEIL) */
+  --fs-micro:.75rem;--fs-label:.75rem;--fs-small:.875rem;--fs-body:1rem;--fs-lead:1.25rem;--fs-h4:1.5rem;
+  --fs-h3:clamp(1.75rem,1.45rem + .9vw,2.375rem);--fs-h2:clamp(2.5rem,1.7rem + 2.8vw,4.25rem);--fs-h1:clamp(3.5rem,2.2rem + 5vw,7rem);
+  --lh-disp:.9;--lh-head:1;--lh-ui:1.2;--lh-body:1.55;
+  --tr-disp:0;--tr-ui:.04em;--tr-label:.14em;
+
+  /* space — 4px base */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;
+
+  /* shape — three radii; the hard-edge language uses rad-0 */
+  --rad-0:0;--rad-1:2px;--rad-2:6px;--rad-pill:999px;
+
+  /* depth — hard ink offsets, and named stacking layers */
+  --lift-s:3px 3px 0 var(--nl-ink);--lift:6px 6px 0 var(--nl-ink);--lift-l:10px 10px 0 var(--nl-ink);
+  --z-raise:10;--z-sticky:40;--z-nav:50;--z-overlay:80;--z-modal:100;--z-toast:120;
+
+  /* motion — 24 fps beats (83.333ms a frame); no infinite loops on the site */
+  --m-press:83ms;--m-step:83.333ms;--m-quick:167ms;--m-hover:250ms;--m-enter:333ms;--m-reveal:500ms;--m-beat:667ms;--m-draw:1000ms;--m-bar:2667ms;
+  --m-ease-enter:cubic-bezier(.16,1,.3,1);--m-ease-exit:cubic-bezier(.5,0,.75,0);--m-ease-move:cubic-bezier(.87,0,.13,1);--m-ease-snap:steps(1,end);
+}
