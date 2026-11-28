@@ -23,6 +23,8 @@ var I18N = {
   'offer.title': 'Voyez votre page d’accueil <em>avant de payer.</em>',
   'offer.lede': 'Avant tout paiement, nous construisons la page d’accueil de votre nouveau site, avec votre contenu, en 5 jours ouvrés.<span class="offer-who"> Yasser Hamisse, fondateur, la conçoit, la code et la livre lui-même.</span>',
   'offer.terms': 'Aperçu gratuit\u00a0· réservé aux entreprises immatriculées\u00a0· 4 par mois au plus',
+  'offer.shot.cap': 'industrie, site B2B livré et en ligne',
+  'offer.shot.link': 'Voir le projet <span aria-hidden="true">→</span>',
   'tb.lang': 'Langues', 'tb.liveV': '4 sites clients', 'tb.live': 'En\u00a0ligne', 'tb.previewV': 'Gratuit\u00a0· 5 j ouvrés\u00a0· 4/mois', 'tb.preview': 'Aperçu', 'tb.replyV': 'Le jour ouvré suivant', 'tb.reply': 'Réponse', 'tb.langV': 'FR\u00a0· EN\u00a0· AR', 'tb.place': 'Bordj\u00a0Bou\u00a0Arréridj, Algérie', 'tb.studio': 'Studio',
   'proof.kicker': 'Preuves',
   'proof.line': '<span class="pc">4 sites livrés</span>\u00a0· <span class="pc">réponse le jour ouvré suivant</span>\u00a0· <span class="pc nb">FR\u00a0· EN\u00a0· AR</span>',
@@ -329,4 +331,7 @@ var I18N = {
   'menu.cut': 'En scène',
   'menu.kuroName': 'Kūro',
   'menu.arcana': 'La Justice',
+  /* LEGACY THEME (owner, 2026-11-28): the label stays the owner's, in English, on every page; this is its accessible name */
+  'identity.nav': 'Thème du site',
+  'identity.legacyAria': 'LEGACY THEME\u202f: voir le site dans son ancien thème, sobre et professionnel',
 };

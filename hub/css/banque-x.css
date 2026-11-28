@@ -4,6 +4,19 @@
    Mouvement toggle stops it. RTL: logical properties; addresses, amounts and codes stay left to right. */
 .bq{display:grid;gap:16px;color:var(--cream)}
 .bq :where(p,ol,ul,fieldset,dl,dd){margin:0}
+/* each exercise's mark (2026-11-28): a drawn line icon, hub/img/lanterne/banque/ix-*.svg, painted in amber through a mask; decorative (no words) */
+.bq[data-lab]::before{content:"";display:block;width:40px;height:40px;background:var(--amber);-webkit-mask:var(--ix) center/contain no-repeat;mask:var(--ix) center/contain no-repeat}
+.bq[data-lab=doors]{--ix:url(../img/lanterne/banque/ix-doors.svg)}
+.bq[data-lab=traps]{--ix:url(../img/lanterne/banque/ix-traps.svg)}
+.bq[data-lab=dash]{--ix:url(../img/lanterne/banque/ix-dash.svg)}
+.bq[data-lab=alerts]{--ix:url(../img/lanterne/banque/ix-alerts.svg)}
+.bq[data-lab=link]{--ix:url(../img/lanterne/banque/ix-link.svg)}
+.bq[data-lab=press]{--ix:url(../img/lanterne/banque/ix-press.svg)}
+.bq[data-lab=over]{--ix:url(../img/lanterne/banque/ix-over.svg)}
+.bq[data-lab=call]{--ix:url(../img/lanterne/banque/ix-call.svg)}
+.bq[data-lab=check]{--ix:url(../img/lanterne/banque/ix-check.svg)}
+.bq[data-lab=card]{--ix:url(../img/lanterne/banque/ix-card.svg)}
+.bq[data-lab=quiz]{--ix:url(../img/lanterne/banque/ix-quiz.svg)}
 .bq :where(ol,ul){padding:0;list-style:none}
 .bq .k{color:var(--on-navy-2)}
 .bq button{font:inherit;cursor:pointer}

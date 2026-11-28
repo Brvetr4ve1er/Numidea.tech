@@ -223,7 +223,8 @@
   var gated = function () { try { return sessionStorage.getItem('numidea-sting') === '1'; } catch (e) { return false; } };
   // a section in the address (the head script reads the same, and paints no cover then)
   var deep = function () { return location.hash.length > 1; };
-  var stinging = false, stingDue = !!$('#rig') && !reduce && !gated() && !deep(), stingEnd = null;
+  // (2026-11-28: not where the game menu opens the page, .nl-menu: its own intro is the arrival; the replay still plays the sting)
+  var stinging = false, stingDue = !!$('#rig') && !$('.nl-menu') && !reduce && !gated() && !deep(), stingEnd = null;
   var uncover = function () { root.classList.remove('st-sting-pending'); };
   // what waited for the first sting (the rig's first line) goes once it is over, or once it is clear there will be none
   var released = function () { stingDue = false; var q = stingDone; stingDone = []; q.forEach(function (fn) { fn(); }); };

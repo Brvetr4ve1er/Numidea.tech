@@ -1,0 +1,268 @@
+/* font-display is SWAP, on purpose. optional would never move the page, but
+   Chromium never shows an optional face first requested after the page has
+   rendered, however fast it arrives, and this page asks for faces long after
+   load: pick Arcanum from the theme menu and Cinzel is requested then, switch
+   to Arabic and Plex is. Measured 2026-10-25: a face requested 1.5 s after
+   load and delivered within milliseconds stayed in its fallback for good. So
+   the faces swap, and what keeps the first paint still is the
+   preload in index.html's boot script plus the per-weight metric-matched
+   fallbacks at the end of this file (audit.mjs's fallback-type runs prove it).
+   hub/ has no such switches, so assets/fonts-hub.css stays optional.
+
+   Self-hosted webfonts — no third-party request on the critical path.
+   Generated from the Google Fonts CSS2 API, then trimmed to the subsets this
+   site actually sets type in: latin, latin-ext and arabic. Cyrillic and
+   vietnamese were dropped — nothing here is typeset in them.
+   unicode-range is preserved, so a visitor reading French never fetches the
+   Arabic files and vice versa. Text paints in the fallback at once and swaps
+   when the face arrives.
+   Geist and Geist Mono are variable fonts (their fvar tables say so; Cinzel,
+   Cinzel Decorative and IBM Plex Sans Arabic are static, one file per
+   weight): the API served the same file for every weight, so there is one
+   file per family and subset, and one rule per file whose font-weight is
+   the range the site sets (400 700). Until 2026-10-31 each weight had its
+   own rule pointing at that file; the browser matched them one by one and
+   the sheet carried four copies of the same declaration.
+   Fonts are OFL-1.1 (see assets/fonts/OFL.txt). */
+
+/* Cinzel 700 — latin-ext */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/cinzel-700-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Cinzel 700 — latin */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/cinzel-700-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Cinzel Decorative 700 — latin-ext */
+@font-face {
+  font-family: 'Cinzel Decorative';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/cinzel-decorative-700-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Cinzel Decorative 700 — latin */
+@font-face {
+  font-family: 'Cinzel Decorative';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/cinzel-decorative-700-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Geist 400–700 — latin-ext (variable: one file, the weight is an axis) */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../assets/fonts/geist-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Geist 400–700 — latin (variable: one file, the weight is an axis) */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../assets/fonts/geist-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Geist Mono 400–700 — latin-ext (variable: one file, the weight is an axis) */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../assets/fonts/geist-mono-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Geist Mono 400–700 — latin (variable: one file, the weight is an axis) */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../assets/fonts/geist-mono-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* IBM Plex Sans Arabic 400 — arabic */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2") format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+/* IBM Plex Sans Arabic 400 — latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../assets/fonts/ibm-plex-sans-arabic-400-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* IBM Plex Sans Arabic 400 — latin */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../assets/fonts/ibm-plex-sans-arabic-400-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* IBM Plex Sans Arabic 600 — arabic */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2") format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+/* IBM Plex Sans Arabic 600 — latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../assets/fonts/ibm-plex-sans-arabic-600-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* IBM Plex Sans Arabic 600 — latin */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../assets/fonts/ibm-plex-sans-arabic-600-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* IBM Plex Sans Arabic 700 — arabic */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2") format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+/* IBM Plex Sans Arabic 700 — latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/ibm-plex-sans-arabic-700-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* IBM Plex Sans Arabic 700 — latin */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/ibm-plex-sans-arabic-700-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* ── Metric-matched fallbacks ───────────────────────────────────────────────
+   Without these the page reflows when a webfont arrives: Cinzel 700's advances
+   are ~34% wider than a regular serif (the face the first fallback used), so
+   the hero h1 wrapped to 4 lines in fallback and 5 in Cinzel — a measured
+   64px jump on first paint.
+   size-adjust scales the fallback so a line occupies the same width and breaks in
+   the same place; ascent/descent/line-gap overrides give it the webfont's line
+   box so leading matches too. The overrides are divided by size-adjust because
+   they resolve against the already-adjusted em.
+   Calibrated, not guessed: webfont metrics read from the woff2 with fontTools,
+   and the ratio measured with canvas measureText over this site's OWN copy —
+   a synthetic pangram put the hero lede one line out, because wrapping depends
+   on the real character distribution, not an average advance.
+
+   size-adjust alone CANNOT hold this page still, and it is worth knowing why:
+   1ch is the advance of "0", and Geist's "0" is 19.21% wider than the fallback's
+   while its average glyph is only 1.92% wider — a 17pp spread. One scalar cannot
+   satisfy both, so every `max-width:Nch` moved when the face swapped. Those are
+   now em, computed from the intended face's own "0" advance, so the measure is
+   identical once Geist loads and no longer depends on which face is resolved.
+   Do not reintroduce `ch` for layout width here.
+
+   Weights (2026-10-25). A bold heading drawn from a regular face gets
+   synthetic bold, which keeps the regular advances, and Geist is ~7% wider at
+   700 than at 400: a Geist-headed theme's French hero (those themes are cut) wrapped to 4 lines before Geist 700
+   arrived and 5 after, a 0.02 layout shift on the live site. So Geist has a
+   face for every weight the site sets (500 from the regular list, 600 and
+   700 from the bold one), and Cinzel, set only at 700, bold faces only.
+   Geist Mono keeps one face for all weights: its advances are the same at
+   400, 500 and 700. IBM Plex Sans Arabic keeps one 400 face, so the Arabic
+   hero (600) is drawn from it with synthetic bold. That one is not
+   calibrated: Liberation Sans has no Arabic, so neither this machine nor the
+   audit can measure it.
+   - Calibrated against Liberation Sans and Liberation Serif, which have
+     Arial's and Times New Roman's metrics. Geist 500 and 600 on the copy the
+     site sets at that weight (103.95%, 99.92%; they carry Mono's and
+     Daylight/Engineering's heroes, whose own ratios are 103.62% and 99.35%
+     in French, and pass). Geist 700 and the two Cinzel faces on the hero
+     title itself (the French one: 101.70%, 129.87%, 145.63%; English runs
+     100.05%, 125.5%, 139.3%). Geist 700's other copy, headings and nav in
+     the Geist-headed themes (~103.2%) or prices elsewhere (digits ~110%), made
+     their hero a line too tall.
+   - Each list starts with ONE metric family: Arial, Liberation Sans, Arimo;
+     Times New Roman, Liberation Serif, Tinos; Courier New, Liberation Mono,
+     Cousine. The Cinzel list used to start with Georgia, but its size was
+     measured on a machine without Georgia, and Georgia is wider than Times:
+     on Windows and macOS the fallback came out too wide. The Geist lists end
+     with Helvetica Neue and DejaVu Sans, last resorts whose widths are not
+     matched (DejaVu runs ~120% on the hero).
+   - Android ships none of these faces, so there no fallback resolves and the
+     stacks fall through to the system fonts unadjusted. Not calibrated:
+     that needs a device to see how Chrome on Android names its fonts for
+     local(). RELEASE.md lists it with the phone-speed work.
+   - Margins, from audit.mjs's fallback-type runs (both themes, French and
+     English, 360 to 1600 wide, first screen; text laid out without hinting,
+     as scripts/lib/serve.mjs explains): the hero broke in the same places at
+     every value tried from 101.2% to 102.2% for Geist 700, and from
+     128.4/144.1% to 131.4/147.1% for Cinzel (127.7/142.5% failed). The
+     tightest heroes are Arcanum French at 360px and Mono French at 430px,
+     0.7px of box width from a wrap change. Re-run the runs after any change
+     to the hero copy or its sizes.
+   Vertical metrics are each face's own, the same at every weight. */
+@font-face{font-family:"Cinzel Fallback";font-weight:700;src:local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), local("LiberationSerif-Bold"), local("Tinos Bold"), local("Tinos-Bold");size-adjust:129.87%;ascent-override:75.15%;descent-override:28.64%;line-gap-override:0.00%}
+@font-face{font-family:"Cinzel Decorative Fallback";font-weight:700;src:local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), local("LiberationSerif-Bold"), local("Tinos Bold"), local("Tinos-Bold");size-adjust:145.63%;ascent-override:67.02%;descent-override:25.54%;line-gap-override:0.00%}
+@font-face{font-family:"Geist Fallback";src:local("Arial"), local("Liberation Sans"), local("Arimo Regular"), local("Arimo"), local("Helvetica Neue"), local("DejaVu Sans");size-adjust:101.92%;ascent-override:98.61%;descent-override:28.94%;line-gap-override:0.00%}
+@font-face{font-family:"Geist Fallback";font-weight:500;src:local("Arial"), local("Liberation Sans"), local("Arimo Regular"), local("Arimo"), local("Helvetica Neue"), local("DejaVu Sans");size-adjust:103.95%;ascent-override:96.68%;descent-override:28.37%;line-gap-override:0.00%}
+@font-face{font-family:"Geist Fallback";font-weight:600;src:local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"), local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("DejaVu Sans Bold"), local("DejaVuSans-Bold");size-adjust:99.92%;ascent-override:100.58%;descent-override:29.52%;line-gap-override:0.00%}
+@font-face{font-family:"Geist Fallback";font-weight:700;src:local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"), local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("DejaVu Sans Bold"), local("DejaVuSans-Bold");size-adjust:101.70%;ascent-override:98.82%;descent-override:29.00%;line-gap-override:0.00%}
+@font-face{font-family:"Geist Mono Fallback";src:local("Courier New"), local("Liberation Mono"), local("Cousine Regular"), local("Cousine"), local("DejaVu Sans Mono");size-adjust:99.98%;ascent-override:100.52%;descent-override:29.50%;line-gap-override:0.00%}
+@font-face{font-family:"IBM Plex Sans Arabic Fallback";src:local("Arial"), local("Helvetica Neue"), local("Liberation Sans"), local("DejaVu Sans");size-adjust:89.86%;ascent-override:120.74%;descent-override:46.18%;line-gap-override:0.00%}

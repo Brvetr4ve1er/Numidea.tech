@@ -51,6 +51,8 @@
  *  8g. contact and JSON-LD — one contact address everywhere; structured data parses and
  *                        states the page's phone and email
  *  8h. retired claims — copy the owner retired as unsupported does not come back
+ *  8i. legacy theme  — classique/ (LEGACY_PAGES): noindex, canonical to the main page, the band both ways, its
+ *                        frozen dictionaries agree, and every file it shares with the site is as frozen
  *  15. knowledge base — knowledge-base/ holds nothing from the private vault and no
  *                        machine path
  *  15b. line endings  — .gitattributes pins LF, every binary type is listed there,
@@ -94,8 +96,8 @@ import { readFileSync, existsSync, readdirSync, statSync, lstatSync, realpathSyn
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
-import { join, dirname, normalize, basename, extname } from 'node:path';
-import { ROOT, PAGES, EXTRA_PAGES, DEPLOY, isDeploySkipped, NOT_DEPLOYED, BASE, PAGES_BASE, LANGS, LEGAL_PUBLISHED, LANTERNE_PAGES } from './site.mjs';
+import { join, dirname, normalize, basename, extname, posix } from 'node:path';
+import { ROOT, PAGES, EXTRA_PAGES, LEGACY_PAGES, DEPLOY, isDeploySkipped, NOT_DEPLOYED, BASE, PAGES_BASE, LANGS, LEGAL_PUBLISHED, LANTERNE_PAGES } from './site.mjs';
 import { SCENE_HTML } from './build-scene.mjs';
 import { renderSitemap, STATIC_LANG, TARIFS_LANG, NOINDEX_PAGES } from './build-sitemap.mjs';
 import { renderTarifs } from './build-tarifs.mjs';
@@ -163,7 +165,8 @@ orphans.length ? bad('orphan data-i18n refs: ' + orphans.join(', ')) : ok(`no or
 
 /* 3 — assets exist */
 // every entry page plus the embedded WorkspaceHQ pages, each resolved from its own folder
-const pages = Object.fromEntries([...PAGES, ...EXTRA_PAGES].map((f) => [f, dirname(f)]));
+// and the legacy theme's frozen pages (classique/, LEGACY_PAGES), which share today's files by path
+const pages = Object.fromEntries([...PAGES, ...EXTRA_PAGES, ...LEGACY_PAGES].map((f) => [f, dirname(f)]));
 const missing = [], wrongWidth = [];
 let nCandidates = 0;
 for (const [f, base] of Object.entries(pages)) {
@@ -365,7 +368,7 @@ const deployMissing = DEPLOY.filter((e) => !existsSync(join(ROOT, e)));
 const rootDirs = readdirSync(ROOT).filter((e) => statSync(join(ROOT, e)).isDirectory());
 const unclassified = rootDirs.filter((d) => !DEPLOY.includes(d) && !NOT_DEPLOYED.includes(d));
 const leaks = [];
-for (const f of PAGES) {
+for (const f of [...PAGES, ...LEGACY_PAGES]) {
   const src = read(f).replace(/<!--[\s\S]*?-->/g, '');
   for (const m of src.matchAll(/(?:src|href)="([^"#][^"]*)"/g)) {
     const u = m[1].split('#')[0].split('?')[0];
@@ -389,7 +392,7 @@ const problems = [
   sitemapLeaks.length && 'sitemap lists unpublished URLs: ' + sitemapLeaks.join(', '),
 ].filter(Boolean);
 // absolute links to this site (og:image, canonical, hreflang) are deploy links too
-for (const f of PAGES) {
+for (const f of [...PAGES, ...LEGACY_PAGES]) {
   for (const m of read(f).matchAll(new RegExp('"' + BASE.replace(/[.]/g, '\\.') + '([^"?#]*)', 'g'))) {
     const rel = m[1].replace(/\/$/, '') || 'index.html';
     const file = existsSync(join(ROOT, rel)) && statSync(join(ROOT, rel)).isDirectory() ? join(rel, 'index.html') : rel;
@@ -433,13 +436,15 @@ problems.length ? problems.forEach(bad) : ok(`deploy set covers every page and l
 // 404.html has none.
 const canonErr = [];
 let canonStatic = 0, canonScripted = 0;
-for (const f of PAGES) {
+for (const f of [...PAGES, ...LEGACY_PAGES]) {
   const src = read(f).replace(/<!--[\s\S]*?-->/g, '');
   const inline = [...src.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join('\n');
   const scripted = /\.rel\s*=\s*(['"])canonical\1|setAttribute\(\s*(['"])rel\2\s*,\s*(['"])canonical\3/.test(inline) ? 1 : 0;
   const links = src.replace(/<script\b[\s\S]*?<\/script>/gi, '').match(/<link\b[^>]*\brel\s*=\s*["']?[^"'>]*\bcanonical\b[^>]*>/gi) || [];
   // the old manual (hub/manuel.html) is a noindex stub that forwards to the Librairie since 2026-11-21: like 404.html, it names none
   const want = f === '404.html' || f === 'hub/manuel.html' ? 0 : 1, self = BASE + (dirname(f) === '.' ? '' : dirname(f) + '/');
+  // a legacy theme page (classique/) names its main page, the one search should keep (it is noindex)
+  const own = LEGACY_PAGES.includes(f) ? self.replace(BASE + 'classique/', BASE) : self;
   // a page with language versions (hreflang alternates) whose head script
   // reads ?lang= must name itself from that script, whatever else changes: a
   // static canonical alone would name the French page on every ?lang= view.
@@ -453,7 +458,7 @@ for (const f of PAGES) {
   else if (links.length + scripted !== want) canonErr.push(`${f} names ${links.length + scripted} canonical URLs (want ${want})`);
   for (const l of links) {
     const href = (/\bhref\s*=\s*["']?([^"'\s>]+)/.exec(l) || [])[1];
-    if (href !== self) canonErr.push(`${f}: static canonical ${href} is not the page's own URL ${self}`);
+    if (href !== own) canonErr.push(`${f}: static canonical ${href} is not ${own === self ? "the page's own URL" : 'its main page'} ${own}`);
   }
   canonStatic += links.length; canonScripted += scripted;
 }
@@ -476,7 +481,7 @@ for (const [f, l] of Object.entries(TARIFS_LANG)) {
 guideStale.length ? bad('price guide: ' + guideStale.join('; ') + ' (edit index.html, the dictionaries or scripts/build-tarifs.mjs, then npm run build)')
   : ok('tarifs/, en/tarifs/ and ar/tarifs/ match scripts/build-tarifs.mjs');
 const dictGaps = [];
-for (const f of PAGES) {
+for (const f of [...PAGES, ...LEGACY_PAGES]) {
   const src = read(f);
   const m = /<script type="application\/json" id="i18n">([\s\S]*?)<\/script>/.exec(src);
   if (!m) continue;
@@ -491,7 +496,7 @@ dictGaps.length ? bad('inline dictionaries incomplete: ' + [...new Set(dictGaps)
    French and voices, digits and typography, contact and JSON-LD, retired claims) */
 const ids = (f) => new Set([...read(f).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 const deadAnchors = [];
-for (const f of PAGES) {
+for (const f of [...PAGES, ...LEGACY_PAGES]) {
   const src = read(f).replace(/<!--[\s\S]*?-->/g, '');
   for (const m of src.matchAll(/\bhref="([^"]*)#([^"/]+)"/g)) {
     const [, path, frag] = m;
@@ -505,7 +510,7 @@ for (const f of PAGES) {
 deadAnchors.length ? bad('links to ids that do not exist: ' + deadAnchors.join(', ')) : ok('every #fragment link lands on an id');
 // id references inside a page (a dangling aria-labelledby names nothing)
 const deadRefs = [];
-for (const f of PAGES) {
+for (const f of [...PAGES, ...LEGACY_PAGES]) {
   const src = read(f).replace(/<!--[\s\S]*?-->/g, ''), own = ids(f);
   for (const m of src.matchAll(/\b(aria-labelledby|aria-describedby|aria-controls|for)="([^"]+)"/g)) {
     for (const id of m[2].split(/\s+/)) if (id && !id.includes("'") && !own.has(id)) deadRefs.push(`${f}: ${m[1]}="${id}"`);
@@ -554,7 +559,8 @@ const priceErr = [];
 const digits = (x) => Number(String(x).replace(/\D/g, ''));
 const base = (key) => { const m = new RegExp(key + ":\\s*\\{\\s*base:\\s*\\[(\\d+),\\s*(\\d+)\\]").exec(app); return m && [Number(m[1]), Number(m[2])]; };
 const ret = (/RETAINER = \[(\d+), (\d+)\]/.exec(app) || []).slice(1).map(Number);
-const PRICED = { 'index.html': '<!-- /SLOT:estimator -->', 'tarifs/index.html': '<div class="market"' };
+// the legacy theme's home and guide (classique/) quote the same figures: a price change that leaves them behind fails here
+const PRICED = { 'index.html': '<!-- /SLOT:estimator -->', 'tarifs/index.html': '<div class="market"', 'classique/index.html': '<!-- /SLOT:estimator -->', 'classique/tarifs/index.html': '<div class="market"' };
 for (const [f, end] of Object.entries(PRICED)) {
   const src = f === 'index.html' ? html : read(f);
   let tiers = 0;
@@ -994,6 +1000,70 @@ for (const f of [...PAGES, ...Object.values(I18N_FILES), 'assets/app.js', 'scrip
 }
 back.length ? bad('retired claims are back: ' + back.join(', ')) : ok('retired claims stay retired');
 
+/* 8i — the legacy theme (classique/) */
+// LEGACY THEME (owner, 2026-11-28): classique/ is the client pages as live at 9c3f0d6, frozen by
+// scripts/freeze-classique.mjs and committed; blocks 3, 4, 6, 7, 8, 8c, 16, 16b and 17c read them with PAGES. Here: each
+// is noindex with its main page as canonical, carries no hreflang and no structured data, and has the band back to its
+// main page; the main pages each carry the LEGACY THEME button and the head-script redirect to their own twin; the frozen
+// dictionaries hold the same keys and cover their pages; the frozen sheets' url()s resolve; and every file classique/
+// shares with the main site by path is still the one it was frozen with (scripts/classique-manifest.json): a shared file
+// that changes changes the legacy look, so freeze 9c3f0d6's copy into classique/ (FROZEN in freeze-classique.mjs) instead.
+{
+  const { FROZEN, LEGACY_SRC, MANIFEST, sharedRefs, sha } = await import('./freeze-classique.mjs');
+  const errs = [];
+  const twin = (main) => 'classique/' + main;
+  for (const src of LEGACY_SRC) {
+    const f = twin(src), main = src;
+    if (!LEGACY_PAGES.includes(f)) errs.push(`${f} is not in LEGACY_PAGES (scripts/site.mjs)`);
+    if (!existsSync(join(ROOT, f))) { errs.push(`${f} is missing`); continue; }
+    const h = read(f), bare = h.replace(/<!--[\s\S]*?-->/g, '');
+    if ((bare.match(/<meta name="robots" content="noindex, follow">/g) || []).length !== 1) errs.push(`${f}: wants one <meta name="robots" content="noindex, follow">`);
+    if (/<link\b[^>]*\bhreflang=/.test(bare)) errs.push(`${f}: has hreflang alternates (a noindex page names none)`);
+    if (/application\/ld\+json/.test(bare)) errs.push(`${f}: has structured data (a noindex page carries none)`);
+    if (!/<title\b[^>]*>[^<]+<\/title>/.test(bare) || !/<meta name="description" content="[^"]{50,}"/.test(bare)) errs.push(`${f}: no title or description`);
+    const og = (/<meta property="og:url" content="([^"]*)"/.exec(bare) || [])[1];
+    if (og !== BASE + main.replace(/index\.html$/, '')) errs.push(`${f}: og:url ${og} is not its main page`);
+    const back = /<nav class="idbar"[^>]*><a class="idbar-a" href="([^"]+)"[^>]*\sdata-i18n="identity\.numidea"/.exec(bare);
+    if (!back || !back[1].endsWith('?identity=numidea') || normalize(join(dirname(f), back[1].split('?')[0], 'index.html')).replace(/\\/g, '/') !== main)
+      errs.push(`${f}: the band back (« Identité Numidea », ?identity=numidea) is missing or does not name ${main}`);
+    if (!/searchParams\.get\('identity'\)==='classique'\)\{localStorage\.setItem\('numidea-identity','classique'\)/.test(bare)) errs.push(`${f}: its head script does not store ?identity=classique`);
+    // the main page's button and redirect name this twin
+    const m = read(main), rel = (to) => posix.relative(posix.dirname(main), posix.dirname(to)) + '/';
+    const want = rel(f);
+    if (!new RegExp(`<nav class="idbar"[^>]*><a class="idbar-a" href="${want.replace(/[.?]/g, '\\$&')}\\?identity=classique"`).test(m)) errs.push(`${main}: no LEGACY THEME button to ${want}`);
+    if (!/>LEGACY THEME<\/span><\/a><\/nav>/.test(m)) errs.push(`${main}: the button's label is not « LEGACY THEME » (the owner's name for it, in every language)`);
+    if (!m.includes(main.startsWith('scene/') ? `location.replace('${want}'+location.search+location.hash)` : `var LEGACY = '${want}'`)) errs.push(`${main}: its head script does not send a stored classique identity to ${want}`);
+  }
+  // the frozen dictionaries: the same keys, and every key their pages name
+  const fdicts = Object.fromEntries(LANGS.map((l) => [l, loadDicts({ [l]: read(`classique/assets/i18n/${l}.js`) })[l]]));
+  const keysOf = (d) => Object.keys(d).sort().join('\n');
+  for (const l of LANGS.slice(1)) if (keysOf(fdicts[l]) !== keysOf(fdicts.fr)) errs.push(`classique/assets/i18n/${l}.js and fr.js hold different keys`);
+  for (const f of LEGACY_PAGES.filter((x) => !x.startsWith('classique/scene/'))) {
+    const l = (/<html\b[^>]*\slang="([a-z]{2})"/.exec(read(f)) || [])[1];
+    for (const r of read(f).matchAll(/data-i18n(?:-[a-z]+)?="([^"]+)"/g)) if (fdicts[l]?.[r[1]] == null) errs.push(`${f}: ${r[1]} is not in classique/assets/i18n/${l}.js`);
+  }
+  // the frozen sheets' url()s
+  for (const s of FROZEN.filter((x) => x.endsWith('.css')).map((x) => 'classique/' + x)) {
+    for (const u of read(s).matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g)) if (!u[2].startsWith('data:') && !existsSync(join(ROOT, dirname(s), u[2].split(/[?#]/)[0]))) errs.push(`${s} → ${u[2]}`);
+  }
+  // the shared files, as frozen
+  let man = null;
+  try { man = JSON.parse(read(MANIFEST)).files; } catch (e) { errs.push(`${MANIFEST}: ${e.message}`); }
+  if (man) {
+    const refs = sharedRefs(read);
+    for (const r of refs) if (!(r in man)) errs.push(`classique/ now uses ${r}, which ${MANIFEST} does not hold (re-freeze: node scripts/freeze-classique.mjs)`);
+    for (const [r, h] of Object.entries(man)) {
+      if (!existsSync(join(ROOT, r))) errs.push(`${r}, shared with classique/, is gone: freeze its 9c3f0d6 copy into classique/ (FROZEN in scripts/freeze-classique.mjs)`);
+      else if (sha(r) !== h) errs.push(`${r}, shared with classique/, changed since the freeze: the legacy look would change with it. Freeze its 9c3f0d6 copy into classique/ (FROZEN in scripts/freeze-classique.mjs)`);
+    }
+  }
+  // crawlers must reach the noindex; the sitemap lists none of them
+  if (/^Disallow:\s*\/classique/im.test(read('robots.txt'))) errs.push('robots.txt disallows /classique/: crawlers could not read its noindex');
+  if (read('sitemap.xml').includes(BASE + 'classique/')) errs.push('sitemap.xml lists classique/ (it is noindex)');
+  errs.length ? bad('legacy theme: ' + errs.join('; '))
+    : ok(`legacy theme: ${LEGACY_PAGES.length} classique/ pages noindex, each canonical to its main page and linked both ways; frozen dictionaries agree; ${Object.keys(man || {}).length} shared files as frozen`);
+}
+
 /* 15 — the knowledge base stays public */
 // knowledge-base/ sits in the public repository (never deployed). The full
 // vault — competitor research, the campaign kit, the owner's decision log —
@@ -1134,7 +1204,7 @@ runtimeDeps.length
     .replace(/&#(\d+);?/g, (_, n) => String.fromCodePoint(Number(n) || 0xfffd)).replace(/&colon;/gi, ':').replace(/&(?:tab|newline);/gi, '')
     .replace(/[\t\n\r]/g, '').replace(/^[\x00-\x20]+/, '');
   let nScripts = 0, nPages = 0;
-  for (const f of [...PAGES, ...EXTRA_PAGES]) {
+  for (const f of [...PAGES, ...EXTRA_PAGES, ...LEGACY_PAGES]) {
     const src = read(f), kind = cspKind(f);
     try { if (withCsp(src, kind) !== src) cspErr.push(`${f}: its CSP meta is stale or missing (run: npm run build)`); }
     catch (e) { cspErr.push(`${f}: ${e.message}`); }
@@ -1269,7 +1339,7 @@ runtimeDeps.length
 // iframes inside workspacehq/, a tag there would count a visit twice) carry none.
 {
   const errs = [];
-  const targets = PAGES.map((f) => [f, read(f)]);
+  const targets = [...PAGES, ...LEGACY_PAGES].map((f) => [f, read(f)]);
   if (!LEGAL_PUBLISHED) targets.push(['legal (renderLegal preview)', renderLegal(LEGAL, { preview: true })]);
   const count = (h, needle) => h.split(needle).length - 1;
   const WANT = { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', functionality_storage: 'denied', personalization_storage: 'denied', security_storage: 'granted' };
@@ -1346,6 +1416,8 @@ runtimeDeps.length
     'assets/illus': 95 * kB,      // 86,364 on 2026-11-27 (arch.webp), +10%: the engraving's masks (vista-far/-mid/-near.webp, dunes.webp) left with the engraving; before: 203 kB at 183,670 (vista-near.webp)
     'assets/clients': 22 * kB,    // 19,320 (bordjsteel.svg)
     'assets/cast': 95 * kB,       // 86,306 on 2026-11-28 (yasser.webp, the dock's 13 faces in one strip: scripts/cast-art.py)
+    'classique': 376 * kB,              // 341,186 on 2026-11-28 (assets/styles.css as live at 9c3f0d6, frozen for the legacy theme)
+    'classique/assets/illus': 203 * kB, // 183,670 on 2026-11-28 (vista-near.webp, the 9c3f0d6 engraving restored for the legacy theme)
     'hub/bible/art': 98 * kB,           // 89,038 on 2026-11-27 (every-world-720.webp, section 08 from the owner's story book; the animation it replaced is gone)
     'hub/fonts': 46 * kB,         // 45,936 on 2026-11-07 (aref-ruqaa-700-arabic.woff2; the Studio's subsets joined the bible's)
     'hub/img': 741 * kB,          // 672,831 on 2026-11-09 (mercury/mercury-act2.mp4, the 10 s Act 2 clip, +10%); before: 297 kB at 270,032 on 2026-11-07 (alliance/heroes/hero__bali--bg--mobile.webp)
@@ -1364,7 +1436,7 @@ runtimeDeps.length
     // the atlases and their dictionaries at measured + 10%: web3.html 221,819 and web3.ar.js 81,318 on 2026-11-21, once the
     // two client courses (marque, web3 vol. 1) were in with their fiche markup and its runtime strings (SPEC 3.13 had guessed
     // 160 kB; before: 160 kB at jeu.html 153,760, and 65 kB at route.ar.js 58,764)
-    'hub/lanterne': 261 * kB,   // 261 kB on 2026-11-27: the banking book (banque.html 259,950: 11 districts, live exercises, three languages)
+    'hub/lanterne': 262 * kB,   // 262 kB on 2026-11-28: the banking book puts the call in the bag (banque.html 261,203)
     'hub/lanterne/i18n': 93 * kB,   // 93 kB on 2026-11-27: the game card's tapes (case, seal, episode)
     // the open night cases' own files (2026-11-23, the season plan's per-case budgets: structure 15 kB, fr 51, en 46, ar 59)
     'hub/lanterne/enq': 59 * kB,
@@ -1426,7 +1498,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 74 * MB; // a declared cap, not a measurement (2026-11-27: 70.85 MB published). A merge never raises it; the owner does, on purpose
+  const TOTAL = 80 * MB; // a declared cap, not a measurement; raised by the owner 2026-11-28 from 74 MB (74.09 MB published). A merge never raises it; the owner does, on purpose
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
@@ -1494,8 +1566,8 @@ runtimeDeps.length
   const { gzipSync } = await import('node:zlib');
   const kB = 1000;
   const WEIGHT = [
-    [/^(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
-    [/^(en\/|ar\/)?tarifs\//, 210 * kB, 'price guide'],          // 187 kB (ar)
+    [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
+    [/^(classique\/)?(en\/|ar\/)?tarifs\//, 210 * kB, 'price guide'],          // 187 kB (ar)
     [/^404\.html$/, 120 * kB, '404'],                              // 105 kB
     [/^hub\/(index|monde|fabrique)\.html$|^hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 341 kB (web3-modules)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
@@ -1506,7 +1578,7 @@ runtimeDeps.length
     return cache.get(f);
   };
   const errs = [], heaviest = new Map();
-  for (const page of PAGES) {
+  for (const page of [...PAGES, ...LEGACY_PAGES]) {
     const html = read(page).replace(/<!--[\s\S]*?-->/g, '');
     const refs = new Set();
     for (const [t] of html.matchAll(/<link\b[^>]*>/g)) if (/\brel="(stylesheet|preload|modulepreload)"/.test(t)) { const h = /\bhref="([^"]+)"/.exec(t); if (h) refs.add(h[1]); }
@@ -1583,9 +1655,11 @@ for (const spec of [
   const name = (u, how) => { if (!local(u)) return null; const f = path(u); (named.get(f) || named.set(f, new Set()).get(f)).add(how); return f; };
   const missingFiles = new Set();
   const exists = (f) => { if (existsSync(join(ROOT, f))) return true; missingFiles.add(f); return false; };
-  // pixel size: WebP and SVG (fileSize, top of the file), PNG from its IHDR
+  // pixel size: WebP and SVG (fileSize, top of the file), PNG from its IHDR, AVIF from its ispe box (2026-11-28: the
+  // game menu's figure, ../assets/menu/yasser-full*.avif, came to the Studio with the menu)
   const px = (f) => {
     const b = readFileSync(join(ROOT, f));
+    if (/\.avif$/.test(f)) { const i = b.indexOf('ispe', 0, 'latin1'); return i < 0 ? [NaN, NaN] : [b.readUInt32BE(i + 8), b.readUInt32BE(i + 12)]; }
     return b.toString('latin1', 1, 4) === 'PNG' ? [b.readUInt32BE(16), b.readUInt32BE(20)] : fileSize(f).map(Math.round);
   };
   // an animated WebP's loop count and play time, from its RIFF chunks (ANIM:
