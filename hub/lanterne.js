@@ -190,6 +190,7 @@
     var actDone = function (a) { return a.districts.every(done); };
     /* last is written only by an answer or an exercise action, never by a look */
     var touch = function (id) { S.last = id; save(); };
+    var told = {};   // a first case whose folded rule was opened (answered or « Voir la règle »)
     var chosen = {}; try { chosen = JSON.parse(sessionStorage.getItem(A.store + '-session') || '{}') || {}; } catch (e) {}
     var doneBefore = {}; ids.forEach(function (id) { doneBefore[id] = done(id); });
     var cur = null, live = $('[data-lt-live]');
@@ -306,6 +307,8 @@
       var rl = $('.rule__t--long', s), rv = rl && !$('b', rl) && rl.textContent, rm = rv && /^.*?[.!?؟](?=\s|$)/.exec(rv);
       if (rm) { rl.textContent = ' ' + rv.slice(rm[0].length).trim(); rl.prepend(el('b', 'rule__lead', rm[0])); }
       $$('[data-lt-with]', s).forEach(function (n) { n.textContent = t('lant.ui.with', { g: t('lant.cast.' + n.getAttribute('data-lt-with')) }); });
+      /* the book's first case teaches by doing (Zelda-feel Z3, idea 8): the rule waits folded until the first answer */
+      s.classList.toggle('is-try', id === ids[0] && !!$('.rule__show', s) && chosen[id] == null && !(S.d[id] && S.d[id].a) && !told[id]);
       var fb = $('.sit__fb', s), pick = chosen[id];
       if (pick != null) { var lk = !!(S.d[id] && S.d[id].a) && pick !== dd.right; markAnswer(s, pick, dd.right, lk); fb.textContent = (lk ? peekL() : '') + t(K(id).fs[pick]); fb.setAttribute('data-lt-v', lk ? 'peek' : pick === dd.right ? 'right' : 'wrong'); }
       else if (S.d[id] && S.d[id].a) { markAnswer(s, dd.right, dd.right); fb.textContent = t(K(id).fs[dd.right]); fb.setAttribute('data-lt-v', 'right'); }
@@ -322,7 +325,7 @@
     }
     function answer(id, j) {
       var dd = A.districts[id], s = sec(id), right = j === dd.right, first = !(S.d[id] && S.d[id].a), lk = !first && !right;
-      chosen[id] = j; try { sessionStorage.setItem(A.store + '-session', JSON.stringify(chosen)); } catch (e) {}
+      chosen[id] = j; if (s.classList.contains('is-try')) s.classList.add('is-told'); told[id] = 1; s.classList.remove('is-try'); try { sessionStorage.setItem(A.store + '-session', JSON.stringify(chosen)); } catch (e) {}
       markAnswer(s, j, dd.right, lk);
       var fb = $('.sit__fb', s); fb.textContent = (lk ? peekL() : '') + t(K(id).fs[j]); fb.setAttribute('data-lt-v', lk ? 'peek' : right ? 'right' : 'wrong');
       /* a reading (« À lire ») is not an exercise: the right answer finishes the district (L-07) */
@@ -587,6 +590,8 @@
     d.addEventListener('click', function (e) {
       var go = e.target.closest('[data-lt-go]');
       if (go) { e.preventDefault(); show(go.getAttribute('data-lt-go'), { focus: true, push: true }); return; }
+      var rs = e.target.closest('[data-lt-rule-show]');
+      if (rs) { var rd = rs.closest('.district'); told[rd.id] = 1; rd.classList.add('is-told'); rd.classList.remove('is-try'); var rt = $('.rule__t', rd); if (rt) { rt.setAttribute('tabindex', '-1'); rt.focus(); } return; }
       var an = e.target.closest('[data-lt-ans]');
       if (an) { answer(an.closest('.district').id, +an.getAttribute('data-lt-ans')); return; }
       var st = e.target.closest('[data-lt-step]');

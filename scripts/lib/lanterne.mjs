@@ -434,7 +434,7 @@ export function lanterne(ctx) {
             <h3 class="dossier__h" id="${id}-h" tabindex="-1" data-i18n="${dk(A, id, 'name')}"></h3>
             <p class="dossier__sub"><span data-i18n="${dk(A, id, 'sub')}"></span> · <span data-lt-with="${d.guide}">${esc(fr('lant.ui.with').replace('{g}', fr(castName(d.guide))))}</span></p>
             <p class="dossier__lore" data-i18n="${dk(A, id, 'lore')}"></p>
-            <div class="rule"><p class="k" data-i18n="lant.ui.rule"></p>${ruleT(id)}</div>${d.object && OBJ[d.object] ? `
+            <div class="rule"><p class="k" data-i18n="lant.ui.rule"></p>${i === 0 ? `<p class="rule__try" data-i18n="lant.ui.tryFirst"></p><button type="button" class="rule__show" data-lt-rule-show data-i18n="lant.ui.ruleShow"></button>` : ''}${ruleT(id)}</div>${d.object && OBJ[d.object] ? `
             ${loFig(d.object)}` : ''}${d.panel && PANELS[d.panel] ? `
             ${panelFig(d.panel, 'dossier')}` : ''}
             ${more}${toolsLine}

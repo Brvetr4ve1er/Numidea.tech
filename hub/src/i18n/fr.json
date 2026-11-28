@@ -6230,6 +6230,8 @@
       "dossierK": "Le dossier · {act} · {i} / {N}",
       "with": "avec {g}",
       "rule": "La règle",
+      "tryFirst": "Répondez d’abord : la règle s’ouvre ensuite.",
+      "ruleShow": "Voir la règle",
       "situation": "La situation",
       "right": "Juste",
       "wrong": "Pas tout à fait",

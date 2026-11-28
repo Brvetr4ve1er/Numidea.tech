@@ -6230,6 +6230,8 @@
       "dossierK": "District brief · {act} · {i} / {N}",
       "with": "with {g}",
       "rule": "The rule",
+      "tryFirst": "Answer first: the rule opens afterwards.",
+      "ruleShow": "Show the rule",
       "situation": "The situation",
       "right": "Right",
       "wrong": "Not quite",

@@ -194,6 +194,17 @@ html.motion-off .layer{transform:none!important}
 .rule{border-inline-start:5px solid var(--accent,var(--amber));padding:6px 0;padding-inline-start:12px;background:linear-gradient(90deg,rgba(240,176,90,.10),transparent)}
 .rule__t{font-weight:800;line-height:1.4;margin-top:2px}
 .rule__t--long{font-weight:400;line-height:1.55}.rule__lead{font-weight:800}
+/* the book's first case: the rule waits folded until the first answer (hub/lanterne.js, Z3 idea 8); without scripts it is never folded */
+.rule__try,.rule__show{display:none}
+.is-try .rule__t{display:none}
+.is-try .rule__try{display:block;margin-top:2px;font-style:italic;line-height:1.4}
+.is-try .rule__show{display:inline-block;margin-top:6px;min-height:32px;padding:4px 12px;border:1px solid currentColor;border-radius:999px;background:none;color:inherit;font:inherit;font-size:var(--fs-small);cursor:pointer}
+.rule__show:focus-visible{outline:3px solid var(--accent,var(--amber));outline-offset:2px}
+@media (hover:hover){.is-try .rule__show:hover{background:rgba(240,176,90,.14)}}
+:lang(ar) .is-try .rule__try{font-style:normal}
+html:not(.motion-off) .is-told .rule__t{animation:ruleIn 320ms ease-out 1 both}
+@keyframes ruleIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.is-told .rule__t{animation:none}}
 .sit{border:0;padding:0;min-width:0;display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:14px}
 .sit legend{display:grid;gap:6px;padding:0;margin-bottom:10px;font-weight:800;line-height:1.4;font-size:var(--fs-body)}
 .sit__list{display:grid;gap:8px}
