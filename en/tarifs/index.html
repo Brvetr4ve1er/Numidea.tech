@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-eefOVJfjz+ffQL+LGGDRwH9N0goAVZlFRd+cVJ1myVc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-YYvWvzDN1P+ObQJcgdoszh7klGcTM7br2hi1L00RLtI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title data-i18n="tarifs.title">The price of a website in Algeria (2026) — Numidea Labs</title>
 <meta name="description" content="How much does a website cost in Algeria in 2026? Our packages from 90,000 DZD, an estimator, and typical rates in Algeria, France and the United States." data-i18n-content="tarifs.desc">
 <meta name="theme-color" content="#211E1B">
@@ -60,6 +60,31 @@
     /* each theme's page colour (themes.css --void), for the browser's own
        bar until app.js reads it from the tokens */
     var VOID = { arcanum: '#211E1B', daylight: '#D8CBB8' };
+    /* LEGACY THEME (owner, 2026-11-28): the site as it was on 2026-11-26,
+       frozen under classique/ for clients who want it plain. Its button (the
+       .idbar link below the skip link) goes there with ?identity=classique,
+       which that page stores as 'numidea-identity'; while it is stored, every
+       home, price guide and case page goes to its classique/ twin here,
+       before the stylesheets, with the rest of the address kept. The way
+       back, classique/'s « Identité Numidea », arrives with
+       ?identity=numidea, which clears it. LEGACY is this page's twin,
+       written per page by build-lang.mjs (bakeLang). */
+    var LEGACY = '../../classique/en/tarifs/', toLegacy = false;
+    /* the redirect itself waits until after the French page's language
+       block: there, a language named in the address or stored sends a LEGACY visitor
+       straight to classique/en/ or classique/ar/, one hop instead of two
+       (review 2026-11-28) */
+    try {
+      var iu = new URL(location.href);
+      if (iu.searchParams.get('identity') === 'numidea') {
+        localStorage.removeItem('numidea-identity');
+        iu.searchParams.delete('identity');
+        history.replaceState(null, '', iu.pathname + iu.search + iu.hash);
+      } else if (localStorage.getItem('numidea-identity') === 'classique') {
+        toLegacy = true;
+      }
+    } catch (e) {}
+    if (toLegacy) { location.replace(LEGACY + location.search + location.hash); return; }
     /* Theme: the visitor's stored choice if it is one of the two. A stored
        name from a retired theme (noir, mono, altneon, engineering) becomes
        Arcanum and is written back. With nothing valid stored, the OS decides:
@@ -109,10 +134,10 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="../../assets/fonts.css?v=202611280315">
-<link rel="stylesheet" href="../../assets/themes.css?v=202611280315">
-<link rel="stylesheet" href="../../assets/styles.css?v=202611280315">
-<link rel="stylesheet" href="../../tarifs/style.css?v=202611280315">
+<link rel="stylesheet" href="../../assets/fonts.css?v=202611282044">
+<link rel="stylesheet" href="../../assets/themes.css?v=202611282044">
+<link rel="stylesheet" href="../../assets/styles.css?v=202611282044">
+<link rel="stylesheet" href="../../tarifs/style.css?v=202611282044">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -122,6 +147,8 @@
 <body>
 
 <a class="skip" href="#main" data-i18n="ui.skip">Skip to content</a>
+<!-- LEGACY THEME (the home page's: see index.html); bakeLang points it at this page's classique/ twin -->
+<nav class="idbar" aria-label="Site theme" data-i18n-aria="identity.nav"><a class="idbar-a" href="../../classique/en/tarifs/?identity=classique" aria-label="LEGACY THEME: see the site in its former theme, clean and professional" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></nav>
 <div class="progress" aria-hidden="true"></div>
 
 
@@ -681,8 +708,8 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="../../assets/i18n/en.js?v=202611280315" defer></script>
-<script src="../../assets/app.js?v=202611280315" defer></script>
-<script src="../../assets/carry.js?v=202611280315" defer></script>
+<script src="../../assets/i18n/en.js?v=202611282044" defer></script>
+<script src="../../assets/app.js?v=202611282044" defer></script>
+<script src="../../assets/carry.js?v=202611282044" defer></script>
 </body>
 </html>

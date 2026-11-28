@@ -61,11 +61,18 @@ export const PAGES = ['index.html', 'en/index.html', 'ar/index.html', 'tarifs/in
   'scene/index.html', 'workspacehq/index.html', 'comptoir/index.html', 'carte/index.html']
   .concat(LEGAL_PUBLISHED ? ['legal/index.html'] : [])
   .concat(TERMS_PUBLISHED ? ['comptoir/conditions/index.html'] : []);
+/* LEGACY THEME (owner, 2026-11-28): the client pages as they were live at 9c3f0d6, frozen under classique/ by
+   scripts/freeze-classique.mjs (once, from git; committed, never rebuilt). Published (in DEPLOY), noindex, each with a
+   canonical to its main page. Not in PAGES: PAGES drives the gates that compare a page with today's generators and
+   dictionaries, which old markup fails on purpose. check.mjs runs its own blocks on them (LEGACY), build-csp.mjs and
+   bump.mjs include them. */
+export const LEGACY_PAGES = ['classique/index.html', 'classique/en/index.html', 'classique/ar/index.html', 'classique/tarifs/index.html',
+  'classique/en/tarifs/index.html', 'classique/ar/tarifs/index.html', 'classique/scene/index.html'];
 export const EXTRA_PAGES = ['workspacehq/embed/trailer.html', 'workspacehq/embed/walkthrough.html', 'workspacehq/embed/console.html'];
 
 /* .well-known/security.txt (RFC 9116, 2026-11-27): where to report a security problem; check.mjs 16 holds its Expires
    to within a year and at least 30 days out */
-export const DEPLOY = ['index.html', 'en', 'ar', 'tarifs', 'comptoir', 'carte', '404.html', 'robots.txt', 'sitemap.xml', 'google35d412133786d0cb.html', '.well-known', 'assets', 'scene', 'hub', 'workspacehq']
+export const DEPLOY = ['index.html', 'en', 'ar', 'tarifs', 'comptoir', 'carte', '404.html', 'robots.txt', 'sitemap.xml', 'google35d412133786d0cb.html', '.well-known', 'assets', 'scene', 'hub', 'workspacehq', 'classique']
   .concat(LEGAL_PUBLISHED ? ['legal'] : []);
 // file names never published even inside a deployed folder: a folder's own
 // notes and the manifest the WorkspaceHQ design-system export ships. Every

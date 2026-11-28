@@ -2,7 +2,8 @@
 /**
  * The link-preview cards — `node scripts/build-og.mjs` → assets/og.jpg,
  * og-en.jpg, og-ar.jpg, scene/og.jpg, hub/og.jpg, workspacehq/og.jpg (one
- * card: `node scripts/build-og.mjs ar`, `… hub`)
+ * card: `node scripts/build-og.mjs ar`, `… hub`), and the Librairie books'
+ * own cards (hub/img/lanterne/<slug>/og.jpg: `… banque`)
  *
  * Scrapers (WhatsApp, LinkedIn, Facebook, X) read og:image without running
  * scripts, so each page names its own static card: the language pages theirs
@@ -152,6 +153,18 @@ const CARDS = {
     kicker: 'Personal ops console · v3', coin: '[ insert coin ]',
     title: 'Your codebase,<br>now <em>playable.</em>', sub: 'An arcade cabinet for your codebase',
     foot: 'The code is public on GitHub · by br4vetr4veler · Numidea Labs',
+  },
+  // « Ma banque, sans piège » (2026-11-28), the eighth Librairie book: its
+  // cover drawing at the end (Yasser, Kūro and the red hook on the phone),
+  // the book's name and one line in the centre square, the Librairie's
+  // Cinzel only on its own name; navy and the counter's yellow
+  banque: {
+    kind: 'lanterne', out: 'hub/img/lanterne/banque/og.jpg', assets: ['hub/img/lanterne/plates/bank-desk-close.webp'], quality: 82,
+    faces: ['700 26px Cinzel', '900 64px Archivo', '400 24px Geist', '500 16px "Geist Mono"'],
+    img: 'hub/img/lanterne/plates/bank-desk-close.webp',
+    side: 'Livre VIII', kicker: 'Librairie Lanterne', title: 'Ma banque,<br>sans piège.',
+    sub: 'Lire son solde, démasquer un faux lien, raccrocher et rappeler.',
+    foot: 'FR · EN · <b lang="ar">ع</b><br>Gratuit',
   },
 };
 
@@ -391,7 +404,34 @@ img{position:absolute;inset:0;width:1200px;height:630px;object-fit:cover;object-
 <div class="safe"><div class="logo" data-safe>${WORDMARK}</div><div class="foot" data-safe>${card.foot}</div></div>
 </body></html>`;
 
-const TEMPLATES = { home, scene, hub, studio, workspacehq };
+/* a Librairie book's card (2026-11-28): navy page, the book's name in the
+   centre square (SAFE), its cover drawing on the end column, the side line
+   (« Livre VIII ») in the start column, outside the square */
+const lanterne = (base, lang, card) => `<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<base href="${base}/">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+@font-face{font-family:"Archivo";font-weight:800 900;src:url(hub/fonts/archivo-800-900-latin.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;background:#13203A;color:#F3ECE1;font-family:Geist,sans-serif}
+.pic{position:absolute;right:0;top:0;width:530px;height:630px;object-fit:cover;object-position:50% 30%}
+.fade{position:absolute;right:470px;top:0;width:60px;height:630px;background:linear-gradient(90deg,#13203A,rgba(19,32,58,0))}
+.side{position:absolute;left:56px;top:56px;bottom:56px;width:224px;display:flex;flex-direction:column;justify-content:space-between;border-inline-start:3px solid #F2C230;padding-inline-start:18px}
+.side b{font:700 26px Cinzel,serif;letter-spacing:.06em;color:#F2C230}
+.side span{font:500 16px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#C9D3E6}
+.l{position:absolute;left:300px;width:400px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.k{font:700 22px Cinzel,serif;letter-spacing:.08em;color:#F2C230}
+h1{font:900 64px/0.98 Archivo,sans-serif;letter-spacing:-.01em;color:#F3ECE1}
+.s{font:400 24px/1.3 Geist,sans-serif;color:#C9D3E6}
+.hook{display:inline-block;width:28px;height:6px;background:#D9473B}
+</style></head><body>
+<img class="pic" src="${card.img}" alt="" width="1152" height="1536"><div class="fade"></div>
+<div class="side" data-out><b>${card.side}</b><span>${card.foot}</span></div>
+<div class="l"><p class="k" data-safe>${card.kicker}</p><h1 data-safe>${card.title}</h1><i class="hook" data-safe></i><p class="s" data-safe>${card.sub}</p></div>
+</body></html>`;
+
+const TEMPLATES = { home, scene, hub, studio, workspacehq, lanterne };
 
 const only = process.argv[2];
 if (only && !CARDS[only]) { console.error(`✗ no card for "${only}" (one of: ${Object.keys(CARDS).join(', ')})`); process.exit(1); }

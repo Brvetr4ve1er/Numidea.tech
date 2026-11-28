@@ -39,7 +39,7 @@
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, PAGES, EXTRA_PAGES } from '../site.mjs';
+import { ROOT, PAGES, EXTRA_PAGES, LEGACY_PAGES } from '../site.mjs';
 import { cspKind, cspOf } from './csp.mjs';
 import { parsePolicy } from './csp-floor.mjs';
 
@@ -70,7 +70,7 @@ export function unionPolicy(policies) {
 }
 
 const read = (f) => readFileSync(join(ROOT, f), 'utf8');
-const SITE_FILES = () => [...PAGES, ...EXTRA_PAGES].filter((f) => existsSync(join(ROOT, f)));
+const SITE_FILES = () => [...PAGES, ...EXTRA_PAGES, ...LEGACY_PAGES].filter((f) => existsSync(join(ROOT, f)));
 
 /** Every page's meta policy, by kind: { page: [...], embed: [...] } (read from disk, as built). */
 export function metaPolicies(files = SITE_FILES()) {

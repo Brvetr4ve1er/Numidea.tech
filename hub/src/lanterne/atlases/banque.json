@@ -8,6 +8,10 @@
     "script": "banque-x.js"
   },
   "css": "banque-x.css",
+  "og": {
+    "src": "img/lanterne/banque/og.jpg",
+    "alt": "lant.at.banque.ogAlt"
+  },
   "accent": "#2F6B4F",
   "keys": {
     "coverAlt": "lant.at.route.plate.desk"

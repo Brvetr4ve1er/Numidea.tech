@@ -12120,3 +12120,98 @@ it. The codex still has eleven entries.
 - `start.real.go` « الصفحة الأخيرة، قصة في تسع صور » (French: « La dernière page, une histoire en neuf images »; nine since 2026-11-27, when panels 04, 08 and 10 were dropped on the owner's word)
 - `doors.b.story` « الصفحة الأخيرة » (French: « La dernière page »)
 - `world.note (changed: one sentence added)` « … والملف 09 قصة في تسع صور. … » (French: « … Le dossier 09 est une histoire en neuf images. … »)
+
+## LEGACY THEME: the site as it was, one click away (2026-11-28)
+
+At the very top of the home, the price guide and the case pages (three languages), a thin band now holds one link,
+« LEGACY THEME » (your words, kept in English on every page). It opens `classique/`: the home, the price guide and the
+case pages exactly as they were live on 2026-11-26, before the game menu and the restyle (navy and brass, the
+engraving, the plate of client sites). The choice is remembered: a client who picked it lands on the classic pages
+from then on, until they press « Identité Numidea » in the same band there. Those pages are hidden from search
+(noindex) and point search engines at the main pages. Only two words changed in them: la Librairie is la Lanterne.
+
+Questions for you (each has a default already applied, reversible):
+- The FR page also shows « LEGACY THEME » in English (your words). Say if you want « THÈME CLASSIQUE » in French.
+- The folder is `classique/` (French first, like `tarifs/` and `scene/`); `legacy/` is a rename away.
+- The published set is now 73.78 MB of its 74 MB ceiling (+2.0 MB for classique/). The next large addition (the
+  Yasser animation work) needs you to raise that ceiling, or the classic engraving to be lighter.
+- The classic case pages are the 2026-11-26 ones: the Tr4velerz Studio sheet is not in them.
+
+Content snapshot: classique/ holds the words, prices and pictures of commit 9c3f0d6, as they were live on
+2026-11-26 (frozen on 2026-11-28). Prices are checked against today's price model by check.mjs, so a price you change
+later must be changed there too, or the gate stops. Anything else you change on the main site from now on (a new
+client, new copy) does not reach the classic pages unless you ask for it.
+
+Integration (2026-11-28): on a phone or a touch screen the band is 45 px tall instead of 28 px, so the « LEGACY THEME »
+link is a full 44 px tap target. With the three pieces of work together the published set is 73.98 MB of the 74 MB
+ceiling: the next picture or sound added to the site needs you to raise that ceiling.
+
+### Arabic, for native review
+- AR review: `identity.nav` «تصميم الموقع» (French: « Thème du site »), the band's label for screen readers, `assets/i18n/ar.js` and `scripts/scene-data.mjs` (`ui.nav`)
+- AR review: `identity.legacyAria` «LEGACY THEME: عرض الموقع بتصميمه السابق، البسيط والاحترافي» (French: « LEGACY THEME : voir le site dans son ancien thème, sobre et professionnel »), `assets/i18n/ar.js` and `scripts/scene-data.mjs` (`ui.legacyAria`)
+- AR review: `identity.numidea` «هوية نوميديا» (French: « Identité Numidea »), `classique/assets/i18n/ar.js` and classique/'s pages
+- AR review: `identity.numideaAria` «هوية نوميديا: العودة إلى الموقع بهويته الحالية» (French: « Identité Numidea : revenir au site dans son identité actuelle »), the same files
+
+## The game menu moves to the Studio; a professional first screen on the home (2026-11-28)
+
+The gamified menu (Yasser full height, Kūro's tarot card, the six cards, the intro) is now the Studio's first screen
+(`/hub/`), in French, English and Arabic, the language switch rewriting it in place. The Studio's old first screen
+stands right under it, unchanged: its heading « Votre idée. Une seule main. Votre logiciel. », its two buttons and
+the living Yasser and Kūro. On the Studio three cards stay on the page (Tarifs → the estimator, Travaux → the work,
+and « L'Aperçu » → the Aperçu section, which takes the place of « L'Atelier »: that card would have pointed at the
+Studio itself). The Studio's arrival animation (the « sting ») no longer plays on arrival, since the menu has its own
+intro; the « ↻ Rejouer » control beside Yasser still plays it.
+
+The home now opens on a temporary, professional hero (TEMPORARY HERO: it waits for your hero idea): the offer's
+sentence « Voyez votre page d'accueil avant de payer. », what it covers, the two buttons (Aperçu, WhatsApp), the
+terms, the proof in one line (4 sites livrés · réponse le jour ouvré suivant · FR · EN · AR), and one real client site
+online in a browser frame (Bordj Steel's home page, linked to its case page). No character on that first screen.
+Everything below it is unchanged; the four world portals now come after the proof row.
+
+Questions for you (each has a default already applied, reversible):
+- On the Studio, the « L'Aperçu » card replaces « L'Atelier ». Say if you want another card there.
+- The home's hero shows Bordj Steel in every language. Say if the Arabic page should lead with Nomara Voyages.
+
+### Arabic, for native review
+- AR review: `menu.apercu.label` «المعاينة» (French: « L’Aperçu »), `hub/src/i18n/ar.json`
+- AR review: `menu.apercu.sub` «صفحتك قبل الدفع» (French: « Votre page, avant de payer »), the same file
+- AR review: `menu.apercu.say` «صفحتك الرئيسية أولاً، بمحتواك، خلال 5 أيام عمل. مجاناً.» (French: « Ta page d’accueil d’abord, avec ton contenu, en 5 jours ouvrés. Gratuit. »), the same file
+- AR review: `menu.apercu.kuro` «ينتظر» (French: « attend »), the same file
+- AR review: `offer.shot.cap` «صناعة، موقع للشركات سُلِّم وهو على الإنترنت» (French: « industrie, site B2B livré et en ligne »), `assets/i18n/ar.js`
+- AR review: `offer.shot.link` «شاهد المشروع ←» (French: « Voir le projet → »), `assets/i18n/ar.js`
+
+### Yasser's portrait in the game menu (2026-11-28)
+The Studio's game menu now has your portrait in its speech box. It changes face and hand with each card, bobs while it
+"speaks" the card's line, glances aside or gets tired when nobody touches the menu (three times at most), and jumps,
+with Kūro, if a visitor rushes through the cards. It is cut from your own expression sheet (the hooded, glasses and red
+hairsticks heads) and your hand sheet. No new text, so nothing to translate.
+
+Questions for you (each has a default already applied, reversible):
+- The faces come from the cleaner « v2 » head sheet, the closest to the big Yasser on the menu. Say if you prefer
+  another sheet once the never-run « Rig frames · Yasser & Kūro » page is generated (it would also give a real blink
+  and mouth frames, which no current sheet has).
+- La Bible's card shows his tender face with no hand: the hand sheet's sixth hand (the reaching arm) wears a
+  different jacket, so it was left out. Say if you want one of the five hands there.
+
+### The large Yasser comes alive, and the Studio's first screen fits (2026-11-28, review round)
+- The big Yasser in the middle of the game menu is now your half-length rig drawing (the same expression set as the
+  intro band: blink, glance, sip, yawn, glasses, laugh, talk). When a card is picked he talks for half a second, holds
+  that card's expression (Tarifs: the glasses; Contact: the smirk; Travaux: the laugh; L'Aperçu: a glance; La
+  Lanterne: looking up; La Bible: the soft look), then settles. When nobody touches the menu he blinks every few
+  seconds and has an idle moment every 4 to 6 seconds (24 a visit at most), on phones too. He breathes while the menu is
+  on screen. With reduced motion, he shows each card's expression as a still. No new picture was added.
+- On phones and upright tablets the « EN SCÈNE » box is gone, since the big figure acts the card out itself.
+- The menu now fits under the Studio's top bar on laptops (1280×720, 1440×900): the speech box and portrait are on
+  the first screen.
+- The menu's « NUMIDEA LABS » is now the page's main heading. The intro band
+  under it keeps its words under a second-level heading.
+- La Bible's card now raises the pen hand.
+
+Questions for you (each has a default already applied, reversible):
+- The intro band under the menu still shows Yasser and Kūro (the same rig drawing). The Studio now has a living Yasser
+  in its first screen, so say if the band should drop its pair, or be merged into the menu.
+
+### Arabic, for native review (2026-11-28, review round)
+- AR review: `offer.lede`, the home's hero sentence now writes the founder's name in Arabic, «ياسر حميس، المؤسّس،
+  يصمّمها ويبرمجها ويسلّمها بنفسه.», the spelling the Studio already uses (`founder.name`); before, the Latin name
+  opened the line inside the Arabic sentence. `assets/i18n/ar.js`

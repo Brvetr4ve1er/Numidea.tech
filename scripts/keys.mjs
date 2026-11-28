@@ -839,6 +839,9 @@ async function studio(p, lang) {
     await p.keyboard.press(k);
     await p.waitForTimeout(120);
   };
+  // the game menu (the Studio's first screen since 2026-11-28): the box it speaks in and its first card follow each switch
+  const menuTx = [];
+  const menuNow = () => p.evaluate(() => { const m = document.querySelector('.nl-menu'); return m ? [m.querySelector('.nl-say-box').textContent, m.querySelector('.nl-item[data-id="tarifs"] .nl-lab').textContent].join('|') : null; });
   // the language buttons
   for (const l of ['en', 'ar', 'fr'].filter((x) => x !== lang).concat(lang)) {
     await key(`[data-lang="${l}"]`);
@@ -851,6 +854,16 @@ async function studio(p, lang) {
     if (r.lang !== l) bad.push(`[data-lang=${l}] left html lang="${r.lang}"`);
     if (r.dir !== (l === 'ar' ? 'rtl' : 'ltr')) bad.push(`[data-lang=${l}] left dir="${r.dir}"`);
     if (r.on !== 'true' || r.others) bad.push(`[data-lang=${l}]: aria-pressed ${r.on}, ${r.others} other(s) still pressed`);
+    menuTx.push(await menuNow());
+  }
+  if (menuTx[0] === null) bad.push('no game menu (.nl-menu) at the head of the Studio');
+  else {
+    if (new Set(menuTx).size !== menuTx.length) bad.push(`the game menu's speech box or first card did not follow the three languages: ${menuTx.join(' / ')}`);
+    // its cards: an arrow key moves the focus to the next card, and the box answers that card
+    await key('.nl-item[data-id="tarifs"]', 'ArrowDown');
+    const m = await p.evaluate(() => { const a = document.activeElement; const c = document.querySelector('.nl-item[data-id="contact"] [data-k="say"]'); return { id: a && a.getAttribute('data-id'), box: document.querySelector('.nl-say-box').textContent === (c && c.textContent) }; });
+    if (m.id !== 'contact') bad.push(`ArrowDown on the game menu's first card left the focus on ${m.id}`);
+    else if (!m.box) bad.push('the game menu\'s box does not answer the card the arrow key reached');
   }
   // the rig: Yasser and Kūro each answer
   const said = () => p.evaluate(() => (document.querySelector('[data-ytext]') || {}).textContent || '');
@@ -1286,6 +1299,9 @@ for (const f of pages) {
           const el = r.target.nodeType === 1 ? r.target : r.target.parentElement;
           // a case's "seen" marks (badge, pip, scope line, count) follow the tiles the visitor's scroll has brought into the track: the lazy faces of a case that has just come near can settle its layout a moment after the jump, and the observer reports then. State, not motion.
           if (el && (el.closest('.st-badge,[data-seen-count]') || el.classList.contains('is-seen'))) continue;
+          // a work capture's skeleton leaving once its picture has loaded (.thumb.sk: sk-done, sk-gone; assets/app.js 16) is load state too:
+          // 2026-11-28, with the hero at the head of the home, the first capture's file landed after the 150 ms window at 1280. State, not motion.
+          if (el && r.attributeName === 'class' && el.matches('.thumb.sk')) continue;
           const k = __d(el) + ' ' + (r.attributeName || r.type); out[k] = (out[k] || 0) + 1;
         } });
       mo.observe(document.body, { subtree: true, attributes: true, characterData: true, childList: true });
