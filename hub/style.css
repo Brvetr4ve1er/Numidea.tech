@@ -2537,7 +2537,7 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
 /* six links here (three sets of lessons, the services, the radio, the Studio): a label never breaks in two, and the kana waits for the width that holds it */
 .st-manual .st-nav__links a,.st-monde .st-nav__links a,.st-fab .st-nav__links a{white-space:nowrap}
 @media (max-width:1439px){.st-manual .st-nav .st-wm__kana,.st-monde .st-nav .st-wm__kana,.st-fab .st-nav .st-wm__kana{display:none}}
-@media (max-width:1239px){.st-manual .st-nav__links,.st-monde .st-nav__links,.st-fab .st-nav__links{gap:2px}.st-manual .st-nav__links a,.st-monde .st-nav__links a,.st-fab .st-nav__links a{padding:0 5px}}   /* the French bar ran 23px over at 1160 */
+@media (max-width:1239px){.st-manual .st-nav__links,.st-monde .st-nav__links:not(.cmd-bar),.st-fab .st-nav__links:not(.cmd-bar){gap:2px}.st-manual .st-nav__links a,.st-monde .st-nav__links:not(.cmd-bar) a,.st-fab .st-nav__links:not(.cmd-bar) a{padding:0 5px}}   /* the French bar ran 23px over at 1160 */
 .st-manual .st-mny__kit{margin-bottom:0}
 .st-back{background:var(--floor);overflow:hidden}
 .st-back__in{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px}
@@ -4677,3 +4677,23 @@ html[data-text="2"]{font-size:125%}
 .st-size .ts-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--cream)}
 .st-size .ts-btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .st-size + .st-menu__foot{border-top:0}
+/* ---- the chapter strip (2026-11-28, owner's pick « doors on top, chapters below »): on Le monde and La
+   fabrique the bar holds the site's doors and this strip, under it and not sticky, holds the page's own
+   chapters; 44px links in the body face at body size, one row that scrolls sideways when it runs out of room.
+   The Menu sheet lists the same chapters for a phone. ---- */
+.st-chapbar{border-bottom:2px solid var(--ink);background:var(--paper)}
+.st-chapbar__in{display:flex;gap:4px 8px;overflow-x:auto;scrollbar-width:thin;padding-block:4px}
+.st-chapbar a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-family:var(--f-body);font-weight:600;font-size:var(--fs-body);color:var(--ink);text-decoration:none;white-space:nowrap}
+.st-chapbar a:hover{color:var(--red-text);text-decoration:underline;text-underline-offset:4px}
+.st-chapbar a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.st-chapbar a[aria-current]{color:var(--red-text);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+@media (max-width:679px){.st-chapbar{display:none}}
+/* the bar from 1160 to 1439 (measured 2026-11-28: the Studio's English bar ran 113px over at 1200, la fabrique's
+   French one 60px at 1160): the kana waits for 1440, and under 1280 the slabs close up and the dark button leaves
+   the bar (the Contact door is the same way to it) */
+@media (min-width:1160px) and (max-width:1439px){.st-nav__in .st-wm__kana{display:none}}
+@media (min-width:1160px) and (max-width:1279px){
+  .st-nav__links.cmd-bar{gap:6px}
+  .cmd-bar .cmd-slab{padding:0 10px}
+  .st-nav__in:has(.cmd-bar) .st-nav__cta{display:none}
+}

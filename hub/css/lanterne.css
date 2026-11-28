@@ -960,3 +960,27 @@ html:not(.motion-off) .gm-card.is-in[data-gm-up] .gm-rank .gm-rank__seal::after{
    halftone) prints over it like the plate; one soft ink shadow falls away from the plate's sun; no sticker edge */
 .book__cin{position:absolute;inset-inline-start:var(--x,0);bottom:var(--b,0);height:calc(var(--s) * 100%);width:auto;max-width:none;filter:saturate(.9) sepia(.07) contrast(1.03) drop-shadow(-6px 3px 5px rgba(33,30,27,.38))}
 .book__cover:dir(rtl)>.book__cin{inset-inline-start:auto;left:var(--x,0)}
+/* the site's doors on the masthead (2026-11-28, owner's pick « doors on top, chapters below »): from 1011px the
+   mark, the Studio's command bar (.cmd-bar, hub/style.css) and the language switch are the first row, and the
+   page's own links (the way back, its name, its chapters, its button) the row under it; under 1011px the doors are
+   the Menu sheet's first block */
+.lt-doors{display:none}
+.lt-doors .cmd-slab{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}
+@media (min-width:1011px){
+  .lt-doors{display:flex;gap:10px;order:1;margin-inline-start:auto}
+  .mast::after{content:"";order:3;flex-basis:100%;height:0}
+  .mast>.mast__word{order:0}
+  .mast>.lang{order:2}
+  .mast>:not(.mast__word):not(.lt-doors):not(.lang){order:4}
+  .mast{row-gap:4px}
+}
+@media (min-width:1011px) and (max-width:1279px){.lt-doors{gap:6px}.lt-doors .cmd-slab{padding:0 10px}}
+.menu__doors{display:grid;gap:4px;margin:0 0 12px;padding:0 0 12px;border-bottom:2px solid var(--ink)}
+.menu__doors a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:6px 12px;border:2px solid var(--ink);background:var(--cream);text-decoration:none;font:800 var(--fs-lead)/1.1 var(--f-cond)}
+:lang(ar) .menu__doors a{font-family:var(--f-body);font-weight:700}
+.menu__doors small{font:400 var(--fs-small)/1.3 var(--f-body);color:var(--muted)}
+.menu__doors a[aria-current]{background:var(--ink);color:var(--cream)}
+.menu__doors a[aria-current] small{color:var(--on-navy-2)}
+.menu__doors a:hover{background:#F6E2BF}
+.menu__doors a[aria-current]:hover{background:var(--ink)}
+.menu{overflow-y:auto}

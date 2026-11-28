@@ -1435,8 +1435,8 @@ runtimeDeps.length
     // the atlases and their dictionaries at measured + 10%: web3.html 221,819 and web3.ar.js 81,318 on 2026-11-21, once the
     // two client courses (marque, web3 vol. 1) were in with their fiche markup and its runtime strings (SPEC 3.13 had guessed
     // 160 kB; before: 160 kB at jeu.html 153,760, and 65 kB at route.ar.js 58,764)
-    'hub/lanterne': 262 * kB,   // 262 kB on 2026-11-28: the banking book puts the call in the bag (banque.html 261,203)
-    'hub/lanterne/i18n': 93 * kB,   // 93 kB on 2026-11-27: the game card's tapes (case, seal, episode)
+    'hub/lanterne': 265 * kB,   // 265 kB on 2026-11-28: the site's doors on every Librairie masthead and Menu (banque.html 263,237)
+    'hub/lanterne/i18n': 94 * kB,   // 94 kB on 2026-11-28: the site's doors' names and plain lines (web3.ar.js 93,043)
     // the open night cases' own files (2026-11-23, the season plan's per-case budgets: structure 15 kB, fr 51, en 46, ar 59)
     'hub/lanterne/enq': 59 * kB,
     'hub/audio': 1321 * kB,       // 1,200,723 on 2026-11-16 (the workshop radio's tracks: two minutes each, MP3 at 80 kbit/s; +10%)
@@ -1457,7 +1457,7 @@ runtimeDeps.length
     'assets/cv_yasser_hamisse_2026.pdf': 378 * kB,   // 343,053 on 2026-10-31
     // the Librairie's shell and kit, its sheet and the radio moved out of hub/app.js (2026-11-21, measured + 10%)
     'hub/lanterne.js': 60 * kB,        // 57,791 on 2026-11-27 (3D atlases, the tree of knowledge); was a byte-exact ceiling
-    'hub/css/lanterne.css': 85 * kB,   // 84,232 on 2026-11-28: the game UI polish (seal rim, bar ticks and fill, ink bloom, chip hairline, hover and press)
+    'hub/css/lanterne.css': 86 * kB,   // 85,883 on 2026-11-28: the site's doors on the masthead and in the Menu (84,232 before: the game UI polish)
     // « Le web3, sans fumée » vol. 2, the nine modules (2026-11-22, measured + 10%): 33 districts in 9 acts, each with its lab's
     // markup in its resting state (SPEC 3.13 had guessed 420 kB); its two dictionaries and the labs' French lines, fetched with
     // the labs; the labs' script, loaded when an exercise comes near
