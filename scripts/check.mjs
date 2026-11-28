@@ -1436,7 +1436,7 @@ runtimeDeps.length
     // the atlases and their dictionaries at measured + 10%: web3.html 221,819 and web3.ar.js 81,318 on 2026-11-21, once the
     // two client courses (marque, web3 vol. 1) were in with their fiche markup and its runtime strings (SPEC 3.13 had guessed
     // 160 kB; before: 160 kB at jeu.html 153,760, and 65 kB at route.ar.js 58,764)
-    'hub/lanterne': 263 * kB,   // 263 kB on 2026-11-28: the Find's nine lantern parts, names and lines in every language (banque.html 261,702)
+    'hub/lanterne': 264 * kB,   // 264 kB on 2026-11-28: the Find's nine lantern parts plus the banking book's counter link, both in (banque.html 263,150)
     'hub/lanterne/i18n': 95 * kB,   // 95 kB on 2026-11-28: the Find's lantern parts and sound button (web3.ar.js 93,613)
     // the open night cases' own files (2026-11-23, the season plan's per-case budgets: structure 15 kB, fr 51, en 46, ar 59)
     'hub/lanterne/enq': 59 * kB,
