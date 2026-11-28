@@ -48,7 +48,9 @@
 .cast-dock.is-min .cast-btn{display:none}
 
 /* the speech bubble: an ink box with a red shadow, the game's dialogue box */
-.cast-say{width:max-content;max-width:min(300px,calc(100vw - 28px));padding:12px 34px 12px 14px;background:var(--ink);color:var(--paper);border:3px solid var(--paper);box-shadow:6px 6px 0 var(--red);pointer-events:auto;transform-origin:100% 100%}
+.cast-say{width:max-content;max-width:min(300px,calc(100vw - 28px));padding:12px 34px 12px 14px;background:var(--ink);color:var(--paper);border:3px solid var(--paper);box-shadow:6px 6px 0 var(--red);pointer-events:none;transform-origin:100% 100%}
+/* the bubble never blocks the page under it (a footer link, a button); only its close button takes clicks */
+.cast-say .cast-x{pointer-events:auto}
 [dir=rtl] .cast-say{padding:12px 14px 12px 34px;transform-origin:0 100%}
 .cast-say[hidden]{display:none}
 .cast-ghost{visibility:hidden}
