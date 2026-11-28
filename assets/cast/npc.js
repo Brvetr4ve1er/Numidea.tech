@@ -54,7 +54,7 @@
     var body = mk('div', 'npc-body', dlg);
     var head = mk('div', 'npc-head', body);
     var nm = mk('b', 'npc-name', head); nm.id = 'npc-name'; nm.textContent = 'Yasser';
-    el.x = mk('button', 'npc-x', head); el.x.type = 'button'; el.x.textContent = '×';
+    el.x = mk('button', 'npc-x', head); el.x.type = 'button'; mk('i', 'ic-x', el.x);
     el.text = mk('p', 'npc-text', body); el.text.setAttribute('aria-live', 'polite');
     el.more = mk('button', 'npc-more', body); el.more.type = 'button'; el.more.hidden = true; el.more.textContent = '▼';
     el.opts = mk('ol', 'npc-opts', body);
@@ -75,6 +75,8 @@
       var cueOnce = function () { if (root.classList.contains('p4')) { el.hit.classList.add('cue'); setTimeout(function () { el.hit.classList.remove('cue'); }, M(40)); } else setTimeout(cueOnce, 800); };
       setTimeout(cueOnce, 2600);
       idle();
+      // four breaths, then still (no endless loops); coming back into the menu starts four more
+      root.addEventListener('pointerenter', function () { fig.classList.remove('npc-live'); void fig.offsetWidth; fig.classList.add('npc-live'); });
     }
   }
   function labels() {

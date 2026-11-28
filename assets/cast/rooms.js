@@ -71,7 +71,7 @@
       make: function (r, t) {
         var rc = r.rc = mk('div', 'rm-receipt', r);
         mk('b', 'rm-rh', rc, t.head);
-        (t.tiers || []).forEach(function (x) { var l = mk('span', 'rm-rl', rc); mk('span', '', l, x); mk('span', 'rm-ok', l, '✓'); });
+        (t.tiers || []).forEach(function (x) { var l = mk('span', 'rm-rl', rc); mk('span', '', l, x); mk('i', 'rm-ok', l); });
         mk('span', 'rm-rf', rc, t.foot);
         r.stamp = mk('span', 'rm-stamp', r, t.stamp);
       },
