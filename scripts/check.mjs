@@ -1435,7 +1435,7 @@ runtimeDeps.length
     // the atlases and their dictionaries at measured + 10%: web3.html 221,819 and web3.ar.js 81,318 on 2026-11-21, once the
     // two client courses (marque, web3 vol. 1) were in with their fiche markup and its runtime strings (SPEC 3.13 had guessed
     // 160 kB; before: 160 kB at jeu.html 153,760, and 65 kB at route.ar.js 58,764)
-    'hub/lanterne': 261 * kB,   // 261 kB on 2026-11-27: the banking book (banque.html 259,950: 11 districts, live exercises, three languages)
+    'hub/lanterne': 262 * kB,   // 262 kB on 2026-11-28: the banking book puts the call in the bag (banque.html 261,203)
     'hub/lanterne/i18n': 93 * kB,   // 93 kB on 2026-11-27: the game card's tapes (case, seal, episode)
     // the open night cases' own files (2026-11-23, the season plan's per-case budgets: structure 15 kB, fr 51, en 46, ar 59)
     'hub/lanterne/enq': 59 * kB,
@@ -1497,7 +1497,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 74 * MB; // a declared cap, not a measurement (2026-11-27: 70.85 MB published). A merge never raises it; the owner does, on purpose
+  const TOTAL = 80 * MB; // a declared cap, not a measurement; raised by the owner 2026-11-28 from 74 MB (74.09 MB published). A merge never raises it; the owner does, on purpose
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';

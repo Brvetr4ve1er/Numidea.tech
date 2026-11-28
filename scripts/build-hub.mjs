@@ -560,6 +560,8 @@ for (const m of readFileSync(join(HUB, 'app.js'), 'utf8').matchAll(/'(sting-(?:9
 // the character bible shares a few of hub/img's files (the footer sleeper's full-size still): what its page names counts as referenced
 if (existsSync(join(HUB, 'bible/index.html')))
   for (const m of readFileSync(join(HUB, 'bible/index.html'), 'utf8').matchAll(/"\.\.\/img\/([^"?#]+)"/g)) refs.add(`hub/img/${m[1]}`);
+// a Librairie book's own share card (an atlas's "og", 2026-11-28) is named in its head by its full address (https://…/hub/img/…)
+for (const o of LPAGES) for (const m of o.html.matchAll(/\scontent="https:\/\/[^"/]+\/(hub\/img\/[^"?#]+)"/g)) refs.add(m[1]);
 // Kūro's episodes (hub/kuro/*.json, scripts/lib/kuro.mjs) name their scene's objects by path: hub/img/<art>.webp counts
 if (existsSync(join(HUB, 'kuro'))) for (const f of readdirSync(join(HUB, 'kuro')).filter((x) => x.endsWith('.json')))
   for (const m of readFileSync(join(HUB, 'kuro', f), 'utf8').matchAll(/"(?:art|swap)":\s*"([a-z0-9/-]+)"/g)) refs.add(`hub/img/${m[1]}.webp`);
