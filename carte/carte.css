@@ -72,10 +72,16 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 /* the passport: four stamp slots, hollow until visited */
 .ct-pass{display:grid;gap:10px;padding:14px 16px;border:2px dashed var(--dim);box-sizing:border-box;width:100%;max-width:400px}
 .ct-pass__row{list-style:none;margin:0;padding:0;display:flex;gap:12px}
-.ct-stamp{width:52px;height:52px;display:grid;place-items:center;border:2px dashed var(--dim);border-radius:50%;color:var(--dim)}
+.ct-stamp{position:relative;width:52px;height:52px;display:grid;place-items:center;border:2px dashed var(--dim);border-radius:50%;color:var(--dim)}
 .ct-stamp__k{font:900 var(--fs-h4)/1 var(--f-seal);opacity:.45}
 .ct-stamp.is-on{background:var(--red);border:2px solid var(--paper);color:var(--paper);box-shadow:calc(3px * var(--dx)) 3px 0 var(--deep);transform:rotate(-8deg)}
 .ct-stamp.is-on .ct-stamp__k{opacity:1}
+/* a visited city's stamp is one of Kūro's stickers (the owner's c05 pack, 2026-11-28), slapped on slightly askew */
+.ct-stamp__s{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);object-fit:contain;opacity:0}
+.ct-stamp.is-on:has(.ct-stamp__s){background:none;border-color:transparent;box-shadow:none}
+.ct-stamp.is-on .ct-stamp__s{opacity:1}
+.ct-stamp.is-on:has(.ct-stamp__s) .ct-stamp__k{opacity:0}
+.ct-stamp:nth-child(2n).is-on{transform:rotate(7deg)}
 .ct-stamp.is-new{animation:ct-stamp var(--m-land) var(--m-ease)}
 .ct-pass__h{margin:0;font-size:var(--fs-small);color:var(--dim)}
 
@@ -153,11 +159,8 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
    when a city is chosen (carte.js moves him along the path, once) and sits at the gate */
 .m-kuro{opacity:0;pointer-events:none}
 .m-kuro.is-on{opacity:1}
-.m-kuro-o{fill:var(--paper);stroke:var(--paper);stroke-width:5;stroke-linejoin:round}
-.m-kuro-o .m-kuro-c,.m-kuro-o .m-kuro-t,.m-kuro-o .m-kuro-l{fill:none;stroke:var(--paper);stroke-width:7;stroke-linecap:round}
-.m-kuro-i{fill:var(--ink)}
-.m-kuro-i .m-kuro-t,.m-kuro-i .m-kuro-l{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
-.m-kuro-i .m-kuro-c{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round}
+/* a hard paper rim (no blur) so the black cat reads over the Hoggar's ink peaks */
+.m-kuro-f{filter:drop-shadow(1.5px 0 0 var(--paper)) drop-shadow(-1.5px 0 0 var(--paper)) drop-shadow(0 1.5px 0 var(--paper)) drop-shadow(0 -1.5px 0 var(--paper))}
 /* the routes draw themselves once (a mask path running from the HQ), then stay */
 @media (prefers-reduced-motion:no-preference){
   .m-drawl{stroke-dasharray:1 1;animation:m-draw var(--m-draw) var(--m-ease) 300ms backwards}

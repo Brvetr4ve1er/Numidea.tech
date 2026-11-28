@@ -150,23 +150,27 @@
   };
   /* Kūro walks the chosen road: from just outside the HQ's seal to just short of the city's, once; the
      route lights first. Under reduced motion he is simply there. A new choice stops the walk in progress. */
-  const kuro = document.getElementById('m-kuro'), feet = kuro && kuro.querySelector('.m-kuro-f');
+  const kuro = document.getElementById('m-kuro'), feet = kuro && kuro.querySelector('.m-kuro-f'), cel = kuro && kuro.querySelector('.m-kuro-s');
+  // the sprite strip (build-carte.mjs KC): five walk cells, then the sitting one; a cell is 135 px wide
+  const CELL = 135, WALK = 5, SIT = 5, STRIDE = 9;
   let walking = 0;
-  const place = (x, y, dir, bob) => { kuro.setAttribute('transform', `translate(${x.toFixed(1)} ${(y - bob).toFixed(1)})`); feet.setAttribute('transform', `scale(${dir * 1.5} 1.5)`); };
+  const place = (x, y, dir, frame) => { kuro.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); feet.setAttribute('transform', `scale(${dir} 1)`); cel.setAttribute('x', String(-frame * CELL)); };
   const walk = (city) => {
     cancelAnimationFrame(walking);
     const road = document.querySelector(`.m-route[data-route="${city}"]`);
-    if (!kuro || !road || !road.getTotalLength) { if (kuro) kuro.classList.remove('is-on'); return; }
+    if (!kuro || !cel || !road || !road.getTotalLength) { if (kuro) kuro.classList.remove('is-on'); return; }
     const len = road.getTotalLength(), from = 34, to = len - 40;
     const at = (s) => road.getPointAtLength(Math.max(0, Math.min(len, s)));
-    const pose = (s) => { const a = at(s), b = at(s + 2); place(a.x, a.y, b.x >= a.x ? 1 : -1, Math.abs(Math.sin(s / 7)) * 2.4); };
+    const dirAt = (s) => (at(s + 2).x >= at(s).x ? 1 : -1);
+    const pose = (s) => { const a = at(s); place(a.x, a.y, dirAt(s), Math.floor(s / STRIDE) % WALK); };
+    const sit = () => { const a = at(to); place(a.x, a.y, dirAt(to - 4), SIT); };
     kuro.classList.add('is-on');
-    if (still) { pose(to); return; }
+    if (still) { sit(); return; }
     const dur = Math.min(2600, Math.max(900, (to - from) * 2.6)); let t0 = 0;
     const step = (now) => {
       t0 = t0 || now; const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
       pose(from + (to - from) * e);
-      if (k < 1) walking = requestAnimationFrame(step); else { const a = at(to), b = at(to + 2); place(a.x, a.y, b.x >= a.x ? 1 : -1, 0); }
+      if (k < 1) walking = requestAnimationFrame(step); else sit();
     };
     walking = requestAnimationFrame(step);
   };
