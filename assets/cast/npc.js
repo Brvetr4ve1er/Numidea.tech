@@ -162,11 +162,11 @@
     el.dlg.hidden = false; sayBox.classList.add('npc-on'); root.classList.add('npc-talking');
     el.hit.setAttribute('aria-expanded', 'true');
     el.dlg.focus({ preventScroll: true });
-    // stacked layout: the box sits under the cards, so bring it into view
-    if (innerWidth < 760 || innerWidth / innerHeight < .8) el.dlg.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+    // stacked layout: the box is a sheet pinned to the bottom of the screen (cast.css), the page stays where it is
+    html.classList.add('npc-sheet');
   }
   function close(back) {
-    stop(); el.dlg.hidden = true; sayBox.classList.remove('npc-on'); root.classList.remove('npc-talking');
+    stop(); el.dlg.hidden = true; sayBox.classList.remove('npc-on'); root.classList.remove('npc-talking'); html.classList.remove('npc-sheet');
     el.hit.setAttribute('aria-expanded', 'false'); queue = []; line = null;
     if (back) el.hit.focus({ preventScroll: true });
   }

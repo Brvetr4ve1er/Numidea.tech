@@ -48,7 +48,7 @@
 .cast-dock.is-min .cast-btn{display:none}
 
 /* the speech bubble: an ink box with a red shadow, the game's dialogue box */
-.cast-say{max-width:min(300px,calc(100vw - 28px));padding:12px 34px 12px 14px;background:var(--ink);color:var(--paper);border:3px solid var(--paper);box-shadow:6px 6px 0 var(--red);pointer-events:auto;transform-origin:100% 100%}
+.cast-say{width:max-content;max-width:min(300px,calc(100vw - 28px));padding:12px 34px 12px 14px;background:var(--ink);color:var(--paper);border:3px solid var(--paper);box-shadow:6px 6px 0 var(--red);pointer-events:auto;transform-origin:100% 100%}
 [dir=rtl] .cast-say{padding:12px 14px 12px 34px;transform-origin:0 100%}
 .cast-say[hidden]{display:none}
 .cast-ghost{visibility:hidden}
@@ -161,6 +161,7 @@
 .npc-text{margin:0;min-height:2.6em;font:700 18px/1.35 var(--display);cursor:pointer}
 .npc-more{display:block;margin:2px 0 0 auto;width:44px;height:32px;border:0;background:none;color:var(--red);font:400 16px/1 var(--mono);cursor:pointer;animation:npcNudge 667ms ease-in-out 8 alternate}
 .npc-more[hidden]{display:none}
+@keyframes npcSheet{from{transform:translateY(24px);opacity:0}}
 @keyframes npcNudge{to{transform:translateY(4px)}}
 .npc-opts:empty{display:none}
 .npc-opts{list-style:none;margin:8px 0 0;padding:0;border-top:1px dashed rgba(243,236,225,.35)}
@@ -189,15 +190,21 @@
 [dir=rtl] .npc-o a,[dir=rtl] .npc-o button{animation-name:npcInR}
 [dir=rtl] .nl-say.npc-on{left:320px}
 @media (max-width:759.98px),(max-aspect-ratio:4/5){
- .nl-say.npc-on,[dir=rtl] .nl-say.npc-on{left:auto;bottom:auto;width:100%}
- .npc-dlg{grid-template-columns:72px 1fr;gap:12px;padding:12px 14px}
+ /* phones: the menu's own text box keeps its place (no layout shift), and the dialogue is a sheet pinned to the
+    bottom of the screen, like a game's text box; it hugs its text, and long choice lists scroll inside it */
+ .nl-say.npc-on,[dir=rtl] .nl-say.npc-on{left:auto;bottom:auto;width:100%;transform:none;transition:none}
+ .nl-say.npc-on .nl-say-in{display:block;visibility:hidden}
+ .npc-dlg{position:fixed;z-index:90;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-height:min(62vh,470px);max-height:min(62svh,470px);overflow-y:auto;overscroll-behavior:contain;
+   grid-template-columns:72px 1fr;gap:12px;padding:12px 14px;animation:npcSheet 250ms cubic-bezier(.16,1,.3,1) both}
+ .npc-head{position:sticky;top:-12px;z-index:1;margin:-12px 0 4px;padding-top:12px;background:var(--ink)}
+ .npc-sheet .cast-dock{opacity:0;visibility:hidden}
  .npc-por{width:72px;height:69px}
  .npc-face{--cw:108px}
  .npc-text{font-size:16px}
  .npc-o a,.npc-o button{min-height:44px;align-items:center}
  .npc-emote{width:48px;height:48px;font-size:42px;line-height:48px}
 }
-@media (prefers-reduced-motion:reduce){.npc-emote.on,.npc-emote.e-zz,.npc-o a,.npc-o button,.npc-more,.nl-tarot.npc-kr{animation:none}.npc-cue{transition:none}}
+@media (prefers-reduced-motion:reduce){.npc-dlg,.npc-emote.on,.npc-emote.e-zz,.npc-o a,.npc-o button,.npc-more,.nl-tarot.npc-kr{animation:none}.npc-cue{transition:none}}
 
 /* ---- the "En scène" card as a live preview of each room (rooms.js, 2026-11-28) ---- */
 .nl-cut.rooms-on .nl-cut-prop,.nl-cut.rooms-on .nl-cut-slot{display:none}
