@@ -788,3 +788,15 @@ html[dir="rtl"] .btn{font-family:var(--ar);font-weight:700;text-transform:none;l
 @media (max-width:719px){.index a{padding:9px}}
 .visit{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 html[dir="rtl"] .visit{letter-spacing:0;text-transform:none;font-family:var(--ar);font-size:14px}
+
+/* LEGACY THEME (owner, 2026-11-28): the band at the very top, above the
+   masthead (assets/styles.css says why; here the masthead is sticky, so the
+   band simply scrolls away above it) */
+.idbar{display:flex;justify-content:center;height:28px;background:var(--paper);border-bottom:1px solid var(--line)}
+.idbar-a{display:inline-flex;align-items:center;gap:8px;padding-inline:16px;font:500 12px/1 var(--mono);letter-spacing:.16em;color:var(--muted);text-decoration:none;transition:color var(--t-hover)}
+.idbar-a::before{content:"";width:6px;height:6px;border:1.5px solid currentColor;transform:rotate(45deg)}
+.idbar-a:hover{color:var(--ink)}
+.idbar-a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+/* 2026-11-28 integration: on phones and touch screens the band is 45px so its link is a 44px tap target (vbugs SMALLTAP) */
+@media (max-width:680px),(pointer:coarse){.idbar{height:45px}}
+@media print{.idbar{display:none}}

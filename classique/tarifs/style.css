@@ -1,0 +1,391 @@
+/* ============================================================
+   NUMIDEA LABS — the price guide (tarifs/, en/tarifs/, ar/tarifs/): the
+   rules this page alone needs. Everything it shares with the home page
+   (the navbar, the tiers, the estimator, the market table, the FAQ
+   entries) is styles.css's, loaded before this file; the themes are
+   themes.css's. Written against the theme contract's tokens, so every
+   theme serves this page as it serves the home.
+   ============================================================ */
+
+/* the jump row's height, for whatever sticks under it (styles.css's
+   estimate panel reads it); 0 where the row is not sticky (below) */
+#pricing{--jump-h:60px}
+
+/* the page opens under the fixed navbar, with no hero to clear it */
+.tarifs>section:first-child{padding-top:calc(var(--nav-h) + var(--s-7))}
+@media (min-width:960px){.tarifs>section:first-child{padding-top:calc(var(--nav-h) + var(--s-8))}}
+
+/* the page title: the section heading's accent (h2.sec in styles.css), a
+   size over it, as an h1, since it is the page's one */
+h1.sec{font-family:var(--font-display);font-weight:600;font-size:clamp(26px, 14px + 3.33vw, 62px);letter-spacing:-.025em;line-height:1.04;margin-bottom:var(--s-6);max-width:11.934em}
+h1.sec{text-wrap:balance}   /* no "2026." alone on the last line (home-20) */
+h1.sec em{font-family:inherit;font-style:normal;color:var(--crimson-text)}
+html[dir="ltr"] h1.sec{font-family:var(--font-head);font-weight:var(--head-weight);letter-spacing:var(--head-tracking)}
+html[dir="ltr"] h1.sec em{font-family:var(--font-head-em)}
+html[dir="rtl"] h1.sec{letter-spacing:0}
+/* the Arabic title's accent stays whole on its line: its "2026." comes from
+   a face the page does not preload, and when it arrived late the line broke
+   anew and the title moved under the reader (a layout shift of 0.016) */
+@media (min-width:600px){html[dir="rtl"] .t-hero h1 em{white-space:nowrap}}
+
+/* The answer first: the title, the three tiers in one line each, the lead
+   and the two ways on. From 760px the tiers take the right column, level
+   with the title, where the half-width title left the hero empty. */
+.t-hero{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.t-hero>.sec-lead{margin-bottom:0}
+/* The first screen arrives as the home's hero does: each part rises 10px
+   in 500, an eighth of a beat after the one before (transform only, so the
+   title is painted, and credited as painted, from the first frame). Arriving
+   by a page change, it waits under the page being lifted off, then plays. */
+@media (prefers-reduced-motion:no-preference){
+  .t-hero>:is(.kicker,h1,.t-receipt,.sec-lead,.tarifs-top),#pricing>.t-jump{animation:hero-rise-solid var(--m-reveal) var(--m-ease-enter) both}
+  .t-hero>h1{animation-delay:var(--m-step)}
+  .t-hero>:is(.t-receipt,.sec-lead){animation-delay:calc(2 * var(--m-step))}
+  .t-hero>.tarifs-top,#pricing>.t-jump{animation-delay:calc(3 * var(--m-step))}
+  html:active-view-transition :is(.t-hero>*,#pricing>.t-jump){animation-play-state:paused}
+}
+@media screen and (min-width:760px){
+  .t-hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:calc(2 * var(--col-gap));
+    grid-template-areas:"k a" "h a" "l a" "c a";grid-template-rows:auto auto auto 1fr}   /* a taller column of answers grows the last row only: spread over the four, it moved the title as the figures' face arrived */
+  .t-hero>.kicker{grid-area:k}
+  .t-hero>h1{grid-area:h}
+  .t-hero>.sec-lead{grid-area:l}
+  .t-hero>.tarifs-top{grid-area:c}
+  .t-hero>.t-receipt{grid-area:a;align-self:center;margin:0}
+}
+/* the three answers: rows between hairlines, not three more boxes; each
+   leads to the tier cards */
+.t-ans{list-style:none;margin:0 0 var(--s-6);padding:0;border-top:1px solid var(--hairline)}
+.t-ans li{border-bottom:1px solid var(--hairline)}
+.t-ans a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n t" "r r";align-items:baseline;gap:var(--s-1) var(--s-4);
+  padding:var(--s-3) 0;color:inherit;text-decoration:none}
+.t-ans-n{grid-area:n;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--body-strong)}
+.t-ans .t-time{grid-area:t;margin:0;padding:0;border:0;text-align:end}
+.t-ans .t-range{grid-area:r;margin:0;white-space:nowrap}
+/* the figures take one width, the widest range's in either face (9.66em in
+   Geist, 9.09 in its fallback): the currency stands in one column, and it
+   stays put when Geist arrives late (the Arabic page does not preload it; the
+   re-set moved the currency, a layout shift of 0.007 on the first screen) */
+.t-ans .t-range b{display:inline-block}
+.t-ans .t-range .cur{margin-inline-start:-.1em}   /* the unit right after the figure, a thin space apart (home-21: a 9.8em column left "DA" stranded at the edge) */
+html[dir="rtl"] .t-ans-n{letter-spacing:0;text-transform:none}
+.t-ans a:focus-visible .t-range{color:var(--crimson-text)}
+@media (hover:hover){.t-ans a:hover .t-range{color:var(--crimson-text)}}
+
+/* the guide's parts: the home's section heading (h2.sec), a part each,
+   matching the jump row; the whole width (styles.css sets a section's
+   own heading in the header's six columns) */
+#pricing h2.sec{grid-column:1/-1;max-width:none;margin:var(--sec-pad) 0 var(--s-6)}
+#pricing h2.sec+.sec-lead,.t-est>.sec-lead{grid-column:1/-1;margin-bottom:var(--s-6)}
+/* a part's two lead lines (the market's: what the guide's reference part covers, then the part's own): the first sits close over the second */
+#pricing h2.sec+.sec-lead.t-sub{margin-bottom:var(--s-2)}
+#pricing .sec-lead.t-sub+.sec-lead{margin-bottom:var(--s-6)}
+/* the lines under the guide's part headings sit close under them: the heading's own gap is the lead's */
+#pricing h2.sec:has(+.sec-lead){margin-bottom:var(--s-3)}
+
+/* the estimator's part: its heading is the summary of an open <details>
+   (scripts/build-tarifs.mjs unfold()), drawn as the other parts' headings */
+.t-est>summary{display:flex;align-items:center;min-height:44px;list-style:none;cursor:pointer;margin:var(--sec-pad) 0 var(--s-6)}   /* a 44px target (vbugs SMALLTAP): the part's spacing is the summary's, not its heading's */
+#pricing .t-est>summary>h2.sec{margin:0}
+.t-est>summary::-webkit-details-marker{display:none}
+.t-est>summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+
+/* The comparison and the models are parts of the page, not panels: their
+   frames held the table's own frame and the model cards, three edges deep,
+   and left a phone a 250px measure */
+#pricing :is(.market,.models){border:0;border-radius:0;padding:0;background:none;box-shadow:none;margin:0}
+/* their titles, an h3 under the part's h2 (h4 on the home's folded panel) */
+.md-card h3{font-family:var(--font-display);font-weight:600;font-size:var(--t-title);line-height:1.2;letter-spacing:-.01em;color:var(--ice);text-wrap:balance}
+html[dir="rtl"] .md-card h3{font-family:var(--font-ar-display)}
+/* the table's rows are cards on a phone (styles.css): Numidea's figure and
+   Algeria's, the comparison that matters, come first */
+@media (max-width:959px){.mk-table tbody th{order:-3}.mk-table td.mk-nl{order:-2}.mk-table td[data-mk="dz"]{order:-1}}
+
+/* the navbar marks this page, as the scroll-spy marks a section on the home */
+.nav-links a[aria-current="page"]{color:var(--ice)}
+.nav-links a[aria-current="page"]::after{transform:none;opacity:1}   /* styles.css draws the mark under every link, unseen until current */
+
+/* The guide's parts, kept under the navbar while the page scrolls: five
+   chips, a 44px target each, the row sliding sideways where they do not
+   fit, and fading at its end so the chips past it read as more. The
+   reading position marks its chip (aria-current, from the scroll-spy). */
+#pricing>.t-jump{position:sticky;top:var(--nav-h);z-index:5;display:flex;gap:var(--s-2);overflow-x:auto;scrollbar-width:none;
+  box-sizing:border-box;height:var(--jump-h);align-items:center;margin:var(--s-6) 0 0;padding:0;
+  background:var(--nav-glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
+html[dir="rtl"] #pricing>.t-jump{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 32px),transparent)}
+#pricing>.t-jump::-webkit-scrollbar{display:none}
+.t-jump a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-4);border:1px solid var(--hairline);border-radius:var(--r-sm);
+  font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--body-strong);text-decoration:none;
+  transition:color var(--t-hover),border-color var(--t-hover),background-color var(--t-hover)}   /* the current chip's fill too: it snapped */
+.t-jump a:last-child{margin-inline-end:32px}   /* clear of the fade once scrolled to the end */
+.t-jump a:focus-visible,.t-jump a[aria-current]{color:var(--ice);border-color:var(--teal)}
+.t-jump a[aria-current]{background:color-mix(in srgb,var(--teal) 12%,transparent)}
+@media (hover:hover){.t-jump a:hover{color:var(--ice);border-color:var(--teal)}}
+html[dir="rtl"] .t-jump a{letter-spacing:0;text-transform:none}
+/* On a phone and on a short screen the row stays where it is, under the
+   lead: stuck, it and the navbar took 30% of a 640x400 window, and with the
+   phone bar and the estimate panel 44% of a phone over the estimator */
+@media (max-width:599px),(max-height:520px){
+  #pricing{--jump-h:0px}
+  #pricing>.t-jump{position:static;height:auto;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;margin-top:var(--s-5)}
+}
+/* a phone's row is one line that slides sideways (the chips are 44px, and
+   the two rows they wrapped to took 96px of a screen), fading at its end */
+@media (max-width:599px){
+  #pricing>.t-jump{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);scroll-snap-type:x proximity}
+  html[dir="rtl"] #pricing>.t-jump{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent)}
+  .t-jump a{scroll-snap-align:start}
+}
+/* a short screen (landscape) keeps the chips wrapping, in the flow */
+@media (min-width:600px) and (max-height:520px){
+  #pricing>.t-jump{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .t-jump a:last-child{margin-inline-end:0}
+}
+/* a chip lands its part below the navbar and the row */
+#pricing h2.sec,#market,#models{scroll-margin-top:calc(var(--nav-h) + var(--jump-h) + var(--s-4))}
+
+/* the way on: the Aperçu and WhatsApp, as the hero offers them */
+.tarifs-next{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);margin-top:var(--s-8)}
+.tarifs-next .btn{width:100%;justify-content:center}
+.tarifs-top{margin-top:var(--s-6);margin-bottom:0;max-width:640px}
+@media (max-width:559px){.tarifs-next{grid-template-columns:1fr}}
+
+/* ---- the answers on a receipt (W06a, 2026-11-19): cream paper in both
+   themes, ink and mono lines, dashed rules between the three ranges, the
+   lower edge torn in a zigzag (a mask), and the red seal of a published price
+   stamped on it once (the home's seal, four cuts of 83). Static with reduced
+   motion. ---- */
+/* overflow clipped: the stamp lands from 1.9 times its size, which widened a phone page for a frame */
+.t-receipt{position:relative;overflow:clip;margin:0 0 var(--s-6);padding:var(--s-4) var(--s-5) calc(var(--s-5) + 50px);background:#F3ECE1;color:#211E1B;
+  box-shadow:6px 6px 0 rgba(0,0,0,.28);
+  --zz:linear-gradient(135deg,#000 7px,#0000 0) 0 100%/14px 10px repeat-x,linear-gradient(225deg,#000 7px,#0000 0) 0 100%/14px 10px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 9px) no-repeat;
+  -webkit-mask:var(--zz);mask:var(--zz)}
+html[dir="rtl"] .t-receipt{box-shadow:-6px 6px 0 rgba(0,0,0,.28)}
+/* in the hero's narrow second column (760-1099) the widest range and its currency need the receipt's side margins */
+@media screen and (min-width:760px) and (max-width:1099px){.t-receipt{padding-inline:var(--s-3)}.t-receipt .t-range b{font-size:20px}}
+.t-receipt .t-ans{margin:0;border-top:1px dashed rgba(33,30,27,.45)}
+.t-receipt .t-ans li{border-bottom:1px dashed rgba(33,30,27,.45)}
+.t-receipt :is(.t-ans-n,.t-time){color:#4A433B}
+.t-receipt .t-range,.t-receipt .t-range b{color:#211E1B}
+.t-receipt .t-range .cur{color:#4A433B}
+.t-receipt .t-ans a:focus-visible .t-range{color:#A3261C}
+.t-receipt .t-ans a:focus-visible{outline:2px solid #A3261C;outline-offset:2px}
+@media (hover:hover){.t-receipt .t-ans a:hover .t-range{color:#A3261C}}
+.t-seal{position:absolute;inset-block-end:16px;inset-inline-end:var(--s-5);display:grid;place-items:center;width:76px;height:76px;border-radius:50%;
+  background:#A9302A;box-shadow:inset 0 0 0 3px #A9302A,inset 0 0 0 5px #FFF6EE;color:#FFF6EE;font-family:var(--font-mono);font-weight:700;font-size:10px;letter-spacing:.08em;
+  text-transform:uppercase;line-height:1.15;text-align:center;padding:0 10px;transform:rotate(-12deg);opacity:.92;pointer-events:none}
+html[dir="rtl"] .t-seal{font-family:var(--font-ar-body);letter-spacing:0;text-transform:none;font-size:12px}
+@media (prefers-reduced-motion:no-preference){
+  .t-seal{animation:seal-stamp var(--m-enter) steps(3) calc(6 * var(--m-step)) both}
+  html:active-view-transition .t-seal{animation-play-state:paused}
+}
+/* the seal sits in the paper's foot, under the last rule, never over a figure */
+@media (max-width:599px){.t-receipt{padding-inline:var(--s-4);padding-bottom:calc(var(--s-4) + 46px)}.t-seal{width:64px;height:64px;font-size:9px;inset-inline-end:var(--s-4);inset-block-end:14px}}
+@media print{.t-receipt{-webkit-mask:none;mask:none;box-shadow:none;border:1px solid #000}.t-seal{animation:none}}
+
+/* ---- the Studio's console at the head of the models (W06b): a framed
+   square panel (the drawing's own ratio: a 4:3 cut lost Kūro's ears and the
+   console's feet, 2026-11-19), the mono caption under the picture, one link to
+   the Studio's price console ---- */
+.t-console{display:block;width:min(100%,280px);margin:0 0 var(--s-5);color:inherit;text-decoration:none}
+.t-console__art{display:block;aspect-ratio:1/1;overflow:hidden;background:#F1E8D4;border:2px solid var(--ice);box-shadow:6px 6px 0 var(--nsp-red)}
+html[dir="rtl"] .t-console__art{box-shadow:-6px 6px 0 var(--nsp-red)}
+.t-console__art img{display:block;width:100%;height:100%;object-fit:cover}
+.t-console__cap{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--s-2);font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted);
+  text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--crimson-text) 45%,transparent);text-underline-offset:5px}
+html[dir="rtl"] .t-console__cap{font-family:var(--font-ar-body);letter-spacing:0;text-transform:none;font-size:var(--t-small)}
+@media (hover:hover){.t-console:hover .t-console__cap{color:var(--crimson-text);text-decoration-color:currentColor}}
+.t-console:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+/* the lead no longer follows the h2 (the panel sits between them in the
+   source), so it gets its own foot: 32px plus the badge's 12px lift, so the
+   NOTRE MODÈLE tab never touches the lead's last line (2026-11-19) */
+#pricing .models>.sec-lead{margin-bottom:calc(var(--s-6) + 12px)}
+@media (min-width:1100px){
+  /* the panel floats at the plate's top right, from the 04 numeral down: the
+     rule stops at it and the heading starts right under the rule; 200px
+     wide, its caption on one line */
+  #pricing .models{display:grid;grid-template-columns:minmax(0,1fr) 200px;column-gap:var(--s-6);align-items:start}
+  #pricing .models>*{grid-column:1/-1}
+  #pricing .models>.t-pl{grid-column:1;grid-row:1}
+  #pricing .models>.t-console{grid-column:2;grid-row:1/span 3;justify-self:end;width:100%;margin:var(--sec-pad) 0 0;display:flex;flex-direction:column;align-items:flex-end}
+  #pricing .models>.t-console .t-console__art{width:100%}
+  #pricing .models>.t-console .t-console__cap{white-space:nowrap;letter-spacing:.06em}
+  #pricing .models>:is(h2.sec,.sec-lead){grid-column:1}
+  #pricing .models>h2.sec{grid-row:2;align-self:start}
+  #pricing .models>.sec-lead{grid-row:3;align-self:start}
+  #pricing .models>.md-grid{margin-top:var(--s-6)}
+}
+@media print{.t-console{display:none}}
+
+/* paper: the guide's address, the studio's email and WhatsApp number and
+   the guide's edition close the printed copy; the screen has them in the
+   footer */
+.t-print{display:none}
+@media print{
+  .t-print{display:block;margin-top:var(--s-6);padding-top:var(--s-3);border-top:1px solid #000;font-size:var(--t-small);color:#000}
+  .t-hero{display:block}
+  .tarifs-next{display:none}
+  /* the market chart's bars are fills, which paper drops: the table under it
+     carries the same figures */
+  .mkv{display:none!important}
+  #pricing h2.sec{margin-top:var(--s-7);break-after:avoid}
+}
+
+/* ---- the guide's five planche heads (the home's, 01 to 05) ----
+   An empty, aria-hidden span before each part's heading: the outlined brass
+   numeral, then the dimension rule running out to "Pl. n/5". The heading
+   under it says the word. Arabic keeps the figures alone, in Plex Arabic,
+   with the rule mirrored, as the home does. */
+.tarifs{counter-reset:tpl}
+.t-pl{--k:var(--hairline-2);display:flex;align-items:flex-end;gap:var(--s-3);margin:var(--sec-pad) 0 var(--s-4);counter-increment:tpl;
+  font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--muted)}
+.t-pl::before{content:counter(tpl,decimal-leading-zero);font-family:var(--font-deco);font-weight:400;font-size:var(--numeral);line-height:.8;letter-spacing:0;
+  padding-inline-end:var(--s-4);margin-block-end:-.02em;
+  color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--crimson) 80%,transparent);font-variant-numeric:tabular-nums}
+.t-pl::after{--lw:calc(var(--lwc) * 1ch + var(--lwc) * .08em + 14px);
+  content:var(--pl) counter(tpl) "/5";content:var(--pl) counter(tpl) "/5" / "";
+  flex:1 1 auto;direction:ltr;unicode-bidi:isolate;text-align:end;white-space:nowrap;padding-bottom:var(--s-1);
+  line-height:1.4;letter-spacing:.08em;font-variant-numeric:tabular-nums;
+  background:
+    linear-gradient(var(--k),var(--k)) 0 calc(100% - .7em - var(--s-1) / 2)/calc(100% - var(--lw)) 1px no-repeat,
+    linear-gradient(var(--k),var(--k)) calc(100% - var(--lw)) calc(100% - .7em - var(--s-1) / 2 + 4px)/1px 9px no-repeat}
+html[dir="rtl"] .t-pl::before{font-family:var(--font-ar-display);font-weight:600}
+html[dir="rtl"] .t-pl::after{text-align:start;
+  background:
+    linear-gradient(var(--k),var(--k)) 100% calc(100% - .7em - var(--s-1) / 2)/calc(100% - var(--lw)) 1px no-repeat,
+    linear-gradient(var(--k),var(--k)) var(--lw) calc(100% - .7em - var(--s-1) / 2 + 4px)/1px 9px no-repeat}
+/* the part's own heading no longer carries the section gap above it: the head's is */
+#pricing .t-pl+h2.sec,#pricing .t-pl+.t-est>summary,#pricing :is(.market,.models)>.t-pl+h2.sec{margin-top:0}
+#pricing .t-pl+.t-est>summary{margin-top:0}
+/* a chip lands the part at its head, not its heading */
+.t-pl{scroll-margin-top:calc(var(--nav-h) + var(--jump-h) + var(--s-4))}
+@media print{.t-pl{display:none}}
+
+/* ---- the market table on a phone: the figure and its currency on one line ---- */
+@media (max-width:959px){
+  .mk-table td{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--s-2)}
+  .mk-table td::before{flex:0 0 40%;margin-inline-end:var(--s-2)}
+  .mk-table td .cur{flex:none}
+  .mk-table td.mk-nl{box-shadow:inset 3px 0 0 var(--teal)}
+  html[dir="rtl"] .mk-table td.mk-nl{box-shadow:inset -3px 0 0 var(--teal)}
+}
+
+/* ================= mobile and tablet pass (audit 2026-11-14) ================= */
+
+/* ---- the hero's answers on a phone (T6, T7): the currency stands against its
+   figure, and the rows wrap rather than widen a 280px layout ---- */
+@media (max-width:599px){
+  .t-ans .t-range b{min-width:0}
+}
+@media (max-width:330px){
+  .t-ans .t-range{white-space:normal}
+}
+
+/* ---- the market, below the chart's width (T2, T3): one card per project type,
+   on a tablet two to a row. The chart that needed a mouse for its figures is
+   gone here, and the table's four columns (a fourth of them cut off on every
+   tablet) with it. Each figure carries a thin bar along the foot of its row on
+   the chart's own logarithmic scale (the cell's --lo and --w, written by
+   scripts/build-tarifs.mjs from the cell's own range): Numidea's in teal, the
+   markets' faint, a range with no ceiling fading out. ---- */
+@media screen and (max-width:959px){
+  #market .mkv{display:none}
+  .mk-table tbody{gap:var(--s-2)}
+  .mk-table tbody th{padding:var(--s-2) var(--s-4)}
+  .mk-table td{position:relative;padding:6px var(--s-4) 9px;column-gap:var(--s-3)}
+  .mk-table td::before{flex-basis:38%}
+  .mk-table td::after{content:"";position:absolute;bottom:0;inset-inline-start:var(--lo,0);width:var(--w,0);height:3px;border-radius:2px;
+    background:color-mix(in srgb,var(--body-strong) 40%,transparent)}
+  .mk-table td.mk-nl::after{height:4px;background:var(--teal)}
+  .mk-table td.mk-open::after{-webkit-mask-image:linear-gradient(90deg,#000 var(--solid,50%),transparent);mask-image:linear-gradient(90deg,#000 var(--solid,50%),transparent)}
+  html[dir="rtl"] .mk-table td.mk-open::after{-webkit-mask-image:linear-gradient(270deg,#000 var(--solid,50%),transparent);mask-image:linear-gradient(270deg,#000 var(--solid,50%),transparent)}
+  .mk-table caption{padding-bottom:var(--s-2)}
+}
+/* the cards of a phone (styles.css draws them under 600px), kept to 959px */
+@media screen and (min-width:600px) and (max-width:959px){
+  .mk-scroll,html[dir="rtl"] .mk-scroll{overflow:visible;border:0;background:none;-webkit-mask-image:none;mask-image:none}
+  .mk-table{min-width:0;display:block}
+  .mk-table caption{display:block;padding-inline:0}
+  .mk-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .mk-table tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .mk-table tbody tr{display:flex;flex-direction:column;border:1px solid var(--hairline);border-radius:var(--r-md);background:color-mix(in srgb,var(--void) 40%,transparent);overflow:hidden}
+  .mk-table tbody th,.mk-table th:first-child{display:block;position:static;width:auto;min-width:0;white-space:normal;border-bottom:1px solid var(--hairline)}
+  .mk-table td{display:flex;white-space:normal;border-bottom:1px solid var(--hairline)}
+  .mk-table td::before{content:attr(data-l);font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--faint);font-weight:400}
+  .mk-table td.mk-nl::before{color:var(--teal-text)}
+  .mk-table tbody tr>*:last-child{border-bottom:0}
+}
+@media (forced-colors:active){
+  .mk-table td::after{forced-color-adjust:none;background:GrayText}
+  .mk-table td.mk-nl::after{forced-color-adjust:none;background:Highlight}
+}
+
+/* ---- the tiers on a tablet (T4): three abreast from 800px, as from 961px on
+   the home (a card is 190px of text there, which holds the widest figure at
+   14px: below it the figure ran out of its card); from 700 to 799px two
+   cards under the recommended one, which takes the row, the others' lists in
+   one column ---- */
+@media screen and (min-width:800px) and (max-width:960px){
+  .tarifs .tiers{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tarifs .tiers>.tier{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 6;align-content:start;padding:var(--s-4)}
+  .tarifs .t-list{display:grid;columns:auto}
+  .tarifs .t-list li{margin-bottom:0}
+  .tarifs .tier .t-range{font-size:14px}
+  .tarifs .tier .t-pop{inset-inline-start:var(--s-4)}
+}
+@media screen and (min-width:700px) and (max-width:799px){
+  .tarifs .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tarifs .tier-pop{grid-column:1/-1;order:-1}
+  .tarifs .tier:not(.tier-pop) .t-list{columns:1}
+}
+/* the hero's two buttons stack in the narrower column of a tablet */
+@media screen and (min-width:760px) and (max-width:1099px){
+  .tarifs-top{grid-template-columns:1fr}
+}
+
+/* ---- the models and what moves a quote, shorter on a phone (T5) ---- */
+@media (max-width:720px){
+  .md-grid{gap:var(--s-3);margin-bottom:var(--s-6)}
+  .md-card .md-where{padding-top:var(--s-2)}
+  .md-sub{margin-bottom:var(--s-3)}
+}
+@media (min-width:340px) and (max-width:720px){
+  .md-drivers{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3) var(--s-4)}
+  .md-drivers li{padding-inline-start:var(--s-3)}
+  .md-drivers span{font-size:var(--t-small);line-height:1.5}
+}
+
+/* ---- the estimate beside its options on a short, wide screen (T10): a phone on
+   its side (below 600px tall styles.css leaves the panel in the flow above the
+   options, out of sight while one ticks them). Two columns, the panel kept in
+   view by sticking beside them, under the navbar. ---- */
+@media (min-width:640px) and (max-height:599px){
+  .est-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+  .est-out{order:0;position:sticky;top:calc(var(--nav-h) + var(--s-2));align-self:start;border-bottom:0;border-inline-start:1px solid var(--hairline);
+    gap:var(--s-1);padding:var(--s-3) var(--s-4)}
+  /* it stays short while it follows (the fixed and sticky chrome may cover 30% of a short screen): the figure, the weeks and the way on */
+  .est-out :is(.eo-fine,.eo-sum,.esc){display:none}
+  .est-out .eo-k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .est-out .btn{min-height:44px;padding-block:var(--s-2);margin-top:var(--s-1)}
+}
+
+/* ---- enh3 (2026-11-23): the jump row from 720px, where its five chips fit.
+   No end fade (it drew a dark patch at the row's end in the hero: there is
+   nothing past it to hint at); stuck under the navbar (app.js sets .stuck)
+   its backing runs the page's full width, so no card shows beside it; in
+   the flow it has none (home-22) ---- */
+@media (min-width:720px) and (min-height:521px){
+  #pricing>.t-jump{-webkit-mask-image:none;mask-image:none;overflow:visible;
+    box-shadow:0 0 0 100vmax var(--nav-glass);clip-path:inset(0 -100vmax)}
+  #pricing>.t-jump a:last-child{margin-inline-end:0}
+  html.js #pricing>.t-jump:not(.stuck){background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+}
+/* ---- the day-rate callout and the conversion note side by side from 1100 (craft-22: 700px of nothing beside them) ---- */
+@media (min-width:1100px){
+  /* a flex row, not a grid (the section bands' gutter check reads a grid's spanned rows as columns) */
+  #pricing .market{display:flex;flex-wrap:wrap;column-gap:calc(2 * var(--col-gap));align-items:flex-start}
+  #pricing .market>*{flex:0 0 100%}
+  #pricing .market>.mk-day{flex:1 1 0;min-width:0;margin-bottom:0}
+  #pricing .market>.mk-note{flex:1 1 0;min-width:0;align-self:center;margin:var(--s-5) 0 0}
+}

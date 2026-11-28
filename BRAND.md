@@ -866,6 +866,23 @@ own mistake at card scale, and the Aperçu's path runs under both halves as a
 row of its own, five steps abreast with the line horizontal (the marker sits
 ABOVE its copy, or the line strikes through the titles).
 
+## The first screens (2026-11-28)
+
+*The home* opens on a **temporary hero** (`section.offer.hero-pro`, marked TEMPORARY HERO in index.html until the
+owner sends his hero idea): realistic and professional, no character. The offer's sentence is the h1, then the
+lede, the two buttons (Aperçu, WhatsApp), the terms, the proof as chips (`proof.line`) and one delivered client
+site in a browser frame with a hard drop (Bordj Steel's home page, a still capture, no carousel), linked to its case
+page. One column on a phone; from 960px the words on seven tracks and the frame on five. It keeps the offer's
+classes, so design-check's offer checks, build-tarifs' WhatsApp button and build-lang's baking read it unchanged.
+
+*The Studio* (`/hub/`) opens on the **game menu** (`assets/menu/`, `assets/kit/`), moved there from the home the
+same day: the owner wants the gamified intro on the workshop's intro, not on the first page. Its words are the
+Studio's `menu.*` keys (the home's strings by `@home:`, so one wording), its card « L'Atelier » is « L'Aperçu »
+there (#preview), Tarifs and Travaux point at the page's own #pricing and #work, and the language switch
+rewrites it in place (`numidea:lang`). The Studio's former hero stands under it as an intro band (`#intro`), with
+the page's one h1 and the rig. The arrival sting is held off (`mf` in the head script, `.nl-menu` in app.js);
+the rig's replay control still plays it.
+
 ## The hero as a drafting sheet
 
 *Removed on 2026-11-27 (owner decision: the game menu, `assets/menu/`, is the
@@ -4109,3 +4126,71 @@ The whole-site audit's fix plan, by page. Each line is a rule the page keeps now
   and its `.tel` rule are gone), and the captions say the contact details are
   left empty. The masters (HUB_STUDIO_DIR) still carry the number: retouch
   them the same way before `build-hub-img.mjs` runs again.
+
+## Legacy theme: /classique/ (owner, 2026-11-28)
+
+The owner asked for « a button at the very top called LEGACY THEME, so clients who do not want my identity see the default
+page, clean and professional ». The main pages (home, price guide, case pages, in the three languages) open with a 28 px
+band (`.idbar`) holding one link, labelled « LEGACY THEME » in every language (the owner's name for it; its accessible
+name is translated, `identity.legacyAria`). It leads to `classique/`: the same pages as they were live at 9c3f0d6
+(2026-11-26), navy and brass (Arcanum) or paper and brass (Daylight), headings in Cinzel and the swash in Cinzel
+Decorative. That is the one place Cinzel stays outside the Lanterne, by the owner's explicit choice. The choice is
+remembered (`numidea-identity` = `classique`, stored by classique/'s head script from `?identity=classique`); while it
+is stored, every main page sends the visitor to its twin before the first paint. classique/'s own band, « Identité
+Numidea », goes back with `?identity=numidea`, which clears it. The light/dark toggle keeps meaning light or dark
+inside either identity (same `numidea-theme` key).
+
+classique/ is frozen: `scripts/freeze-classique.mjs` wrote it once from git and nothing rebuilds it. It is never
+edited except for the band, the two Lanterne strings (`nav.librairie`, `work.own`), today's Google tag and consent
+card (shared `assets/carry.js`) and the cache stamp. Everything it shares with the main site by path (fonts,
+captures, client logos, scene/app.js…) is held to its frozen bytes by check.mjs 8i (`scripts/classique-manifest.json`):
+change one of those files and freeze the 9c3f0d6 copy into classique/ instead. The pages are noindex, follow, with a
+canonical to the main page, no hreflang and no structured data, and are not in the sitemap.
+
+The rule: the band is the first focusable thing after the skip link on every main page and on every classique page,
+it never moves into a menu, and it carries no art or character. It is 28 px on a desktop and 45 px on a phone or a
+touch screen (`(max-width:680px),(pointer:coarse)`), so its link is a 44 px tap target; its label uses the type scale
+(`--fs-micro`) and its hover lives under `@media (hover:hover)` (design-check). The navbar offset reads `--idbar-h`,
+never a literal.
+
+## Yasser alive: the portrait in the game menu (2026-11-28)
+
+- The Studio's game menu has a portrait in its speech box. Each card has its own face and hand (`data-face`, `data-hand` in `hub/src/page.html`):
+
+  | Card | Face | Hand |
+  |---|---|---|
+  | Tarifs | focus | pen |
+  | Contact | grin | phone |
+  | Travaux | smirk | fist |
+  | L'Aperçu | scheming | point |
+  | La Lanterne | laugh | open palm |
+  | La Bible | tender | pen (since the 2026-11-28 review round) |
+
+- The art is cut from the owner's own expression and hand sheets (the v2 head-and-shoulders set, which keeps the hood, glasses, locs and red hairsticks; the hands sheet without construction circles). It lives in `assets/kit/art/yasser/face/` and `assets/kit/art/yasser/hand/`, and Kūro's startled frame is `assets/kit/art/kuro/react/shook.webp`. The other frames wait in `<template id="menuFaces">` and load after the page has loaded.
+- Motion (`assets/menu/menu.js`, "life"; `assets/menu/menu.css`):
+  - On a pick, the face swaps with a pop, the hand comes up, the frame bobs three times while the line is read, and Kūro's card hops. Each plays once.
+  - Idle beats: after 9 to 14 s without input, he glances aside or gets tired, then comes back. At most three a visit, never while the menu is off screen or the tab is hidden.
+  - Rushing through four cards in 1.6 s startles him, and Kūro with him, for one second.
+  - Reduced motion: the faces and hands still follow the card as still frames; nothing moves and no idle beat plays.
+- Not yet: a real blink and mouth frames. No matching set has a calm closed-eye head or mouth shapes on the same head.
+- The rule for a living Yasser: he is drawn art only, cut from the owner's own sheets, never a photo. Every motion
+  answers something (a pick, a rush, a long rest) and plays once; nothing of his loops forever (no `infinite`). Motion
+  is transform and opacity only, in a fixed box, so it never shifts layout. Idle beats are bounded (three a visit) and
+  only run while he is on screen and the tab is visible. Reduced motion keeps the expressions as still frames. A new
+  face or hand is registered on the neutral head (offset at most 7 px) so a swap never jumps, and joins the template
+  that loads after the page, never the first paint.
+
+### The large Yasser (2026-11-28, review round)
+
+- The menu's centre figure is the rig's half-length drawing (`hub/bible/art/rig-y-*`, the owner's expression set the intro
+  band also plays), not the still full-length drawing. `assets/menu/menu.js` ("big") swaps its frames: on a pick he talks
+  (four mouth frames, 520 ms), holds the card's expression (`data-rig`: Tarifs glasses, Contact smirk, Travaux laugh,
+  L'Aperçu glance-r, La Lanterne up, La Bible half), then settles on the base frame after about 3 s.
+- At rest he blinks every 2.2 to 5.5 s (a 120 ms frame, sometimes twice) and has an idle beat (glance, sip, glance-r,
+  yawn, glasses, half, up) after 3.5 to 6.5 s without input, 24 at most a visit. He breathes (3 px) on every layout.
+- This amends the rule above for him: blinking is the one open-ended beat a living character needs (a JS frame swap,
+  not a CSS loop). It runs only while the menu is on screen and the tab is visible (the IntersectionObserver,
+  `visibilitychange`) and stops under reduced motion. The breath stays finite: three breaths at rest, and three more
+  (`.breathe`) with each pick and each idle beat, so there is still no `infinite` animation (audit.mjs counts them).
+- A frame is shown only once its file has loaded, so a swap never paints a blank; all frames join `#menuFaces` and load
+  when the menu comes to rest after the page's load.

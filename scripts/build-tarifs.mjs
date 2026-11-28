@@ -161,7 +161,7 @@ function boot(home) {
     var LANGS = ['fr', 'en', 'ar'], want = null;
     try { want = localStorage.getItem('numidea-lang'); } catch (e) {}
     if (want && want !== BAKED && LANGS.indexOf(want) !== -1) {
-      location.replace('../' + want + '/tarifs/' + location.search + location.hash);
+      location.replace((toLegacy ? LEGACY.replace('classique/', 'classique/' + want + '/') : '../' + want + '/tarifs/') + location.search + location.hash);   // LEGACY: one hop (review 2026-11-28)
       return;
     }
     /* /LANG:fr-only */
@@ -472,6 +472,8 @@ export function renderTemplate(lang, home = read('index.html'), dicts = loadDict
 <body>
 
 <a class="skip" href="#main" data-i18n="ui.skip">${toMarkup(fr['ui.skip'])}</a>
+<!-- LEGACY THEME (the home page's: see index.html); bakeLang points it at this page's classique/ twin -->
+${element(home, '<nav class="idbar"', 'nav')}
 <div class="progress" aria-hidden="true"></div>
 
 

@@ -746,7 +746,7 @@ export const UI = {
     index: 'Sommaire des réalisations', sheet: 'Planche', visit: 'Voir le site', open: 'Ouvrir',
     sector: 'Secteur', scope: 'Périmètre', pagesL: 'Pages', langsL: 'Langues', statusL: 'Statut',
     deliverables: 'Livrables', pages: 'Pages livrées', mobile: 'Sur mobile', system: 'Système visuel',
-    palette: 'Couleurs', type: 'Typographie', before: 'Avant / après', beforeL: 'Avant', afterL: 'Après', brand: 'Éléments de marque livrés', voice: 'Le client en parle', skip: 'Aller aux réalisations',
+    palette: 'Couleurs', type: 'Typographie', before: 'Avant / après', beforeL: 'Avant', afterL: 'Après', brand: 'Éléments de marque livrés', voice: 'Le client en parle', skip: 'Aller aux réalisations', nav: 'Thème du site', legacyAria: 'LEGACY THEME\u202f: voir le site dans son ancien thème, sobre et professionnel',
     status: { live: 'En\u00a0ligne', concept: 'Démo de portfolio', product: 'Produit maison', finished: 'Projet terminé', own: 'Notre propre site' },
     gain: { live: 'Ce que le site apporte au client', concept: 'Ce que la démo montre', product: "Ce que l’outil apporte à ses utilisateurs", finished: 'Ce que le site apporte à ses visiteurs', own: 'Ce que le site apporte à ses visiteurs' },
     ctxL: { live: 'Le client', concept: 'Le cadre', product: 'Pour qui', finished: 'Le projet', own: 'Le cadre' },
@@ -767,7 +767,7 @@ export const UI = {
     index: 'Work index', sheet: 'Sheet', visit: 'Visit the site', open: 'Open',
     sector: 'Sector', scope: 'Scope', pagesL: 'Pages', langsL: 'Languages', statusL: 'Status',
     deliverables: 'Deliverables', pages: 'Pages delivered', mobile: 'On mobile', system: 'Visual system',
-    palette: 'Colour', type: 'Type', before: 'Before / after', beforeL: 'Before', afterL: 'After', brand: 'Brand assets delivered', voice: 'In the client’s words', skip: 'Skip to the work',
+    palette: 'Colour', type: 'Type', before: 'Before / after', beforeL: 'Before', afterL: 'After', brand: 'Brand assets delivered', voice: 'In the client’s words', skip: 'Skip to the work', nav: 'Site theme', legacyAria: 'LEGACY THEME: see the site in its former theme, clean and professional',
     status: { live: 'Live', concept: 'Portfolio demo', product: 'Our product', finished: 'Finished project', own: 'Our own site' },
     gain: { live: 'What the site gives the client', concept: 'What the demo shows', product: 'What the tool gives its users', finished: 'What the site gives its visitors', own: 'What the site gives its visitors' },
     ctxL: { live: 'The client', concept: 'The brief', product: 'Who it is for', finished: 'The project', own: 'The brief' },
@@ -788,7 +788,7 @@ export const UI = {
     index: 'فهرس الأعمال', sheet: 'لوحة', visit: 'زيارة الموقع', open: 'فتح',
     sector: 'القطاع', scope: 'النطاق', pagesL: 'الصفحات', langsL: 'اللغات', statusL: 'الحالة',
     deliverables: 'المُخرَجات', pages: 'الصفحات المسلّمة', mobile: 'على الهاتف', system: 'النظام البصري',
-    palette: 'الألوان', type: 'الخطوط', before: 'قبل / بعد', beforeL: 'قبل', afterL: 'بعد', brand: 'عناصر الهوية المسلّمة', voice: 'بكلمات العميل', skip: 'انتقل إلى الأعمال',
+    palette: 'الألوان', type: 'الخطوط', before: 'قبل / بعد', beforeL: 'قبل', afterL: 'بعد', brand: 'عناصر الهوية المسلّمة', voice: 'بكلمات العميل', skip: 'انتقل إلى الأعمال', nav: 'تصميم الموقع', legacyAria: 'LEGACY THEME: عرض الموقع بتصميمه السابق، البسيط والاحترافي',
     status: { live: 'على\u00a0الإنترنت', concept: 'عرض تجريبي', product: 'منتجنا', finished: 'مشروع منجز', own: 'موقعنا الخاص' }, // AR review: ui.status.finished, ui.status.own (wave 3)
     gain: { live: 'ما يقدّمه الموقع للعميل', concept: 'ما يبيّنه العرض التجريبي', product: 'ما تقدّمه الأداة لمستخدميها', finished: 'ما يقدّمه الموقع لزوّاره', own: 'ما يقدّمه الموقع لزوّاره' }, // AR review: ui.gain.finished, ui.gain.own (wave 3)
     ctxL: { live: 'العميل', concept: 'الإطار', product: 'لمن', finished: 'المشروع', own: 'الإطار' }, // AR review: ui.ctxL.finished (wave 3)

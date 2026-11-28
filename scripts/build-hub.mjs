@@ -290,7 +290,7 @@ const RUNTIME_CRS = /^(fiche\.|pricing\.(eu|us)$|(brandc|web3c)\.(brief\.|kuro\.
    them (W3X_LATER; the spec moves them to a lazy dictionary when the labs are built) */
 const RUNTIME_W3X = /^web3c\.(path\.say|chap\.(count|total|time|next|back|here)|dock\.(go|empty)|carnet\.(left|seal|all\.)|x\.(step|noCrypto|on|off|done)|mods\.\d+\.(done|items\.\d+\.lab\.hash\.bits))$/;
 const W3X_LATER = /^web3c\.mods\.\d+\.items\.\d+\.lab\./;
-const RUNTIME_OLD = /^(rig\.|sting\.|case\.|hero\.(live|still)$|pricing\.(units\.|unitsN\.|wkN$|types\.|o\.|rc\.(base|studio|rush|kit|call|mid)$|beyond$|kuro|cur$|included$)|money\.(kit\.k$|svc\.waMsg$|svc\.items\.\d+\.name$)|life\.(k|y)\.|radio\.(play|pause|onair|idle|paused)$|radio\.tracks\.|process\.steps\.\d+\.m$|contact\.previewMsg$)/;
+const RUNTIME_OLD = /^(menu\.lanterne\.back$|rig\.|sting\.|case\.|hero\.(live|still)$|pricing\.(units\.|unitsN\.|wkN$|types\.|o\.|rc\.(base|studio|rush|kit|call|mid)$|beyond$|kuro|cur$|included$)|money\.(kit\.k$|svc\.waMsg$|svc\.items\.\d+\.name$)|life\.(k|y)\.|radio\.(play|pause|onair|idle|paused)$|radio\.tracks\.|process\.steps\.\d+\.m$|contact\.previewMsg$)/;
 /* the phase-1 labs of modules 1–9 (2026-11-21, web3x/SPEC.md §4.9): hub/web3x.js writes their lines itself (results,
    counts, templates, a label that flips), so the whole lab subtree of those modules is runtime, and x.reset */
 const RUNTIME_W3X_M123 = /^web3c\.(mods\.[0-8]\.items\.\d+\.lab\.|x\.reset$)/;
@@ -393,8 +393,9 @@ const holes = {
   // the manual carries the client courses' runtime strings too (the Studio and the world do not need them)
   frManual: JSON.stringify(sorted(Object.fromEntries(Object.entries(DICT.fr).filter(([k]) => RUNTIME.test(k))))).replace(/</g, '\\u003c'),
   lazyFonts: [...CASES.map((c) => c[0]), 'whq', 'console'].map((n) => `<link rel="stylesheet" href="fonts/lazy-${n}.css?v=${stamp}">`).join(''),
-  // the Studio's own sheets beyond style.css: the cases' and la carte's (hub/css/carte.css); the pages beside it drop the hole
-  caseCss: [...caseCss, 'css/carte.css'].map((h) => `<link rel="stylesheet" href="${h}?v=${stamp}">`).join('\n'),
+  // the Studio's own sheets beyond style.css: the game menu's (2026-11-28: the Studio's first screen, ../assets/menu/menu.css,
+  // shared with nothing else now), the cases' and la carte's (hub/css/carte.css); the pages beside it drop the hole
+  caseCss: ['../assets/menu/menu.css', ...caseCss, 'css/carte.css'].map((h) => `<link rel="stylesheet" href="${h}?v=${stamp}">`).join('\n'),
   carte: CARTE.html,
   ...Object.fromEntries(Object.entries(EST).map(([k, v]) => [`est.${k}`, esc(v)])),
   estRows: EST_ROWS,
