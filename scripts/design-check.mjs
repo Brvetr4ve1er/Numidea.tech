@@ -353,6 +353,8 @@ const themeOnScale = (() => {
 })();
 const offScale = (css) => {
   css = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  /* the visitor's text-size steps (html[data-text], styles.css, 2026-11-28) scale the root, the scale itself: not a size on it */
+  css = css.replace(/html\[data-text="\d"\]\{font-size:[^}]*\}/g, '');
   const ok = aliasesOnScale(css), on = (v) => onScale(v) || ok.has((/^var\((--t-[\w-]+)\)$/.exec(v.trim()) || [])[1]) || themeOnScale.has((/^var\((--h1-fs[\w-]*)\)$/.exec(v.trim()) || [])[1]);
   const off = [];
   for (const m of css.matchAll(new RegExp(`font-size\\s*:\\s*(${SIZE_RE})`, 'g'))) if (!on(m[1])) off.push(m[1]);

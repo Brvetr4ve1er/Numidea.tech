@@ -104,7 +104,7 @@ function ownAnswer(item) {
   return item;
 }
 /* the menu's "Tarifs", to the home page's #pricing (bakeLang moves ./ for each page) */
-const menuPricing = (s) => swap(s, /href="#pricing"( data-i18n="nav\.pricing")/g, 'href="./#pricing"$1', 1, 'the menu\'s Tarifs link');
+const menuPricing = (s) => swap(s, /href="#pricing"( data-i18n="nav\.pricing"| class="menu-door")/g, 'href="./#pricing"$1', 1, 'the menu\'s Tarifs link');
 /* `s` with every match of `re` replaced, at least `min` of them */
 function swap(s, re, to, min, what) {
   const n = (s.match(re) || []).length;
