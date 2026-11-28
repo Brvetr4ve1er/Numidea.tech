@@ -2019,6 +2019,23 @@ for (const spec of [
     else if (typeof v === 'string' && SITE_KEYS.has(k) && /^https?:\/\//i.test(v)) { ldUrls++; if (!v.startsWith(BASE)) err(f, `JSON-LD ${k} ${v} is not under ${BASE}`); }
   };
   for (const f of PAGES) for (const o of ldOf(f)) walk(f, o, '');
+  // The studio's offers (hasOfferCatalog) are the home's price cards, in
+  // order: each Offer's name is the card's <h3> and its min and max are the
+  // card's range, so a price changed on the page cannot leave a stale one in
+  // the structured data an answer engine quotes.
+  for (const f of ['index.html', 'en/index.html', 'ar/index.html']) {
+    const studio = ldOf(f).find((x) => isType(x, 'ProfessionalService'));
+    const offers = studio?.hasOfferCatalog?.itemListElement || [];
+    const cards = [...read(f).matchAll(/<article class="tier\b[^>]*>(?:(?!<\/article>)[\s\S])*?<h3[^>]*>([^<]*)<\/h3>[\s\S]*?<p class="t-range"[^>]*><b>([^<]*)<\/b>/g)]
+      .map((m) => ({ name: norm(m[1]), range: m[2].split(/[–-]/).map((x) => Number(x.replace(/\D/g, ''))) }));
+    if (!cards.length) { err(f, 'no price cards (article.tier) to hold the offers against'); continue; }
+    if (offers.length !== cards.length) { err(f, `${offers.length} JSON-LD offers for ${cards.length} price cards`); continue; }
+    offers.forEach((o, i) => {
+      const c = cards[i], ps = o.priceSpecification || {};
+      if (o.name !== c.name || o.itemOffered?.name !== c.name) err(f, `offer ${i + 1} is named "${o.name}" / "${o.itemOffered?.name}", its card "${c.name}"`);
+      if (ps.minPrice !== c.range[0] || ps.maxPrice !== c.range[1] || ps.priceCurrency !== 'DZD') err(f, `offer ${i + 1} (${c.name}) is ${ps.minPrice}–${ps.maxPrice} ${ps.priceCurrency}, its card ${c.range.join('–')} DZD`);
+    });
+  }
   seoErr.length ? bad('SEO: ' + seoErr.join('; '))
     : ok(`SEO: ${indexable.length} indexable pages${LEGAL_PUBLISHED ? '' : ' (legal/ from its template, until it is published)'} with title, 50-160 character descriptions, og/twitter tags, image sizes and one h1 (per language block on legal/); 404 noindex; robots.txt, hreflang and JSON-LD hold (${ldUrls} JSON-LD site URLs, all under BASE)`);
 }

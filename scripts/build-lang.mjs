@@ -233,7 +233,17 @@ export function bakeLang(html, lang, dict = loadDicts()[lang], { depth = lang ==
       studio++;
       const re = /("description":\s*)"(?:[^"\\]|\\.)*"/;
       if (!re.test(body)) throw new Error('the ProfessionalService JSON-LD in index.html has no "description"');
-      return open + body.replace(re, (_, key) => key + JSON.stringify(dict['meta.desc'])) + close;
+      let out = body.replace(re, (_, key) => key + JSON.stringify(dict['meta.desc']));
+      // the offers' names are the price cards' (price.t1name, t2, t3), in place
+      if (o.hasOfferCatalog && need('nav.pricing') != null) out = out.replace(`"name": ${JSON.stringify(o.hasOfferCatalog.name)}`, `"name": ${JSON.stringify(dict['nav.pricing'])}`);
+      const offers = o.hasOfferCatalog?.itemListElement || [];
+      offers.forEach((of, i) => {
+        const name = need(`price.t${i + 1}name`);
+        if (name == null) return;
+        const was = JSON.stringify(of.name);
+        out = out.split(`"name": ${was}`).join(`"name": ${JSON.stringify(dict[`price.t${i + 1}name`])}`);
+      });
+      return open + out + close;
     });
     if (studio !== 1) throw new Error(`index.html has ${studio} ProfessionalService JSON-LD blocks (want one)`);
     html = between(html, LD, ldText(dict), '<script type="application/ld+json" id="ld-faq">');

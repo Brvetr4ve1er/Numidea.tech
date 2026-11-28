@@ -43,12 +43,21 @@
 <meta name="twitter:description" content="صفحتك الرئيسية، بمحتواك أنت، خلال 5 أيام عمل. مجّاناً ودون التزام، للشركات المسجّلة، 4 في الشهر كحدّ أقصى.">
 <meta name="twitter:image" content="https://www.numedialab.dev/assets/og-ar.jpg">
 <!-- Structured data: only facts the page itself states (check.mjs compares the
-     phone and email with the page). The profiles are the founder's own. -->
+     phone and email with the page, and the offers with the price cards). The
+     profiles are the founder's own; alternateName catches the domain's
+     spelling (numedialab). build-lang writes the description and the offers'
+     names (price.t1name…) in each language. -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "ProfessionalService",
+ "@id": "https://www.numedialab.dev/#studio",
  "name": "Numidea Labs",
+ "alternateName": [
+  "Numidea Lab",
+  "NumediaLab",
+  "Numedia Lab"
+ ],
  "url": "https://www.numedialab.dev/",
  "image": "https://www.numedialab.dev/assets/og.jpg",
  "logo": "https://www.numedialab.dev/assets/favicon.svg",
@@ -70,6 +79,54 @@
   "DZ",
   "FR"
  ],
+ "hasOfferCatalog": {
+  "@type": "OfferCatalog",
+  "name": "الأسعار",
+  "itemListElement": [
+   {
+    "@type": "Offer",
+    "name": "الأساسي",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "الأساسي"
+    },
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 90000,
+     "maxPrice": 160000,
+     "priceCurrency": "DZD"
+    }
+   },
+   {
+    "@type": "Offer",
+    "name": "الاستوديو",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "الاستوديو"
+    },
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 180000,
+     "maxPrice": 420000,
+     "priceCurrency": "DZD"
+    }
+   },
+   {
+    "@type": "Offer",
+    "name": "المحرّك",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "المحرّك"
+    },
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 450000,
+     "maxPrice": 1200000,
+     "priceCurrency": "DZD"
+    }
+   }
+  ]
+ },
  "founder": {
   "@type": "Person",
   "name": "Yasser Hamisse",
@@ -243,7 +300,7 @@
 <header class="navbar">
   <div class="nav-inner">
     <div class="bar">
-      <a class="logo" href="#top" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" aria-hidden="true">ヌミディア・ラボ</span></a>
+      <a class="logo" href="#top" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
       <!-- phones fold the links into the menu; this names the section you are in -->
       <span class="crumb" id="crumb" aria-hidden="true"><i>/</i><b id="crumbNow"></b></span>
       <nav class="nav-links" aria-label="التنقّل الرئيسي" data-i18n-aria="ui.navPrimary">
@@ -442,7 +499,7 @@
           <span class="portal-stamp" data-game-stamp hidden></span>
           <span class="portal-chip" data-i18n="portals.soon" data-game-badge>قريبًا</span>
         </div>
-        <span class="kseal" aria-hidden="true">技</span>
+        <span class="kseal" lang="ja" aria-hidden="true">技</span>
         <svg class="portal-map" viewBox="0 0 430 420" aria-hidden="true" focusable="false">
           <path class="pm-land" d="M136 53 180 35 240 15 280 15 352 13 348 51 344 77 332 95 370 161 376 209 378 242 386 288 418 308 330 365 296 398 264 405 244 407 242 389 204 370 84 275 6 224 6 194 40 176 80 167 108 145 156 119 152 103 146 70Z"/>
           <path class="pm-route" d="M275 32 167 40M275 32 253 110 291 324"/>
@@ -597,7 +654,7 @@
       <img class="nsp-img" src="../assets/illus/workbench-night.webp" srcset="../assets/illus/workbench-night-560.webp 560w, ../assets/illus/workbench-night.webp 1000w" sizes="(min-width:1000px) min(46vw, 650px), calc(100vw - 32px)" width="1000" height="671" alt="ياسر على طاولة الورشة ليلاً يرفع لوحة مرسومة، وكورو، القط الأسود، جالس على مخطط بجانبه قرب كوب قهوة." data-i18n-alt="atelier.alt" loading="lazy" decoding="async">
     </figure>
     <div class="nsp-copy">
-      <span class="kseal" aria-hidden="true">夜</span>
+      <span class="kseal" lang="ja" aria-hidden="true">夜</span>
       <p class="nsp-kick" data-i18n="atelier.kicker">برج بوعريريج · <bdi dir="ltr">36°04′N 4°46′E</bdi></p>
       <h2 class="nsp-h" id="nsp-h" data-i18n="atelier.title">ورشة الليل.</h2>
       <p class="nsp-line" data-i18n="atelier.line">نوميديا ورشة ليلية في برج بوعريريج، يبني فيها صانعٌ وقطّه الأسود صفحتك الرئيسية قبل أن تدفع، وكل مشروع يُسلَّم يفتح باباً إلى عالم آخر.</p>
@@ -623,7 +680,7 @@
              narrower it is display:contents, so its lines flow as before -->
         <div class="prev-head">
           <span class="tag" data-i18n="prev.tag">عرض مميّز</span>
-          <span class="kseal" aria-hidden="true">技</span>
+          <span class="kseal" lang="ja" aria-hidden="true">技</span>
           <h3 id="prev-h" data-i18n="prev.name">المعاينة</h3>
           <p class="promise" data-i18n="prev.promise">بلا مخاطرة: ترى النتيجة قبل أن تدفع.</p>
           <p class="prev-terms" data-i18n="prev.terms">مجّاناً ودون التزام · للشركات المسجّلة فقط · 4 معاينات في الشهر كحدّ أقصى لجميع العملاء.</p>
@@ -883,7 +940,7 @@
       <div class="pm-body">
       <div class="estimator" id="estimator">
         <div class="est-head">
-          <span class="kseal" aria-hidden="true">技</span>
+          <span class="kseal" lang="ja" aria-hidden="true">技</span>
           <svg class="ai ai-corner" viewBox="0 0 24 24" aria-hidden="true"><path class="p" pathLength="1" d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/><circle class="f a-sl" style="--i:0" cx="8.5" cy="6.5" r="2"/><circle class="f a-sl" style="--i:1" cx="15" cy="12" r="2"/><circle class="f a-sl" style="--i:2" cx="7" cy="17.5" r="2"/></svg>
           <p data-i18n="price.estP">اضبط ما تحتاجه، فيُعاد حساب السعر التقديري مباشرة. وللمواقع وتطبيقات الويب، هي الأرقام نفسها المعلنة في الباقات أعلاه.</p>
         </div>
@@ -993,7 +1050,7 @@
          founder, with freelancers when a project needs one (owner, 2026-10-30):
          the team block under the card says so, and names nobody. -->
     <div class="founder-card reveal">
-      <span class="kseal" aria-hidden="true">夜</span>
+      <span class="kseal" lang="ja" aria-hidden="true">夜</span>
       <!-- the dossier's bar readout, as La Carte's and the night band's: the atelier's coordinates (the same words as #atelier's kicker, so hidden from readers); a phone, too narrow for them, reads the section's own kicker -->
       <span class="fd-bar" aria-hidden="true"><span class="fd-bar-l" data-i18n="atelier.kicker">برج بوعريريج · <bdi dir="ltr">36°04′N 4°46′E</bdi></span><span class="fd-bar-s" data-i18n="founder.kicker">المؤسّس</span></span>
       <!-- no photograph: the founder's face on the site is the drawn Yasser
@@ -1284,7 +1341,7 @@
 <!-- ================= FOOTER ================= -->
 <footer class="footer wrap">
   <div class="footer-top">
-    <a class="logo" href="#top" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" aria-hidden="true">ヌミディア・ラボ</span></a>
+    <a class="logo" href="#top" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
     <nav aria-label="تذييل الصفحة" data-i18n-aria="footer.navAria">
       <a href="#work" data-i18n="nav.work">الأعمال</a>
       <a href="#services" data-i18n="nav.services">الخدمات</a>

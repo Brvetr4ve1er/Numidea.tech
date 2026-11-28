@@ -44,6 +44,9 @@
 <!-- Where the page sits: the home, then this guide (for search results; the
      page itself shows no breadcrumb, its navbar marks Tarifs). -->
 <script type="application/ld+json" id="ld-crumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Numidea Labs","item":"https://www.numedialab.dev/"},{"@type":"ListItem","position":2,"name":"Tarifs","item":"https://www.numedialab.dev/tarifs/"}]}</script>
+<!-- The three formulas and their ranges, as the home states them (check.mjs
+     holds the home's offers against its price cards). -->
+<script type="application/ld+json" id="ld-offers">{"@context":"https://schema.org","@type":"OfferCatalog","name":"Tarifs","itemListElement":[{"@type":"Offer","name":"Essentiel","itemOffered":{"@type":"Service","name":"Essentiel"},"priceSpecification":{"@type":"PriceSpecification","minPrice":90000,"maxPrice":160000,"priceCurrency":"DZD"},"offeredBy":{"@id":"https://www.numedialab.dev/#studio"}},{"@type":"Offer","name":"Studio","itemOffered":{"@type":"Service","name":"Studio"},"priceSpecification":{"@type":"PriceSpecification","minPrice":180000,"maxPrice":420000,"priceCurrency":"DZD"},"offeredBy":{"@id":"https://www.numedialab.dev/#studio"}},{"@type":"Offer","name":"Moteur","itemOffered":{"@type":"Service","name":"Moteur"},"priceSpecification":{"@type":"PriceSpecification","minPrice":450000,"maxPrice":1200000,"priceCurrency":"DZD"},"offeredBy":{"@id":"https://www.numedialab.dev/#studio"}}]}</script>
 
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -169,7 +172,7 @@
 <header class="navbar">
   <div class="nav-inner">
     <div class="bar">
-      <a class="logo" href="../" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" aria-hidden="true">ヌミディア・ラボ</span></a>
+      <a class="logo" href="../" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
       <!-- phones fold the links into the menu; this names the section you are in -->
       <span class="crumb" id="crumb" aria-hidden="true"><i>/</i><b id="crumbNow"></b></span>
       <nav class="nav-links" aria-label="Navigation principale" data-i18n-aria="ui.navPrimary">
@@ -413,7 +416,7 @@
       <p class="sec-lead" data-i18n="price.estHint">Automatisation, e-commerce, identité visuelle, options hors formule et délai accéléré : ce que les formules ne chiffrent pas.</p>
       <div class="estimator" id="estimator">
         <div class="est-head">
-          <span class="kseal" aria-hidden="true">技</span>
+          <span class="kseal" lang="ja" aria-hidden="true">技</span>
           <svg class="ai ai-corner" viewBox="0 0 24 24" aria-hidden="true"><path class="p" pathLength="1" d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/><circle class="f a-sl" style="--i:0" cx="8.5" cy="6.5" r="2"/><circle class="f a-sl" style="--i:1" cx="15" cy="12" r="2"/><circle class="f a-sl" style="--i:2" cx="7" cy="17.5" r="2"/></svg>
           <p data-i18n="price.estP">Indiquez ce dont vous avez besoin : la fourchette se met à jour en direct. Pour un site vitrine, un site sur mesure ou une application web, ce sont les mêmes chiffres que dans les formules ci-dessus.</p>
         </div>
@@ -673,7 +676,7 @@
 <!-- ================= FOOTER (the home page's) ================= -->
 <footer class="footer wrap">
   <div class="footer-top">
-    <a class="logo" href="../" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" aria-hidden="true">ヌミディア・ラボ</span></a>
+    <a class="logo" href="../" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
     <nav aria-label="Pied de page" data-i18n-aria="footer.navAria">
       <a href="../#work" data-i18n="nav.work">Réalisations</a>
       <a href="../#services" data-i18n="nav.services">Services</a>
