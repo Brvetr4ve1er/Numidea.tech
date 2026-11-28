@@ -83,7 +83,8 @@
   var mk = function (tag, cls, parent) { var n = d.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; };
 
   function build() {
-    var root = el.root = mk('div', 'cast is-away');
+    var root = el.root = mk('aside', 'cast is-away');
+    root.setAttribute('aria-label', 'Yasser · Kūro');
     root.setAttribute('data-nosnippet', '');
     root.setAttribute('dir', html.getAttribute('dir') === 'rtl' ? 'rtl' : 'ltr');
 
@@ -93,7 +94,7 @@
     var head = mk('div', 'cast-head', pan);
     var h = mk('b', '', head); h.id = 'cast-h'; h.appendChild(d.createTextNode('Yasser ')); mk('span', '', h).textContent = '· 夜';
     el.mute = mk('button', 'cast-hb', head); el.mute.type = 'button';
-    el.close = mk('button', 'cast-hb', head); el.close.type = 'button'; el.close.textContent = '×';
+    el.close = mk('button', 'cast-hb', head); el.close.type = 'button'; mk('i', 'ic-x', el.close);
     el.log = mk('div', 'cast-log', pan); el.log.setAttribute('aria-live', 'polite');
     el.chips = mk('div', 'cast-chips', pan);
     var form = el.form = mk('form', 'cast-form', pan);
@@ -106,7 +107,7 @@
     say.hidden = true; say.setAttribute('role', 'status');
     el.sayName = mk('span', 'cast-say-n', say); el.sayName.textContent = 'Yasser';
     el.sayT = mk('p', 'cast-say-t', say);
-    el.sayX = mk('button', 'cast-x', say); el.sayX.type = 'button'; el.sayX.textContent = '×';
+    el.sayX = mk('button', 'cast-x', say); el.sayX.type = 'button'; mk('i', 'ic-x', el.sayX);
 
     // the figure
     var stage = el.stage = mk('div', 'cast-stage', root);
@@ -117,7 +118,7 @@
     el.kr = mk('span', 'cast-kr', stage); el.kr.setAttribute('aria-hidden', 'true');
     el.kb = mk('button', 'cast-kb', stage); el.kb.type = 'button';
     el.k = mk('span', 'cast-k', el.kb);
-    el.min = mk('button', 'cast-min', stage); el.min.type = 'button'; el.min.textContent = '–';
+    el.min = mk('button', 'cast-min', stage); el.min.type = 'button'; mk('i', 'ic-min', el.min);
 
     labels();
     if (!RM) root.classList.add('cast-breathe');
@@ -206,6 +207,8 @@
       else if (q > 12000 && q < 60000 && !talking && cur === mood && Math.random() < .25) hold('sip', M(10));
     }, 4000);
     var wake = function () {
+      // breathing runs six slow breaths (no endless loops on the site); any activity starts six more
+      if (!RM && el.root && now() - lastAct > 8000) { el.root.classList.remove('cast-breathe'); void el.root.offsetWidth; el.root.classList.add('cast-breathe'); }
       lastAct = now();
       if (slept) { slept = false; setMood(night ? 'half' : 'base'); hold('up', M(5)); khold('wide', M(4)); }
     };
