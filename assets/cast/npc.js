@@ -24,8 +24,7 @@
   var RM = W.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var BEAT = 2000 / 3, M = function (n) { return Math.round(n * BEAT / 8); };
   var lang = function () { var l = (html.getAttribute('lang') || 'fr').slice(0, 2).toLowerCase(); return l === 'en' || l === 'ar' ? l : 'fr'; };
-  var Y = ['base', 'blink', 'talk-a', 'talk-b', 'glance', 'glance-r', 'smirk', 'laugh', 'yawn', 'half', 'up', 'sip', 'glasses'];
-  var EMO = { neutral: 'base', joy: 'laugh', smug: 'smirk', thinking: 'glasses', focus: 'up', surprised: 'up', annoyed: 'glance', angry: 'glance-r', tired: 'half', sleepy: 'yawn', embarrassed: 'glasses', decisive: 'smirk' };
+  var EMO = { neutral: 'neutral', joy: 'laugh', smug: 'smirk', thinking: 'scheming', focus: 'grin', surprised: 'surprised', annoyed: 'annoyed', angry: 'annoyed', tired: 'tired', sleepy: 'tired', embarrassed: 'sheepish', decisive: 'grin' };
   var ACT = { coffee: 'sip', nap: 'yawn', celebrate: 'laugh', inspect: 'glasses', shrug: 'glance' };
   var MOOD = { neutral: '', joy: 'spark', smug: 'note', thinking: 'dots', focus: '!', surprised: '!', annoyed: 'sweat', angry: 'vein', tired: 'zz', sleepy: 'zz', embarrassed: 'sweat', decisive: '!' };
   var MOVE = { '!': 'hop', spark: 'hop', heart: 'hop', sweat: 'flinch', vein: 'shake', '?': 'tilt' };
@@ -148,13 +147,16 @@
 
   /* ---------- the portrait ---------- */
   var cur = 'base';
-  function face(n) { var i = Y.indexOf(n); if (i < 0) i = 0; cur = Y[i]; el.face.style.setProperty('--i', i); }   // cast.css: 13 frames across
-  (function blink() {
-    setTimeout(function () {
-      if (el.dlg && !el.dlg.hidden && !typeT && cur !== 'yawn' && cur !== 'laugh') { var was = cur; face('blink'); setTimeout(function () { if (cur === 'blink') face(was); }, M(1.3)); }
-      blink();
-    }, 2600 + Math.random() * 3600);
-  })();
+  // the portrait shows one of 12 drawn expressions (yasser-faces.webp); line faces keep the sprite's names, mapped here
+  var X = ['neutral', 'smirk', 'surprised', 'annoyed', 'laugh', 'tired', 'grin', 'side-eye', 'shocked', 'sheepish', 'scheming', 'soft'];
+  var XOF = { base: 'neutral', blink: 'neutral', glance: 'side-eye', 'glance-r': 'side-eye', smirk: 'smirk', laugh: 'laugh', yawn: 'tired',
+    half: 'annoyed', up: 'surprised', sip: 'soft', glasses: 'scheming' };
+  function face(n) {
+    if (n === 'talk-a' || n === 'talk-b') { el.face.classList.toggle('tk', n === 'talk-a'); cur = n; return; }
+    el.face.classList.remove('tk');
+    var x = X.indexOf(XOF[n] || n); if (x < 0) x = 0;
+    cur = n; el.face.style.setProperty('--x', x);
+  }
 
   /* ---------- talking ---------- */
   function isOpen() { return el.dlg && !el.dlg.hidden; }
@@ -188,7 +190,7 @@
     // the full line is laid out at once, the untyped rest invisible, so the box never grows under the reader
     var n = 0, shown = d.createTextNode(''), rest = d.createElement('span'); rest.className = 'cast-ghost'; rest.textContent = txt;
     el.text.textContent = ''; el.text.appendChild(shown); el.text.appendChild(rest);
-    flapT = setInterval(function () { face(cur === 'talk-a' ? 'talk-b' : 'talk-a'); }, M(1.5));
+    face(fc); flapT = setInterval(function () { face(cur === 'talk-a' ? 'talk-b' : 'talk-a'); }, M(1.5));
     typeT = setInterval(function () {
       n += 2; shown.nodeValue = txt.slice(0, n); rest.textContent = txt.slice(n);
       if (n >= txt.length) { stop(); face(fc); fin(); }
