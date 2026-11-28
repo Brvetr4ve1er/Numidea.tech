@@ -23,7 +23,7 @@
 @keyframes castBreathe{0%,100%{transform:rotate(3deg)}50%{transform:rotate(3deg) translateY(-1.5px) scale(1.006,1.014)}}
 @media (hover:hover){.cast-btn:hover .cast-card{transform:rotate(-1deg) scale(1.04)}}
 .cast-btn:active .cast-card{transform:rotate(-3deg) scale(.96);transition-duration:var(--e8)}
-.cast-btn:focus-visible{outline:none}.cast-btn:focus-visible .cast-card{outline:3px solid var(--red);outline-offset:3px}
+.cast-btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .cast-tag{position:absolute;inset-inline-start:-6px;bottom:-10px;padding:2px 6px;background:var(--ink);color:var(--paper);font:500 12px/1.2 'Geist Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-4deg);pointer-events:none}
 [dir=rtl] .cast-tag{letter-spacing:0;font-family:inherit;font-size:12px}
 

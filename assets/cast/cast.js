@@ -130,6 +130,8 @@
     life();
     watchStages();
     lift(); setInterval(lift, 1500);
+    // a bottom bar that shows or hides itself (the Studio's dock) moves Yasser in the same frame, not a beat later
+    if (W.MutationObserver) { var lo = new MutationObserver(function () { lift(); }); [].forEach.call(d.querySelectorAll('.st-dock,.cookie-card,.consent'), function (b) { lo.observe(b, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] }); }); }
     // in after a short wait, or as soon as the visitor moves. With reduced motion he is simply there, and only
     // speaks when spoken to: nothing on the page changes on its own.
     var go = function () { if (el.shown) return; el.shown = 1; show(); if (!RM) setTimeout(opening, M(10)); };
