@@ -675,6 +675,59 @@
     "lanterne": "?",
     "bible": "heart"
    }
+  },
+  "rooms": {
+   "travaux": {
+    "sites": [
+     [
+      "alliance",
+      "alliancetravel.app"
+     ],
+     [
+      "nomara",
+      "nomara-voyages"
+     ],
+     [
+      "bordjsteel",
+      "bordj-steel"
+     ],
+     [
+      "almaflow",
+      "almaflow"
+     ]
+    ],
+    "cap": "Sites livrés, en vrai"
+   },
+   "tarifs": {
+    "head": "TICKET · NUMIDEA",
+    "tiers": [
+     "Essentiel",
+     "Studio",
+     "Moteur"
+    ],
+    "foot": "Total : écrit avant",
+    "stamp": "Prix publié"
+   },
+   "atelier": {
+    "code": [
+     "const nuit = true;",
+     "kuro.judge(commit);",
+     "ship(site);"
+    ],
+    "cap": "L’atelier, 2 h du matin"
+   },
+   "lanterne": {
+    "rank": "Ton rang : {n} / 10"
+   },
+   "bible": {
+    "cap": "Fiche perso · 5 vues"
+   },
+   "contact": {
+    "name": "Yasser",
+    "hi": "Salut, j’ai un projet…",
+    "reply": "Je t’écoute. C’est moi qui réponds.",
+    "cap": "WhatsApp, directement moi"
+   }
   }
  },
  "en": {
@@ -1352,6 +1405,59 @@
     "lanterne": "?",
     "bible": "heart"
    }
+  },
+  "rooms": {
+   "travaux": {
+    "sites": [
+     [
+      "alliance",
+      "alliancetravel.app"
+     ],
+     [
+      "nomara",
+      "nomara-voyages"
+     ],
+     [
+      "bordjsteel",
+      "bordj-steel"
+     ],
+     [
+      "almaflow",
+      "almaflow"
+     ]
+    ],
+    "cap": "Shipped sites, for real"
+   },
+   "tarifs": {
+    "head": "RECEIPT · NUMIDEA",
+    "tiers": [
+     "Essential",
+     "Studio",
+     "Engine"
+    ],
+    "foot": "Total: written first",
+    "stamp": "Price published"
+   },
+   "atelier": {
+    "code": [
+     "const nuit = true;",
+     "kuro.judge(commit);",
+     "ship(site);"
+    ],
+    "cap": "The workshop, 2 a.m."
+   },
+   "lanterne": {
+    "rank": "Your rank: {n} / 10"
+   },
+   "bible": {
+    "cap": "Character sheet · 5 views"
+   },
+   "contact": {
+    "name": "Yasser",
+    "hi": "Hi, I have a project…",
+    "reply": "I’m listening. I answer myself.",
+    "cap": "WhatsApp, straight to me"
+   }
   }
  },
  "ar": {
@@ -2028,6 +2134,59 @@
     "atelier": "dots",
     "lanterne": "?",
     "bible": "heart"
+   }
+  },
+  "rooms": {
+   "travaux": {
+    "sites": [
+     [
+      "alliance",
+      "alliancetravel.app"
+     ],
+     [
+      "nomara",
+      "nomara-voyages"
+     ],
+     [
+      "bordjsteel",
+      "bordj-steel"
+     ],
+     [
+      "almaflow",
+      "almaflow"
+     ]
+    ],
+    "cap": "مواقع منجزة، حقيقية"
+   },
+   "tarifs": {
+    "head": "وصل · NUMIDEA",
+    "tiers": [
+     "الأساسي",
+     "الاستوديو",
+     "المحرّك"
+    ],
+    "foot": "المجموع: مكتوب مسبقاً",
+    "stamp": "السعر منشور"
+   },
+   "atelier": {
+    "code": [
+     "const nuit = true;",
+     "kuro.judge(commit);",
+     "ship(site);"
+    ],
+    "cap": "الورشة، الساعة 2 ليلاً"
+   },
+   "lanterne": {
+    "rank": "رتبتك: {n} / 10"
+   },
+   "bible": {
+    "cap": "بطاقة الشخصية · 5 زوايا"
+   },
+   "contact": {
+    "name": "ياسر",
+    "hi": "مرحباً، عندي مشروع…",
+    "reply": "أسمعك. أنا من يردّ بنفسي.",
+    "cap": "واتساب، معي مباشرة"
    }
   }
  }

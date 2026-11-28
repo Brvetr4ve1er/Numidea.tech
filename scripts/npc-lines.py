@@ -127,6 +127,29 @@ ARCANA = {
            'shook': ['XVI', 'البرج'], 'hiss': ['XI', 'القوة'], 'love': ['VI', 'العشاق'], 'leave': ['0', 'الأحمق'], 'mug': ['IX', 'الناسك']},
 }
 
+SITES = [['alliance', 'alliancetravel.app'], ['nomara', 'nomara-voyages'], ['bordjsteel', 'bordj-steel'], ['almaflow', 'almaflow']]
+CODE = ['const nuit = true;', 'kuro.judge(commit);', 'ship(site);']
+ROOMS = {
+    'fr': {'travaux': {'sites': SITES, 'cap': 'Sites livrés, en vrai'},
+           'tarifs': {'head': 'TICKET · NUMIDEA', 'tiers': ['Essentiel', 'Studio', 'Moteur'], 'foot': 'Total : écrit avant', 'stamp': 'Prix publié'},
+           'atelier': {'code': CODE, 'cap': 'L’atelier, 2\u00a0h du matin'},
+           'lanterne': {'rank': 'Ton rang : {n} / 10'},
+           'bible': {'cap': 'Fiche perso · 5 vues'},
+           'contact': {'name': 'Yasser', 'hi': 'Salut, j’ai un projet…', 'reply': 'Je t’écoute. C’est moi qui réponds.', 'cap': 'WhatsApp, directement moi'}},
+    'en': {'travaux': {'sites': SITES, 'cap': 'Shipped sites, for real'},
+           'tarifs': {'head': 'RECEIPT · NUMIDEA', 'tiers': ['Essential', 'Studio', 'Engine'], 'foot': 'Total: written first', 'stamp': 'Price published'},
+           'atelier': {'code': CODE, 'cap': 'The workshop, 2 a.m.'},
+           'lanterne': {'rank': 'Your rank: {n} / 10'},
+           'bible': {'cap': 'Character sheet · 5 views'},
+           'contact': {'name': 'Yasser', 'hi': 'Hi, I have a project…', 'reply': 'I’m listening. I answer myself.', 'cap': 'WhatsApp, straight to me'}},
+    'ar': {'travaux': {'sites': SITES, 'cap': 'مواقع منجزة، حقيقية'},
+           'tarifs': {'head': 'وصل · NUMIDEA', 'tiers': ['الأساسي', 'الاستوديو', 'المحرّك'], 'foot': 'المجموع: مكتوب مسبقاً', 'stamp': 'السعر منشور'},
+           'atelier': {'code': CODE, 'cap': 'الورشة، الساعة 2 ليلاً'},
+           'lanterne': {'rank': 'رتبتك: {n} / 10'},
+           'bible': {'cap': 'بطاقة الشخصية · 5 زوايا'},
+           'contact': {'name': 'ياسر', 'hi': 'مرحباً، عندي مشروع…', 'reply': 'أسمعك. أنا من يردّ بنفسي.', 'cap': 'واتساب، معي مباشرة'}},
+}
+
 NB = ' '
 def fr(s):
     return re.sub(r'[   ]*([?!:;])', NB + r'\1', s)
@@ -152,6 +175,12 @@ for lang, D in T.items():
         nodes[k] = {'q': fr(q) if lang == 'fr' else q, 'l': lines(lang, k, ls)}
         if o: nodes[k]['o'] = o
         if a: nodes[k]['a'] = a
+    rooms = ROOMS[lang]
+    if lang == 'fr':
+        rooms = json.loads(json.dumps(rooms))
+        for k in ('tarifs',): rooms[k]['foot'] = fr(rooms[k]['foot'])
+        rooms['lanterne']['rank'] = fr(rooms['lanterne']['rank'])
+    L[lang]['rooms'] = rooms
     L[lang]['npc'] = {
         'ui': ui, 'hub': HUB, 'gate': {'secret': 3},
         'open': {k: lines(lang, k, D[k]) for k in ('first', 'back', 'night')},
