@@ -1497,7 +1497,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 74 * MB; // a declared cap, not a measurement (2026-11-27: 70.85 MB published). A merge never raises it; the owner does, on purpose
+  const TOTAL = 80 * MB; // a declared cap, not a measurement; raised by the owner 2026-11-28 from 74 MB (74.09 MB published). A merge never raises it; the owner does, on purpose
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
