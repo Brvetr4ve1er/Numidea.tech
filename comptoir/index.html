@@ -20,6 +20,15 @@
 <script src="comptoir.js?v=202611281221" defer></script>
 </head>
 <body>
+<!-- payment marks (PayPal, Visa, WhatsApp paths: simple-icons 16.38.1; Mastercard drawn from its two circles; CCP, BaridiMob and the bank are our own badges) -->
+<svg class="c-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="m-paypal" viewBox="0 0 24 24"><path fill="#002991" d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></symbol>
+  <symbol id="m-visa" viewBox="0 0 24 24"><path fill="#1A1F71" d="M9.112 8.262L5.97 15.758H3.92L2.374 9.775c-.094-.368-.175-.503-.461-.658C1.447 8.864.677 8.627 0 8.479l.046-.217h3.3a.904.904 0 01.894.764l.817 4.338 2.018-5.102zm8.033 5.049c.008-1.979-2.736-2.088-2.717-2.972.006-.269.262-.555.822-.628a3.66 3.66 0 011.913.336l.34-1.59a5.207 5.207 0 00-1.814-.333c-1.917 0-3.266 1.02-3.278 2.479-.012 1.079.963 1.68 1.698 2.04.756.367 1.01.603 1.006.931-.005.504-.602.725-1.16.734-.975.015-1.54-.263-1.992-.473l-.351 1.642c.453.208 1.289.39 2.156.398 2.037 0 3.37-1.006 3.377-2.564m5.061 2.447H24l-1.565-7.496h-1.656a.883.883 0 00-.826.55l-2.909 6.946h2.036l.405-1.12h2.488zm-2.163-2.656l1.02-2.815.588 2.815zm-8.16-4.84l-1.603 7.496H8.34l1.605-7.496z"/></symbol>
+  <symbol id="m-mc" viewBox="0 0 24 16"><circle cx="8" cy="8" r="7" fill="#EB001B"/><circle cx="16" cy="8" r="7" fill="#F79E1B"/><path fill="#FF5F00" d="M12 2.26a7 7 0 0 1 0 11.48 7 7 0 0 1 0-11.48z"/></symbol>
+  <symbol id="m-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="m-bank" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 7v2h20V7L12 2zm0 2.2L18.2 7H5.8L12 4.2zM4 11h2.5v7H4v-7zm4.5 0H11v7H8.5v-7zm4.5 0h2.5v7H13v-7zm4.5 0H20v7h-2.5v-7zM2 20h20v2H2v-2z"/></symbol>
+  <symbol id="m-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9zm3 4a2 2 0 0 1 1 3.73V20h-2v-2.27A2 2 0 0 1 12 14z"/></symbol>
+</svg>
 <a class="c-skip" href="#c-h-board" data-t="skip">Aller aux articles</a>
 <main class="c-wrap" id="main">
   <a class="c-home" href="/" data-t="home">← Numidea Labs</a>
@@ -77,7 +86,7 @@
 
       <fieldset class="c-field" id="c-route-f" hidden>
         <legend class="c-label c-label--dim" data-t="route">Comment régler</legend>
-        <div class="c-chips" id="c-route"></div>
+        <div class="c-meths" id="c-route"></div>
       </fieldset>
       <fieldset class="c-field" id="c-cur-f" hidden>
         <legend class="c-label c-label--dim" data-t="cur">Devise</legend>
@@ -93,17 +102,18 @@
         <p class="c-order"><span class="c-label c-label--dim" data-t="order">Bon de commande</span> <span class="c-num" id="c-ref"></span></p>
         <ol class="c-steps" id="c-steps"></ol>
         <label class="c-ok" id="c-ok-l" hidden><input type="checkbox" id="c-ok"> <span data-t="okStart">Je demande que le travail commence dès la confirmation, et je reconnais perdre mon droit de rétractation dès qu’il a commencé.</span></label>
-        <button type="button" class="c-btn" id="c-pay">
-          <span class="c-btn__seal" aria-hidden="true">夜</span>
+        <p class="c-lock" id="c-lock" hidden><svg width="16" height="16" aria-hidden="true"><use href="#m-lock"/></svg><span data-t="lock">Coche la case ci-dessus pour débloquer le paiement.</span></p>
+        <button type="button" class="c-btn c-btn--pp" id="c-pay">
+          <span class="c-btn__seal c-btn__seal--pp" aria-hidden="true"><svg width="24" height="24"><use href="#m-paypal"/></svg></span>
           <span class="c-btn__t" id="c-pay-t">Payer avec PayPal</span>
         </button>
-        <a class="c-btn" id="c-pp" href="#" rel="noopener" hidden>
-          <span class="c-btn__seal" aria-hidden="true">夜</span>
+        <a class="c-btn c-btn--pp" id="c-pp" href="#" rel="noopener" hidden>
+          <span class="c-btn__seal c-btn__seal--pp" aria-hidden="true"><svg width="24" height="24"><use href="#m-paypal"/></svg></span>
           <span class="c-btn__t" id="c-pp-t">Payer sur PayPal</span>
         </a>
         <a class="c-btn c-btn--alt" id="c-wa" href="https://wa.me/213672412578" rel="noopener">
-          <span class="c-btn__seal c-btn__seal--alt" aria-hidden="true">WA</span>
-          <span class="c-btn__t" data-t="waGo">Envoyer le bon sur WhatsApp</span>
+          <span class="c-btn__seal c-btn__seal--wa" aria-hidden="true"><svg width="24" height="24"><use href="#m-wa"/></svg></span>
+          <span class="c-btn__t" id="c-wa-t" data-t="waGo">Envoyer le bon sur WhatsApp</span>
         </a>
         <button type="button" class="c-mini" id="c-copy" data-t="copy">Copier le bon</button>
         <p class="c-fine" id="c-fine"></p>
@@ -122,8 +132,8 @@
     </dl>
     <div class="c-act" id="c-qact" hidden>
         <label class="c-ok"><input type="checkbox" id="c-qok"> <span data-t="okStart">Je demande que le travail commence dès la confirmation, et je reconnais perdre mon droit de rétractation dès qu’il a commencé.</span></label>
-      <button type="button" class="c-btn" id="c-qpay">
-        <span class="c-btn__seal" aria-hidden="true">夜</span>
+      <button type="button" class="c-btn c-btn--pp" id="c-qpay">
+        <span class="c-btn__seal c-btn__seal--pp" aria-hidden="true"><svg width="24" height="24"><use href="#m-paypal"/></svg></span>
         <span class="c-btn__t" data-t="pay">Payer avec PayPal</span>
       </button>
     </div>

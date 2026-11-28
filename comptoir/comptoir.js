@@ -15,6 +15,13 @@
       lvl: (n) => `Encore ${n} pour débloquer l’acompte 40\u00a0%`, lvlMax: 'Acompte 40\u00a0% débloqué',
       codeL: 'Un code de la Lanterne ?', codeGo: 'Appliquer', codeOff: 'Retirer le code', codeBad: 'Ce code n’existe pas au comptoir.', codeOk: (pct) => `Code accepté : −${pct} % sur le sac. Une fois par client, Kūro vérifie à la commande.`, sayCode: 'Code de la Lanterne ! Kūro baisse le prix.',
       combo: 'Combo départ', hint: (x, off) => `Ajoute « ${x} » : combo débloqué, −${off}.`,
+      meth: {
+        paypal: ['PayPal ou carte bancaire', 'Immédiat, sur la page sécurisée de PayPal. Visa, Mastercard ou compte PayPal.'],
+        link: ['PayPal ou carte bancaire', 'Sur PayPal.me, le montant déjà rempli. Visa, Mastercard ou compte PayPal.'],
+        ccp: ['CCP · BaridiMob', 'En dinars, depuis l’Algérie. Tu paies, tu envoies le reçu sur WhatsApp.'],
+        wire: ['Virement bancaire', 'Depuis l’étranger, IBAN ou SWIFT. Compte 1 à 3 jours ouvrés.'],
+      },
+      waGoX: (a) => `Envoyer le bon (${a}) sur WhatsApp`, lock: 'Coche la case ci-dessus pour débloquer le paiement.',
       route: 'Comment régler', routes: { paypal: 'PayPal · carte', ccp: 'CCP · BaridiMob', wire: 'Virement € / $' },
       order: 'Bon de commande', waGo: 'Envoyer le bon sur WhatsApp', copy: 'Copier le bon', terms: 'Conditions de vente et remboursements', copied: 'Bon copié ✓',
       ppGo: (a) => `Payer ${a} sur PayPal`,
@@ -59,6 +66,13 @@
       lvl: (n) => `${n} more to unlock the 40% deposit`, lvlMax: '40% deposit unlocked',
       codeL: 'A Lantern code?', codeGo: 'Apply', codeOff: 'Remove the code', codeBad: 'The counter doesn’t know this code.', codeOk: (pct) => `Code accepted: −${pct}% off the bag. Once per client, Kūro checks it on the order.`, sayCode: 'Lantern code! Kūro drops the price.',
       combo: 'Starter combo', hint: (x, off) => `Add “${x}”: combo unlocked, −${off}.`,
+      meth: {
+        paypal: ['PayPal or bank card', 'Instant, on PayPal’s secure page. Visa, Mastercard or a PayPal account.'],
+        link: ['PayPal or bank card', 'On PayPal.me, the amount already filled in. Visa, Mastercard or a PayPal account.'],
+        ccp: ['CCP · BaridiMob', 'In dinars, from Algeria. Pay, then send the receipt on WhatsApp.'],
+        wire: ['Bank transfer', 'From abroad, IBAN or SWIFT. Allow 1 to 3 business days.'],
+      },
+      waGoX: (a) => `Send the order (${a}) on WhatsApp`, lock: 'Tick the box above to unlock payment.',
       route: 'How to pay', routes: { paypal: 'PayPal · card', ccp: 'CCP · BaridiMob (DZD)', wire: 'Bank transfer € / $' },
       order: 'Order ref', waGo: 'Send the order on WhatsApp', copy: 'Copy the order', terms: 'Terms of sale and refunds', copied: 'Order copied ✓',
       ppGo: (a) => `Pay ${a} on PayPal`,
@@ -103,6 +117,13 @@
       lvl: (n) => `بقي ⁦${n}⁩ لفتح العربون ⁦40\u00a0%⁩`, lvlMax: 'العربون ⁦40\u00a0%⁩ متاح',
       codeL: 'لديك رمز من الفانوس؟', codeGo: 'تطبيق', codeOff: 'إزالة الرمز', codeBad: 'هذا الرمز غير موجود في الكونتوار.', codeOk: (pct) => `قُبل الرمز: خصم ⁦${pct}٪⁩ على الحقيبة. مرة واحدة لكل عميل، ويتحقق كورو عند الطلب.`, sayCode: 'رمز الفانوس! كورو يخفّض السعر.',
       combo: 'كومبو الانطلاق', hint: (x, off) => `أضف «${x}»: يُفتح الكومبو، ⁦−${off}⁩.`,
+      meth: {
+        paypal: ['PayPal أو بطاقة بنكية', 'فوري، على صفحة PayPal الآمنة. Visa أو Mastercard أو حساب PayPal.'],
+        link: ['PayPal أو بطاقة بنكية', 'على PayPal.me، والمبلغ مُعبّأ مسبقًا. Visa أو Mastercard أو حساب PayPal.'],
+        ccp: ['CCP · بريدي موب', 'بالدينار، من الجزائر. ادفع ثم أرسل الوصل على واتساب.'],
+        wire: ['تحويل بنكي', 'من الخارج، IBAN أو SWIFT. من يوم إلى 3 أيام عمل.'],
+      },
+      waGoX: (a) => `أرسل الطلب (⁦${a}⁩) على واتساب`, lock: 'ضع علامة في الخانة أعلاه لتفعيل الدفع.',
       route: 'طريقة الدفع', routes: { paypal: 'PayPal · بطاقة', ccp: 'CCP · بريدي موب', wire: 'تحويل بنكي € / $' },
       order: 'رقم الطلب', waGo: 'أرسل الطلب عبر واتساب', copy: 'انسخ الطلب', terms: 'شروط البيع والاسترداد', copied: 'نُسخ الطلب ✓',
       ppGo: (a) => `ادفع \u2066${a}\u2069 على PayPal`,
@@ -375,6 +396,36 @@
       box.setAttribute('role', 'radiogroup');
     };
 
+    /* the payment methods: one tile each, with the marks a buyer looks for and the exact amount that method takes */
+    const NS = 'http://www.w3.org/2000/svg';
+    const mark = (id, w, h, cls) => {
+      const sv = document.createElementNS(NS, 'svg'), u = document.createElementNS(NS, 'use');
+      sv.setAttribute('width', w); sv.setAttribute('height', h); sv.setAttribute('aria-hidden', 'true'); sv.setAttribute('focusable', 'false');
+      u.setAttribute('href', `#${id}`); sv.append(u);
+      const b = el('span', `c-mk ${cls || ''}`); b.append(sv); return b;
+    };
+    const badge = (txt, cls) => el('span', `c-mk c-mk--txt ${cls || ''}`, txt);
+    const MARKS = {
+      paypal: () => [mark('m-paypal', 18, 18, 'c-mk--pp'), mark('m-visa', 34, 22, 'c-mk--visa'), mark('m-mc', 30, 20)],
+      ccp: () => [badge('CCP', 'c-mk--ccp'), badge('BaridiMob', 'c-mk--bm')],
+      wire: () => [mark('m-bank', 18, 18, 'c-mk--bank'), badge('IBAN · SWIFT', 'c-mk--plain')],
+    };
+    function meths(k) {
+      const box = $('c-route');
+      box.textContent = '';
+      box.setAttribute('role', 'radiogroup');
+      routes.forEach((r) => {
+        const on = r === route, key = r === 'paypal' && !ready ? 'link' : r;
+        const b = el('button', 'c-meth');
+        b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(on)); b.dataset.route = r;
+        const marks = el('span', 'c-meth__marks'); MARKS[r]().forEach((m) => marks.append(m));
+        const amt = r === 'ccp' ? fmtDA(k.dueDA) : fmtCur(k.due, cur);
+        b.append(marks, el('span', 'c-meth__amt c-num', amt), el('span', 'c-meth__n', t.meth[key][0]), el('span', 'c-meth__d', t.meth[key][1]));
+        b.addEventListener('click', () => { route = r; track(`route-${r}`); paintBag(); paintGrid(); const f = $('c-route').querySelector(`[data-route="${r}"]`); if (f) f.focus(); });
+        box.append(b);
+      });
+    }
+
     let liveT = 0, painted = false;
     function paintBag() {
       const k = quote(), count = [...bag.values()].reduce((s, n) => s + n, 0);
@@ -439,7 +490,7 @@
       const dueTxt = route === 'ccp' ? fmtDA(k.dueDA) : fmtCur(k.due, cur);
       $('c-due').textContent = t.due(dueTxt, k.p);
 
-      chips($('c-route'), routes.map((r) => [r, t.routes[r]]), route, (r) => { route = r; track(`route-${r}`); });
+      meths(k);
       $('c-cur-f').hidden = !bag.size || route === 'ccp';
       chips($('c-cur'), [['EUR', 'EUR €'], ['USD', 'USD $']], cur, (c) => { cur = c; track(`cur-${c}`); });
       $('c-part-f').hidden = !k.canDeposit;
@@ -462,6 +513,9 @@
 
       const gate = needOk() && !$('c-ok').checked;
       $('c-ok-l').hidden = !needOk();
+      $('c-lock').hidden = !gate;
+      // WhatsApp is the payment itself for CCP and a transfer (so it names the amount); beside PayPal it is only the way to talk
+      $('c-wa-t').textContent = api || link ? t.waGo : t.waGoX(dueTxt);
       ['c-pay', 'c-pp', 'c-wa', 'c-copy'].forEach((id) => { if (gate) $(id).setAttribute('aria-disabled', 'true'); else $(id).removeAttribute('aria-disabled'); });
       $('c-dock').hidden = !bag.size;
       $('c-dock-n').textContent = String(count);
