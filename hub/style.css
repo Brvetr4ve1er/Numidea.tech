@@ -4614,3 +4614,22 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
 .st-proj__lant a{display:inline-flex;align-items:center;min-height:44px}
 /* MERCURY's way into the Librairie over the « Voir aussi » chips on a phone, not squeezed beside them (2026-11-23) */
 @media (max-width:559px){.st-proj__lant,.st-proj__see{flex:1 1 100%;grid-column:1 / -1}}
+
+/* ---- 00 · the game menu, the Studio's first screen (2026-11-28) ----
+   ../assets/menu/menu.css styles it (it came from the home, which it opened from 2026-11-27): it reads a few of the
+   home's tokens, given here with the home's values, so it draws as it did there. Its height on a desktop is the
+   screen less this page's sticky bar (--nav-h: the bar measured at 74px from 680px, 70px under it, 66px on a phone
+   on its side). The home's own sheet gave its pictures display:block; this page's resets do not. */
+.st-menu-hero{--nav-h:74px;--t-ui:1rem;--t-lead:1.25rem;--t-title:1.5rem;--t-feature:clamp(1.25rem,1.05rem + 1.1vw,1.75rem);--t-display:clamp(1.75rem,1.45rem + .9vw,2.375rem);
+  --t-label:var(--fs-label);--s-4:16px;--s-5:24px;--s-8:64px;--font-ar-body:"IBM Plex Sans Arabic","IBM Plex Sans Arabic Fallback",sans-serif;scroll-margin-top:0}
+.st-menu-hero :where(img){display:block}   /* :where: at menu.css's weight, so its display:none (the cut-in's prop on a phone) still wins (review 2026-11-28) */
+.st-menu-hero ul{list-style:none;margin:0;padding:0}
+@media (max-width:679px){.st-menu-hero{--nav-h:70px}}
+@media (max-width:599px){.st-menu-hero{--t-title:1.25rem}}
+@media (orientation:landscape) and (max-height:500px){.st-menu-hero{--nav-h:66px}}
+/* .nl-menu.st-menu-hero: menu.css's own .nl-menu height (the whole screen, loaded after this sheet) won at the same weight,
+   so on a laptop the speech box and the portrait ran below the fold (review 2026-11-28: 1440×900, 1280×720) */
+@media (min-width:760px) and (min-aspect-ratio:4/5){.nl-menu.st-menu-hero{height:clamp(440px,min(62.5vw,calc(100svh - var(--nav-h))),1000px)}}
+/* stacked (phone, tablet upright): the menu is as tall as its cards and speech box, not a full screen under the bar
+   (at 768×1024 it left a dark band of about 250px under the speech box) */
+@media (max-width:759.98px),(max-aspect-ratio:4/5){.nl-menu.st-menu-hero,.st-menu-hero .nl-stage{min-height:0}}
