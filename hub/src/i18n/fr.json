@@ -9640,5 +9640,36 @@
       "noscript": "Cet épisode se joue avec JavaScript. Les livres de la Librairie se lisent sans.",
       "skip": "Aller à l’épisode"
     }
+  },
+  "door": {
+    "aria": "@home:ui.navPrimary",
+    "travaux": {
+      "label": "@home:menu.travaux.label",
+      "sub": "@home:menu.travaux.sub"
+    },
+    "tarifs": {
+      "label": "@home:menu.tarifs.label",
+      "sub": "@home:menu.tarifs.sub"
+    },
+    "lanterne": {
+      "label": "@home:menu.lanterne.label",
+      "sub": "@home:menu.lanterne.sub"
+    },
+    "atelier": {
+      "label": "@home:menu.atelier.label",
+      "sub": "@home:menu.atelier.sub"
+    },
+    "bible": {
+      "label": "@home:menu.bible.label",
+      "sub": "@home:menu.bible.sub"
+    },
+    "contact": {
+      "label": "@home:menu.contact.label",
+      "sub": "@home:menu.contact.sub"
+    },
+    "textSize": "@home:ui.textSize",
+    "textSize0": "@home:ui.textSize0",
+    "textSize1": "@home:ui.textSize1",
+    "textSize2": "@home:ui.textSize2"
   }
 }

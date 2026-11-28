@@ -113,9 +113,11 @@ for (const lang of ['fr', 'en', 'ar']) {
       // the menu
       await p.evaluate(() => scrollTo(0, 0));
       await p.locator('[data-menu-open]').tap(); await p.waitForTimeout(300);
-      const mn = await p.evaluate(() => ({ open: document.getElementById('menu').open, links: document.querySelectorAll('#menu .st-menu__nav a:not(.st-menu__world):not([href^="fabrique.html"]):not(.st-menu__home)').length, home: (() => { const a = document.querySelector('#menu .st-menu__nav a'); return !!a && a.classList.contains('st-menu__home') && a.getAttribute('href') === '../'; })() }));
+      const mn = await p.evaluate(() => ({ open: document.getElementById('menu').open, links: document.querySelectorAll('#menu .st-menu__nav a:not(.st-menu__world):not([href^="fabrique.html"]):not(.st-menu__home):not(.st-menu__door)').length, doors: document.querySelectorAll('#menu .st-menu__nav a.st-menu__door').length, home: (() => { const a = document.querySelector('#menu .st-menu__nav a'); return !!a && a.classList.contains('st-menu__home') && a.getAttribute('href') === '../'; })() }));
       if (!mn.home) note(`${lang} 390: the menu's first line is not « ← Accueil » to ../`);
-      if (!mn.open || mn.links !== 6) note(`${lang} 390: the Menu button does not open the six sections (${JSON.stringify(mn)})`);
+      // 2026-11-28 (navbar for all ages): the site's six doors first (.st-menu__door, two of them, Travaux and Tarifs, the
+      // Studio's own #work and #pricing), then the Studio's four other sections
+      if (!mn.open || mn.doors !== 6 || mn.links !== 4) note(`${lang} 390: the Menu button does not open the six doors and the four other sections (${JSON.stringify(mn)})`);
       await p.keyboard.press('Escape'); await p.waitForTimeout(200);
       if (await p.evaluate(() => document.getElementById('menu').open)) note(`${lang} 390: Escape does not close the menu`);
       // the viewer, on the world's page since 2026-11-18 (the diary went there with the Lab; same viewer, same script)

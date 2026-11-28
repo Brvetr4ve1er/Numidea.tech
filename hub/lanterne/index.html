@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-xEM4RAumntOvBdUTFoH3FBwkEr4dHqJasCSw9Sq2zxI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-YDIo3mPDK/mkwCt9fuymphgxQT+1QrksI2mrPL63hiE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title>La Librairie Lanterne · leçons gratuites | Numidea Labs</title>
 <meta name="description" content="La librairie de nuit du monde de Numidea : chaque cours est un atlas qu’on joue quartier par quartier. Leçons gratuites, souvenirs à gagner.">
 <meta name="theme-color" content="#D8CBB8">
@@ -59,6 +59,7 @@
      never painted and the sting plays only from the rig's replay control.
      Set mf=0 to bring the arrival sting back. -->
 <script>(function(){var d=document.documentElement,L=['fr','en','ar'],l='fr',q=null;d.classList.add('js');
+try{var tx=localStorage.getItem('numidea-text');if(tx==='1'||tx==='2')d.setAttribute('data-text',tx);}catch(e){}
 try{q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase()||null;}catch(e){}
 try{l=localStorage.getItem('numidea-lang')||l;}catch(e){}
 if(q&&L.indexOf(q)!==-1)l=q;if(L.indexOf(l)===-1)l='fr';

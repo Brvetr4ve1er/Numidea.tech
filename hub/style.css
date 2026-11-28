@@ -4633,3 +4633,47 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
 /* stacked (phone, tablet upright): the menu is as tall as its cards and speech box, not a full screen under the bar
    (at 768×1024 it left a dark band of about 250px under the speech box) */
 @media (max-width:759.98px),(max-aspect-ratio:4/5){.nl-menu.st-menu-hero,.st-menu-hero .nl-stage{min-height:0}}
+
+/* ---- Command bar on the Studio (2026-11-28, thread "navbar for all ages"; the home's is in assets/styles.css) ----
+   The site's five doors as slanted slabs, the shape of the game menu's cards: the plate is skewed, the
+   words are not; 20px condensed (16px Reem Kufi), 44px tall; the page you are on is the red plate.
+   Scoped to .cmd-bar: the other hub pages keep their own .st-nav__links. .cmd-slab becomes an alias of
+   the kit's .k-slab with the style-system PR. */
+.st-nav__links.cmd-bar{gap:10px;margin-inline:auto 8px}
+.cmd-bar .cmd-slab{position:relative;isolation:isolate;padding:0 14px;font-family:var(--f-cond);font-weight:800;font-size:var(--fs-lead);line-height:1;letter-spacing:.02em;text-transform:none;color:var(--ink);white-space:nowrap}
+.cmd-bar .cmd-slab::before{content:"";position:absolute;inset:4px 0;z-index:-1;background:var(--cream);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:skewX(-10deg);transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter)}
+:lang(ar) .cmd-bar .cmd-slab{font-size:var(--fs-body);font-weight:700;letter-spacing:0}
+[dir="rtl"] .cmd-bar .cmd-slab::before{transform:skewX(10deg);box-shadow:-3px 3px 0 var(--ink)}
+.cmd-bar .cmd-slab[aria-current]{color:var(--cream)}
+.cmd-bar .cmd-slab[aria-current]::before{background:var(--red)}
+@media (hover:hover){
+  .cmd-bar .cmd-slab:hover{color:var(--ink)}
+  .cmd-bar .cmd-slab[aria-current]:hover{color:var(--cream)}
+  .cmd-bar .cmd-slab:hover::before{transform:skewX(-10deg) translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}
+  [dir="rtl"] .cmd-bar .cmd-slab:hover::before{transform:skewX(10deg) translate(1px,-2px);box-shadow:-5px 5px 0 var(--ink)}
+}
+.cmd-bar .cmd-slab:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.cmd-bar .cmd-slab::before{transition:none}}
+/* the Menu button says "Menu" where the bar has room for the word (from 480px; under it the
+   wordmark and the language switch take the bar, and the three bars stay alone) */
+.st-nav__word{display:none;font-family:var(--f-body);font-weight:600;font-size:var(--fs-body);line-height:1}
+@media (min-width:480px){
+  .st-nav__menu{width:auto;padding-inline:10px 12px;grid-auto-flow:column;gap:8px}
+  .st-nav__word{display:inline}
+}
+/* the sheet's doors, each with its plain line */
+.st-menu__nav a.st-menu__door{flex-direction:column;align-items:flex-start;gap:4px;min-height:72px;font-size:clamp(1.5rem,7vw,2.375rem)}
+.st-menu__door small{font-family:var(--f-body);font-weight:400;font-size:var(--fs-body);line-height:1.3;letter-spacing:0;text-transform:none;color:var(--muted, var(--ink))}
+.st-menu__nav a.st-menu__door[aria-current]{color:var(--red-text)}
+/* text size: three steps of the root size, so every rem grows (the head script restores the choice) */
+html[data-text="1"]{font-size:112.5%}
+html[data-text="2"]{font-size:125%}
+.st-size{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px var(--gx) 0;border-top:2px solid var(--ink)}
+.st-size__l{font-family:var(--f-body);font-size:var(--fs-body);margin-inline-end:8px}
+.st-size .ts-btn{min-width:48px;min-height:44px;padding:0 8px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--f-body);font-weight:700;cursor:pointer}
+.st-size .ts-btn[data-ts="0"]{font-size:var(--fs-small)}
+.st-size .ts-btn[data-ts="1"]{font-size:var(--fs-body)}
+.st-size .ts-btn[data-ts="2"]{font-size:var(--fs-lead)}
+.st-size .ts-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--cream)}
+.st-size .ts-btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.st-size + .st-menu__foot{border-top:0}

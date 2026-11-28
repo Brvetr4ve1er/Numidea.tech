@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-pxIWE0WVAcd3vx3gfVSeuCR9vCWk/j0VWW6EoiBpQl4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-tAW+mbvExgfnJKkjL3hwu7ywZ43O971vbxQ1r3F0iiQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title>Studio web et logiciel à Bordj Bou Arréridj | Numidea Labs</title>
 <meta name="description" content="Numidea Labs, studio à Bordj Bou Arréridj : sites, applications, automatisations et identités, conçus et codés par les mêmes mains. L’Aperçu est gratuit.">
 <meta name="theme-color" content="#D8CBB8">
@@ -59,6 +59,7 @@
      never painted and the sting plays only from the rig's replay control.
      Set mf=0 to bring the arrival sting back. -->
 <script>(function(){var d=document.documentElement,L=['fr','en','ar'],l='fr',q=null;d.classList.add('js');
+try{var tx=localStorage.getItem('numidea-text');if(tx==='1'||tx==='2')d.setAttribute('data-text',tx);}catch(e){}
 try{q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase()||null;}catch(e){}
 try{l=localStorage.getItem('numidea-lang')||l;}catch(e){}
 if(q&&L.indexOf(q)!==-1)l=q;if(L.indexOf(l)===-1)l='fr';
@@ -114,14 +115,15 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <header class="st-nav">
   <div class="st-wrap st-nav__in">
     <a class="st-wm" href="../" data-i18n-aria="nav.home" aria-label="Numidea Labs, le site" dir="ltr"><span class="st-wm__t"><span>NUMIDEA</span> <span class="st-wm__l">LABS</span></span><span class="st-wm__kana" aria-hidden="true">ヌミディア・ラボ</span></a>
-    <nav class="st-nav__links" data-i18n-aria="nav.aria" aria-label="Sections du studio">
-      <a href="#services" data-i18n="nav.services">Services</a>
-      <a href="#preview" data-i18n="nav.preview">Aperçu</a>
-      <a href="#work" data-i18n="nav.work">Travaux</a>
-      <a href="#pricing" data-i18n="nav.pricing">Prix</a>
-      <a href="#studio" data-i18n="nav.studio">Studio</a>
-      <a href="#faq" data-i18n="nav.faq">FAQ</a>
-      <a class="st-nav__world" href="monde.html" data-i18n="nav.world">Le monde</a>
+    <!-- the command bar (2026-11-28, thread "navbar for all ages"): the site's five doors, named as the
+         home names them (door.* = @home:menu.*), the Studio's own door lit; the Studio's other sections are
+         in the Menu sheet -->
+    <nav class="st-nav__links cmd-bar" data-i18n-aria="door.aria" aria-label="Navigation principale">
+      <a class="cmd-slab" href="#work" data-i18n="door.travaux.label">Travaux</a>
+      <a class="cmd-slab" href="#pricing" data-i18n="door.tarifs.label">Tarifs</a>
+      <a class="cmd-slab" href="lanterne/" data-i18n="door.lanterne.label">La Lanterne</a>
+      <a class="cmd-slab" href="./" aria-current="page" data-i18n="door.atelier.label">L’Atelier</a>
+      <a class="cmd-slab" href="#contact" data-i18n="door.contact.label">Contact</a>
     </nav>
     <div class="st-lang" role="group" data-i18n-aria="nav.lang" aria-label="Langue">
       <button type="button" data-lang="fr" aria-pressed="true" lang="fr" data-i18n-title="nav.langFr" title="Français">FR</button>
@@ -129,7 +131,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
       <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية (ع)"><svg class="ayn" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M16.2 6.2C14.4 4.2 9.8 4.4 9.2 7.8C8.7 10.6 11.6 12 15.2 11.3C9.4 12.4 4.8 15 5.6 18.6C6.4 22.2 13.6 22.6 18.6 18.6"/></svg></button>
     </div>
     <a class="st-nav__cta" href="#contact" data-i18n="nav.cta">Aperçu gratuit</a>
-    <button type="button" class="st-nav__menu" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" data-i18n-aria="nav.menu" aria-label="Menu"><span aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <button type="button" class="st-nav__menu" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" data-i18n-aria="nav.menu" aria-label="Menu"><span aria-hidden="true"><i></i><i></i><i></i></span><b class="st-nav__word" data-i18n="nav.menu">Menu</b></button>
   </div>
 </header>
 
@@ -3639,11 +3641,16 @@ Total estimé : {total} · {weeks}</span><span hidden data-i18n="pricing.mailS
     <!-- (2026-11-23) the way home first; each link's mark is its section's seal, not a number (the sections' own
          numbers and the world's 06 and 07 read twice); the Aperçu and WhatsApp stay in view at the sheet's foot -->
     <a class="st-menu__home" href="../"><span class="st-menu__n" aria-hidden="true">←</span><span data-i18n="nav.accueil">Accueil</span></a>
+    <!-- the site's doors first, each with its plain line (2026-11-28) -->
+    <a class="st-menu__door" href="#work"><span data-i18n="door.travaux.label">Travaux</span><small data-i18n="door.travaux.sub">Les sites livrés</small></a>
+    <a class="st-menu__door" href="#pricing"><span data-i18n="door.tarifs.label">Tarifs</span><small data-i18n="door.tarifs.sub">Prix fixe, écrit avant</small></a>
+    <a class="st-menu__door" href="lanterne/"><span data-i18n="door.lanterne.label">La Lanterne</span><small data-i18n="door.lanterne.sub">Les cours</small></a>
+    <a class="st-menu__door" href="./" aria-current="page"><span data-i18n="door.atelier.label">L’Atelier</span><small data-i18n="door.atelier.sub">Outils, démos, coulisses</small></a>
+    <a class="st-menu__door" href="bible/"><span data-i18n="door.bible.label">La Bible</span><small data-i18n="door.bible.sub">Qui je suis, et le chat</small></a>
+    <a class="st-menu__door" href="#contact"><span data-i18n="door.contact.label">Contact</span><small data-i18n="door.contact.sub">WhatsApp, directement moi</small></a>
     <p class="st-menu__g st-label" data-i18n="nav.groupSite">Je veux un site</p>
     <a href="#services"><span class="st-menu__n" aria-hidden="true" lang="ja">技</span><span data-i18n="nav.services">Services</span></a>
     <a href="#preview"><span class="st-menu__n" aria-hidden="true" lang="ja">見</span><span data-i18n="nav.preview">Aperçu</span></a>
-    <a href="#work"><span class="st-menu__n" aria-hidden="true" lang="ja">証</span><span data-i18n="nav.work">Travaux</span></a>
-    <a href="#pricing"><span class="st-menu__n" aria-hidden="true" lang="ja">価</span><span data-i18n="nav.pricing">Prix</span></a>
     <a href="#studio"><span class="st-menu__n" aria-hidden="true" lang="ja">人</span><span data-i18n="nav.studio">Studio</span></a>
     <a href="#faq"><span class="st-menu__n" aria-hidden="true" lang="ja">問</span><span data-i18n="nav.faq">FAQ</span></a>
     <a href="fabrique.html"><span class="st-menu__n" aria-hidden="true" lang="ja">道</span><span data-i18n="nav.fab">La fabrique</span></a>
@@ -3651,9 +3658,13 @@ Total estimé : {total} · {weeks}</span><span hidden data-i18n="pricing.mailS
     <a class="st-menu__world" href="monde.html"><span class="st-menu__n" aria-hidden="true" lang="ja">夜</span><span data-i18n="nav.world">Le monde</span></a>
     <a class="st-menu__world" href="monde.html#voidsplunker"><span class="st-menu__n" aria-hidden="true" lang="ja">書</span><span dir="ltr">VOIDSPLUNKER.std</span></a>
     <a class="st-menu__world" href="monde.html#mercury"><span class="st-menu__n" aria-hidden="true" lang="ja">速</span><span dir="ltr">MERCURY</span></a>
-    <p class="st-menu__g st-menu__g--night st-label" data-i18n="nav.groupLearn">Apprendre</p>
-    <a class="st-menu__world" href="lanterne/"><span class="st-menu__n" aria-hidden="true" lang="ja">金</span><span data-i18n="nav.manual">La Librairie</span></a>
   </nav>
+  <div class="st-size" role="group" aria-labelledby="st-size-l">
+    <span class="st-size__l" id="st-size-l" data-i18n="door.textSize">Taille du texte</span>
+    <button type="button" class="ts-btn" data-ts="0" aria-pressed="true" data-i18n-aria="door.textSize0" aria-label="Normale">A</button>
+    <button type="button" class="ts-btn" data-ts="1" aria-pressed="false" data-i18n-aria="door.textSize1" aria-label="Grande">A+</button>
+    <button type="button" class="ts-btn" data-ts="2" aria-pressed="false" data-i18n-aria="door.textSize2" aria-label="Très grande">A++</button>
+  </div>
   <div class="st-menu__foot">
     <div class="st-lang" role="group" data-i18n-aria="nav.lang" aria-label="Langue">
       <button type="button" data-lang="fr" aria-pressed="true" lang="fr" data-i18n-title="nav.langFr" title="Français">FR</button>
