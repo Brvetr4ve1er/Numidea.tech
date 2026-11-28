@@ -22,14 +22,15 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT, PAGES, EXTRA_PAGES } from './site.mjs';
+import { ROOT, PAGES, EXTRA_PAGES, LEGACY_PAGES } from './site.mjs';
 import { withCsp, cspKind, scriptHashes } from './lib/csp.mjs';
 import { withGtag } from './lib/gtag.mjs';
 import { applyHeaders } from './lib/csp-header.mjs';
 
 // pages whose generator calls withCsp itself (build-scene.mjs, build-legal.mjs)
 export const GENERATED = ['scene/index.html', 'legal/index.html'];
-export const CSP_FILES = [...PAGES, ...EXTRA_PAGES].filter((f) => !GENERATED.includes(f));
+// the legacy theme's frozen pages (classique/) too: their head scripts are hashed, their Google tag is today's
+export const CSP_FILES = [...PAGES, ...EXTRA_PAGES, ...LEGACY_PAGES].filter((f) => !GENERATED.includes(f));
 
 /** Applies (or, with write = false, only computes) the policy on each file. */
 export function applyCsp(files = CSP_FILES, { write = true } = {}) {

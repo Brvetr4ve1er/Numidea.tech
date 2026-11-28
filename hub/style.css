@@ -1673,7 +1673,8 @@ html:active-view-transition .st-sting,html:active-view-transition .st-sting *{an
 .st-sting__word{position:absolute;left:clamp(16px,7vw,140px);top:26%;display:flex;flex-direction:column;align-items:flex-start;gap:.04em;font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(2.5rem,7.4vw,8rem);line-height:.9;letter-spacing:-.02em;color:var(--ink);text-transform:uppercase}
 .st-sting__word > span,.st-sting__labs > span:first-child{display:flex}
 .st-sting__labs{align-items:flex-end;gap:.18em;color:var(--red)}
-.st-sting__g{display:inline-block;opacity:0;transform:translateY(56px);filter:blur(10px);animation:st-letter 417ms var(--m-ease-enter) forwards;animation-delay:calc(333ms + var(--m-beat) / 16 * var(--i))}
+/* no animated filter:blur on the letters: eleven of them blurring at once killed WebKit's page process on a phone-width /hub/ (8 crashes in 12 loads, 0 in 36 without it, 2026-11-28); the stretch along the rise stands in for the blur */
+.st-sting__g{display:inline-block;opacity:0;transform:translateY(56px) scaleY(1.3);transform-origin:50% 100%;animation:st-letter 417ms var(--m-ease-enter) forwards;animation-delay:calc(333ms + var(--m-beat) / 16 * var(--i))}
 .st-sting__labs .st-sting__g{animation-duration:var(--m-enter);animation-delay:calc(667ms + var(--m-beat) / 16 * var(--i))}   /* (333 each: the last is still at 1125, a beat line before the night cut at 1333) */
 .st-sting__eyes{position:absolute;inset:0;z-index:1;display:grid;place-items:center;overflow:hidden;background:#0F1E30;opacity:0;animation:st-eyes var(--m-enter) var(--m-ease-snap) 1333ms forwards}
 /* Kuro at his file's own size in a cream panel: stretched across the screen his 360px frame went soft and its paper-matte edge showed as a pale line on the navy */
@@ -1693,7 +1694,7 @@ html:active-view-transition .st-sting,html:active-view-transition .st-sting *{an
   .st-sting__stamp{left:auto;inset-inline-end:10%;bottom:12%;width:clamp(72px,22vw,110px);font-size:clamp(2.375rem,12vw,4.25rem)}
 }
 @keyframes st-hud{to{clip-path:inset(0 0 0 0)}}
-@keyframes st-letter{to{opacity:1;transform:none;filter:none}}
+@keyframes st-letter{to{opacity:1;transform:none}}
 /* the frames over the bar: base cuts in at 167 ms, up at 667, smirk at 1000 */
 @keyframes st-fa{0%,6.25%{opacity:0}6.26%,25%{opacity:1}25.01%,100%{opacity:0}}
 @keyframes st-fb{0%,25%{opacity:0}25.01%,37.5%{opacity:1}37.51%,100%{opacity:0}}
@@ -4618,3 +4619,22 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
 .st-proj__lant a{display:inline-flex;align-items:center;min-height:44px}
 /* MERCURY's way into the Librairie over the « Voir aussi » chips on a phone, not squeezed beside them (2026-11-23) */
 @media (max-width:559px){.st-proj__lant,.st-proj__see{flex:1 1 100%;grid-column:1 / -1}}
+
+/* ---- 00 · the game menu, the Studio's first screen (2026-11-28) ----
+   ../assets/menu/menu.css styles it (it came from the home, which it opened from 2026-11-27): it reads a few of the
+   home's tokens, given here with the home's values, so it draws as it did there. Its height on a desktop is the
+   screen less this page's sticky bar (--nav-h: the bar measured at 74px from 680px, 70px under it, 66px on a phone
+   on its side). The home's own sheet gave its pictures display:block; this page's resets do not. */
+.st-menu-hero{--nav-h:74px;--t-ui:1rem;--t-lead:1.25rem;--t-title:1.5rem;--t-feature:clamp(1.25rem,1.05rem + 1.1vw,1.75rem);--t-display:clamp(1.75rem,1.45rem + .9vw,2.375rem);
+  --t-label:var(--fs-label);--s-4:16px;--s-5:24px;--s-8:64px;--font-ar-body:"IBM Plex Sans Arabic","IBM Plex Sans Arabic Fallback",sans-serif;scroll-margin-top:0}
+.st-menu-hero :where(img){display:block}   /* :where: at menu.css's weight, so its display:none (the cut-in's prop on a phone) still wins (review 2026-11-28) */
+.st-menu-hero ul{list-style:none;margin:0;padding:0}
+@media (max-width:679px){.st-menu-hero{--nav-h:70px}}
+@media (max-width:599px){.st-menu-hero{--t-title:1.25rem}}
+@media (orientation:landscape) and (max-height:500px){.st-menu-hero{--nav-h:66px}}
+/* .nl-menu.st-menu-hero: menu.css's own .nl-menu height (the whole screen, loaded after this sheet) won at the same weight,
+   so on a laptop the speech box and the portrait ran below the fold (review 2026-11-28: 1440×900, 1280×720) */
+@media (min-width:760px) and (min-aspect-ratio:4/5){.nl-menu.st-menu-hero{height:clamp(440px,min(62.5vw,calc(100svh - var(--nav-h))),1000px)}}
+/* stacked (phone, tablet upright): the menu is as tall as its cards and speech box, not a full screen under the bar
+   (at 768×1024 it left a dark band of about 250px under the speech box) */
+@media (max-width:759.98px),(max-aspect-ratio:4/5){.nl-menu.st-menu-hero,.st-menu-hero .nl-stage{min-height:0}}

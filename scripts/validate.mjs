@@ -37,11 +37,12 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, PAGES, EXTRA_PAGES } from './site.mjs';
+import { ROOT, PAGES, EXTRA_PAGES, LEGACY_PAGES } from './site.mjs';
 
 const bin = join(ROOT, 'node_modules/html-validate/bin/html-validate.mjs');
 const run = (files, ...opts) => spawnSync(process.execPath, [bin, ...opts, ...files], { cwd: ROOT, stdio: 'inherit' }).status ?? 1;
-const pages = [...PAGES, ...(existsSync(join(ROOT, 'legal-preview/index.html')) ? ['legal-preview/index.html'] : [])];
+// the legacy theme's frozen pages (classique/) are published too
+const pages = [...PAGES, ...LEGACY_PAGES, ...(existsSync(join(ROOT, 'legal-preview/index.html')) ? ['legal-preview/index.html'] : [])];
 const site = run(pages);
 if (site === 0) console.log(`✓ html-validate clean on ${pages.length} pages`);
 const embeds = run(EXTRA_PAGES, '-c', 'scripts/validate-embed.json');

@@ -4558,11 +4558,10 @@ html[dir="rtl"] .portal-city{font-family:var(--font-ar-body)}
   --dx:1;   /* a drop's horizontal direction: to the inline end */
   /* a button's own drop: near-black on both grounds (the red drop would sit under a red button) */
   --mr-btn-drop:color-mix(in srgb,var(--console),#000 55%);
-  /* the ruler: a 2px rule, a tick every 8px (1x4, the trace), a taller one every 64px */
-  --ruler:
-    linear-gradient(var(--edge),var(--edge)) 0 100%/100% 2px no-repeat,
-    repeating-linear-gradient(90deg,var(--trace) 0 1px,transparent 1px 8px) 0 calc(100% - 2px)/100% 4px no-repeat,
-    repeating-linear-gradient(90deg,var(--edge) 0 2px,transparent 2px 64px) 0 calc(100% - 2px)/100% 9px no-repeat;
+  /* the ruler: a 2px rule, a tick every 8px (1x4, the trace), a taller one every 64px
+     (one line: a custom property keeps its whitespace, and home-first.css
+     is written without indentation, so a wrapped value would compute apart) */
+  --ruler:linear-gradient(var(--edge),var(--edge)) 0 100%/100% 2px no-repeat,repeating-linear-gradient(90deg,var(--trace) 0 1px,transparent 1px 8px) 0 calc(100% - 2px)/100% 4px no-repeat,repeating-linear-gradient(90deg,var(--edge) 0 2px,transparent 2px 64px) 0 calc(100% - 2px)/100% 9px no-repeat;
 }
 html[dir="rtl"]{--dx:-1}
 
@@ -5249,4 +5248,79 @@ html[dir="rtl"] #founder .fd-bar{letter-spacing:0;text-transform:none;font-famil
   .tiers.tt .tier .t-foot .actions-row .btn,.tier:not(.tier-pop) .actions-row .btn{display:block;text-align:start}
   .tiers.tt .tier.tier-pop .t-foot .actions-row .btn,.tier.tier-pop .actions-row .btn{display:block;width:100%;margin-inline-start:0;text-align:center;text-decoration:none;
     background:var(--crimson);color:var(--on-crimson);border-color:var(--edge);box-shadow:calc(6px * var(--dx)) 6px 0 var(--mr-btn-drop)}
+}
+
+/* LEGACY THEME (owner, 2026-11-28): the band at the very top, above the
+   navbar, with the one link to the site as it was (classique/). It is in the
+   page's flow and scrolls away; the fixed navbar sits under it, and rises
+   to the top as the band leaves, on the page's own scroll (a scroll
+   timeline, no script; it moves by translate, not top, so the rise is no
+   layout shift). Where scroll timelines are missing, the band stays
+   at the top instead (sticky) and the navbar under it. The label is the
+   owner's, in English in every language: the link's accessible name says
+   what it does in the page's own. */
+:root{--idbar-h:28px}
+/* 2026-11-28 integration: on phones and touch screens the band is 45px so its link is a 44px tap target (vbugs SMALLTAP) */
+@media (max-width:680px),(pointer:coarse){:root{--idbar-h:45px}}
+.idbar{position:relative;z-index:101;display:flex;justify-content:center;height:var(--idbar-h);background:var(--void);border-bottom:1px solid var(--hairline)}
+.idbar-a{display:inline-flex;align-items:center;gap:8px;padding-inline:var(--s-4);font:500 var(--fs-micro)/1 var(--font-mono);letter-spacing:.16em;color:var(--muted);text-decoration:none;transition:color var(--t-hover)}
+.idbar-a::before{content:"";width:6px;height:6px;border:1.5px solid currentColor;transform:rotate(45deg)}
+@media (hover:hover){.idbar-a:hover{color:var(--ice)}}
+.idbar-a:focus-visible{outline:2px solid var(--crimson);outline-offset:-2px}
+/* 2026-11-28 review: the band read faint (small mono, muted, on the same dark ground): the label in the light ink, in a hairline box, so a client finds it */
+.idbar-a{position:relative;color:var(--ice)}
+.idbar-a::after{content:"";position:absolute;inset:4px 0;border:1px solid color-mix(in srgb,var(--ice) 40%,transparent);pointer-events:none}
+@media (max-width:680px),(pointer:coarse){.idbar-a::after{inset:8px 0}}
+@media (hover:hover){.idbar-a:hover::after{border-color:var(--crimson)}}
+.navbar{top:var(--idbar-h)}
+@supports (animation-timeline:scroll()){
+  .navbar{top:0;translate:0 var(--idbar-h);animation:idbar-lift linear both;animation-timeline:scroll(root);animation-range:0 var(--idbar-h)}
+}
+@supports not (animation-timeline:scroll()){.idbar{position:sticky;top:0}}
+@keyframes idbar-lift{to{translate:none}}
+@media print{.idbar{display:none}}
+
+/* ============================================================
+   THE HOME'S HERO · TEMPORARY HERO (2026-11-28): replaced when the owner
+   sends his hero idea. The game menu that opened the home moved to the
+   Studio (hub/), and the offer band became the first screen, in this
+   sheet's machine-room language: the offer's sentence in the display face,
+   its lede, the two buttons and the terms, the proof as chips, and one real
+   client site in a framed capture with a hard drop (the work cards' frame).
+   No loop, no glow, no character here. One column on a phone; from 960px
+   the words on seven tracks and the capture on five.
+   ============================================================ */
+main.wrap>section.hero-pro{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5);align-items:center;
+  padding-block:calc(var(--nav-h) + var(--s-6)) var(--s-8)}
+.hero-pro>.offer-h,.hero-pro>.offer-body,.hero-pro>.hp-shot{grid-column:1/-1}
+/* 2026-11-28 integration: a phone held sideways has the 45px band (a touch tap target), so the hero starts closer to the navbar to keep its buttons in the first screen */
+@media (max-height:480px) and (orientation:landscape){main.wrap>section.hero-pro{padding-top:calc(var(--nav-h) + var(--s-3))}}
+.hero-pro .offer-lede{margin-top:0}
+/* the chips alone: the dots between them are text (the Arabic sheet sizes them, and on Daylight's paper they read --mr-dim, 2.6:1) */
+html .hero-pro .hp-proof{margin-top:var(--s-5);font-size:0;color:var(--muted)}
+.hp-shot{margin:0;min-width:0}
+.hp-frame{--bar:28px;position:relative;border:2px solid var(--edge);border-top:var(--bar) solid var(--mr-ink);
+  box-shadow:calc(10px * var(--dx)) 10px 0 var(--drop);background:var(--plum)}
+.hp-frame img{display:block;width:100%;height:auto}
+/* the bar's three keys and the host, drawn as on the work cards (the host is data: the same in every language) */
+.hp-frame::before{content:attr(data-host);content:attr(data-host) / "";position:absolute;z-index:1;top:calc(-1 * var(--bar));left:-2px;right:-2px;height:var(--bar);
+  display:block;padding:0 56px;text-align:center;line-height:var(--bar);font-family:var(--font-mono);font-size:var(--fs-micro);letter-spacing:.08em;
+  color:var(--mr-paper);direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:
+    linear-gradient(var(--mr-paper),var(--mr-paper)) 10px 50%/8px 8px no-repeat,
+    linear-gradient(var(--mr-red),var(--mr-red)) 24px 50%/8px 8px no-repeat,
+    linear-gradient(var(--mr-paper-2),var(--mr-paper-2)) 38px 50%/8px 8px no-repeat}
+html[dir="rtl"] .hp-frame::before{background-position:calc(100% - 10px) 50%,calc(100% - 24px) 50%,calc(100% - 38px) 50%}
+.hp-cap{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-2);margin-top:var(--s-5);
+  font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;line-height:1.5;color:var(--muted)}
+.hp-cap b{color:var(--ice);font-weight:600}
+.hp-cap a{flex-basis:100%;display:inline-flex;align-items:center;gap:var(--s-1);min-height:44px;color:var(--crimson-text);text-decoration:underline;text-underline-offset:4px}
+html[dir="rtl"] .hp-cap{font-family:var(--font-ar-body);font-size:var(--t-small);letter-spacing:0;text-transform:none}
+@media (min-width:960px){
+  main.wrap>section.hero-pro{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-7);row-gap:var(--s-6);
+    min-height:min(calc(100svh - var(--idbar-h) - 120px),760px);align-content:center}   /* 2026-11-28 review: a full screen left ~150px over the kicker and ~180px under the proof at 1440×900; the next band now starts on the first screen */
+  .hero-pro>.offer-h{grid-column:1/span 7;grid-row:1;align-self:end}
+  .hero-pro>.offer-body{grid-column:1/span 7;grid-row:2;align-self:start}
+  .hero-pro>.offer-body>.offer-lede{margin-top:0}
+  .hero-pro>.hp-shot{grid-column:8/-1;grid-row:1/span 2;align-self:center}
 }

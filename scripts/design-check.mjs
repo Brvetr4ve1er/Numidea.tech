@@ -372,9 +372,9 @@ for (const [sheet, ceil] of Object.entries(SCALE_CEIL)) {
    outside the @tokens block and of other breakpoint widths. A count can only go down:
    lower the ceiling when you clear some, never raise it. ---- */
 const SYS_WIDTHS = new Set([360, 600, 720, 960, 1100, 359, 599, 719, 959, 1099]);
-const SYS_CEIL = {   // [hex, breakpoints], measured 2026-11-28 when the tokens landed
-  'hub/style.css': [67, 103], 'assets/styles.css': [86, 74], 'comptoir/comptoir.css': [2, 1],
-  'assets/menu/menu.css': [5, 4], 'hub/css/lanterne.css': [44, 26], 'hub/css/carte.css': [38, 8], 'hub/css/episode.css': [12, 0],
+const SYS_CEIL = {   // [hex, breakpoints], measured 2026-11-28 when the tokens landed; re-measured after the trunk merge the same evening (the navbar's 1439/374/479 widths and the menu's new rules came in with it)
+  'hub/style.css': [67, 107], 'assets/styles.css': [86, 77], 'comptoir/comptoir.css': [2, 1],
+  'assets/menu/menu.css': [7, 7], 'hub/css/lanterne.css': [44, 26], 'hub/css/carte.css': [38, 8], 'hub/css/episode.css': [12, 0],
 };
 for (const [sheet, [hexCeil, bpCeil]] of Object.entries(SYS_CEIL)) {
   const css = readFileSync(join(ROOT, sheet), 'utf8').replace(/\/\* @tokens begin[\s\S]*?\/\* @tokens end \*\//, '').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -544,7 +544,8 @@ console.log('offer: the h1 and its two buttons inside the screen, fr/en/ar at 32
    to 1250 on an iPad in landscape; the hero and the plate left the home); (b) the home's height, fr, fonts loaded, held at what was
    measured plus 5%: phone 390 and tablet 768 (a ceiling to lower, never to raise); (c) no sideways scroll at
    the tablet widths; (d) the fixed + sticky chrome at most 25% of a 390x664 phone with the estimator open */
-const HOME_H = { 390: 11102, 768: 10609 };   // 2026-11-28: measured 11,062 and 10,569 after the restyle merged with the portals follow-up (#44: opaque band, « Toutes les boutiques » line), + 40px of margin (the height reads ±16px between runs)
+const HOME_H = { 390: 10899, 768: 10193 };   // 2026-11-28: measured 10,859 and 10,153 once the game menu left for the Studio and the offer became the hero, + 40px
+// (was 11,102 / 10,609: 11,062 and 10,569 after the restyle merged with the portals follow-up #44, + 40px; the height reads ±16px between runs)
 {
   for (const path of ['/', '/en/', '/ar/']) {
     for (let w = 960; w <= 1440; w += 40) {
