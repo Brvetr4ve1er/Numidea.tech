@@ -118,7 +118,9 @@
       var r = h.a.getBoundingClientRect(); if (!r.width && !r.height) { h.b.hidden = true; return; }
       h.b.hidden = false;
       var x = rtl ? 1 - h.m.x : h.m.x;
-      h.b.style.left = Math.round(r.left + sx + r.width * x - 16) + 'px';
+      /* kept 8px inside the page edge: a mark past it (tilted, it spans ~45px) would make a phone scroll sideways */
+      var vw = html.clientWidth, lx = Math.min(Math.max(r.left + r.width * x - 16, 8), vw - 40);
+      h.b.style.left = Math.round(lx + sx) + 'px';
       h.b.style.top = Math.round(r.top + sy + r.height * h.m.y - 16) + 'px';
     });
   }
