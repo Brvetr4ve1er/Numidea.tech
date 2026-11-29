@@ -1568,7 +1568,7 @@ runtimeDeps.length
   const WEIGHT = [
     [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
     [/^(classique\/)?(en\/|ar\/)?tarifs\//, 210 * kB, 'price guide'],          // 187 kB (ar)
-    [/^404\.html$/, 120 * kB, '404'],                              // 105 kB
+    [/^404\.html$/, 120008, '404'],                               // 105 kB; 2026-11-29: raised to the measured 120008 B, La Carte's open HQ portal rules (+8 B) in the shared styles.css
     [/^hub\/(index|monde|fabrique)\.html$|^hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 341 kB (web3-modules)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];

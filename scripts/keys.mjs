@@ -198,6 +198,8 @@ const SPEC = {
   'workspacehq/index.html': { langs: ['en'], tests: ['embeds'], only: 'English only (the product page)' },
   // the counter (2026-11-26): the shop's chips and cards are plain buttons; ?lang= picks the language
   'comptoir/index.html': { langs: ['fr', 'en', 'ar'], base: 'fr', tests: [] },
+  // La Carte (2026-11-28): the seals are plain buttons that open the dossier; ?lang= picks the language
+  'carte/index.html': { langs: ['fr', 'en', 'ar'], base: 'fr', tests: [] },
   '404.html': { langs: ['fr', 'ar'], tests: [], noSkip: 'one short block: the wordmark and two links (home, the offer)' },
   'legal/index.html': { langs: ['fr', 'ar'], tests: [] },
 };
@@ -1182,8 +1184,8 @@ for (const f of pages) {
    working until the visitor presses the toggle. */
 console.log('— theme on a first visit —');
 for (const f of pages) {
-  // hub/, workspacehq/ and the counter (comptoir/) wear one fixed game skin and paint no theme
-  const spec = SPEC[f]; if (!spec || /^hub|^workspacehq|^comptoir/.test(f)) continue;
+  // hub/, workspacehq/, the counter (comptoir/) and the map (carte/, 2026-11-28) wear one fixed game skin and paint no theme
+  const spec = SPEC[f]; if (!spec || /^hub|^workspacehq|^comptoir|^carte/.test(f)) continue;
   const lang = spec.langs[0], bad = [];
   const probe = async (label, scheme, stored, want, wantStored) => {
     const { p, errs, csp, close } = await open(1280, 900, { colorScheme: scheme });

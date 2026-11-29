@@ -1,0 +1,336 @@
+{
+  "_": "La Carte's inventory (owner, 2026-11-29): everything Numidea publishes has a pin at a city. Add each new page here, at the right city, in the same commit as the page: `node scripts/build-carte.mjs` writes it into the map's dossiers and the road log, and `npm run check` fails while a published page has no pin and no reason in `skip`. No natural city? Put it at hq. href is relative to carte/.",
+  "kinds": {
+    "page": {
+      "fr": "Page",
+      "en": "Page",
+      "ar": "صفحة"
+    },
+    "case": {
+      "fr": "Étude de cas",
+      "en": "Case study",
+      "ar": "دراسة حالة"
+    },
+    "book": {
+      "fr": "Livre",
+      "en": "Book",
+      "ar": "كتاب"
+    },
+    "tool": {
+      "fr": "Outil",
+      "en": "Tool",
+      "ar": "أداة"
+    },
+    "app": {
+      "fr": "Application",
+      "en": "App",
+      "ar": "تطبيق"
+    },
+    "game": {
+      "fr": "Jeu",
+      "en": "Game",
+      "ar": "لعبة"
+    },
+    "story": {
+      "fr": "Histoire",
+      "en": "Story",
+      "ar": "قصة"
+    }
+  },
+  "pins": [
+    {
+      "city": "hq",
+      "kind": "page",
+      "page": "index.html",
+      "href": "../",
+      "t": {
+        "fr": "L’accueil du studio",
+        "en": "The studio’s home",
+        "ar": "واجهة الاستوديو"
+      }
+    },
+    {
+      "city": "hq",
+      "kind": "page",
+      "page": "tarifs/index.html",
+      "href": "../tarifs/",
+      "t": {
+        "fr": "Les tarifs",
+        "en": "Prices",
+        "ar": "الأسعار"
+      }
+    },
+    {
+      "city": "hq",
+      "kind": "page",
+      "page": "comptoir/index.html",
+      "href": "../comptoir/",
+      "t": {
+        "fr": "Le comptoir",
+        "en": "The counter",
+        "ar": "المنضدة"
+      }
+    },
+    {
+      "city": "hq",
+      "kind": "page",
+      "page": "hub/index.html",
+      "href": "../hub/",
+      "t": {
+        "fr": "L’atelier",
+        "en": "The workshop",
+        "ar": "الورشة"
+      }
+    },
+    {
+      "city": "hq",
+      "kind": "page",
+      "page": "scene/index.html",
+      "href": "../scene/",
+      "t": {
+        "fr": "Les réalisations, projet par projet",
+        "en": "Our work, project by project",
+        "ar": "أعمالنا، مشروعًا بمشروع"
+      }
+    },
+    {
+      "city": "hq",
+      "kind": "page",
+      "page": "hub/fabrique.html",
+      "href": "../hub/fabrique.html",
+      "t": {
+        "fr": "La méthode : identité, design, motion",
+        "en": "The method: identity, design, motion",
+        "ar": "المنهج: هوية، تصميم، حركة"
+      }
+    },
+    {
+      "city": "hq",
+      "kind": "case",
+      "page": "hub/brand/almaflow/index.html",
+      "href": "../hub/brand/almaflow/",
+      "t": {
+        "fr": "AlmaFlowClim, le brand book",
+        "en": "AlmaFlowClim, the brand book",
+        "ar": "AlmaFlowClim، كتاب العلامة"
+      }
+    },
+    {
+      "city": "hq",
+      "kind": "case",
+      "page": "hub/brand/alliance/index.html",
+      "href": "../hub/brand/alliance/",
+      "t": {
+        "fr": "Alliance Travel, le livre de marque",
+        "en": "Alliance Travel, the brand book",
+        "ar": "Alliance Travel، كتاب العلامة"
+      }
+    },
+    {
+      "city": "hq",
+      "kind": "case",
+      "page": "hub/brand/numidea/index.html",
+      "href": "../hub/brand/numidea/",
+      "t": {
+        "fr": "L’identité Numidea, en 19 planches",
+        "en": "The Numidea identity, in 19 plates",
+        "ar": "هوية نوميديا في 19 لوحة"
+      }
+    },
+    {
+      "city": "hq",
+      "kind": "page",
+      "page": "#contact",
+      "href": "../#contact",
+      "t": {
+        "fr": "Écrire au studio",
+        "en": "Write to the studio",
+        "ar": "راسل الاستوديو"
+      }
+    },
+    {
+      "city": "oran",
+      "kind": "case",
+      "page": "hub/brand/traveler/index.html",
+      "href": "../hub/brand/traveler/",
+      "t": {
+        "fr": "tr4veler.exe, le codex de la marque",
+        "en": "tr4veler.exe, the brand codex",
+        "ar": "tr4veler.exe، دستور العلامة"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "app",
+      "page": "workspacehq/index.html",
+      "href": "../workspacehq/",
+      "t": {
+        "fr": "WorkspaceHQ",
+        "en": "WorkspaceHQ",
+        "ar": "WorkspaceHQ"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "tool",
+      "page": "hub/lanterne/outils.html",
+      "href": "../hub/lanterne/outils.html",
+      "t": {
+        "fr": "La boîte à outils de la Lanterne",
+        "en": "The Lanterne’s toolbox",
+        "ar": "صندوق أدوات الفانوس"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "page",
+      "page": "hub/lanterne/index.html",
+      "href": "../hub/lanterne/",
+      "t": {
+        "fr": "La Librairie Lanterne",
+        "en": "The Lanterne bookshop",
+        "ar": "مكتبة الفانوس"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "book",
+      "page": "hub/lanterne/cours-du-soir.html",
+      "href": "../hub/lanterne/cours-du-soir.html",
+      "t": {
+        "fr": "Le cours du soir",
+        "en": "The night class",
+        "ar": "درس المساء"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "book",
+      "page": "hub/lanterne/marque.html",
+      "href": "../hub/lanterne/marque.html",
+      "t": {
+        "fr": "Le logo vient après",
+        "en": "The logo comes later",
+        "ar": "الشعار يأتي لاحقًا"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "book",
+      "page": "hub/lanterne/web3.html",
+      "href": "../hub/lanterne/web3.html",
+      "t": {
+        "fr": "Le web3, sans fumée",
+        "en": "Web3, without the smoke",
+        "ar": "الويب 3 بلا دخان"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "book",
+      "page": "hub/lanterne/web3-modules.html",
+      "href": "../hub/lanterne/web3-modules.html",
+      "t": {
+        "fr": "Le web3, les neuf modules",
+        "en": "Web3, the nine modules",
+        "ar": "الويب 3، الوحدات التسع"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "book",
+      "page": "hub/lanterne/argent.html",
+      "href": "../hub/lanterne/argent.html",
+      "t": {
+        "fr": "Gagner sa vie de loin",
+        "en": "Earning a living from afar",
+        "ar": "كسب العيش عن بُعد"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "book",
+      "page": "hub/lanterne/banque.html",
+      "href": "../hub/lanterne/banque.html",
+      "t": {
+        "fr": "Ma banque, sans piège",
+        "en": "My bank, no traps",
+        "ar": "بنكي بلا فخاخ"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "book",
+      "page": "hub/lanterne/route.html",
+      "href": "../hub/lanterne/route.html",
+      "t": {
+        "fr": "Le carnet de route",
+        "en": "The road notebook",
+        "ar": "دفتر الطريق"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "book",
+      "page": "hub/lanterne/jeu.html",
+      "href": "../hub/lanterne/jeu.html",
+      "t": {
+        "fr": "Le jeu juste",
+        "en": "The fair game",
+        "ar": "اللعبة العادلة"
+      }
+    },
+    {
+      "city": "tamanrasset",
+      "kind": "game",
+      "page": "hub/lanterne/enquetes.html",
+      "href": "../hub/lanterne/enquetes.html",
+      "t": {
+        "fr": "Les enquêtes de nuit",
+        "en": "The night investigations",
+        "ar": "تحقيقات الليل"
+      }
+    },
+    {
+      "city": "tamanrasset",
+      "kind": "story",
+      "page": "hub/lanterne/kuro.html",
+      "href": "../hub/lanterne/kuro.html",
+      "t": {
+        "fr": "Le dernier départ, avec Kūro",
+        "en": "The last departure, with Kūro",
+        "ar": "الرحلة الأخيرة، مع كورو"
+      }
+    },
+    {
+      "city": "tamanrasset",
+      "kind": "story",
+      "page": "hub/monde.html",
+      "href": "../hub/monde.html",
+      "t": {
+        "fr": "Le monde de Yasser et Kūro",
+        "en": "Yasser and Kūro’s world",
+        "ar": "عالم ياسر وكورو"
+      }
+    },
+    {
+      "city": "tamanrasset",
+      "kind": "story",
+      "page": "hub/bible/index.html",
+      "href": "../hub/bible/",
+      "t": {
+        "fr": "La bible des personnages",
+        "en": "The character bible",
+        "ar": "دليل الشخصيات"
+      }
+    }
+  ],
+  "skip": {
+    "404.html": "the error page",
+    "hub/manuel.html": "a forwarding stub to the Lanterne",
+    "carte/index.html": "the map itself",
+    "hub/brand/exploration/index.html": "a brand direction the studio did not adopt",
+    "legal/index.html": "the legal notice, linked from every footer (once published)",
+    "comptoir/conditions/index.html": "the counter's terms of sale, linked from the counter (once published)"
+  }
+}

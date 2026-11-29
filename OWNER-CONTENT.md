@@ -12346,3 +12346,11 @@ A review of the integrated pass found nine must-fix points; all are fixed, with 
 - The WhatsApp button names the amount only when PayPal is off (no API, no PayPal.me link). With PayPal on and the
   CCP or transfer tile picked, it reads « Envoyer le bon sur WhatsApp » without the amount. Should it name the amount
   whenever the picked tile is CCP or a transfer?
+
+### Arabic to review: La Carte (PR #51, merged 2026-11-29)
+Written by the La Carte thread, all for native review:
+- `assets/i18n/ar.js` `portals.k` (changed) « عالم نوميديا · الخريطة » (French: « Le monde Numidea · la carte »; was « 4 portails »)
+- `assets/i18n/ar.js` `portals.hq.open` (new) « افتح الخريطة » (French: « Ouvrir la carte »)
+- `carte/carte.js`, the `ar:` dictionary (from line 97, about 40 lines: the page's title, lede, legend, city sheets,
+  Kūro's lines and the quest), and the Arabic names in `carte/registry.json` (32 lines, one per published page) and
+  `carte/index.html` (27 lines of the drawn map's labels). The French beside each is the source.
