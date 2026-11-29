@@ -250,10 +250,20 @@ export function lanterne(ctx) {
   <dialog class="menu" data-lt-menu aria-labelledby="lt-menu-h">
     <div class="menu__top"><p class="menu__h" id="lt-menu-h" data-i18n="nav.menu"></p><button type="button" class="btn" data-lt-menu-close><span data-i18n="nav.menuClose"></span></button></div>${motion ? `
     ${motionBtn(' menu__motion')}` : ''}
+    ${doorList}
+    <div class="lt-size" role="group" aria-labelledby="lt-size-l"><span class="lt-size__l" id="lt-size-l" data-i18n="door.textSize"></span><button type="button" class="ts-btn" data-ts="0" aria-pressed="true" data-i18n-aria="door.textSize0">A</button><button type="button" class="ts-btn" data-ts="1" aria-pressed="false" data-i18n-aria="door.textSize1">A+</button><button type="button" class="ts-btn" data-ts="2" aria-pressed="false" data-i18n-aria="door.textSize2">A++</button></div>
     <ul class="menu__list">${links.map(([href, key]) => `<li><a href="${href}"${href.startsWith('https:') ? ext : ''}><span data-i18n="${key}"></span>${href.startsWith('https:') ? '<span class="sr" data-i18n="case.newTab"></span>' : ''}</a></li>`).join('')}</ul>
   </dialog>`;
   /* the Studio's wordmark (hub/src/page.html), to the site's root as its name says (« Numidea Labs, le site ») */
-  const WM = `<a class="st-wm mast__word" href="../../" data-i18n-aria="nav.home" dir="ltr"><span class="st-wm__t"><span>NUMIDEA</span> <span class="st-wm__l">LABS</span></span><span class="st-wm__kana" aria-hidden="true">ヌミディア・ラボ</span></a>`;
+  /* the site's doors (2026-11-28, thread "navbar for all ages", owner's pick « doors on top, chapters below »): the
+     Studio's command bar (hub/src/page.html, .cmd-bar in hub/style.css) on the masthead's first row beside the mark,
+     the Lanterne's door lit; the page's own links (mast__back, mast__title, mast__nav) are the row under it. Under
+     960px the bar gives way to the Menu, whose sheet opens on the same doors with their plain lines. */
+  const DOORS = [['../#work', 'travaux'], ['../#pricing', 'tarifs'], ['./', 'lanterne'], ['../', 'atelier'], ['../#contact', 'contact']];
+  const doorBar = `<nav class="cmd-bar lt-doors" data-i18n-aria="door.aria">${DOORS.map(([href, k]) => `<a class="cmd-slab" href="${href}"${k === 'lanterne' ? ' aria-current="true"' : ''} data-i18n="door.${k}.label"></a>`).join('')}</nav>`;
+  const doorList = `<ul class="menu__doors">${[...DOORS.slice(0, 4), ['../bible/', 'bible'], DOORS[4]].map(([href, k]) => `<li><a class="menu__door" href="${href}"${k === 'lanterne' ? ' aria-current="true"' : ''}><span data-i18n="door.${k}.label"></span><small data-i18n="door.${k}.sub"></small></a></li>`).join('')}</ul>`;
+  const WM = `<a class="st-wm mast__word" href="../../" data-i18n-aria="nav.home" dir="ltr"><span class="st-wm__t"><span>NUMIDEA</span> <span class="st-wm__l">LABS</span></span><span class="st-wm__kana" aria-hidden="true">ヌミディア・ラボ</span></a>
+  ${doorBar}`;
   /* an atlas's and the toolbox's foot: the shelf's colophon (hub/src/lanterne/shelf.html) without its skyline; the way
      home, the Librairie, the Studio, the world, the prices and WhatsApp (L-16) */
   const footLinks = (shelf) => `<nav class="st-foot__links" data-i18n-aria="footer.nav">
@@ -872,7 +882,7 @@ ${scripts([...(A.app ? ['../app.js'] : []), '../radio.js', '../lanterne.js', ...
     const pt = (n) => fr(need('lant.shelf.passZero', 'the shelf')).replace('{N}', n).replace('{A}', books.length);
     const k1 = ART.keys['lanterne-nuit'];
     holes['lant.shelf.mast'] = `<header class="mast lt-wrap">
-  ${WM}
+  ${WM.replace('aria-current="true"', 'aria-current="page"')}
   <p class="mast__title mast__title--shop" data-i18n="lant.shelf.name"></p>
   <nav class="mast__nav" data-i18n-aria="lant.shelf.menuLabel">
     <a href="#rayons" data-i18n="lant.shelf.navAtlases"></a>

@@ -294,7 +294,12 @@ section[id],.st-case,[id^="case-"]{scroll-margin-top:80px}
 @media (min-width:1160px){
   .st-nav__links{display:flex}
   .st-lang{margin-inline-start:0}
-  .st-nav__in .st-nav__menu{display:none}
+  /* (2026-11-29, the command bar's merge, owner's decision) the Menu button stays at every width: the bar's five
+     doors leave the Studio's other sections (Services, Aperçu, Studio, FAQ, Le monde, La fabrique) to its sheet. The
+     bar closes up to hold the doors, the language switch, the action and the Menu (la fabrique's French bar, measured
+     in the Archivo fallback the slabs show until the condensed face arrives, the widest case) */
+  .st-nav__in{gap:6px}
+  .st-nav__in:has(.cmd-bar) .st-nav__cta{padding:0 10px;letter-spacing:.06em}
 }
 @media (min-width:1200px){.st-wm__kana{display:inline}}
 /* the Menu button: three bars on a 44px square, the language switch's own frame */
@@ -2554,8 +2559,8 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
 .st-manual .st-nav__links .st-nav__world,.st-monde .st-nav__links .st-nav__world,.st-fab .st-nav__links .st-nav__world{display:inline-flex}
 /* six links here (three sets of lessons, the services, the radio, the Studio): a label never breaks in two, and the kana waits for the width that holds it */
 .st-manual .st-nav__links a,.st-monde .st-nav__links a,.st-fab .st-nav__links a{white-space:nowrap}
-@media (max-width:1439px){.st-manual .st-nav .st-wm__kana,.st-monde .st-nav .st-wm__kana,.st-fab .st-nav .st-wm__kana{display:none}}
-@media (max-width:1239px){.st-manual .st-nav__links,.st-monde .st-nav__links,.st-fab .st-nav__links{gap:2px}.st-manual .st-nav__links a,.st-monde .st-nav__links a,.st-fab .st-nav__links a{padding:0 5px}}   /* the French bar ran 23px over at 1160 */
+@media (max-width:1439px){.st-manual .st-nav .st-wm__kana,.st-monde .st-nav .st-wm__kana,.st-fab .st-nav .st-wm__kana,.st-nav__in:has(.cmd-bar) .st-wm__kana{display:none}.st-nav__links.cmd-bar{gap:4px;margin-inline:auto 0}.st-nav__links.cmd-bar .cmd-slab{padding:0 6px}}   /* + the command bar's (2026-11-29): the kana waits for 1440 beside the doors, which close up under it */
+@media (max-width:1239px){.st-manual .st-nav__links,.st-monde .st-nav__links:not(.cmd-bar),.st-fab .st-nav__links:not(.cmd-bar){gap:2px}.st-manual .st-nav__links a,.st-monde .st-nav__links:not(.cmd-bar) a,.st-fab .st-nav__links:not(.cmd-bar) a{padding:0 5px}}   /* the French bar ran 23px over at 1160 */
 .st-manual .st-mny__kit{margin-bottom:0}
 .st-back{background:var(--floor);overflow:hidden}
 .st-back__in{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px}
@@ -4651,3 +4656,62 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
 /* stacked (phone, tablet upright): the menu is as tall as its cards and speech box, not a full screen under the bar
    (at 768×1024 it left a dark band of about 250px under the speech box) */
 @media (max-width:959.98px){.nl-menu.st-menu-hero,.st-menu-hero .nl-stage{min-height:0}}
+
+/* ---- Command bar on the Studio (2026-11-28, thread "navbar for all ages"; the home's is in assets/styles.css) ----
+   The site's five doors as slanted slabs, the shape of the game menu's cards: the plate is skewed, the
+   words are not; 20px condensed (16px Reem Kufi), 44px tall; the page you are on is the red plate.
+   Scoped to .cmd-bar: the other hub pages keep their own .st-nav__links. .cmd-slab becomes an alias of
+   the kit's .k-slab with the style-system PR. */
+.st-nav__links.cmd-bar{gap:6px;margin-inline:auto 8px}
+.cmd-bar .cmd-slab{position:relative;isolation:isolate;padding:0 10px;font-family:var(--f-cond);font-weight:800;font-size:var(--fs-lead);line-height:1;letter-spacing:.02em;text-transform:none;color:var(--ink);white-space:nowrap}
+.cmd-bar .cmd-slab::before{content:"";position:absolute;inset:4px 0;z-index:-1;background:var(--cream);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:skewX(-10deg);transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter)}
+:lang(ar) .cmd-bar .cmd-slab{font-size:var(--fs-body);font-weight:700;letter-spacing:0}
+[dir="rtl"] .cmd-bar .cmd-slab::before{transform:skewX(10deg);box-shadow:-3px 3px 0 var(--ink)}
+.cmd-bar .cmd-slab[aria-current]{color:var(--cream)}
+.cmd-bar .cmd-slab[aria-current]::before{background:var(--red)}
+@media (hover:hover){
+  .cmd-bar .cmd-slab:hover{color:var(--ink)}
+  .cmd-bar .cmd-slab[aria-current]:hover{color:var(--cream)}
+  .cmd-bar .cmd-slab:hover::before{transform:skewX(-10deg) translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}
+  [dir="rtl"] .cmd-bar .cmd-slab:hover::before{transform:skewX(10deg) translate(1px,-2px);box-shadow:-5px 5px 0 var(--ink)}
+}
+.cmd-bar .cmd-slab:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.cmd-bar .cmd-slab::before{transition:none}}
+/* the Menu button says "Menu" where the bar has room for the word: from 960px, the desktop band (2026-11-29 merge,
+   the owner's 600/960 scale: it came at 480, inside the phone band, and at 600 it pushed the tablet bar 26px over;
+   under 960 the wordmark, the language switch and the action take the bar, and the three bars stay alone) */
+.st-nav__word{display:none;font-family:var(--f-body);font-weight:600;font-size:var(--fs-body);line-height:1}
+@media (min-width:960px){
+  .st-nav__menu{width:auto;padding-inline:10px 12px;grid-auto-flow:column;gap:8px}
+  .st-nav__word{display:inline}
+}
+/* the sheet's doors, each with its plain line */
+.st-menu__nav a.st-menu__door{flex-direction:column;align-items:flex-start;gap:4px;min-height:72px;font-size:clamp(1.5rem,7vw,2.375rem);flex:none;padding-block:6px}   /* flex:none (2026-11-29): the sheet's column shrank a door under its name and line (77px into 72 at 768 and 1440); the column scrolls instead */
+.st-menu__door small{font-family:var(--f-body);font-weight:400;font-size:var(--fs-body);line-height:1.3;letter-spacing:0;text-transform:none;color:var(--muted, var(--ink))}
+.st-menu__nav a.st-menu__door[aria-current]{color:var(--red-text)}
+/* text size: three steps of the root size, so every rem grows (the head script restores the choice) */
+html[data-text="1"]{font-size:112.5%}
+html[data-text="2"]{font-size:125%}
+.st-size{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px var(--gx) 0;border-top:2px solid var(--ink)}
+.st-size__l{font-family:var(--f-body);font-size:var(--fs-body);margin-inline-end:8px}
+.st-size .ts-btn{min-width:48px;min-height:44px;padding:0 8px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--f-body);font-weight:700;cursor:pointer}
+.st-size .ts-btn[data-ts="0"]{font-size:var(--fs-small)}
+.st-size .ts-btn[data-ts="1"]{font-size:var(--fs-body)}
+.st-size .ts-btn[data-ts="2"]{font-size:var(--fs-lead)}
+.st-size .ts-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--cream)}
+.st-size .ts-btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.st-size + .st-menu__foot{border-top:0}
+/* ---- the chapter strip (2026-11-28, owner's pick « doors on top, chapters below »): on Le monde and La
+   fabrique the bar holds the site's doors and this strip, under it and not sticky, holds the page's own
+   chapters; 44px links in the body face at body size, one row that scrolls sideways when it runs out of room.
+   The Menu sheet lists the same chapters for a phone. ---- */
+.st-chapbar{border-bottom:2px solid var(--ink);background:var(--paper)}
+.st-chapbar__in{display:flex;gap:4px 8px;overflow-x:auto;scrollbar-width:thin;padding-block:4px}
+.st-chapbar a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-family:var(--f-body);font-weight:600;font-size:var(--fs-body);color:var(--ink);text-decoration:none;white-space:nowrap}
+.st-chapbar a:hover{color:var(--red-text);text-decoration:underline;text-underline-offset:4px}
+.st-chapbar a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.st-chapbar a[aria-current]{color:var(--red-text);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+@media (max-width:599px){.st-chapbar{display:none}}   /* the phone band (it was 679, inside the tablet band; 2026-11-29 merge) */
+/* the bar from 1160 (measured 2026-11-28 and again 2026-11-29 with the Menu kept and the action in the bar): the
+   kana waits for 1440 and the doors close up under it (the max-width:1439px rule by the manual's), the bar's gap and
+   the action step down from 1160 (the min-width:1160px rule at the bar's top); no new width (design-check ratchet) */

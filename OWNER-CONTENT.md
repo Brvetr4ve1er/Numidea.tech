@@ -12362,3 +12362,13 @@ New lines from the project thread, all for native review (`hub/src/i18n/ar.json`
 - `lant.ui.game.bagH` « الحقيبة » (French: « La sacoche »); note that « الحقيبة » is also the journal's « Sac » (`lant.ui.journalSac`)
 - `lant.ui.game.bagAt` « الرتبة {n} » (French: « Rang {n} »)
 - `lant.ui.game.bagMarks` « علامات كورو التي وجدتها: {n} » (French: « Marques de Kūro trouvées : {n} »)
+
+### Arabic to review: the command bar (PR #58, merged 2026-11-29)
+New and changed lines from the "navbar for all ages" thread, all for native review (the French beside each is the source):
+- `assets/i18n/ar.js` `ui.textSize` « حجم النص » (French: « Taille du texte »), `ui.textSize0` « عادي » (« Normale »),
+  `ui.textSize1` « كبير » (« Grande »), `ui.textSize2` « كبير جدًا » (« Très grande »): the Menu's A / A+ / A++.
+- `hub/src/i18n/ar.json`: the shop's short name « المكتبة » became « الفانوس » in eleven lines (French « La Librairie »
+  became « La Lanterne », one name for it everywhere): `nav.manual`, `doors.c.go` « ادخل الفانوس », `start.codex.e.kuro.go`,
+  `start.codex.e.manuel.go`, `lant.ui.library`, `lant.ui.footerBack` « العودة إلى الفانوس », `lant.ui.back`, `lant.ui.soonK`,
+  `lant.shelf.passH` « جواز سفر الفانوس », `lant.shelf.menuLabel` « قائمة الفانوس », `lant.stub.go`. Say if « الفانوس »
+  alone reads as the shop (the full name stays « مكتبة الفانوس »).

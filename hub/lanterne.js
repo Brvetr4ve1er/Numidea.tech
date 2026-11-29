@@ -20,6 +20,22 @@
   var t = function (k, v) { var D = dict(); return fills(D[k] != null ? D[k] : (FR[k] != null ? FR[k] : ''), v); };
   var rules = null;
   var tp = function (base, n, v) { var c = rules.select(n); return t(has(base + '.' + c) ? base + '.' + c : base + '.other', v); };
+  /* text size (the Menu's A / A+ / A++, 2026-11-28, as on the Studio's sheet: hub/app.js): html[data-text] scales the
+     root, kept in numidea-text so the choice follows the visitor across the site; the head restores it before paint */
+  (function () {
+    var btns = $$('.ts-btn'), h = d.documentElement;
+    if (!btns.length) return;
+    var show = function () { var now = h.getAttribute('data-text') || '0'; btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ts') === now)); }); };
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-ts');
+        if (v === '0') h.removeAttribute('data-text'); else h.setAttribute('data-text', v);
+        try { if (v === '0') localStorage.removeItem('numidea-text'); else localStorage.setItem('numidea-text', v); } catch (e) {}
+        show();
+      });
+    });
+    show();
+  })();
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },

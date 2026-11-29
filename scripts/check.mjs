@@ -1436,7 +1436,7 @@ runtimeDeps.length
     // the atlases and their dictionaries at measured + 10%: web3.html 221,819 and web3.ar.js 81,318 on 2026-11-21, once the
     // two client courses (marque, web3 vol. 1) were in with their fiche markup and its runtime strings (SPEC 3.13 had guessed
     // 160 kB; before: 160 kB at jeu.html 153,760, and 65 kB at route.ar.js 58,764)
-    'hub/lanterne': 265 * kB,   // 2026-11-29: raised to the measured 264,238 (banque.html; whole kB as the gate asks), PR #55's first-case rule fold + the passport's satchel (owner: keep all); before: 264 kB at 263,785
+    'hub/lanterne': 267 * kB,   // 2026-11-29: raised to the measured 266,472 (banque.html, whole kB), PR #58's site doors on every Librairie masthead and Menu (owner: merge the doors); before: 265 kB at 264,238
     'hub/lanterne/i18n': 95 * kB,   // 93,700 on 2026-11-28 (web3.ar.js): the Find's lantern parts and sound button; before: 93 kB
     // the open night cases' own files (2026-11-23, the season plan's per-case budgets: structure 15 kB, fr 51, en 46, ar 59)
     'hub/lanterne/enq': 59 * kB,
@@ -1457,8 +1457,8 @@ runtimeDeps.length
   const FILES = {
     'assets/cv_yasser_hamisse_2026.pdf': 378 * kB,   // 343,053 on 2026-10-31
     // the Librairie's shell and kit, its sheet and the radio moved out of hub/app.js (2026-11-21, measured + 10%)
-    'hub/lanterne.js': 60 * kB,        // 57,791 on 2026-11-27 (3D atlases, the tree of knowledge); was a byte-exact ceiling
-    'hub/css/lanterne.css': 95 * kB,   // 2026-11-29: raised to the measured 94,286 (whole kB), PR #55's satchel (Z4) and first-case rule fold (Z3), owner: keep all; before: 93 kB at 92,037
+    'hub/lanterne.js': 61 * kB,        // 2026-11-29: raised to the measured 60,302 (whole kB), PR #58's text size in the Menu (owner: merge the doors); before: 60 kB at 57,791
+    'hub/css/lanterne.css': 97 * kB,   // 2026-11-29: raised to the measured 96,269 (whole kB), PR #58's doors row and text size in the Menu (owner: merge the doors); before: 95 kB at 94,286
     // « Le web3, sans fumée » vol. 2, the nine modules (2026-11-22, measured + 10%): 33 districts in 9 acts, each with its lab's
     // markup in its resting state (SPEC 3.13 had guessed 420 kB); its two dictionaries and the labs' French lines, fetched with
     // the labs; the labs' script, loaded when an exercise comes near
@@ -1471,7 +1471,7 @@ runtimeDeps.length
     // hub/lanterne, hub/css and hub/lanterne/i18n budgets above; named here so they cannot grow unseen)
     'hub/lanterne/outils.html': 71 * kB,          // 64,226 on 2026-11-22 (review round 3: the free option boxed first, the terms line per card, the two disclosure states; before: 60 kB at 53,661)
     'hub/css/outils.css': 12 * kB,                // 11,221 on 2026-11-24 (L-06 the one-link other way, L-23 the glyph's floor and Arabic gap)
-    'hub/lanterne/i18n/outils.ar.js': 15 * kB,    // 13,715 on 2026-11-22 (review round 3; before: 14 kB at 12,245)
+    'hub/lanterne/i18n/outils.ar.js': 16 * kB,    // 15,011 on 2026-11-28 (the site's doors and the text size in the Menu); 13,715 on 2026-11-22
     'hub/lanterne/i18n/outils.en.js': 11 * kB,    // 9,840 on 2026-11-22 (review round 3; before: 10 kB at 8,732)
     // « Les enquêtes de nuit » (2026-11-23, measured + 10%): the night stall as a game. Its engine (the rules and the view),
     // its sheet, its page (the French lines the engine writes ride in it) and its two dictionaries; no new image, font or
@@ -1486,8 +1486,8 @@ runtimeDeps.length
     // for readers without scripts (about 9 kB a case, its sources and dated links the most of it, against the plan's 5 kB;
     // the plan had guessed 130 kB at thirteen), and the two dictionaries each case's chart line, sticker, claims and reveals.
     'hub/lanterne/enquetes.html': 209 * kB,       // 189,926 on 2026-11-24, thirteen open (98,170 at five; 156,405 before case 1 moved out)
-    'hub/lanterne/i18n/enquetes.ar.js': 52 * kB,  // 47,206 on 2026-11-24, thirteen open (31,100 at five)
-    'hub/lanterne/i18n/enquetes.en.js': 39 * kB,  // 34,822 on 2026-11-24, thirteen open (23,354 at five)
+    'hub/lanterne/i18n/enquetes.ar.js': 53 * kB,  // 2026-11-29: raised to the measured 52,620 (whole kB), PR #58's door names and plain lines (owner: merge the doors); before: 52 kB at 47,206
+    'hub/lanterne/i18n/enquetes.en.js': 40 * kB,  // 2026-11-29: raised to the measured 39,260 (whole kB), PR #58's door names and plain lines (owner: merge the doors); before: 39 kB at 34,822
     // the Lantern objects (2026-11-24, lb2 SPEC §4): their controller, on the atlases that show an object or a panel (the plan
     // had 4,500 bytes; measured with its comments and the language and Mouvement watches), and web3.html, which carries two
     // objects and two panels (246,015 measured, over the hub/lanterne row's 245 kB; that row stays for the other pages)
@@ -1568,7 +1568,7 @@ runtimeDeps.length
   const WEIGHT = [
     [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
     [/^(classique\/)?(en\/|ar\/)?tarifs\//, 210 * kB, 'price guide'],          // 187 kB (ar)
-    [/^404\.html$/, 120008, '404'],                               // 105 kB; 2026-11-29: raised to the measured 120008 B, La Carte's open HQ portal rules (+8 B) in the shared styles.css
+    [/^404\.html$/, 121828, '404'],                               // 2026-11-29: raised to the measured 121828 B, PR #58's command bar, Menu at every width and text size in the shared styles.css; before: 120008 B
     [/^hub\/(index|monde|fabrique)\.html$|^hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 341 kB (web3-modules)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];

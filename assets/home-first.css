@@ -321,4 +321,41 @@ html[dir="rtl"] .btn,:root:lang(ar) .btn{text-transform:none;letter-spacing:0;fo
 .navbar{position:sticky;top:0;inset-inline:auto;margin-block-end:calc(-1 * var(--nav-h));background:var(--void)}
 .idbar{position:relative}
 @media print{.idbar{display:none}}
-@media (min-width:1280px) and (max-width:1499px){.navbar .nav-links{gap:var(--s-3)}.navbar .logo{margin-inline-end:var(--s-3)}.navbar .bar{column-gap:var(--s-3)}.navbar .nav-right{gap:var(--s-2)}}
+@media (min-width:1280px) and (max-width:1499px){.navbar .nav-links{gap:var(--s-3)}.navbar .nav-links.cmd-bar{gap:var(--s-2);margin-inline:var(--s-2)}.navbar .cmd-bar .cmd-slab{padding:0 var(--s-2)}.navbar .logo{margin-inline-end:var(--s-3)}.navbar .bar{column-gap:var(--s-3)}.navbar .nav-right{gap:var(--s-2)}}
+=======
+.cmd-bar{gap:var(--s-3)}
+.cmd-bar .cmd-slab{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-4);
+font-family:var(--f-cond);font-weight:800;font-size:var(--fs-lead);line-height:1;letter-spacing:.02em;text-transform:none;
+color:var(--ice);text-decoration:none;white-space:nowrap}
+.cmd-bar .cmd-slab::before{content:"";position:absolute;inset:4px 0;z-index:-1;background:var(--navy);border:2px solid var(--edge);
+box-shadow:3px 3px 0 var(--edge);transform:skewX(-10deg);transition:transform var(--t-hover),box-shadow var(--t-hover),background-color var(--t-hover)}
+html[dir="rtl"] .cmd-bar .cmd-slab::before{transform:skewX(10deg);box-shadow:-3px 3px 0 var(--edge)}
+.cmd-bar .cmd-slab::after{display:none}
+@media (hover:hover){.cmd-bar .cmd-slab:hover{color:var(--ice)}.cmd-bar .cmd-slab:hover::before{transform:skewX(-10deg) translate(-1px,-2px);box-shadow:5px 5px 0 var(--edge)}html[dir="rtl"] .cmd-bar .cmd-slab:hover::before{transform:skewX(10deg) translate(1px,-2px);box-shadow:-5px 5px 0 var(--edge)}}
+.cmd-bar .cmd-slab:focus-visible{outline:3px solid var(--crimson);outline-offset:3px}
+html[dir="rtl"] .cmd-bar .cmd-slab{letter-spacing:0;font-size:var(--fs-body)}
+@media (prefers-reduced-motion:reduce){.cmd-bar .cmd-slab::before{transition:none}}
+.menu-toggle{grid-auto-flow:column;gap:6px;width:auto;min-width:44px;padding-inline:10px 12px}
+.menu-toggle .menu-word{font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);line-height:1;color:var(--ice)}
+html[dir="rtl"] .menu-toggle .menu-word{font-family:var(--font-ar-body)}
+@media (max-width:599px){.menu-toggle{gap:4px;padding-inline:6px 8px}.menu-toggle .menu-word{font-size:var(--fs-small)}}
+.mobile-menu nav a.menu-door{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:56px;padding-block:4px}
+html[dir] .mobile-menu nav a.menu-door small{text-transform:none;font-family:var(--font-body);font-weight:400;font-size:var(--fs-small);line-height:1.3;letter-spacing:0;color:var(--muted)}
+html[dir="rtl"] .mobile-menu nav a.menu-door small{font-family:var(--font-ar-body)}
+.mobile-menu .menu-more{display:flex;flex-wrap:wrap;gap:0 var(--s-4)}
+html[dir] .mobile-menu .menu-more a{text-transform:none;font-family:var(--font-body);font-weight:500;font-size:var(--fs-body);letter-spacing:0;min-height:44px;color:var(--body-strong)}
+html[dir="rtl"] .mobile-menu .menu-more a{font-family:var(--font-ar-body)}
+.mobile-menu .text-size{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-2)}
+.mobile-menu .ts-label{font-family:var(--font-body);font-size:var(--fs-body);color:var(--body-strong);margin-inline-end:var(--s-2)}
+html[dir="rtl"] .mobile-menu .ts-label{font-family:var(--font-ar-body)}
+.mobile-menu .ts-btn{min-width:48px;min-height:44px;padding:0 var(--s-2);background:transparent;color:var(--ice);border:1px solid var(--hairline-2);border-radius:var(--r-sm);
+font-family:var(--font-body);font-weight:700;cursor:pointer}
+.mobile-menu .ts-btn[data-ts="0"]{font-size:var(--fs-small)}
+.mobile-menu .ts-btn[data-ts="1"]{font-size:var(--fs-body)}
+.mobile-menu .ts-btn[data-ts="2"]{font-size:var(--fs-lead)}
+.mobile-menu .ts-btn[aria-pressed="true"]{background:var(--crimson);border-color:var(--crimson);color:var(--on-crimson)}
+.mobile-menu .ts-btn:focus-visible{outline:3px solid var(--crimson);outline-offset:2px}
+.cmd-bar{margin-inline:var(--s-4)}
+.menu-toggle{display:grid;place-items:center}
+@media (min-width:600px) and (max-width:959px){.menu-toggle{width:44px;padding-inline:0}.menu-toggle .menu-word{display:none}}
+@media (min-width:960px){.nav-right .theme-switch{display:none}}

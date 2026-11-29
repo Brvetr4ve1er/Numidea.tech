@@ -5328,8 +5328,7 @@ html[dir="rtl"] .hp-cap{font-family:var(--font-ar-body);font-size:var(--t-small)
   .hero-pro>.hp-shot{grid-column:8/-1;grid-row:1/span 2;align-self:center}
 }
 
-/* ============================================================
-   MOBILE PASS (owner's survey, 2026-11-28): one breakpoint scale, phone
+/* =====================================================   MOBILE PASS (owner's survey, 2026-11-28): one breakpoint scale, phone
    under 600px, tablet 600-959px, desktop from 960px (BRAND.md's single
    960 boundary plus the tablet band). A block switches layout at 600 and
    960 only; within a band it keeps its row, its side and its order. The
@@ -5350,6 +5349,8 @@ html[dir="rtl"] .hp-cap{font-family:var(--font-ar-body);font-size:var(--t-small)
    took its room, and came back at 1024: REPORT P2): the links sit closer from 1280 to 1499 (a spacing step, no layout switch) */
 @media (min-width:1280px) and (max-width:1499px){
   .navbar .nav-links{gap:var(--s-3)}
+  .navbar .nav-links.cmd-bar{gap:var(--s-2);margin-inline:var(--s-2)}   /* the five doors (2026-11-29 merge) */
+  .navbar .cmd-bar .cmd-slab{padding:0 var(--s-2)}
   .navbar .logo{margin-inline-end:var(--s-3)}
   .navbar .bar{column-gap:var(--s-3)}
   .navbar .nav-right{gap:var(--s-2)}
@@ -5383,3 +5384,84 @@ html[dir="rtl"] .hp-cap{font-family:var(--font-ar-body);font-size:var(--t-small)
   main.wrap>section.hero-pro>.offer-h{font-size:clamp(1.75rem,4.2vw,2.5rem)}
   main.wrap>section.hero-pro .offer-lede{font-size:var(--t-body)}
 }
+=======
+/* ---- Command bar (thread "navbar for all ages", 2026-11-28) ----
+   The header's five doors as slanted slabs, the shape of the home menu card,
+   named as the menu names them. Readable first: the words are not skewed
+   (only the plate behind them is), 17px condensed bold in the language's own
+   face, 44px tall. The current section is the crimson plate, not a colour of
+   the text alone. .cmd-slab and .cmd-key become aliases of the kit's .k-slab
+   and .k-key when the style-system PR lands (tokens.css, components.css). */
+.cmd-bar{gap:var(--s-3)}
+.cmd-bar .cmd-slab{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-4);
+  font-family:var(--f-cond);font-weight:800;font-size:var(--fs-lead);line-height:1;letter-spacing:.02em;text-transform:none;
+  color:var(--ice);text-decoration:none;white-space:nowrap}
+.cmd-bar .cmd-slab::before{content:"";position:absolute;inset:4px 0;z-index:-1;background:var(--navy);border:2px solid var(--edge);
+  box-shadow:3px 3px 0 var(--edge);transform:skewX(-10deg);transition:transform var(--t-hover),box-shadow var(--t-hover),background-color var(--t-hover)}
+html[dir="rtl"] .cmd-bar .cmd-slab::before{transform:skewX(10deg);box-shadow:-3px 3px 0 var(--edge)}
+.cmd-bar .cmd-slab::after{display:none}   /* the old underline mark: the plate says it now */
+.cmd-bar .cmd-slab[aria-current]{color:var(--on-crimson)}
+.cmd-bar .cmd-slab[aria-current]::before{background:var(--crimson)}
+@media (hover:hover){
+  .cmd-bar .cmd-slab:hover{color:var(--ice)}
+  .cmd-bar .cmd-slab:hover::before{transform:skewX(-10deg) translate(-1px,-2px);box-shadow:5px 5px 0 var(--edge)}
+  html[dir="rtl"] .cmd-bar .cmd-slab:hover::before{transform:skewX(10deg) translate(1px,-2px);box-shadow:-5px 5px 0 var(--edge)}
+  .cmd-bar .cmd-slab[aria-current]:hover{color:var(--on-crimson)}
+}
+.cmd-bar .cmd-slab:focus-visible{outline:3px solid var(--crimson);outline-offset:3px}
+html[dir="rtl"] .cmd-bar .cmd-slab{letter-spacing:0;font-size:var(--fs-body)}   /* Reem Kufi runs larger */
+@media (prefers-reduced-motion:reduce){.cmd-bar .cmd-slab::before{transition:none}}
+
+/* the menu button says "Menu" (an icon alone is missed by many, older
+   visitors most); the word goes only where a 320 bar has no room for it */
+.menu-toggle{grid-auto-flow:column;gap:6px;width:auto;min-width:44px;padding-inline:10px 12px}
+.menu-toggle .menu-word{font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);line-height:1;color:var(--ice)}
+html[dir="rtl"] .menu-toggle .menu-word{font-family:var(--font-ar-body)}
+/* (2026-11-29 merge, the owner's 600/960 scale) one shape per band: on a phone the word at the small size with a
+   closer gap, the same from 320 to 599 (it switched at 360 and 375 inside the phone band) */
+@media (max-width:599px){.menu-toggle{gap:4px;padding-inline:6px 8px}.menu-toggle .menu-word{font-size:var(--fs-small)}}
+
+/* the menu's doors carry their plain line under the name */
+.mobile-menu nav a.menu-door{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:56px;padding-block:4px}
+html[dir] .mobile-menu nav a.menu-door small{text-transform:none;font-family:var(--font-body);font-weight:400;font-size:var(--fs-small);line-height:1.3;letter-spacing:0;color:var(--muted)}
+html[dir="rtl"] .mobile-menu nav a.menu-door small{font-family:var(--font-ar-body)}
+.mobile-menu .menu-more{display:flex;flex-wrap:wrap;gap:0 var(--s-4)}
+html[dir] .mobile-menu .menu-more a{text-transform:none;font-family:var(--font-body);font-weight:500;font-size:var(--fs-body);letter-spacing:0;min-height:44px;color:var(--body-strong)}
+html[dir="rtl"] .mobile-menu .menu-more a{font-family:var(--font-ar-body)}
+
+/* text size: three steps of the root size, so every rem grows */
+html[data-text="1"]{font-size:112.5%}
+html[data-text="2"]{font-size:125%}
+.mobile-menu .text-size{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-2)}
+.mobile-menu .ts-label{font-family:var(--font-body);font-size:var(--fs-body);color:var(--body-strong);margin-inline-end:var(--s-2)}
+html[dir="rtl"] .mobile-menu .ts-label{font-family:var(--font-ar-body)}
+.mobile-menu .ts-btn{min-width:48px;min-height:44px;padding:0 var(--s-2);background:transparent;color:var(--ice);border:1px solid var(--hairline-2);border-radius:var(--r-sm);
+  font-family:var(--font-body);font-weight:700;cursor:pointer}
+.mobile-menu .ts-btn[data-ts="0"]{font-size:var(--fs-small)}
+.mobile-menu .ts-btn[data-ts="1"]{font-size:var(--fs-body)}
+.mobile-menu .ts-btn[data-ts="2"]{font-size:var(--fs-lead)}
+.mobile-menu .ts-btn[aria-pressed="true"]{background:var(--crimson);border-color:var(--crimson);color:var(--on-crimson)}
+.mobile-menu .ts-btn:focus-visible{outline:3px solid var(--crimson);outline-offset:2px}
+/* room: from 1280 to 1439 the five slabs sit closer, and keep clear of the theme button */
+.cmd-bar{margin-inline:var(--s-4)}
+/* (2026-11-29 merge: the doors' spacing from 1280 to 1499 is in the trunk's 1280-1499 rule, the bar's one spacing step) */
+/* a phone bar at a larger text step (A+ or A++) keeps the logo whole: the word goes, the icon stays (the whole phone band) */
+@media (max-width:599px){html[data-text] .menu-toggle{padding-inline:0;width:44px}html[data-text] .menu-toggle .menu-word{display:none}}
+
+/* ---- the Menu at every width (2026-11-29, owner's decision on the command bar, PR #58) ----
+   The bar holds the site's five doors; the home's other sections (Services, Aperçu gratuit, Fondateur, FAQ, the
+   price guide, Le monde) are in the Menu sheet, so the Menu button shows beside the doors from 1280 too (it was a
+   phone and tablet control). The header's action (.nav-cta) stays where app.js finds it room. */
+/* Room, band by band (measured 2026-11-29, FR the longest): a tablet bar holds the logo, the section crumb, the
+   language pill, the action (194px in French) and the Menu only with the three-bar square, so from 600 to 959 the
+   button is the square it was and its word waits for 960 (phones keep the word: their action is in the phone bar).
+   From 960 the header's theme button is the Menu's (as it was from 960 to 1279: the sheet carries the same one),
+   and from 1280 to 1499 the doors sit closer (the trunk's spacing step there), so the action keeps its place beside
+   them at 1280 in all three. */
+.menu-toggle{display:grid;place-items:center}
+@media (min-width:600px) and (max-width:959px){.menu-toggle{width:44px;padding-inline:0}.menu-toggle .menu-word{display:none}}
+@media (min-width:960px){.nav-right .theme-switch{display:none}}
+/* the larger text steps (html[data-text], the Menu's A+ and A++): a button's label may wrap inside it, so a long one
+   ("Envoyer ma demande", "Voir le parcours") does not run past a 600px screen at 125% (measured 641px, 2026-11-29) */
+html[data-text] main .btn{white-space:normal}
+html[data-text] .form-acts{flex-wrap:wrap}

@@ -694,11 +694,34 @@
       else if (!keepFocus && toggle) requestAnimationFrame(function () { if (!menu.classList.contains('open')) toggle.focus(); });
     }
     if (menu) menu.inert = true;
-    // a viewport grown past the phone layout (a rotation, a window widened)
-    // closes the menu: it stayed open there, invisible, the page's scroll locked
-    var wideMq = window.matchMedia('(min-width: 960px)');
-    var onWide = function (e) { if (e.matches) setMenu(false, true); };
-    if (wideMq.addEventListener) wideMq.addEventListener('change', onWide); else if (wideMq.addListener) wideMq.addListener(onWide);
+    // (2026-11-29, merge of the command bar, owner's decision) the Menu button
+    // shows at every width, desktop too: it carries the sections the bar's
+    // five doors do not (Services, Aperçu gratuit, Fondateur, FAQ, Le monde),
+    // so a viewport grown past 960 no longer closes the menu (it used to,
+    // when the menu was hidden there and stayed open invisible)
+
+    /* Text size (the menu's A / A+ / A++): html[data-text] scales the root
+       size (styles.css), so every rem on the page grows with it. The step is
+       kept (numidea-text) and the head script restores it before paint. */
+    (function () {
+      var btns = [].slice.call(document.querySelectorAll('.ts-btn'));
+      if (!btns.length) return;
+      var d = document.documentElement;
+      var show = function () {
+        var now = d.getAttribute('data-text') || '0';
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-ts') === now ? 'true' : 'false'); });
+      };
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-ts');
+          if (v === '0') d.removeAttribute('data-text'); else d.setAttribute('data-text', v);
+          try { if (v === '0') localStorage.removeItem('numidea-text'); else localStorage.setItem('numidea-text', v); } catch (e) {}
+          show();
+          document.dispatchEvent(new CustomEvent('numidea:relayout'));
+        });
+      });
+      show();
+    })();
 
     /* The header's own action (.nav-cta, "Mon Aperçu gratuit") shows from
        700px up, where the bar has room for it; below, the phone bar carries

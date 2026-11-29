@@ -1645,6 +1645,23 @@
      carries the Aperçu and WhatsApp along the screen's foot once the hero is
      behind, and steps aside over the three blocks that carry their own: the
      Aperçu band, the estimator and the contact card (and the footer). */
+  /* text size (the sheet's A / A+ / A++, 2026-11-28): html[data-text] scales the root, kept in
+     numidea-text, the home's key, so the choice follows the visitor across the site */
+  (function () {
+    var btns = [].slice.call(document.querySelectorAll('.ts-btn')), d = document.documentElement;
+    if (!btns.length) return;
+    var show = function () { var now = d.getAttribute('data-text') || '0'; btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ts') === now)); }); };
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-ts');
+        if (v === '0') d.removeAttribute('data-text'); else d.setAttribute('data-text', v);
+        try { if (v === '0') localStorage.removeItem('numidea-text'); else localStorage.setItem('numidea-text', v); } catch (e) {}
+        show();
+      });
+    });
+    show();
+  })();
+
   (function () {
     var menu = $('#menu'), openBtn = $('[data-menu-open]');
     if (menu && openBtn && typeof menu.showModal === 'function') {
@@ -1658,7 +1675,8 @@
       menu.addEventListener('close', function () { requestAnimationFrame(function () { openBtn.setAttribute('aria-expanded', 'false'); if (!menu.open && document.activeElement !== openBtn) openBtn.focus(); }); });
       menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('[data-menu-close]') || e.target.closest('.st-menu__nav a') || e.target.closest('.st-menu__foot .st-btn')) shut(); });
       // a language switch inside the sheet changes the page behind it, which stays in view
-      matchMedia('(min-width:1160px)').addEventListener('change', function (m) { if (m.matches) shut(); });
+      // (2026-11-29, the command bar's merge, owner's decision) the Menu button shows at every width, so a window
+      // widened past 1160 no longer closes the sheet: it carries the sections the bar's five doors do not
     } else if (openBtn) openBtn.hidden = true;
 
     var dock = $('[data-dock]');

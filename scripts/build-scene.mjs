@@ -524,9 +524,10 @@ if(!i||!i.complete||!i.naturalWidth)return;i.style.viewTransitionName='case-shot
     <li><a href="../" class="hud-logo" aria-label="Numidea Labs">${LOCKUP}</a></li>
     <li aria-current="page"><span ${T('ui.crumb')}>${esc(ui('crumb'))}</span></li>
   </ol></nav>
-  <nav class="hud-nav" aria-label="${esc(home('ui.navPrimary'))}" ${T('ui.navPrimary', '-aria')}>
-    ${[['../#work', 'nav.work'], ['../#services', 'nav.services'], ['../#apercu', 'nav.about'], ['../tarifs/', 'nav.pricing'], ['../#founder', 'nav.team'], ['../#faq', 'nav.faq'], ['../#contact', 'nav.contact']]
-      .map(([h, key]) => `<a href="${h}" ${T(key)}>${esc(home(key))}</a>`).join('\n    ')}
+  <!-- the site's five doors (2026-11-28, thread "navbar for all ages"), named as the home's command bar names them -->
+  <nav class="hud-nav cmd-bar" aria-label="${esc(home('ui.navPrimary'))}" ${T('ui.navPrimary', '-aria')}>
+    ${[['../#work', 'menu.travaux.label'], ['../tarifs/', 'nav.pricing'], ['../hub/lanterne/', 'menu.lanterne.label'], ['../hub/', 'menu.atelier.label'], ['../#contact', 'nav.contact']]
+      .map(([h, key]) => `<a class="cmd-slab" href="${h}" ${T(key)}>${esc(home(key))}</a>`).join('\n    ')}
   </nav>
   <div class="hud-end">
     <div class="lang" role="group" aria-label="${esc(ui('langs'))}" ${T('ui.langs', '-aria')}>
@@ -537,6 +538,13 @@ if(!i||!i.complete||!i.naturalWidth)return;i.style.viewTransitionName='case-shot
     <a class="btn btn-primary hud-cta" href="../#contact" data-prefill ${T('mbar.cta')}>${esc(home('mbar.cta'))}</a>
   </div>
   </div>
+  <!-- the home's other sections, kept reachable under the doors (2026-11-29, owner's decision on the command bar:
+       the bar went from seven links to five doors, Services, Aperçu gratuit, Fondateur and FAQ stay one tap away), from 1360px
+       with the doors, as the seven links were -->
+  <nav class="hud-more" aria-label="${esc(home('ui.sections'))}" ${T('ui.sections', '-aria')}><div class="hud-more__in">
+    ${[['../#services', 'nav.services'], ['../#apercu', 'nav.about'], ['../#founder', 'nav.team'], ['../#faq', 'nav.faq']]
+      .map(([h, key]) => `<a href="${h}" ${T(key)}>${esc(home(key))}</a>`).join('\n    ')}
+  </div></nav>
 </header>
 
 <main id="sheets" tabindex="-1">
