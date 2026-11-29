@@ -220,8 +220,8 @@ for (const r of OPEN) {
 }
 for (const id of LATER) for (const f of [`${id}.js`, `${id}.fr.js`, `${id}.en.js`, `${id}.ar.js`]) assert(!existsSync(join(ROOT, 'hub/lanterne/enq', f)), `${id}: nothing published for a row that is not open (${f})`);
 assert(D.season.length === 13 && OPEN.length === 13 && OPEN.map((r) => r.file).join() === D.season.map((r) => r.file).join(), 'thirteen rows; this release opens all thirteen (c01 to c13, 2026-11-24)');
-/* the loader: script elements from the case's id and the language, under hub/lanterne/enq/, nothing else */
-assert((src.match(/'enq\//g) || []).length === 1 && /x\.src = 'enq\/' \+ f \+ '\.js' \+ VER/.test(src) && /want\.push\(id\)/.test(src) && /want\.push\(id \+ '\.' \+ lang\)/.test(src), 'the loader adds enq/<id>.js and enq/<id>.<lang>.js, built from an open row\'s id');
+/* the loader: script elements from the case's id and the language, under hub/lanterne/enq/ (resolved from enquetes.js's own folder since 2026-11-29), nothing else */
+assert((src.match(/'lanterne\/enq\//g) || []).length === 1 && /x\.src = BASE \+ 'lanterne\/enq\/' \+ f \+ '\.js' \+ VER/.test(src) && /var BASE = me && me\.src \? me\.src\.replace\(/.test(src) && /want\.push\(id\)/.test(src) && /want\.push\(id \+ '\.' \+ lang\)/.test(src), 'the loader adds enq/<id>.js and enq/<id>.<lang>.js, built from an open row\'s id');
 const mkAll = () => { const g = mkCore(D, { random: () => 0.37 }); g.start(); return g; };
 let depthsPlayed = 0;
 for (const r of OPEN) for (let d = 1; d <= r.depths; d++) {

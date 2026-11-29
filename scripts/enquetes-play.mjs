@@ -29,6 +29,8 @@ const fillIn = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] !=
 const T0 = 12000;
 /* a font subset of the site's own, asked for once a string needs it: the one request after load besides a case's files */
 const FONT = /^\/(?:assets|hub)\/fonts\/[a-z0-9-]+\.woff2$|^\/hub\/bible\/art\/[a-z0-9-]+\.webp$/;   // fonts, and the game card's rank drawing (hub/game.js, PR #33 slice 2: a solved case shows the reward card)
+/* the site's character dock (assets/cast/) loads Kūro's walk frames the first time he walks, which is after load: not the game's (2026-11-29, g4xjp7) */
+const CAST = /\/assets\/cast\//;
 
 const DATA0 = JSON.parse(/<script type="application\/json" id="enq-data">([\s\S]*?)<\/script>/.exec(readFileSync(join(ROOT, 'hub/lanterne/enquetes.html'), 'utf8'))[1]);
 const srv = await serve(undefined, { compress: true });
@@ -215,7 +217,7 @@ async function run(lang, w, pathName, path, opt = {}) {
     await p.locator('#enq [data-f="go"]').click({ timeout: T0 });
     assert((await p.locator('.enq-bar__xp').textContent()) === T('ui.xp', { n: E.xp }) && (await p.locator('.enq-bar__rank').textContent()) === T('rank.0'), `${where}: a reload keeps the XP and the title (the season's first title needs 600 XP)`);
     assert(log.console.length === 0, `${where}: console: ${log.console.slice(0, 3).join(' | ')}`);
-    const want1 = C1 ? ['/hub/lanterne/enq/c01.js', `/hub/lanterne/enq/c01.${lang}.js`] : [], late1 = [...new Set(log.late)].filter((u) => !FONT.test(u));
+    const want1 = C1 ? ['/hub/lanterne/enq/c01.js', `/hub/lanterne/enq/c01.${lang}.js`] : [], late1 = [...new Set(log.late)].filter((u) => !FONT.test(u) && !CAST.test(u));
     assert(late1.every((u) => want1.includes(u)) && want1.every((u) => late1.includes(u)), `${where}: requested after load: ${late1.slice(0, 4).join(', ') || 'nothing'} (wanted ${want1.join(', ') || 'nothing'})`);
     assert((await p.evaluate(() => window.__ac)) === 0, `${where}: an audio context was made with the radio off`);
   } catch (e) { assert(false, `${where}: ${String(e.message || e).split('\n')[0]}`); }
@@ -326,7 +328,7 @@ async function runDeep(lang, w, depth, mode, id = 'c01', opt = {}) {
     assert(said.length === 0, `${where}: console: ${said.slice(0, 3).join(' | ')}`);
     /* after load, only the opened case's two files (case 1 too, once it has moved out of the page), and any font subset
        its text needs from the site's own fonts (c10's small capital ɴ is outside the base Latin subset, 2026-11-24) */
-    const want = id === 'c01' && !moved1(D) ? [] : [`/hub/lanterne/enq/${id}.js`, `/hub/lanterne/enq/${id}.${lang}.js`], late = [...new Set(log.late)].filter((u) => !FONT.test(u));
+    const want = id === 'c01' && !moved1(D) ? [] : [`/hub/lanterne/enq/${id}.js`, `/hub/lanterne/enq/${id}.${lang}.js`], late = [...new Set(log.late)].filter((u) => !FONT.test(u) && !CAST.test(u));
     assert(late.every((u) => want.includes(u)) && want.every((u) => late.includes(u)), `${where}: requested after load: ${late.join(', ') || 'nothing'} (wanted ${want.join(', ') || 'nothing'})`);
     assert((await p.evaluate(() => window.__ac)) === 0, `${where}: an audio context was made with the radio off`);
   } catch (e) { assert(false, `${where}: ${String(e.message || e).split('\n')[0]}`); }
