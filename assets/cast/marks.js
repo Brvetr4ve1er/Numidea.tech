@@ -123,8 +123,10 @@
          centre stays where the drawing was and the clamp leaves room for the tilted 44px box (about 62px, 9px past the box on
          each side: 2026-11-29, at 8px from the start edge it ran 1px past an Arabic phone's edge, audit « scene ar m ») */
       var vw = html.clientWidth, lx = Math.min(Math.max(r.left + r.width * x - 22, 12), vw - 62);
-      h.b.style.left = Math.round(lx + sx) + 'px';
-      h.b.style.top = Math.round(r.top + sy + r.height * h.m.y - 22) + 'px';
+      // a re-place after the page settles can land a rounding pixel away: leave a mark that is already there alone
+      var L = Math.round(lx + sx), T = Math.round(r.top + sy + r.height * h.m.y - 22);
+      if (h.L == null || Math.abs(L - h.L) > 1) { h.L = L; h.b.style.left = L + 'px'; }
+      if (h.T == null || Math.abs(T - h.T) > 1) { h.T = T; h.b.style.top = T + 'px'; }
     });
   }
   function find(m, b) {
