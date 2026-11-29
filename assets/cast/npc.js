@@ -25,10 +25,11 @@
   var src = me ? me.src : '/assets/cast/npc.js';
   var BASE = src.replace(/npc\.js(\?.*)?$/, ''), Q = src.split('?')[1] ? '?' + src.split('?')[1] : '';
   var RM = W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the sprite's 13 frames (scripts/cast-art.py): the big figure's frames (root.__big) and the line faces' names
+  var Y = ['base', 'blink', 'talk-a', 'talk-b', 'glance', 'glance-r', 'smirk', 'laugh', 'yawn', 'half', 'up', 'sip', 'glasses'];
   var BEAT = 2000 / 3, M = function (n) { return Math.round(n * BEAT / 8); };
   var lang = function () { var l = (html.getAttribute('lang') || 'fr').slice(0, 2).toLowerCase(); return l === 'en' || l === 'ar' ? l : 'fr'; };
-  var Y = ['base', 'blink', 'talk-a', 'talk-b', 'glance', 'glance-r', 'smirk', 'laugh', 'yawn', 'half', 'up', 'sip', 'glasses'];
-  var EMO = { neutral: 'base', joy: 'laugh', smug: 'smirk', thinking: 'glasses', focus: 'up', surprised: 'up', annoyed: 'glance', angry: 'glance-r', tired: 'half', sleepy: 'yawn', embarrassed: 'glasses', decisive: 'smirk' };
+  var EMO = { neutral: 'neutral', joy: 'laugh', smug: 'smirk', thinking: 'scheming', focus: 'grin', surprised: 'surprised', annoyed: 'annoyed', angry: 'annoyed', tired: 'tired', sleepy: 'tired', embarrassed: 'sheepish', decisive: 'grin' };
   var ACT = { coffee: 'sip', nap: 'yawn', celebrate: 'laugh', inspect: 'glasses', shrug: 'glance' };
   var MOOD = { neutral: '', joy: 'spark', smug: 'note', thinking: 'dots', focus: '!', surprised: '!', annoyed: 'sweat', angry: 'vein', tired: 'zz', sleepy: 'zz', embarrassed: 'sweat', decisive: '!' };
   var MOVE = { '!': 'hop', spark: 'hop', heart: 'hop', sweat: 'flinch', vein: 'shake', '?': 'tilt' };
@@ -150,7 +151,24 @@
 
   /* ---------- the portrait ---------- */
   var cur = 'base';
-  function face(n) { var i = Y.indexOf(n); if (i < 0) i = 0; cur = Y[i]; el.face.style.setProperty('--i', i); if (isOpen() && root.__big) root.__big.frame(cur); }   // cast.css: 13 frames across; the big figure in step
+  // the portrait shows one of 12 drawn expressions (yasser-faces.webp, PR #55); line faces keep the sprite's names, mapped
+  // here; the big figure keeps the sprite's 13 frames (root.__big), in step while the box is open
+  var X = ['neutral', 'smirk', 'surprised', 'annoyed', 'laugh', 'tired', 'grin', 'side-eye', 'shocked', 'sheepish', 'scheming', 'soft'];
+  var XOF = { base: 'neutral', blink: 'neutral', glance: 'side-eye', 'glance-r': 'side-eye', smirk: 'smirk', laugh: 'laugh', yawn: 'tired',
+    half: 'annoyed', up: 'surprised', sip: 'soft', glasses: 'scheming' };
+  // a drawn expression named directly (EMO, the talk route): the big figure takes the nearest of its 13 frames
+  var YOF = { neutral: 'base', smirk: 'smirk', surprised: 'up', annoyed: 'glance', laugh: 'laugh', tired: 'half', grin: 'smirk',
+    'side-eye': 'glance', shocked: 'up', sheepish: 'glasses', scheming: 'glasses', soft: 'sip' };
+  function face(n) {
+    var xn = X.indexOf(n) >= 0 ? n : '';
+    var i = Y.indexOf(xn ? YOF[n] : n); if (i < 0) i = 0; cur = Y[i];
+    if (isOpen() && root.__big) root.__big.frame(cur);
+    if (cur === 'blink') return;   // the big figure blinks; the drawn portrait keeps its expression
+    if (cur === 'talk-a' || cur === 'talk-b') { el.face.classList.toggle('tk', cur === 'talk-a'); return; }
+    el.face.classList.remove('tk');
+    var x = X.indexOf(xn || XOF[cur] || cur); if (x < 0) x = 0;
+    el.face.style.setProperty('--x', x);
+  }
   (function blink() {
     setTimeout(function () {
       if (el.dlg && !el.dlg.hidden && !typeT && cur !== 'yawn' && cur !== 'laugh') { var was = cur; face('blink'); setTimeout(function () { if (cur === 'blink') face(was); }, M(1.3)); }
@@ -165,11 +183,13 @@
     if (root.__big) root.__big.hold(true);
     el.hit.setAttribute('aria-expanded', 'true');
     el.dlg.focus({ preventScroll: true });
-    // stacked layout: the box sits under the cards, so bring it into view
-    if (innerWidth < 960) el.dlg.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+    // phones (< 600): the box is a sheet pinned to the bottom of the screen (cast.css, PR #55), the page stays where it is;
+    // tablets (600 to 959): the stacked box sits under the cards, so bring it into view
+    if (innerWidth < 600) html.classList.add('npc-sheet');
+    else if (innerWidth < 960) el.dlg.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
   }
   function close(back) {
-    stop(); el.dlg.hidden = true; sayBox.classList.remove('npc-on'); root.classList.remove('npc-talking');
+    stop(); el.dlg.hidden = true; sayBox.classList.remove('npc-on'); root.classList.remove('npc-talking'); html.classList.remove('npc-sheet');
     if (root.__big) root.__big.hold(false);
     el.hit.setAttribute('aria-expanded', 'false'); queue = []; line = null;
     if (back) el.hit.focus({ preventScroll: true });
@@ -196,7 +216,7 @@
     // the full line is laid out at once, the untyped rest invisible, so the box never grows under the reader
     var n = 0, shown = d.createTextNode(''), rest = d.createElement('span'); rest.className = 'cast-ghost'; rest.textContent = txt;
     el.text.textContent = ''; el.text.appendChild(shown); el.text.appendChild(rest);
-    flapT = setInterval(function () { face(cur === 'talk-a' ? 'talk-b' : 'talk-a'); }, M(1.5));
+    face(fc); flapT = setInterval(function () { face(cur === 'talk-a' ? 'talk-b' : 'talk-a'); }, M(1.5));
     typeT = setInterval(function () {
       n += 2; shown.nodeValue = txt.slice(0, n); rest.textContent = txt.slice(n);
       if (n >= txt.length) { stop(); face(fc); fin(); }

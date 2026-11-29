@@ -12354,3 +12354,11 @@ Written by the La Carte thread, all for native review:
 - `carte/carte.js`, the `ar:` dictionary (from line 97, about 40 lines: the page's title, lede, legend, city sheets,
   Kūro's lines and the quest), and the Arabic names in `carte/registry.json` (32 lines, one per published page) and
   `carte/index.html` (27 lines of the drawn map's labels). The French beside each is the source.
+
+### Arabic to review: the Librairie's first-case rule and the passport's satchel (PR #55, merged 2026-11-29)
+New lines from the project thread, all for native review (`hub/src/i18n/ar.json`, the French beside each is the source):
+- `lant.ui.tryFirst` « أجب أولاً، ثم تظهر القاعدة. » (French: « Répondez d’abord : la règle s’ouvre ensuite. »)
+- `lant.ui.ruleShow` « اعرض القاعدة » (French: « Voir la règle »)
+- `lant.ui.game.bagH` « الحقيبة » (French: « La sacoche »); note that « الحقيبة » is also the journal's « Sac » (`lant.ui.journalSac`)
+- `lant.ui.game.bagAt` « الرتبة {n} » (French: « Rang {n} »)
+- `lant.ui.game.bagMarks` « علامات كورو التي وجدتها: {n} » (French: « Marques de Kūro trouvées : {n} »)

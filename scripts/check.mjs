@@ -1436,7 +1436,7 @@ runtimeDeps.length
     // the atlases and their dictionaries at measured + 10%: web3.html 221,819 and web3.ar.js 81,318 on 2026-11-21, once the
     // two client courses (marque, web3 vol. 1) were in with their fiche markup and its runtime strings (SPEC 3.13 had guessed
     // 160 kB; before: 160 kB at jeu.html 153,760, and 65 kB at route.ar.js 58,764)
-    'hub/lanterne': 264 * kB,   // 263,785 on 2026-11-28 (banque.html): the route as a path under 960 (act groups, each stop's « n / N »), mobile pass; before: 263 kB at 262,823
+    'hub/lanterne': 265 * kB,   // 2026-11-29: raised to the measured 264,238 (banque.html; whole kB as the gate asks), PR #55's first-case rule fold + the passport's satchel (owner: keep all); before: 264 kB at 263,785
     'hub/lanterne/i18n': 95 * kB,   // 93,700 on 2026-11-28 (web3.ar.js): the Find's lantern parts and sound button; before: 93 kB
     // the open night cases' own files (2026-11-23, the season plan's per-case budgets: structure 15 kB, fr 51, en 46, ar 59)
     'hub/lanterne/enq': 59 * kB,
@@ -1458,7 +1458,7 @@ runtimeDeps.length
     'assets/cv_yasser_hamisse_2026.pdf': 378 * kB,   // 343,053 on 2026-10-31
     // the Librairie's shell and kit, its sheet and the radio moved out of hub/app.js (2026-11-21, measured + 10%)
     'hub/lanterne.js': 60 * kB,        // 57,791 on 2026-11-27 (3D atlases, the tree of knowledge); was a byte-exact ceiling
-    'hub/css/lanterne.css': 93 * kB,   // 92,037 on 2026-11-29: the route stays one path on tablets (review); before: 92 kB at 91,863 (2026-11-28 mobile pass)
+    'hub/css/lanterne.css': 95 * kB,   // 2026-11-29: raised to the measured 94,286 (whole kB), PR #55's satchel (Z4) and first-case rule fold (Z3), owner: keep all; before: 93 kB at 92,037
     // « Le web3, sans fumée » vol. 2, the nine modules (2026-11-22, measured + 10%): 33 districts in 9 acts, each with its lab's
     // markup in its resting state (SPEC 3.13 had guessed 420 kB); its two dictionaries and the labs' French lines, fetched with
     // the labs; the labs' script, loaded when an exercise comes near

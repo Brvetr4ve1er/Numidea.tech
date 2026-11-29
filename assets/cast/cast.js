@@ -136,10 +136,12 @@
     life();
     watchStages();
     lift(); setInterval(lift, 1500); W.addEventListener('scroll', lift, { passive: true });
-    // the Studio's own bar (.st-dock) comes in when its observer says so, after a scroll: follow it at once
-    [].forEach.call(d.querySelectorAll('.st-dock'), function (b) { new MutationObserver(lift).observe(b, { attributes: true, attributeFilter: ['class'] }); });
-    // in after a short wait, or as soon as the visitor moves
-    var go = function () { if (el.shown) return; el.shown = 1; show(); setTimeout(opening, M(10)); };
+    // the Studio's own bar (.st-dock) comes in when its observer says so, after a scroll: follow it at once; a cookie
+    // card or a consent bar that shows or hides itself moves Yasser in the same frame too (PR #52)
+    if (W.MutationObserver) [].forEach.call(d.querySelectorAll('.st-dock,.cookie-card,.consent'), function (b) { new MutationObserver(lift).observe(b, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] }); });
+    // in after a short wait, or as soon as the visitor moves; reduced motion: in place at once, and he only speaks
+    // when spoken to (opening() returns under reduced motion)
+    var go = function () { if (el.shown) return; el.shown = 1; show(); if (!RM) setTimeout(opening, M(10)); };
     setTimeout(go, RM ? 0 : 3500);   // reduced motion: in place at once, nothing comes in later (keys.mjs rm, 2026-11-28)
     W.addEventListener('scroll', function once() { W.removeEventListener('scroll', once); setTimeout(go, 600); }, { passive: true });
   }
@@ -276,7 +278,7 @@
     clearTimeout(sayT); sayT = setTimeout(hideSay, Math.max(4200, l[0].length * 70));
   }
   function once(key) { if (RM || onceKeys[key]) return; if (!canAsk()) return; onceKeys[key] = 1; speak(key); }
-  function hideSay() { if (el.say) el.say.hidden = true; }
+  function hideSay() { if (el.say && !el.say.hidden) el.say.hidden = true; }
   // types a line into `into`, the mouth flapping, then holds the face; Kūro reacts at the start
   function perform(text, fc, kr, into, before) {
     clearInterval(typeT); before && before();
@@ -399,9 +401,9 @@
     var sT = 0;
     W.addEventListener('scroll', function () {
       if (sT) return; sT = setTimeout(function () {
-        sT = 0; lift();
+        sT = 0;
         var h = d.documentElement.scrollHeight;
-        if (h > innerHeight * 2.5 && scrollY + innerHeight >= h - 60) once('bottom');
+        if (!RM && h > innerHeight * 2.5 && scrollY + innerHeight >= h - 60) once('bottom');
       }, 200);
     }, { passive: true });
     W.addEventListener('resize', lift, { passive: true });
@@ -421,7 +423,7 @@
   /* ---------- staying out of the way ---------- */
   var away = {}, shownOnce = false;
   function show() { shownOnce = true; apply(); }
-  function apply() { if (!el.root) return; var hide = !shownOnce || inGame() || Object.keys(away).some(function (k) { return away[k]; }); el.root.classList.toggle('is-away', hide); if (hide) { hideSay(); }
+  function apply() { if (!el.root) return; var hide = !shownOnce || inGame() || Object.keys(away).some(function (k) { return away[k]; }); if (el.root.classList.contains('is-away') !== hide) el.root.classList.toggle('is-away', hide); if (hide) { hideSay(); }
     // from 960 a stepped-out dock is out of reach at once (inert), and back in reach only once it has slid in, so the
     // keyboard never lands on a card off the screen (2026-11-29, keys « covered for the pointer »)
     clearTimeout(apply.t);

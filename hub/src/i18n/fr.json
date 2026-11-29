@@ -6278,6 +6278,8 @@
       "dossierK": "Le dossier · {act} · {i} / {N}",
       "with": "avec {g}",
       "rule": "La règle",
+      "tryFirst": "Répondez d’abord : la règle s’ouvre ensuite.",
+      "ruleShow": "Voir la règle",
       "situation": "La situation",
       "right": "Juste",
       "wrong": "Pas tout à fait",
@@ -6460,7 +6462,6 @@
         "tapeSeal": "Sceau trouvé",
         "tapeEp": "Épisode terminé",
         "badge": "Rang {n} · {name} · reprendre",
-        "codeGo": "Le mettre dans le sac →",
         "o": {
           "2": "La mèche",
           "3": "La pierre à feu",
@@ -6485,7 +6486,11 @@
         },
         "find": "Trouvaille",
         "sound": "Son",
-        "soundK": "Jouer un son à chaque trouvaille"
+        "soundK": "Jouer un son à chaque trouvaille",
+        "bagH": "La sacoche",
+        "bagAt": "Rang {n}",
+        "bagMarks": "Marques de Kūro trouvées : {n}",
+        "codeGo": "Le mettre dans le sac →"
       }
     },
     "cast": {

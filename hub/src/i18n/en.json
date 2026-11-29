@@ -6278,6 +6278,8 @@
       "dossierK": "District brief · {act} · {i} / {N}",
       "with": "with {g}",
       "rule": "The rule",
+      "tryFirst": "Answer first: the rule opens afterwards.",
+      "ruleShow": "Show the rule",
       "situation": "The situation",
       "right": "Right",
       "wrong": "Not quite",
@@ -6460,7 +6462,6 @@
         "tapeSeal": "Seal found",
         "tapeEp": "Episode done",
         "badge": "Rank {n} · {name} · carry on",
-        "codeGo": "Put it in the bag →",
         "o": {
           "2": "The wick",
           "3": "The flint",
@@ -6485,7 +6486,11 @@
         },
         "find": "Found",
         "sound": "Sound",
-        "soundK": "Play a sound on each find"
+        "soundK": "Play a sound on each find",
+        "bagH": "The satchel",
+        "bagAt": "Rank {n}",
+        "bagMarks": "Kūro’s marks found: {n}",
+        "codeGo": "Put it in the bag →"
       }
     },
     "cast": {
