@@ -4507,12 +4507,37 @@ html[dir="rtl"] .portals-grid{padding:0 0 var(--s-2) var(--s-2)}
 }
 html[dir="rtl"] :is(.portal-lab,.portal-city){font-family:var(--font-ar-display);text-transform:none;letter-spacing:0}
 html[dir="rtl"] .portal-city{font-family:var(--font-ar-body)}
+/* the Tr4velerz shop window (owner pick, 2026-11-29): three cartridges under the gates, generated from the store's
+   catalogue by scripts/build-shop.mjs; the picture sits in a paper well (the store's own surface) */
+.tr4win{margin-top:var(--s-6)}
+.tr4win-h{margin:0 0 var(--s-3);font-family:var(--font-mono);font-weight:700;font-size:var(--fs-label);letter-spacing:var(--tr-label,.08em);text-transform:uppercase;color:var(--muted)}
+.tr4win-row{list-style:none;margin:0;padding:0 var(--s-2) var(--s-2) 0;display:grid;gap:var(--s-4);grid-template-columns:repeat(3,minmax(0,1fr))}
+html[dir="rtl"] .tr4win-row{padding:0 0 var(--s-2) var(--s-2)}
+.tr4c{position:relative;background:var(--navy);border:2px solid var(--edge);box-shadow:calc(6px * var(--dx,1)) 6px 0 var(--drop);transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter)}
+@media (hover:hover){.tr4c:has(.tr4c-a:hover){transform:translate(calc(-2px * var(--dx,1)),-2px);box-shadow:calc(8px * var(--dx,1)) 8px 0 var(--drop)}}
+.tr4c:has(.tr4c-a:active){transform:translate(calc(4px * var(--dx,1)),4px);box-shadow:calc(2px * var(--dx,1)) 2px 0 var(--drop)}
+.tr4c-a{display:flex;flex-direction:column;gap:var(--s-1);height:100%;padding:var(--s-3);color:inherit;text-decoration:none}
+.tr4c-a:focus-visible{outline:3px solid var(--crimson-text);outline-offset:5px}
+.tr4c-pic{display:grid;place-items:center;aspect-ratio:16/10;margin-bottom:var(--s-2);background:#E6DCCD;border:2px solid var(--edge);overflow:hidden}
+.tr4c-pic>img{max-width:100%;max-height:100%;object-fit:contain}
+.tr4c-cat{width:46%;height:auto;filter:drop-shadow(3px 3px 0 rgba(33,30,27,.35))}
+.tr4c-sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;align-items:center;width:72%;padding:6% 5%;background:#fff;border:2px solid #211E1B;border-radius:8px;box-shadow:4px 4px 0 rgba(33,30,27,.3);transform:rotate(-2deg)}
+.tr4c-sheet img{width:100%;height:auto;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(1px 2px 1px rgba(33,30,27,.3))}
+.tr4c-k{font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:var(--tr-label,.08em);text-transform:uppercase;color:var(--muted)}
+.tr4c-name{font-family:var(--f-cond);font-weight:900;font-size:var(--fs-h3);line-height:var(--lh-head);text-transform:uppercase;color:var(--ice,inherit)}
+.tr4c-chip{align-self:flex-start;margin-top:auto;padding:4px 10px;border:2px dashed var(--trace);font-family:var(--font-mono);font-size:var(--fs-label);text-transform:uppercase;letter-spacing:var(--tr-label,.08em);line-height:1.2;color:var(--muted)}
+html[dir="rtl"] :is(.tr4c-name,.tr4c-k,.tr4win-h){font-family:var(--font-ar-display);text-transform:none;letter-spacing:0}
+html[dir="rtl"] .tr4c-k{font-family:var(--font-ar-body)}
+@media (prefers-reduced-motion:reduce){.tr4c{transition:none}}
 @media (max-width:719px){
   .portals-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s-3)}
   .portal{scroll-snap-align:start;min-height:140px}
   .portal-hq{grid-template-columns:minmax(0,1fr) 120px;gap:var(--s-3)}
   .portal-map{max-height:130px;padding:var(--s-1)}
   .portal-hq>.kseal{display:none}
+  .tr4win-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s-3)}
+  .tr4c{scroll-snap-align:start}
+  .tr4c-pic{aspect-ratio:2/1}
 }
 
 /* ============================================================

@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SECTIONS, PRODUCTS, WHATSAPP_FALLBACK } from './shop-data.mjs';
+import { copyFileSync } from 'node:fs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'shop');
 const BASE = 'https://tr4velerz.studio/';
@@ -49,6 +50,7 @@ const T = {
     pSayTeaser: 'Pas encore en vente. Laisse-moi ton numéro sur WhatsApp et je te préviens le jour où il arrive.',
     waitItem: (s) => `Bonjour Tr4velerz ! Prévenez-moi quand « ${s} » est en vente.`,
     inSection: 'Rayon',
+    fromK: 'Depuis la carte', fromSay: (c, s) => `Kūro t’a amené depuis la carte : bienvenue à ${c}. ${s} t’attend juste ici.`, fromGo: (s) => `Entrer dans ${s}`,
     langName: 'Français', skip: 'Aller au contenu', da: 'DA',
   },
   en: {
@@ -80,6 +82,7 @@ const T = {
     pSayTeaser: 'Not on sale yet. Leave me your number on WhatsApp and I’ll tell you the day it arrives.',
     waitItem: (s) => `Hi Tr4velerz! Let me know when “${s}” goes on sale.`,
     inSection: 'Aisle',
+    fromK: 'From the map', fromSay: (c, s) => `Kūro brought you over from the map: welcome to ${c}. ${s} is right this way.`, fromGo: (s) => `Enter ${s}`,
     langName: 'English', skip: 'Skip to content', da: 'DA',
   },
   ar: {
@@ -111,6 +114,7 @@ const T = {
     pSayTeaser: 'ليس للبيع بعد. اترك لي رقمك على واتساب وسأخبرك يوم وصوله.',
     waitItem: (s) => `مرحبًا Tr4velerz! أعلموني عندما يصبح «${s}» متاحًا للبيع.`,
     inSection: 'القسم',
+    fromK: 'من الخريطة', fromSay: (c, s) => `كورو أحضرك من الخريطة: مرحبًا بك في ${c}. ${s} ينتظرك هنا.`, fromGo: (s) => `ادخل ${s}`,
     langName: 'العربية', skip: 'انتقل إلى المحتوى', da: 'دج',
   },
 };
@@ -260,6 +264,23 @@ function slots(l, n) {
   return Array.from({ length: n }, () => `<div class="slot" aria-hidden="true"><span class="slot__lock"></span><span class="g-label">${T[l].slot}</span></div>`).join('\n');
 }
 
+/* Visitors from La Carte (www.numedialab.dev/carte/) land on / with ?from=numidea&city=<slug>[&lang=en|ar]
+   (asked by the map thread, 2026-11-29). store.js shows this strip for the city's section, with the map's
+   city sticker when there is one, and moves to the asked language's hub. */
+const slug = (s) => s.city.fr.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function fromStrip(l) {
+  const t = T[l];
+  const cities = Object.fromEntries(SECTIONS.map((s) => {
+    const c = slug(s);
+    const img = existsSync(join(ROOT, `assets/kuro/city-${c}.webp`)) ? `/assets/kuro/city-${c}.webp` : `/assets/kuro/${s.kuro}.webp`;
+    return [c, { say: t.fromSay(s.city[l], s.name[l]), go: t.fromGo(s.name[l]), href: url(l, s.id + '/'), img, door: s.id }];
+  }));
+  return `<div class="from" data-from="${esc(JSON.stringify(cities))}" data-langs="${esc(JSON.stringify(Object.fromEntries(LANGS.map((x) => [x, url(x)]))))}" data-lang="${l}" hidden>
+  <img class="from__cat" alt="" width="120" height="120">
+  <div class="from__box"><p class="g-label">${esc(t.fromK)}</p><p class="from__txt"></p><a class="g-btn g-btn--hot" href="#"></a></div>
+</div>`;
+}
+
 function hub(l) {
   const t = T[l];
   const doors = SECTIONS.map((s) => {
@@ -283,6 +304,7 @@ function hub(l) {
   <section class="hero">
     <p class="g-label hero__k">${esc(t.heroK)}</p>
     <h1 class="hero__h">${esc(t.heroH)}</h1>
+    ${fromStrip(l)}
     ${say(l, 'love', t.heroSay, 'say--hero')}
   </section>
   <section class="band" aria-labelledby="h-doors">
@@ -388,6 +410,89 @@ function sitemap() {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows}\n${buds}\n</urlset>\n`;
 }
 
+
+/* ---- Numidea's shop window (owner pick, survey round 2, 2026-11-29: peek a) ----
+   Three cards under the home portals of www.numedialab.dev, built from this catalogue: the showcase products
+   first, then the next sections still in the works. Writes the French markup into index.html between the
+   tr4-window markers, the three dictionaries' tr4win.* keys into assets/i18n/{fr,en,ar}.js between theirs, and
+   copies the pictures it needs to assets/tr4/ (Numidea's CSP serves images from its own origin only).
+   en/ and ar/ are then baked by build-lang.mjs as usual. The links stay the French store paths, like the portals. */
+const SITE = join(ROOT, '..');
+const W = {
+  fr: { h: 'En vitrine sur Tr4velerz', soon: 'Bientôt', preview: 'Aperçu', go: 'Voir', tab: ' (nouvel onglet)' },
+  en: { h: 'In the Tr4velerz window', soon: 'Soon', preview: 'Preview', go: 'See', tab: ' (opens in a new tab)' },
+  ar: { h: 'في واجهة Tr4velerz', soon: 'قريبًا', preview: 'معاينة', go: 'شاهد', tab: ' (يفتح في تبويب جديد)' },
+};
+function windowItems() {
+  const prods = shown().slice(0, 3).map((p) => ({ kind: 'p', p, s: SECTIONS.find((x) => x.id === p.section) }));
+  const used = new Set(prods.map((x) => x.s.id));
+  const secs = SECTIONS.filter((s) => !used.has(s.id) && !isOpen(s)).slice(0, 3 - prods.length).map((s) => ({ kind: 's', s }));
+  return prods.concat(secs);
+}
+const pics = new Set();
+const tpic = (file) => { pics.add(file); return 'assets/tr4/' + file.split('/').pop(); };
+function windowHtml() {
+  const t = W.fr;
+  const items = windowItems().map((it, i) => {
+    const k = `tr4win.${i + 1}`;
+    const href = BASE + (it.kind === 'p' ? pageOf(it.p, 'fr') : it.s.id + '/') + '?from=numidea';
+    let pic;
+    if (it.kind === 'p' && it.p.img) pic = `<img src="${tpic(it.p.img)}" alt="" loading="lazy" width="560" height="559">`;
+    else if (it.kind === 'p' && it.p.mock === 'sheet') pic = `<span class="tr4c-sheet">${it.p.moods.slice(0, 6).map((m) => `<img src="${tpic('assets/kuro/' + m + '.webp')}" alt="" loading="lazy" width="240" height="190">`).join('')}</span>`;
+    else pic = `<img class="tr4c-cat" src="${tpic('assets/kuro/' + (it.kind === 'p' ? it.p.kuro || 'judge' : it.s.kuro) + '.webp')}" alt="" loading="lazy" width="240" height="190">`;
+    const chip = it.kind === 'p' && it.p.ready && it.p.price != null ? `${k}.price` : `${k}.chip`;
+    return `      <li class="tr4c"><a class="tr4c-a" href="${href}" target="_blank" rel="noopener">
+        <span class="tr4c-pic" aria-hidden="true">${pic}</span>
+        <span class="tr4c-k" data-i18n="${k}.k">${esc(windowKeys('fr')[`${k}.k`])}</span>
+        <span class="tr4c-name" data-i18n="${k}.name">${windowKeys('fr')[`${k}.name`]}</span>
+        <span class="tr4c-chip" data-i18n="${chip}">${esc(windowKeys('fr')[chip])}</span>
+      </a></li>`;
+  }).join('\n');
+  return `<!-- tr4-window:start (generated by scripts/build-shop.mjs from scripts/shop-data.mjs: edit there) -->
+    <section class="tr4win" aria-labelledby="tr4win-h">
+      <h2 class="tr4win-h" id="tr4win-h" data-i18n="tr4win.h">${esc(t.h)}</h2>
+      <ul class="tr4win-row">
+${items}
+      </ul>
+    </section>
+    <!-- tr4-window:end -->`;
+}
+function windowKeys(l) {
+  const w = W[l];
+  const o = { 'tr4win.h': w.h };
+  windowItems().forEach((it, i) => {
+    const k = `tr4win.${i + 1}`;
+    if (it.kind === 'p') {
+      const p = it.p;
+      o[`${k}.k`] = `${it.s.name[l]}${!p.img && p.mock ? ' · ' + w.preview : ''}`;
+      o[`${k}.name`] = esc(p.name[l]) + `<span class="sr-only">${w.tab}</span>`;
+      if (p.ready && p.price != null) o[`${k}.price`] = fmt(p.price, l);
+      else o[`${k}.chip`] = p.ready ? T[l].priceSoon : w.soon;
+    } else {
+      o[`${k}.k`] = `${it.s.city[l]} · ${it.s.sub[l]}`;
+      o[`${k}.name`] = esc(it.s.name[l]) + `<span class="sr-only">${w.tab}</span>`;
+      o[`${k}.chip`] = w.soon;
+    }
+  });
+  return o;
+}
+const site = new Map();
+{
+  const between = (text, a, b, body, file) => {
+    const i = text.indexOf(a), j = text.indexOf(b);
+    if (i < 0 || j < i) throw new Error(`${file}: markers ${a} … ${b} not found`);
+    return text.slice(0, i) + body + text.slice(j + b.length);
+  };
+  const idx = readFileSync(join(SITE, 'index.html'), 'utf8');
+  site.set('index.html', between(idx, '<!-- tr4-window:start', '<!-- tr4-window:end -->', windowHtml(), 'index.html'));
+  for (const l of LANGS) {
+    const f = `assets/i18n/${l}.js`;
+    const keys = Object.entries(windowKeys(l)).map(([k, v]) => `  '${k}': ${JSON.stringify(v)},`).join('\n');
+    site.set(f, between(readFileSync(join(SITE, f), 'utf8'), '  /* tr4-window:start', '/* tr4-window:end */',
+      `  /* tr4-window:start (generated by scripts/build-shop.mjs: edit scripts/shop-data.mjs) */\n${keys}\n  /* tr4-window:end */`, f));
+  }
+}
+
 const out = new Map();
 for (const l of LANGS) {
   out.set(PRE[l] + 'index.html', hub(l));
@@ -407,6 +512,16 @@ for (const [rel, body] of out) {
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, body);
   }
+}
+for (const [rel, body] of site) {
+  const file = join(SITE, rel);
+  if (readFileSync(file, 'utf8') === body) continue;
+  if (CHECK) { console.error(`stale: ${rel} (the Tr4velerz shop window)`); bad++; } else writeFileSync(file, body);
+}
+for (const f of pics) {
+  const src = join(ROOT, f), dst = join(SITE, 'assets/tr4', f.split('/').pop());
+  if (existsSync(dst) && readFileSync(dst).equals(readFileSync(src))) continue;
+  if (CHECK) { console.error(`stale: assets/tr4/${f.split('/').pop()}`); bad++; } else { mkdirSync(dirname(dst), { recursive: true }); copyFileSync(src, dst); }
 }
 if (CHECK && bad) { console.error(`${bad} store file(s) out of date: run node scripts/build-shop.mjs`); process.exit(1); }
 console.log(CHECK ? `store: ${out.size} files up to date` : `store: wrote ${out.size} files`);

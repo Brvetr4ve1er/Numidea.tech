@@ -54,6 +54,24 @@
   if (q) { var parts = q.split(':'); add(parts[0], parts[1]); }
   count();
 
+  /* arriving from La Carte: ?from=numidea&city=<slug>[&lang=en|ar] on the hub */
+  var fr = document.querySelector('[data-from]'), sp = new URLSearchParams(location.search);
+  if (fr && sp.get('from') === 'numidea' && sp.get('city')) {
+    try {
+      var langs = JSON.parse(fr.getAttribute('data-langs')), want = sp.get('lang');
+      if (want && langs[want] && want !== fr.getAttribute('data-lang')) { sp.delete('lang'); location.replace(langs[want] + '?' + sp.toString()); return; }
+      var c = JSON.parse(fr.getAttribute('data-from'))[sp.get('city')];
+      if (c) {
+        fr.querySelector('.from__cat').src = c.img;
+        fr.querySelector('.from__txt').textContent = c.say;
+        var go = fr.querySelector('.from__box a'); go.href = c.href; go.textContent = c.go;
+        fr.hidden = false;
+        var door = document.querySelector('.door--' + c.door);
+        if (door) { door.classList.add('is-from'); door.parentNode.insertBefore(door, door.parentNode.firstChild); }
+      }
+    } catch (e) {}
+  }
+
   /* the bag page */
   var sac = document.querySelector('[data-sac]');
   if (!sac) return;
