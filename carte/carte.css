@@ -172,6 +172,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 /* ---------- the seals over the drawing ---------- */
 .ct-cities{list-style:none;margin:0;padding:0;position:absolute;inset:0;pointer-events:none}
 .ct-city{position:absolute;left:var(--x);top:var(--y);width:0;height:0;pointer-events:none}
+.ct-city[data-n]::after{content:attr(data-n);position:absolute;left:14px;top:-36px;z-index:2;min-width:22px;height:22px;padding:0 5px;display:grid;place-items:center;border-radius:11px;background:var(--ink);color:var(--paper);box-shadow:0 0 0 2px var(--paper);font:700 var(--fs-micro)/1 var(--f-mono);pointer-events:none}
 .ct-pin{pointer-events:auto;position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:block;width:56px;height:56px;padding:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit;text-align:start}
 .ct-seal{display:inline-grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--red);color:var(--paper);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink),calc(4px * var(--dx)) 5px 0 5px var(--ink);
   font:900 var(--fs-h4)/1 var(--f-seal);transform:rotate(-6deg);user-select:none}
@@ -235,8 +236,10 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 .ct-lg--paw{width:28px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg fill='%23211E1B'%3E%3Cellipse cx='15' cy='20' rx='7' ry='6'/%3E%3Cellipse cx='6' cy='12' rx='3' ry='3.8'/%3E%3Cellipse cx='12' cy='7' rx='3' ry='3.8'/%3E%3Cellipse cx='19' cy='7' rx='3' ry='3.8'/%3E%3Cellipse cx='25' cy='12' rx='3' ry='3.8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .ct-dos__links{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .ct-dos__links:empty{display:none}
-.ct-dos__links a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;border:2px solid var(--ink);margin-top:-2px;font:700 var(--fs-small)/1.2 var(--f-body);text-decoration:none;color:var(--ink)}
-.ct-dos__links a::after{content:"→";font-family:var(--f-mono)}
+.ct-dos__links a{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 12px;border:2px solid var(--ink);margin-top:-2px;font:700 var(--fs-small)/1.2 var(--f-body);text-decoration:none;color:var(--ink)}
+.ct-dos__links a::after{content:"→";font-family:var(--f-mono);margin-inline-start:auto}
+.ct-dos__links .ct-k{flex:none;min-width:6.5em;font:500 var(--fs-micro)/1.2 var(--f-mono);color:#6B5A4C}
+@media (hover:hover){.ct-dos__links a:hover .ct-k{color:var(--paper-2)}}
 :lang(ar) .ct-dos__links a::after{content:"←"}
 @media (hover:hover){.ct-dos__links a:hover{background:var(--ink);color:var(--paper)}}
 .ct-go{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 18px 8px 8px;background:var(--red);color:var(--paper);border:2px solid var(--ink);box-shadow:calc(5px * var(--dx)) 5px 0 var(--ink);
@@ -257,13 +260,15 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 :lang(ar) .ct-carnet__h{text-transform:none}
 .ct-carnet__s{margin:0;color:var(--dim)}
 .ct-log{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0;border-top:2px solid var(--ink-2)}
-.ct-log li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 16px;align-items:center;padding:16px 0;border-bottom:2px solid var(--ink-2)}
+.ct-log>li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 16px;align-items:center;padding:16px 0;border-bottom:2px solid var(--ink-2)}
 .ct-log .ct-seal{grid-row:span 2;width:44px;height:44px;font-size:var(--fs-lead);box-shadow:0 0 0 2px var(--paper)}
-.ct-log li[data-city="hq"] .ct-seal{background:var(--ink-2)}
+.ct-log>li[data-city="hq"] .ct-seal{background:var(--ink-2)}
 .ct-log__t b{font:900 var(--fs-h4)/1.1 var(--f-cond);text-transform:uppercase;margin-inline-end:10px}
 :lang(ar) .ct-log__t b{text-transform:none}
-.ct-log__l{font-size:var(--fs-small);color:var(--paper-2)}
-.ct-log__l a{color:var(--paper);text-underline-offset:3px;display:inline-block;min-height:24px}
+.ct-log__n{font:500 var(--fs-micro)/1 var(--f-mono);color:var(--dim)}
+.ct-log__l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--fs-small);color:var(--paper-2)}
+.ct-log__l a{color:var(--paper);text-underline-offset:3px;display:inline-flex;gap:6px;align-items:baseline;min-height:24px}
+.ct-log__l .ct-k{font:500 var(--fs-micro)/1 var(--f-mono);color:var(--dim)}
 .ct-note{margin:16px 0 0;font:500 var(--fs-micro)/1.4 var(--f-mono);color:var(--dim)}
 .ct-note::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:10px;background:var(--red)}
 
@@ -286,6 +291,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
   .ct-city[data-side="e"] .ct-plate{left:44px}
   .ct-city[data-side="w"] .ct-plate{right:44px}
   .ct-paw{left:-34px;top:-6px;width:20px;height:20px}
+  .ct-city[data-n]::after{left:8px;top:-28px;min-width:18px;height:18px;padding:0 4px}
 }
 /* the smallest phones: the east plates wrap instead of running off the sheet */
 @media (max-width:359px){

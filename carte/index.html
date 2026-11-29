@@ -13,11 +13,11 @@
 <meta name="description" content="La carte du monde Numidea : le studio à Bordj Bou Arréridj, et trois boutiques au bout des routes, le Vestiaire à Oran, la Logithèque à Ghardaïa, l’Arcade à Tamanrasset.">
 <link rel="canonical" href="https://www.numedialab.dev/carte/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../hub/fonts/fonts.css?v=202611282044">
-<link rel="stylesheet" href="../hub/fonts/hud.css?v=202611282044">
-<link rel="stylesheet" href="carte.css?v=202611282044">
-<script src="../assets/carry.js?v=202611282044" defer></script>
-<script src="carte.js?v=202611282044" defer></script>
+<link rel="stylesheet" href="../hub/fonts/fonts.css?v=202611290657">
+<link rel="stylesheet" href="../hub/fonts/hud.css?v=202611290657">
+<link rel="stylesheet" href="carte.css?v=202611290657">
+<script src="../assets/carry.js?v=202611290657" defer></script>
+<script src="carte.js?v=202611290657" defer></script>
 </head>
 <body>
 <!-- /carte/: La Carte, the world map (thread « Map the Numidea world and its store
@@ -149,26 +149,26 @@
 <!-- MAP:end -->
         <!-- the seals: buttons over the drawing, at the cities' real coordinates (percent of the 1000 x 1100 box) -->
         <ul class="ct-cities">
-          <li class="ct-city" data-city="hq" data-side="e" style="--x:63.24%;--y:19.93%">
+          <li class="ct-city" data-city="hq" data-n="10" data-side="e" style="--x:63.24%;--y:19.93%">
             <button type="button" class="ct-pin" aria-controls="ct-dossier" aria-pressed="false">
               <span class="ct-seal" aria-hidden="true">旅</span>
               <span class="ct-plate"><span class="ct-plate__c" data-t="hqCity">Bordj Bou Arréridj</span><span class="ct-plate__n" data-t="hqName">Le QG</span><span class="ct-chip is-here" data-t="here">Vous êtes ici</span></span>
             </button>
             <span class="ct-paw" aria-hidden="true"></span>
           </li>
-          <li class="ct-city" data-city="oran" data-side="w" style="--x:40.22%;--y:21.55%">
+          <li class="ct-city" data-city="oran" data-n="2" data-side="w" style="--x:40.22%;--y:21.55%">
             <button type="button" class="ct-pin" aria-controls="ct-dossier" aria-pressed="false">
               <span class="ct-seal" aria-hidden="true">品</span>
               <span class="ct-plate"><span class="ct-plate__c" data-t="oranCity">Oran</span><span class="ct-plate__n" data-t="oranName">Le Vestiaire</span><span class="ct-chip" data-t="soon">Bientôt</span></span>
             </button>
           </li>
-          <li class="ct-city" data-city="ghardaia" data-side="e" style="--x:58.59%;--y:35.64%">
+          <li class="ct-city" data-city="ghardaia" data-n="12" data-side="e" style="--x:58.59%;--y:35.64%">
             <button type="button" class="ct-pin" aria-controls="ct-dossier" aria-pressed="false">
               <span class="ct-seal" aria-hidden="true">技</span>
               <span class="ct-plate"><span class="ct-plate__c" data-t="ghardaiaCity">Ghardaïa</span><span class="ct-plate__n" data-t="ghardaiaName">La Logithèque</span><span class="ct-chip" data-t="soon">Bientôt</span></span>
             </button>
           </li>
-          <li class="ct-city" data-city="tamanrasset" data-side="e" style="--x:66.48%;--y:78.21%">
+          <li class="ct-city" data-city="tamanrasset" data-n="5" data-side="e" style="--x:66.48%;--y:78.21%">
             <button type="button" class="ct-pin" aria-controls="ct-dossier" aria-pressed="false">
               <span class="ct-seal" aria-hidden="true">遊</span>
               <span class="ct-plate"><span class="ct-plate__c" data-t="tamanrassetCity">Tamanrasset</span><span class="ct-plate__n" data-t="tamanrassetName">L’Arcade</span><span class="ct-chip" data-t="soon">Bientôt</span></span>
@@ -210,14 +210,49 @@
 
   <!-- the same four places without the map: what a screen reader or a hurried phone uses -->
   <section class="ct-carnet" aria-labelledby="ct-carnet-h">
-    <h2 class="ct-carnet__h" id="ct-carnet-h" data-t="carnetH">Carnet de route</h2>
-    <p class="ct-carnet__s" data-t="carnetS">Les mêmes lieux, sans la carte.</p>
-    <ol class="ct-log">
-      <li data-city="hq"><span class="ct-seal" aria-hidden="true">旅</span><span class="ct-log__t"><b data-t="hqName">Le QG</b> <span class="ct-lab" data-t="hqCity">Bordj Bou Arréridj</span></span><span class="ct-log__l"><a href="../tarifs/" data-t="lTarifs">Les tarifs</a> · <a href="../comptoir/" data-t="lComptoir">Le comptoir</a> · <a href="../hub/" data-t="lAtelier">L’atelier</a> · <a href="../#contact" data-t="lContact">Écrire au studio</a></span></li>
-      <li data-city="oran"><span class="ct-seal" aria-hidden="true">品</span><span class="ct-log__t"><b data-t="oranName">Le Vestiaire</b> <span class="ct-lab" data-t="oranCity">Oran</span></span><span class="ct-log__l"><a href="https://tr4velerz.studio/?from=numidea&amp;city=oran" target="_blank" rel="noopener"><span data-t="oranWhat">Vêtements, mangas, stickers</span><span class="sr-only" data-t="newTab"> (nouvel onglet)</span></a></span></li>
-      <li data-city="ghardaia"><span class="ct-seal" aria-hidden="true">技</span><span class="ct-log__t"><b data-t="ghardaiaName">La Logithèque</b> <span class="ct-lab" data-t="ghardaiaCity">Ghardaïa</span></span><span class="ct-log__l"><a href="https://tr4velerz.studio/?from=numidea&amp;city=ghardaia" target="_blank" rel="noopener"><span data-t="ghardaiaWhat">Applications</span><span class="sr-only" data-t="newTab"> (nouvel onglet)</span></a></span></li>
-      <li data-city="tamanrasset"><span class="ct-seal" aria-hidden="true">遊</span><span class="ct-log__t"><b data-t="tamanrassetName">L’Arcade</b> <span class="ct-lab" data-t="tamanrassetCity">Tamanrasset</span></span><span class="ct-log__l"><a href="https://tr4velerz.studio/?from=numidea&amp;city=tamanrasset" target="_blank" rel="noopener"><span data-t="tamanrassetWhat">Jeux</span><span class="sr-only" data-t="newTab"> (nouvel onglet)</span></a></span></li>
-    </ol>
+    <h2 class="ct-carnet__h" id="ct-carnet-h" data-t="carnetH">L’inventaire du monde</h2>
+    <p class="ct-carnet__s" data-t="carnetS">Tout ce que Numidea a publié, rangé par ville.</p>
+    <!-- LOG:start (scripts/build-carte.mjs, from carte/registry.json) -->
+<ol class="ct-log">
+<li data-city="hq"><span class="ct-seal" aria-hidden="true">旅</span><span class="ct-log__t"><b data-t="hqName">Le QG</b> <span class="ct-lab" data-t="hqCity">Bordj Bou Arréridj</span> <span class="ct-log__n">10 <span data-t="places">lieux</span></span></span><ul class="ct-log__l">
+<li><a href="../"><span class="ct-k" data-en="Page" data-ar="صفحة">Page</span> <span data-en="The studio’s home" data-ar="واجهة الاستوديو">L’accueil du studio</span></a></li>
+<li><a href="../tarifs/"><span class="ct-k" data-en="Page" data-ar="صفحة">Page</span> <span data-en="Prices" data-ar="الأسعار">Les tarifs</span></a></li>
+<li><a href="../comptoir/"><span class="ct-k" data-en="Page" data-ar="صفحة">Page</span> <span data-en="The counter" data-ar="المنضدة">Le comptoir</span></a></li>
+<li><a href="../hub/"><span class="ct-k" data-en="Page" data-ar="صفحة">Page</span> <span data-en="The workshop" data-ar="الورشة">L’atelier</span></a></li>
+<li><a href="../scene/"><span class="ct-k" data-en="Page" data-ar="صفحة">Page</span> <span data-en="Our work, project by project" data-ar="أعمالنا، مشروعًا بمشروع">Les réalisations, projet par projet</span></a></li>
+<li><a href="../hub/fabrique.html"><span class="ct-k" data-en="Page" data-ar="صفحة">Page</span> <span data-en="The method: identity, design, motion" data-ar="المنهج: هوية، تصميم، حركة">La méthode : identité, design, motion</span></a></li>
+<li><a href="../hub/brand/almaflow/"><span class="ct-k" data-en="Case study" data-ar="دراسة حالة">Étude de cas</span> <span data-en="AlmaFlowClim, the brand book" data-ar="AlmaFlowClim، كتاب العلامة">AlmaFlowClim, le brand book</span></a></li>
+<li><a href="../hub/brand/alliance/"><span class="ct-k" data-en="Case study" data-ar="دراسة حالة">Étude de cas</span> <span data-en="Alliance Travel, the brand book" data-ar="Alliance Travel، كتاب العلامة">Alliance Travel, le livre de marque</span></a></li>
+<li><a href="../hub/brand/numidea/"><span class="ct-k" data-en="Case study" data-ar="دراسة حالة">Étude de cas</span> <span data-en="The Numidea identity, in 19 plates" data-ar="هوية نوميديا في 19 لوحة">L’identité Numidea, en 19 planches</span></a></li>
+<li><a href="../#contact"><span class="ct-k" data-en="Page" data-ar="صفحة">Page</span> <span data-en="Write to the studio" data-ar="راسل الاستوديو">Écrire au studio</span></a></li>
+</ul></li>
+<li data-city="oran"><span class="ct-seal" aria-hidden="true">品</span><span class="ct-log__t"><b data-t="oranName">Le Vestiaire</b> <span class="ct-lab" data-t="oranCity">Oran</span> <span class="ct-log__n">2 <span data-t="places">lieux</span></span></span><ul class="ct-log__l">
+<li><a href="../hub/brand/traveler/"><span class="ct-k" data-en="Case study" data-ar="دراسة حالة">Étude de cas</span> <span data-en="tr4veler.exe, the brand codex" data-ar="tr4veler.exe، دستور العلامة">tr4veler.exe, le codex de la marque</span></a></li>
+<li><a href="https://tr4velerz.studio/?from=numidea&amp;city=oran" target="_blank" rel="noopener"><span class="ct-k" data-t="kStore">Boutique</span> <span data-t="oranWhat">Vêtements, mangas, stickers</span><span class="sr-only" data-t="newTab"> (nouvel onglet)</span></a></li>
+</ul></li>
+<li data-city="ghardaia"><span class="ct-seal" aria-hidden="true">技</span><span class="ct-log__t"><b data-t="ghardaiaName">La Logithèque</b> <span class="ct-lab" data-t="ghardaiaCity">Ghardaïa</span> <span class="ct-log__n">12 <span data-t="places">lieux</span></span></span><ul class="ct-log__l">
+<li><a href="../workspacehq/"><span class="ct-k" data-en="App" data-ar="تطبيق">Application</span> <span data-en="WorkspaceHQ" data-ar="WorkspaceHQ">WorkspaceHQ</span></a></li>
+<li><a href="../hub/lanterne/outils.html"><span class="ct-k" data-en="Tool" data-ar="أداة">Outil</span> <span data-en="The Lanterne’s toolbox" data-ar="صندوق أدوات الفانوس">La boîte à outils de la Lanterne</span></a></li>
+<li><a href="../hub/lanterne/"><span class="ct-k" data-en="Page" data-ar="صفحة">Page</span> <span data-en="The Lanterne bookshop" data-ar="مكتبة الفانوس">La Librairie Lanterne</span></a></li>
+<li><a href="../hub/lanterne/cours-du-soir.html"><span class="ct-k" data-en="Book" data-ar="كتاب">Livre</span> <span data-en="The night class" data-ar="درس المساء">Le cours du soir</span></a></li>
+<li><a href="../hub/lanterne/marque.html"><span class="ct-k" data-en="Book" data-ar="كتاب">Livre</span> <span data-en="The logo comes later" data-ar="الشعار يأتي لاحقًا">Le logo vient après</span></a></li>
+<li><a href="../hub/lanterne/web3.html"><span class="ct-k" data-en="Book" data-ar="كتاب">Livre</span> <span data-en="Web3, without the smoke" data-ar="الويب 3 بلا دخان">Le web3, sans fumée</span></a></li>
+<li><a href="../hub/lanterne/web3-modules.html"><span class="ct-k" data-en="Book" data-ar="كتاب">Livre</span> <span data-en="Web3, the nine modules" data-ar="الويب 3، الوحدات التسع">Le web3, les neuf modules</span></a></li>
+<li><a href="../hub/lanterne/argent.html"><span class="ct-k" data-en="Book" data-ar="كتاب">Livre</span> <span data-en="Earning a living from afar" data-ar="كسب العيش عن بُعد">Gagner sa vie de loin</span></a></li>
+<li><a href="../hub/lanterne/banque.html"><span class="ct-k" data-en="Book" data-ar="كتاب">Livre</span> <span data-en="My bank, no traps" data-ar="بنكي بلا فخاخ">Ma banque, sans piège</span></a></li>
+<li><a href="../hub/lanterne/route.html"><span class="ct-k" data-en="Book" data-ar="كتاب">Livre</span> <span data-en="The road notebook" data-ar="دفتر الطريق">Le carnet de route</span></a></li>
+<li><a href="../hub/lanterne/jeu.html"><span class="ct-k" data-en="Book" data-ar="كتاب">Livre</span> <span data-en="The fair game" data-ar="اللعبة العادلة">Le jeu juste</span></a></li>
+<li><a href="https://tr4velerz.studio/?from=numidea&amp;city=ghardaia" target="_blank" rel="noopener"><span class="ct-k" data-t="kStore">Boutique</span> <span data-t="ghardaiaWhat">Applications</span><span class="sr-only" data-t="newTab"> (nouvel onglet)</span></a></li>
+</ul></li>
+<li data-city="tamanrasset"><span class="ct-seal" aria-hidden="true">遊</span><span class="ct-log__t"><b data-t="tamanrassetName">L’Arcade</b> <span class="ct-lab" data-t="tamanrassetCity">Tamanrasset</span> <span class="ct-log__n">5 <span data-t="places">lieux</span></span></span><ul class="ct-log__l">
+<li><a href="../hub/lanterne/enquetes.html"><span class="ct-k" data-en="Game" data-ar="لعبة">Jeu</span> <span data-en="The night investigations" data-ar="تحقيقات الليل">Les enquêtes de nuit</span></a></li>
+<li><a href="../hub/lanterne/kuro.html"><span class="ct-k" data-en="Story" data-ar="قصة">Histoire</span> <span data-en="The last departure, with Kūro" data-ar="الرحلة الأخيرة، مع كورو">Le dernier départ, avec Kūro</span></a></li>
+<li><a href="../hub/monde.html"><span class="ct-k" data-en="Story" data-ar="قصة">Histoire</span> <span data-en="Yasser and Kūro’s world" data-ar="عالم ياسر وكورو">Le monde de Yasser et Kūro</span></a></li>
+<li><a href="../hub/bible/"><span class="ct-k" data-en="Story" data-ar="قصة">Histoire</span> <span data-en="The character bible" data-ar="دليل الشخصيات">La bible des personnages</span></a></li>
+<li><a href="https://tr4velerz.studio/?from=numidea&amp;city=tamanrasset" target="_blank" rel="noopener"><span class="ct-k" data-t="kStore">Boutique</span> <span data-t="tamanrassetWhat">Jeux</span><span class="sr-only" data-t="newTab"> (nouvel onglet)</span></a></li>
+</ul></li>
+</ol>
+<!-- LOG:end -->
     <p class="ct-note" data-t="note">Carte dessinée à la main : les villes sont à leur vraie place, les frontières à main levée.</p>
   </section>
 </main>

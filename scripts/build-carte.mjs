@@ -23,7 +23,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT } from './site.mjs';
+import { ROOT, PAGES } from './site.mjs';
 
 const W = 1000, H = 1100;
 export const X = (lon) => +(60 + (lon + 8.67) * 42.62).toFixed(1);
@@ -235,9 +235,48 @@ export function withMap(html) {
 }
 export const pct = (k) => ({ x: +(C[k][0] / W * 100).toFixed(2), y: +(C[k][1] / H * 100).toFixed(2) });
 
+/* ---------- the inventory (owner, 2026-11-29: « the map contains a summary of everything ») ----------
+   carte/registry.json pins every published page to a city. Written here into the road log (the carnet, which is
+   also what carte.js copies into a city's dossier) and into each seal's count (data-n). Every page in PAGES
+   (French entry; en/ and ar/ are its translations) needs a pin or a reason in `skip`, and every pin a page. */
+const REG = JSON.parse(readFileSync(join(ROOT, 'carte/registry.json'), 'utf8'));
+const ORDER = ['hq', 'oran', 'ghardaia', 'tamanrasset'];
+const SEAL = { hq: '旅', oran: '品', ghardaia: '技', tamanrasset: '遊' };
+// the French the page is baked in (carte.js swaps en/ar in from its own table under the same keys)
+const FR = { hqName: 'Le QG', hqCity: 'Bordj Bou Arréridj', oranName: 'Le Vestiaire', oranCity: 'Oran', oranWhat: 'Vêtements, mangas, stickers',
+  ghardaiaName: 'La Logithèque', ghardaiaCity: 'Ghardaïa', ghardaiaWhat: 'Applications', tamanrassetName: 'L’Arcade', tamanrassetCity: 'Tamanrasset', tamanrassetWhat: 'Jeux' };
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const tr = (o, cls) => `<span${cls ? ` class="${cls}"` : ''} data-en="${esc(o.en)}" data-ar="${esc(o.ar)}">${esc(o.fr)}</span>`;
+export function audit() {
+  const bad = [], pinned = new Set(REG.pins.map((p) => p.page));
+  for (const p of REG.pins) {
+    if (!ORDER.includes(p.city)) bad.push(`${p.page}: no city ${p.city}`);
+    if (!REG.kinds[p.kind]) bad.push(`${p.page}: no kind ${p.kind}`);
+    if (!p.page.startsWith('#') && !PAGES.includes(p.page)) bad.push(`${p.page}: pinned, but not a page (PAGES in scripts/site.mjs)`);
+    for (const l of ['fr', 'en', 'ar']) if (!p.t || !p.t[l]) bad.push(`${p.page}: no ${l} title`);
+  }
+  for (const pg of PAGES) if (!/^(en|ar)\//.test(pg) && !pinned.has(pg) && !REG.skip[pg]) bad.push(`${pg}: published without a pin (add it to carte/registry.json at its city)`);
+  return bad;
+}
+export const count = (c) => REG.pins.filter((p) => p.city === c).length + (c === 'hq' ? 0 : 1);
+const log = '<ol class="ct-log">\n' + ORDER.map((c) => {
+  const items = REG.pins.filter((p) => p.city === c).map((p) => `<li><a href="${esc(p.href)}">${tr(REG.kinds[p.kind], 'ct-k')} ${tr(p.t)}</a></li>`);
+  if (c !== 'hq') items.push(`<li><a href="https://tr4velerz.studio/?from=numidea&amp;city=${c}" target="_blank" rel="noopener"><span class="ct-k" data-t="kStore">Boutique</span> <span data-t="${c}What">${FR[c + 'What']}</span><span class="sr-only" data-t="newTab"> (nouvel onglet)</span></a></li>`);
+  return `<li data-city="${c}"><span class="ct-seal" aria-hidden="true">${SEAL[c]}</span><span class="ct-log__t"><b data-t="${c}Name">${FR[c + 'Name']}</b> <span class="ct-lab" data-t="${c}City">${FR[c + 'City']}</span> <span class="ct-log__n">${count(c)} <span data-t="places">lieux</span></span></span><ul class="ct-log__l">\n${items.join('\n')}\n</ul></li>`;
+}).join('\n') + '\n</ol>';
+const LSTART = '<!-- LOG:start (scripts/build-carte.mjs, from carte/registry.json) -->', LEND = '<!-- LOG:end -->';
+export function withLog(html) {
+  const a = html.indexOf(LSTART), b = html.indexOf(LEND);
+  if (a < 0 || b < a) throw new Error('carte/index.html: the LOG markers are missing');
+  html = html.slice(0, a + LSTART.length) + '\n' + log + '\n' + html.slice(b);
+  return html.replace(/<li class="ct-city" data-city="(\w+)"(?: data-n="\d+")?/g, (m, c) => `<li class="ct-city" data-city="${c}" data-n="${count(c)}"`);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const html = readFileSync(FILE, 'utf8'), want = withMap(html);
-  if (process.argv.includes('--check')) { console.log(want === html ? '✓ carte/index.html: the map matches its coordinates' : '✗ carte/index.html: the map is stale (run: node scripts/build-carte.mjs)'); process.exit(want === html ? 0 : 1); }
+  const bad = audit();
+  if (bad.length) { console.log('✗ carte/registry.json:\n  ' + bad.join('\n  ')); process.exit(1); }
+  const html = readFileSync(FILE, 'utf8'), want = withLog(withMap(html));
+  if (process.argv.includes('--check')) { console.log(want === html ? `✓ carte/index.html: the map matches its coordinates and the log its ${REG.pins.length} pins` : '✗ carte/index.html: the map is stale (run: node scripts/build-carte.mjs)'); process.exit(want === html ? 0 : 1); }
   if (want !== html) writeFileSync(FILE, want);
-  console.log(`✓ carte/index.html: map drawn (${(svg.length / 1024).toFixed(1)} KB); seals at`, Object.keys(C).map((k) => `${k} ${pct(k).x}%/${pct(k).y}%`).join(', '));
+  console.log(`✓ carte/index.html: map drawn (${(svg.length / 1024).toFixed(1)} KB); seals at`, Object.keys(C).map((k) => `${k} ${pct(k).x}%/${pct(k).y}%`).join(', '), `; ${REG.pins.length} pins`);
 }

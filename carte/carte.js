@@ -17,8 +17,8 @@
       legendBar: 'Légende', legendH: 'Comment lire la carte',
       lgSeal: 'Un sceau : une ville, une boutique ou le studio. Touche-le pour ouvrir son dossier.',
       lgRoute: 'Une route rouge : le chemin depuis le QG.', lgFog: 'Les hachures : terres à venir. Elles s’ouvriront avec ton rang.', lgPaw: 'La patte de Kūro : vous êtes ici.',
-      back: '← Revenir à la légende', carnetH: 'Carnet de route', carnetS: 'Les mêmes lieux, sans la carte.',
-      lTarifs: 'Les tarifs', lComptoir: 'Le comptoir', lAtelier: 'L’atelier', lContact: 'Écrire au studio', newTab: ' (nouvel onglet)',
+      back: '← Revenir à la légende', carnetH: 'L’inventaire du monde', carnetS: 'Tout ce que Numidea a publié, rangé par ville.',
+      places: 'lieux', kStore: 'Boutique', newTab: ' (nouvel onglet)',
       note: 'Carte dessinée à la main : les villes sont à leur vraie place, les frontières à main levée.',
       mapTitle: 'Carte de l’Algérie : le QG à Bordj Bou Arréridj, le Vestiaire à Oran, la Logithèque à Ghardaïa, l’Arcade à Tamanrasset',
       sea: 'MER MÉDITERRANÉE', sahara: 'SAHARA', ergW: 'Grand Erg Occidental', ergE: 'Grand Erg Oriental', tassili: 'Tassili n’Ajjer', hoggar: 'Hoggar', atlasS: 'Atlas saharien',
@@ -46,8 +46,8 @@
       legendBar: 'Legend', legendH: 'How to read the map',
       lgSeal: 'A seal: a city, a store or the studio. Tap it to open its file.',
       lgRoute: 'A red road: the way from the HQ.', lgFog: 'The hatching: lands to come. They open with your rank.', lgPaw: 'Kūro’s paw: you are here.',
-      back: '← Back to the legend', carnetH: 'Road log', carnetS: 'The same places, without the map.',
-      lTarifs: 'Prices', lComptoir: 'The counter', lAtelier: 'The workshop', lContact: 'Write to the studio', newTab: ' (opens in a new tab)',
+      back: '← Back to the legend', carnetH: 'The world’s inventory', carnetS: 'Everything Numidea has published, sorted by city.',
+      places: 'places', kStore: 'Store', newTab: ' (opens in a new tab)',
       note: 'A hand-drawn map: the cities sit where they really are, the borders are freehand.',
       mapTitle: 'Map of Algeria: the HQ in Bordj Bou Arréridj, the Wardrobe in Oran, the App Shelf in Ghardaïa, the Arcade in Tamanrasset',
       sea: 'MEDITERRANEAN SEA', sahara: 'SAHARA', ergW: 'Great Western Erg', ergE: 'Great Eastern Erg', tassili: 'Tassili n’Ajjer', hoggar: 'Hoggar', atlasS: 'Saharan Atlas',
@@ -75,8 +75,8 @@
       legendBar: 'مفتاح الخريطة', legendH: 'كيف تقرأ الخريطة',
       lgSeal: 'الختم: مدينة، متجر أو الاستوديو. المسه لفتح ملفه.',
       lgRoute: 'الطريق الأحمر: الدرب من المقر.', lgFog: 'التظليل: أراضٍ قادمة، تنفتح مع رتبتك.', lgPaw: 'أثر مخلب كورو: أنت هنا.',
-      back: 'العودة إلى مفتاح الخريطة →', carnetH: 'دفتر الطريق', carnetS: 'الأماكن نفسها، دون الخريطة.',
-      lTarifs: 'الأسعار', lComptoir: 'المنضدة', lAtelier: 'الورشة', lContact: 'راسل الاستوديو', newTab: ' (يفتح في تبويب جديد)',
+      back: 'العودة إلى مفتاح الخريطة →', carnetH: 'جرد العالم', carnetS: 'كل ما نشرته نوميديا، مرتبًا حسب المدينة.',
+      places: 'أماكن', kStore: 'متجر', newTab: ' (يفتح في تبويب جديد)',
       note: 'خريطة مرسومة باليد: المدن في أماكنها الحقيقية، والحدود بخط اليد.',
       mapTitle: 'خريطة الجزائر: المقر في برج بوعريريج، غرفة الملابس في وهران، مكتبة التطبيقات في غرداية، الأركيد في تمنراست',
       sea: 'البحر الأبيض المتوسط', sahara: 'الصحراء', ergW: 'العرق الغربي الكبير', ergE: 'العرق الشرقي الكبير', tassili: 'طاسيلي ناجر', hoggar: 'الهقار', atlasS: 'الأطلس الصحراوي',
@@ -96,7 +96,6 @@
   };
   const SEAL = { hq: '旅', oran: '品', ghardaia: '技', tamanrasset: '遊' };
   const ORDER = ['hq', 'oran', 'ghardaia', 'tamanrasset'];
-  const HQ_LINKS = [['../tarifs/', 'lTarifs'], ['../comptoir/', 'lComptoir'], ['../hub/', 'lAtelier'], ['../#contact', 'lContact']];
 
   const q = new URLSearchParams(location.search);
   const lang = T[q.get('lang')] ? q.get('lang') : 'fr';
@@ -111,6 +110,8 @@
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.title = t.title;
   document.querySelectorAll('[data-t]').forEach((n) => { const v = t[n.dataset.t]; if (typeof v === 'string') n.textContent = v; });
+  // the inventory's titles carry their translations (build-carte.mjs, from carte/registry.json)
+  if (lang !== 'fr') document.querySelectorAll('[data-en]').forEach((n) => { const v = n.dataset[lang]; if (v) n.textContent = v; });
   document.querySelectorAll('[data-t-aria]').forEach((n) => n.setAttribute('aria-label', t[n.dataset.tAria]));
   document.querySelectorAll('[data-t-alt]').forEach((n) => n.setAttribute('alt', t[n.dataset.tAlt]));
   document.querySelectorAll('.ct-lang a').forEach((a) => { if (a.dataset.l === lang) a.setAttribute('aria-current', 'true'); });
@@ -187,8 +188,9 @@
     $('ct-d-p').textContent = t[`${city}P`];
     const links = $('ct-d-links'); links.textContent = '';
     const go = $('ct-d-go');
+    // the city's inventory: the road log's own links (its store door excepted: that is the big button)
+    document.querySelectorAll(`.ct-log li[data-city="${city}"] .ct-log__l a:not([target])`).forEach((a) => { const li = document.createElement('li'); li.append(a.cloneNode(true)); links.append(li); });
     if (city === 'hq') {
-      HQ_LINKS.forEach(([href, k]) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = withLang(href); a.textContent = t[k]; li.append(a); links.append(li); });
       go.hidden = true; $('ct-d-fine').textContent = t.hqFine;
     } else {
       go.hidden = false; go.href = storeHref(city); go.dataset.city = city;
@@ -224,7 +226,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) reset(); });
   // taking a store's door stamps the passport
   $('ct-d-go').addEventListener('click', (e) => stamp(e.currentTarget.dataset.city));
-  document.querySelectorAll('.ct-log li').forEach((li) => li.querySelectorAll('a[target="_blank"]').forEach((a) => {
+  document.querySelectorAll('.ct-log > li').forEach((li) => li.querySelectorAll('a[target="_blank"]').forEach((a) => {
     a.href = storeHref(li.dataset.city); a.addEventListener('click', () => stamp(li.dataset.city));
   }));
   // a link may name a city: /carte/?city=oran opens its file
