@@ -12328,3 +12328,21 @@ A review of the integrated pass found nine must-fix points; all are fixed, with 
   under 1280, the Lanterne masthead changes at 1440, the Studio bar at 1160/1200/1240, and the Find card uses a
   smaller layout on screens under 640px tall (a phone on its side). Say which should move to 960.
 - The legacy theme's line under « Still yours to decide » above (floating pill) is now resolved.
+
+## Le comptoir: payment method tiles (2026-11-29, PR #60, payments increment 11)
+- The three ways to pay are now tiles with the marks a buyer looks for (PayPal, Visa, Mastercard; CCP and BaridiMob
+  badges; a bank glyph with IBAN · SWIFT) and the exact amount each one takes. The WhatsApp button names the amount
+  when WhatsApp is the payment step, and a locked button says why. Details in PAYMENTS.md, increment 11.
+
+### Arabic, for native review (PR #60)
+- AR review: the tile names and lines in `comptoir/comptoir.js` (ar `meth`): « PayPal أو بطاقة بنكية » with
+  « فوري، على صفحة PayPal الآمنة. Visa أو Mastercard أو حساب PayPal. » and « على PayPal.me، والمبلغ مُعبّأ مسبقًا. … »;
+  « CCP · بريدي موب » with « بالدينار، من الجزائر. ادفع ثم أرسل الوصل على واتساب. »; « تحويل بنكي » with
+  « من الخارج، IBAN أو SWIFT. من يوم إلى 3 أيام عمل. »
+- AR review: `waGoX` « أرسل الطلب (المبلغ) على واتساب » and `lock` « ضع علامة في الخانة أعلاه لتفعيل الدفع. », the same file.
+
+### Still yours to decide (PR #60)
+- The CCP and BaridiMob marks are text badges until you send the official Algérie Poste / BaridiMob files.
+- The WhatsApp button names the amount only when PayPal is off (no API, no PayPal.me link). With PayPal on and the
+  CCP or transfer tile picked, it reads « Envoyer le bon sur WhatsApp » without the amount. Should it name the amount
+  whenever the picked tile is CCP or a transfer?

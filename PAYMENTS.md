@@ -137,3 +137,14 @@ legal advice: `reviewed` stays null until the owner (ideally a lawyer) has read 
 - The banking book (`banque`) ends with one quiet line that puts the call in the bag (`?add=appel&from=banque`).
 - `npm run pay:test` checks the maths (67 000 DA bag → −3 350 → 25 460 DA deposit) and that the counter's code is the one in `hub/src/lanterne/game.json`.
 - **Known limit:** "once per client" is not enforced by the site (no accounts). The code is public in the Lanterne's page data, so anyone who reads it gets 5 %. The owner checks repeat use on the order; a PayPal payment already taken can only be refunded, not refused.
+
+## Increment 11 · payment methods you can read at a glance (2026-11-28, owner: "more precise … correct buttons and logos … clear")
+
+- The three routes are now **method tiles** (radio group): the marks a buyer looks for, the method's name, one line on how and how long it takes, and **the exact amount that method takes** (PayPal and transfer in € or $, CCP in DA, deposit included).
+  - PayPal or bank card: PayPal, Visa and Mastercard marks. When the API is off and the PayPal.me link is on, the tile says the amount is pre-filled on PayPal.me.
+  - CCP · BaridiMob: our own text badges for now. The official Algérie Poste / BaridiMob files go in once the owner sends them.
+  - Bank transfer: bank glyph plus IBAN · SWIFT.
+- Buttons carry the real marks: the PayPal button and the signed-quote button use the PayPal mark, and the WhatsApp button uses the WhatsApp mark. For CCP or a transfer, WhatsApp *is* the payment step, so its label names the amount ("Envoyer le bon (9 000 DA) sur WhatsApp").
+- A locked button now says why, right under the checkbox: "Coche la case ci-dessus pour débloquer le paiement."
+- Marks: the PayPal, Visa and WhatsApp paths come from simple-icons 16.38.1, inlined as an SVG sprite in comptoir/index.html (CSP 'self', no external files). The Mastercard mark is drawn from its two circles. All marks are used only to name an accepted method.
+- Production today has no PayPal env, so live shows only the CCP and transfer tiles until the owner proves the account receives (PAYPAL_PROVEN=yes).

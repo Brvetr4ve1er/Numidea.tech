@@ -154,6 +154,31 @@ body{margin:0;min-height:100vh;background:var(--navy);color:var(--on-navy);font:
 @media (hover:hover){.c-btn--alt:hover{box-shadow:4px 4px 0 var(--paper)}}
 .c-btn__seal{display:grid;place-items:center;flex:none;width:44px;height:44px;background:var(--ink);color:var(--amber);font:900 var(--fs-lead)/1 "Noto Sans JP",sans-serif;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)}
 .c-btn__seal--alt{background:var(--paper);color:var(--ink);font:900 var(--fs-small)/1 var(--f-cond)}
+.c-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.c-meths{display:grid;gap:10px}
+.c-meth{display:grid;grid-template-columns:1fr auto;grid-template-areas:"mk amt" "n n" "d d";gap:6px 12px;align-items:center;width:100%;min-height:44px;padding:12px;border:2px solid var(--paper);background:var(--navy);color:var(--on-navy);text-align:start;cursor:pointer;font:inherit;transition:transform .12s,box-shadow .12s}
+.c-meth[aria-checked="true"]{border-color:var(--amber);background:var(--navy-2);box-shadow:4px 4px 0 var(--amber)}
+.c-meth:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media (hover:hover){.c-meth:hover{border-color:var(--amber)}}
+.c-meth__marks{grid-area:mk;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.c-meth__amt{grid-area:amt;font:800 var(--fs-lead)/1 var(--f-cond);color:var(--cream);white-space:nowrap}
+.c-meth[aria-checked="true"] .c-meth__amt{color:var(--amber)}
+.c-meth__n{grid-area:n;font:800 var(--fs-small)/1.25 var(--f-wide);letter-spacing:var(--tr-ui);text-transform:uppercase}
+:lang(ar) .c-meth__n{text-transform:none;font-size:var(--fs-body)}
+.c-meth__n::before{content:"";display:inline-block;width:12px;height:12px;margin-inline-end:8px;border:2px solid currentColor;border-radius:50%;vertical-align:-1px}
+.c-meth[aria-checked="true"] .c-meth__n::before{background:var(--amber);border-color:var(--amber);box-shadow:inset 0 0 0 2px var(--navy-2)}
+.c-meth__d{grid-area:d;font-size:var(--fs-micro);line-height:1.45;color:var(--paper)}
+.c-mk{display:inline-flex;align-items:center;justify-content:center;height:28px;min-width:40px;padding:0 6px;border-radius:4px;background:#fff;color:var(--ink)}
+.c-mk svg{display:block}
+.c-mk--txt{font:800 .75rem/1 var(--f-body);letter-spacing:.02em}
+.c-mk--ccp{background:var(--cream)}
+.c-mk--bm{background:var(--cream)}
+.c-mk--plain{background:transparent;color:var(--paper);border:1px solid var(--paper);font-family:var(--f-mono);font-weight:600}
+.c-mk--bank{color:var(--ink);background:var(--cream)}
+.c-btn__seal--pp{background:#fff;clip-path:none;border-radius:6px}
+.c-btn__seal--wa{background:#25D366;color:#fff;clip-path:none;border-radius:50%}
+.c-lock{display:flex;align-items:center;gap:8px;margin:0;font:600 var(--fs-small)/1.35 var(--f-body);color:var(--amber)}
+.c-lock svg{flex:none}
 .c-fine{margin:0;font-size:var(--fs-micro);line-height:1.5;color:var(--paper)}
 
 /* the order reference and the route's steps */
