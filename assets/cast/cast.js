@@ -42,6 +42,10 @@
   var Y = ['base', 'blink', 'talk-a', 'talk-b', 'glance', 'glance-r', 'smirk', 'laugh', 'yawn', 'half', 'up', 'sip', 'glasses'];
   var KF = ['base', 'blink', 'ear', 'left', 'right', 'wide', 'yawn'];
   var KR = ['judge', 'loaf', 'smug', 'stamp', 'peek', 'shook', 'hiss', 'love', 'leave', 'mug'];
+  // the body: Yasser's full-body poses, Kūro seated (only the tail changes) and his walk, in the order
+  // scripts/cast-body.py cut them from the original pose sheets (2026-11-29 survey)
+  var YB = ['point', 'triumph', 'shrug', 'facepalm', 'asleep', 'think', 'cross'];
+  var KT = ['up', 'curl', 'puffed', 'flick', 'wrapped'];
   // the talk route's words -> a face; its gestures that change the face
   var EMO = { neutral: 'base', joy: 'laugh', smug: 'smirk', thinking: 'glasses', focus: 'up', surprised: 'up', annoyed: 'glance', angry: 'glance-r', tired: 'half', sleepy: 'yawn', embarrassed: 'glasses', decisive: 'smirk' };
   var ACT = { coffee: 'sip', nap: 'yawn', celebrate: 'laugh', inspect: 'glasses', shrug: 'glance' };
@@ -118,10 +122,12 @@
     var btn = el.btn = mk('button', 'cast-btn', stage); btn.type = 'button';
     btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'cast-panel');
     var card = mk('span', 'cast-card', btn); el.y = mk('span', 'cast-y', card);
+    el.pose = mk('span', 'cast-pose', stage); el.pose.setAttribute('aria-hidden', 'true');
     mk('span', 'cast-tag', stage).textContent = 'Yasser';
     el.kr = mk('span', 'cast-kr', stage); el.kr.setAttribute('aria-hidden', 'true');
     el.kb = mk('button', 'cast-kb', stage); el.kb.type = 'button';
     el.k = mk('span', 'cast-k', el.kb);
+    el.kw = mk('span', 'cast-kw', stage); el.kw.setAttribute('aria-hidden', 'true'); el.kw.hidden = true;
     el.min = mk('button', 'cast-min', stage); el.min.type = 'button'; mk('i', 'ic-min', el.min);
 
     labels();
@@ -131,7 +137,7 @@
     // covers a price, a caption or the bottom bar, and arriving after load moves nothing above it (2026-11-29 review)
     d.body.appendChild(root);
     ready = true;
-    face('base'); kface('base');
+    face('base');
     wire();
     life();
     watchStages();
@@ -141,7 +147,13 @@
     if (W.MutationObserver) [].forEach.call(d.querySelectorAll('.st-dock,.cookie-card,.consent'), function (b) { new MutationObserver(lift).observe(b, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] }); });
     // in after a short wait, or as soon as the visitor moves; reduced motion: in place at once, and he only speaks
     // when spoken to (opening() returns under reduced motion)
-    var go = function () { if (el.shown) return; el.shown = 1; show(); if (!RM) setTimeout(opening, M(10)); };
+    var go = function () {
+      if (el.shown) return; el.shown = 1; show(); if (!RM) setTimeout(opening, M(10));
+      // a first visit (of the day): Kūro trots in from the edge of the screen and sits down
+      if (!RM && firstToday && !el.kb.hidden && !el.root.classList.contains('is-min')) walk('in');
+      if (!RM && page === 'lost') setTimeout(function () { pose('facepalm', M(30)); tailFor('puffed', M(30)); }, M(6));
+      if (!RM && page === 'tarifs') setTimeout(function () { if (!el.root.classList.contains('is-away')) pose('cross', M(30)); }, 6000);
+    };
     setTimeout(go, RM ? 0 : 3500);   // reduced motion: in place at once, nothing comes in later (keys.mjs rm, 2026-11-28)
     W.addEventListener('scroll', function once() { W.removeEventListener('scroll', once); setTimeout(go, 600); }, { passive: true });
   }
@@ -167,12 +179,54 @@
   function hold(n, ms) { holdTo = now() + ms; face(n); setTimeout(function () { if (now() >= holdTo && !talking) face(mood); }, ms + 20); }
   function setMood(n) { mood = n; if (!talking && now() >= holdTo) face(n); }
   var kcur = 'base', kTo = 0;
-  function kface(n) { var i = KF.indexOf(n); if (i < 0) i = 0; kcur = KF[i]; el.k.style.backgroundPosition = (-i * 60) + 'px 0'; }
-  function khold(n, ms) { kTo = now() + ms; kface(n); setTimeout(function () { if (now() >= kTo) kface('base'); }, ms + 20); }
+  // Kūro is now the seated cat of the pose sheet: his face no longer changes, his tail does (KT). The old face calls
+  // stay as no-ops, so nothing is written for them (keys.mjs rm: no write the visitor did not cause)
+  function kface(n) { kcur = n; }
+  function khold(n, ms) { kTo = now() + ms; }
+  var tailNow = 'up', tailRest = 'up', tailT = 0;
+  function tail(n) { if (n === tailNow) return; var i = KT.indexOf(n); if (i < 0) return; tailNow = n; el.k.style.setProperty('--ti', i); }
+  function tailFor(n, ms) { clearTimeout(tailT); tail(n); tailT = setTimeout(function () { tail(tailRest); }, ms); }
+  function rest(n) { tailRest = n; if (!tailT || tailNow === n) tail(n); else { clearTimeout(tailT); tailT = 0; tail(n); } }
+
+  /* ---------- the body ---------- */
+  // a full-body pose stands where the card was, then the card comes back; ms 0 holds it until unpose()
+  var poseNow = '', poseT = 0;
+  function pose(n, ms) {
+    var i = YB.indexOf(n); if (i < 0 || !el.pose || el.root.classList.contains('is-min')) return;
+    clearTimeout(poseT);
+    if (poseNow !== n) { el.pose.style.setProperty('--pi', i); el.pose.classList.toggle('is-flip', n === 'point' && el.root.getAttribute('dir') !== 'rtl'); }
+    poseNow = n;
+    if (!el.root.classList.contains('is-pose')) el.root.classList.add('is-pose');
+    if (!RM) { el.pose.classList.remove('is-snap'); void el.pose.offsetWidth; el.pose.classList.add('is-snap'); }
+    if (ms) poseT = setTimeout(unpose, ms);
+  }
+  function unpose(only) { if (only && poseNow !== only) return; clearTimeout(poseT); poseNow = ''; if (el.root.classList.contains('is-pose')) el.root.classList.remove('is-pose'); }
+  // Kūro walks: in from the edge of the screen to his seat, or out from his seat to the edge (a 5-frame side walk)
+  var walkT = 0, walkF = 0;
+  function walk(dir, then) {
+    if (RM || el.kb.hidden) { if (then) then(); return; }
+    clearInterval(walkT);
+    var rtl = el.root.getAttribute('dir') === 'rtl', E = (rtl ? -1 : 1) * (Math.min(innerWidth, 900) * .2 + 90);
+    var from = dir === 'in' ? E : 0, to = dir === 'in' ? 0 : E, left = (to - from) < 0;
+    var kw = el.kw, f = 0, T = 1300;
+    el.kb.classList.add('is-out');
+    kw.classList.toggle('is-flip', left);
+    kw.style.transition = 'none'; kw.style.transform = 'translateX(' + from + 'px)'; kw.hidden = false;
+    void kw.offsetWidth;
+    kw.style.transition = 'transform ' + T + 'ms linear'; kw.style.transform = 'translateX(' + to + 'px)';
+    walkT = setInterval(function () { f = (f + 1) % 5; kw.style.setProperty('--wi', f); }, M(1.3));
+    clearTimeout(walkF);
+    walkF = setTimeout(function () {
+      clearInterval(walkT); kw.hidden = true;
+      if (dir === 'in') { el.kb.classList.remove('is-out'); tailFor('up', M(8)); }
+      if (then) then();
+    }, T + 20);
+  }
   var krT = 0;
   function kreact(n) {
     var i = KR.indexOf(n); if (i < 0) return;
     clearTimeout(krT);
+    if (n === 'leave' && !RM) { walk('out', function () { krT = setTimeout(function () { walk('in'); }, 6000); }); return; }
     el.kr.className = 'cast-kr'; el.kr.style.backgroundPosition = (-i * 60) + 'px 0';
     el.kb.classList.add('is-out');
     void el.kr.offsetWidth;
@@ -191,8 +245,8 @@
     if (RM) { if ((function () { var h = new Date().getHours(); return h >= 23 || h < 5; })()) setMood('half'); return; }
     /* the blinks, the ear and the glances live for 30 s after the visitor's last move, then stop until the next one
        (wake() starts them again): no motion runs for as long as the page is open (2026-11-29 review, « no infinite loops ») */
-    var LIVE = 30000, bOff = false, kOff = false;
-    var blink, kloop;
+    var LIVE = 30000, bOff = false;
+    var blink;
     (blink = function () {
       if (now() - lastAct > LIVE) { bOff = true; return; }
       setTimeout(function () {
@@ -203,25 +257,13 @@
         blink();
       }, rnd(2600, 6200));
     })();
-    (kloop = function () {
-      if (now() - lastAct > LIVE) { kOff = true; return; }
-      setTimeout(function () {
-        if (now() >= kTo && !el.kb.classList.contains('is-out')) {
-          var r = Math.random();
-          if (r < .5) khold('blink', M(1.4));
-          else if (r < .72) khold('ear', M(3));
-          else if (r < .86) khold(Math.random() < .5 ? 'left' : 'right', M(10));
-          else if (slept) khold('yawn', M(8));
-          else khold('blink', M(1.4));
-        }
-        kloop();
-      }, rnd(2200, 5600));
-    })();
     var night = (function () { var h = new Date().getHours(); return h >= 23 || h < 5; })();
     if (night) setMood('half');
     setInterval(function () {
       var q = now() - lastAct;
       if (q > 28000 && !idleSaid && !talking) { idleSaid = true; speak('idle'); }
+      if (q > 28000 && tailRest !== 'wrapped') rest('wrapped');
+      if (q > 90000 && !talking && poseNow !== 'asleep') pose('asleep', 0);
       if (q > 60000 && !slept && !talking) { slept = true; hold('yawn', M(10)); setTimeout(function () { setMood('half'); }, M(10)); }
       else if (q > 12000 && q < 60000 && !talking && cur === mood && Math.random() < .25) hold('sip', M(10));
     }, 4000);
@@ -230,8 +272,9 @@
       if (!RM && el.root && now() - lastAct > 8000) { el.root.classList.remove('cast-breathe'); void el.root.offsetWidth; el.root.classList.add('cast-breathe'); }
       lastAct = now();
       if (bOff) { bOff = false; blink(); }
-      if (kOff) { kOff = false; kloop(); }
       if (slept) { slept = false; setMood(night ? 'half' : 'base'); hold('up', M(5)); khold('wide', M(4)); }
+      if (poseNow === 'asleep') unpose('asleep');
+      if (tailRest !== 'up') rest('up');
     };
     ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) { W.addEventListener(e, wake, { passive: true }); });
     // the glance (marks.js): eyes toward a box on screen, held a moment; false when he can't look now
@@ -332,7 +375,7 @@
   function ask(q) {
     busy = true; el.form.setAttribute('aria-busy', 'true');
     line('u', q); remember('user', q);
-    setMood('glasses'); face('glasses'); kface('wide');
+    setMood('glasses'); face('glasses'); pose('think', 0);
     var dots = line('y', ui('think'));
     fetch('/api/yasser', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ history: talk.slice(-12), page: page, lang: lang() }) })
       .then(function (r) {
@@ -343,6 +386,7 @@
       .catch(function () { var o = any(t('offline')); return { line: o[0], face: o[1], kuro: o[2], local: 1 }; })
       .then(function (res) {
         busy = false; el.form.removeAttribute('aria-busy'); setMood('base');
+        if (res.local) pose('shrug', M(30)); else unpose('think');
         var text = String(res.line || '…').slice(0, 220);
         var fc = res.face || ACT[res.act] || EMO[res.emotion] || 'base';
         perform(text, fc, res.kuro, dots);
@@ -360,7 +404,10 @@
     el.sayX.addEventListener('click', function () { clearTimeout(sayT); hideSay(); });
     el.min.addEventListener('click', function () {
       var m = !el.root.classList.contains('is-min');
+      if (m) unpose();
       el.root.classList.toggle('is-min', m); store('numidea-cast-min', m ? 1 : 0, true); if (m) { close(false); hideSay(); }
+      // closing the dock: Kūro walks away, then trots back to peek from the corner
+      if (m && !RM) walk('out', function () { walk('in'); });
     });
     el.mute.addEventListener('click', function () { mem.m = mem.m ? 0 : 1; store('numidea-cast', mem); labels(); });
     el.kb.addEventListener('click', function () {
@@ -390,6 +437,30 @@
     d.addEventListener('pointerover', react, { passive: true });
     d.addEventListener('focusin', react);
     d.addEventListener('copy', function () { hold('smirk', M(8)); once('copy'); });
+    // his body answers what the visitor does (2026-11-29 survey). Under reduced motion only what a click or a key
+    // caused plays (a form sent, dead clicks, a question asked); nothing changes on its own
+    d.addEventListener('submit', function (e) { if (!el.root.contains(e.target)) pose('triumph', M(30)); }, true);
+    var dead = { el: null, n: 0, t: 0 };
+    d.addEventListener('click', function (e) {
+      var x = e.target; if (!x || !x.closest || el.root.contains(x)) return;
+      if (x.closest('a,button,input,select,textarea,label,summary,[role=button],[tabindex],[onclick],[data-enq],canvas,video')) { dead.n = 0; return; }
+      if (getSelection && String(getSelection()).length) return;
+      if (dead.el === x && now() - dead.t < 2000) dead.n++; else dead.n = 1;
+      dead.el = x; dead.t = now();
+      if (dead.n >= 3) { dead.n = 0; pose('facepalm', M(30)); }
+    });
+    if (!RM) {
+      // a link pointed at for a while: Kūro's tail hooks into a question mark
+      var hk = 0;
+      d.addEventListener('pointerover', function (e) { var a = e.target.closest && e.target.closest('a[href]'); clearTimeout(hk); if (a && !el.root.contains(a)) hk = setTimeout(function () { tailFor('curl', M(24)); }, 1200); }, { passive: true });
+      // a fast scroll: the tail lashes
+      var lastY = scrollY, lastT = now();
+      W.addEventListener('scroll', function () {
+        var t2 = now(), dt = t2 - lastT; if (dt < 60) return;
+        if (Math.abs(scrollY - lastY) / dt > 4) tailFor('flick', M(10));
+        lastY = scrollY; lastT = t2;
+      }, { passive: true });
+    }
     var hiddenAt = 0;
     d.addEventListener('visibilitychange', function () {
       if (d.hidden) hiddenAt = now();
@@ -397,13 +468,16 @@
     });
     // a mark of Kūro found (marks.js): Yasser laughs, Kūro looks smug, no bubble
     d.addEventListener('numidea:mark', function () { lastAct = now(); hold('laugh', M(10)); setTimeout(function () { kreact('smug'); }, M(3)); });
-    d.addEventListener('numidea:gain', function () { lastSay = Math.min(lastSay, now() - 16000); hold('laugh', M(12)); speak('gain'); });
+    d.addEventListener('numidea:gain', function () { lastSay = Math.min(lastSay, now() - 16000); hold('laugh', M(12)); pose('triumph', M(30)); speak('gain'); });
     var sT = 0;
     W.addEventListener('scroll', function () {
       if (sT) return; sT = setTimeout(function () {
         sT = 0;
         var h = d.documentElement.scrollHeight;
         if (!RM && h > innerHeight * 2.5 && scrollY + innerHeight >= h - 60) once('bottom');
+        // stopped at the end of a page: after 8 s he points at the way on (once a page)
+        clearTimeout(el.ptT);
+        if (!RM && !onceKeys.point && scrollY + innerHeight >= h - 60) el.ptT = setTimeout(function () { if (scrollY + innerHeight >= d.documentElement.scrollHeight - 60) { onceKeys.point = 1; pose('point', M(36)); } }, 8000);
       }, 200);
     }, { passive: true });
     W.addEventListener('resize', lift, { passive: true });

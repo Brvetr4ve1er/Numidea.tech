@@ -12,7 +12,8 @@ The dock is a small companion card in the corner of every page. Yasser breathes,
 | `npc.js` | The game menu's big Yasser (the Studio's first screen) as a talking NPC: emotes, a dialogue box with his face as a portrait, written choice trees (`npc` in lines.json, written by `scripts/npc-lines.py`), Kūro's arcana on the tarot. Only "ask your own question" reaches the talk route. Loaded by `cast.js` where the menu is (the Studio). It drives the big figure through the menu's own rig (`assets/menu/menu.js`, `root.__big`): one behaviour, no second animation on the figure. |
 | `yasser-faces.webp` | The dialogue portrait: 12 expressions (neutral, smirk, surprised, annoyed, laugh, tired, grin, side-eye, shocked, sheepish, scheming, soft), 168×160 each on the portrait red, cut from the original expression board (Magnific Lwt1l00swO). `npc.js` maps the line faces onto them. |
 | `rooms.js` | The game menu's "En scène" card as a live preview of the room you point at (browser of real client screens, printing receipt, night workshop, fanning book covers with your rank, turnaround, phone chat). Words in `rooms` in lines.json. Where the menu is, wide layouts only; the Studio's « L'Aperçu » card plays the atelier room; each room moves at most 5 s. |
-| `yasser.webp`, `kuro-face.webp`, `kuro-react.webp` | Sprite strips cut from `hub/bible/art/rig-*` and `kuro-*` by `scripts/cast-art.py`. |
+| `yasser.webp`, `kuro-face.webp`, `kuro-react.webp` | Sprite strips cut from `hub/bible/art/rig-*` and `kuro-*` by `scripts/cast-art.py`. `kuro-face.webp` is no longer drawn (Kūro is now seated, below). |
+| `yasser-body.webp`, `kuro-sit.webp`, `kuro-walk.webp` | The body (2026-11-29 survey), cut by `scripts/cast-body.py` from the original pose sheets (Magnific B03 tC2BhVlmZJ, C04 Lwt1lkkswO), used as drawn: Yasser's 7 full-body poses (point, triumph, shrug, facepalm, asleep, think, cross), Kūro seated with 5 tails (up, curl, puffed, flick, wrapped) and his 5-frame side walk. |
 
 ## Canon (the persona sheet the lines, the route and the art all follow)
 
@@ -47,6 +48,22 @@ The dock is a small companion card in the corner of every page. Yasser breathes,
 - it never appears on WorkspaceHQ, the legal page, the legacy theme (`classique/`) or Kūro’s episode;
 - on the home it stays out of the first screen (owner: the first page is realistic and professional) and comes in once a screen has scrolled by;
 - on the Librairie, Kūro already walks the shelf (`hub/life.js`), so the dock hides its own Kūro.
+
+## The body: poses and tails
+
+| Trigger | Yasser | Kūro |
+|---|---|---|
+| First visit of the day | | walks in from the screen edge, sits, tail up |
+| A form sent on the page, Encre earned | triumph (2.5 s) | |
+| Three clicks on something that does nothing; the 404 page | facepalm | tail puffed (404) |
+| Stopped at the end of a page for 8 s | points the way on (once a page) | |
+| A typed question on its way / no answer (offline, slow) | think / shrug | |
+| The pricing page, 6 s in | arms crossed | |
+| 28 s quiet / 90 s quiet | / asleep on a crate until the visitor moves | tail wrapped |
+| A link pointed at for 1.2 s / a fast scroll | | tail hooks / lashes |
+| Closing the dock (minus) / the `leave` reaction | | walks off, then back |
+
+Reduced motion: no walk, no snap, nothing on a timer; only what a click or a key causes plays (a form sent, dead clicks, a question asked).
 
 ## Talk: written chips, then the talk route
 
