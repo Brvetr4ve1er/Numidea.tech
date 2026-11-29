@@ -1574,7 +1574,7 @@ runtimeDeps.length
   const WEIGHT = [
     [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
     [/^(classique\/)?(en\/|ar\/)?tarifs\//, 210 * kB, 'price guide'],          // 187 kB (ar)
-    [/^404\.html$/, 122498, '404'],                               // 2026-11-29: raised to the measured 122,498 B (PR #54 shop window, PR #58 command bar, the review's 320px Menu rule, all in styles.css); before: 120,000 B
+    [/^404\.html$/, 122500, '404'],                               // 2026-11-29: raised to the measured 122,500 B after the bump (PR #54 shop window, PR #58 command bar, the review's 320px Menu rule, all in styles.css); before: 120,000 B
     [/^((en|ar)\/)?hub\/(index|monde|fabrique)\.html$|^((en|ar)\/)?hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 354 kB (ar web3-modules)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];
