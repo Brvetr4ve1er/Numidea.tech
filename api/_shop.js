@@ -37,13 +37,16 @@ export const ITEMS = [
   { id: 'papeterie', cat: 'services', da: 30000, max: 1, src: 'DESIGN.print.papeterie', n: { fr: 'Pack papeterie', en: 'Stationery pack', ar: 'حزمة القرطاسية' } },
   { id: 'app10', cat: 'services', da: 120000, max: 1, src: 'DESIGN.ui.app10', n: { fr: 'Maquette · app 10 écrans', en: 'Mock-up · 10-screen app', ar: 'نموذج تصميم · تطبيق 10 شاشات' } },
   { id: 'pack1', cat: 'services', da: 45000, max: 1, src: 'DESIGN.pack.ref1', n: { fr: 'Packaging · 1 référence', en: 'Packaging · 1 product', ar: 'تغليف · مرجع واحد' } },
+  // 2026-11-28 (owner's audit): DESIGN.stick.planche6 is the design service for a sheet of 6 stickers, not a printed
+  // sheet: it was listed under produits as « Planche de 6 stickers Kūro » and read as a physical item. Same id and price.
+  { id: 'stickers', cat: 'services', da: 25000, max: 1, src: 'DESIGN.stick.planche6', n: { fr: 'Design d’une planche de 6 stickers', en: 'Design of a sheet of 6 stickers', ar: 'تصميم لوحة من 6 ملصقات' } },
   // Courses: « L'argent, sans jargon », one-to-one
   { id: 'appel', cat: 'cours', da: 3000, max: 6, src: 'PRICE_MODEL.argent.base.0', n: { fr: 'Appel 60 min · L’argent, sans jargon', en: '60-min call · Money, minus the jargon', ar: 'مكالمة 60 دقيقة · المال بلا تعقيد' } },
   { id: 'setup', cat: 'cours', da: 6000, max: 1, src: 'PRICE_OPTS.setup.add.0', n: { fr: 'Mise en place accompagnée', en: 'Guided setup', ar: 'إعداد مرافَق' } },
   { id: 'pack', cat: 'cours', da: 15000, max: 1, src: 'PRICE_OPTS.pack.add.0', n: { fr: 'Pack de départ freelance', en: 'Freelance starter pack', ar: 'حزمة انطلاق المستقل' } },
   // Products
   { id: 'guides', cat: 'produits', da: 4000, max: 1, src: 'PRICE_OPTS.guides.add.0', n: { fr: 'Guides et modèles · la collection', en: 'Guides and templates · the set', ar: 'الأدلة والنماذج · المجموعة' } },
-  { id: 'stickers', cat: 'produits', da: 25000, max: 1, src: 'DESIGN.stick.planche6', n: { fr: 'Planche de 6 stickers Kūro', en: 'Sheet of 6 Kūro stickers', ar: 'لوحة من 6 ملصقات كورو' } },
+
 ];
 
 /* The combo is the site's own bundle rule (PRICE_MODEL.argent.kit): the setup and the pack with at least one

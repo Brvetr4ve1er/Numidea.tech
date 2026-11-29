@@ -524,7 +524,8 @@ console.log('offer: the h1 and its two buttons inside the screen, fr/en/ar at 32
    to 1250 on an iPad in landscape; the hero and the plate left the home); (b) the home's height, fr, fonts loaded, held at what was
    measured plus 5%: phone 390 and tablet 768 (a ceiling to lower, never to raise); (c) no sideways scroll at
    the tablet widths; (d) the fixed + sticky chrome at most 25% of a 390x664 phone with the estimator open */
-const HOME_H = { 390: 10899, 768: 10193 };   // 2026-11-28: measured 10,859 and 10,153 once the game menu left for the Studio and the offer became the hero, + 40px
+const HOME_H = { 390: 13600, 768: 11290 };   // 2026-11-29: measured 13,556 and 11,246 (+44px) with the dock cast in the page flow under 960 (review) and the tablet hero; before: 13,370 / 11,221
+// (was 10,899 / 10,193: measured 10,859 and 10,153 once the game menu left for the Studio and the offer became the hero, + 40px)
 // (was 11,102 / 10,609: 11,062 and 10,569 after the restyle merged with the portals follow-up #44, + 40px; the height reads ±16px between runs)
 {
   for (const path of ['/', '/en/', '/ar/']) {

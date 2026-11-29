@@ -969,7 +969,47 @@ sitting inert: `.spin` (rotor), `.sweep` (radial arm), `.gem` (pulsing
 diamond), `.r2`/`.r3` (radiating rings). Keep `pathLength="1"` on every
 drawable element — the stroke-dasharray draw-on depends on it.
 
+## Responsive system, 2026-11-28
+
+The owner's mobile survey (2026-11-28), integrated on 2026-11-29. Seven rules; « Breakpoints » below records how
+each page applies them and the few measured fits.
+
+1. **One scale.** Phone under 600px, tablet 600-959px, desktop from 960px. A component changes layout at 600 and
+   960 only; inside a band a block keeps its row, its side and its order, and once hidden it stays hidden at narrower
+   widths. Small type and spacing steps may use `clamp()`, a narrow-phone step or a container query on the
+   component's own width (a button taking two lines in a narrow stub). Never switch on aspect ratio or orientation.
+   Measured fits outside 600/960, each recorded below: the home header's link fold (1280), the Studio bar's fold
+   (1160), la carte's four cards a row (1200), the shelf's head beside the books (1100) and its bar's full links (1440).
+2. **The Studio's game menu on a phone** is the « Layout grid v2 » column (at most about 400px): the name, Yasser full
+   length (never cropped), the speech banner right under him, Tarifs and Contact first as the two bigger cards, then
+   Travaux, L'Aperçu, La Lanterne, La Bible, the replay centred at the bottom. Nothing changes sides.
+3. **Tablets have their own design**, the same held either way: on the Studio hero, Yasser centred under the name,
+   the speech under him, the six cards in two columns with Tarifs and Contact on top. Every other page gets a
+   tablet layout of its own (not the phone stretched, not the desktop squeezed) that a rotation does not reshuffle.
+4. **Card sets on a phone:** six or fewer (client cases, portals, tiers, price tables) stack; only long collections
+   (the Lab's 35 pieces, the bestiary and the like) ride a sideways rail, with a visible « n / N » counter and a peek
+   of the next card.
+5. **Tiers** read Essentiel, Studio, Moteur at every width; on a phone Studio is open and highlighted.
+6. **The language offer** (« English » / Arabic) is one inline, closable row at the top of the page, in the flow, at
+   every width: never floating, never over content, no extra fixed bar.
+7. **The Lanterne on a phone** follows the « Lantern Courses » 390x844 frames: the passport tree scaled to fit with a
+   numbered list of its branches under it; the night stall's three phone hotspots (lantern, Kūro, book) with the
+   evening slip back in the lantern; the route as one vertical path listing every step by its full name.
+
+The 5 s motion cap and the still reduced-motion state hold in every band.
+
 ## Breakpoints
+
+**One scale (owner's survey, 2026-11-28).** Phone under 600px, tablet 600-959px,
+desktop from 960px. A component switches layout at 600 and 960 only (the
+header alone also folds its seven links under 1280, where they do not fit);
+tiny type and spacing tweaks may use `clamp()` or a narrow-phone step. Never
+switch on aspect ratio or orientation. Inside a band a block keeps its row,
+its side and its order; once hidden it stays hidden at narrower widths. Sets
+of six or fewer (cases, portals, tiers, price tables) stack on a phone; only
+long collections ride a rail, with a visible `n / N` counter and a peek. The
+navbar is sticky in the flow (never placed by an animation) and solid. The
+language offer is one inline, closable row at the top of the page.
 
 `960px` is the mobile boundary — the structural collapse and the mobile pass
 fire together. They used to be split (960 and 720), leaving a 240px band that
@@ -985,6 +1025,33 @@ budget in a 390px viewport and no plate size can rescue it.
 
 `--nav-h` is the measured navbar height. Hero top padding and
 `scroll-padding-top` both derive from it, so the three can never drift apart.
+
+**The Studio's game menu (/hub/ hero) by band (owner's survey, 2026-11-28).**
+Phone: the site-menu « Layout grid v2 » column (at most 400px): the name, Yasser
+full length (the 440px drawing, never cropped), the speech banner right under
+him, Tarifs and Contact as the two bigger cards, then Travaux, L'Aperçu, La
+Lanterne, La Bible, replay centred. Tablet: the same column wider, the cards in
+two columns that keep the desktop sides (Tarifs, Travaux, L'Aperçu on the start
+side; Contact, La Lanterne, La Bible on the end side). Desktop: the 1280x800
+stage, scaled. The bands read the width only, so a tablet shows the same menu
+held either way, and nothing changes sides between bands. The Studio's bar folds
+its links under 1160 and la carte shows four cards a row from 1200: both are
+measured fits, like the home header's 1280. The intro under the menu shows no
+second large Yasser below 960 (Kūro, the mood and the replay stay). A section head sets its lead beside
+the title from 960 at every desktop width (2026-11-29: it dropped under the title near 1030).
+
+**The Librairie Lanterne by band (owner's survey, decision 7, 2026-11-28; the
+« Lantern Courses » 390x844 phone frames).** Under 960 the passport tree fits its
+box, each branch numbered at its tip, with a numbered key of the eight atlases
+under it (links, each with its count); the route is one vertical path listing
+every stop by its full name and « n / N » (a long atlas lists the act on show,
+the acts as chips). The night stall on a phone shows the crop's three rings
+(lantern, Kūro, book; 46px, 9px apart at 320) and tonight's slip is in the
+lantern; a tablet shows the whole painting above the game, a desktop beside it.
+Hero titles never grow as the screen narrows (40-44px under 960). The shelf's
+books stack on a phone, go two to a row on a tablet (an odd last one across
+both) and three from 960; the shelf's head moves beside the books from 1100 and
+its bar keeps « Commencer un cours » from 1440: both measured fits.
 
 ## Generated illustrations
 
@@ -3048,8 +3115,8 @@ to 720px. The Studio, scene and WorkspaceHQ have their own sets.
 **Sticky budget.** `--nav-h` 73px is the measured height of the fixed
 navbar; the phone bar (`.m-contact`) is 73px and appears after the hero
 (on `/tarifs/` it stays off while the hero, `.tarifs-top`, is in view); the
-language offer is a small fixed pill (`.lang-offer`, 44px hit areas, shown
-only when no language is stored) that moves above the bar; the estimate
+language offer is an inline row at the top of the page since 2026-11-28
+(`.lang-offer`, in the flow, closable, remembered; it covers nothing); the estimate
 panel (`.est-out`) is one constant compact panel (103 to 165px), sticky at
 `top: calc(var(--nav-h) + var(--jump-h))` and only at `max-width:960px` and
 `min-height:600px`; `.to-top` is hidden under 500px of height. The target is

@@ -43,7 +43,7 @@ export const DIR = 'classique';
 export const LEGACY_SRC = ['index.html', 'en/index.html', 'ar/index.html', 'tarifs/index.html', 'en/tarifs/index.html', 'ar/tarifs/index.html', 'scene/index.html'];
 // the files that differ today (or are gone) and are frozen beside them
 export const FROZEN = ['assets/app.js', 'assets/fonts.css', 'assets/themes.css', 'assets/styles.css', 'assets/i18n/fr.js', 'assets/i18n/en.js', 'assets/i18n/ar.js',
-  'tarifs/style.css', 'scene/style.css', 'assets/illus/vista-far.webp', 'assets/illus/vista-mid.webp', 'assets/illus/vista-near.webp', 'assets/illus/dunes.webp'];
+  'tarifs/style.css', 'scene/style.css', 'scene/app.js', 'assets/illus/vista-far.webp', 'assets/illus/vista-mid.webp', 'assets/illus/vista-near.webp', 'assets/illus/dunes.webp'];
 const PAGE_DIRS = new Set(LEGACY_SRC.map((p) => p.replace(/index\.html$/, '')));
 
 const git = (p) => execFileSync('git', ['show', `${FREEZE}:${p}`], { cwd: ROOT, maxBuffer: 1 << 28 });
@@ -126,7 +126,84 @@ function page(from) {
   h = h.replace(/\?v=\d+/g, '?v=' + /\?v=(\d+)/.exec(read('index.html'))[1]);
   // the two strings renamed since (la Librairie is la Lanterne): today's values, baked
   if (!scene) for (const k of RENAMED) h = h.replace(new RegExp(`(data-i18n="${k.replace('.', '\\.')}">)[^<]*(<)`, 'g'), (_, a, b) => a + toMarkup(NOW[lang][k]) + b);
+  return shell(h);
+}
+
+/* The language row (owner's decision 6, 2026-11-29 review): the legacy pages had the 2026-11-26 floating pill (fixed,
+   shown after a scroll or 8 s, docked under the navbar on a phone, over the content) or nothing (the price guides). They
+   get the main pages' row: one line in the flow, under the band and above the navbar, the page's other languages each in
+   its own name (the navbar switch's own links), closable, the choice kept in numidea-lang-offer. shell() writes it into a
+   page and is idempotent; `node scripts/freeze-classique.mjs --shell` applies it to the committed pages without re-freezing. */
+const OFFER = { fr: ['Aussi en', 'Cette page dans une autre langue', 'Fermer'], en: ['Also in', 'This page in another language', 'Close'], ar: ['لغات أخرى', 'هذه الصفحة بلغة أخرى', 'إغلاق'] };
+const LANG_NAMES = { fr: 'Français', en: 'English', ar: 'العربية' };
+const OFFER_JS = `<script>
+  (function () {
+    var row = document.querySelector('.lang-offer'), K = 'numidea-lang-offer';
+    if (!row) return;
+    try { if (localStorage.getItem(K)) return; } catch (e) {}
+    var keep = function () { try { localStorage.setItem(K, '1'); } catch (e) {} };
+    var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+    var top = row.querySelector('.lang-offer-go[hreflang="' + first + '"]:not([aria-current])');
+    if (top) row.insertBefore(top, row.querySelector('.lang-offer-k').nextSibling);
+    row.querySelectorAll('.lang-offer-go').forEach(function (a) { a.addEventListener('click', keep); });
+    row.querySelector('.lang-offer-x').addEventListener('click', function () {
+      keep(); row.hidden = true;
+      var n = document.querySelector('.navbar a[href]'); if (n) n.focus(); else document.body.focus();
+    });
+    row.hidden = false;
+  })();
+</script>`;
+export function shell(h) {
+  if (!h.includes('<header class="navbar')) return h;   // the case page: no navbar, no switch to name the pages
+  const lang = /<html\b[^>]*\slang="([a-z]{2})"/.exec(h)[1];
+  // the 2026-11-26 pill: its comment, its line and its script
+  h = h.replace(/<!-- The page in the browser's own language, offered[\s\S]*?-->\r?\n<p class="lang-offer" hidden>[\s\S]*?<\/p>\r?\n<script>[\s\S]*?<\/script>\r?\n/, '');
+  h = h.replace(/<!-- The language row \(decision 6[\s\S]*?<\/script>\r?\n/, '');
+  const sw = /<div class="lang"[^>]*>([\s\S]*?)<\/div>/.exec(h)[1];
+  const links = ['fr', 'en', 'ar'].map((l) => {
+    const m = new RegExp(`<a href="([^"]*)" hreflang="${l}"[^>]*?(aria-current="page")?>`).exec(sw);
+    if (!m) throw new Error(`no ${l} link in the navbar switch`);
+    return `<a class="lang-offer-go" href="${m[1]}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="page"' : ''}>${LANG_NAMES[l]}</a>`;
+  }).join('');
+  const [k, aria, close] = OFFER[lang];
+  const row = `<!-- The language row (decision 6, 2026-11-29, scripts/freeze-classique.mjs shell()): in the flow under the band,
+     above the navbar, closable; never floating, never over the content. -->
+<nav class="lang-offer" aria-label="${attr(aria)}" hidden><span class="lang-offer-k">${k}</span>${links}<button type="button" class="lang-offer-x" aria-label="${attr(close)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></nav>
+${OFFER_JS}
+`;
+  h = h.replace(/(<nav class="idbar"[^\n]*<\/nav>\r?\n)/, (m) => m + row);
+  if (!h.includes('<nav class="lang-offer"')) throw new Error('no band to put the language row under');
   return h;
+}
+/* the sheet's side of shell(): the row's rules (the pill's are replaced), and the four client cases stacked on a phone
+   (decision 4: a set of six or fewer stacks; they were a sideways rail with dots under 720) */
+const SHELL_CSS = `
+/* ---- shell (2026-11-29 review, scripts/freeze-classique.mjs SHELL_CSS): the language row, in the flow ---- */
+.lang-offer{position:relative;inset:auto;z-index:101;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 var(--s-2);margin:0;
+  min-height:44px;padding:0 max(4px,env(safe-area-inset-right)) 0 max(var(--gutter),env(safe-area-inset-left));border:0;border-bottom:1px solid var(--hairline-2);border-radius:0;
+  background:var(--navy);box-shadow:none;transform:none;font-size:var(--t-small);color:var(--muted)}
+html.mbar-on .lang-offer{transform:none}
+.lang-offer[hidden]{display:none}
+.lang-offer-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase}
+html[dir="rtl"] .lang-offer-k{letter-spacing:0;text-transform:none}
+.lang-offer-go{text-decoration:underline;text-underline-offset:4px}
+.lang-offer .lang-offer-go[aria-current]{display:none}
+.lang-offer-go:not([aria-current])~.lang-offer-go:not([aria-current])::before{content:"·";content:"·" / "";margin-inline-end:var(--s-2);color:var(--muted);text-decoration:none;display:inline-block}
+html[dir="ltr"] .lang-offer .lang-offer-go[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+.lang-offer-x{margin-inline-start:var(--s-2)}
+.lang-offer-go:focus-visible,.lang-offer-x:focus-visible{outline:2px solid var(--crimson);outline-offset:-2px}
+@media (prefers-reduced-motion:no-preference){.lang-offer,.lang-offer[hidden]{transition:none}}
+@media (max-width:720px){.lang-offer,html.mbar-on .lang-offer{top:auto;bottom:auto;inset-inline:auto;justify-content:center;transform:none}}
+/* the four client cases stack on a phone (decision 4), the rail and its dots off */
+@media (max-width:720px){
+  #work .work-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6) 0;margin-inline:0;padding:0;overflow:visible;scroll-snap-type:none}
+  #work .work-grid>.proj{flex:none}
+  .rail-dots{display:none!important}
+}
+`;
+export function shellCss(t) {
+  const i = t.indexOf('\n/* ---- shell (2026-11-29 review');
+  return (i < 0 ? t : t.slice(0, i)) + SHELL_CSS;
 }
 
 // the band's rules, appended to the frozen sheets (the main pages' are in assets/styles.css and scene/style.css): the same
@@ -180,6 +257,7 @@ function frozen(f) {
     t = t.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, (m, q, u) => (u.startsWith('data:') ? m : `url(${q}${move(u, f)}${q})`));
   }
   if (BAND_CSS[f]) t += BAND_CSS[f];
+  if (f === 'assets/styles.css') t = shellCss(t);
   if (/^assets\/i18n\//.test(f)) {
     const lang = f.slice(-5, -3);
     for (const k of RENAMED) {
@@ -224,6 +302,11 @@ export const MANIFEST = 'scripts/classique-manifest.json';
 export const sha = (p) => createHash('sha256').update(readFileSync(join(ROOT, p))).digest('hex');
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv.includes('--shell')) {   // the shell only, on the committed files (no git read, nothing else re-frozen)
+    for (const p of LEGACY_SRC) { const f = join(ROOT, DIR, p); writeFileSync(f, shell(readFileSync(f, 'utf8'))); console.log(`✓ ${DIR}/${p} (shell)`); }
+    const c = join(ROOT, DIR, 'assets/styles.css'); writeFileSync(c, shellCss(readFileSync(c, 'utf8'))); console.log(`✓ ${DIR}/assets/styles.css (shell)`);
+    process.exit(0);
+  }
   const out = (p, data) => { const f = join(ROOT, DIR, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, data); console.log(`✓ ${DIR}/${p} (${data.length.toLocaleString('en')} bytes)`); };
   for (const p of LEGACY_SRC) out(p, page(p));
   for (const f of FROZEN) out(f, frozen(f));

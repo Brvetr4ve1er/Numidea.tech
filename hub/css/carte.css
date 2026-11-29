@@ -32,7 +32,7 @@
 .crt .crt__panel + .crt__panel{margin-top:24px}
 
 .crt .crt__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,auto);column-gap:clamp(16px,1.9vw,26px);row-gap:0;align-items:stretch}
-@media (max-width:1199px){.crt .crt__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1199px){.crt .crt__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}   /* (kept at 1200 in the 600/960 pass, 2026-11-28: four cards need 1200; at 960 « Mascotte & illustration » ran out of its card) */
 
 .crt .cc{position:relative;display:grid;grid-row:span 7;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0;margin-bottom:30px;background:var(--floor);border:2px solid var(--ink);box-shadow:var(--shadow)}
 .crt .cc__bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--ink);color:var(--cream);font:500 var(--t-label)/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
@@ -417,17 +417,18 @@
 :lang(ar) .crt :is(.cc__sum,.crt__srcsum){letter-spacing:0;text-transform:none;font-size:13px}
 .crt .crt__srcsum{width:fit-content;padding:0 4px;color:var(--ink-2)}
 /* a source that wraps keeps one box, so its whole width answers the pointer (an inline link's centre fell beside its two lines) */
-@media (max-width:699px){.crt .crt__src li>a{display:flex;align-items:center;min-height:44px}}
+@media (max-width:599.98px){.crt .crt__src li>a{display:flex;align-items:center;min-height:44px}}
 
-@media (max-width:1199px){
+@media (max-width:959.98px){
   .crt .crt__form{grid-template-columns:repeat(2,minmax(0,1fr))}
   .crt .crt__formh{grid-column:1 / -1}
-  .crt .crt__tabs{flex-wrap:wrap}
 }
+/* the tabs wrap whenever they do not fit (2026-11-28: one switch at 960 left five tabs 44 px past a 960 screen) */
+.crt .crt__tabs{flex-wrap:wrap}
 
 .crt .crt__count{display:none;margin-top:6px;font:500 12px/1 var(--f-mono);letter-spacing:.12em;color:var(--muted);text-align:center}
 
-@media (max-width:699px){
+@media (max-width:599.98px){
   .crt .crt__strip{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px;margin-inline:calc(-1 * var(--gx));padding-inline:var(--gx)}
   .crt .crt__tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--gx));padding:2px var(--gx) 6px}
   .crt .crt__tabs::-webkit-scrollbar{display:none}
@@ -435,11 +436,10 @@
   .crt .crt__lines{flex:none}
   .crt .crt__line{font-size:17px}
   .crt .crt__tabs{min-width:0}
-  .crt .crt__grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,340px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--gx));padding:0 var(--gx) 8px;scroll-padding-inline:var(--gx)}
-  .crt .crt__grid::-webkit-scrollbar{display:none}
-  .crt .cc{scroll-snap-align:start;margin-bottom:10px;margin-inline-end:2px}
+  /* four cards a tab: they stack (mobile pass B, 2026-11-28, the owner's decision 4: sets of six or fewer stack; they were a row that swiped) */
+  .crt .crt__grid{grid-template-columns:minmax(0,1fr)}
+  .crt .cc{margin-bottom:16px}
   .crt .crt__form{grid-template-columns:minmax(0,1fr)}
-  .crt .crt__count{display:block;font-size:13px;color:var(--ink-2)}
   .crt .crt__tabs{-webkit-mask:linear-gradient(90deg,#000 85%,#0000);mask:linear-gradient(90deg,#000 85%,#0000)}
   :dir(rtl) .crt .crt__tabs{-webkit-mask:linear-gradient(270deg,#000 85%,#0000);mask:linear-gradient(270deg,#000 85%,#0000)}
 }
@@ -457,7 +457,7 @@
 /* a mockup's drawn pictures keep their proportions (the AlmaFlow logo on its card, the line-up's silhouettes: vbugs STRETCH) */
 .crt .bcard img,.crt .lineup__row img{object-fit:contain}
 /* on phones the source number and the caption's link are 44 px targets (vbugs SMALLTAP) */
-@media (max-width:699px){
+@media (max-width:599.98px){
   .crt .cc__ref{min-width:44px;height:44px;border-color:transparent;background:none;position:relative}
   .crt .cc__ref::before{content:"";position:absolute;inset:12px;border:1px solid var(--muted);border-radius:99px;pointer-events:none}
   .crt .cc__cap .cc__sec,.crt .cc__bag{min-height:44px}

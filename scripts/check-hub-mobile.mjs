@@ -96,10 +96,13 @@ for (const lang of ['fr', 'en', 'ar']) {
       await q.close(); nOk++;
     }
     if (w === 390) {
-      // the rig's bubble
-      await p.locator('.st-rig__y').tap(); await p.waitForTimeout(2200);
-      const b = await p.evaluate(() => { const r = document.querySelector('.st-bubble').getBoundingClientRect(); return { l: r.left, r: r.right, on: document.querySelector('.st-bubble').classList.contains('on') }; });
-      if (b.on && (b.l < 0 || b.r > 390)) note(`${lang} 390: the rig's bubble is at ${Math.round(b.l)}..${Math.round(b.r)}, off the screen`);
+      // the rig's bubble (2026-11-28, mobile pass B: below 960 px the intro's large Yasser stays out, the game menu above
+      // shows him full length; the intro must then show no second Yasser, and Kūro still answers a tap)
+      if (await p.locator('.st-rig__y').isVisible()) {
+        await p.locator('.st-rig__y').tap(); await p.waitForTimeout(2200);
+        const b = await p.evaluate(() => { const r = document.querySelector('.st-bubble').getBoundingClientRect(); return { l: r.left, r: r.right, on: document.querySelector('.st-bubble').classList.contains('on') }; });
+        if (b.on && (b.l < 0 || b.r > 390)) note(`${lang} 390: the rig's bubble is at ${Math.round(b.l)}..${Math.round(b.r)}, off the screen`);
+      } else if (!(await p.locator('.st-rig__k').isVisible())) note(`${lang} 390: the intro shows neither its Yasser nor Kūro`);
       // the arrows step by one tile
       const step = await p.evaluate(async () => {
         document.documentElement.style.scrollBehavior = 'auto';

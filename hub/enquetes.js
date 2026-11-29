@@ -527,7 +527,7 @@
   function door() {
     var w = el('section', 'enq-door');
     add(w, el('p', 'enq-door__label', T('ui.door.label')), heading('h1', 'enq-door__h', T('ui.door.title')), el('p', 'enq-door__season', T('ui.door.season')), el('p', 'enq-door__line', T('ui.door.line')));
-    add(w, btn('enq-go', T(S.back ? 'ui.door.open' : 'ui.door.start'), function () { game.start(); sfx('tap'); if (S.talk) sfx('yasser'); render('goal'); }, 'go'));
+    add(w, btn('enq-go', T(S.back ? 'ui.door.open' : 'ui.door.start'), function () { game.start(); sfx('tap'); if (S.talk) sfx('yasser'); render('goal'); top(); }, 'go'));
     /* a reload keeps closed depths, XP and a waiting sticker, not the place inside an open case: the door says so */
     if (S.back) add(w, el('p', 'enq-door__kept', T('ui.door.kept')));
     add(w, law());
@@ -542,7 +542,10 @@
   /* ---- B, C. the stall, its rings and its look sheet ---- */
   /* three fixed rings; tonight's slip on the awning, the shelves or the headphones draws a fourth there */
   var RING_GO = { slip: function () { openCase(); }, card: function () { act(game.toCard); }, chart: function () { act(game.toChart); } };
-  function slipAt() { var r = game.rec(), w = r && game.row(r.c); return w ? w.slip : ''; }
+  /* a phone shows the painting's crop with its three rings (the owner's « Lantern Courses » phone frame, decision 7 of
+     2026-11-28): tonight's slip is back in the lantern there, wherever the season puts it on the whole painting */
+  var phone = G.matchMedia ? G.matchMedia('(max-width:599.98px)') : { matches: false };
+  function slipAt() { var r = game.rec(), w = r && game.row(r.c); return w ? (phone.matches ? 'lantern' : w.slip) : ''; }
   function ringList() {
     var p = slipAt(), pl = DATA.places.filter(function (x) { return x.id === p; })[0];
     return pl ? DATA.rings.concat([{ id: pl.id, at: pl.at, opens: 'slip', place: true }]) : DATA.rings;
@@ -553,7 +556,7 @@
     if (S.screen !== 'stall' || wait) return;
     var rec = game.rec();
     ringList().forEach(function (r) {
-      var b = btn('enq-ring' + ((r.id === 'lantern' || r.place) && rec ? ' enq-ring--slip' : '') + (S.sheet === r.id ? ' is-on' : '') + (r.at[1] > 0.85 ? ' enq-ring--up' : '') + (r.at[0] < 0.2 ? ' enq-ring--s' : ''), '', function () { game.look(r.id); sfx('tap'); render('sheet'); }, 'ring-' + r.id);
+      var b = btn('enq-ring' + ((r.id === 'lantern' || r.place) && rec ? ' enq-ring--slip' : '') + (S.sheet === r.id ? ' is-on' : '') + (r.at[1] > 0.85 ? ' enq-ring--up' : '') + (r.at[0] < 0.2 ? ' enq-ring--s' : '') + (r.at[0] > 0.8 ? ' enq-ring--e' : ''), '', function () { game.look(r.id); sfx('tap'); render('sheet'); }, 'ring-' + r.id);
       b.setAttribute('aria-label', T('ring.' + r.id + '.label')); place(b, r.at);
       /* one word under each ring says what it is (its name holds the word); near the foot of the crop it sits above */
       b.appendChild(el('span', 'enq-ring__w', T('ring.' + r.id + '.word')));
@@ -953,6 +956,9 @@
     if (focus === 'sheet' || focus.indexOf('crew-') === 0) near('.enq-talk');
     if (focus === 'top' && n.scrollIntoView && n !== app) { var r = app.getBoundingClientRect(); if (r.top < 0 || r.top > G.innerHeight * 0.5) app.scrollIntoView({ block: 'start', behavior: 'auto' }); }
   }
+  /* the stall opens with its scene on screen: the page goes back to the scene's top, not the button's place (a 320x640
+     phone showed only the panel, the three hotspots above the screen; 2026-11-29 review) */
+  function top() { var r = app.getBoundingClientRect(); if (r.top < 0 || r.top > G.innerHeight * 0.5) app.scrollIntoView({ block: 'start', behavior: 'auto' }); }
   function act(fn, focus) { wait = null; fn(); sfx('tap'); render(focus || 'top'); }
 
   function boot() {
@@ -977,6 +983,8 @@
       var on = !!(e.detail && e.detail.on); if (on === radioOn) return;
       radioOn = on; render(keep());
     });
+    /* a phone turned on its side is a tablet: the rings and the goal line follow (the slip's place changes with them) */
+    if (phone.addEventListener) phone.addEventListener('change', function () { if (S.screen === 'stall') render(null); });
     root.setAttribute('data-enq-ready', lang);
   }
   /* hub/lanterne.js loads first and marks the page once its words are in: the engine waits for that, or for two seconds */

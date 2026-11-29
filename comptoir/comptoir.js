@@ -39,6 +39,9 @@
       sandbox: 'Mode test (sandbox) : aucun argent réel ne circule.',
       offline: 'Le paiement en ligne n’est pas disponible pour le moment. Commandez en dinars sur WhatsApp, ou écrivez-nous.',
       down: 'Le comptoir ne répond pas pour le moment. Écrivez-nous sur WhatsApp : on prend la commande à la main.',
+      waItem: 'Commander sur WhatsApp', waItemAria: (n) => `Commander « ${n} » sur WhatsApp`,
+      waItemMsg: (n, p) => `Salam ! Je voudrais commander au comptoir :\n• ${n} : ${p}\nComment je règle (CCP, BaridiMob ou virement) ?`,
+      sayWa: 'Le paiement en ligne arrive. En attendant, chaque article se commande sur WhatsApp : Kūro répond.',
       cancel: 'Paiement annulé : rien n’a été débité. Ton sac t’attend.',
       wait: 'Confirmation du paiement…', fail: 'Le paiement n’a pas abouti et rien n’a été débité. Réessaie, ou écris-nous.',
       doneK: 'Butin obtenu', paid: 'Paiement reçu. Kūro a posé le sceau : on se met au travail. Un reçu PayPal arrive par e-mail, et on vous écrit sous 24 h.',
@@ -83,6 +86,9 @@
       sandbox: 'Test mode (sandbox): no real money moves.',
       offline: 'Online payment is not available right now. Order in dinars on WhatsApp, or write to us.',
       down: 'The counter is not answering right now. Write to us on WhatsApp and we take the order by hand.',
+      waItem: 'Order on WhatsApp', waItemAria: (n) => `Order “${n}” on WhatsApp`,
+      waItemMsg: (n, p) => `Hello! I'd like to order from the counter:\n• ${n}: ${p}\nHow do I pay (bank transfer, CCP or BaridiMob)?`,
+      sayWa: 'Online payment is on its way. Meanwhile, every item can be ordered on WhatsApp: Kūro answers.',
       cancel: 'Payment cancelled: nothing was charged. Your bag is waiting.',
       wait: 'Confirming the payment…', fail: 'The payment did not go through and nothing was charged. Try again, or write to us.',
       doneK: 'Loot secured', paid: 'Payment received. Kūro stamped the seal: work starts now. A PayPal receipt is on its way by email, and we write to you within 24 h.',
@@ -127,6 +133,9 @@
       sandbox: 'وضع تجريبي (sandbox): لا تتحرك أموال حقيقية.',
       offline: 'الدفع عبر الإنترنت غير متاح حاليًا. اطلب بالدينار على واتساب، أو راسلنا.',
       down: 'الكونتوار لا يستجيب حاليًا. راسلنا على واتساب ونأخذ طلبك يدويًا.',
+      waItem: 'اطلب عبر واتساب', waItemAria: (n) => `اطلب «${n}» عبر واتساب`,
+      waItemMsg: (n, p) => `السلام عليكم! أريد الطلب من الكونتوار:\n• ${n}: ${p}\nكيف أدفع (CCP أو بريدي موب أو تحويل بنكي)؟`,
+      sayWa: 'الدفع عبر الإنترنت قريبًا. في الأثناء، كل منتج يُطلب عبر واتساب: كورو يردّ.',
       cancel: 'أُلغي الدفع: لم يُخصم أي مبلغ. حقيبتك بانتظارك.',
       wait: 'جارٍ تأكيد الدفع…', fail: 'لم يتم الدفع ولم يُخصم أي مبلغ. أعد المحاولة، أو راسلنا.',
       doneK: 'الغنيمة لك', paid: 'تم استلام الدفع. ختم كورو العقد: نبدأ العمل الآن. يصلك إيصال PayPal عبر البريد، ونراسلك خلال 24 ساعة.',
@@ -213,8 +222,12 @@
   }
 
   /* ---------- the shop ---------- */
+  /* the shop. When /api/pay does not answer (or answers without its list), the catalogue is the build's copy of
+     the same list (comptoir/catalog.json, scripts/build-comptoir.mjs) with PayPal off: the shop stays open, every
+     item with its own WhatsApp order button (owner's audit, 2026-11-28: « ne répond pas » read as a closed shop) */
+  const fromBuild = () => fetch('catalog.json').then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => ({ ready: false, paylink: null, catalog: j.catalog }));
   function shop() {
-    status().then((s) => {
+    status().then((s) => (s && s.catalog ? s : Promise.reject(new Error('catalog')))).catch(() => fromBuild()).then((s) => {
       if (!s.catalog) throw new Error('catalog');
       draw(s.catalog, s);
     }).catch(() => {
@@ -227,6 +240,7 @@
 
   function draw(cat, s) {
     const items = cat.items, byId = Object.fromEntries(items.map((i) => [i.id, i]));
+    const byHand = !s.ready && !s.paylink;   // no online payment yet: the counter sells over WhatsApp
     const bag = new Map();
     let tab = 'all', cur = lang === 'en' ? 'USD' : 'EUR', part = 'full', lastTotal = 0, hadCombo = false, hadLvl = false, route = null, ref = null, code = null;
     try {
@@ -313,6 +327,15 @@
           add.addEventListener('click', () => set(i.id, n ? 0 : 1, `[data-id="${i.id}"] .c-add, [data-id="${i.id}"] .c-step button:last-child`));
           foot.append(add);
         }
+        // PayPal off: one prefilled WhatsApp order per item, beside « Ajouter » (the bag still works for a mixed order)
+        if (byHand) {
+          const wa = el('a', 'c-wa-i', t.waItem);
+          wa.href = `${WA}?text=${encodeURIComponent(t.waItemMsg(name(i), fmtDA(i.da)))}`;
+          wa.rel = 'noopener'; wa.target = '_blank';
+          wa.setAttribute('aria-label', t.waItemAria(name(i)));
+          wa.addEventListener('click', () => track(`wa-item-${i.id}`));
+          foot.append(wa);
+        }
         li.dataset.id = i.id;
         li.append(b, foot);
         if (n) li.append(el('span', 'c-stamp', i.max > 1 ? `${t.inBag} ×${n}` : t.inBag));
@@ -344,9 +367,9 @@
     }
 
     // the order as the owner reads it on WhatsApp (and as the copy button gives it)
-    // custom work and digital guides need the buyer's "start now" request (the terms' withdrawal clause);
-    // a bag of sticker sheets only keeps its 14 days and needs no box
-    const needOk = () => [...bag.keys()].some((id) => id !== 'stickers');
+    // custom work and digital guides need the buyer's "start now" request (the terms' withdrawal clause); every
+    // item does since 2026-11-28, when the sticker sheet became what it is, a design service (api/_shop.js)
+    const needOk = () => bag.size > 0;
     const blocked = (e) => {
       if (!needOk() || $('c-ok').checked) return false;
       if (e) e.preventDefault();
@@ -501,6 +524,7 @@
     paintTabs(); paintGrid(); paintBag();
     hadCombo = !!quote().combos.length; hadLvl = quote().canDeposit;
     track('view');
+    if (byHand) say(t.sayWa);
     if (add) { say(t.sayAdd); track(`deeplink-${add.id}`); }
     if (fromLink) { track('code-link'); if (!add) say(t.sayCode); }
 

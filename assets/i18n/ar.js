@@ -335,4 +335,7 @@ var I18N = {
   'menu.kuroName': 'كورو',
   'identity.nav': 'تصميم الموقع',
   'identity.legacyAria': 'LEGACY THEME: عرض الموقع بتصميمه السابق، البسيط والاحترافي',
+  'menu.arcana': 'العدالة',
+  'langOffer.k': 'لغات أخرى',
+  'langOffer.aria': 'هذه الصفحة بلغة أخرى',
 };

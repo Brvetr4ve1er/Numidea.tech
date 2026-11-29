@@ -58,8 +58,8 @@
   /* the older names, now the tempo's: 250 answering, 333 arriving */
   --ease-out:var(--m-ease-enter); --t-hover:var(--m-hover) var(--m-ease-enter); --t-enter:var(--m-enter) var(--m-ease-enter);
 }
-@media (min-width:1100px){:root{--max:min(1580px,93vw);--gut:clamp(40px,3.4vw,64px)}}
-@media (max-width:960px){:root{--gut:clamp(20px,4.6vw,44px)}}
+@media (min-width:960px){:root{--max:min(1580px,93vw);--gut:clamp(40px,3.4vw,64px)}}
+@media (max-width:959px){:root{--gut:clamp(20px,4.6vw,44px)}}
 /* Arabic never goes through the Latin faces (as on the main site). Geist and
    Geist Mono have no Arabic glyphs, so everything set in var(--body) or
    var(--mono) (skip link, visit and contact buttons, phone captions, the
@@ -133,7 +133,7 @@ ol,ul{padding:0;list-style:none}
 /* the header's action is the home page's: 44px tall in the bar */
 /* (.hud .hud-cta: the .btn rule below is as specific and comes later) */
 .hud .hud-cta{display:none;min-height:44px;padding-block:0;white-space:nowrap}
-@media (min-width:721px){.hud .hud-cta{display:inline-flex}}
+@media (min-width:600px){.hud .hud-cta{display:inline-flex}}
 /* The crumb's last step shows from 960 to 1359px, where the bar has room
    for it: under 960px the wordmark, the language and (from 721px) the
    button fill the bar, as on the home page, whose phone bar shows no crumb
@@ -180,19 +180,14 @@ html[dir="rtl"] .intro h1{font-family:var(--ar);font-weight:700;line-height:1.25
 .ix-name{font-weight:600}
 /* the jump affordance: the chip is an anchor to its sheet, so it says down */
 .ix-go{margin-inline-start:auto;color:var(--gold);font-size:16px;line-height:1}
-/* Phones: the five chips scroll sideways in one row, so the first sheet is
-   reached after the lead, not after five stacked cards. */
-@media (max-width:719px){
-  .index ol{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
-    margin-inline:calc(-1 * var(--gut));padding:0 var(--gut) 8px;scroll-padding-inline:var(--gut)}
-  .index li{flex:0 0 auto}
-  .index a{min-width:0;padding:10px;gap:6px;scroll-snap-align:start}
+/* 2026-11-28 mobile pass: the nine chips in a fixed grid, three to a row from
+   600px (they went 6, 5, 4, 3 a row as the screen narrowed) and two to a row
+   on a phone, in the flow (they were a sideways strip wider than the screen) */
+.index ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:599px){
+  .index ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .index a{min-width:0;padding:10px;gap:6px}
   .index .ix-name{font-size:15px}
-  /* at 390 the second chip ended at 392 and the third began at 400, so the
-     strip read as two projects with nothing past them: the chips are tighter,
-     a third of the third one shows, and the row's end fades into "more" */
-  .index ol{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
-  html[dir="rtl"] .index ol{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 56px),transparent)}
 }
 
 /* ---- a sheet ---- */
@@ -231,7 +226,7 @@ html[dir="rtl"] .intro h1{font-family:var(--ar);font-weight:700;line-height:1.25
    gutter of a sheet falls on the same two lines. At 1440 they were three
    column systems (4fr/8fr with a 40px gap, three thirds 20px apart, 5fr/7fr). */
 .sh-body,.gv-body,.sh-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,40px) var(--s-6)}
-@media (min-width:1000px){
+@media (min-width:960px){
   .sh-body,.gv-body,.sh-pair,.sheet .pages{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-6)}
   .sh-body,.gv-body{align-items:start}
   :is(.sh-spec,.gv-ctx,.sh-mob,.pg){grid-column:span 4}
@@ -276,7 +271,7 @@ html[dir="rtl"] .sh-done{font-family:var(--ar);letter-spacing:0;text-transform:n
 
 .sh-block{margin-top:clamp(28px,3.6vw,48px)}
 .pages{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5) var(--s-6)}
-@media (min-width:700px) and (max-width:999px){.pages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:600px) and (max-width:959px){.pages{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pg .frame{border-radius:6px}
 .pg figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:10px}
 .pg b{font-weight:600;font-size:15px}
@@ -314,7 +309,7 @@ html[dir="rtl"] .sh-done{font-family:var(--ar);letter-spacing:0;text-transform:n
 
 /* optional client material */
 .ba{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:24px}
-@media (min-width:700px){.ba{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:600px){.ba{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ba>div{position:relative}
 .ba-tag{position:absolute;top:10px;inset-inline-start:10px;z-index:1;font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;
   padding:6px 9px;border-radius:999px;background:var(--paper);border:1px solid var(--line-2);color:var(--muted)}
@@ -350,9 +345,9 @@ html[dir="rtl"] .gv-n{letter-spacing:0}
 .group{font:700 clamp(22px,2.6vw,30px)/1.2 var(--display);margin-bottom:var(--s-5);text-wrap:balance}
 html[dir="rtl"] .group{font-family:var(--ar)}
 .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6)}
-@media (min-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* between 700 and 999px a card that is opened takes the row, its full sheet laid out in the page's width, not half of it */
-@media (min-width:700px) and (max-width:999px){.sh-card:has(.sh-more[open]){grid-column:1/-1}}
+@media (min-width:600px) and (max-width:959px){.sh-card:has(.sh-more[open]){grid-column:1/-1}}
 .sh-card{display:flex;flex-direction:column;gap:var(--s-4);margin:0}
 .sh-card .sh-head{margin:0;padding-bottom:var(--s-4)}
 .sh-card .sh-head h2{font-size:clamp(24px,2.4vw,32px)}
@@ -380,14 +375,14 @@ html[dir="rtl"] .group{font-family:var(--ar)}
 .sh-full :is(.gv-ctx,.gv-list,.sh-mob,.sh-sys,.pg){grid-column:auto}
 .sh-full .gv-ctx{position:static}
 .sh-full .pages{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5)}
-@media (min-width:700px){.sh-full .pages{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}}
+@media (min-width:600px){.sh-full .pages{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}}
 .sh-full .pg figcaption{flex-direction:column;align-items:flex-start;gap:2px}
 .sh-full .pg code{overflow-wrap:anywhere}
 .sh-full .phones{display:grid;max-width:none;margin:0;padding:0;overflow:visible;grid-template-columns:repeat(2,minmax(0,1fr))}
 .sh-full .ph{flex:none}
 .sh-full .swatches{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
 .sh-full .swatches b{overflow-wrap:normal}
-@media (max-width:699px),(max-width:999px) and (max-height:560px){.sh-more{width:100%}.sh-more summary{width:100%;justify-content:center}}
+@media (max-width:599px){.sh-more{width:100%}.sh-more summary{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.sh-more .chev{transition:none}}
 
 /* ---- the one button: the home page's .btn (assets/styles.css, which this
@@ -428,7 +423,7 @@ html[dir="rtl"] .outro-q{font-family:var(--ar)}
    hidden too, so its two links leave the Tab order. 10 + 52 + 10 + 1 =
    73px; a control focused under it is scrolled clear of it. */
 .m-contact{display:none}
-@media (max-width:720px) and (min-height:561px),(max-width:479px){
+@media (max-width:599px){
   .m-contact{position:fixed;inset-inline:0;bottom:0;z-index:15;display:flex;gap:10px;
     padding:10px max(var(--gut),env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(var(--gut),env(safe-area-inset-left));
     background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);
@@ -500,7 +495,7 @@ html.viewing{overflow:hidden}
   html:active-view-transition-type(case)::view-transition-old(case-shot),
   html:active-view-transition-type(case)::view-transition-new(case-shot){height:100%;object-fit:cover}
 }
-@media (max-width:699px),(max-width:999px) and (max-height:560px){
+@media (max-width:599px),(max-width:959px) and (max-height:560px){
   .viewer,.viewer.is-tall,.viewer-pane{width:100vw;max-width:none;height:100vh;max-height:none;margin:0;border:0;border-radius:0}
   @supports (height:1dvh){.viewer,.viewer.is-tall,.viewer-pane{height:100dvh;max-height:none}}
   .viewer-pane{display:grid;place-items:center;touch-action:pan-x pan-y pinch-zoom}
@@ -514,7 +509,7 @@ html.viewing{overflow:hidden}
 }
 
 @media (prefers-reduced-motion:reduce){.frame img,.phone img{transition:none}.zoom:hover img{transform:none}}
-@media (max-width:600px){
+@media (max-width:599px){
   .sheet{--sh-pad:16px;border-radius:2px}
   .visit{margin-inline-start:0;width:100%;justify-content:center}
 }
@@ -526,7 +521,7 @@ html.viewing{overflow:hidden}
    system. The phones and the other pages each scroll sideways in one
    strip, the next one peeking in at the edge. At 390 the sheet's phone
    captures came after four desk frames at 0.22 scale, nine screens down. */
-@media (max-width:699px),(max-width:999px) and (max-height:560px){
+@media (max-width:599px){
   .sheet:not(.sh-card){display:flex;flex-direction:column}
   .sheet:not(.sh-card) :is(.sh-body,.sh-spec,.sh-pair){display:contents}
   .sheet:not(.sh-card) .sh-sum{order:1}
@@ -543,10 +538,10 @@ html.viewing{overflow:hidden}
   /* the offer is one text link here: the phone bar carries the two buttons */
   .sh-act .btn-teal{display:none}
   .sh-act .btn-primary{flex:0 1 auto;min-height:44px;padding:0;background:none;border:0;box-shadow:none;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
-  .phones,.pages{display:flex;gap:var(--s-3);max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
-    margin-inline:calc(-1 * var(--sh-pad));padding:0 var(--sh-pad) 8px;scroll-padding-inline:var(--sh-pad)}
-  .ph{flex:0 0 248px;scroll-snap-align:start}
-  .pg{flex:0 0 85%;scroll-snap-align:start}
+  /* 2026-11-28 mobile pass (decision 4): the two phone captures side by side and the pages one under the other, in
+     the flow; they were sideways rails wider than the screen */
+  .phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3);max-width:none}
+  .pages{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);max-width:none}
   /* the two cards that are not client work stack here (a strip made "the full sheet" open inside one 298px card, 5 screens tall) */
   /* the spec's labels beside their values, as on a desk, and the palette
      three to a row on short chips: together they were a screen per sheet */
@@ -609,7 +604,7 @@ html[dir="rtl"] .arr{transform:scaleX(-1)}
    the wordmark and the 138px language group share one row down to 320px.
    Below that the row wraps and the header grows: reserve that height, so
    focus is never scrolled under it. */
-@media (max-width:719px){.hud-bar{gap:var(--s-3)}.hud-logo .wm{height:12px}}
+@media (max-width:599px){.hud-bar{gap:var(--s-3)}.hud-logo .wm{height:12px}}
 @media (max-width:319px){:root{--hud-h:121px}.hud-bar{flex-wrap:wrap}}
 /* Arabic inside a French or English page (the ع language button) is set in
    the Arabic face, as on the home page, not a system fallback. */
@@ -639,7 +634,7 @@ html[dir="ltr"] [lang="ar"]{font-family:var(--ar);letter-spacing:0}
    keeps its explicit region role, scripts/build-scene.mjs) so their parts
    take the sheet's own tracks: the spec and the client note on the left,
    the capture, the gains heading and its list on the right. ---- */
-@media (min-width:1000px){
+@media (min-width:960px){
   .sheet:not(.sh-card){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-6);align-items:start;grid-template-rows:auto auto auto auto}
   .sheet:not(.sh-card)>*{grid-column:1/-1}
   .sheet:not(.sh-card) :is(.sh-body,.gv,.gv-body){display:contents}
@@ -655,7 +650,7 @@ html[dir="ltr"] [lang="ar"]{font-family:var(--ar);letter-spacing:0}
    the client note, where the gains list left 300px of empty sheet, and the
    visual system takes the whole width, its palette and its faces on one
    line. The pair's wrapper flattens like the body's. ---- */
-@media (min-width:1100px){
+@media (min-width:960px){
   .sheet:not(.sh-card) .sh-pair{display:contents}
   .sheet:not(.sh-card) .gv-list{grid-row:4/span 2}
   .sheet:not(.sh-card) .sh-pair>.sh-mob{grid-column:1/span 4;grid-row:5;margin-top:var(--s-6)}
@@ -670,7 +665,7 @@ html[dir="ltr"] [lang="ar"]{font-family:var(--ar);letter-spacing:0}
    5 and 7 (the title block is the narrower side): the title block beside the
    capture, the client note beside the gains, the phones beside the visual
    system. */
-@media (min-width:700px) and (max-width:999px) and (min-height:561px){
+@media (min-width:600px) and (max-width:959px){
   .sheet:not(.sh-card){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);align-items:start;grid-template-rows:auto auto auto auto}
   .sheet:not(.sh-card)>*{grid-column:1/-1}
   .sheet:not(.sh-card) :is(.sh-body,.gv,.gv-body){display:contents}
@@ -777,7 +772,7 @@ html[dir="rtl"] .btn{font-family:var(--ar);font-weight:700;text-transform:none;l
 :is(.btn-primary,.btn-teal):active{transform:translate(calc(4px * var(--dx)),4px);box-shadow:calc(2px * var(--dx)) 2px 0 var(--drop)}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 /* the phone bar: the two slabs on the page's own ground behind a 2px edge */
-@media (max-width:720px) and (min-height:561px),(max-width:479px){
+@media (max-width:599px){
   .m-contact{border-top:2px solid var(--edge);background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}
   .m-contact .btn{box-shadow:calc(4px * var(--dx)) 4px 0 var(--drop)}
 }
@@ -785,7 +780,7 @@ html[dir="rtl"] .btn{font-family:var(--ar);font-weight:700;text-transform:none;l
 .index a,.visit{border-radius:0;border:2px solid var(--edge)}
 /* the index's 2px edge takes its extra pixel from the padding, so the name keeps the width it had (2026-11-28): one pixel less tipped "Annuaire industriel algérien" onto a third line when the Arabic page's face arrived, a 0.017 shift at 1280 */
 .index a{padding:9px 15px}
-@media (max-width:719px){.index a{padding:9px}}
+@media (max-width:599px){.index a{padding:9px}}
 .visit{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 html[dir="rtl"] .visit{letter-spacing:0;text-transform:none;font-family:var(--ar);font-size:14px}
 
@@ -798,5 +793,25 @@ html[dir="rtl"] .visit{letter-spacing:0;text-transform:none;font-family:var(--ar
 .idbar-a:hover{color:var(--ink)}
 .idbar-a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 /* 2026-11-28 integration: on phones and touch screens the band is 45px so its link is a 44px tap target (vbugs SMALLTAP) */
-@media (max-width:680px),(pointer:coarse){.idbar{height:45px}}
+@media (max-width:599px),(pointer:coarse){.idbar{height:45px}}
 @media print{.idbar{display:none}}
+
+/* 2026-11-28 mobile pass: below 960px a sheet's head, its offer and its
+   Studio links keep one shape (they wrapped by text width: a title beside
+   its link at 900, above it at 768; the two buttons side by side or not) */
+@media (max-width:959px){
+  .sh-head>h2{flex:1 0 100%;order:-1}
+  .sh-head>.sh-no{order:-2}
+  .sh-head .visit{margin-inline-start:0;flex:0 0 auto;order:2}
+  .sh-head::after{content:"";flex:1 0 100%;order:1}
+  .sh-act,.outro-acts{flex-direction:column;align-items:flex-start}
+  .sh-act small{flex:none}
+}
+/* from 960px: the head on one row, the title taking what is left (a long name wraps inside it, the link stays at the
+   row's end); the Studio links one under the other at every width */
+@media (min-width:960px){
+  .sh-head{flex-wrap:nowrap}
+  .sh-head>h2{flex:0 1 auto;min-width:0}
+  .sh-head>:not(h2){flex:none}
+}
+.sh-studio{flex-direction:column;align-items:flex-start}

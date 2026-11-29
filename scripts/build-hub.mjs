@@ -385,6 +385,9 @@ const CARTE = carte({ ESTIMATE, PRICES, DICT, LANGS, fail, esc, attr, HUB });
 const waPreview = 'https://wa.me/213672412578?text=' + encodeURIComponent(DICT.fr['contact.previewMsg']);
 const holes = {
   base: BASE, stamp, ayn: AYN, waPreview: attr(waPreview),
+  // the game menu's intro line in each language, on the element itself (2026-11-28, mobile pass B): the intro types it
+  // in the first second, before a slow phone has the 240-310 kB dictionary, so EN/AR typed the French « le studio de nuit »
+  menuLineEn: attr(DICT.en['menu.line']), menuLineAr: attr(DICT.ar['menu.line']),
   prices: JSON.stringify(PRICES).replace(/</g, '\\u003c'),
   // the French strings app.js writes itself (the rig, the estimator's
   // labels, the process card's mood, the cases' badges): a French visitor
