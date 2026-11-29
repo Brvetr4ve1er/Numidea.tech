@@ -209,6 +209,11 @@
     var rtl = el.root.getAttribute('dir') === 'rtl', E = (rtl ? -1 : 1) * (Math.min(innerWidth, 900) * .2 + 90);
     var from = dir === 'in' ? E : 0, to = dir === 'in' ? 0 : E, left = (to - from) < 0;
     var kw = el.kw, f = 0, T = 1300;
+    // the walk never leaves the screen: a box past the edge widens a phone's layout viewport (and aborts a view transition)
+    kw.style.transition = 'none'; kw.style.transform = 'none'; kw.hidden = false;
+    var r = kw.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    E = (E < 0 ? -1 : 1) * Math.max(0, Math.min(Math.abs(E), E < 0 ? r.left - 4 : vw - r.right - 4));
+    from = dir === 'in' ? E : 0; to = dir === 'in' ? 0 : E;
     el.kb.classList.add('is-out');
     kw.classList.toggle('is-flip', left);
     kw.style.transition = 'none'; kw.style.transform = 'translateX(' + from + 'px)'; kw.hidden = false;
