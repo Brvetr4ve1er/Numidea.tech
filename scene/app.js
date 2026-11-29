@@ -18,7 +18,7 @@
 
   /* A phone, or a phone on its side: the viewer is the whole screen and the
      sheet's technical part folds (style.css's phone rules, the same query) */
-  var phone = window.matchMedia('(max-width: 699px), (max-width: 999px) and (max-height: 560px)');
+  var phone = window.matchMedia('(max-width: 599px)');
 
   /* image viewer: progressive — without JS (or <dialog>) the link opens the
      file. On a desk the image is fitted to the screen and a click closes it.

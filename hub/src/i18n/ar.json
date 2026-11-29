@@ -48,6 +48,54 @@
     "replay": "إعادة",
     "replayL": "إعادة المقدمة"
   },
+  "menu": {
+    "aria": "@home:menu.aria",
+    "nav": "@home:menu.nav",
+    "line": "@home:menu.line",
+    "skip": "@home:menu.skip",
+    "replay": "@home:menu.replay",
+    "cut": "@home:menu.cut",
+    "kuroName": "@home:menu.kuroName",
+    "arcana": "@home:menu.arcana",
+    "tarifs": {
+      "label": "@home:menu.tarifs.label",
+      "sub": "@home:menu.tarifs.sub",
+      "say": "@home:menu.tarifs.say",
+      "kuro": "@home:menu.tarifs.kuro"
+    },
+    "contact": {
+      "label": "@home:menu.contact.label",
+      "sub": "@home:menu.contact.sub",
+      "say": "@home:menu.contact.say",
+      "kuro": "@home:menu.contact.kuro",
+      "wa": "@home:wa.hello"
+    },
+    "travaux": {
+      "label": "@home:menu.travaux.label",
+      "sub": "@home:menu.travaux.sub",
+      "say": "@home:menu.travaux.say",
+      "kuro": "@home:menu.travaux.kuro"
+    },
+    "lanterne": {
+      "label": "@home:menu.lanterne.label",
+      "sub": "@home:menu.lanterne.sub",
+      "say": "@home:menu.lanterne.say",
+      "kuro": "@home:menu.lanterne.kuro",
+      "back": "@home:menu.lanterne.back"
+    },
+    "bible": {
+      "label": "@home:menu.bible.label",
+      "sub": "@home:menu.bible.sub",
+      "say": "@home:menu.bible.say",
+      "kuro": "@home:menu.bible.kuro"
+    },
+    "apercu": {
+      "label": "المعاينة",
+      "sub": "صفحتك قبل الدفع",
+      "say": "صفحتك الرئيسية أولاً، بمحتواك، خلال 5 أيام عمل. مجاناً.",
+      "kuro": "ينتظر"
+    }
+  },
   "rig": {
     "alt": "ياسر، مؤسّس نوميديا، مع قهوته، وكورو، قطّه الأسود",
     "poke": "اجعل ياسر يتكلّم",
@@ -6393,7 +6441,7 @@
         "max": "بلغت آخر رتبة. الفانوس لك.",
         "up": "بلغت رتبة: {name}. رسمة جديدة تنضم إلى دفترك.",
         "close": "إغلاق",
-        "code": "الرمز {code}: خصم 5٪ على أول مشروع، مرة واحدة لكل عميل. يؤكده ياسر على واتساب.",
+        "code": "الرمز {code}: خصم 5٪ على حقيبتك في الكونتوار، مرة واحدة لكل عميل.",
         "comK": "طلبية",
         "comT": "أنهيت «{b}». الاستوديو يصنع الشيء نفسه فعلًا، من أجلك.",
         "comPrice": "عرض الأسعار",
@@ -6435,7 +6483,33 @@
         "tapeCase": "حُلّت القضية",
         "tapeSeal": "وُجد ختم",
         "tapeEp": "انتهت الحلقة",
-        "badge": "الرتبة {n} · {name} · تابِع"
+        "badge": "الرتبة {n} · {name} · تابِع",
+        "codeGo": "ضعه في الحقيبة ←",
+        "o": {
+          "2": "الفتيل",
+          "3": "حجر القدح",
+          "4": "الزجاجة",
+          "5": "مفتاح المحل",
+          "6": "الحلقة النحاسية",
+          "7": "ختم كورو",
+          "8": "المقبض",
+          "9": "زيت الليل",
+          "10": "الفانوس"
+        },
+        "od": {
+          "2": "بدونه لا يشتعل شيء. أبقِه جافًا.",
+          "3": "ضربة واحدة، شرارة واحدة. والباقي عليك.",
+          "4": "تحمي الشعلة من ريح المدينة.",
+          "5": "يفتح المحل، وكذلك الرمز في الأسفل.",
+          "6": "تجمع كل شيء معًا، مثل تجليد متقن.",
+          "7": "أسقطه كورو عمدًا، ولن يعترف بذلك أبدًا.",
+          "8": "لتحمل النور أينما ذهبت.",
+          "9": "يحترق طويلًا، خصوصًا بعد منتصف الليل.",
+          "10": "اكتمل. صار ينير طريقك الآن."
+        },
+        "find": "اكتشاف",
+        "sound": "الصوت",
+        "soundK": "تشغيل صوت عند كل اكتشاف"
       }
     },
     "cast": {
@@ -8784,7 +8858,10 @@
               "chat": "محادثة"
             }
           }
-        }
+        },
+        "toBag": "أو الآن مباشرة: ساعة مع ياسر لترتيب حسابك البنكي، بسعر ثابت.",
+        "toBagGo": "ضع المكالمة في الحقيبة ←",
+        "ogAlt": "بنكي بلا فخاخ، الكتاب الثامن من مكتبة الفانوس: رسم لياسر يقرأ تنبيهًا على الهاتف، وفوق الشاشة صنّارة حمراء، وكورو القط الأسود يمدّ مخلبه"
       }
     },
     "stub": {

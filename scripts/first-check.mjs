@@ -27,6 +27,11 @@ async function snapshot(browser, url, theme, [width, height], refuse) {
   await page.evaluate(() => document.fonts.ready);
   // app.js gives the header button its classes when the browser is idle: wait for them
   await page.waitForFunction(() => { const c = document.querySelector('.nav-cta'); return !c || c.classList.contains('btn'); }, null, { timeout: 5000 }).catch(() => {});
+  // the wiring itself: home-first.css in the head, styles.css only in the body
+  const head = await page.evaluate(() => [...document.head.querySelectorAll('link[rel=stylesheet]')].map((l) => l.getAttribute('href')));
+  const wiring = [];
+  if (head.some((h) => /(^|\/)assets\/styles\.css/.test(h))) wiring.push('the head links styles.css: it blocks the first paint');
+  if (!head.some((h) => /(^|\/)assets\/home-first\.css/.test(h))) wiring.push('the head does not link home-first.css');
   const out = await page.evaluate(() => {
     const main = document.querySelector('main');
     const above = [...document.querySelectorAll('body *')].filter((e) => e !== main && !main.contains(e)
@@ -45,7 +50,7 @@ async function snapshot(browser, url, theme, [width, height], refuse) {
     return rows;
   });
   await ctx.close();
-  return out;
+  return { rows: out, wiring };
 }
 
 export async function firstCheck() {
@@ -55,9 +60,9 @@ export async function firstCheck() {
   try {
     for (const w of WIDTHS) for (const theme of THEMES) for (const p of PAGES) {
       const url = site.base + '/' + p;
-      const full = await snapshot(browser, url, theme, w, false);
-      const first = await snapshot(browser, url, theme, w, true);
-      const diffs = [];
+      const { rows: full, wiring } = await snapshot(browser, url, theme, w, false);
+      const { rows: first } = await snapshot(browser, url, theme, w, true);
+      const diffs = [...wiring];
       for (const k of Object.keys(full)) {
         if (!first[k]) { diffs.push(`${k}: missing`); continue; }
         // the page's own height comes from <main>, which the refused sheet lays out differently

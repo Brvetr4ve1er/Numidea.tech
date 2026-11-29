@@ -211,6 +211,8 @@
         $('.list__st', b).textContent = st ? ', ' + t('lant.ui.state.' + st) : '';
       });
       $$('[data-lt-act-go]').forEach(function (c) { c.setAttribute('aria-pressed', String(actOf(cur).id === c.getAttribute('data-lt-act-go'))); });
+      /* a long atlas's path under 960 lists the act on show (hub/css/lanterne.css .list--many) */
+      $$('[data-lt-grp]').forEach(function (g) { g.classList.toggle('is-current', actOf(cur).id === g.getAttribute('data-lt-grp')); });
       var sel = $('[data-lt-jump]'); if (sel) { $$('option', sel).forEach(function (o) { var k = K(o.value); o.textContent = t(k.name) + (k.sub ? ' · ' + t(k.sub) : ''); }); sel.value = cur; }
       var pos = $('[data-lt-mini-pos]'); if (pos) pos.textContent = (ids.indexOf(cur) + 1) + ' / ' + ids.length;
     }
@@ -377,7 +379,7 @@
       var url = location.pathname + location.search + '#' + id;
       if (o.push) history.pushState({ id: id }, '', url); else if (o.replace) history.replaceState({ id: id }, '', url);
       if (o.focus) {
-        (matchMedia('(max-width:1010px)').matches ? s : $('#quartiers')).scrollIntoView({ block: 'start', behavior: 'auto' });
+        (matchMedia('(max-width:959.98px)').matches ? s : $('#quartiers')).scrollIntoView({ block: 'start', behavior: 'auto' });
         $('.dossier__h', s).focus({ preventScroll: true });
         live.textContent = t('lant.ui.live', { i: ids.indexOf(id) + 1, N: ids.length, q: name(id) });
       }
@@ -687,6 +689,7 @@
       total += b.ids.length; earned += got.length;
       /* the tree of knowledge: the leaves won, the twigs that hold one, the branch's ink up to its share */
       got.forEach(function (id) { var lf = $('[data-lt-tree="' + id + '"]'); if (lf) lf.setAttribute('data-earned', 'true'); });
+      var tn = $('[data-lt-tree-n="' + b.slug + '"]'); if (tn) tn.textContent = got.length + ' / ' + b.ids.length;
       var tb = $('[data-lt-tree-b="' + b.slug + '"]');
       if (tb) {
         tb.style.setProperty('--p', String(got.length / b.ids.length));
@@ -727,8 +730,14 @@
     var fig = $('[data-lt-tree-fig]');
     if (fig) {
       fig.hidden = false;
-      /* on a phone the drawing scrolls: open it on the trunk, not on its first atlas name */
-      var sc = $('.tree__scroll', fig); if (sc.scrollWidth > sc.clientWidth) sc.scrollLeft = (root.dir === 'rtl' ? -1 : 1) * (sc.scrollWidth - sc.clientWidth) / 2;
+      /* under 960 the drawing fits its box (mobile pass, 2026-11-28): the atlas names give way to numbers (the key under
+         it names them), so the view closes in on the tree itself, measured once the names are out */
+      var tsv = $('.tree__svg', fig), vb0 = tsv.getAttribute('viewBox'), narrow = matchMedia('(max-width:959.98px)');
+      var fit = function () {
+        if (!narrow.matches) { tsv.setAttribute('viewBox', vb0); return; }
+        try { var bb = tsv.getBBox(); if (bb.width > 0) tsv.setAttribute('viewBox', [bb.x - 6, bb.y - 6, bb.width + 12, bb.height + 12].map(function (v) { return Math.round(v); }).join(' ')); } catch (e) {}
+      };
+      fit(); if (narrow.addEventListener) narrow.addEventListener('change', fit);
       var cap = $('[data-lt-tree-say]', fig), kq = $('[data-lt-tree-ks]', fig), hint = cap.innerHTML;
       if (earned) fig.setAttribute('data-lit', 'true');
       /* a leaf under the pointer: its quarter named, and the keepsake it gave, when won */

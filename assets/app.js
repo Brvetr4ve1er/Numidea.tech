@@ -696,7 +696,7 @@
     if (menu) menu.inert = true;
     // a viewport grown past the phone layout (a rotation, a window widened)
     // closes the menu: it stayed open there, invisible, the page's scroll locked
-    var wideMq = window.matchMedia('(min-width: 961px)');
+    var wideMq = window.matchMedia('(min-width: 960px)');
     var onWide = function (e) { if (e.matches) setMenu(false, true); };
     if (wideMq.addEventListener) wideMq.addEventListener('change', onWide); else if (wideMq.addListener) wideMq.addListener(onWide);
 
@@ -717,7 +717,7 @@
     (function () {
       var cta = document.querySelector('.nav-cta'), bar = document.querySelector('.navbar .bar'), pill = document.querySelector('.nav-right .lang');
       if (!cta || !bar) return;
-      var from = window.matchMedia('(min-width: 700px)'), t0 = 0;
+      var from = window.matchMedia('(min-width: 600px)'), t0 = 0;
       var clipped = function (el) { return !!el && el.scrollWidth > el.clientWidth + 1; };
       var fit = function () {
         var show = from.matches;
@@ -845,7 +845,7 @@
        button's own section. scrollIntoView() follows scroll-padding and
        scroll-behavior, so reduced motion stays instant. Nothing is focused:
        a phone's keyboard would cover the message. */
-    var stacked = window.matchMedia('(max-width: 960px)');
+    var stacked = window.matchMedia('(max-width: 959px)');
     function toForm() {
       var f = document.getElementById('contact-form');
       if (f && stacked.matches) requestAnimationFrame(function () { f.scrollIntoView(); });
@@ -1446,7 +1446,7 @@
       document.documentElement.classList.add('mbar');
       // as in styles.css: phones, but not a phone on its side (short and at
       // least 480px wide), where the bar would cover a third of the screen
-      var mq = window.matchMedia('(max-width: 720px) and (min-height: 561px), (max-width: 479px)');
+      var mq = window.matchMedia('(max-width: 599px)');
       var guide = !!document.querySelector('main.tarifs');
       var inView = { contact: false, footer: false, offer: false, est: false }, menuOpen = false;
       var lastY = scrollPos, run = 0, up = 0, away = false, restT = 0, jumpT = 0, jumping = false;
@@ -1538,7 +1538,7 @@
         var lg = document.querySelector('.navbar .lang');
         var cur = lg && lg.querySelector('a[aria-current]');
         if (!cur) return;
-        var one = window.matchMedia('(max-width: 720px)');
+        var one = window.matchMedia('(max-width: 1279px)');
         var set = function (open) { lg.classList.toggle('open', open); cur.setAttribute('aria-expanded', open ? 'true' : 'false'); };
         var sync = function () {
           if (one.matches) { cur.setAttribute('role', 'button'); cur.setAttribute('aria-haspopup', 'true'); cur.setAttribute('aria-expanded', 'false'); }
@@ -1609,7 +1609,14 @@
     try {
       (function () {
         var tiers = document.querySelector('#pricing .tiers');
-        if (!tiers || document.querySelector('main.tarifs')) return;
+        /* 2026-11-28 mobile pass (owner's decisions 4 and 5): a set of three is
+           never one-at-a-time behind tabs; the tiers stack on a phone and a
+           tablet, Essentiel, Studio, Moteur, as the price guide's do, with
+           Studio's list open and highlighted (index.html opens it, styles.css
+           marks .tier-pop) and the two others folded. The tabs stay written
+           below, off. */
+        var TIER_TABS = false;   // 2026-11-28: off by the owner's decisions 4 and 5 (see above); the tab code below is kept, unused
+        if (!TIER_TABS || !tiers) return;
         var cards = [].slice.call(tiers.querySelectorAll(':scope > .tier'));
         if (cards.length < 2) return;
         var sw = document.createElement('div');
@@ -1663,7 +1670,7 @@
         document.addEventListener('numidea:lang', floor);
         tiers.classList.add('tt');
         document.addEventListener('numidea:lang', names);
-        if (window.matchMedia('(max-width: 720px)').matches) cards.forEach(function (c) { var d = c.querySelector('.t-incl'); if (d) d.open = false; });
+        if (window.matchMedia('(max-width: 599px)').matches) cards.forEach(function (c) { var d = c.querySelector('.t-incl'); if (d) d.open = false; });
       })();
     } catch (e) { if (window.console && console.error) console.error(e); }
 
@@ -1686,12 +1693,12 @@
           // a tap on the title or the tagline does the same (a pointer's reach; the button is the keyboard's)
           row.addEventListener('click', function (e) {
             if (e.target.closest('a, button, .brief, .fam')) return;
-            if (window.matchMedia('(max-width: 960px)').matches) flip();
+            if (window.matchMedia('(max-width: 959px)').matches) flip();
           });
         });
         sec.classList.add('svc-fold');
         var fold = sec.querySelector('details.capabilities');
-        var openFold = function () { if (fold && window.matchMedia('(max-width: 960px)').matches) { fold.open = true; fold.classList.add('svc-flat'); } };
+        var openFold = function () { if (fold && window.matchMedia('(max-width: 959px)').matches) { fold.open = true; fold.classList.add('svc-flat'); } };
         openFold();
       })();
     } catch (e) { if (window.console && console.error) console.error(e); }
@@ -2241,7 +2248,7 @@
           if (e.isIntersecting) { e.target.classList.add('lz-on'); vio.unobserve(e.target); }
         });
       }, { rootMargin: '0px' });
-      var phoneMq = window.matchMedia('(max-width: 720px)');
+      var phoneMq = window.matchMedia('(max-width: 599px)');
       lz.forEach(function (el) { (phoneMq.matches && el.classList.contains('vista') ? vio : lio).observe(el); });
       var aio = new IntersectionObserver(function (es) {
         es.forEach(function (e) {

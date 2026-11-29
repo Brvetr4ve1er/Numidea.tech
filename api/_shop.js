@@ -37,15 +37,16 @@ export const ITEMS = [
   { id: 'papeterie', cat: 'services', da: 30000, max: 1, src: 'DESIGN.print.papeterie', n: { fr: 'Pack papeterie', en: 'Stationery pack', ar: 'حزمة القرطاسية' } },
   { id: 'app10', cat: 'services', da: 120000, max: 1, src: 'DESIGN.ui.app10', n: { fr: 'Maquette · app 10 écrans', en: 'Mock-up · 10-screen app', ar: 'نموذج تصميم · تطبيق 10 شاشات' } },
   { id: 'pack1', cat: 'services', da: 45000, max: 1, src: 'DESIGN.pack.ref1', n: { fr: 'Packaging · 1 référence', en: 'Packaging · 1 product', ar: 'تغليف · مرجع واحد' } },
+  // 2026-11-28 (owner's audit): DESIGN.stick.planche6 is the design service for a sheet of 6 stickers, not a printed
+  // sheet: it was listed under produits as « Planche de 6 stickers Kūro » and read as a physical item. Same id and price.
+  { id: 'stickers', cat: 'services', da: 25000, max: 1, src: 'DESIGN.stick.planche6', n: { fr: 'Design d’une planche de 6 stickers', en: 'Design of a sheet of 6 stickers', ar: 'تصميم لوحة من 6 ملصقات' } },
   // Courses: « L'argent, sans jargon », one-to-one
   { id: 'appel', cat: 'cours', da: 3000, max: 6, src: 'PRICE_MODEL.argent.base.0', n: { fr: 'Appel 60 min · L’argent, sans jargon', en: '60-min call · Money, minus the jargon', ar: 'مكالمة 60 دقيقة · المال بلا تعقيد' } },
   { id: 'setup', cat: 'cours', da: 6000, max: 1, src: 'PRICE_OPTS.setup.add.0', n: { fr: 'Mise en place accompagnée', en: 'Guided setup', ar: 'إعداد مرافَق' } },
   { id: 'pack', cat: 'cours', da: 15000, max: 1, src: 'PRICE_OPTS.pack.add.0', n: { fr: 'Pack de départ freelance', en: 'Freelance starter pack', ar: 'حزمة انطلاق المستقل' } },
   // Products
   { id: 'guides', cat: 'produits', da: 4000, max: 1, src: 'PRICE_OPTS.guides.add.0', n: { fr: 'Guides et modèles · la collection', en: 'Guides and templates · the set', ar: 'الأدلة والنماذج · المجموعة' } },
-  // The design of a 6-sticker sheet (the carte's Stickers & merch line), a service. The Kūro sticker sheets
-  // themselves are a physical product sold on tr4velerz.studio (owner, 2026-11-28), not here.
-  { id: 'stickers', cat: 'services', da: 25000, max: 1, src: 'DESIGN.stick.planche6', n: { fr: 'Design · planche de 6 stickers', en: 'Design · a sheet of 6 stickers', ar: 'تصميم · لوحة من 6 ملصقات' } },
+
 ];
 
 /* The combo is the site's own bundle rule (PRICE_MODEL.argent.kit): the setup and the pack with at least one
@@ -55,12 +56,17 @@ export const COMBOS = [
     n: { fr: 'Combo départ : appel + mise en place + pack', en: 'Starter combo: call + setup + pack', ar: 'كومبو الانطلاق: مكالمة + إعداد + حزمة' } },
 ];
 
+// the game's codes: a rank in the Lanterne shows one (hub/src/lanterne/game.json, discount); the bag takes it here.
+// pct comes off the bag after its combos and before any deposit. "Once per client" stays the owner's check on the order.
+export const CODES = { 'LANTERNE-5': { pct: 5, n: { fr: 'Code de la Lanterne', en: 'Lantern code', ar: 'رمز الفانوس' } } };
+export const codeOf = (c) => (typeof c === 'string' && /^[A-Za-z0-9-]{1,20}$/.test(c.trim()) && CODES[c.trim().toUpperCase()] ? c.trim().toUpperCase() : null);
+
 const BY_ID = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
 export const DEPOSIT = 0.4;              // the studio's terms: 40 % at order
 export const DEPOSIT_FROM = 40000;       // under this, a bag is paid in full (a deposit on 8 000 DA is noise)
 
 /* the bag as sent, checked and priced; null when anything is off */
-export function price(bag, cur = 'EUR', part = 'full') {
+export function price(bag, cur = 'EUR', part = 'full', code = null) {
   if (!Array.isArray(bag) || !bag.length || bag.length > ITEMS.length) return null;
   if (!FX[cur] || !['full', 'deposit'].includes(part)) return null;
   const seen = new Set(), lines = [];
@@ -71,14 +77,20 @@ export function price(bag, cur = 'EUR', part = 'full') {
     lines.push({ id: it.id, qty, da: it.da * qty });
   }
   const combos = COMBOS.filter((c) => c.needs.every((id) => seen.has(id))).map((c) => ({ id: c.id, da: -c.off }));
-  const totalDA = lines.reduce((s, l) => s + l.da, 0) + combos.reduce((s, c) => s + c.da, 0);
+  const subDA = lines.reduce((s, l) => s + l.da, 0) + combos.reduce((s, c) => s + c.da, 0);
+  // a code the bag does not know is refused, not ignored: the buyer must never pay a price they did not see
+  const cid = code == null || code === '' ? null : codeOf(code);
+  if (code != null && code !== '' && !cid) return null;
+  const off = cid ? { id: cid, pct: CODES[cid].pct, da: -Math.round((subDA * CODES[cid].pct) / 100) } : null;
+  const totalDA = subDA + (off ? off.da : 0);
   if (part === 'deposit' && totalDA < DEPOSIT_FROM) return null;
   const dueDA = part === 'deposit' ? Math.round(totalDA * DEPOSIT) : totalDA;
   const amount = Math.max(1, Math.round(dueDA / FX[cur])).toFixed(2);
-  return { lines, combos, totalDA, dueDA, part, cur, amount };
+  return { lines, combos, code: off, totalDA, dueDA, part, cur, amount };
 }
 
 /* what the page needs to draw the counter (no secret in it) */
 export const publicCatalog = () => ({ fx: FX, cats: CATS, deposit: DEPOSIT, depositFrom: DEPOSIT_FROM,
   items: ITEMS.map(({ id, cat, da, max, n }) => ({ id, cat, da, max, n })),
-  combos: COMBOS.map(({ id, needs, off, n }) => ({ id, needs, off, n })) });
+  combos: COMBOS.map(({ id, needs, off, n }) => ({ id, needs, off, n })),
+  codes: Object.entries(CODES).map(([id, { pct, n }]) => ({ id, pct, n })) });

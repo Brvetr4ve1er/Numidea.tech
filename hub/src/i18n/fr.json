@@ -48,6 +48,54 @@
     "replay": "REJOUER",
     "replayL": "Rejouer l’intro"
   },
+  "menu": {
+    "aria": "@home:menu.aria",
+    "nav": "@home:menu.nav",
+    "line": "@home:menu.line",
+    "skip": "@home:menu.skip",
+    "replay": "@home:menu.replay",
+    "cut": "@home:menu.cut",
+    "kuroName": "@home:menu.kuroName",
+    "arcana": "@home:menu.arcana",
+    "tarifs": {
+      "label": "@home:menu.tarifs.label",
+      "sub": "@home:menu.tarifs.sub",
+      "say": "@home:menu.tarifs.say",
+      "kuro": "@home:menu.tarifs.kuro"
+    },
+    "contact": {
+      "label": "@home:menu.contact.label",
+      "sub": "@home:menu.contact.sub",
+      "say": "@home:menu.contact.say",
+      "kuro": "@home:menu.contact.kuro",
+      "wa": "@home:wa.hello"
+    },
+    "travaux": {
+      "label": "@home:menu.travaux.label",
+      "sub": "@home:menu.travaux.sub",
+      "say": "@home:menu.travaux.say",
+      "kuro": "@home:menu.travaux.kuro"
+    },
+    "lanterne": {
+      "label": "@home:menu.lanterne.label",
+      "sub": "@home:menu.lanterne.sub",
+      "say": "@home:menu.lanterne.say",
+      "kuro": "@home:menu.lanterne.kuro",
+      "back": "@home:menu.lanterne.back"
+    },
+    "bible": {
+      "label": "@home:menu.bible.label",
+      "sub": "@home:menu.bible.sub",
+      "say": "@home:menu.bible.say",
+      "kuro": "@home:menu.bible.kuro"
+    },
+    "apercu": {
+      "label": "L’Aperçu",
+      "sub": "Votre page, avant de payer",
+      "say": "Ta page d’accueil d’abord, avec ton contenu, en 5 jours ouvrés. Gratuit.",
+      "kuro": "attend"
+    }
+  },
   "rig": {
     "alt": "Yasser, fondateur de Numidea, avec son café, et Kūro, son chat noir",
     "poke": "Faire parler Yasser",
@@ -6369,7 +6417,7 @@
         "max": "Dernier rang atteint. La Lanterne est à vous.",
         "up": "Rang atteint : {name}. Un dessin rejoint votre carnet.",
         "close": "Fermer",
-        "code": "Code {code} : −5 % sur un premier projet, une fois par client. À confirmer avec Yasser sur WhatsApp.",
+        "code": "Code {code} : −5 % sur ton sac au comptoir, une fois par client.",
         "comK": "Commission",
         "comT": "Vous avez fini « {b} ». Le studio fait la même chose pour de vrai, pour vous.",
         "comPrice": "Voir les tarifs",
@@ -6411,7 +6459,33 @@
         "tapeCase": "Enquête résolue",
         "tapeSeal": "Sceau trouvé",
         "tapeEp": "Épisode terminé",
-        "badge": "Rang {n} · {name} · reprendre"
+        "badge": "Rang {n} · {name} · reprendre",
+        "codeGo": "Le mettre dans le sac →",
+        "o": {
+          "2": "La mèche",
+          "3": "La pierre à feu",
+          "4": "Le verre",
+          "5": "La clé du comptoir",
+          "6": "L’anneau de laiton",
+          "7": "Le sceau de Kūro",
+          "8": "L’anse",
+          "9": "L’huile de nuit",
+          "10": "La Lanterne"
+        },
+        "od": {
+          "2": "Sans elle, rien ne s’allume. Gardez-la sèche.",
+          "3": "Un coup sec, une étincelle. Le reste, c’est vous.",
+          "4": "Il protège la flamme du vent de la ville.",
+          "5": "Elle ouvre le comptoir. Le code plus bas aussi.",
+          "6": "Il tient tout ensemble, comme une bonne reliure.",
+          "7": "Kūro l’a laissé tomber exprès. Il ne le dira jamais.",
+          "8": "Pour porter la lumière là où vous allez.",
+          "9": "Elle brûle longtemps, surtout après minuit.",
+          "10": "Complète. Elle éclaire maintenant votre chemin."
+        },
+        "find": "Trouvaille",
+        "sound": "Son",
+        "soundK": "Jouer un son à chaque trouvaille"
       }
     },
     "cast": {
@@ -8752,7 +8826,10 @@
               "chat": "Messagerie"
             }
           }
-        }
+        },
+        "toBag": "Ou tout de suite : une heure avec Yasser pour régler ta banque, à prix fixe.",
+        "toBagGo": "Mettre l’appel dans le sac →",
+        "ogAlt": "Ma banque, sans piège, livre VIII de la Librairie Lanterne : un dessin de Yasser lisant une alerte sur son téléphone, un hameçon rouge au-dessus de l’écran, et Kūro le chat noir qui tend la patte"
       }
     },
     "book": {},

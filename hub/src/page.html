@@ -50,7 +50,11 @@
      their place is kept while the sting holds the scroll), and
      pagereveal keeps the end of a page change's lift for the sting to wait
      on (window.stReveal). The sting's four pictures start to decode here,
-     at first paint, not inside app.js's first task (window.stDecode). -->
+     at first paint, not inside app.js's first task (window.stDecode).
+     2026-11-28: mf (menu first) holds all of that off: the game menu is the
+     Studio's first screen and its own intro is the arrival, so the cover is
+     never painted and the sting plays only from the rig's replay control.
+     Set mf=0 to bring the arrival sting back. -->
 <script>(function(){var d=document.documentElement,L=['fr','en','ar'],l='fr',q=null;d.classList.add('js');
 try{q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase()||null;}catch(e){}
 try{l=localStorage.getItem('numidea-lang')||l;}catch(e){}
@@ -60,8 +64,8 @@ var h='{{base}}hub/',c=document.createElement('link');c.rel='canonical';c.href=q
 if(c.href!==h){var m=document.querySelector('meta[property="og:url"]');if(m)m.setAttribute('content',c.href);m=document.querySelector('meta[property="og:locale"]');if(m)m.setAttribute('content',l==='ar'?'ar_DZ':'en_US');}
 window.NUMIDEA_LANG=l;
 if(l!=='fr'){d.setAttribute('data-i18n-pending','');var sc=document.createElement('script');sc.src='i18n.'+l+'.js?v={{stamp}}';sc.async=true;sc.setAttribute('fetchpriority','high');document.head.appendChild(sc);window.NUMIDEA_DICT=sc;var r=function(){if(d.hasAttribute('data-i18n-pending')){d.removeAttribute('data-i18n-pending');d.lang='fr';d.dir='ltr';}};setTimeout(r,1500);}if(l==='ar'){['fonts/reem-kufi-700-arabic.woff2','../assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2','../assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2'].forEach(function(f){var p=document.createElement('link');p.rel='preload';p.as='font';p.type='font/woff2';p.crossOrigin='';p.href=f;document.head.appendChild(p);});}
-var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ss=null;try{ss=sessionStorage.getItem('numidea-sting');}catch(e){}
-if(!rm&&ss!=='1'&&location.hash.length<2&&!d.hasAttribute('data-ui')){var g=document.createElement('div');g.style.position='absolute';g.style.width=g.style.height='50px';g.style.overflow='scroll';d.appendChild(g);if(g.offsetWidth>g.clientWidth)d.classList.add('st-gutter');d.removeChild(g);d.classList.add('st-sting-pending');setTimeout(function(){d.classList.remove('st-sting-pending');},3333);window.stDecode=Promise.all(['y-base','y-up','y-smirk','k-wide'].map(function(f){var i=new Image();i.src='bible/art/rig-'+f+'.webp';return i.decode?i.decode():null;}));}
+var mf=1,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ss=null;try{ss=sessionStorage.getItem('numidea-sting');}catch(e){}
+if(!mf&&!rm&&ss!=='1'&&location.hash.length<2&&!d.hasAttribute('data-ui')){var g=document.createElement('div');g.style.position='absolute';g.style.width=g.style.height='50px';g.style.overflow='scroll';d.appendChild(g);if(g.offsetWidth>g.clientWidth)d.classList.add('st-gutter');d.removeChild(g);d.classList.add('st-sting-pending');setTimeout(function(){d.classList.remove('st-sting-pending');},3333);window.stDecode=Promise.all(['y-base','y-up','y-smirk','k-wide'].map(function(f){var i=new Image();i.src='bible/art/rig-'+f+'.webp';return i.decode?i.decode():null;}));}
 addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.viewTransition.finished.then(null,function(){}):null;});
 })();</script>
 <!-- Faces: hub/fonts/studio.css (cut from fonts.css by the build), one file
@@ -121,17 +125,121 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 
 <main id="main" tabindex="-1">
 
-<!-- ============================== 00 HERO ==============================
+<!-- ============================== 00 THE GAME MENU ==============================
+     The Studio's first screen since 2026-11-28 (owner: the gamified menu
+     belongs to the workshop's intro, not to the home). Moved here from the
+     home's first screen, where it stood from 2026-11-27: the same markup,
+     art (../assets/menu, ../assets/kit) and motion (../assets/menu/menu.js,
+     menu.css; the kit's ../assets/kit/kit.js). Its generator is no longer
+     mounted, so this block is the repo's own now: edit it here. Its words
+     are the menu.* keys of hub/src/i18n (the home's own strings, by
+     @home:, but the Aperçu card, which takes the place of « L'Atelier »:
+     on the Studio that card would point at the page itself). Three cards
+     stay on this page (#pricing, #work, #preview). The page's h1 is the
+     menu's name (review 2026-11-28: the first screen had no heading); the intro band below keeps its two buttons and
+     the rig, under an h2. The sting no longer
+     plays on arrival (the menu's intro is the arrival); its replay
+     control in the rig still plays it. -->
+<section class="nl-menu p4 st-menu-hero" id="top" data-i18n-aria="menu.aria">
+<div class="nl-stage">
+ <div class="nl-abs nl-stripes" aria-hidden="true"></div>
+ <div class="nl-abs nl-dots" aria-hidden="true"></div>
+ <canvas class="nl-abs nl-mesh" aria-hidden="true"></canvas>
+ <div class="nl-abs nl-shake" aria-hidden="true">
+  <div class="nl-abs nl-slab"></div>
+  <div class="nl-abs nl-shard s1"></div><div class="nl-abs nl-shard s2"></div><div class="nl-abs nl-shard s3"></div>
+  <div class="nl-abs nl-burst"></div>
+  <div class="nl-abs nl-mark" aria-hidden="true" data-decorative>ヌミデア</div>
+  <div class="nl-abs nl-echo"><img src="bible/art/rig-y-base.webp" alt="" width="501" height="565" decoding="async"></div>
+  <!-- The large Yasser (2026-11-28, review: « still the same old Yasser, not animated »): the rig's half-length drawing,
+       the same frames as the intro band below (bible/art/rig-y-*, the owner's expression set), so the big figure blinks,
+       glances, sips and talks; menu.js « big » swaps the frame by card (data-rig) and at idle. Drawn art only. -->
+  <!-- Phones and tablets (< 960 px, mobile pass 2026-11-28, the owner's « Layout grid v2 »): Yasser full length, centred
+       under the name, nothing cropped. The <source> wins there, so the rig's frame swaps (img.src) only show on the
+       desktop stage; the dialogue's portrait still talks on every width. -->
+  <picture class="nl-figp"><source media="(max-width:959.98px)" type="image/avif" srcset="../assets/menu/yasser-full-440.avif" width="440" height="997"><source media="(max-width:959.98px)" srcset="../assets/menu/yasser-full-440.webp" width="440" height="997">
+  <img class="nl-abs nl-fig" src="bible/art/rig-y-base.webp" data-rig="bible/art/rig-y-" alt="" width="501" height="565" fetchpriority="high" decoding="async"></picture>
+ </div>
+ <p class="nl-abs nl-line" aria-hidden="true" data-i18n="menu.line" data-line-en="{{menuLineEn}}" data-line-ar="{{menuLineAr}}"></p>
+ <h1 class="nl-abs nl-name" dir="ltr"><span aria-hidden="true"><span class="nl-ch j1">N</span><span class="nl-ch j2">u</span><span class="nl-ch j3">m</span><span class="nl-ch j4">i</span><span class="nl-ch j5">d</span><span class="nl-ch j0">e</span><span class="nl-ch j1">a</span><br><span class="nl-ch j4">L</span><span class="nl-ch j5">a</span><span class="nl-ch j0">b</span><span class="nl-ch j1">s</span></span><span class="nl-sr">Numidea Labs</span></h1>
+
+ <div class="nl-abs nl-hud nl-cut" aria-hidden="true"><div class="nl-cut-band"></div>
+  <img class="nl-cut-prop" data-kit="prop" src="../assets/kit/art/props/fineliner.webp" alt="" loading="lazy" decoding="async">
+  <div class="nl-cut-slot" data-kit="body"><div class="kit-slot"><img data-base src="../assets/kit/art/yasser/pose/receipt.webp" alt="" decoding="async"><img data-over src="../assets/kit/art/yasser/pose/receipt.webp" alt="" decoding="async"></div></div>
+  <span class="nl-tag nl-cut-tag" data-i18n="menu.cut"></span></div>
+ <div class="nl-abs nl-hud nl-kuro" aria-hidden="true"><div class="nl-tarot"><img class="nl-t-sky" src="../assets/menu/tarot-sky.svg" alt="" width="150" height="255" loading="lazy" decoding="async"><span class="nl-t-rays"></span><img class="nl-t-city" src="../assets/menu/tarot-city.svg" alt="" width="150" height="255" loading="lazy" decoding="async"><span class="nl-catw"><img class="nl-cat" data-kit="kuro" src="../assets/kit/art/kuro/react/judge.webp" alt="" loading="lazy" decoding="async"><img class="nl-ear" src="../assets/kit/art/kuro/react/judge-ear.webp" alt="" width="240" height="194" loading="lazy" decoding="async"></span><img class="nl-tarot-frame" src="../assets/menu/tarot-frame.svg" alt="" width="150" height="255" loading="lazy" decoding="async"><span class="nl-t-num">VIII</span><span class="nl-t-title" data-i18n="menu.arcana"></span><span class="nl-t-foil"></span></div><span class="nl-tag"><span data-i18n="menu.kuroName"></span> : <span class="nl-kuro-say" data-i18n="menu.tarifs.kuro"></span></span></div>
+
+ <nav data-i18n-aria="menu.nav"><ul class="nl-nav">
+<li><a class="nl-item l big on" href="#pricing" data-id="tarifs" data-rig="glasses" data-face="focus" data-hand="pen" data-kuro="judge" data-pose="yasser/pose/receipt" data-prop="fineliner">
+ <span class="nl-pr"><span class="nl-sh"></span><span class="nl-face"></span>
+  <span class="nl-tx"><span class="nl-lab" data-i18n="menu.tarifs.label"></span></span>
+  <span class="nl-sub" data-i18n="menu.tarifs.sub"></span>
+ </span>
+ <span class="nl-d" data-k="say" hidden data-i18n="menu.tarifs.say"></span><span class="nl-d" data-k="kuro" hidden data-i18n="menu.tarifs.kuro"></span>
+</a></li>
+<li><a class="nl-item r big wa-link" href="https://wa.me/213672412578?text=Bonjour%20Numidea%20Labs%20%E2%80%94%20j'aimerais%20parler%20d'un%20projet." data-id="contact" data-rig="smirk" data-face="grin" data-hand="phone" data-kuro="smug" data-pose="yasser/action/phone-a" data-prop="scooter" data-wa-key target="_blank" rel="noopener">
+ <span class="nl-pr"><span class="nl-sh"></span><span class="nl-face"></span>
+  <span class="nl-tx"><span class="nl-lab" data-i18n="menu.contact.label"></span></span>
+  <span class="nl-sub" data-i18n="menu.contact.sub"></span>
+ </span>
+ <span class="nl-d" data-k="say" hidden data-i18n="menu.contact.say"></span><span class="nl-d" data-k="kuro" hidden data-i18n="menu.contact.kuro"></span><span class="nl-d" data-k="wa" hidden data-i18n="menu.contact.wa"></span>
+</a></li>
+<li><a class="nl-item l small" href="#work" data-id="travaux" data-rig="laugh" data-face="smirk" data-hand="fist" data-kuro="stamp" data-pose="yasser/action/win-a" data-prop="box-open">
+ <span class="nl-pr"><span class="nl-sh"></span><span class="nl-face"></span>
+  <span class="nl-tx"><span class="nl-lab" data-i18n="menu.travaux.label"></span></span>
+  <span class="nl-sub" data-i18n="menu.travaux.sub"></span>
+ </span>
+ <span class="nl-d" data-k="say" hidden data-i18n="menu.travaux.say"></span><span class="nl-d" data-k="kuro" hidden data-i18n="menu.travaux.kuro"></span>
+</a></li>
+<li><a class="nl-item l small" href="#preview" data-id="apercu" data-rig="glance-r" data-face="scheming" data-hand="point" data-kuro="peek" data-pose="yasser/action/sketch-a" data-prop="laptop">
+ <span class="nl-pr"><span class="nl-sh"></span><span class="nl-face"></span>
+  <span class="nl-tx"><span class="nl-lab" data-i18n="menu.apercu.label"></span></span>
+  <span class="nl-sub" data-i18n="menu.apercu.sub"></span>
+ </span>
+ <span class="nl-d" data-k="say" hidden data-i18n="menu.apercu.say"></span><span class="nl-d" data-k="kuro" hidden data-i18n="menu.apercu.kuro"></span>
+</a></li>
+<li><a class="nl-item r small" href="lanterne/" data-id="lanterne" data-rig="up" data-face="laugh" data-hand="palm" data-kuro="loaf" data-pose="yasser/action/pointup-a" data-prop="sketchbook">
+ <span class="nl-pr"><span class="nl-sh"></span><span class="nl-face"></span>
+  <span class="nl-tx"><span class="nl-lab" data-i18n="menu.lanterne.label"></span></span>
+  <span class="nl-sub" data-i18n="menu.lanterne.sub"></span>
+ </span>
+ <span class="nl-d" data-k="say" hidden data-i18n="menu.lanterne.say"></span><span class="nl-d" data-k="kuro" hidden data-i18n="menu.lanterne.kuro"></span>
+</a></li>
+<li><a class="nl-item r small" href="bible/" data-id="bible" data-rig="half" data-face="tender" data-hand="pen" data-kuro="love" data-pose="yasser/turn/front" data-prop="fountain-pen">
+ <span class="nl-pr"><span class="nl-sh"></span><span class="nl-face"></span>
+  <span class="nl-tx"><span class="nl-lab" data-i18n="menu.bible.label"></span></span>
+  <span class="nl-sub" data-i18n="menu.bible.sub"></span>
+ </span>
+ <span class="nl-d" data-k="say" hidden data-i18n="menu.bible.say"></span><span class="nl-d" data-k="kuro" hidden data-i18n="menu.bible.kuro"></span>
+</a></li>
+ </ul></nav>
+
+ <div class="nl-abs nl-hud nl-say"><div class="nl-say-in">
+  <!-- Yasser's portrait (2026-11-28): his face and his hand answer the card that is on (data-face, data-hand); the
+       other frames wait in #menuFaces and come in once the menu is at rest. Drawn art only, cut from the owner's
+       expression and hand sheets (BRAND.md, « Yasser alive »). -->
+  <span class="nl-por" aria-hidden="true"><span class="nl-por-win"><img class="nl-por-face" src="../assets/kit/art/yasser/face/focus.webp" alt="" loading="lazy" decoding="async"></span><span class="nl-por-hw"><img class="nl-por-hand" src="../assets/kit/art/yasser/hand/pen.webp" alt="" loading="lazy" decoding="async"></span></span><span class="nl-say-dest"><span data-i18n="menu.tarifs.label"></span> · <span data-i18n="menu.tarifs.sub"></span></span><p class="nl-say-box" data-i18n="menu.tarifs.say"></p></div></div>
+
+ <template id="menuFaces"><img data-face="grin" src="../assets/kit/art/yasser/face/grin.webp" alt=""><img data-face="smirk" src="../assets/kit/art/yasser/face/smirk.webp" alt=""><img data-face="scheming" src="../assets/kit/art/yasser/face/scheming.webp" alt=""><img data-face="laugh" src="../assets/kit/art/yasser/face/laugh.webp" alt=""><img data-face="tender" src="../assets/kit/art/yasser/face/tender.webp" alt=""><img data-face="sideeye" src="../assets/kit/art/yasser/face/sideeye.webp" alt=""><img data-face="tired" src="../assets/kit/art/yasser/face/tired.webp" alt=""><img data-face="shocked" src="../assets/kit/art/yasser/face/shocked.webp" alt=""><img data-hand="phone" src="../assets/kit/art/yasser/hand/phone.webp" alt=""><img data-hand="fist" src="../assets/kit/art/yasser/hand/fist.webp" alt=""><img data-hand="point" src="../assets/kit/art/yasser/hand/point.webp" alt=""><img data-hand="palm" src="../assets/kit/art/yasser/hand/palm.webp" alt=""><img data-kuro="shook" src="../assets/kit/art/kuro/react/shook.webp" alt=""><img data-rig="blink" src="bible/art/rig-y-blink.webp" alt=""><img data-rig="half" src="bible/art/rig-y-half.webp" alt=""><img data-rig="smirk" src="bible/art/rig-y-smirk.webp" alt=""><img data-rig="glance" src="bible/art/rig-y-glance.webp" alt=""><img data-rig="glance-r" src="bible/art/rig-y-glance-r.webp" alt=""><img data-rig="up" src="bible/art/rig-y-up.webp" alt=""><img data-rig="sip" src="bible/art/rig-y-sip.webp" alt=""><img data-rig="talk-a" src="bible/art/rig-y-talk-a.webp" alt=""><img data-rig="talk-b" src="bible/art/rig-y-talk-b.webp" alt=""><img data-rig="laugh" src="bible/art/rig-y-laugh.webp" alt=""><img data-rig="glasses" src="bible/art/rig-y-glasses.webp" alt=""><img data-rig="yawn" src="bible/art/rig-y-yawn.webp" alt=""></template>
+ <div class="nl-abs nl-hud nl-topright"><button class="nl-replay" type="button" data-i18n="menu.replay"></button></div>
+ <button class="nl-abs nl-skip" type="button" data-i18n="menu.skip"></button>
+ <div class="nl-abs nl-go" aria-hidden="true"></div>
+ <div class="nl-abs nl-gotxt" aria-hidden="true"><span class="nl-golab"></span><span class="nl-godest"></span></div>
+</div>
+</section>
+
+<!-- ============================== 00b THE INTRO BAND (the hero until 2026-11-28) ==============================
      The character variant: the promise on the left, Yasser and Kūro on the
      red block on the right (the rig, hub/app.js 2). Their base frames are
      in the page; the other eighteen wait in the template below and come in
-     once the hero is on screen. -->
-<section class="st-hero" id="top" aria-labelledby="hero-h">
+     once the band is on screen. Since 2026-11-28 it stands under the game
+     menu above: its heading (an h2 since 2026-11-28; the menu's name is the h1), its two buttons, the rig. -->
+<section class="st-hero st-intro" id="intro" aria-labelledby="hero-h">
   <span class="st-hero__mark" data-decorative aria-hidden="true" lang="ar">نوميديا</span>
   <div class="st-wrap st-hero__in">
     <div class="st-hero__copy">
       <p class="st-hero__kicker" data-i18n="hero.kicker"></p>
-      <h1 class="st-hero__h1" id="hero-h"><span data-i18n="hero.h1a"></span> <span data-i18n="hero.h1b"></span> <span class="st-red" data-i18n="hero.h1c"></span></h1>
+      <h2 class="st-hero__h1" id="hero-h"><span data-i18n="hero.h1a"></span> <span data-i18n="hero.h1b"></span> <span class="st-red" data-i18n="hero.h1c"></span></h2>
       <p class="st-hero__sub" data-i18n="hero.sub"></p>
       <div class="st-actions">
         <a class="st-btn st-btn--primary" href="#preview" data-i18n="hero.cta1"></a>
@@ -148,7 +256,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
         <div class="st-rig__box">
           <button type="button" class="st-rig__y" data-i18n-aria="rig.poke">
             <span class="st-rig__body" data-ybody>
-              <img data-yf="base" src="bible/art/rig-y-base.webp" data-i18n-alt="rig.alt" fetchpriority="high" decoding="async">
+              <img data-yf="base" src="bible/art/rig-y-base.webp" data-i18n-alt="rig.alt" decoding="async">
               <span class="st-steam" aria-hidden="true"><i data-wisp></i><i data-wisp></i><i data-wisp></i></span>
             </span>
           </button>
@@ -941,6 +1049,8 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 </dialog>
 
 <script src="app.js?v={{stamp}}" defer></script>
+<script src="../assets/kit/kit.js?v={{stamp}}" defer></script>
+<script src="../assets/menu/menu.js?v={{stamp}}" defer></script>
 <script src="../assets/carry.js?v={{stamp}}" defer></script>
 </body>
 </html>

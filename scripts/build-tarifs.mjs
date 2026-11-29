@@ -76,6 +76,13 @@ function outer(html, start, tag) {
   throw new Error(`index.html: the <${tag}> at ${start} is never closed`);
 }
 const element = (html, opening, tag) => outer(html, one(html, opening, opening), tag);
+/* the language row at the top of the home page and its inline script, which follows it (owner's decision 6, 2026-11-28) */
+function langRow(html) {
+  const row = element(html, '<nav class="lang-offer"', 'nav');
+  const after = html.indexOf(row) + row.length, s0 = html.indexOf('<script>', after), s1 = html.indexOf('</script>', s0);
+  if (s0 < 0 || html.slice(after, s0).trim()) throw new Error('index.html: the language row is not followed by its script');
+  return row + '\n' + html.slice(s0, s1 + '</script>'.length);
+}
 /* the markup between <!-- SLOT:name --> and <!-- /SLOT:name -->, once,
    without the line breaks around the markers (the closing one's indentation
    would be a line of white space) */
@@ -161,7 +168,7 @@ function boot(home) {
     var LANGS = ['fr', 'en', 'ar'], want = null;
     try { want = localStorage.getItem('numidea-lang'); } catch (e) {}
     if (want && want !== BAKED && LANGS.indexOf(want) !== -1) {
-      location.replace('../' + want + '/tarifs/' + location.search + location.hash);
+      location.replace((toLegacy ? LEGACY.replace('classique/', 'classique/' + want + '/') : '../' + want + '/tarifs/') + location.search + location.hash);   // LEGACY: one hop (review 2026-11-28)
       return;
     }
     /* /LANG:fr-only */
@@ -472,6 +479,10 @@ export function renderTemplate(lang, home = read('index.html'), dicts = loadDict
 <body>
 
 <a class="skip" href="#main" data-i18n="ui.skip">${toMarkup(fr['ui.skip'])}</a>
+<!-- LEGACY THEME (the home page's: see index.html); bakeLang points it at this page's classique/ twin -->
+${element(home, '<nav class="idbar"', 'nav')}
+<!-- the language row (the home page's, owner's decision 6: see index.html), its links pointed at this page's versions -->
+${chrome(langRow(home), { lang: 1 })}
 <div class="progress" aria-hidden="true"></div>
 
 

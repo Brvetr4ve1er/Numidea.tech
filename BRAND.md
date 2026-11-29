@@ -866,6 +866,23 @@ own mistake at card scale, and the Aperçu's path runs under both halves as a
 row of its own, five steps abreast with the line horizontal (the marker sits
 ABOVE its copy, or the line strikes through the titles).
 
+## The first screens (2026-11-28)
+
+*The home* opens on a **temporary hero** (`section.offer.hero-pro`, marked TEMPORARY HERO in index.html until the
+owner sends his hero idea): realistic and professional, no character. The offer's sentence is the h1, then the
+lede, the two buttons (Aperçu, WhatsApp), the terms, the proof as chips (`proof.line`) and one delivered client
+site in a browser frame with a hard drop (Bordj Steel's home page, a still capture, no carousel), linked to its case
+page. One column on a phone; from 960px the words on seven tracks and the frame on five. It keeps the offer's
+classes, so design-check's offer checks, build-tarifs' WhatsApp button and build-lang's baking read it unchanged.
+
+*The Studio* (`/hub/`) opens on the **game menu** (`assets/menu/`, `assets/kit/`), moved there from the home the
+same day: the owner wants the gamified intro on the workshop's intro, not on the first page. Its words are the
+Studio's `menu.*` keys (the home's strings by `@home:`, so one wording), its card « L'Atelier » is « L'Aperçu »
+there (#preview), Tarifs and Travaux point at the page's own #pricing and #work, and the language switch
+rewrites it in place (`numidea:lang`). The Studio's former hero stands under it as an intro band (`#intro`), with
+the page's one h1 and the rig. The arrival sting is held off (`mf` in the head script, `.nl-menu` in app.js);
+the rig's replay control still plays it.
+
 ## The hero as a drafting sheet
 
 *Removed on 2026-11-27 (owner decision: the game menu, `assets/menu/`, is the
@@ -952,7 +969,47 @@ sitting inert: `.spin` (rotor), `.sweep` (radial arm), `.gem` (pulsing
 diamond), `.r2`/`.r3` (radiating rings). Keep `pathLength="1"` on every
 drawable element — the stroke-dasharray draw-on depends on it.
 
+## Responsive system, 2026-11-28
+
+The owner's mobile survey (2026-11-28), integrated on 2026-11-29. Seven rules; « Breakpoints » below records how
+each page applies them and the few measured fits.
+
+1. **One scale.** Phone under 600px, tablet 600-959px, desktop from 960px. A component changes layout at 600 and
+   960 only; inside a band a block keeps its row, its side and its order, and once hidden it stays hidden at narrower
+   widths. Small type and spacing steps may use `clamp()`, a narrow-phone step or a container query on the
+   component's own width (a button taking two lines in a narrow stub). Never switch on aspect ratio or orientation.
+   Measured fits outside 600/960, each recorded below: the home header's link fold (1280), the Studio bar's fold
+   (1160), la carte's four cards a row (1200), the shelf's head beside the books (1100) and its bar's full links (1440).
+2. **The Studio's game menu on a phone** is the « Layout grid v2 » column (at most about 400px): the name, Yasser full
+   length (never cropped), the speech banner right under him, Tarifs and Contact first as the two bigger cards, then
+   Travaux, L'Aperçu, La Lanterne, La Bible, the replay centred at the bottom. Nothing changes sides.
+3. **Tablets have their own design**, the same held either way: on the Studio hero, Yasser centred under the name,
+   the speech under him, the six cards in two columns with Tarifs and Contact on top. Every other page gets a
+   tablet layout of its own (not the phone stretched, not the desktop squeezed) that a rotation does not reshuffle.
+4. **Card sets on a phone:** six or fewer (client cases, portals, tiers, price tables) stack; only long collections
+   (the Lab's 35 pieces, the bestiary and the like) ride a sideways rail, with a visible « n / N » counter and a peek
+   of the next card.
+5. **Tiers** read Essentiel, Studio, Moteur at every width; on a phone Studio is open and highlighted.
+6. **The language offer** (« English » / Arabic) is one inline, closable row at the top of the page, in the flow, at
+   every width: never floating, never over content, no extra fixed bar.
+7. **The Lanterne on a phone** follows the « Lantern Courses » 390x844 frames: the passport tree scaled to fit with a
+   numbered list of its branches under it; the night stall's three phone hotspots (lantern, Kūro, book) with the
+   evening slip back in the lantern; the route as one vertical path listing every step by its full name.
+
+The 5 s motion cap and the still reduced-motion state hold in every band.
+
 ## Breakpoints
+
+**One scale (owner's survey, 2026-11-28).** Phone under 600px, tablet 600-959px,
+desktop from 960px. A component switches layout at 600 and 960 only (the
+header alone also folds its seven links under 1280, where they do not fit);
+tiny type and spacing tweaks may use `clamp()` or a narrow-phone step. Never
+switch on aspect ratio or orientation. Inside a band a block keeps its row,
+its side and its order; once hidden it stays hidden at narrower widths. Sets
+of six or fewer (cases, portals, tiers, price tables) stack on a phone; only
+long collections ride a rail, with a visible `n / N` counter and a peek. The
+navbar is sticky in the flow (never placed by an animation) and solid. The
+language offer is one inline, closable row at the top of the page.
 
 `960px` is the mobile boundary — the structural collapse and the mobile pass
 fire together. They used to be split (960 and 720), leaving a 240px band that
@@ -968,6 +1025,33 @@ budget in a 390px viewport and no plate size can rescue it.
 
 `--nav-h` is the measured navbar height. Hero top padding and
 `scroll-padding-top` both derive from it, so the three can never drift apart.
+
+**The Studio's game menu (/hub/ hero) by band (owner's survey, 2026-11-28).**
+Phone: the site-menu « Layout grid v2 » column (at most 400px): the name, Yasser
+full length (the 440px drawing, never cropped), the speech banner right under
+him, Tarifs and Contact as the two bigger cards, then Travaux, L'Aperçu, La
+Lanterne, La Bible, replay centred. Tablet: the same column wider, the cards in
+two columns that keep the desktop sides (Tarifs, Travaux, L'Aperçu on the start
+side; Contact, La Lanterne, La Bible on the end side). Desktop: the 1280x800
+stage, scaled. The bands read the width only, so a tablet shows the same menu
+held either way, and nothing changes sides between bands. The Studio's bar folds
+its links under 1160 and la carte shows four cards a row from 1200: both are
+measured fits, like the home header's 1280. The intro under the menu shows no
+second large Yasser below 960 (Kūro, the mood and the replay stay). A section head sets its lead beside
+the title from 960 at every desktop width (2026-11-29: it dropped under the title near 1030).
+
+**The Librairie Lanterne by band (owner's survey, decision 7, 2026-11-28; the
+« Lantern Courses » 390x844 phone frames).** Under 960 the passport tree fits its
+box, each branch numbered at its tip, with a numbered key of the eight atlases
+under it (links, each with its count); the route is one vertical path listing
+every stop by its full name and « n / N » (a long atlas lists the act on show,
+the acts as chips). The night stall on a phone shows the crop's three rings
+(lantern, Kūro, book; 46px, 9px apart at 320) and tonight's slip is in the
+lantern; a tablet shows the whole painting above the game, a desktop beside it.
+Hero titles never grow as the screen narrows (40-44px under 960). The shelf's
+books stack on a phone, go two to a row on a tablet (an odd last one across
+both) and three from 960; the shelf's head moves beside the books from 1100 and
+its bar keeps « Commencer un cours » from 1440: both measured fits.
 
 ## Generated illustrations
 
@@ -3031,8 +3115,8 @@ to 720px. The Studio, scene and WorkspaceHQ have their own sets.
 **Sticky budget.** `--nav-h` 73px is the measured height of the fixed
 navbar; the phone bar (`.m-contact`) is 73px and appears after the hero
 (on `/tarifs/` it stays off while the hero, `.tarifs-top`, is in view); the
-language offer is a small fixed pill (`.lang-offer`, 44px hit areas, shown
-only when no language is stored) that moves above the bar; the estimate
+language offer is an inline row at the top of the page since 2026-11-28
+(`.lang-offer`, in the flow, closable, remembered; it covers nothing); the estimate
 panel (`.est-out`) is one constant compact panel (103 to 165px), sticky at
 `top: calc(var(--nav-h) + var(--jump-h))` and only at `max-width:960px` and
 `min-height:600px`; `.to-top` is hidden under 500px of height. The target is
@@ -4109,3 +4193,71 @@ The whole-site audit's fix plan, by page. Each line is a rule the page keeps now
   and its `.tel` rule are gone), and the captions say the contact details are
   left empty. The masters (HUB_STUDIO_DIR) still carry the number: retouch
   them the same way before `build-hub-img.mjs` runs again.
+
+## Legacy theme: /classique/ (owner, 2026-11-28)
+
+The owner asked for « a button at the very top called LEGACY THEME, so clients who do not want my identity see the default
+page, clean and professional ». The main pages (home, price guide, case pages, in the three languages) open with a 28 px
+band (`.idbar`) holding one link, labelled « LEGACY THEME » in every language (the owner's name for it; its accessible
+name is translated, `identity.legacyAria`). It leads to `classique/`: the same pages as they were live at 9c3f0d6
+(2026-11-26), navy and brass (Arcanum) or paper and brass (Daylight), headings in Cinzel and the swash in Cinzel
+Decorative. That is the one place Cinzel stays outside the Lanterne, by the owner's explicit choice. The choice is
+remembered (`numidea-identity` = `classique`, stored by classique/'s head script from `?identity=classique`); while it
+is stored, every main page sends the visitor to its twin before the first paint. classique/'s own band, « Identité
+Numidea », goes back with `?identity=numidea`, which clears it. The light/dark toggle keeps meaning light or dark
+inside either identity (same `numidea-theme` key).
+
+classique/ is frozen: `scripts/freeze-classique.mjs` wrote it once from git and nothing rebuilds it. It is never
+edited except for the band, the two Lanterne strings (`nav.librairie`, `work.own`), today's Google tag and consent
+card (shared `assets/carry.js`) and the cache stamp. Everything it shares with the main site by path (fonts,
+captures, client logos, scene/app.js…) is held to its frozen bytes by check.mjs 8i (`scripts/classique-manifest.json`):
+change one of those files and freeze the 9c3f0d6 copy into classique/ instead. The pages are noindex, follow, with a
+canonical to the main page, no hreflang and no structured data, and are not in the sitemap.
+
+The rule: the band is the first focusable thing after the skip link on every main page and on every classique page,
+it never moves into a menu, and it carries no art or character. It is 28 px on a desktop and 45 px on a phone or a
+touch screen (`(max-width:680px),(pointer:coarse)`), so its link is a 44 px tap target; its label uses the type scale
+(`--fs-micro`) and its hover lives under `@media (hover:hover)` (design-check). The navbar offset reads `--idbar-h`,
+never a literal.
+
+## Yasser alive: the portrait in the game menu (2026-11-28)
+
+- The Studio's game menu has a portrait in its speech box. Each card has its own face and hand (`data-face`, `data-hand` in `hub/src/page.html`):
+
+  | Card | Face | Hand |
+  |---|---|---|
+  | Tarifs | focus | pen |
+  | Contact | grin | phone |
+  | Travaux | smirk | fist |
+  | L'Aperçu | scheming | point |
+  | La Lanterne | laugh | open palm |
+  | La Bible | tender | pen (since the 2026-11-28 review round) |
+
+- The art is cut from the owner's own expression and hand sheets (the v2 head-and-shoulders set, which keeps the hood, glasses, locs and red hairsticks; the hands sheet without construction circles). It lives in `assets/kit/art/yasser/face/` and `assets/kit/art/yasser/hand/`, and Kūro's startled frame is `assets/kit/art/kuro/react/shook.webp`. The other frames wait in `<template id="menuFaces">` and load after the page has loaded.
+- Motion (`assets/menu/menu.js`, "life"; `assets/menu/menu.css`):
+  - On a pick, the face swaps with a pop, the hand comes up, the frame bobs three times while the line is read, and Kūro's card hops. Each plays once.
+  - Idle beats: after 9 to 14 s without input, he glances aside or gets tired, then comes back. At most three a visit, never while the menu is off screen or the tab is hidden.
+  - Rushing through four cards in 1.6 s startles him, and Kūro with him, for one second.
+  - Reduced motion: the faces and hands still follow the card as still frames; nothing moves and no idle beat plays.
+- Not yet: a real blink and mouth frames. No matching set has a calm closed-eye head or mouth shapes on the same head.
+- The rule for a living Yasser: he is drawn art only, cut from the owner's own sheets, never a photo. Every motion
+  answers something (a pick, a rush, a long rest) and plays once; nothing of his loops forever (no `infinite`). Motion
+  is transform and opacity only, in a fixed box, so it never shifts layout. Idle beats are bounded (three a visit) and
+  only run while he is on screen and the tab is visible. Reduced motion keeps the expressions as still frames. A new
+  face or hand is registered on the neutral head (offset at most 7 px) so a swap never jumps, and joins the template
+  that loads after the page, never the first paint.
+
+### The large Yasser (2026-11-28, review round)
+
+- The menu's centre figure is the rig's half-length drawing (`hub/bible/art/rig-y-*`, the owner's expression set the intro
+  band also plays), not the still full-length drawing. `assets/menu/menu.js` ("big") swaps its frames: on a pick he talks
+  (four mouth frames, 520 ms), holds the card's expression (`data-rig`: Tarifs glasses, Contact smirk, Travaux laugh,
+  L'Aperçu glance-r, La Lanterne up, La Bible half), then settles on the base frame after about 3 s.
+- At rest he blinks every 2.2 to 5.5 s (a 120 ms frame, sometimes twice) and has an idle beat (glance, sip, glance-r,
+  yawn, glasses, half, up) after 3.5 to 6.5 s without input, 24 at most a visit. He breathes (3 px) on every layout.
+- This amends the rule above for him: blinking is the one open-ended beat a living character needs (a JS frame swap,
+  not a CSS loop). It runs only while the menu is on screen and the tab is visible (the IntersectionObserver,
+  `visibilitychange`) and stops under reduced motion. The breath stays finite: three breaths at rest, and three more
+  (`.breathe`) with each pick and each idle beat, so there is still no `infinite` animation (audit.mjs counts them).
+- A frame is shown only once its file has loaded, so a swap never paints a blank; all frames join `#menuFaces` and load
+  when the menu comes to rest after the page's load.
