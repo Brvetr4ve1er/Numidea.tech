@@ -28,9 +28,9 @@
 [dir=rtl] .cast-tag{letter-spacing:0;font-family:inherit;font-size:12px}
 
 /* Kūro: his own button (pet him); a face rig, and a reaction cut-out that pops beside the card */
-.cast-kb{position:absolute;top:-30px;inset-inline-start:-34px;width:60px;height:49px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.cast-kb{position:absolute;top:-52px;inset-inline-start:-30px;width:56px;height:70px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .cast-kb:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:50%}
-.cast-k{display:block;width:60px;height:49px;background:url(kuro-face.webp) 0 0/420px 49px no-repeat;filter:drop-shadow(1.5px 0 0 var(--paper)) drop-shadow(-1.5px 0 0 var(--paper)) drop-shadow(0 -1.5px 0 var(--paper));transition:opacity var(--e8) linear}
+.cast-k{display:block;width:56px;height:70px;background:url(kuro-sit.webp) calc(var(--ti,0) * -56px) 0/280px 70px no-repeat;filter:drop-shadow(1.5px 0 0 var(--paper)) drop-shadow(-1.5px 0 0 var(--paper)) drop-shadow(0 -1.5px 0 var(--paper));transition:opacity var(--e8) linear}
 .cast-kb.is-out .cast-k{opacity:0}
 .cast-kr{position:absolute;top:-52px;inset-inline-start:-58px;width:60px;height:60px;background:url(kuro-react.webp) 0 0/600px 60px no-repeat;filter:drop-shadow(1.5px 0 0 var(--paper)) drop-shadow(-1.5px 0 0 var(--paper)) drop-shadow(0 -1.5px 0 var(--paper)) drop-shadow(3px 3px 0 rgba(33,30,27,.35));opacity:0;transform:scale(.6) rotate(-8deg);pointer-events:none}
 .cast-kr.is-on{opacity:1;transform:rotate(-4deg);transition:transform var(--d3) var(--snap),opacity 60ms linear}
@@ -41,9 +41,25 @@
 .cast-min{z-index:1;isolation:isolate}
 .cast-min:focus-visible{outline:3px solid var(--red);outline-offset:-6px}
 
+/* the body (2026-11-29 survey): a full-body pose stands where the card was, Kūro walks in and out on his side walk */
+.cast-pose{position:absolute;left:50%;bottom:-4px;width:120px;height:140px;margin-left:-60px;background:url(yasser-body.webp) calc(var(--pi,0) * -120px) 0/840px 140px no-repeat;
+  filter:drop-shadow(1.5px 0 0 var(--paper)) drop-shadow(-1.5px 0 0 var(--paper)) drop-shadow(0 -1.5px 0 var(--paper)) drop-shadow(4px 4px 0 var(--red));
+  opacity:0;visibility:hidden;pointer-events:none;transform-origin:50% 100%}
+.cast-pose.is-flip{scale:-1 1}
+.cast-dock.is-pose .cast-pose{opacity:1;visibility:visible}
+.cast-dock.is-pose .cast-card{opacity:0}
+.cast-pose.is-snap{animation:castSnap 200ms var(--out) both}
+@keyframes castSnap{0%{transform:translateY(6px) scale(1.07,.9)}55%{transform:scale(.97,1.04)}100%{transform:none}}
+.cast-dock.is-pose .cast-say{translate:0 -44px}
+.cast-kw{position:absolute;top:-40px;inset-inline-start:-38px;width:72px;height:60px;background:url(kuro-walk.webp) calc(var(--wi,0) * -72px) 0/360px 60px no-repeat;
+  filter:drop-shadow(1.5px 0 0 var(--paper)) drop-shadow(-1.5px 0 0 var(--paper)) drop-shadow(0 -1.5px 0 var(--paper));pointer-events:none}
+.cast-kw.is-flip{scale:-1 1}
+.cast-kw[hidden]{display:none}
+.cast-dock.is-min .cast-kw{top:auto;bottom:0;inset-inline-start:-6px}
+
 /* minimized for this visit: only Kūro peeks from the corner */
-.cast-dock.is-min .cast-card,.cast-dock.is-min .cast-tag,.cast-dock.is-min .cast-min,.cast-dock.is-min .cast-say{display:none}
-.cast-dock.is-min .cast-stage{width:64px;height:52px}
+.cast-dock.is-min .cast-card,.cast-dock.is-min .cast-pose,.cast-dock.is-min .cast-tag,.cast-dock.is-min .cast-min,.cast-dock.is-min .cast-say{display:none}
+.cast-dock.is-min .cast-stage{width:64px;height:72px}
 .cast-dock.is-min .cast-kb{top:auto;bottom:0;inset-inline-start:2px}
 .cast-dock.is-min .cast-btn{display:none}
 
@@ -101,7 +117,8 @@
   .cast-stage{width:84px;height:82px}
   .cast-y{transform:rotate(3deg) scale(.82);transform-origin:50% 100%}
   .cast-breathe .cast-y{animation:none}
-  .cast-kb{top:-26px;inset-inline-start:-28px}
+  .cast-kb{top:-46px;inset-inline-start:-26px}
+  .cast-pose{width:72px;height:84px;margin-left:-36px;background-size:504px 84px;background-position:calc(var(--pi,0) * -72px) 0}
   .cast-say-t{font-size:14px}
 }
 /* phones and tablets (< 960, the site's scale): the dock leaves the corner and sits in the page flow at the very end of
@@ -109,13 +126,15 @@
    in the flow above Yasser; under 600 it keeps the phone bar's height clear below it (2026-11-29 review) */
 @media (max-width:959.98px){
   .cast-dock,.cast-dock.is-away{position:relative;inset:auto;z-index:1;display:block;
-    padding:40px max(24px,env(safe-area-inset-right)) 24px max(24px,env(safe-area-inset-left));transform:none;opacity:1;visibility:visible}
+    padding:56px max(24px,env(safe-area-inset-right)) 24px max(24px,env(safe-area-inset-left));transform:none;opacity:1;visibility:visible}
   .cast-dock.is-away .cast-btn,.cast-dock.is-away .cast-kb{pointer-events:auto}
   .cast-say,.cast-panel,.cast-stage{position:relative;bottom:auto;inset-inline-end:auto;margin-inline-start:auto}
   .cast-say{width:fit-content;margin-bottom:24px}
   .cast-panel{margin-bottom:16px}
   @media (max-width:599.98px){.cast-dock,.cast-dock.is-away{padding-bottom:calc(24px + 80px + env(safe-area-inset-bottom))}}
   .cast-panel{max-height:min(520px,calc(100svh - 120px))}
+  .cast-dock.is-pose .cast-say{translate:none}
+  @media (min-width:480px){.cast-pose{width:86px;height:100px;margin-left:-43px;background-size:602px 100px;background-position:calc(var(--pi,0) * -86px) 0}}
 }
 @media (prefers-reduced-motion:reduce){
   .cast-dock,.cast-dock *{animation:none!important;transition-duration:1ms!important}
