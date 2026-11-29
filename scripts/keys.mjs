@@ -203,6 +203,13 @@ const SPEC = {
   '404.html': { langs: ['fr', 'ar'], tests: [], noSkip: 'one short block: the wordmark and two links (home, the offer)' },
   'legal/index.html': { langs: ['fr', 'ar'], tests: [] },
 };
+// 2026-11-29 (PR #61): the Studio, Le monde, La fabrique and the Librairie are one file per language (en/hub/, ar/hub/);
+// ?lang= on the French file redirects there (still tested, through the redirect), and each baked page is tested as itself
+for (const f of PAGES) {
+  const m = /^(en|ar)\/(hub\/.*)$/.exec(f), fr = m && SPEC[m[2]];
+  if (!fr || SPEC[f]) continue;
+  SPEC[f] = { ...fr, langs: [m[1]], base: m[1], baked: true, only: 'the ' + (m[1] === 'en' ? 'English' : 'Arabic') + ' page (one language per page since PR #61)' };
+}
 const ONLY = process.argv[2];       // optional: only the pages whose name contains this
 const name = (f) => (f === 'index.html' ? 'index' : f.replace(/\/index\.html$/, '/'));
 const pages = PAGES.slice();
@@ -515,9 +522,11 @@ async function phoneMenu(p, w) {
     const behind = [...document.body.children].filter((el) => el !== m && !el.contains(m) && el.tagName !== 'SCRIPT');
     return { open: m.classList.contains('open'), exp: t.getAttribute('aria-expanded'), inside: m.contains(document.activeElement),
       onToggle: document.activeElement === t, a: __d(document.activeElement),
-      live: behind.filter((el) => !el.closest('[inert]')).map(__d), dead: behind.filter((el) => el.closest('[inert]')).length,
+      live: behind.filter((el) => !el.closest('[inert]')).map(__d), dead: behind.filter((el) => el.closest('[inert]') && !el.matches('.cast-dock.is-away')).length,
       n: [...m.querySelectorAll('a[href],button:not([disabled])')].filter((e) => e.offsetParent !== null).length };
   });
+  // (2026-11-29) the Menu shows at every width since the command bar: from 960 a stepped-out cast dock is inert by its
+  // own rule (cast.js apply(), out of reach while off screen), so it is not counted as left inert by the menu
   await p.focus('.menu-toggle');
   await p.keyboard.press('Enter'); await wait(400);
   let s = await st();
@@ -1185,7 +1194,7 @@ for (const f of pages) {
 console.log('— theme on a first visit —');
 for (const f of pages) {
   // hub/, workspacehq/, the counter (comptoir/) and the map (carte/, 2026-11-28) wear one fixed game skin and paint no theme
-  const spec = SPEC[f]; if (!spec || /^hub|^workspacehq|^comptoir|^carte/.test(f)) continue;
+  const spec = SPEC[f]; if (!spec || /^((en|ar)\/)?hub|^workspacehq|^comptoir|^carte/.test(f)) continue;   // en/hub/, ar/hub/: the same skin (PR #61)
   const lang = spec.langs[0], bad = [];
   const probe = async (label, scheme, stored, want, wantStored) => {
     const { p, errs, csp, close } = await open(1280, 900, { colorScheme: scheme });
@@ -1382,8 +1391,9 @@ for (const f of pages) {
     note = f === 'index.html' ? 'rtl, sent to ar/' : (to === 'ar' ? 'rtl' : 'ltr') + ', ' + spec.only;
   } else {
     await wait(1700);               // past the generated pages' 1.5s hold fallback
-    bad = await direction(p, spec, 'ar', '?lang=ar');
-    note = spec.langs.includes('ar') ? 'rtl' : 'ltr, ' + spec.only;
+    // a baked en/hub/ page sends ?lang=ar to its ar/hub/ twin, as the French one does (PR #61): Arabic, right to left
+    bad = await direction(p, spec.baked ? { ...spec, langs: ['ar'] } : spec, 'ar', '?lang=ar');
+    note = spec.baked || spec.langs.includes('ar') ? 'rtl' + (spec.baked ? ', sent to ar/' : '') : 'ltr, ' + spec.only;
   }
   report(`${name(f)} ?lang=ar`, [{ bad, note }], errs, csp);
   await close();

@@ -374,6 +374,9 @@
   var legacy = function (id) { return id === 'c01' && !!(DATA.cases && DATA.cases.length); };
   var ready = function (id) { return game.has(id) && (legacy(id) || !!GOT[id + '.' + lang]); };
   var me = $('script[src*="enquetes.js"]'), VER = ((me && /\?v=[^&#]*/.exec(me.getAttribute('src'))) || [''])[0];
+  /* the case files and the art resolve against this script's folder (hub/), not the page: a baked en/hub/ or ar/hub/
+     page (PR #61) then asks for the French tree's own files, as its markup does, not a second copy under /en/ (2026-11-29) */
+  var BASE = me && me.src ? me.src.replace(/[^\/]*$/, '') : '../';
   /* the two files of a case, added as script elements (no fetch); one that fails is taken out, so « Try again » asks again */
   function fetchCase(id, cb) {
     var want = [];
@@ -382,7 +385,7 @@
     var left = want.length, ok = true;
     if (!left) { cb(ready(id)); return; }
     want.forEach(function (f) {
-      var x = d.createElement('script'); x.src = 'enq/' + f + '.js' + VER; x.async = false;
+      var x = d.createElement('script'); x.src = BASE + 'lanterne/enq/' + f + '.js' + VER; x.async = false;
       x.onload = x.onerror = function (e) { if (e.type === 'error') { ok = false; if (x.parentNode) x.parentNode.removeChild(x); } if (!--left) cb(ok && ready(id)); };
       d.head.appendChild(x);
     });
@@ -453,7 +456,7 @@
   function add(p) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) p.appendChild(arguments[i]); return p; }
   function btn(cls, label, fn, f) { var b = el('button', cls, label); b.type = 'button'; if (fn) b.addEventListener('click', fn); if (f) b.setAttribute('data-f', f); return b; }
   function ltr(text, cls) { var b = el('bdi', cls, text); b.setAttribute('dir', 'ltr'); return b; }
-  function img(src, alt, cls) { var i = el('img', cls); i.src = '../' + src; i.alt = alt || ''; i.decoding = 'async'; return i; }
+  function img(src, alt, cls) { var i = el('img', cls); i.src = BASE + src; i.alt = alt || ''; i.decoding = 'async'; return i; }
   var NS = 'http://www.w3.org/2000/svg';
   var GLYPH = { sound: 'M4 9h4l5-4v14l-5-4H4zM16.5 9a4.5 4.5 0 0 1 0 6', mute: 'M4 9h4l5-4v14l-5-4H4zM16.5 9.5l5 5M21.5 9.5l-5 5', wallet: 'M3 7h16v12H3zM3 7l11-3v3M15 13h4', star: 'M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8z',
     bars: 'M4 7h16M4 12h16M4 17h16', reload: 'M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5', cross: 'M6 6l12 12M18 6L6 18', tabs: 'M4 4h16v16H4z', flame: 'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 2 1 3-4z' };
@@ -473,7 +476,7 @@
 
   /* ---- the painting: one picture, the crop on a phone, the whole of it beside the game on a wide screen ---- */
   var art = el('div', 'enq-art'), pic = img(DATA.painting.src, '', 'enq-art__img'), ringBox = el('div', 'enq-art__rings'), glow = el('span', 'enq-art__glow'), plane = el('div', 'enq-art__plane');
-  pic.srcset = '../' + DATA.painting.small + ' 800w, ../' + DATA.painting.src + ' 1600w'; pic.sizes = '(min-width:900px) 60vw, 100vw';
+  pic.srcset = BASE + DATA.painting.small + ' 800w, ' + BASE + DATA.painting.src + ' 1600w'; pic.sizes = '(min-width:900px) 60vw, 100vw';
   pic.width = DATA.painting.size[0]; pic.height = DATA.painting.size[1];
   glow.setAttribute('aria-hidden', 'true');
   /* the rings and the glow sit on a plane the size of the whole picture as it is drawn (on a wide screen it may be

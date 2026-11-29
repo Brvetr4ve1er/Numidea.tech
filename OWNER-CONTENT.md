@@ -12390,3 +12390,30 @@ One changed line from the SEO thread, for native review (`hub/src/i18n/ar.json`,
   « الحقيبة » (`lant.ui.game.bagH`, « La sacoche »). Say if « الجرد » (inventory) reads right for the journal's bag.
 The English and Arabic Studio and Librairie pages (en/hub/…, ar/hub/…) carry no new copy: they are baked from the
 existing dictionaries, the offers' names in each language are the price cards' own (`price.t1name`…).
+
+## The 29 Nov thread round, integrated (seven merges, 2026-11-29)
+Merged, in this order: #60 (Le comptoir's method tiles), #59 (the style system: tokens and kit), #51 (La Carte),
+#55 + #52 (the first-case rule, the passport satchel, the drawn faces, the phone dialogue sheet, the dock fixes),
+#58 (the command bar), #54 (the Tr4velerz store and the home's shop window), #61 (searchability: en/hub/ and ar/hub/).
+The integration pass then fixed what the whole tree showed together: the shop window's colours moved onto the palette
+(nothing changes on screen), the « salut. » board sign on the Studio got its 4.7:1 back (the tokens had lightened it to
+4.45:1), the Lab's « 1–4 / 35 » counter now shows from the start on the Arabic and English Studio pages, and the
+Librairie's cases on en/hub/ and ar/hub/ load their files and pictures from the French tree, as the pages do.
+No new copy in any language came from the integration pass; the Arabic to review is listed under each merge above
+(PR #60, #51, #55, #58, #54, #61).
+
+### Still yours to decide (the whole round, in one list)
+1. Deploy order: tr4velerz.studio (numidea-shop) before numedialab.dev, or the home's shop window links 404 (STORE.md).
+2. The sticker sheet's price (then it goes `ready`), and `shop/config.js` (`genuine`, `warrantyDays`, `returnsConfirmed`).
+3. Le comptoir: the official Algérie Poste / BaridiMob marks (text badges until then); whether the WhatsApp button
+   names the amount when PayPal is on and the CCP or transfer tile is picked; PayPal stays off until PAYPAL_PROVEN=yes.
+4. Colours moved by the style system (COLOURS.md in the round's notes): keep the muted pinks on navy or add a coral
+   token; make the WhatsApp green a palette token; Le comptoir's teal is now the Studio's.
+5. La Carte: the home's portal kicker reads « la carte » instead of « 4 portails » (say if you want the count back).
+6. The command bar: at A+ / A++ the home's CTA can leave the bar on a 600-767 tablet or a 1280-1439 desktop; La fabrique
+   and Le monde draw the doors in the fallback face (loading hud.css costs font bytes); /scene/ has no Menu under 1360;
+   the text size control is not reachable on the Librairie atlases from 960.
+7. The phone dialogue sheet is phones only (under 600); tablets keep the in-page box. Say if it should go to 960.
+8. Searchability: whether ?lang= on a hub page that has no English or Arabic twin (hub/bible/) should still redirect
+   to /en/hub/…, where the French page is served; the 1.5 s paint hold on a baked English or Arabic Studio page.
+9. Size: the site is 82.3 MB under the 83 MB ceiling raised for the SEO pages (your « we gotta get the SEO done »).

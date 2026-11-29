@@ -1747,7 +1747,9 @@
       paint();
     };
     row.addEventListener('scroll', paint, { passive: true });
-    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(row); else { addEventListener('resize', fit); fit(); }
+    /* the row's own box keeps its size when its cards grow into a swipe (the Lab's pieces, sized once their faces land):
+       its cards are watched too, so the count shows from the start, not after the first resize (2026-11-29) */
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); ro.observe(row); items.forEach(function (it) { ro.observe(it); }); } else { addEventListener('resize', fit); fit(); }
   });
 
   /* ---------------- 13 · the lessons ----------------

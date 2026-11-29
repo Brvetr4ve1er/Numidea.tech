@@ -101,7 +101,9 @@ for(const [pname,path,lang,w,h] of [['hub','/hub/index.html','fr',1280,900],['hu
   ['hub-world','/hub/monde.html','fr',1280,900],['hub-world@280','/hub/monde.html','fr',280,653],['hub-world-ar@390','/hub/monde.html','ar',390,844],
   ['hub-fabrique','/hub/fabrique.html','fr',1280,900],['hub-fabrique@280','/hub/fabrique.html','fr',280,653],['hub-fabrique-ar@390','/hub/fabrique.html','ar',390,844],
   ['hub@280','/hub/index.html','fr',280,653],['hub@390','/hub/index.html','fr',390,844],['hub-ar@390','/hub/index.html','ar',390,844],['hub-bible@390','/hub/bible/index.html','en',390,844]])
-  RUNS.push({theme:'arcanum',pname,path,lang,w,h});
+  // 2026-11-29: an EN/AR Studio or Librairie page is its own baked file now (en/hub/, ar/hub/, PR #61): sweep that
+  // file, as visitors get it, not the French one, whose head script would redirect mid-measure
+  RUNS.push({theme:'arcanum',pname,path:lang!=='fr'&&existsSync(join(ROOT,lang+path))?'/'+lang+path:path,lang,w,h});
 // the runs go SWEEP_JOBS at a time (lib/pool.mjs; 1 = one after the other),
 // each in its own page; the report below is sorted, so their order does not show
 const P=pool(jobs('SWEEP_JOBS'));
