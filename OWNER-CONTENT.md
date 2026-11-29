@@ -12372,3 +12372,14 @@ New and changed lines from the "navbar for all ages" thread, all for native revi
   `start.codex.e.manuel.go`, `lant.ui.library`, `lant.ui.footerBack` « العودة إلى الفانوس », `lant.ui.back`, `lant.ui.soonK`,
   `lant.shelf.passH` « جواز سفر الفانوس », `lant.shelf.menuLabel` « قائمة الفانوس », `lant.stub.go`. Say if « الفانوس »
   alone reads as the shop (the full name stays « مكتبة الفانوس »).
+
+### Arabic to review: the Tr4velerz Studio store (PR #54, merged 2026-11-29)
+The store on tr4velerz.studio (`scripts/shop-data.mjs`, built by `scripts/build-shop.mjs` into `shop/ar/…`) and the
+home's shop window (`assets/i18n/ar.js`, the `tr4win.*` keys) are new Arabic from the project thread: every `ar:` line
+in `scripts/shop-data.mjs` and `scripts/build-shop.mjs` awaits native review (the French beside each is the source).
+Added at the merge:
+- `scripts/shop-data.mjs` App Shelf `lead.ar` « تطبيقات نوميديا، قريبًا. أولها: WorkspaceHQ. » (French: « Les applications
+  Numidea, prêtes à installer. La première : WorkspaceHQ. »); the Arcade and the Wardrobe keep the placeholders' Arabic.
+- `scripts/build-terms.mjs` the counter's « ما يبيعه المتجر »: « وتُباع أشياء أخرى (ملابس، ملصقات، كتب) في متجر
+  Tr4velerz Studio على tr4velerz.studio بشروطه الخاصة. » (French: « D’autres objets (vêtements, stickers, livres) se
+  vendent aussi sur la boutique Tr4velerz Studio, tr4velerz.studio, sous ses propres conditions. »)

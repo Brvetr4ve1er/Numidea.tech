@@ -1568,7 +1568,7 @@ runtimeDeps.length
   const WEIGHT = [
     [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
     [/^(classique\/)?(en\/|ar\/)?tarifs\//, 210 * kB, 'price guide'],          // 187 kB (ar)
-    [/^404\.html$/, 121828, '404'],                               // 2026-11-29: raised to the measured 121828 B, PR #58's command bar, Menu at every width and text size in the shared styles.css; before: 120008 B
+    [/^404\.html$/, 122447, '404'],                               // 2026-11-29: raised to the measured 122447 B, PR #54's Tr4velerz shop window rules (and its sheet's object-fit) in the shared styles.css; before: 121828 B (PR #58's command bar), 120008 B
     [/^hub\/(index|monde|fabrique)\.html$|^hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 341 kB (web3-modules)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];
