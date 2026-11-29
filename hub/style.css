@@ -201,7 +201,7 @@ button{font:inherit;color:inherit}
    1055-1177 on a phone, 1239-1331 on a tablet): laid out at 950, its card hung over the footer until it neared the
    screen (vbugs 360, the aside over the wordmark) */
 :root:not([data-ui]) #contact{contain-intrinsic-size:auto 1200px}
-@media (min-width:600px) and (max-width:1023.98px){:root:not([data-ui]) #contact{contain-intrinsic-size:auto 1340px}}
+@media (min-width:600px) and (max-width:959.98px){:root:not([data-ui]) #contact{contain-intrinsic-size:auto 1340px}}
 /* the doors too: just under the first screen, they are not laid out at the load (2026-11-23) */
 :root:not([data-ui]) main>.st-doors{content-visibility:auto;contain-intrinsic-size:auto 1500px}
 .st-process,.st-founder{border-top:0}
@@ -215,6 +215,9 @@ button{font:inherit;color:inherit}
 
 .st-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px;margin-bottom:44px;position:relative}
 .st-head__main{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px}
+/* one switch at 960 (the owner's scale, 2026-11-29): from 960 the lead stands beside the title at every width (it used to
+   drop under it wherever 560 + 48 + 340px did not fit, about 1030px, inside the desktop band); under 960 it wraps as before */
+@media (min-width:960px){.st-head{flex-wrap:nowrap}.st-head>*{min-width:0}}
 .st-head--stack{flex-direction:column;align-items:stretch;gap:14px}
 .st-kick{display:flex;align-items:center;gap:14px;font-family:var(--f-mono);font-size:var(--t-mono);letter-spacing:.18em;color:var(--red-text)}
 /* the mono eyebrows break in balanced lines, never leaving « · FR·EN·AR » or « ÉCRIT » alone on the last one (2026-11-23) */
@@ -279,7 +282,10 @@ section[id],.st-case,[id^="case-"]{scroll-margin-top:80px}
 .st-lang button[aria-busy="true"]{opacity:.6}
 .st-nav__cta{display:none;align-items:center;flex:none;min-height:44px;padding:0 16px;background:var(--ink);color:var(--cream);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background-color var(--m-hover) var(--m-ease-enter)}
 .st-nav__cta:hover{background:var(--red)}
-@media (min-width:680px){.st-nav__cta{display:inline-flex}}
+@media (min-width:600px){.st-nav__cta{display:inline-flex}}
+/* the tablet band (2026-11-28, mobile pass B: the button shows from 600, the band's one switch, not 680): the bar's
+   spacing steps down so the wordmark, the language switch, the button and Menu hold one row at 600 in all three languages */
+@media (min-width:600px) and (max-width:959.98px){.st-nav__in{gap:12px}.st-nav__cta{padding:0 12px;letter-spacing:.06em}}
 /* the six links, the language switch and the button need about 1130px of bar (the kana, 70px more, from 1200): below that a Menu button opens them as a sheet (the bar overflowed 138px at 1024; the iPad Pro's 1194 landscape had no navigation) */
 @media (min-width:1160px){
   .st-nav__links{display:flex}
@@ -293,7 +299,7 @@ section[id],.st-case,[id^="case-"]{scroll-margin-top:80px}
 .st-nav__menu i{display:block;height:2px;background:currentColor}
 .st-nav__menu:hover{background:var(--ink);color:var(--cream)}
 /* the bar's room, wordmark + 3 switch buttons + Menu (44 each) + two 10px gaps = 196px beside the wordmark (200px at 24px): the wordmark takes what is left, 17px at 360 up to 24px at 480; under 360 the switch moves into the sheet and the wordmark has the room again */
-@media (max-width:479px){.st-nav__in{gap:10px}.st-wm{gap:6px}.st-wm__t{font-size:clamp(1rem,calc((100vw - 32px - 196px) / 8.4),1.5rem)}}
+@media (max-width:599.98px){.st-nav__in{gap:10px}.st-wm{gap:6px}.st-wm__t{font-size:clamp(1rem,calc((100vw - 32px - 196px) / 8.4),1.5rem)}}
 @media (max-width:359px){:root{--t-h2:var(--fs-h3)}.st-nav__in > .st-lang{display:none}.st-nav__menu{margin-inline-start:auto}.st-wm__t{font-size:var(--fs-h4)}}
 
 /* ---------------- 01 hero ---------------- */
@@ -352,13 +358,10 @@ html[lang="ar"] .st-hero__mark,html[lang="ar"] .st-lab__mark{font-family:"Aref R
 @media (pointer:coarse),(max-width:599px){.st-mood__replay{min-height:44px}}
 .st-hero__floor{position:absolute;left:4%;right:0;bottom:0;height:6%;z-index:3;background:var(--paper);border-top:2px solid var(--ink);pointer-events:none}
 .st-hero__stamp{position:absolute;inset-inline-end:6%;bottom:4%;z-index:4;width:74px;height:74px;display:grid;place-items:center;background:var(--red);border:3px solid var(--ink);transform:rotate(-8deg);font-family:var(--f-jp);font-weight:900;font-size:var(--fs-h4);line-height:1;color:var(--cream)}
-@media (max-width:560px){.st-hero__stage{height:clamp(420px,110vw,520px)}}
-/* the « humeur du jour » card leaves the portrait alone on a phone (2026-11-23) */
-@media (max-width:719px){.st-mood{display:none}}
 /* a laptop's first screen holds the whole promise (2026-11-23): from 1024 px the title is sized by the screen's height
    as well as its width, and the stage is no taller than the screen under the bar, so the copy centred beside it ends
    (lead and both buttons) above the fold at 1280x720 up to 1920x1080 */
-@media (min-width:1024px){
+@media (min-width:960px){
   :root{--t-hero:clamp(2.5rem,min(7.2vw,(100svh - 74px) * .11),7rem)}
   .st-hero__stage{height:min(clamp(520px,60vw,760px),calc(100svh - 90px - clamp(28px,4vw,56px)))}
 }
@@ -402,7 +405,7 @@ html[lang="ar"] .st-hero__mark,html[lang="ar"] .st-lab__mark{font-family:"Aref R
 .st-board__end .st-aside{font-size:var(--fs-h4);color:var(--red);transform:rotate(-4deg);margin-bottom:24px;align-self:auto}
 [dir="rtl"] .st-board__end .st-aside{transform:rotate(4deg)}
 .st-board__kuro{width:clamp(96px,10vw,140px);height:auto}
-@media (max-width:560px){.st-board__end{margin-top:0;flex-wrap:wrap}.st-board__end .st-chain__cut{flex:0 0 100%}.st-board__end .st-aside{flex:1 1 0;min-width:0}}
+@media (max-width:599.98px){.st-board__end{margin-top:0;flex-wrap:wrap}.st-board__end .st-chain__cut{flex:0 0 100%}.st-board__end .st-aside{flex:1 1 0;min-width:0}}
 /* (2026-11-18) the right of the builder's row was empty paper: from 900 the end (Kūro, his line and the two cut
    cables) sits there, on the board's floor (his bust's cut meets its bottom border), and the board loses its empty foot */
 .st-chain__cut{display:block;flex:none;color:var(--red);align-self:center}
@@ -410,7 +413,7 @@ html[lang="ar"] .st-hero__mark,html[lang="ar"] .st-lab__mark{font-family:"Aref R
 .st-chain__cut .c{stroke-width:4;stroke-dasharray:8 4}
 .st-board:not(.is-cut) .st-chain__cut{opacity:0}
 .st-board.is-cut .st-chain__cut{transition:opacity var(--m-press) var(--m-ease-snap) calc(var(--m-beat) * 2.25)}
-@media (min-width:900px){
+@media (min-width:960px){
   .st-board{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px}
   .st-board > .st-chain:first-child{grid-column:1 / -1}
   .st-board > .st-chain:nth-child(2){grid-column:1}
@@ -429,7 +432,7 @@ html[lang="ar"] .st-hero__mark,html[lang="ar"] .st-lab__mark{font-family:"Aref R
 .st-proof .st-actor--head{aspect-ratio:299/640}
 .st-actor--duo{width:380px;max-width:100%;aspect-ratio:673/520}   /* a fixed width (its frame is fit-content, so a % width would resolve against nothing) */
 .st-actor--faq{position:absolute;inset-inline-end:0;bottom:-38px;width:clamp(84px,9vw,124px);aspect-ratio:286/640}
-@media (max-width:560px){.st-actor--head,.st-actor--faq{display:none}}
+@media (max-width:599.98px){.st-actor--head,.st-actor--faq{display:none}}
 
 /* ---------------- 03 services ---------------- */
 .st-grid{display:grid;gap:24px}
@@ -501,7 +504,7 @@ html[lang="ar"] .st-hero__mark,html[lang="ar"] .st-lab__mark{font-family:"Aref R
 .st-proc__n{flex:none;padding-top:10px;font-family:var(--f-mono);font-weight:600;font-size:var(--fs-small);letter-spacing:.12em;color:var(--red-text)}
 .st-proc li > div{display:flex;flex-direction:column;gap:10px;transition:opacity var(--m-reveal) var(--m-ease-enter)}
 .st-proc p{font-size:var(--t-body);line-height:1.6;max-width:28em}
-@media (min-width:1024px){
+@media (min-width:960px){
   .st-proc-card__frame{aspect-ratio:4/3}
   /* the step that is not current is dimmed, its number is not: small red text at .72 was 3.1:1 */
   html.js .st-proc li:not(.is-active) > div{opacity:.72}
@@ -775,7 +778,7 @@ html.js .st-est__nojs{display:none}
 /* (world-06, 2026-11-24) the reel is the scenes grid's last item, out of scene 04's card: one row across both columns,
    its clips four to a row from 1100 px (two across inside the old half-width card) */
 .st-scenes__grid > .st-reel--fab{grid-column:1 / -1}
-@media (min-width:1100px){.st-scenes__grid > .st-reel--fab{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:960px){.st-scenes__grid > .st-reel--fab{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* ---------------- money: "L'argent, sans jargon" (hub/app.js 6 and 13) ----------------
    The night desk as a scene panel, four price cards, the bundle on a red
    strip, then the lessons on a night plate (the navy of the night panels):
@@ -847,7 +850,7 @@ html.js .st-est__nojs{display:none}
   [dir="rtl"] .st-ls__panel{--dir-k:-1}
 }
 @keyframes m-slide{from{opacity:0;transform:translateX(calc(var(--dir,1) * var(--dir-k,1) * 16px))}}
-@media (min-width:1000px){
+@media (min-width:960px){
   .st-ls__panel:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,24vw,300px);grid-template-rows:auto auto 1fr;column-gap:clamp(24px,3vw,44px);row-gap:18px;align-items:start;padding-bottom:clamp(18px,2vw,28px)}
   .st-ls__panel > *{grid-column:1;min-width:0}
   .st-ls__panel > .st-ls__q{grid-column:1 / -1}
@@ -923,15 +926,15 @@ html:not(.js) .st-calc__out{display:none}
 .st-water{position:absolute;inset-inline:0;top:26.9%;translate:0 -50%;z-index:1;display:flex;align-items:center;gap:8px;margin:0;padding-inline:8px;pointer-events:none}
 .st-water i{flex:1 1 16px;min-width:16px;border-top:2px dashed var(--teal)}
 .st-water span{flex:0 1 auto;max-width:92%;padding:2px 8px;background:var(--cream);border:1px solid var(--teal);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.04em;line-height:1.4;color:var(--teal-text);text-align:center}
-@media (max-width:560px){
+@media (max-width:599.98px){
   .st-layers{background-image:image-set(url(img/studio/brand/section-480.webp) 1x,url(img/studio/brand/section-800.webp) 2x)}
   /* a phone: the waterline's words stay on one line in the street's gap (at 13px they wrapped onto the drawing room) */
   .st-water{gap:4px;padding-inline:4px}
-  .st-water i{min-width:8px;flex-basis:8px}
+  .st-water i{min-width:0;flex-basis:8px}   /* (2026-11-28: with an 8 px floor the dashes pushed the row 6 px past a 360-390 screen) */
   .st-water span{max-width:none;white-space:nowrap;padding:1px 5px;font-size:var(--fs-label);letter-spacing:0}
 }
 /* a fold's cover screen is too narrow for one line even at 10px: there it may wrap */
-@media (max-width:359px){.st-water span{white-space:normal;max-width:92%}}
+@media (max-width:399px){.st-water span{white-space:normal;max-width:92%}}   /* (399 since 2026-11-28: at 360 the one-line label was 350 px and ran past the screen) */
 /* its first arrival (below the screen only): the bands uncover top to bottom, a step apart */
 @media (prefers-reduced-motion:no-preference){
   .st-layers.st-rv .st-layer::before{content:"";position:absolute;inset:0;background:var(--paper);pointer-events:none}
@@ -956,7 +959,7 @@ html.js .st-brand__dl > div:not(.is-active){display:none}
 /* from 1100px the column beside the drawing is as tall as the drawing: the four layers are listed top to bottom in
    the order of its bands (a legend), the picked one is the card, the three others rest as a label and a title
    (2026-11-19: a lone card left a 560x400 empty field beside the lower half of the building) */
-@media (min-width:1100px){
+@media (min-width:960px){
   .st-brand__row{flex-wrap:nowrap;align-items:stretch}
   .st-brand__side{justify-content:space-between}
   .st-brand__card{flex:1 1 auto;display:flex;flex-direction:column;padding:0;background:none;border:0;box-shadow:none}
@@ -966,7 +969,8 @@ html.js .st-brand__dl > div:not(.is-active){display:none}
   .st-brand__dl > div:not(.is-active){cursor:pointer}
   .st-brand__dl > div:not(.is-active) .st-h3l{font-size:var(--fs-h4);color:color-mix(in srgb,var(--ink) 72%,var(--paper))}
   .st-brand__dl > div:not(.is-active) dd{gap:2px}
-  .st-brand__dl > div:not(.is-active) dd p{font-size:var(--fs-body);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .st-brand__dl,.st-brand__dl > div,.st-brand__dl dd{min-width:0}   /* (2026-11-28: the legend from 960, not 1100; its one-line notes stay inside their column) */
+  .st-brand__dl > div:not(.is-active) dd p{font-size:var(--fs-body);line-height:1.5}   /* (2026-11-28: wraps where the column is narrower, 960-1099, instead of an ellipsis cut; one line where it fits) */
   @media (hover:hover){.st-brand__dl > div:not(.is-active):hover .st-h3l{color:var(--ink)}}
   .st-brand__dl > div.is-active{flex:1 1 auto;gap:12px;padding:24px 24px 26px;background:var(--floor);border:2px solid var(--ink);box-shadow:var(--shadow)}
   .st-brand__aside{margin-top:26px}
@@ -1006,7 +1010,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 .st-stat{flex:none;font-family:"Archivo",sans-serif;font-weight:900;font-size:var(--t-stat);line-height:1;color:var(--red)}
 .st-stat sup{font-size:var(--fs-lead);vertical-align:.95em;line-height:0}
 .st-tcard__aside{position:absolute;top:18px;inset-inline-end:16px;font-size:var(--fs-lead);white-space:nowrap;transform:rotate(5deg)}
-@media (max-width:900px){.st-tcard > .st-label{padding-inline-end:0}.st-tcard__aside{position:static;order:-1;align-self:flex-end}}
+@media (max-width:959.98px){.st-tcard > .st-label{padding-inline-end:0}.st-tcard__aside{position:static;order:-1;align-self:flex-end}}
 [dir="rtl"] .st-tcard__aside{transform:rotate(-5deg)}
 
 /* ---------------- 09 proof ---------------- */
@@ -1104,9 +1108,9 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 .st-proj__facts li:first-child{background:var(--ink);color:var(--cream)}
 .st-proj__lang{align-self:center}
 [dir="rtl"] .st-proj__arr{display:inline-block;transform:scaleX(-1)}
-@media (max-width:899px){.st-proj__body{grid-template-columns:minmax(0,1fr);align-items:stretch}.st-proj__sheet{order:0}}
+@media (max-width:959.98px){.st-proj__body{grid-template-columns:minmax(0,1fr);align-items:stretch}.st-proj__sheet{order:0}}
 /* two by three on a phone: a 320px file is at most about twice its box there */
-@media (max-width:560px){.st-proj__sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599.98px){.st-proj__sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.st-proj{box-shadow:5px 5px 0 var(--ink)}.st-proj__tag{white-space:normal}}
 /* 07 · MERCURY: the same plate, a portrait reel for the clip and a strip of five key frames */
 .st-proj--film .st-proj__body{grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:center;justify-content:center}
@@ -1125,8 +1129,8 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 .st-proj__frame img{display:block;width:100%;height:100%;object-fit:cover}
 .st-proj__frame figcaption{position:absolute;inset:auto auto 6px 6px;padding:2px 7px;background:var(--ink);color:var(--cream);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.1em;line-height:1.3}
 [dir="rtl"] .st-proj__frame figcaption{inset:auto 6px 6px auto}
-@media (max-width:699px){.st-proj--film .st-proj__body{grid-template-columns:minmax(0,1fr);justify-items:center}.st-proj--film .st-proj__reel{width:min(100%,360px)}.st-proj--film .st-proj__copy{justify-self:stretch}}
-@media (max-width:699px){.st-proj__strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:599.98px){.st-proj--film .st-proj__body{grid-template-columns:minmax(0,1fr);justify-items:center}.st-proj--film .st-proj__reel{width:min(100%,360px)}.st-proj--film .st-proj__copy{justify-self:stretch}}
+@media (max-width:599.98px){.st-proj__strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* MERCURY's five posters (2026-11-11): each keeps its own shape, uncropped. One row on wide screens, every
    poster the same height (each item grows by its width/height ratio); two columns on phones. Each opens
    full size in the one viewer, as the set "mercury". */
@@ -1141,7 +1145,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 .st-proj__strip--posters li:nth-child(5){--r:.8}
 /* wide screens: the two reference sheets share their row half and half (2026-11-20; alone at the posters' width they
    left three empty columns), each square sheet whole on a band of its own paper colour, sampled from the file's edge */
-@media (min-width:700px){
+@media (min-width:600px){
   .st-proj__strip--posters li:nth-child(n+6){flex:1 1 0}
   .st-proj__strip--posters li:nth-child(n+6) .st-proj__poster{background:var(--sheet)}
   .st-proj__strip--posters li:nth-child(n+6) .st-proj__poster img{inline-size:100%;block-size:clamp(220px,25vw,380px);object-fit:contain}
@@ -1155,7 +1159,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 .st-proj__poster figcaption{position:static;display:block;padding:6px 8px;border-top:2px solid var(--ink);text-wrap:balance}
 .st-proj__zoom:hover .st-proj__poster{transform:translateY(-3px);box-shadow:var(--shadow-s)}
 @media (prefers-reduced-motion:reduce){.st-proj__poster{transition:none}.st-proj__zoom:hover .st-proj__poster{transform:none}}
-@media (max-width:699px){
+@media (max-width:599.98px){
   /* phones: the square GZANA across the row, then the four upright posters two by two at one
      height (the picture sits whole on the ink, never cropped) */
   .st-proj__strip--posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
@@ -1178,7 +1182,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 .st-be__art img{display:block;width:100%;height:auto}
 .st-be__copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(16px,2.4vw,32px)}
 .st-be__copy .st-proj__sub{font-size:clamp(1.75rem,3.6vw,3.5rem)}
-@media (min-width:900px){
+@media (min-width:960px){
   .st-be__art img{aspect-ratio:1280/640;object-fit:cover;object-position:50% 72%}
   .st-be__copy{position:absolute;inset-block:0;inset-inline-start:0;width:46%;justify-content:center;padding-inline-start:clamp(24px,4vw,56px)}
   [dir="rtl"] .st-be__copy{inset-inline-start:auto;inset-inline-end:auto;left:0;right:auto;padding-inline-start:clamp(16px,2.4vw,32px);padding-inline-end:clamp(24px,4vw,56px)}
@@ -1197,8 +1201,8 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
   filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 6px rgba(33,30,27,.3))}
 [dir="rtl"] .st-be__kuro{transform:rotate(-5deg) scaleX(-1)}
 .st-be__kuro{aspect-ratio:240/358;object-fit:contain}   /* the file's own ratio, whatever box it is given (2026-11-23) */
-@media (max-width:899px){.st-be__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){.st-be__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:959.98px){.st-be__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:599.98px){.st-be__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* 09 · « La dernière page » (2026-11-27): the owner's story in twelve pictures, on the dossiers' plate. Three acts,
    each under a ruled head (act, title, one line for its mood); a wide picture opens an act and the rest sit two to a
@@ -1229,7 +1233,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 /* "start here" is a night panel: the link to the story keeps the panel's own light ink, underlined */
 .st-start__story{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 @media (hover:hover){.st-start__story:hover{text-decoration-thickness:3px}}
-@media (max-width:699px){
+@media (max-width:599.98px){
   .st-story__row{flex-direction:column;align-items:stretch}
   .st-story__p{flex:none}
   .st-story__p--tall{width:min(100%,calc(70vh * .5579));align-self:center}
@@ -1306,7 +1310,7 @@ figure.st-tile{margin:0}
 .st-tile--link{display:flex;flex-direction:column;gap:8px;padding:22px 18px;background:var(--red);color:var(--cream);text-decoration:none}
 .st-tile--link b{font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h4);line-height:1.05;text-transform:uppercase}
 .st-tile--link span{font-size:var(--t-small);line-height:1.45}
-@media (max-width:560px){.st-lab__grid{column-count:2}.st-tile figcaption{letter-spacing:.04em}.st-tile--link{padding:18px 12px}.st-tile--link b{font-size:var(--fs-lead);overflow-wrap:anywhere}}
+@media (max-width:599.98px){.st-lab__grid{column-count:2}.st-tile figcaption{letter-spacing:.04em}.st-tile--link{padding:18px 12px}.st-tile--link b{font-size:var(--fs-lead);overflow-wrap:anywhere}}
 /* (world-04, 2026-11-24) the first twelve pieces, then « Voir les 36 pièces »: a ghost button in cream on the ink wall,
    its mark turning + to −; four columns from 1200 px keep the closed wall short */
 .st-lab__more{margin-top:4px}
@@ -1333,19 +1337,19 @@ figure.st-tile{margin:0}
 .st-diary__tile figcaption span:first-child{color:var(--on-dark-2)}
 .st-diary__tile figcaption span:last-child{color:var(--cream);font-weight:600}
 .st-lab__end{margin-top:clamp(10px,1.6vw,20px);margin-bottom:clamp(24px,3vw,40px)}
-@media (min-width:700px){.st-lab__end{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:22px 24px}.st-lab__end span{max-width:34em;text-align:end}}
+@media (min-width:600px){.st-lab__end{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:22px 24px}.st-lab__end span{max-width:34em;text-align:end}}
 /* (Q-08, 2026-11-24) the founder's extras in the diary: the three modes under the head's title (cream frames on the
    night band), then the coffee break and the two polaroids at the strip's end, side by side from 700 px */
 .st-diary__modes{max-width:440px;margin-top:4px}
 .st-diary__modes img{border-color:var(--cream);background:#0f1420}
 .st-diary__modes .st-label{color:var(--on-dark-2)}
-@media (max-width:560px){.st-diary__modes{gap:10px}.st-diary__modes .st-label{letter-spacing:.04em}}
+@media (max-width:599.98px){.st-diary__modes{gap:10px}.st-diary__modes .st-label{letter-spacing:.04em}}
 .st-diary__end{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:36px clamp(24px,4vw,56px);margin-top:clamp(36px,4vw,56px)}
 .st-diary__end .st-founder__floor{margin-inline:0;box-shadow:6px 6px 0 rgba(0,0,0,.45)}
 .st-diary__end .st-founder__floorl{background:var(--cream);color:var(--ink);border:2px solid var(--ink)}
 .st-diary__end .st-polas{flex:1 1 380px;max-width:560px;margin-top:0;padding-bottom:6px}
 .st-diary__end .st-pola{box-shadow:5px 5px 0 rgba(0,0,0,.45);color:var(--ink)}   /* the diary is night, the polaroid is paper: its caption in ink, not the section's cream (2026-11-24) */
-@media (min-width:1000px){
+@media (min-width:960px){
   .st-diary__head{position:relative;background:#0f1420;min-height:0}
   .st-diary__copy{position:absolute;inset-block:0;left:0;width:40%;justify-content:center;padding:clamp(20px,3vw,48px)}
   .st-diary__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1355,7 +1359,7 @@ figure.st-tile{margin:0}
 /* (Q-08, 2026-11-24) the row is the facts and the team, two columns from 900 px; the night desk, the modes, the
    coffee break and the polaroids moved to the world's diary (the rules for them below, and the diary's own above) */
 .st-founder__row{display:flex;flex-wrap:wrap;gap:40px 56px}
-@media (min-width:900px){.st-founder__copy--team{padding-top:8px}}
+@media (min-width:960px){.st-founder__copy--team{padding-top:8px}}
 .st-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .st-modes figure{display:flex;flex-direction:column;gap:6px}
 .st-modes img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--floor);border:2px solid var(--ink)}
@@ -1370,7 +1374,7 @@ figure.st-tile{margin:0}
 :lang(ar) .st-founder__floorl{letter-spacing:0}
 /* from 1100 the founder's heading sits inside the plate, on the drawing's empty paper at its left (the figures
    are in the right third); in Arabic too, the drawing is not mirrored. It unmasks after the plate's entrance. */
-@media (min-width:1100px){
+@media (min-width:960px){
   .st-founder__poster{display:grid;margin-bottom:clamp(36px,5vw,64px)}
   .st-founder__poster > *{grid-area:1 / 1}
   .st-founder__poster .st-plate{margin:0}
@@ -1378,7 +1382,7 @@ figure.st-tile{margin:0}
   [dir="rtl"] .st-founder__poster .st-head{justify-self:end;padding-right:0}
   .st-founder__poster .st-h2{font-size:clamp(2.5rem,4.4vw,4.25rem)}
 }
-@media (min-width:1100px) and (prefers-reduced-motion:no-preference){
+@media (min-width:960px) and (prefers-reduced-motion:no-preference){
   .st-founder__poster .st-plate.is-pre:not(.is-in) ~ .st-head .st-h2{clip-path:inset(0 100% 0 0)}
   [dir="rtl"] .st-founder__poster .st-plate.is-pre:not(.is-in) ~ .st-head .st-h2{clip-path:inset(0 0 0 100%)}
   .st-founder__poster .st-plate.is-in ~ .st-head .st-h2{animation:st-write var(--m-reveal) var(--m-ease-enter) calc(var(--m-reveal) * 2) backwards}
@@ -1423,7 +1427,7 @@ figure.st-tile{margin:0}
 .st-plate.is-in .st-plate__l--yasser{opacity:1;transform:none;transition:opacity var(--m-draw) var(--m-ease-enter) var(--m-reveal),transform var(--m-draw) var(--m-ease-enter) var(--m-reveal)}
 [dir="rtl"] .st-plate.is-pre .st-plate__l--kuro{transform:translateX(5%)}
 [dir="rtl"] .st-plate.is-pre .st-plate__l--yasser{transform:translateX(-5%)}
-@media (max-width:699px){.st-plate{box-shadow:var(--shadow-s)}}
+@media (max-width:599.98px){.st-plate{box-shadow:var(--shadow-s)}}
 
 /* the founder's name, handle and motto: the handle is the page's old
    headline, in Marker beside the name; the motto, in English as signed, is
@@ -1457,14 +1461,14 @@ html[lang="ar"] .st-founder__motto{display:none}
 .st-make__links a{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-family:var(--f-mono);font-size:var(--t-mono);font-weight:600;letter-spacing:.08em;color:var(--red-text);text-underline-offset:4px}
 .st-make__links a:hover{color:var(--ink)}
 :lang(ar) .st-make__links a{letter-spacing:0}
-@media (max-width:899px){.st-make__grid{grid-template-columns:1fr;max-width:520px}}
+@media (max-width:959.98px){.st-make__grid{grid-template-columns:1fr;max-width:520px}}
 
 /* ---------------- 12 faq ---------------- */
 /* the answers keep their measure but start on the page's own left edge, as every other section does (2026-11-23) */
 .st-wrap--faq > .st-faq__head,.st-wrap--faq > .st-qa{max-width:1000px}
 /* Kūro's window beside the answers, from 1100 (below it, the phone figure by the heading) */
 .st-faq__win{display:none}
-@media (min-width:1100px){
+@media (min-width:960px){
   .st-wrap--faq{display:grid;grid-template-columns:minmax(0,880px) clamp(220px,22vw,300px);justify-content:start;column-gap:clamp(28px,3vw,48px)}
   .st-wrap--faq > .st-faq__head,.st-wrap--faq > .st-qa{grid-column:1}
   .st-faq__head{padding-inline-end:0}
@@ -1489,7 +1493,7 @@ html[lang="ar"] .st-founder__motto{display:none}
 .st-qa__a{padding:0 42px 24px}
 .st-qa__a p{font-size:var(--fs-body);line-height:1.6;max-width:40em}
 .st-qa__a a{color:var(--red-text)}
-@media (max-width:560px){.st-qa__a{padding-inline:0}.st-faq__head{padding-inline-end:0}}
+@media (max-width:599.98px){.st-qa__a{padding-inline:0}.st-faq__head{padding-inline-end:0}}
 
 /* ---------------- 13 contact ---------------- */
 .st-contact{padding:clamp(24px,4vw,56px) 0 48px}
@@ -1515,19 +1519,19 @@ html[lang="ar"] .st-founder__motto{display:none}
 .st-contact__place{position:absolute;left:0;bottom:0;margin:0;padding:6px 10px;background:#0F1E30;border-top:2px solid var(--cream);border-right:2px solid var(--cream);font-family:"Geist Mono",ui-monospace,monospace;font-size:var(--fs-label);letter-spacing:.16em;color:#D2B26A}
 :lang(ar) .st-contact__place span{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
 .st-contact__aside{align-self:center;font-size:var(--fs-lead);color:var(--on-dark-2);transform:rotate(-3deg)}
-@media (min-width:900px){
+@media (min-width:960px){
   .st-contact__card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center}
   .st-contact__scene{width:min(100%,560px)}
 }
 /* two buttons a row from 561 up; the e-mail card takes the whole second row instead of half of it */
-@media (min-width:561px){
+@media (min-width:600px){
   .st-ctas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .st-ctas > li:nth-child(3){grid-column:1 / -1}
 }
 /* a phone: a square cut from 14% to 94% of the painting keeps the board, Yasser whole and Kūro on the step
    (a 4:3 cut cannot hold the board and the cat at once); the brass label moves to the frame's top edge, over the
    bare wall, so it never sits on the figures */
-@media (max-width:560px){
+@media (max-width:599.98px){
   .st-contact__scene{width:100%;aspect-ratio:1/1;--board-y:18.9%}
   .st-contact__scene img{object-position:50% 70%}
   .st-contact__place{top:0;bottom:auto;border-top:0;border-bottom:2px solid var(--cream)}
@@ -1569,7 +1573,7 @@ html[lang="ar"] .st-founder__motto{display:none}
 .st-foot__win{position:absolute;left:var(--wx);top:19.2%;width:var(--ww);height:48.5%;background:#0F1E30;opacity:0}
 .js .st-foot__sky:not(.is-lit) .st-foot__win{opacity:.86}
 .st-foot__sky.is-lit .st-foot__win{transition:opacity var(--m-press) var(--m-ease-snap) var(--m-reveal)}
-@media (max-width:699px){
+@media (max-width:599.98px){
   .st-foot__sky{aspect-ratio:3/1;--wx:45.3%;--ww:14.1%}
 }
 @media (prefers-reduced-motion:reduce){.st-foot__win{display:none}}
@@ -1593,7 +1597,7 @@ html[lang="ar"] .st-founder__motto{display:none}
 .st-foot__in>.st-foot__links{grid-column:1/-1;grid-row:2;border-inline-start:0;border-block:1px solid var(--ink)}
 .st-foot__in>.st-foot__rights{grid-column:1/3;grid-row:3}
 .st-foot__in>.st-foot__seal{grid-column:3;grid-row:3;margin:12px 22px}
-@media (max-width:719px){
+@media (max-width:599.98px){
   .st-foot__in{grid-template-columns:1fr auto}
   .st-foot__in>*{padding:14px 16px}
   .st-foot__in>.st-wm{grid-column:1;grid-row:1;flex-wrap:wrap;gap:0 10px}
@@ -1683,7 +1687,7 @@ html:active-view-transition .st-sting,html:active-view-transition .st-sting *{an
 .st-sting__skip b{font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:var(--fs-lead);line-height:1}
 .st-sting__skip span{font-family:"Geist Mono",ui-monospace,monospace;font-size:var(--fs-label);letter-spacing:.02em;line-height:1}
 :lang(ar) .st-sting__skip span{font-family:"IBM Plex Sans Arabic",sans-serif}
-@media (orientation:portrait){
+@media (max-width:959.98px){   /* (was orientation:portrait; width only since 2026-11-28) */
   .st-sting__block{left:8%;right:8%;top:30%;bottom:20%}
   .st-sting__word{top:11%;font-size:clamp(2.5rem,13vw,7rem)}
   .st-sting__hud{font-size:var(--fs-label);letter-spacing:.08em}
@@ -1813,7 +1817,7 @@ html:not(.motion-off) .st-grank{transition:translate 120ms ease-out,box-shadow 1
    each plate's pavement edge is at 90.7-93.3%), so the shop, the arch and the window share one ground.
    Each plate keeps its button right under its text; only the link line goes to the plate's foot, so the three link
    lines end the street on one line (2026-11-19: the shared subgrid rows left a 60-110px hole above the buttons). */
-@media (min-width:1100px){
+@media (min-width:960px){
   .st-street{container-type:inline-size}
   .st-street__row{position:relative}
   .st-street__row::after{content:"";position:absolute;z-index:2;inset-inline:0;top:calc(100cqw / 3 * .93);height:2px;background:var(--ink);pointer-events:none;transform-origin:0 50%}
@@ -1824,8 +1828,11 @@ html:not(.motion-off) .st-grank{transition:translate 120ms ease-out,box-shadow 1
   .st-bay--b .st-bay__more{gap:0 10px}
   .st-bay--b .st-bay__more a{letter-spacing:.03em}
 }
-/* 700 to 1099: the shop door on its own row (2:1, the bottom of its painting), the world and the manual side by side (4:5) */
-@media (max-width:1099px){
+/* the tablet band (600-959; it was 700 to 1099): the shop door on its own row (2:1), the world and the manual side by side (4:5).
+   2026-11-28 (REPORT P2): the 2:1 window is framed on Yasser at his counter (it showed the bottom of the painting, the
+   counter's front, and cut him out) */
+@media (min-width:600px) and (max-width:959.98px){.st-bay--a .st-bay__art img{object-position:50% 42%}}
+@media (max-width:959.98px){
   .st-street__row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .st-bay--a{grid-column:1 / -1;--ar:2/1}
   .st-bay--b,.st-bay--c{--ar:4/5}
@@ -1835,7 +1842,7 @@ html:not(.motion-off) .st-grank{transition:translate 120ms ease-out,box-shadow 1
   .st-bay__more{margin-top:0!important}
 }
 /* under 700: one door after the other down the street, every painting 4:3 */
-@media (max-width:699px){
+@media (max-width:599.98px){
   .st-street__row{grid-template-columns:minmax(0,1fr)}
   .st-bay--a,.st-bay--c{--ar:4/3}
   /* the arch needs its whole height: the world's door goes square (top of the arch to the step, Kūro whole),
@@ -1910,7 +1917,7 @@ html:not(.motion-off) .st-grank{transition:translate 120ms ease-out,box-shadow 1
 .st-start__crew img{display:block;inline-size:100%;block-size:auto;object-fit:cover;object-position:50% 100%}
 /* wide screens: the three layers stacked at the start, the crew beside them at the end (2026-11-20: under the three
    columns it sat alone with 830 px of empty navy to its side) */
-@media (min-width:1000px){
+@media (min-width:960px){
   .st-start{grid-template-columns:minmax(0,1fr) minmax(0,415px);column-gap:clamp(28px,3.4vw,48px)}
   .st-start > *{grid-column:1 / -1}
   .st-start > .st-start__p{grid-column:1;grid-template-columns:minmax(0,1fr);gap:16px;align-self:center;max-inline-size:72ch}
@@ -1936,8 +1943,8 @@ html:not(.motion-off) .st-grank{transition:translate 120ms ease-out,box-shadow 1
 .st-codex__e p{margin:0;padding:2px 12px 0;font-size:var(--t-small);line-height:1.6;color:var(--on-dark)}
 .st-codex__e a{display:inline-flex;align-items:center;min-height:44px;margin:0 12px 6px;color:var(--cream);font-weight:600;font-size:var(--t-small);text-underline-offset:3px}
 @media (hover:hover){.st-codex__e summary:hover .st-codex__name{text-decoration:underline;text-underline-offset:3px}}
-@media (max-width:1099px){.st-codex__g{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:699px){.st-codex__g{grid-template-columns:minmax(0,1fr)}.st-codex__e summary{padding:6px 10px}}
+@media (max-width:959.98px){.st-codex__g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599.98px){.st-codex__g{grid-template-columns:minmax(0,1fr)}.st-codex__e summary{padding:6px 10px}}
 .st-start__go{display:flex;flex-wrap:wrap;gap:8px}
 .st-start__go a,.st-proj__see a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid currentColor;font-family:var(--f-mono);font-weight:600;font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 :lang(ar) .st-start__go a,:lang(ar) .st-proj__see a{letter-spacing:0}
@@ -1947,7 +1954,7 @@ html:not(.motion-off) .st-grank{transition:translate 120ms ease-out,box-shadow 1
 }
 .st-proj__see{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
 .st-proj__see--case{margin-top:0}
-@media (max-width:900px){
+@media (max-width:959.98px){
   .st-start__p{grid-template-columns:1fr}
 }
 
@@ -2020,7 +2027,7 @@ main:focus{outline:none}
 
 /* ---- the dock: the Aperçu and WhatsApp along the screen's foot (phones) ---- */
 .st-dock{display:none}
-@media (max-width:679px){
+@media (max-width:599.98px){
   .st-dock{position:fixed;inset-inline:0;bottom:0;z-index:45;display:flex;align-items:center;gap:10px;padding:10px var(--gx);padding-bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(216,203,184,.97);border-top:2px solid var(--ink);visibility:hidden;transform:translateY(100%);transition:transform var(--m-hover) var(--m-ease-exit),visibility 0s var(--m-hover)}
   .st-dock.is-on{visibility:visible;transform:none;transition:transform var(--m-enter) var(--m-ease-enter)}
   .st-dock .st-btn{flex:1;min-height:48px;padding:0 12px;box-shadow:none}
@@ -2049,25 +2056,18 @@ main:focus{outline:none}
   /* the labels that carry a fact (a duration, a delay, the hours) read at 13px, not as fine print */
   .st-svc__body .st-label,.st-chain .st-label,.st-label--dark,.st-est__meta,.st-proj__lang,.st-founder__role,.st-founder__eyebrow{font-size:var(--fs-small);letter-spacing:.06em}
 
-  /* the first screen: the character, the promise, the one button (the stage comes before the words; Tab still reads them first) */
-  .st-hero{padding:12px 0 32px}
-  .st-hero__in{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:14px}
-  .st-hero__copy,.st-hero__copy .st-actions{display:contents}
-  .st-hero__kicker{order:1;letter-spacing:.1em;line-height:1.45}
-  .st-hero__stage{order:2;flex:none;height:clamp(250px,72vw,300px)}
-  .st-hero__h1{order:3;line-height:.92}
-  .st-hero__copy .st-btn--primary{order:4}
-  .st-hero__sub{order:5}
-  .st-hero__copy .st-btn--ghost{order:6}
-  .st-hero__aside{order:7;margin-top:0;font-size:var(--fs-h4)}
+  /* the intro under the game menu (mobile pass B, 2026-11-28): the words in their own order, then the stage (the band
+     below the tablet one, « the intro below 960 px ») */
+  .st-hero{padding:20px 0 32px}
+  .st-hero__kicker{letter-spacing:.1em;line-height:1.45}
+  .st-hero__h1{line-height:.92}
+  .st-hero__aside{margin-top:0;font-size:var(--fs-h4)}
   .st-hero__mark{font-size:var(--fs-art-hero-s);top:2%}
   .st-hero__block{left:14%;right:4%;top:9%;bottom:9%}
   .st-hero__kana{font-size:var(--fs-lead);letter-spacing:.2em;top:11%}
   .st-hero__stamp{width:52px;height:52px;font-size:var(--fs-lead);bottom:6%}
-  .st-rig{left:6%}
-  .st-rig__k{width:clamp(70px,22vw,92px)}
-  /* the mood: one small chip over the paper, not a card over his face */
-  .st-mood{top:0;width:auto;max-width:58%;padding:6px 10px;gap:0;box-shadow:3px 3px 0 var(--ink)}
+  /* the mood: one small chip, not a card */
+  .st-mood{padding:6px 10px;gap:0;box-shadow:3px 3px 0 var(--ink)}
   .st-mood__k{letter-spacing:.06em}
   .st-mood__v{font-size:var(--fs-small)}
   .st-mood__live{letter-spacing:.06em}
@@ -2077,13 +2077,16 @@ main:focus{outline:none}
   .st-bubble i{right:auto;left:calc(50% - 7px);top:-9px;border-right:0;border-left:2px solid var(--ink);transform:rotate(45deg)}
 }
 
-/* ---- rows: what is a grid on a desktop swipes on a phone, one card at a time, the next one peeking (hub/app.js 11 adds the counter) ---- */
+/* ---- rows: what is a grid on a desktop swipes on a phone, one card at a time, the next one peeking (hub/app.js 11 adds the counter) ----
+   Mobile pass B (2026-11-28, the owner's decision 4): only the long collections swipe (the Lab's 35 pieces, the bestiary's 12,
+   the diary's 8, the 7 posters), each with its « n / N » counter and the next card peeking; the short sets (services 4,
+   techs 3, process 5, makes 3) stack. Width only (the « phone on its side » case was an orientation rule). */
 .st-rowbar{display:none}
-@media (max-width:599px),(max-height:500px) and (orientation:landscape){
-  .st-grid--svc,.st-grid--tech,.st-proc,.st-lab__grid,.st-diary__grid,.st-proj__strip--posters,.st-be__grid,.st-make__grid{position:relative;display:grid;grid-auto-flow:column;grid-template-columns:none;grid-template-rows:none;align-items:stretch;gap:12px;max-width:none;column-count:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1 * var(--gx));padding:2px var(--gx) 10px;scroll-padding-inline:var(--gx)}
-  .st-grid--svc::-webkit-scrollbar,.st-grid--tech::-webkit-scrollbar,.st-proc::-webkit-scrollbar,.st-lab__grid::-webkit-scrollbar,.st-diary__grid::-webkit-scrollbar,.st-proj__strip--posters::-webkit-scrollbar,.st-be__grid::-webkit-scrollbar,.st-make__grid::-webkit-scrollbar{display:none}
-  .st-grid--svc > *,.st-grid--tech > *,.st-proc > *,.st-lab__grid > *,.st-diary__grid > *,.st-proj__strip--posters > *,.st-be__grid > *,.st-make__grid > *{scroll-snap-align:start;min-width:0}
-  .st-rowbar{display:flex;align-items:center;gap:12px;margin-top:6px;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.1em;color:var(--muted)}
+@media (max-width:599px){
+  .st-lab__grid,.st-diary__grid,.st-proj__strip--posters,.st-be__grid{position:relative;display:grid;grid-auto-flow:column;grid-template-columns:none;grid-template-rows:none;align-items:stretch;gap:12px;max-width:none;column-count:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1 * var(--gx));padding:2px var(--gx) 10px;scroll-padding-inline:var(--gx)}
+  .st-lab__grid::-webkit-scrollbar,.st-diary__grid::-webkit-scrollbar,.st-proj__strip--posters::-webkit-scrollbar,.st-be__grid::-webkit-scrollbar{display:none}
+  .st-lab__grid > *,.st-diary__grid > *,.st-proj__strip--posters > *,.st-be__grid > *{scroll-snap-align:start;min-width:0}
+  :is(.st-lab__grid,.st-diary__grid,.st-proj__strip--posters,.st-be__grid) + .st-rowbar{display:flex;align-items:center;gap:12px;margin-top:6px;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.1em;color:var(--muted)}
   .st-rowbar__n{flex:none;min-width:5ch;font-variant-numeric:tabular-nums}
   .st-rowbar__p{flex:1;height:4px;background:var(--line);position:relative;overflow:hidden}
   .st-rowbar__p i{position:absolute;inset:0;background:var(--red);transform-origin:left center;transform:scaleX(var(--p,0))}
@@ -2093,16 +2096,16 @@ main:focus{outline:none}
 }
 @media (max-width:599px){
   /* services */
-  .st-grid--svc{grid-auto-columns:min(84%,310px)}
+  .st-grid--svc{grid-template-columns:minmax(0,1fr);gap:16px}
   .st-svc{box-shadow:var(--shadow-s)}
   .st-svc__img{aspect-ratio:2/1}
   .st-svc__bar{padding:10px 14px}
   .st-svc__body{padding:14px 14px 8px;gap:8px}
   .st-svc__body .st-h3{font-size:var(--fs-h4)}
   .st-svc__body > p:not(.st-label){font-size:var(--fs-body);line-height:1.5}
-  .st-svc__aside{margin:0 14px 14px}
+  .st-svc__aside{margin:8px 14px 14px}   /* (8px: tilted, it touched the price label above it, vbugs OVERLAP 2026-11-28) */
   /* techs */
-  .st-grid--tech{grid-auto-columns:min(86%,330px)}
+  .st-grid--tech{grid-template-columns:minmax(0,1fr);gap:16px}
   .st-tcard{padding:16px 16px 18px;gap:10px}
   .st-tcard .st-h3{font-size:var(--fs-h4)}
   .st-tcard__aside{margin-bottom:8px}
@@ -2114,7 +2117,10 @@ main:focus{outline:none}
   .st-proc-card__frame{aspect-ratio:21/8}
   .st-proc-card__chip{width:36px;height:36px;font-size:var(--fs-lead);top:8px;inset-inline-start:8px}
   .st-proc-card__foot{padding:10px 14px;gap:8px}
-  .st-proc{flex:none;width:calc(100% + 2 * var(--gx));grid-auto-columns:min(78%,290px)}
+  /* the card's step line keeps two lines' room on a narrow phone: the steps stack under it now, and a mood that wrapped
+     to a second line as the reader scrolled moved them 23px (audit CLS, hub ar 280, 2026-11-28) */
+  @media (max-width:419px){.st-proc-card__now{min-height:46px}}
+  .st-proc{flex:none;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
   .st-proc li{flex-direction:column;gap:6px;padding:14px 16px 18px;border:2px solid var(--ink);background:var(--floor);box-shadow:var(--shadow-s)}
   .st-proc li.is-active{background:var(--cream)}
   .st-proc__n{padding-top:0}
@@ -2154,7 +2160,7 @@ main:focus{outline:none}
    track snaps tile by tile. */
 .st-case__nav{direction:ltr}
 .st-case__n{flex:none;min-width:6ch;font-variant-numeric:tabular-nums;color:var(--c-fg)}
-@media (max-width:599px),(max-height:500px) and (orientation:landscape){
+@media (max-width:599px){
   .st-case{container-type:inline-size;contain-intrinsic-size:auto 640px}
   .st-case__track{--gap:10px;--c:clamp(92px,calc((100cqw - 70px) / 2),210px);--r:calc(var(--c) * 1.7);gap:var(--gap);padding:12px 16px 14px;scroll-snap-type:x mandatory;scroll-padding:16px;grid-template-rows:repeat(2,var(--r))}
   .st-case__track > .st-c3,.st-case.case-traveler .ct-c5,.st-case.case-traveler .ct-shelf.ct-c5,.st-case.case-almaflow .cf-quote,.st-case.case-heetch .ch-plan{grid-column:span 2}
@@ -2202,7 +2208,7 @@ main:focus{outline:none}
 html .crt .lbl__ar{font-family:system-ui,sans-serif}
 html[lang="ar"] .crt .lbl__ar{font-family:"IBM Plex Sans Arabic",sans-serif}
 html .crt .cc__sum,html .crt .cc__p--more{display:none}
-@media (max-width:699px){
+@media (max-width:599.98px){
   html .crt .crt__grid{grid-template-rows:none;align-items:start}
   html .crt .cc{display:flex;flex-direction:column;grid-row:auto}
   html .crt .cc__foot{align-self:stretch;padding-block:12px}
@@ -2213,7 +2219,7 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
 /* la carte on a phone, S-06 (2026-11-24; here for carte.css's size ceiling, html raising it over its rules): a closed card fits 600 px on a phone. The mockup is cut 8:5 (its stage keeps its sizes in
    container units), the bar, the list and the foot tighten, the price tag is its narrow size and hangs 20 px higher, and the client's
    « Voir le travail » keeps to one line beside the tag */
-@media (max-width:699px){
+@media (max-width:599.98px){
   html .crt .cc__bar{padding-block:5px}
   html .crt .stage{aspect-ratio:8/5}
   html .crt .tag{width:136px}
@@ -2228,10 +2234,8 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
   html .crt .cc__gets{gap:3px;padding:6px 16px 2px}
   html .crt .cc__gets li{font-size:var(--fs-body);line-height:1.28}
   html .crt .cc__foot .st-btn{min-height:48px}
-  /* the two formulas side by side in a row that scrolls, as the cards do; the heading stays put above them */
-  html .crt .crt__form{grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:min(86%,340px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--gx));padding-inline:var(--gx);padding-bottom:10px;scroll-padding-inline:var(--gx)}
-  html .crt .crt__formh{grid-row:1;grid-column:1 / span 2;position:sticky;inset-inline-start:0;max-width:calc(100vw - 2 * var(--gx))}
-  html .crt .fm{grid-row:2;scroll-snap-align:start}
+  /* the two formulas, one under the other (mobile pass B, 2026-11-28: a set of two stacks; it was a row that scrolled) */
+  html .crt .crt__form{grid-template-columns:minmax(0,1fr);gap:16px}
 }
 /* too narrow for a caption beside the tag (carte.css, 330 px): it goes under the raised tag */
 @media (max-width:330px){html .crt .cc__cap{min-height:0;padding-top:calc(var(--tag-drop,92px) - 22px);padding-inline-end:16px}}
@@ -2329,7 +2333,7 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
   .st-pola figcaption{font-size:var(--fs-body)}
   .st-make{margin-top:32px;padding-top:24px}
   .st-make__head{margin-bottom:16px}
-  .st-make__grid{max-width:none;grid-auto-columns:min(80%,300px);gap:14px}
+  .st-make__grid{max-width:none;gap:14px}
   .st-make__fig{aspect-ratio:3/2}
   .st-make__card{gap:8px}
   .st-make__links a{min-height:44px}
@@ -2377,16 +2381,14 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
   .st-est__opts{grid-template-columns:minmax(0,1fr)}
   .st-dr__alab{display:none}
   .st-rc{font-size:var(--fs-label)}
-  .st-dr__face{grid-row:1}
-  .st-dr__w{grid-column:2;grid-row:1;align-self:center}
-  .st-dr__what{grid-column:1 / -1;grid-row:2;align-self:start}
+  /* (2026-11-29: the face, the item and the delay keep the phone band's places at 320 too; they swapped rows here) */
   .st-seg button{padding:0 10px}
   .st-est__live{flex-wrap:wrap}
 }
 
 /* ---- the viewer on a phone or a small tablet: the picture takes the screen, the controls sit under it ----
    (the buttons were drawn over the art, the sizes were 88vh, which on a phone is the page with its toolbars away) */
-@media (max-width:899px){
+@media (max-width:959.98px){
   /* the grid is the dialog's own, not its [open] state's: closing takes [open] off on the fade's first frame, and the picture must not re-lay while it is still seen (display itself is held by the fade, allow-discrete) */
   .st-lb{width:100vw;width:100dvw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;touch-action:none;overscroll-behavior:contain;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
   .st-lb[open]{display:grid}
@@ -2411,10 +2413,10 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
 }
 
 /* ---- tablets, 768 to 1023: a layout of their own, not a stretched phone ---- */
-@media (min-width:600px) and (max-width:1199px){
+@media (min-width:600px) and (max-width:959.98px){
   .st-case__track{--c:clamp(150px,22vw,232px)}
 }
-@media (min-width:768px) and (max-width:1023px){
+@media (min-width:600px) and (max-width:959.98px){
   /* the process: the card beside its steps, following them down */
   .st-process__row{flex-wrap:nowrap;gap:40px}
   .st-proc-card{flex:0 0 min(300px,38%);position:sticky;top:96px}
@@ -2425,52 +2427,63 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
   .st-proj--film .st-proj__body{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
   .st-proj__strip--posters{display:flex}
 }
-@media (min-width:700px) and (max-width:1023px){
+@media (min-width:600px) and (max-width:959.98px){
   .st-proj--film .st-proj__body{grid-template-columns:minmax(0,300px) minmax(0,1fr);justify-items:stretch}
   .st-proj--film .st-proj__reel{width:auto}
   .st-proj__strip--posters{display:flex;align-items:flex-start}
   .st-proj__strip--posters li:first-child{grid-column:auto}
 }
 
-/* ---- the hero on a tablet: the words and the character side by side; the bubble speaks along his chest as on a phone ---- */
-@media (min-width:700px) and (max-width:1023px){
+/* ---- the hero on a tablet: the title's size (the layout is the one below 960 px, « the intro below 960 px ») ---- */
+@media (min-width:600px) and (max-width:959.98px){
   :root{--t-hero:clamp(2.375rem,5.4vw,3.5rem)}
   .st-hero{padding-top:28px}
-  .st-hero__in{flex-wrap:nowrap;align-items:center;gap:32px}
-  .st-hero__copy{flex:1 1 52%}
-  .st-hero__stage{flex:1 1 44%;height:clamp(400px,54vw,520px)}
   .st-hero__aside{margin-top:0}
 }
-@media (min-width:600px) and (max-width:1023px){
+@media (min-width:600px) and (max-width:959.98px){
   .st-bubble{right:2%;left:2%;top:auto;bottom:8%;width:auto;max-width:none;transform:translateY(8px) rotate(-1deg)}
   .st-bubble.on{transform:rotate(-1deg)}
   .st-bubble i{right:auto;left:calc(50% - 7px);top:-9px;border-right:0;border-left:2px solid var(--ink);transform:rotate(45deg)}
 }
 
 /* ---- a phone on its side (under 500px high): the bar is slim, the first screen holds the words and the character ---- */
-@media (orientation:landscape) and (max-height:500px){
+/* (2026-11-28, mobile pass B: a height-only spacing tweak now, no orientation test; the hero keeps its band's layout) */
+@media (max-height:500px){
   :root{--sec-y:40px;--t-hero:clamp(1.5rem,8.6vh,2.5rem);--t-h2:clamp(1.75rem,8vh,2.5rem);--t-mega:clamp(2.375rem,10vh,3.5rem);--t-body:var(--fs-body);--t-lead:var(--fs-body)}
   .st-nav__in{padding-block:4px}
   .st-nav{position:sticky}
   section[id],.st-case,[id^="case-"]{scroll-margin-top:60px}
   .st-hero{padding:10px 0 24px}
-  .st-hero__in{flex-wrap:nowrap;align-items:center;gap:24px}
-  .st-hero__copy{flex:1 1 56%;gap:10px}
-  .st-hero__stage{flex:1 1 40%;height:min(330px,calc(100vh - 76px));height:min(330px,calc(100svh - 76px))}
   .st-hero__kicker{letter-spacing:.08em}
   .st-hero__sub{font-size:var(--fs-body);line-height:1.45}
   .st-hero__aside{display:none}
-  .st-mood{width:auto;max-width:60%;padding:5px 9px;gap:0}
-  .st-mood__k{display:none}
-  .st-mood__v{font-size:var(--fs-small)}
   .st-head{margin-bottom:22px}
   .st-dock{padding-block:6px}
   .st-dock .st-btn{min-height:44px}
   .st-foot{padding-bottom:calc(36px + 56px)}
 }
 
+/* ---- the intro below 960 px (mobile pass B, 2026-11-28; REPORT P1): one layout for the phone band and one for the tablet
+   band, the words first and then the stage, and no second large Yasser right under the game menu's (he stands full length
+   just above). The stage keeps its red block, Kūro (he still answers a tap), the day's mood and its replay; the rig's
+   Yasser comes back beside the words on the desktop. ---- */
+@media (max-width:959.98px){
+  .st-hero__in{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:28px}
+  .st-hero__copy{flex:none}
+  .st-hero__stage{flex:none;width:100%;max-width:640px;height:clamp(190px,30vw,240px)}
+  .st-rig{display:none}
+  .st-hero__block{left:0;right:0;top:10%;bottom:12%}
+  .st-hero__line{left:0}
+  .st-hero__floor{left:0}
+  .st-rig__k{inset-inline-start:auto;inset-inline-end:max(124px,26%);bottom:calc(6% - 6px);width:clamp(104px,18vw,140px)}
+  .st-hero__kana{top:14%;inset-inline-end:calc(5% + 64px);font-size:var(--fs-small);letter-spacing:.14em}
+  .st-hero__stamp{inset-inline-end:5%}
+  [dir="rtl"] .st-hero__kana{right:auto}
+  .st-mood{display:flex;top:18%;inset-inline-start:5%;width:auto;max-width:min(52%,240px)}
+}
+
 /* ---- money and the lessons, by width (after every other width rule, so these win) ---- */
-@media (max-width:1099px){
+@media (max-width:959.98px){
   .st-mny__svc{grid-template-columns:repeat(2,minmax(0,1fr))}
   .st-ls__tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -2501,7 +2514,7 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
 }
 
 /* ---- the motion line and the reel, by width ---- */
-@media (max-width:1099px){
+@media (max-width:959.98px){
   .st-reel{grid-template-columns:repeat(2,minmax(0,1fr))}
   .st-reel__head{grid-column:1 / -1}
   .st-reel__tile--tall{grid-column:auto;grid-row:auto}
@@ -2514,7 +2527,7 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
 }
 
 /* ---- the radio, by width: on a phone the chip sits above the dock ---- */
-@media (max-width:679px){
+@media (max-width:599.98px){
   .st-rchip{bottom:calc(82px + env(safe-area-inset-bottom))}
 }
 @media (max-width:599px){
@@ -2533,7 +2546,7 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
 .st-man{border-top:0}
 .st-man .st-mny__scene{margin-bottom:0}
 /* the scene is a band here, not a full plate: the radio and the lessons start on the first screens */
-@media (min-width:700px){.st-man .st-mny__scene img{aspect-ratio:1224 / 600;object-fit:cover;object-position:50% 30%}}   /* (heads clear the top edge, 2026-11-18) */
+@media (min-width:600px){.st-man .st-mny__scene img{aspect-ratio:1224 / 600;object-fit:cover;object-position:50% 30%}}   /* (heads clear the top edge, 2026-11-18) */
 .st-manual .st-nav__links .st-nav__world,.st-monde .st-nav__links .st-nav__world,.st-fab .st-nav__links .st-nav__world{display:inline-flex}
 /* six links here (three sets of lessons, the services, the radio, the Studio): a label never breaks in two, and the kana waits for the width that holds it */
 .st-manual .st-nav__links a,.st-monde .st-nav__links a,.st-fab .st-nav__links a{white-space:nowrap}
@@ -2545,12 +2558,12 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
 .st-back__copy{display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0;max-width:46em}
 .st-back__copy .st-lead{flex:none}
 .st-back__img{flex:none;width:clamp(130px,17vw,230px);height:auto;margin-bottom:calc(var(--sec-y) * -1)}
-@media (max-width:699px){
+@media (max-width:599.98px){
   .st-back__img{display:none}
   .st-back .st-actions .st-btn{flex:1 1 100%}
 }
 /* no dock on this page: the radio's small control sits at the screen's foot */
-@media (max-width:679px){
+@media (max-width:599.98px){
   .st-manual .st-rchip{bottom:calc(14px + env(safe-area-inset-bottom))}
 }
 
@@ -2604,9 +2617,9 @@ html:not(.js) .st-game{display:none}
 }
 /* air for him to sit in, laid out before the first paint (the js class is the head script's) so nothing shifts when he wakes:
    where a lesson's text runs the full width, above the line over its question; on a wide screen, above the four cards */
-@media (prefers-reduced-motion:no-preference) and (max-width:899px){html.js .st-manual .st-ls__q{margin-top:72px}}
-@media (prefers-reduced-motion:no-preference) and (min-width:900px){html.js .st-manual .st-calc{margin-bottom:64px}}   /* a calculator fills the width: without this he sat on the corner of its result */
-@media (min-width:900px){.st-manual #services .st-head{margin-bottom:86px}}
+@media (prefers-reduced-motion:no-preference) and (max-width:959.98px){html.js .st-manual .st-ls__q{margin-top:72px}}
+@media (prefers-reduced-motion:no-preference) and (min-width:960px){html.js .st-manual .st-calc{margin-bottom:64px}}   /* a calculator fills the width: without this he sat on the corner of its result */
+@media (min-width:960px){.st-manual #services .st-head{margin-bottom:86px}}
 .st-say{position:absolute;top:0;left:0;padding:6px 10px 7px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-family:var(--f-mono);font-weight:600;font-size:var(--fs-small);line-height:1.3;white-space:nowrap;opacity:0}
 .st-say--y{white-space:normal;width:max-content;max-width:230px}
 .st-say.is-on{opacity:1}
@@ -2667,7 +2680,7 @@ html.is-playing{scroll-behavior:auto}
 }
 .st-prize__x{position:absolute;top:10px;inset-inline-end:10px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid var(--cream);background:var(--ink);color:var(--cream);font-size:var(--fs-lead);line-height:1;cursor:pointer}
 .st-prize :focus-visible{outline:3px solid var(--cream);outline-offset:2px}
-@media (max-width:699px){
+@media (max-width:599.98px){
   .st-kuro{width:104px;height:87px}
   .st-game{padding-top:84px}
   .st-game__act{flex:1 1 100%}
@@ -2691,7 +2704,7 @@ html.is-playing{scroll-behavior:auto}
    a sticker pops once when it is earned. */
 .st-jeu__key{margin-bottom:40px}
 .st-jeu__key img{aspect-ratio:16 / 9;object-fit:cover;object-position:50% 38%}
-@media (min-width:900px){.st-jeu__key img{aspect-ratio:2 / 1;object-position:50% 15%}}
+@media (min-width:960px){.st-jeu__key img{aspect-ratio:2 / 1;object-position:50% 15%}}
 .st-ls--jeu{--brass:#D2B26A}
 .st-ls--jeu .st-ls__head{align-items:center;margin-bottom:14px}
 .st-jeu__hud{margin:0;min-width:0;font-family:"Press Start 2P",var(--f-mono);font-size:var(--fs-label);line-height:1.7;letter-spacing:.02em;color:var(--brass)}
@@ -2735,10 +2748,10 @@ html.is-playing{scroll-behavior:auto}
 .st-jeu__src li:target{background:rgba(210,178,106,.35)}
 .st-jeu__src cite{font-style:normal}
 .st-jeu__src a{display:inline-flex;align-items:center;min-height:44px;color:var(--red-text);font-weight:600;text-underline-offset:3px}
-@media (max-width:1099px){
+@media (max-width:959.98px){
   .st-ls--jeu .st-ls__tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media (max-width:699px){
+@media (max-width:599.98px){
   .st-jeu__key{margin-bottom:24px}
   .st-jeu__album{grid-template-columns:repeat(4,minmax(0,1fr));padding:10px 8px;gap:8px}
   .st-ls--jeu .st-ls__tabs{gap:6px}
@@ -2760,7 +2773,7 @@ html.is-playing{scroll-behavior:auto}
    with figures in it) belong to the time-zone lesson. Nothing moves by
    itself; a stamp lands once when it is earned. */
 .st-nmd__scene img{aspect-ratio:16 / 9;object-fit:cover;object-position:50% 58%}
-@media (min-width:900px){.st-nmd__scene img{aspect-ratio:21 / 9}}
+@media (min-width:960px){.st-nmd__scene img{aspect-ratio:21 / 9}}
 .st-ls--nmd{--brass:#D2B26A}
 .st-ls--nmd .st-ls__head{align-items:center;margin-bottom:16px}
 .st-nmd__hud{margin:0;min-width:0;font-family:var(--f-mono);font-size:var(--t-mono);font-weight:600;line-height:1.5;letter-spacing:.14em;color:var(--brass)}
@@ -2781,10 +2794,10 @@ html.is-playing{scroll-behavior:auto}
 .st-calc__grp{display:flex;flex-direction:column;gap:12px}
 .st-calc__grp[hidden]{display:none}
 .st-calc__win output{font-family:"Archivo",sans-serif;font-weight:900;font-size:var(--fs-h4);line-height:1;font-variant-numeric:tabular-nums}
-@media (max-width:1099px){
+@media (max-width:959.98px){
   .st-ls--nmd .st-ls__tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media (max-width:699px){
+@media (max-width:599.98px){
   .st-nmd__scene{margin-bottom:24px}
   .st-nmd__hud{font-size:var(--t-label);letter-spacing:.08em}
   .st-nmd__book{grid-template-columns:repeat(4,minmax(0,1fr));padding:14px 6px 10px}
@@ -2823,7 +2836,7 @@ html.is-playing{scroll-behavior:auto}
    is not drawn; without them everything is laid out and the controls are inert. Nothing moves by itself: what
    changes is a cut; the seal stamps once on a press (st-seal), and not at all with reduced motion. */
 .st-crs__scene img{aspect-ratio:16 / 9;object-fit:cover;object-position:50% 45%}
-@media (min-width:900px){.st-crs__scene img{aspect-ratio:21 / 9}}
+@media (min-width:960px){.st-crs__scene img{aspect-ratio:21 / 9}}
 .st-crs .st-mny__note{margin:0 0 10px}
 .st-crs__also{margin:14px 0 22px;font-size:var(--t-small);line-height:1.5}
 .st-crs__also a,.st-bay__buy a,.st-svc__prep a,.st-svc__see a,.st-ls__more a,.st-crs__see a,.st-spec__card a,.st-fiche__est .st-fiche__go{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--red-text);font-weight:700;text-underline-offset:3px}
@@ -2834,7 +2847,7 @@ html.is-playing{scroll-behavior:auto}
 .st-ls--crs .st-ls__t{font-size:var(--fs-small)}
 .st-crs__to{margin:0;align-self:flex-end;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.06em}
 .st-crs__to a{display:inline-flex;align-items:center;min-height:44px;color:var(--red-text);font-weight:600;text-underline-offset:3px}
-@media (min-width:1000px){
+@media (min-width:960px){
   .st-ls--crs .st-ls__panel:not([hidden]){grid-template-rows:none}
   .st-ls--crs .st-ls__fig{grid-row:1 / span 6}
   .st-ls--crs .st-crs__to{justify-self:end}
@@ -3027,12 +3040,12 @@ html:not(.js) .st-fiche__raw,html:not(.js) [data-brief-copy],html:not(.js) [data
 .st-fiche__next{padding-top:10px;border-top:2px dashed var(--line);font-size:var(--t-small);line-height:1.5;color:var(--ink-2)}
 .st-fiche .st-est__seal[hidden]{display:none}
 /* by width */
-@media (max-width:1099px){
+@media (max-width:959.98px){
   .st-ls--crs .st-ls__tabs{grid-template-columns:repeat(var(--k2,4),minmax(0,1fr))}
   .st-tone{grid-template-columns:minmax(0,1fr)}
   .st-states__acts{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:699px){
+@media (max-width:599.98px){
   .st-ls--crs .st-nmd__book{grid-template-columns:repeat(var(--k2,4),minmax(0,1fr))}
   .st-ls--crs[style*="--k2:5"] .st-nmd__book li:nth-child(5)::before{content:""}
   .st-ls--crs[style*="--k2:5"] .st-nmd__book li:nth-child(6)::before{content:none}
@@ -3221,7 +3234,7 @@ html:not(.js) .st-crop__frame{display:none}
 /* the two lesson sets: the manual's shell, text-only tabs (no pictures yet, P8) */
 .st-fabls .st-ls__tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 .st-ls--bare .st-ls__tab{min-block-size:64px;justify-content:flex-start;padding-inline-end:48px}
-@media (min-width:1000px){.st-ls--bare .st-ls__panel:not([hidden]){display:flex}}
+@media (min-width:960px){.st-ls--bare .st-ls__panel:not([hidden]){display:flex}}
 .st-ch__n{margin-inline-end:6px;font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;letter-spacing:.12em;color:var(--red-text);vertical-align:middle}
 .st-ch__h{margin:0;font-family:var(--f-disp);font-weight:800;font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.12;text-wrap:balance}
 .st-ch__more{border-top:2px dashed var(--ink)}
@@ -3265,7 +3278,7 @@ html:not(.js) .st-tlab .st-pick__p[hidden]{display:block}
 .st-fabrefs__note{max-width:80ch;margin:0 0 14px;font-size:var(--t-small);color:var(--ink-2)}
 .st-fabrefs__list{list-style:decimal;margin:0;padding-inline-start:30px;display:flex;flex-direction:column;gap:4px;font-size:var(--t-small);line-height:1.5}
 .st-fabrefs__list li{scroll-margin-top:96px;overflow-wrap:anywhere;break-inside:avoid}
-@media (min-width:900px){.st-fabrefs__list{display:block;columns:2;column-gap:48px}.st-fabrefs__list li + li{margin-top:4px}}
+@media (min-width:960px){.st-fabrefs__list{display:block;columns:2;column-gap:48px}.st-fabrefs__list li + li{margin-top:4px}}
 .st-fabrefs__list li::marker{font-family:var(--f-mono);font-size:var(--t-label);color:var(--muted)}
 .st-fabrefs__list a{display:inline-flex;align-items:center;min-block-size:44px;color:var(--ink);text-underline-offset:3px}
 .st-fabrefs__list li:target{background:rgb(163 65 53 / .1)}
@@ -3276,24 +3289,24 @@ html:not(.js) .st-tlab .st-pick__p[hidden]{display:block}
 :lang(ar) .st-artb__l{font-size:var(--fs-small)}
 :lang(ar) .st-scene__more > summary,:lang(ar) .st-scene__line b,:lang(ar) .st-artb__l,:lang(ar) .st-ch__more > summary,:lang(ar) .st-ch__more b,:lang(ar) .st-tracks__nav,:lang(ar) .st-path dt,:lang(ar) .st-fabend__list li::before,:lang(ar) .st-crop__ps .st-pick__p{letter-spacing:0;text-transform:none}
 /* by width */
-@media (max-width:1099px){.st-fabls .st-ls__tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:959.98px){.st-fabls .st-ls__tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* phones: the text-only tab gives its title the full width (a 48px end gutter broke «الصلاحيات» mid-word at 390); the number row is as tall as the stamp, so the title starts under it */
 @media (max-width:599px){.st-ls--bare .st-ls__tab{padding-inline-end:6px}.st-ls--bare .st-ls__n{min-block-size:30px}}
 @media (max-width:359px){.st-fabls .st-ls__tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.st-scene__h{font-size:clamp(1.25rem,8vw,1.75rem)}}   /* «RECOGNIZABLE.» ran 31 px past its card at 280 */   /* three columns of 70px cut «Confiance» and «Requête» in two */
-@media (max-width:859px){
+@media (max-width:959.98px){
   .st-scenes__grid{grid-template-columns:minmax(0,1fr);max-inline-size:600px;margin-inline:auto}
   .st-fabend__list{grid-template-columns:minmax(0,1fr)}
 }
 /* the three tracks one under the other up to 1023 px (2026-11-23: at 768 three columns left each text 180 px wide
    beside its figure), at most 640 px wide and centred on a tablet */
-@media (max-width:1023px){
+@media (max-width:959.98px){
   .st-tracks{grid-template-columns:minmax(0,1fr)}
   .st-track::after{display:none}
   .st-track > .st-svc__bar{order:-2}
   .st-track__who{position:static;order:-1;align-self:flex-end;inline-size:min(34%,150px);margin:12px 16px -2px;border-bottom:2px solid rgb(33 30 27 / .35)}
   .st-track__body{padding:16px 18px 20px;min-block-size:0}
 }
-@media (min-width:760px) and (max-width:1023px){.st-tracks{max-inline-size:640px;margin-inline:auto}}
+@media (min-width:600px) and (max-width:959.98px){.st-tracks{max-inline-size:640px;margin-inline:auto}}
 @media (max-width:599px){
   .st-path{grid-template-columns:minmax(0,1fr)}
   .st-scene > :not(.st-svc__bar){margin-inline:12px}
@@ -3324,7 +3337,7 @@ html:not(.js) .st-tlab .st-pick__p[hidden]{display:block}
 .st-crs__acts{margin:0 0 8px;display:grid;grid-template-columns:var(--acts);gap:10px;font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;line-height:1.4;letter-spacing:.14em;color:var(--brass)}
 .st-crs__acts span{min-width:0;padding-top:6px;border-top:2px solid var(--brass)}
 :lang(ar) .st-crs__acts{letter-spacing:0}
-@media (max-width:1099px){.st-crs__acts{display:flex;flex-wrap:wrap;gap:4px 18px}.st-crs__acts span{padding-top:0;border-top:0}}
+@media (max-width:959.98px){.st-crs__acts{display:flex;flex-wrap:wrap;gap:4px 18px}.st-crs__acts span{padding-top:0;border-top:0}}
 /* where the visitor was */
 .st-ls--crs .st-crs__resume{margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:var(--t-small);line-height:1.45;color:var(--cream)}
 .st-crs__resume-go{min-height:44px;padding:0 14px;border:2px solid var(--cream);background:transparent;color:var(--cream);font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;letter-spacing:.08em;cursor:pointer}
@@ -3332,7 +3345,7 @@ html:not(.js) .st-tlab .st-pick__p[hidden]{display:block}
 @media (hover:hover){.st-crs__resume-go:hover{background:var(--cream);color:var(--ink)}}
 /* the phone's bar: it stays under the page's bar while the stop scrolls */
 .st-crs__bar{display:none}
-@media (max-width:699px){
+@media (max-width:599.98px){
   html.js .st-crs__bar{position:sticky;top:var(--nav-h,74px);z-index:3;margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 12px;background:var(--ink);color:var(--cream);border:2px solid var(--cream);font-family:var(--f-mono);font-size:var(--t-label);line-height:1.3;letter-spacing:.04em}
   html.js .st-crs__bar[hidden]{display:none}
   .st-crs__bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3351,7 +3364,7 @@ html:not(.js) .st-tlab .st-pick__p[hidden]{display:block}
 .st-crs__case--fiche{max-width:none}
 .st-crs__case-in{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:14px;align-items:start}
 .st-crs__case-art{display:block;width:100%;height:auto;border:2px solid var(--ink)}
-@media (max-width:699px){.st-crs__case-in{grid-template-columns:minmax(0,1fr)}.st-crs__case-art{max-width:320px}}
+@media (max-width:599.98px){.st-crs__case-in{grid-template-columns:minmax(0,1fr)}.st-crs__case-art{max-width:320px}}
 /* (a <details> does not lay its content out as a flex column everywhere: the blocks inside are spaced by margins) */
 .st-ls--crs .st-ls__panel .st-crs__fold > * + *{margin-top:12px}
 .st-ls--crs .st-ls__panel .st-crs__fold > summary + *{margin-top:4px}
@@ -3368,7 +3381,7 @@ html.js .st-pick[data-bf] .st-pick__ps:not(:has([data-pick-p]:not([hidden]))){di
 /* the way on, once the stop is stamped */
 .st-ls__next{margin:0;display:flex;flex-direction:column;align-items:stretch;gap:8px}
 .st-ls__next .st-btn{width:100%;min-height:56px;padding:10px 18px;white-space:normal;line-height:1.3;cursor:pointer;border:0}
-@media (min-width:1000px){.st-ls--crs .st-ls__panel > .st-ls__next{grid-column:1 / -1}}
+@media (min-width:960px){.st-ls--crs .st-ls__panel > .st-ls__next{grid-column:1 / -1}}
 :lang(ar) .st-ls__next .st-btn{letter-spacing:0}
 .st-ls__fb .st-ls__no + .st-ls__no{margin-top:0}
 /* the course's closing line belongs to the last stop */
@@ -3488,7 +3501,7 @@ html.js .st-chap:not(.is-on),html.js .st-nojs{display:none}
 .st-carnet__cap{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.02em;line-height:1.25;overflow-wrap:anywhere}
 .st-carnet__grid li.is-done{border-style:solid;border-color:var(--ink)}
 .st-carnet__grid li.is-done .st-carnet__seal{background:var(--red);border:2px solid var(--red);color:var(--cream)}
-@media (min-width:1100px){.st-chaps__body{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);align-items:start}}
+@media (min-width:960px){.st-chaps__body{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);align-items:start}}
 .st-carnet__all{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:10px}
 .st-carnet__all[hidden]{display:none}
 .st-carnet__all p{margin:0}
@@ -3804,7 +3817,7 @@ html.js .st-routes.is-live .st-routes__t tbody tr:not(.is-on){display:none}
 .st-msig__keys li{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border:2px solid var(--line);font-size:var(--fs-label)}
 .st-msig__keys li.is-on{border-color:var(--teal);background:var(--cream)}
 .st-msig__keys li.is-thief{border-color:var(--red);border-style:dashed;color:var(--red-text)}
-@media (max-width:559px){
+@media (max-width:599.98px){
   .st-trust__maps,.st-vc__tri,.st-wfig__strip{grid-template-columns:minmax(0,1fr)}
   .st-vc__arrow{inline-size:2px;block-size:16px;justify-self:center}
   .st-vc__arrow::after{inset-inline-end:auto;inset-inline-start:-5px;inset-block-start:auto;inset-block-end:-1px;border-block:0;border-inline:6px solid transparent;border-block-start:9px solid var(--ink)}
@@ -4118,7 +4131,7 @@ html.js .st-rpc.is-live .st-rpc__strip li:not(.is-tag) .st-rpc__tags{visibility:
 .st-orc__still{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px;font-size:var(--fs-label);line-height:1.45}
 .st-idx__two{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:4px;font-size:var(--t-small)}
 .st-idx__parts{margin:0;padding-inline-start:18px;font-size:var(--fs-label);color:var(--muted)}
-@media (max-width:559px){
+@media (max-width:599.98px){
   .st-bal__fig,.st-evm__fig{grid-template-columns:minmax(0,1fr)}
   .st-pipe__track{grid-template-columns:minmax(0,1fr)}
   .st-pipe__track::before{inset-inline:auto;inset-inline-start:24px;inset-block:6px;border-block-start:0;border-inline-start:2px solid var(--ink)}
@@ -4409,7 +4422,7 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
 .st-brg__keys li.is-stolen{border-color:var(--red);border-style:dashed;color:var(--red-text);text-decoration:line-through}
 .st-brg__still{padding-inline-start:18px;display:flex;flex-direction:column;gap:4px;font-size:var(--t-small)}
 .st-brg .st-wlab__range:disabled{opacity:.4}
-@media (max-width:719px){
+@media (max-width:599.98px){
   .st-stab__cards{grid-template-columns:minmax(0,1fr)}
   .st-gov__track{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
   .st-gov__tab,.st-gov__tab tbody,.st-gov__tab tr{display:block}
@@ -4421,7 +4434,7 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
   .st-lp__rows li{grid-template-columns:minmax(0,1fr) auto}
   .st-lp__bars{grid-column:1 / -1;grid-row:2}
 }
-@media (max-width:559px){
+@media (max-width:599.98px){
   .st-stk__fig{grid-template-columns:minmax(0,1fr)}
   .st-trap__boxes{grid-template-columns:minmax(0,1fr)}
   .st-brg__fig{grid-template-columns:minmax(0,1fr)}
@@ -4437,7 +4450,7 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
 .st-gov__care > span[data-o]{flex:1 1 auto;min-inline-size:0}
 .st-crs .st-gov__pref .st-chip{flex:1 1 0}
 .st-gov__thr{flex-wrap:nowrap}
-@media (max-width:559px){
+@media (max-width:599.98px){
   .st-brg__fig{gap:22px}
   .st-brg__span{display:none}
   .st-brg__isle{position:relative}
@@ -4446,7 +4459,7 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
 }
 .st-crs .st-wstep{display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .st-crs .st-gov__pref .st-chip{white-space:nowrap}
-@media (max-width:719px){
+@media (max-width:599.98px){
   .st-gov__tab th{flex:1 1 100%}
   .st-gov__tab td:not(.st-gov__col){flex:1 1 100%}
   .st-gov__care{flex:1 1 100%}
@@ -4485,7 +4498,7 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
 :lang(ar) .st-chaps__buy b,:lang(ar) .st-chaps__prog > summary b{text-transform:none}
 :lang(ar) .st-wpath__o .st-chip,:lang(ar) .st-crs .st-chip--long{font-size:var(--fs-body)}
 /* by width */
-@media (max-width:679px){
+@media (max-width:599.98px){
   .st-fdock{inline-size:auto;margin-inline:0;inset-block-end:calc(12px + var(--rchip-h,0px))}
   .st-wpath__k{grid-template-columns:minmax(0,1fr)}
   /* the buyer chapter has its own bar to the fiche on a phone (the course bar under the page's): no dock there */
@@ -4563,7 +4576,7 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
 [dir="rtl"] .st-wplot__name{text-align:left}
 [dir="rtl"] .st-wplot__name--x{text-align:right}
 /* the stop pictures at full width: the whole caption, on two lines if it needs them */
-@media (min-width:1000px){
+@media (min-width:960px){
   .st-ls--crs .st-ls__fig figcaption{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;text-wrap:balance}
 }
 /* phones: the stop's own picture stays, small, beside its title (it was hidden under 1000 px) */
@@ -4583,7 +4596,7 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
 .st-crs__barS{display:none}
 /* 2.3's three pairs: one per line below 480 px; up to 539 px since every chip of a sort keeps room for its tick
    (2026-11-24: « Gamification » in three columns cut in two from 480 to 530 px) */
-@media (max-width:539px){
+@media (max-width:599.98px){
   .st-bins[style*="--b:3"] .st-bins__bs{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:359px){
@@ -4614,7 +4627,7 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
 /* le monde: the MERCURY line to « Le cours du soir » keeps one box (a wrapped inline link left its centre outside its lines) and is a 44 px target */
 .st-proj__lant a{display:inline-flex;align-items:center;min-height:44px}
 /* MERCURY's way into the Librairie over the « Voir aussi » chips on a phone, not squeezed beside them (2026-11-23) */
-@media (max-width:559px){.st-proj__lant,.st-proj__see{flex:1 1 100%;grid-column:1 / -1}}
+@media (max-width:599.98px){.st-proj__lant,.st-proj__see{flex:1 1 100%;grid-column:1 / -1}}
 
 /* ---- 00 · the game menu, the Studio's first screen (2026-11-28) ----
    ../assets/menu/menu.css styles it (it came from the home, which it opened from 2026-11-27): it reads a few of the
@@ -4625,12 +4638,12 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
   --t-label:var(--fs-label);--s-4:16px;--s-5:24px;--s-8:64px;--font-ar-body:"IBM Plex Sans Arabic","IBM Plex Sans Arabic Fallback",sans-serif;scroll-margin-top:0}
 .st-menu-hero :where(img){display:block}   /* :where: at menu.css's weight, so its display:none (the cut-in's prop on a phone) still wins (review 2026-11-28) */
 .st-menu-hero ul{list-style:none;margin:0;padding:0}
-@media (max-width:679px){.st-menu-hero{--nav-h:70px}}
+@media (max-width:599.98px){.st-menu-hero{--nav-h:70px}}
 @media (max-width:599px){.st-menu-hero{--t-title:1.25rem}}
-@media (orientation:landscape) and (max-height:500px){.st-menu-hero{--nav-h:66px}}
+@media (max-height:500px){.st-menu-hero{--nav-h:66px}}
 /* .nl-menu.st-menu-hero: menu.css's own .nl-menu height (the whole screen, loaded after this sheet) won at the same weight,
    so on a laptop the speech box and the portrait ran below the fold (review 2026-11-28: 1440×900, 1280×720) */
-@media (min-width:760px) and (min-aspect-ratio:4/5){.nl-menu.st-menu-hero{height:clamp(440px,min(62.5vw,calc(100svh - var(--nav-h))),1000px)}}
+@media (min-width:960px){.nl-menu.st-menu-hero{height:clamp(440px,min(62.5vw,calc(100svh - var(--nav-h))),1000px)}}
 /* stacked (phone, tablet upright): the menu is as tall as its cards and speech box, not a full screen under the bar
    (at 768×1024 it left a dark band of about 250px under the speech box) */
-@media (max-width:759.98px),(max-aspect-ratio:4/5){.nl-menu.st-menu-hero,.st-menu-hero .nl-stage{min-height:0}}
+@media (max-width:959.98px){.nl-menu.st-menu-hero,.st-menu-hero .nl-stage{min-height:0}}

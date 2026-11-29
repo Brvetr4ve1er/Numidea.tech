@@ -1417,6 +1417,7 @@ runtimeDeps.length
     'assets/clients': 22 * kB,    // 19,320 (bordjsteel.svg)
     'classique': 376 * kB,              // 341,186 on 2026-11-28 (assets/styles.css as live at 9c3f0d6, frozen for the legacy theme)
     'classique/assets/illus': 203 * kB, // 183,670 on 2026-11-28 (vista-near.webp, the 9c3f0d6 engraving restored for the legacy theme)
+    'assets/cast': 95 * kB,       // 90,954 on 2026-11-28 (yasser.webp, the dock's 13 faces in one strip: scripts/cast-art.py)
     'hub/bible/art': 98 * kB,           // 89,038 on 2026-11-27 (every-world-720.webp, section 08 from the owner's story book; the animation it replaced is gone)
     'hub/fonts': 46 * kB,         // 45,936 on 2026-11-07 (aref-ruqaa-700-arabic.woff2; the Studio's subsets joined the bible's)
     'hub/img': 741 * kB,          // 672,831 on 2026-11-09 (mercury/mercury-act2.mp4, the 10 s Act 2 clip, +10%); before: 297 kB at 270,032 on 2026-11-07 (alliance/heroes/hero__bali--bg--mobile.webp)
@@ -1435,8 +1436,8 @@ runtimeDeps.length
     // the atlases and their dictionaries at measured + 10%: web3.html 221,819 and web3.ar.js 81,318 on 2026-11-21, once the
     // two client courses (marque, web3 vol. 1) were in with their fiche markup and its runtime strings (SPEC 3.13 had guessed
     // 160 kB; before: 160 kB at jeu.html 153,760, and 65 kB at route.ar.js 58,764)
-    'hub/lanterne': 262 * kB,   // 262 kB on 2026-11-28: the banking book puts the call in the bag (banque.html 261,203)
-    'hub/lanterne/i18n': 93 * kB,   // 93 kB on 2026-11-27: the game card's tapes (case, seal, episode)
+    'hub/lanterne': 264 * kB,   // 263,785 on 2026-11-28 (banque.html): the route as a path under 960 (act groups, each stop's « n / N »), mobile pass; before: 263 kB at 262,823
+    'hub/lanterne/i18n': 95 * kB,   // 93,700 on 2026-11-28 (web3.ar.js): the Find's lantern parts and sound button; before: 93 kB
     // the open night cases' own files (2026-11-23, the season plan's per-case budgets: structure 15 kB, fr 51, en 46, ar 59)
     'hub/lanterne/enq': 59 * kB,
     'hub/audio': 1321 * kB,       // 1,200,723 on 2026-11-16 (the workshop radio's tracks: two minutes each, MP3 at 80 kbit/s; +10%)
@@ -1457,7 +1458,7 @@ runtimeDeps.length
     'assets/cv_yasser_hamisse_2026.pdf': 378 * kB,   // 343,053 on 2026-10-31
     // the Librairie's shell and kit, its sheet and the radio moved out of hub/app.js (2026-11-21, measured + 10%)
     'hub/lanterne.js': 60 * kB,        // 57,791 on 2026-11-27 (3D atlases, the tree of knowledge); was a byte-exact ceiling
-    'hub/css/lanterne.css': 85 * kB,   // 84,232 on 2026-11-28: the game UI polish (seal rim, bar ticks and fill, ink bloom, chip hairline, hover and press)
+    'hub/css/lanterne.css': 93 * kB,   // 92,037 on 2026-11-29: the route stays one path on tablets (review); before: 92 kB at 91,863 (2026-11-28 mobile pass)
     // « Le web3, sans fumée » vol. 2, the nine modules (2026-11-22, measured + 10%): 33 districts in 9 acts, each with its lab's
     // markup in its resting state (SPEC 3.13 had guessed 420 kB); its two dictionaries and the labs' French lines, fetched with
     // the labs; the labs' script, loaded when an exercise comes near

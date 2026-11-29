@@ -334,4 +334,8 @@ var I18N = {
   /* LEGACY THEME (owner, 2026-11-28): the label stays the owner's, in English, on every page; this is its accessible name */
   'identity.nav': 'Thème du site',
   'identity.legacyAria': 'LEGACY THEME\u202f: voir le site dans son ancien thème, sobre et professionnel',
+  'menu.arcana': 'La Justice',
+  /* the language row at the top (owner's decision 6, 2026-11-28) */
+  'langOffer.k': 'Aussi en',
+  'langOffer.aria': 'Cette page dans une autre langue',
 };

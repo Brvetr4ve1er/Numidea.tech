@@ -370,31 +370,26 @@ html[dir="rtl"] .offer-h em{white-space:nowrap}
 .offer-lede{color:var(--body-strong);max-width:34em;margin-top:var(--s-5)}
 /* the conditions, once, under the two buttons */
 .offer-terms{max-width:34em;margin-top:var(--s-4);font-size:var(--t-small);line-height:1.5;color:var(--muted)}
-/* The browser-language offer (index.html, before the phone bar): a small
-   pill fixed at the foot of the screen, at the inline start, clear of the
-   phone bar when that is on. It sits in no row of the page, so it takes no
-   height from the headline; the link and the close button keep 44px hit
-   areas, the pill itself is the slimmer part. */
-.lang-offer{position:fixed;z-index:79;bottom:max(var(--s-3),env(safe-area-inset-bottom));inset-inline-start:max(var(--gutter),env(safe-area-inset-left));
-  display:flex;align-items:center;margin:0;padding-inline-start:var(--s-2);border:1px solid var(--hairline);border-radius:999px;
-  background:var(--void);box-shadow:var(--shadow-lift);font-size:var(--t-small);color:var(--muted)}
+/* The language offer (owner's decision 6, 2026-11-28): one row at the very
+   top of the page, in the flow (under the LEGACY THEME band, above the
+   navbar), at every width: the page's other languages, named in their own,
+   and a close button. Never floating, never over the content, no extra fixed
+   bar. index.html's inline script, right after it, shows it before the rest
+   of the page is parsed, so nothing below it moves; closing it (or choosing a
+   language) is remembered. */
+.lang-offer{position:relative;z-index:101;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 var(--s-2);margin:0;
+  min-height:44px;padding-inline:max(var(--gutter),env(safe-area-inset-left)) max(4px,env(safe-area-inset-right));
+  background:var(--navy);border-bottom:1px solid var(--hairline-2);font-size:var(--t-small);color:var(--muted)}
 .lang-offer[hidden]{display:none}
-/* It shows and goes by the hidden attribute (index.html's script): it rises
-   8px into view in 333 and leaves in 250, display flipping after the exit
-   (allow-discrete). With the phone bar on it rides up by the bar's height,
-   by transform on the bar's own clock (it moved by `bottom`, a layout). */
-@media (prefers-reduced-motion:no-preference){
-  .lang-offer{transition:opacity var(--m-enter) var(--m-ease-enter),transform var(--m-enter) var(--m-ease-enter),display var(--m-enter) allow-discrete}
-  @starting-style{.lang-offer{opacity:0;transform:translateY(8px)}}
-  .lang-offer[hidden]{opacity:0;transform:translateY(8px);transition:opacity var(--m-hover) var(--m-ease-exit),transform var(--m-hover) var(--m-ease-exit),display var(--m-hover) allow-discrete}
-  html.mbar-on .lang-offer:not([hidden]){transition:opacity var(--m-enter) var(--m-ease-enter),transform var(--m-enter) var(--m-ease-enter)}
-  html.mbar:not(.mbar-on) .lang-offer:not([hidden]){transition:opacity var(--m-enter) var(--m-ease-enter),transform var(--m-hover) var(--m-ease-exit)}
-}
-.lang-offer-go{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s-2);color:var(--ice)}
-.lang-offer-x{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
-/* html.mbar and .mbar-on mirror the phone bar (app.js): a body:has(.m-contact.on) here made every
-   class change named 'on' anywhere on the page (the crumb, the dots) restyle the whole page */
-html.mbar-on .lang-offer{--mbar-h:73px;transform:translateY(calc(-1 * var(--mbar-h)))}
+.lang-offer-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase}
+html[dir="rtl"] .lang-offer-k{font-family:var(--font-ar-body);letter-spacing:0;text-transform:none}
+.lang-offer-go{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s-2);color:var(--ice);text-decoration:underline;text-underline-offset:4px}
+.lang-offer .lang-offer-go[aria-current]{display:none}
+.lang-offer-go:not([aria-current])~.lang-offer-go:not([aria-current])::before{content:"·";content:"·" / "";margin-inline-end:var(--s-2);color:var(--muted);text-decoration:none;display:inline-block}
+html[dir="ltr"] .lang-offer .lang-offer-go[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}   /* the system face: the Arabic web font stays the Arabic page's */
+.lang-offer-x{display:inline-grid;place-items:center;width:44px;height:44px;margin-inline-start:var(--s-2);padding:0;border:0;background:none;color:inherit;cursor:pointer}
+@media (hover:hover){.lang-offer-go:hover,.lang-offer-x:hover{color:var(--crimson-text)}}
+.lang-offer-go:focus-visible,.lang-offer-x:focus-visible{outline:2px solid var(--crimson);outline-offset:-2px}
 @media print{.lang-offer{display:none!important}}
 /* The ambient layers are gone (one metaphor: the engraved plates, BRAND.md
    "The atlas"): the old hero's two blurred glow blobs, cut by its clip
@@ -436,7 +431,7 @@ html.mbar-on .lang-offer{--mbar-h:73px;transform:translateY(calc(-1 * var(--mbar
 .dim-line i::before{left:0}.dim-line i::after{right:0}
 .dim-line b{font-weight:400;white-space:nowrap;color:var(--muted)}
 
-@media(max-width:960px){.dim-line{max-width:none}}
+@media(max-width:959px){.dim-line{max-width:none}}
 
 /* the first-screen rise of the price guide and the 404 page (tarifs/style.css, 404.html): transform only, never a fade (a fade delays the paint the browser credits) */
 @keyframes hero-rise-solid{from{transform:translateY(10px)}to{transform:none}}
@@ -563,7 +558,7 @@ html.mbar-on .lang-offer{--mbar-h:73px;transform:translateY(calc(-1 * var(--mbar
 }
 /* phones and small tablets: two by two, a little smaller, every cell the
    same width, and the pairs kept close enough to read as one group */
-@media (max-width:720px){
+@media (max-width:599px){
   .cl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,440px);gap:var(--s-2) var(--s-4)}
   .cl{min-height:60px;width:100%}
   .cl img{--cl-s:.86}
@@ -602,7 +597,7 @@ html.mbar-on .lang-offer{--mbar-h:73px;transform:translateY(calc(-1 * var(--mbar
    title's link is stretched over it (.proj h3 a::after), and the live site
    and the benefit line, which lead elsewhere, sit above it. */
 .work-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-7) 0;counter-reset:work}
-@media (min-width:720px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-7);row-gap:var(--s-8)}}
+@media (min-width:600px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-7);row-gap:var(--s-8)}}
 .proj{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);align-content:start;align-items:start;counter-increment:work;
   background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
 .proj h3 a::after{content:"";position:absolute;inset:0;z-index:4}   /* the title's link, the plate's way to its sheet */
@@ -786,7 +781,7 @@ html[dir="rtl"] .skills dt{font-family:var(--font-ar-display)}
 .tm b{grid-area:fn;font-family:var(--font-display);font-weight:600;font-size:var(--t-cv);color:var(--ice)}
 html[dir="rtl"] .tm b{font-family:var(--font-ar-display)}
 .tm span{grid-area:do;font-size:var(--t-cv);line-height:1.5;color:var(--muted)}
-@media (min-width:721px){.team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:600px){.team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:599px){
   .fd-top{flex-direction:column;text-align:center;align-items:center}
   .cv-inner{grid-template-columns:minmax(0,1fr)}
@@ -805,7 +800,7 @@ html[dir="rtl"] .contact h2 em{font-family:var(--font-ar-display);font-style:nor
 /* on the page's twelve tracks: the ways to reach us in five, the form in
    the last six, its edge on the FAQ's second column (it stood at x=707
    against the FAQ's 732 at 1440, with a gap of its own up to 140px) */
-@media(min-width:961px){
+@media(min-width:960px){
   .contact-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
   .contact-side{grid-column:1/span 5}
   .contact-main{grid-column:7/-1}
@@ -874,7 +869,7 @@ html[dir="rtl"] .field :is(input,textarea){font-family:var(--font-ar-body)}
    the lone button did. */
 .form-success p{font-family:var(--font-display);font-size:var(--t-title);color:var(--ice);max-width:29.172em}
 html[dir="rtl"] .form-success p{font-family:var(--font-ar-display)}
-@media(max-width:960px){
+@media(max-width:959px){
   /* the one primary call to action that was content-width on a phone: full
      width like the others, the note above it where the thumb reads before
      it presses, and the fields 16px apart (they were 32) */
@@ -914,7 +909,7 @@ html[dir="rtl"] .form-success p{font-family:var(--font-ar-display)}
 html[dir="rtl"] :is(.footer nav a,.footer .meta){font-family:var(--font-ar-body)}
 /* Phones: the eight links as two columns of 44px rows (three ragged flex
    rows left "Contact" alone on the last one). */
-@media (max-width:960px){
+@media (max-width:959px){
   .footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s-4)}
   .footer nav a{min-height:44px;font-size:var(--t-ui);justify-content:flex-start;padding:0}
 }
@@ -927,7 +922,7 @@ html[dir="rtl"] :is(.footer nav a,.footer .meta){font-family:var(--font-ar-body)
    the slot printed the nav's aria-label, and "PIED DE PAGE" ("تذييل الصفحة")
    above a footer's links read as a placeholder left in; the name stays for
    assistive tech. */
-@media (min-width:961px){
+@media (min-width:960px){
   .footer{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:var(--s-5);align-items:start;padding-block:var(--s-8) var(--s-7)}
   .footer-top,.footer .meta{display:contents}
   .footer .logo{grid-column:1/span 4;grid-row:1}
@@ -957,7 +952,7 @@ html[dir="rtl"] :is(.footer nav a,.footer .meta){font-family:var(--font-ar-body)
 .svc-grid .svc-row+.svc-row{margin-top:0}
 /* one column only on a phone: a tablet showed five full-width cards with
    60% of each row empty (two by two from 700, the fifth across both) */
-@media (max-width:720px){.svc-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:599px){.svc-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* service row card: one inner padding at every width and in both bento sizes */
 .svc-row{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:var(--s-5);padding:var(--card-pad);border:1px solid var(--hairline);border-radius:var(--r-md);background:var(--navy);overflow:hidden}
@@ -1010,8 +1005,8 @@ html[dir="rtl"] .fd-actions .btn[aria-expanded="true"] .chev{transform:rotate(-9
 .cap-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--col-gap);padding:0 var(--card-pad) var(--card-pad)}
 /* the five capabilities in one row from 820px, three over two from 480
    (auto-fill at 180px left the fifth alone at 600 and at 960-1024) */
-@media (min-width:480px){.cap-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.cap-grid>.cap{grid-column:span 2}.cap-grid>.cap:nth-child(n+4){grid-column:span 3}}
-@media (min-width:961px){.cap-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.cap-grid>.cap,.cap-grid>.cap:nth-child(n+4){grid-column:auto}}
+@media (min-width:600px){.cap-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.cap-grid>.cap{grid-column:span 2}.cap-grid>.cap:nth-child(n+4){grid-column:span 3}}
+@media (min-width:960px){.cap-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.cap-grid>.cap,.cap-grid>.cap:nth-child(n+4){grid-column:auto}}
 .cap{display:flex;flex-direction:column;gap:var(--s-3);padding-top:var(--s-5);border-top:1px solid var(--hairline)}
 .cap h4{font-family:var(--font-display);font-weight:600}
 html[dir="rtl"] .cap h4{font-family:var(--font-ar-display)}
@@ -1208,7 +1203,7 @@ main.wrap>section h2.sec em{color:inherit}
    and section headers become two-column so the width is USED rather
    than left as void beside a wrapped headline.
    ============================================================ */
-@media(min-width:1100px){
+@media(min-width:960px){
   :root{--max:var(--page-max);--gutter:var(--page-gutter)}
   /* Engineering sets a different measure (--max 1200 against 93vw = 1190 here).
      That token has to live in THIS sheet, not in a per-theme sheet that loads
@@ -1273,7 +1268,7 @@ main.wrap>section h2.sec em{color:inherit}
    and every large phone in landscape (844, 915, 932) live in it. The two
    blocks now fire together.
    ============================================================ */
-@media(max-width:960px){
+@media(max-width:959px){
   /* Fluid rather than a hard 22px: at 960 a phone gutter looks like a
      mistake, and at 360 a tablet gutter eats the content. */
   :root{--gutter:var(--page-gutter-sm);--nav-h:73px}
@@ -1336,7 +1331,7 @@ main.wrap>section h2.sec em{color:inherit}
    screens. Height-based, so it catches landscape phones and short
    windows alike without guessing at widths.
    ============================================================ */
-@media (max-height:560px) and (min-width:480px){
+@media (max-height:560px) and (min-width:600px){
   section{padding-block:var(--s-6)}
   .mobile-menu{gap:var(--s-3);justify-content:safe flex-start}
   .mobile-menu nav a{font-size:clamp(1.25rem,6.4vh,1.75rem)}
@@ -1346,7 +1341,7 @@ main.wrap>section h2.sec em{color:inherit}
 /* ============================================================
    VERY NARROW — folded phones and the iPhone SE generation.
    ============================================================ */
-@media (max-width:479px){
+@media (max-width:599px){
   /* One block for every narrow phone, fluid inside it: it was four steps
      (400, 380, 360 and 340px), each a fixed size for the one width it was
      measured at.
@@ -1627,7 +1622,7 @@ html[dir="rtl"] .ptl-zero,html[dir="rtl"] .ptl-zero .cur{letter-spacing:0}
 .ptl-build .ptl-m i:nth-child(5){--pd:917ms}
 .ptl-s:nth-child(4){--pd:1000ms;--sd:1083ms}
 .ptl-s:nth-child(5){--pd:1333ms}
-@media (min-width:1100px){
+@media (min-width:960px){
   /* the path is a row of its own across the card (placed with the rest of
      the card in the editorial grid block above); five equal columns, each
      title held to two lines so the five captions start level */
@@ -1931,7 +1926,7 @@ html[dir="rtl"] .mk-table tbody th{font-family:var(--font-ar-display)}
 }
 /* a tablet keeps the columns; where the frame still scrolls its inline end
    fades, so the cut column reads as "more", not as the edge */
-@media (min-width:600px) and (max-width:960px){
+@media (min-width:600px) and (max-width:959px){
   .mk-scroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
   html[dir="rtl"] .mk-scroll{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 48px),transparent)}
 }
@@ -1971,11 +1966,11 @@ html[dir="rtl"] .md-card h4{font-family:var(--font-ar-display)}
 .md-drivers b{font-family:var(--font-display);font-weight:600;font-size:var(--t-body);color:var(--ice)}
 html[dir="rtl"] .md-drivers b{font-family:var(--font-ar-display)}
 .md-drivers span{color:var(--muted);font-size:var(--fs-small);line-height:1.55}
-@media (min-width:721px){
+@media (min-width:600px){
   .md-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .md-drivers{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (min-width:1100px){
+@media (min-width:960px){
   .md-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .md-drivers{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mk-table{min-width:0}
@@ -1992,14 +1987,14 @@ html[dir="rtl"] .md-drivers b{font-family:var(--font-ar-display)}
 .wa-link[aria-disabled="true"]{opacity:.5;cursor:default;pointer-events:none}
 a.wa-link[aria-disabled="true"]{text-decoration:none}
 
-@media (min-width:721px){
+@media (min-width:600px){
   .est-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* one tier a row until 961px: three abreast from 720 squeezed each list
      into ~200px. The list takes two columns instead, so the card stays short */
   .t-list{display:block;columns:2;column-gap:var(--s-5)}
   .t-list li{break-inside:avoid;margin-bottom:var(--s-3)}
 }
-@media (min-width:961px){
+@media (min-width:960px){
   .tiers{grid-template-columns:repeat(3,minmax(0,1fr))}
   /* the three cards share six rows (subgrid): name, line, price, weeks, the
      ruler and the list start level, whatever the header copy wraps to */
@@ -2007,10 +2002,13 @@ a.wa-link[aria-disabled="true"]{text-decoration:none}
   .t-list{display:grid;columns:auto}
   .t-list li{margin-bottom:0}
 }
-@media (min-width:1100px){
+@media (min-width:960px){
   #pricing>*{grid-column:1/-1}
   .est-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
   .est-out{border-top:0;border-inline-start:1px solid var(--hairline);justify-content:center}
+  /* side by side from 960 since the 600/960 scale (it was 1100, 2026-11-29): the panel is 300px wide at 960, so its
+     button may take two lines rather than run past the estimator (« Demander mon prix ferme → », vbugs at 1024) */
+  .est-out .btn{max-width:100%;white-space:normal;text-align:center;text-wrap:balance}
 }
 
 #services,#pricing,#contact{position:relative;isolation:isolate}
@@ -2214,11 +2212,11 @@ main.wrap>section.proof{padding-block:clamp(48px,5.5vw,84px)}
    sheet than the phone and coarse-pointer blocks' 44px, at the same
    specificity, so it won and the footer links were 24px tall under every
    thumb (measured 2026-10-31) */
-@media (max-width:960px),(pointer:coarse){.footer nav a{min-height:44px}}
+@media (max-width:959px),(pointer:coarse){.footer nav a{min-height:44px}}
 
 /* "Voir les 5 autres services": the label was squeezed to three lines beside
    its hint. Under 961px the hint drops to its own line. */
-@media (max-width:960px){
+@media (max-width:959px){
   .capabilities>summary{flex-wrap:wrap;row-gap:var(--s-2)}
   .capabilities>summary .hint{order:3;flex-basis:100%}
 }
@@ -2234,20 +2232,20 @@ main.wrap>section.proof{padding-block:clamp(48px,5.5vw,84px)}
 /* ---- Services: 6-col bento, two large offers over three ----
    On a tablet (700-960) the five are three over two on the same six
    columns: two columns left the fifth alone on a 745px row. */
-@media (min-width:721px){
+@media (min-width:600px){
   .svc-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .svc-grid>.svc-row{grid-column:span 2!important}
 }
-@media (min-width:721px) and (max-width:960px){
+@media (min-width:600px) and (max-width:959px){
   .svc-grid>.svc-row:nth-child(n+4){grid-column:span 3!important}
 }
-@media (min-width:961px){
+@media (min-width:960px){
   .svc-grid>.svc-row:nth-child(-n+2){grid-column:span 3!important}
 }
 
 /* ---- Founder: the card and the team share the row ----
    The card left ~25% of the row empty beside it; the team now fills it. */
-@media (min-width:1100px){
+@media (min-width:960px){
   #founder>.founder-card{grid-column:1/span 8;max-width:none;align-self:start}
   #founder>.team{grid-column:9/-1;max-width:none;margin-top:0;align-self:start}
   #founder .team-grid{grid-template-columns:minmax(0,1fr)!important}
@@ -2271,7 +2269,7 @@ main.wrap>section.proof{padding-block:clamp(48px,5.5vw,84px)}
    Four sweeps of one and a half beats (4 s in all), on the move curve. */
 .sk{position:relative}
 .sk:not(.sk-gone){overflow:clip;overflow-clip-margin:24px}
-@media (max-width:719px){.sk:not(.sk-gone){overflow-clip-margin:16px}}
+@media (max-width:599px){.sk:not(.sk-gone){overflow-clip-margin:16px}}
 .sk::after{content:"";position:absolute;top:0;bottom:0;left:-120%;width:220%;z-index:2;pointer-events:none;opacity:1;
   background:linear-gradient(100deg,var(--navy) 36%,color-mix(in srgb,var(--ice) 7%,var(--navy)) 50%,var(--navy) 64%);
   clip-path:inset(0 0 0 54.545% round var(--sk-r,0px));
@@ -2366,7 +2364,7 @@ html[dir="rtl"] .to-top{inset-inline-end:max(16px,env(safe-area-inset-left))}
    on the Arabic page (audit, 2026-10-31) */
 html[dir="rtl"]{--t-label:var(--fs-micro);--t-small:var(--fs-small);--t-body:var(--fs-body)}
 @media (max-width:599px){:root{--t-title:var(--fs-lead)}}
-@media (min-width:961px){:root,html[dir="rtl"]{--t-body:clamp(1rem,.9rem + .25vw,1.25rem)}}
+@media (min-width:960px){:root,html[dir="rtl"]{--t-body:clamp(1rem,.9rem + .25vw,1.25rem)}}
 
 /* labels */
 .kicker,.tag,.t-pop,.md-tag,.md-sub,.eo-k,.est-hint,.channels dt,.field label,.est-field legend,.est-field>label,.est-lab,.mk-table caption,.mk-table thead th,.team-h,.t-time,.eo-time,.fd-role{
@@ -2410,7 +2408,7 @@ html[dir="rtl"]{--t-label:var(--fs-micro);--t-small:var(--fs-small);--t-body:var
 /* three abreast (961px up) the figure follows the card's width: untracked
    tabular figures run wider than the old tracked ones, and at 2.4vw the "DA"
    of "450 000 – 1 200 000" fell to its own line at 1024 */
-@media (min-width:961px){.t-range b{font-size:min(2.4vw - 4.5px,var(--t-feature))}}
+@media (min-width:960px){.t-range b{font-size:min(2.4vw - 4.5px,var(--t-feature))}}
 .t-range .cur,.eo-range .cur,.mk-table .cur{font-size:var(--t-small);letter-spacing:.06em}
 /* Figures read as figures: lining and tabular, and untracked (the -.02em
    tracking closed the digit groups to 2.8px at 30px, "1 200 000" read as
@@ -2456,7 +2454,7 @@ section.band::after,section.band+section.band::after{
    nothing slides under the kicker, and nothing covers the seam between the
    hero and the proof any more. The proof lets the construction grid run on
    instead of cutting it square. */
-@media (max-width:960px){.proof{background:none}}
+@media (max-width:959px){.proof{background:none}}
 
 /* ---- hero: the landscape plate and the footer dunes were ~440px and ~360px
    of pure picture between content; both are now an interlude, not a stop.
@@ -2471,7 +2469,7 @@ section.band::after,section.band+section.band::after{
 .est-lab label{margin-inline-end:auto}
 .est-lab .est-hint{margin:0;color:var(--muted)}
 /* the estimate sits at the top of its panel, not floating mid-height */
-@media (min-width:961px){.est-out{justify-content:flex-start}}
+@media (min-width:960px){.est-out{justify-content:flex-start}}
 /* "Notre modèle" pushed two of the four titles down: it is a badge on the
    card edge now, like "Recommandé" on the tiers */
 .md-card{position:relative}
@@ -2490,15 +2488,15 @@ section.band::after,section.band+section.band::after{
 .price-guide{margin-top:var(--s-5)}
 
 /* ---- phone ---- */
-@media (max-width:479px){.crumb{display:none}}
+@media (max-width:599px){.crumb{display:none}}
 /* the round button covered copy on nearly every phone screen */
-@media (max-width:720px){.to-top{display:none}}
+@media (max-width:599px){.to-top{display:none}}
 @media (max-height:499px){.to-top{display:none}}   /* landscape: it sat over the copy */
 
 
 /* ---- tablet + estimator (third audit) ---- */
 /* FAQ: one 620px column beside an empty half from 900 to 1099px */
-@media (min-width:961px) and (max-width:1099px){
+@media (min-width:960px) and (max-width:959px){
   .faq-list{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* contact rows: the side column is ~300px until 1280, so the email address
@@ -2518,7 +2516,7 @@ section.band::after,section.band+section.band::after{
    that it fits and fades it in (250, the buttons' clock). It used to arrive
    by display after the page had painted, and the pill and the links beside
    it moved (a layout shift of 0.004-0.005 at 1440). */
-@media (min-width:700px){
+@media (min-width:600px){
   html.js .navbar .nav-cta{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-5);
     border:1px solid transparent;border-radius:var(--r-sm);font-family:var(--font-body);font-size:var(--t-ui);font-weight:600;line-height:1.4;
     white-space:nowrap;text-decoration:none}
@@ -2528,18 +2526,18 @@ section.band::after,section.band+section.band::after{
   html:active-view-transition-type(page) .navbar .nav-cta{transition:none}
 }
 .navbar .nav-cta[hidden]{display:none}   /* under 700px (the .btn class would outrank the attribute) */
-@media (min-width:961px) and (max-width:1279px){
+@media (min-width:960px) and (max-width:1279px){
   .nav-links,.nav-right .theme-switch{display:none}
   .menu-toggle{display:grid;place-items:center}
 }
-@media (min-width:961px) and (max-width:1279px){
+@media (min-width:960px) and (max-width:1279px){
   .channels dd a[href^="mailto"]{overflow-wrap:normal;word-break:normal}
 }
 /* the estimate follows the controls down instead of leaving an empty column
    under its button. overflow:clip, not hidden: hidden makes the panel a
    scroll container and pins the sticky column to it. The same goes for the
    disclosure that folds it (.capabilities clips with hidden). */
-@media (min-width:1100px){
+@media (min-width:960px){
   .estimator,.price-est{overflow:clip}
   .est-controls{border-inline-end:1px solid var(--hairline)}
   .est-out{position:sticky;top:96px;align-self:start;border-inline-start:0}
@@ -2549,7 +2547,7 @@ section.band::after,section.band+section.band::after{
    Hidden means visibility:hidden too, so the two links leave the Tab order;
    the footer reserves the bar's height so it never covers the last line. */
 .m-contact{display:none}
-@media (max-width:720px){
+@media (max-width:599px){
   .m-contact{position:fixed;inset-inline:0;bottom:0;z-index:80;display:flex;gap:10px;
     padding:10px max(var(--gutter),env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));
     background:color-mix(in srgb,var(--void) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--hairline);
@@ -2630,7 +2628,7 @@ section.band::after,section.band+section.band::after{
    phone the safe-area inset is ~47px a side and the button sat inside it. */
 .mobile-menu .close{z-index:2}
 .mobile-menu nav a{align-self:flex-start}
-@media (max-width:960px){
+@media (max-width:959px){
   .mobile-menu .close{top:calc(14px + env(safe-area-inset-top));inset-inline-end:calc(14px + env(safe-area-inset-right))}
   html[dir="rtl"] .mobile-menu .close{inset-inline-end:calc(14px + env(safe-area-inset-left))}
 }
@@ -2638,7 +2636,7 @@ section.band::after,section.band+section.band::after{
    so Contact and the language switch were below the fold of the menu and
    had to be found by scrolling a dialog. Type and rhythm follow the height
    there (5.4% of it, 26-36px); 390x844 and taller keep the 40px list. */
-@media (max-width:479px) and (max-height:719px){
+@media (max-width:599px) and (max-height:719px){
   .mobile-menu{gap:clamp(10px,2.2vh,24px);gap:clamp(10px,2.2svh,24px)}
   .mobile-menu nav a{font-size:clamp(1.5rem,5.4vh,2.375rem);font-size:clamp(1.5rem,5.4svh,2.375rem);line-height:1.4}
 }
@@ -2646,7 +2644,7 @@ section.band::after,section.band+section.band::after{
    so the language switch needed a scroll. Two columns of four rows (DOM and
    reading order unchanged, down the first column then the second), and the
    button clears the notch at its smaller landscape offset. */
-@media (max-height:560px) and (min-width:480px){
+@media (max-height:560px) and (min-width:600px){
   /* svh: the short-viewport block above sizes this type in vh, the LARGE
      viewport on iOS, taller than the screen while the toolbars show */
   .mobile-menu nav a{font-size:clamp(1.25rem,6.4svh,1.75rem)}
@@ -2661,11 +2659,11 @@ section.band::after,section.band+section.band::after{
    its 720px breakpoint), and the back-to-top button it replaces returns; the
    navbar drops its vertical padding to 5px around its 46px language pill
    (57px, the same tap targets). */
-@media (max-height:560px) and (min-width:480px) and (max-width:960px){
+@media (max-height:560px) and (min-width:600px) and (max-width:959px){
   :root{--nav-h:57px}
   .navbar .bar{padding-block:5px}
 }
-@media (max-width:720px) and (max-height:560px) and (min-width:480px){
+@media (max-width:599px) and (max-height:560px) and (min-width:600px){
   .m-contact{display:none}
   .to-top{display:grid}
   .footer{padding-bottom:calc(var(--s-7) + env(safe-area-inset-bottom))}
@@ -2675,7 +2673,7 @@ section.band::after,section.band+section.band::after{
 /* Form fields at 16px wherever a finger types. iOS Safari zooms the page
    into any field under 16px when it takes focus, and leaves it zoomed after;
    the contact fields were 15px at every width. */
-@media (max-width:960px),(pointer:coarse){
+@media (max-width:959px),(pointer:coarse){
   .field input,.field textarea{font-size:var(--fs-body)}
 }
 
@@ -2696,7 +2694,7 @@ section.band::after,section.band+section.band::after{
    panel must stay short while it is stuck. The panel's two frames clip
    with clip, not hidden, or they would be the sticky's scrollport. */
 .estimator,.price-est{overflow:clip}
-@media (max-width:960px){
+@media (max-width:959px){
   .est-out{order:-1;z-index:3;background:var(--navy);border-top:0;border-bottom:1px solid var(--hairline);gap:var(--s-2)}
   html .est-out :is(.esc,.eo-sum){display:none}   /* html: html.js .esc showed it here (0,2,1 over 0,2,0) */
   .est-out .eo-fine{font-size:var(--t-small);line-height:1.5}
@@ -2710,7 +2708,7 @@ section.band::after,section.band+section.band::after{
    top, the low figure under it. It is the same panel stuck or not: one that
    shrank as it stuck moved everything under it (a layout shift of 0.17). A
    shorter screen keeps the panel in the flow above the options. */
-@media (max-width:960px) and (min-height:600px){
+@media (max-width:959px) and (min-height:600px){
   .est-out{position:sticky;top:calc(var(--nav-h) + var(--jump-h,0px));max-height:30svh;
     flex-flow:row wrap;align-items:baseline;gap:var(--s-2) var(--s-3);padding:var(--s-3) var(--s-4)}
   #pricing:has(>.t-jump) .est-out{top:calc(var(--nav-h) + var(--jump-h,60px))}
@@ -2763,7 +2761,7 @@ main.wrap>section+section::before{display:none}
 /* ---- proof: one ruled row under the offer ---- */
 main.wrap>section.proof{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);align-items:center;
   padding-block:var(--s-5);background:var(--void);border-block:1px solid var(--hairline)}   /* opaque: the landscape plate's parallax layers slide behind it, never under its line */
-@media (max-width:960px){main.wrap>section.proof{background:none}}
+@media (max-width:959px){main.wrap>section.proof{background:none}}
 .proof>.kicker,.proof .cl-h{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .proof-line{margin:0;font-size:var(--t-body);line-height:1.5;color:var(--muted)}
 .proof .clients{display:block;margin:0}
@@ -2789,7 +2787,7 @@ html[dir="rtl"] .preview .promise{font-family:var(--font-ar-body)}
 .preview .prev-terms{order:1;margin:var(--s-2) 0 0;max-width:46em;font-size:var(--t-small);color:var(--muted)}
 .preview .ptl-w{order:2;margin:var(--s-6) 0 0}
 .preview .prev-actions{order:3;margin:var(--s-6) 0 0}
-@media (max-width:960px){
+@media (max-width:959px){
   .preview .prev-actions{order:2;margin-top:var(--s-5)}
   .preview .ptl-w{order:3;margin-top:var(--s-6)}
 }
@@ -2802,7 +2800,7 @@ html[dir="rtl"] .preview .promise{font-family:var(--font-ar-body)}
 .ptl-d{padding:0;border:0;border-radius:0;margin-top:var(--s-1)}
 .ptl-zero .cur{color:var(--muted)}
 @container (min-width:720px){.ptl-t{min-height:0}}
-@media (min-width:1100px){.ptl-t{min-height:2.6em}}
+@media (min-width:960px){.ptl-t{min-height:2.6em}}
 
 /* ---- services: five ruled rows, no tiles, no taglines (C2) ---- */
 .svc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
@@ -2812,7 +2810,7 @@ html[dir="rtl"] .preview .promise{font-family:var(--font-ar-body)}
 .svc-row h3{margin:0}
 .svc-row>div{display:grid;row-gap:var(--s-3);align-content:start}
 .svc-row .brief{margin:0;max-width:34em;color:var(--body-strong)}
-@media (min-width:961px){
+@media (min-width:960px){
   .svc-grid>.svc-row{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:var(--s-3);padding-block:var(--s-6)}
   .svc-row>div{display:contents}
   .svc-row h3{grid-column:1/span 4;grid-row:1/span 2}
@@ -2831,7 +2829,7 @@ html[dir="rtl"] .capabilities>summary{font-family:var(--font-ar-body)}
 .cap{display:grid;grid-template-columns:minmax(0,1fr);row-gap:var(--s-3);padding:var(--s-6) 0;border-top:1px solid var(--hairline)}
 .cap h4{margin:0}
 .cap .brief{margin:0;max-width:34em;color:var(--body-strong)}
-@media (min-width:961px){
+@media (min-width:960px){
   .cap{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap)}
   .cap h4{grid-column:1/span 4}
   .cap .brief{grid-column:5/-1}
@@ -2874,7 +2872,7 @@ html[dir="rtl"] .fd-role{font-family:var(--font-ar-body)}
 @media (hover:hover){.fd-links a:hover{color:var(--crimson-text);text-decoration-color:currentColor}}
 .fl-b{display:none}
 .fd-links{margin-bottom:var(--s-4)}
-@media (min-width:1100px){
+@media (min-width:960px){
   .founder-card{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense}
   .fd-top{grid-column:1/span 7;grid-row:1}
   .fd-top>.fd-facts{grid-template-columns:1.5fr .7fr 1.2fr}
@@ -2911,7 +2909,7 @@ html[dir="rtl"] .faq-a{padding:0 0 var(--s-5) var(--s-8)}
 .faq-ask{align-items:center}
 .faq-ask strong{flex:1 1 100%;font-family:var(--font-display);font-weight:600;font-size:var(--t-body);color:var(--ice)}
 html[dir="rtl"] .faq-ask strong{font-family:var(--font-ar-display)}
-@media (min-width:1100px){
+@media (min-width:960px){
   #faq>.kicker{grid-column:1/-1}
   #faq>h2.sec{grid-column:1/span 4;grid-row:2;max-width:none}
   #faq>.sec-lead{grid-column:1/span 4;grid-row:3;align-self:start;max-width:none;padding-bottom:0;margin-top:var(--s-5)}
@@ -2935,7 +2933,7 @@ html[dir="rtl"] .channels dt{font-family:var(--font-ar-body)}
 .footer nav a{font-family:var(--font-body);font-size:var(--t-body)}
 .footer .meta,.footer .meta>span:nth-child(2){font-family:var(--font-body);font-size:var(--t-small)}
 .footer .meta>span:first-child,.footer .meta-legal,.footer .meta-end{font-family:var(--font-body);font-size:var(--t-small)}
-@media (min-width:961px){
+@media (min-width:960px){
   .footer nav{grid-column:5/-1;grid-template-columns:none;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);justify-content:flex-end}
   .footer nav a{min-height:44px;font-size:var(--t-small)}
   .footer .meta>span:first-child,.footer .meta-legal,.footer .meta-end,.footer .meta>span:nth-child(2){font-family:var(--font-body);font-size:var(--t-small)}
@@ -2943,7 +2941,7 @@ html[dir="rtl"] .channels dt{font-family:var(--font-ar-body)}
 
 /* the price section's head is the other sections' (the heading on six tracks,
    the lead on the last five): its own #pricing>* rule spanned both */
-@media (min-width:1100px){
+@media (min-width:960px){
   #pricing>h2.sec{grid-column:1/span 6}
   #pricing>.sec-lead{grid-column:8/-1}
 }
@@ -2974,7 +2972,7 @@ main:has(>#work)>section:not(.offer,.proof)>.kicker::after{content:"";flex:1 1 a
   --k:var(--hairline-2);
   background:linear-gradient(var(--k),var(--k)) 0 50%/100% 1px no-repeat,linear-gradient(var(--k),var(--k)) 100% 50%/1px 100% no-repeat}
 html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::after{background:linear-gradient(var(--k),var(--k)) 0 50%/100% 1px no-repeat,linear-gradient(var(--k),var(--k)) 0 50%/1px 100% no-repeat}
-@media (min-width:1100px){main.wrap>section>.kicker{margin-bottom:var(--s-5)}}
+@media (min-width:960px){main.wrap>section>.kicker{margin-bottom:var(--s-5)}}
 
 /* ---- services: tighter rows ---- */
 .svc-grid>.svc-row{padding-block:var(--s-5)}
@@ -3011,8 +3009,8 @@ html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::after{backg
   background-repeat:no-repeat}
 /* the phone's contact bar reserves 74px under the last line (the footer pads
    for it): the frame ends above that reserve, not around it */
-@media (max-width:720px){.footer::before{bottom:calc(74px + env(safe-area-inset-bottom))}}
-@media (max-width:720px) and (max-height:560px) and (min-width:480px){.footer::before{bottom:var(--s-5)}}
+@media (max-width:599px){.footer::before{bottom:calc(74px + env(safe-area-inset-bottom))}}
+@media (max-width:599px) and (max-height:560px) and (min-width:600px){.footer::before{bottom:var(--s-5)}}
 
 /* ---- the proof row's lower rule is the first planche's own ---- */
 main.wrap>section.proof{border-bottom:0}
@@ -3090,14 +3088,14 @@ html[dir="rtl"] #services .svc-grid>.svc-row h3::before{text-align:right}
 .t-incl[open]>summary::after{content:"\2212"}
 .t-incl>summary:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
 .t-incl[open]>summary{margin-bottom:var(--s-2)}
-@media (min-width:721px){
+@media (min-width:600px){
   @supports selector(::details-content){
     .t-incl>summary{display:none}
     .t-incl::details-content{content-visibility:visible;display:block;block-size:auto}
     .t-incl[open]>summary{margin-bottom:0}
   }
 }
-@media (max-width:720px){
+@media (max-width:599px){
   /* one button per phone page of tiers: the recommended one's; the two
      others end on a text link to the same place */
   .tier:not(.tier-pop) .t-foot .actions-row{padding-top:var(--s-2)}
@@ -3137,7 +3135,7 @@ html[dir="rtl"] #services .svc-grid>.svc-row h3::before{text-align:right}
 }
 @media (max-width:379px){.cl img{--cl-s:.46}}
 @media (max-width:339px){.cl img{--cl-s:.36}}
-@media (min-width:480px) and (max-width:959px){.cl img{--cl-s:.7}}
+@media (min-width:600px) and (max-width:959px){.cl img{--cl-s:.7}}
 
 /* ---- the planche head, Fleet 7: the same title block on all six sections ----
    One numeral (outlined Cinzel, brass), one heading size, one rule with its
@@ -3179,7 +3177,7 @@ html[dir="rtl"] .prev-paid{gap:var(--s-2)}
 .prev-paid .ptl-zero .cur{font-size:var(--t-small);margin-inline-start:var(--s-1)}
 .preview .ptl-p{font-size:var(--t-small)}
 .preview .ptl-d{font-size:var(--t-small);letter-spacing:.04em;text-transform:none;padding:0;border:0;border-radius:0}
-@media (min-width:1100px){
+@media (min-width:960px){
   .preview .body{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);align-items:start;align-content:start}
   .preview .body>*{grid-column:1/-1;order:0}
   .preview .tag,.preview h3,.preview .promise,.preview .prev-terms{grid-column:1/span 7}
@@ -3194,7 +3192,7 @@ html[dir="rtl"] .prev-paid{gap:var(--s-2)}
 /* ---- the services: the prose and, to its right, the tools as a short column ---- */
 .svc-grid>.svc-row{padding-block:var(--s-4)}
 .cap{padding-block:var(--s-4)}
-@media (min-width:961px){
+@media (min-width:960px){
   .svc-row h3{grid-column:1/span 4;grid-row:1}
   .svc-row .brief{grid-column:5/span 6;grid-row:1;max-width:36em}
   .cap h4{grid-column:1/span 4}
@@ -3218,7 +3216,7 @@ html[dir="rtl"] .fdp-cap{font-family:var(--font-ar-body);letter-spacing:0;text-t
 .fd-aside .fd-recent{margin:0}
 .fd-aside .team{margin:var(--s-5) 0 0;padding-top:var(--s-4);border-top:1px solid var(--hairline-2)}
 .fd-facts>div:first-child{grid-column:1/-1}
-@media (min-width:1100px){
+@media (min-width:960px){
   .fd-top{grid-column:1/span 7;grid-row:1}
   .fd-bio{grid-column:1/span 7;grid-row:2}
   .fd-links{grid-column:1/span 7;grid-row:3}
@@ -3234,7 +3232,7 @@ html[dir="rtl"] .fdp-cap{font-family:var(--font-ar-body);letter-spacing:0;text-t
 }
 .fd-links{display:flex;flex-wrap:wrap;gap:0 var(--s-5);list-style:none;padding:0}
 .fd-links a{min-width:44px;justify-content:center}
-@media (min-width:600px) and (max-width:1099px){.fd-plate{max-width:560px}}
+@media (min-width:600px) and (max-width:959px){.fd-plate{max-width:560px}}
 
 /* ═══════════════════════════════════════════════════════════════════════
    FLEET 7 / ROUND 1 — the sheet's one system, 2026-11-09
@@ -3256,14 +3254,14 @@ html[dir="rtl"] .fdp-cap{font-family:var(--font-ar-body);letter-spacing:0;text-t
 .proof-line{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;line-height:1.7;color:var(--muted)}
 html[dir="rtl"] .proof-line{font-family:var(--font-ar-body);font-size:var(--t-small);letter-spacing:0;text-transform:none}
 main.wrap>section.proof{position:relative;border-block:0}
-@media (min-width:961px){.proof-line{flex:1 1 auto}}
+@media (min-width:960px){.proof-line{flex:1 1 auto}}
 main.wrap>section.proof::before{content:"";position:absolute;inset:0 0 auto;height:9px;pointer-events:none;
   --k:var(--hairline-2);
   background:linear-gradient(var(--k),var(--k)) 0 50%/100% 1px no-repeat,linear-gradient(var(--k),var(--k)) 0 0/1px 100% no-repeat,linear-gradient(var(--k),var(--k)) 100% 0/1px 100% no-repeat}
 .cl{align-self:center}
 
 /* ---- the tiers: the subgrid's row gap (32px) went; the rows keep their own margins ---- */
-@media (min-width:961px){
+@media (min-width:960px){
   .tiers>.tier{row-gap:0}
   .t-for{min-height:calc(2 * 1.55em);margin-bottom:var(--s-3)}
   .t-range{margin-bottom:var(--s-2)}
@@ -3271,7 +3269,7 @@ main.wrap>section.proof::before{content:"";position:absolute;inset:0 0 auto;heig
 
 /* ---- the founder: the freelance line is the founder's way of working, so it sits in his column ---- */
 .founder-card>.team{margin:var(--s-5) 0 0}
-@media (min-width:1100px){
+@media (min-width:960px){
   .founder-card>.team{grid-column:1/span 7;grid-row:3;margin:var(--s-2) 0 0}
   .fd-aside{grid-row:1/span 3}
   /* the links and the parcours button share one ruled row under both columns */
@@ -3289,10 +3287,10 @@ main.wrap>section.proof::before{content:"";position:absolute;inset:0 0 auto;heig
 /* ---- the founder's panel: the dunes' strip turns up on a phone, at full ink, cropped on the caravan ---- */
 
 /* ---- the offer on a phone: the lede without the founder's sentence (the founder section says it) ---- */
-@media (max-width:720px){.offer-who{display:none}}
+@media (max-width:599px){.offer-who{display:none}}
 
 /* ---- the founder's column on a phone: the freelance line, the recent pieces, the links, each its own beat ---- */
-@media (max-width:1099px){
+@media (max-width:959px){
   .fd-aside .fd-recent{margin-top:var(--s-5)}
   .fd-links{margin-top:var(--s-4)}
 }
@@ -3314,12 +3312,12 @@ main.wrap>section.proof::before{content:"";position:absolute;inset:0 0 auto;heig
 .proj:not(.proj--lead) .body a.gain{padding-block:12px;margin-block:calc(var(--s-2) - 12px) calc(var(--s-2) - 12px)}   /* a one-line sentence is still a 44px target */
 .proj:not(.proj--lead) .body a.gain>span:first-child,.proj:not(.proj--lead) .body p.gain{padding-inline-start:0;border-inline-start:0}
 .proj:not(.proj--lead) .body .gain{font-size:var(--t-small);line-height:1.55}
-@media (min-width:720px){
+@media (min-width:600px){
   .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-6);row-gap:var(--s-8)}
   .proj--lead{grid-column:1/-1}
 }
-@media (min-width:720px) and (max-width:959px){.proj:last-child{grid-column:1/-1}}
-@media (min-width:860px) and (max-width:959px){
+@media (min-width:600px) and (max-width:959px){.proj:last-child{grid-column:1/-1}}
+@media (min-width:960px) and (max-width:959px){
   .proj--lead,.proj:last-child{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto;column-gap:var(--s-6);align-items:center}
   .proj--lead .body,.proj:last-child .body{align-self:center}
 }
@@ -3347,7 +3345,7 @@ main.wrap>section.proof::before{content:"";position:absolute;inset:0 0 auto;heig
    reserving the contact bar's 74px: the bar is hidden while the footer
    shows (app.js), so the reserve was dead space.
    ═══════════════════════════════════════════════════════════════════════ */
-@media (min-width:1100px){
+@media (min-width:960px){
   #services .svc-grid>.svc-row{position:relative;--k:color-mix(in srgb,var(--faint) 60%,transparent)}
   #services .svc-grid>.svc-row::before{content:"";position:absolute;inset-block:0;inset-inline-start:-34px;width:11px;pointer-events:none;
     background:
@@ -3356,7 +3354,7 @@ main.wrap>section.proof::before{content:"";position:absolute;inset:0 0 auto;heig
       linear-gradient(var(--k),var(--k)) 0 100%/100% 1px no-repeat}
   #services .svc-grid>.svc-row:focus-within{--k:var(--crimson)}
 }
-@media (min-width:1100px) and (hover:hover){#services .svc-grid>.svc-row:hover{--k:var(--crimson)}}
+@media (min-width:960px) and (hover:hover){#services .svc-grid>.svc-row:hover{--k:var(--crimson)}}
 
 html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker{align-items:flex-end;padding-bottom:0}
 html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::before{
@@ -3365,10 +3363,7 @@ html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::before{
   color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--crimson) 80%,transparent)}
 html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::after{align-self:flex-end;padding-bottom:var(--s-1)}
 
-@media (min-width:960px){
-  .lang-offer{inset-inline-start:auto;inset-inline-end:calc(max(16px,env(safe-area-inset-right)) + 56px)}
-}
-@media (max-width:720px){
+@media (max-width:599px){
   .footer{padding-bottom:calc(2 * var(--s-5))}
   .footer::before{bottom:var(--s-5)}
 }
@@ -3388,7 +3383,7 @@ html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::after{align
    ═══════════════════════════════════════════════════════════════════════ */
 
 /* ---- on a phone Gravure I stands under the offer as a strip ---- */
-@media (max-width:960px){   /* no mask is fetched for a layer that is not rendered */
+@media (max-width:959px){   /* no mask is fetched for a layer that is not rendered */
 }
 
 /* ---- the work cards: one paragraph, one link treatment ---- */
@@ -3400,7 +3395,7 @@ html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::after{align
 .scene-link{flex:1 1 100%}
 .scene-link .sb-go{min-height:44px;display:inline-flex;align-items:center;gap:var(--s-2)}
 @media (hover:hover){.work-demo a:hover{text-decoration-color:currentColor}}
-@media (min-width:720px){
+@media (min-width:600px){
   .work-foot{flex-wrap:wrap;justify-content:flex-start;align-items:center;column-gap:var(--s-5)}
   .work-demo{display:contents}
   .work-demo>span:first-child{flex:1 1 100%;margin-bottom:0}
@@ -3412,16 +3407,16 @@ html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::after{align
 /* ---- services: a brass tick on each rule (the tools line left the home in wave 3) ---- */
 #services .svc-grid>.svc-row{position:relative}
 #services .svc-grid>.svc-row::after{content:"";position:absolute;top:-1px;inset-inline-start:0;width:28px;height:2px;background:var(--crimson);pointer-events:none}
-@media (min-width:961px){
+@media (min-width:960px){
   .svc-row h3{grid-row:1/span 2}
   .svc-row .brief{grid-column:5/span 7;max-width:43em}
   .svc-grid>.svc-row{padding-block:var(--s-4);row-gap:var(--s-2)}
 }
 /* the five steps share one baseline for their lines: two lines of the title (1.4) hold their room */
-@media (min-width:1100px){.ptl-t{min-height:2.8em}}
+@media (min-width:960px){.ptl-t{min-height:2.8em}}
 
 /* ---- the phone: the FAQ's one text link, the footer and the contact rows ---- */
-@media (max-width:720px){
+@media (max-width:599px){
   .faq-ask .btn-teal{display:none}
   .faq-ask .btn-primary{background:none;border-color:transparent;box-shadow:none;justify-content:flex-start;margin-inline-start:calc(-1 * var(--s-4));
     color:var(--crimson-text);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;
@@ -3462,20 +3457,16 @@ html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::after{align
 .proj--lead .shot{filter:brightness(calc(1 - .07 * var(--shade-k)))}   /* a token, not a theme selector: .93 on Arcanum, .98 on Daylight */
 
 
-/* ---- (4) the language offer: clear of the vista's foot and its rule ---- */
-@media (min-width:960px){
-  .lang-offer{bottom:calc(var(--s-6) + env(safe-area-inset-bottom));border-color:var(--hairline-2)}
-}
 
 /* ---- (5) the tiers' actions: the card's inner width; the maintenance line on one line ---- */
-@media (min-width:721px){
+@media (min-width:600px){
   .tier .actions-row .btn{flex:1 1 100%;justify-content:center}
 }
-@media (min-width:961px){.price-note{max-width:none}}
+@media (min-width:960px){.price-note{max-width:none}}
 
 /* ---- (6) the founder: two columns that end level ---- */
 .founder-card>.fd-recent{margin:var(--s-5) 0 0;padding-top:0}
-@media (min-width:1100px){
+@media (min-width:960px){
   .founder-card{grid-template-rows:repeat(6,auto)}
   .founder-card>.fd-recent{grid-column:1/span 7;grid-row:4;align-self:start;margin:var(--s-5) 0 0}
   .fd-links{grid-row:5}
@@ -3493,7 +3484,7 @@ html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::before{
   color:color-mix(in srgb,var(--crimson) 13%,transparent);-webkit-text-stroke:1.25px var(--crimson)}
 
 /* ---- (8) a phone's services: the reference on the title's row, a dimension segment down the list ---- */
-@media (max-width:960px){
+@media (max-width:959px){
   #services .svc-grid>.svc-row{padding-inline-start:20px;padding-block:var(--s-4) var(--s-3);row-gap:var(--s-2)}
   #services .svc-grid>.svc-row>div{row-gap:var(--s-2)}
   #services .svc-grid>.svc-row h3{display:flex;align-items:baseline;gap:var(--s-2)}
@@ -3519,7 +3510,7 @@ html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::before{
 html[dir="rtl"] .svc-row .promise,html[dir="rtl"] .cap .promise{font-family:var(--font-ar-body)}
 .svc-row .fam,.cap .fam{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase;line-height:1.5;color:var(--muted)}
 html[dir="rtl"] .svc-row .fam,html[dir="rtl"] .cap .fam{letter-spacing:0;text-transform:none}
-@media (min-width:961px){
+@media (min-width:960px){
   /* the five: tagline, brief, tools on the right; the title and, under it, the family on the left */
   .svc-row .promise{grid-column:5/span 7;grid-row:1}
   .svc-row .brief{grid-row:2}
@@ -3537,9 +3528,9 @@ html[dir="rtl"] .svc-row .fam,html[dir="rtl"] .cap .fam{letter-spacing:0;text-tr
 html[dir="rtl"] .prev-out b{letter-spacing:0;text-transform:none}
 
 .scene-lead{flex:1 1 100%;margin:0;font-size:var(--t-small);line-height:1.5;color:var(--muted)}
-@media (min-width:720px){.scene-lead{text-align:end}}
+@media (min-width:600px){.scene-lead{text-align:end}}
 
-@media (max-width:600px){.fd-actions{gap:var(--s-2)}}
+@media (max-width:599px){.fd-actions{gap:var(--s-2)}}
 
 /* ═══════════════════════════════════════════════════════════════════════
    Beautify pass (G1–G4) — written last
@@ -3557,7 +3548,7 @@ html[dir="rtl"] .prev-out b{letter-spacing:0;text-transform:none}
 /* the 0, in the planche numerals' brass Cinzel, solid: paid so far */
 .prev-paid .ptl-zero{font-family:var(--font-deco);font-weight:700;color:var(--crimson-text)}
 html[dir="rtl"] .prev-paid .ptl-zero{font-family:var(--font-ar-display);font-weight:700}
-@media (min-width:1100px){
+@media (min-width:960px){
   /* the offer's words sit together, centred against the stub: a spacer track above and below */
   .preview .body{grid-template-rows:1fr auto auto auto auto 1fr auto}
   .preview .tag{grid-row:2}.preview h3{grid-row:3}.preview .promise{grid-row:4}
@@ -3567,6 +3558,11 @@ html[dir="rtl"] .prev-paid .ptl-zero{font-family:var(--font-ar-display);font-wei
     margin:0;margin-inline-start:calc(var(--col-gap) / -2);padding:0;padding-inline-start:var(--s-5);border-top:0;border-inline-start:1px dashed var(--hairline-2)}
   .preview .prev-stub .prev-paid,.preview .prev-stub .prev-actions{grid-column:auto;grid-row:auto;margin:0;padding:0;border:0;align-self:auto}
   .preview .prev-stub .prev-actions{justify-content:flex-end}
+  /* the stub is a third of the card from 960 (it was from 1100 before the 600/960 scale, 2026-11-29): where it is narrower
+     than its button's words (« Demander mon Aperçu gratuit → » is 296px; the stub 239px at 1024) the button takes two lines
+     rather than run past its own edge; a fit read on the stub's own width, not a breakpoint */
+  .preview .prev-stub{container-type:inline-size}
+  @container (max-width:300px){.preview .prev-stub .prev-actions .btn{white-space:normal;text-align:center;justify-content:center;text-wrap:balance;padding-inline:var(--s-4)}}
   .preview .ptl-w{order:0;grid-row:7}
   /* two holes punched in the perforation. --nx is the dashed line's distance from the card's inline-start edge;
      --bw stands for the card's width where the formula is read. The mask image is 120px larger than the card on
@@ -3601,13 +3597,13 @@ html[dir="rtl"] .prev-paid .ptl-zero{font-family:var(--font-ar-display);font-wei
 
 /* ---- G2 · the footer as a colophon: two even rows of links, the coordinates under the motto ---- */
 .foot-coord{display:none}
-@media (min-width:961px){
+@media (min-width:960px){
   .footer nav{grid-template-columns:repeat(2,max-content);display:grid;justify-content:end;column-gap:var(--s-5);row-gap:0}
   .footer .meta>.foot-coord{display:flex;grid-column:1/span 4;grid-row:3;margin:0;max-width:none}
   .footer:has(.foot-coord)::after{grid-row:4}
   .footer:has(.foot-coord) .meta>span:first-child,.footer:has(.foot-coord) .meta-legal,.footer:has(.foot-coord) .meta-end{grid-row:5}
 }
-@media (min-width:1200px){
+@media (min-width:960px){
   .footer nav{grid-template-columns:repeat(5,max-content)}
 }
 
@@ -3704,14 +3700,14 @@ html[dir="rtl"] .prev-paid .ptl-zero{font-family:var(--font-ar-display);font-wei
 .mobile-menu nav a[data-i18n="tarifs.navLink"]{font-family:var(--font-mono);font-weight:400;font-size:var(--t-small);letter-spacing:.04em;min-height:40px;color:var(--muted)}
 html[dir="rtl"] .mobile-menu nav a[data-i18n="tarifs.navLink"]{font-family:var(--font-ar-body);letter-spacing:0}
 html.menu-open{overscroll-behavior:none}   /* (set with the menu, app.js: a :has() on the root restyled the page at every 'open' class) */
-@media (max-height:560px) and (min-width:480px){
+@media (max-height:560px) and (min-width:600px){
   .mobile-menu{gap:var(--s-2)}
   .mobile-menu nav a{font-size:clamp(1.25rem,6.4svh,1.5rem);min-height:44px}
   .mobile-menu nav a[data-i18n="tarifs.navLink"]{min-height:40px}
 }
 
-/* ---- the language: one button on a phone, the current language, opening the other two ---- */
-@media (max-width:720px){
+/* ---- the language: one button wherever the links are folded (under 1280: phone, tablet and the narrow desktop, one header shape), the current language, opening the other two ---- */
+@media (max-width:1279px){
   html.js .navbar .lang{position:relative;overflow:visible}
   html.js .navbar .lang>a[aria-current]{gap:6px;background:none}
   html.js .navbar .lang>a[aria-current]::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px);transition:transform var(--t-hover)}
@@ -3723,14 +3719,14 @@ html.menu-open{overscroll-behavior:none}   /* (set with the menu, app.js: a :has
   html.js .navbar .lang.open>a:not([aria-current])~a:not([aria-current]){--n:2}
 }
 /* the two other languages drop 6px into place (250) as the list opens */
-@media (max-width:720px) and (prefers-reduced-motion:no-preference){
+@media (max-width:599px) and (prefers-reduced-motion:no-preference){
   html.js .navbar .lang.open>a:not([aria-current]){transition:opacity var(--m-hover) var(--m-ease-enter),transform var(--m-hover) var(--m-ease-enter)}
   @starting-style{html.js .navbar .lang.open>a:not([aria-current]){opacity:0;transform:translateY(-6px)}}
 }
 
 /* ---- the bottom bar: 61px, and the estimate while the estimator is on screen ---- */
 .m-contact .m-price,.m-contact .m-estgo{display:none}
-@media (max-width:720px){
+@media (max-width:599px){
   .m-contact{gap:var(--s-2);padding-block:var(--s-2) calc(var(--s-2) + env(safe-area-inset-bottom))}
   .m-contact .btn{min-height:44px;padding:var(--s-1) var(--s-3)}
   html{scroll-padding-bottom:calc(61px + 9px + env(safe-area-inset-bottom))}
@@ -3749,21 +3745,19 @@ html.menu-open{overscroll-behavior:none}   /* (set with the menu, app.js: a :has
   html[dir="rtl"] .mp-n{font-family:var(--font-ar-display)}
   .mp-w{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.04em;line-height:1.2;color:var(--muted);white-space:nowrap}
   html[dir="rtl"] .mp-w{font-family:var(--font-ar-body);letter-spacing:0}
-  /* the toast rides above the bar while that is on (61px here) */
-  html.mbar-on .lang-offer{--mbar-h:61px}
 }
 
 /* ---- the estimator on a phone: its figure is in the bar, so the panel is not stuck under the navbar (it was 51% of the screen with it) ---- */
-@media (max-width:720px){
+@media (max-width:599px){
   .est-out,#pricing:has(>.t-jump) .est-out{position:relative;max-height:none;inset:auto}   /* was static: the seal needs a containing block, the offsets of the sticky rules above must not move it */
   .est-out .btn{min-height:52px;padding-block:var(--s-3)}
 }
-@media (min-width:721px) and (max-width:960px){
+@media (min-width:600px) and (max-width:959px){
   .est-out .eo-fine{display:none}
 }
 
 /* ---- the proof and Gravure I on a phone ---- */
-@media (max-width:720px){
+@media (max-width:599px){
   main.wrap>section.proof{padding-block:var(--s-3)}
 }
 
@@ -3784,11 +3778,11 @@ html.menu-open{overscroll-behavior:none}   /* (set with the menu, app.js: a :has
   .ptl{gap:var(--s-3)}
 }
 html[dir="rtl"] .ptl-more{font-family:var(--font-ar-body);letter-spacing:0;text-transform:none;font-size:var(--t-small)}
-@media (max-width:1099px){
+@media (max-width:959px){
   .preview .ptl-w{order:2;margin-top:var(--s-5)}
   .preview .prev-stub{order:3;margin-top:var(--s-4)}
 }
-@media (min-width:721px) and (max-width:1099px){
+@media (min-width:600px) and (max-width:959px){
   /* the offer and its path on the left, the amount and the action on the right of one card */
   .preview .body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:var(--s-7);align-items:start;align-content:start}
   .preview .body>*,.preview .prev-head>*{grid-column:1}
@@ -3797,7 +3791,7 @@ html[dir="rtl"] .ptl-more{font-family:var(--font-ar-body);letter-spacing:0;text-
   .preview .prev-stub .prev-actions .btn{justify-content:center}
   .preview .prev-out{max-width:none}
 }
-@media (max-width:720px){
+@media (max-width:599px){
   .preview{margin-bottom:var(--s-5)}
   .preview .prev-out{display:none}
   .preview .prev-terms{margin-top:var(--s-3);line-height:1.5}
@@ -3813,20 +3807,17 @@ html[dir="rtl"] .ptl-more{font-family:var(--font-ar-body);letter-spacing:0;text-
   .proj .body>p:not(.gain){display:none}   /* the visitor's line is the one that sells; the sheet has the rest */
   .proj .gain-k{display:none}
 }
-@media (max-width:720px){
-  #work .work-grid{display:flex;gap:var(--s-3);margin-inline:calc(-1 * var(--gutter));padding:var(--s-4) var(--gutter) var(--s-2);
-    overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  #work .work-grid::-webkit-scrollbar{display:none}
-  #work .work-grid>.proj{flex:0 0 min(82%,340px);min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
-  html #work .work-grid>.proj.reveal{opacity:1;transform:none;animation:none}
+/* 2026-11-28 mobile pass (owner's decision 4): a set of six or fewer stacks on
+   a phone; only long collections ride a rail. The work cases stack, one
+   column, in their order (they were a sideways rail with dots) */
+@media (max-width:599px){
+  #work .work-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6)}
+  #work .work-grid>.proj{grid-column:auto;min-width:0}
   .proj .body .gain{margin-bottom:var(--s-2)}
-  .rail-dots{display:flex;justify-content:center;gap:var(--s-2);margin-top:var(--s-1)}
-  .rail-dots i{display:block;width:20px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--muted) 38%,transparent);transition:background-color var(--t-hover)}
-  .rail-dots i.on{background:var(--crimson)}
   .work-foot{margin-top:var(--s-4)}
   .scene-lead{display:none}
 }
-@media (min-width:721px) and (max-width:959px){
+@media (min-width:600px) and (max-width:959px){
   .work-grid{row-gap:var(--s-6)}
   .proj--lead,.proj:last-child{grid-column:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start}
   .proj--lead .body,.proj:last-child .body{align-self:stretch}
@@ -3844,7 +3835,7 @@ html[dir="rtl"] .ptl-more{font-family:var(--font-ar-body);letter-spacing:0;text-
 html[dir="rtl"] #services .cap h4::before{text-align:right}
 #services .cap h4{font-family:var(--font-display);font-weight:600}
 html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
-@media (max-width:960px){
+@media (max-width:959px){
   #services .svc-grid>.svc-row,#services .cap{position:relative;padding:var(--s-3) 0;row-gap:0}
   #services .svc-grid>.svc-row>div{row-gap:var(--s-1)}
   #services .svc-grid>.svc-row::before{display:none}
@@ -3875,7 +3866,7 @@ html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
 @media (prefers-reduced-motion:reduce){#services .svc-tog::before,#services .svc-tog::after{transition:none}}
 /* what a fold opens rises into place (the FAQ's rule, above): a service's
    text, the path's other steps */
-@media (max-width:960px) and (prefers-reduced-motion:no-preference){
+@media (max-width:959px) and (prefers-reduced-motion:no-preference){
   #services.svc-fold .open :is(.brief,.fam){animation:m-rise var(--m-enter) var(--m-ease-enter) both}
   #services.svc-fold .open .fam{animation-delay:calc(2 * var(--m-step))}
 }
@@ -3890,7 +3881,7 @@ html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
 
 /* ---- the prices: one card at a time on a phone (Studio first), three abreast on a tablet ---- */
 .tier-tabs,.tier-from{display:none}
-@media (max-width:960px){
+@media (max-width:959px){
   /* the floor, said once above the tabs (Studio opens; Essentiel's price is behind a tab) */
   .tier-from{display:block;margin:0 0 var(--s-2);font-size:var(--t-small);color:var(--muted)}
   .tier-from b{color:var(--ice);font-weight:600;white-space:nowrap}
@@ -3905,7 +3896,7 @@ html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
   .tiers.tt>.tier:not(.on){display:none}
   .tiers.tt{margin-bottom:var(--s-3)}
 }
-@media (max-width:720px){
+@media (max-width:599px){
   .pr-cur{display:flex;align-items:center;gap:var(--s-3);margin-bottom:var(--s-3)}
   .pr-cur legend{float:inline-start;padding:0;margin:0;margin-inline-end:var(--s-3);line-height:44px;letter-spacing:.04em}
   html[dir="rtl"] .pr-cur legend{letter-spacing:0}
@@ -3924,8 +3915,16 @@ html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
   main:has(>#work) .capabilities>summary{min-height:56px;padding-block:var(--s-3)}
   .t-range b{white-space:normal}   /* "450 000 – 1 200 000" wraps after the dash at 280 rather than leaving the card */
 }
-@media (min-width:721px) and (max-width:960px){
-  /* the tab's card across the page: the name, the range and the weeks on the left, the list and the action on the right */
+@media (min-width:600px) and (max-width:959px){
+  /* the tiers on a tablet (2026-11-28 mobile pass): the three stack in their order, each card across the page: the name, the range and the weeks on the left, the list and the action on the right */
+  .tiers{grid-template-columns:minmax(0,1fr)}
+  .tiers>article.tier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none;grid-row:auto;column-gap:var(--s-7);align-content:start;padding:var(--s-5)}
+  .tiers>article.tier>*{grid-column:1}
+  .tiers>article.tier>.t-foot{grid-column:2;grid-row:1/span 7}
+  .tiers>.tier .t-foot .actions-row{padding-top:var(--s-4)}
+  .tiers>.tier .t-time{border-bottom:0;margin-bottom:var(--s-3);padding-bottom:0}
+  html.js .tiers>.tier .t-weeks{border-bottom:0;margin-bottom:0}
+  .tiers>.tier .t-list{grid-template-columns:minmax(0,1fr);columns:auto}
   .tiers.tt .tier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s-7);align-content:start;padding:var(--s-5)}
   .tiers.tt .tier>*{grid-column:1}
   .tiers.tt .tier>.t-foot{grid-column:2;grid-row:1/span 7}
@@ -3937,7 +3936,7 @@ html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
 }
 
 /* ---- the founder ---- */
-@media (max-width:720px){  main.wrap>#founder.band{padding-top:var(--s-6)}
+@media (max-width:599px){  main.wrap>#founder.band{padding-top:var(--s-6)}
   #founder .founder-card{padding-top:var(--s-4)}
   .fd-top{gap:var(--s-3);margin-bottom:var(--s-3)}
   .fd-aside .fd-plate{display:none}   /* the dune strip above is the section's engraving; this one's 85 KB is not fetched */
@@ -3955,7 +3954,7 @@ html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
 }
 
 /* ---- the questions ---- */
-@media (max-width:720px){
+@media (max-width:599px){
   #faq>.sec-lead{display:none}
   #faq h2.sec{margin-bottom:var(--s-4)}
   .faq-item summary{font-size:var(--t-body);line-height:1.35}
@@ -3964,7 +3963,7 @@ html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
 }
 
 /* ---- the contact: the form first, WhatsApp first ---- */
-@media (max-width:720px){
+@media (max-width:599px){
   .contact-grid{display:flex;flex-direction:column;gap:var(--s-4)}
   .contact-side{display:contents}
   .contact .sub{order:-2;margin:0}
@@ -3982,14 +3981,14 @@ html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
 }
 
 /* ---- the foot ---- */
-@media (max-width:720px){
+@media (max-width:599px){
   .footer-top{margin-bottom:var(--s-3);gap:var(--s-3)}
   .footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s-4)}
   .footer nav a{min-height:44px}
 }
 
 /* ---- tablet: two columns where the text has the room ---- */
-@media (min-width:721px) and (max-width:1099px){
+@media (min-width:600px) and (max-width:959px){
   .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-6);align-items:start;border-bottom:0}
   .faq-col{display:block;min-width:0}
   .faq-col:first-child .faq-item:first-child,.faq-col:last-child .faq-item:first-child{border-top:1px solid var(--hairline)}
@@ -3998,15 +3997,17 @@ html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
   .faq-item summary{font-size:var(--t-body)}
   .faq-ask{margin-top:var(--s-5)}
 }
-@media (min-width:721px) and (max-width:960px){
+@media (min-width:600px) and (max-width:959px){
   /* the ten in two columns of rows (each opens in its own column) */
-  #services .svc-grid,#services .cap-grid{display:block;column-count:2;column-gap:var(--s-6)}
+  /* 2026-11-28 mobile pass: a two-column grid, read row by row, not CSS columns (which balanced by text height and
+     moved a service from one column to the other as the width changed: 900, 820, 768 each had their own split) */
+  #services .svc-grid,#services .cap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-6);align-items:start}
   #services .svc-grid>.svc-row,#services .cap{break-inside:avoid;grid-column:auto!important}
   #services .svc-grid>.svc-row:first-child,#services .cap-grid>.cap:first-child{border-top:1px solid var(--hairline)}
   #services .capabilities.svc-flat .cap:first-child{border-top:1px solid var(--hairline)}
   #services .capabilities.svc-flat{border-bottom:0}
 }
-@media (min-width:721px) and (max-width:1099px){
+@media (min-width:600px) and (max-width:959px){
   /* the founder: his name, facts and bio on the left, the engraving on the right, then the freelance line and the recent pieces side by side */
   .founder-card{grid-template-columns:repeat(12,minmax(0,1fr))}
   .founder-card>*{grid-column:1/-1}
@@ -4071,7 +4072,7 @@ html[dir="rtl"] .nsp-kick,html[dir="rtl"] .nsp-go{font-family:var(--font-ar-body
 html[dir="rtl"] .nsp-line{line-height:1.8}
 html[dir="rtl"] main.wrap>.nsp{box-shadow:-8px 8px 0 var(--nsp-shadow)}
 /* side by side from 1000px: at 700-999 the scene's half was too narrow and cut Kūro and the cup at its edge; stacked there, the whole drawing shows */
-@media (min-width:1000px){
+@media (min-width:960px){
   main.wrap>.nsp{grid-template-columns:minmax(0,11fr) minmax(0,10fr);align-items:stretch;margin:var(--s-6) 0}
   .nsp-scene{border-bottom:0;border-inline-end:4px solid var(--nsp-paper);order:0}
   .nsp-img{height:100%;aspect-ratio:1000/671}   /* the file's own ratio, so the row has its height before the lazy picture arrives (aspect-ratio:auto dropped the width/height ratio: the band grew 95 px under a reader at 1440) */
@@ -4080,7 +4081,7 @@ html[dir="rtl"] main.wrap>.nsp{box-shadow:-8px 8px 0 var(--nsp-shadow)}
   .nsp-img{min-height:300px}
   .nsp-img{object-position:50% 0}   /* the cover cut takes from the bottom (the table's edge), never from his topknot (2026-11-19) */
 }
-@media (max-width:699px){   /* a phone: the table and the cat, not the shelves, in the fewest pixels the sentence allows */
+@media (max-width:599px){   /* a phone: the table and the cat, not the shelves, in the fewest pixels the sentence allows */
   main.wrap>.nsp{margin:var(--s-5) 0}
   .nsp-img{aspect-ratio:1000/560;object-position:50% 30%}   /* y 33-593 of the file: his head to the cat (1000/400 cut his forehead) */
   .nsp-copy{padding:var(--s-4) var(--s-4) var(--s-4);gap:var(--s-2)}
@@ -4102,15 +4103,15 @@ html[dir="rtl"] main.wrap>.nsp{box-shadow:-8px 8px 0 var(--nsp-shadow)}
 html[dir="rtl"] .fds-art{box-shadow:-6px 6px 0 var(--nsp-red)}
 .fds-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .fd-scene .fdp-cap{margin-top:var(--s-4)}
-@media (min-width:1100px){
+@media (min-width:960px){
   .founder-card>.fd-aside{align-self:stretch;display:flex;flex-direction:column}
   .fd-aside .fd-plate.fd-scene{flex:1;display:flex;flex-direction:column;min-height:0;margin:0}
   .fd-aside .fds-art{flex:1 1 auto;aspect-ratio:auto;min-height:420px}   /* as tall as the column, never shorter than the 4:5 at 336 */
 }
-@media (min-width:721px) and (max-width:1099px){
+@media (min-width:600px) and (max-width:959px){
   .fd-aside .fd-plate.fd-scene{display:block;height:auto;align-self:start;margin:0}
 }
-@media (max-width:720px){
+@media (max-width:599px){
   .fd-aside .fd-plate.fd-scene{display:block;width:100%;max-width:560px;margin:var(--s-4) 0 var(--s-2)}   /* back on the phone: 30 KB, the section's one picture of him */
   .fds-art{aspect-ratio:1/1;box-shadow:4px 4px 0 var(--nsp-red)}
   html[dir="rtl"] .fds-art{box-shadow:-4px 4px 0 var(--nsp-red)}
@@ -4167,7 +4168,7 @@ html.m-swap *,html.m-swap *::before,html.m-swap *::after{transition:none!importa
    (alt="", each repeats its row's title); lazy and display:none below 1100,
    so a phone or tablet fetches none of the five. ---- */
 .svc-spot{display:none}
-@media (min-width:1100px){
+@media (min-width:960px){
   #services .svc-grid>.svc-row h3{grid-row:1}
   #services .svc-grid>.svc-row .svc-spot{display:block;grid-column:1/span 4;grid-row:2/span 2;align-self:start;width:168px;height:126px;object-fit:cover;
     margin:12px 0;border:1px solid var(--hairline-2);box-shadow:4px 4px 0 rgba(0,0,0,.35)}
@@ -4187,7 +4188,7 @@ html.m-swap *,html.m-swap *::before,html.m-swap *::after{transition:none!importa
    the two ways in, 1100 and wider. A framed 4:3 night panel, sticky in the
    last row of the left column, which grows as open answers lengthen the list. ---- */
 .faq-win{display:none}
-@media (min-width:1100px){
+@media (min-width:960px){
   #faq{grid-template-rows:auto auto auto auto 1fr}
   #faq>.faq-list{grid-row:2/span 4;align-self:start}
   /* a 4:3 window (the cat from his ears to the papers under his paws) at 260px, so the left column ends level
@@ -4203,7 +4204,7 @@ html.m-swap *,html.m-swap *::before,html.m-swap *::after{transition:none!importa
    picture is blank and carries the page's word (contact.sign) at the board's measured box (x 36.5-64.3%,
    y 15.3-38.6% of the 16:9 cut). 1100 and wider. ---- */
 .ct-door{display:none}
-@media (min-width:1100px){
+@media (min-width:960px){
   .ct-door{display:block;position:relative;container-type:inline-size;width:100%;max-width:520px;margin:var(--s-7) 0 0;aspect-ratio:16/9;overflow:hidden;
     border:2px solid var(--ice);box-shadow:6px 6px 0 var(--nsp-red);background:var(--nsp-panel)}
   html[dir="rtl"] .ct-door{box-shadow:-6px 6px 0 var(--nsp-red)}
@@ -4221,7 +4222,7 @@ html.m-swap *,html.m-swap *::before,html.m-swap *::after{transition:none!importa
    the phone's card rail (its cards are forced visible), never on a card the
    address names (:target), and nothing with reduced motion. ---- */
 @media (prefers-reduced-motion:no-preference){
-  @media (min-width:721px){
+  @media (min-width:600px){
     .js-ready .reveal:not(.in):not(:target) .thumb .shot{clip-path:inset(0 0 100% 0)}
     .js-ready .reveal.in .thumb .shot{animation:m-unroll var(--m-beat) var(--m-ease-move) calc(var(--rd,0ms) + var(--m-step)) backwards}
     /* 2026-11-27: the paused hold under .sk went: held fully clipped, a lazy capture was never fetched (white frames at 1440, live on production); app.js now asks for a capture once its box is on screen, and the frame's skeleton covers the wait */
@@ -4318,7 +4319,7 @@ html[dir="rtl"] .proj .thumb:is(*,:has(.shot)){background-position:calc(100% - 1
 .proj .thumb:not(.sk)::after{border-radius:0 0 var(--r-md) var(--r-md)}
 
 /* ---- the services from 1100: the drawing beside the title, not under it (home-05: 271px rows) ---- */
-@media (min-width:1100px){
+@media (min-width:960px){
   #services .svc-grid>.svc-row{padding-block:var(--s-4)}
   #services .svc-grid>.svc-row .svc-spot{grid-column:1/span 2;grid-row:1/span 3;margin:0}
   #services .svc-grid>.svc-row h3{grid-column:3/span 3;grid-row:1/span 2}
@@ -4330,7 +4331,7 @@ html[dir="rtl"] .proj .thumb:is(*,:has(.shot)){background-position:calc(100% - 1
 /* ---- the phone's open plan: its first three inclusions under the range,
    the rest behind "Ce qui est inclus +" (home-17). Where ::details-content
    is not known the whole list stays folded, as before. ---- */
-@media (max-width:720px){
+@media (max-width:599px){
   @supports selector(::details-content){
     .tiers.tt .t-incl:not([open])::details-content{content-visibility:visible;display:block;block-size:auto}
     .tiers.tt .t-incl:not([open]) .t-list>li:nth-child(n+4){display:none}
@@ -4340,7 +4341,7 @@ html[dir="rtl"] .proj .thumb:is(*,:has(.shot)){background-position:calc(100% - 1
 
 /* ---- the contact from 1100: the open door beside the opening line, so the
    details end level with the form (home-13); the dunes half as tall ---- */
-@media (min-width:1100px){
+@media (min-width:960px){
   /* a flex row, not a grid: the lede and the door side by side, the channels under both (280: at 200 the door read
      as a stamp, H-17); as a grid, the section bands' gutter check read its wrapped row as a second column */
   .contact-side{display:flex;flex-wrap:wrap;column-gap:var(--s-5);align-items:flex-start}
@@ -4357,37 +4358,24 @@ html[dir="rtl"] .proj .thumb:is(*,:has(.shot)){background-position:calc(100% - 1
 @media (hover:hover){.footer .foot-reach a:hover{color:var(--teal-text)}}
 .footer .foot-reach .foot-k{color:var(--muted)}
 .footer .foot-reach>span{display:inline-flex;align-items:center;min-height:44px}
-@media (max-width:960px){
+@media (max-width:959px){
   .footer-top{flex-direction:column;align-items:stretch}
   .footer .foot-reach{border-top:1px solid var(--hairline);padding-top:var(--s-3)}
 }
-@media (min-width:961px){
+@media (min-width:960px){
   .footer nav{grid-column:5/span 5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;column-gap:var(--s-5);row-gap:0}
   .footer .foot-reach{grid-column:10/-1;grid-row:1/span 2;align-content:start}
   .footer .foot-reach>*{min-height:36px}
 }
-@media (min-width:1200px){
+@media (min-width:960px){
   .footer nav{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-
-/* ---- the language offer on a phone: docked under the navbar, out of the
-   thumb's zone and clear of the bottom bar (craft-13, walk-phone-06) ---- */
-@media (max-width:720px){
-  .lang-offer,html.mbar-on .lang-offer{bottom:auto;top:calc(var(--nav-h) + env(safe-area-inset-top));transform:none}
-  /* a full-width band joined to the navbar's foot, opaque, so what it covers for its seven seconds reads as under a
-     notice, not under a stray pill (H-28) */
-  .lang-offer{inset-inline:0;justify-content:space-between;padding-inline:var(--gutter) max(4px,env(safe-area-inset-right));border-radius:0;border-width:0 0 1px;border-color:var(--hairline-2)}
-  @media (prefers-reduced-motion:no-preference){
-    @starting-style{.lang-offer{opacity:0;transform:translateY(-8px)}}
-    .lang-offer[hidden]{transform:translateY(-8px)}
-  }
 }
 
 /* ---- the Arabic headline on two lines from 1100 (home-26): at the Latin
    size it took three, a word alone on the last, and the band ran 100px
    taller than the French one. The column is the same; the size is the
    longer line's (from 1100, where the Latin size starts). ---- */
-@media (min-width:1100px){
+@media (min-width:960px){
   html[dir="rtl"] .offer-h{font-size:clamp(2.5rem,4.4vw,4.25rem)}
 }
 
@@ -4516,9 +4504,10 @@ html[dir="rtl"] .portals-grid{padding:0 0 var(--s-2) var(--s-2)}
 }
 html[dir="rtl"] :is(.portal-lab,.portal-city){font-family:var(--font-ar-display);text-transform:none;letter-spacing:0}
 html[dir="rtl"] .portal-city{font-family:var(--font-ar-body)}
-@media (max-width:719px){
-  .portals-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s-3)}
-  .portal{scroll-snap-align:start;min-height:140px}
+@media (max-width:599px){
+  /* the three store gates stack under La Carte (decision 4: a short set stacks; it was a sideways rail) */
+  .portals-grid{grid-template-columns:minmax(0,1fr)}
+  .portal{min-height:0}
   .portal-hq{grid-template-columns:minmax(0,1fr) 120px;gap:var(--s-3)}
   .portal-map{max-height:130px;padding:var(--s-1)}
   .portal-hq>.kseal{display:none}
@@ -4581,7 +4570,7 @@ html[dir="rtl"]{--dx:-1}
 .logo .cursor,.cursor{width:9px;height:20px;background:var(--mr-red);box-shadow:none;border-radius:0}
 
 /* ---------- header (every page on this sheet) ---------- */
-.navbar.scrolled,html:not(.js) .navbar{background:var(--nav-glass)}
+.navbar,.navbar.scrolled,html:not(.js) .navbar{background:var(--void)}   /* 2026-11-28 mobile pass: solid at every width (the glass made it see-through below 1280, REPORT P2) */
 .navbar .nav-inner{border-bottom:2px solid transparent}
 .navbar.scrolled .nav-inner,html:not(.js) .navbar .nav-inner{border-color:var(--edge)}
 .logo .wm-accent{fill:currentColor}
@@ -4596,6 +4585,9 @@ html[dir="rtl"]{--dx:-1}
 .logo .wm-kana{display:none;margin-inline-start:12px;font-family:var(--f-seal);font-weight:900;font-size:var(--t-label);line-height:1;color:var(--crimson-text);white-space:nowrap}
 @media (min-width:1500px){.navbar .logo .wm-kana{display:inline}}   /* the home bar carries seven links: the kana from 1500 (the Studio, with fewer, from 1200) */
 .footer .logo .wm-kana{display:inline;color:#E8806E}
+/* 2026-11-29: at 320 the wordmark and its kana are 287px in a 248px column (page 3px wider than the screen, pre-existing):
+   on a phone the kana may drop under the wordmark */
+@media (max-width:599px){.footer .logo{flex-wrap:wrap;row-gap:var(--s-1)}}
 .footer .logo .wm-l{color:#E8806E}
 .logo .cursor{margin-inline-start:6px;height:.9em;width:.42em;transform:none}
 .navbar .logo{margin-inline-end:var(--s-5)}
@@ -4674,7 +4666,7 @@ main.wrap .sec-lead,main.wrap .svc-lead{color:var(--body-strong)}
 
 /* ---------- the offer: a short ruler under the portals; the kicker a readout (rev. 2: the portals carry the seam and the one tape) ---------- */
 .offer{position:relative}
-@media (min-width:1100px){.offer>.offer-h{grid-column:1/span 7}html[dir="ltr"] .offer-h,.offer-h{font-size:var(--h1-fs-wide)}.offer>.offer-body{grid-column:8/-1}}
+@media (min-width:960px){.offer>.offer-h{grid-column:1/span 7}html[dir="ltr"] .offer-h,.offer-h{font-size:var(--h1-fs-wide)}.offer>.offer-body{grid-column:8/-1}}
 .offer::before{content:"";position:absolute;z-index:0;top:0;left:0;right:0;width:auto;height:8px;pointer-events:none;
   background:
     linear-gradient(var(--edge),var(--edge)) 0 100%/100% 2px no-repeat,
@@ -4767,7 +4759,7 @@ html[dir="rtl"] .proj .gain-k{letter-spacing:0;text-transform:none;transform:rot
 .proj .actions{border-top:2px solid var(--edge)}
 /* the other works: ruled rows, each led by a red "+" */
 /* the rule and the padding only where the row is a box (under 720px; above it .work-demo is display:contents and a border on it is drawn nowhere, but vbugs measured its text against it, 2026-11-27) */
-@media (max-width:719px){.work-foot .work-demo{border-top:1px solid var(--hairline-2);padding-block:var(--s-3)}}
+@media (max-width:599px){.work-foot .work-demo{border-top:1px solid var(--hairline-2);padding-block:var(--s-3)}}
 .work-foot .work-demo>span:first-child::before{content:"+ ";content:"+ " / "";font-family:var(--font-mono);font-weight:700;color:var(--crimson-text)}
 .work-foot .work-links a{color:var(--ice);text-decoration-color:var(--crimson);text-decoration-thickness:2px;text-underline-offset:4px}
 .work-foot .scene-link{display:inline-flex;align-items:center;min-height:52px;padding:var(--s-3) var(--card-pad);margin-top:var(--s-4);
@@ -4798,7 +4790,7 @@ html[dir="rtl"] .nsp-h{text-transform:none;line-height:1.25}
 html[dir="rtl"] .nsp-go{text-transform:none;letter-spacing:0;font-weight:700;font-size:var(--t-ui)}
 .nsp-sub{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;color:var(--mr-paper-2)}
 html[dir="rtl"] .nsp-sub{letter-spacing:0;text-transform:none;font-family:var(--font-ar-body)}
-@media (min-width:1000px){
+@media (min-width:960px){
   .nsp-scene{margin:-16px 0 0;margin-inline-start:-3px;border:3px solid var(--mr-paper)!important;transform:rotate(-1deg);transform-origin:50% 100%;
     box-shadow:calc(6px * var(--dx)) 6px 0 var(--mr-red);background:var(--mr-ink);z-index:1}
 }
@@ -4914,7 +4906,7 @@ html[dir="rtl"] .tier .t-incl summary{letter-spacing:0;text-transform:none}
 /* 2026-11-27: one column the card's width, and the CTA wraps inside it. The caps CTA ("DEMANDER MON APERÇU GRATUIT →", nowrap) set the grid's auto column at 359px in a 293px card at 1280, and the list, the range and the button ran past the card's edge (vbugs ESCAPES) */
 .tiers>.tier{grid-template-columns:minmax(0,1fr)}
 .tier .actions-row .btn{white-space:normal;text-align:center;max-width:100%}
-@media (min-width:1100px){.tier .actions-row .btn{font-family:var(--f-cond)}}   /* three cards across: the condensed face keeps the CTA on one line at the shared button size (one geometry, design-check); below 1100 it may wrap rather than leave its card */
+@media (min-width:960px){.tier .actions-row .btn{font-family:var(--f-cond)}}   /* three cards across: the condensed face keeps the CTA on one line at the shared button size (one geometry, design-check); below 1100 it may wrap rather than leave its card */
 .tier-pop{border-top:8px solid var(--mr-red)!important;box-shadow:calc(10px * var(--dx)) 10px 0 var(--crimson)!important}
 .tier-pop .t-pop{display:inline-flex;align-items:center;gap:8px;position:absolute;top:-18px;inset-inline-start:var(--s-5);inset-inline-end:auto;
   padding:var(--s-1) var(--s-3);background:var(--mr-red);color:var(--mr-paper);border:2px solid var(--mr-paper);border-radius:0;box-shadow:calc(3px * var(--dx)) 3px 0 var(--mr-ink);
@@ -4996,7 +4988,7 @@ html[dir="rtl"] .fd-id h3{font-weight:700;text-transform:none}
 .fd-facts dt::after{content:"";display:inline-block;width:24px;margin-inline-start:8px;border-bottom:2px dotted var(--trace);vertical-align:middle}
 html[dir="rtl"] .fd-facts dt{letter-spacing:0;text-transform:none}
 .fds-art,html[dir="rtl"] .fds-art{border:3px solid var(--edge);box-shadow:calc(10px * var(--dx)) 10px 0 var(--mr-red);border-radius:0}
-@media (min-width:1100px){#founder .fd-aside .fds-art{margin-top:calc(-24px - 36px - var(--card-pad-lg))}}
+@media (min-width:960px){#founder .fd-aside .fds-art{margin-top:calc(-24px - 36px - var(--card-pad-lg))}}
 .team-h,.fd-recent h4,.cv-col h4{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--muted)}
 html[dir="rtl"] :is(.team-h,.fd-recent h4,.cv-col h4){letter-spacing:0;text-transform:none}
 .fd-links a{border-radius:0!important;border:2px solid var(--edge)!important}
@@ -5055,7 +5047,7 @@ html[dir="rtl"] .channels dt{letter-spacing:0;text-transform:none}
 /* the menu's watermark returning once: the kana, vertical, at the inline end (kept out of the accessibility tree by its empty alt) */
 .footer .meta::after{content:"ヌミディア・ラボ";content:"ヌミディア・ラボ" / "";position:absolute;z-index:-1;top:calc(38px + var(--s-5));inset-inline-end:max(var(--gutter),calc(50vw - var(--max) / 2));writing-mode:vertical-rl;
   font-family:var(--f-seal);font-weight:900;font-size:var(--fs-h2);line-height:1;color:var(--mr-paper);opacity:.05;pointer-events:none;user-select:none}
-@media (max-width:1099px){.footer .meta::after{display:none}}
+@media (max-width:959px){.footer .meta::after{display:none}}
 .footer .logo{color:var(--mr-paper)}
 .footer nav a{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;color:var(--mr-paper);min-height:44px;display:inline-flex;align-items:center}
 @media (hover:hover){.footer nav a:hover{color:var(--mr-red-text)}}
@@ -5063,7 +5055,7 @@ html[dir="rtl"] .footer nav a{letter-spacing:0;text-transform:none}
 .footer .foot-reach,.footer .foot-reach a,.footer .foot-reach span{color:var(--mr-paper-2)}
 .footer .foot-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;color:#CFBFAB}
 /* the meta row's paper rule only where the row is a box (to 960px; above it .footer .meta is display:contents, its border drawn nowhere, 2026-11-27) */
-@media (max-width:960px){.footer .meta{border-top:2px solid var(--mr-paper)!important}}
+@media (max-width:959px){.footer .meta{border-top:2px solid var(--mr-paper)!important}}
 .footer .meta{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.06em;color:#CFBFAB}
 .footer .meta a{color:#CFBFAB}
 .footer .foot-coord i{display:none}
@@ -5083,7 +5075,7 @@ html[dir="rtl"] .footer nav a{letter-spacing:0;text-transform:none}
 
 /* ---------- the phone's contact bar and the menu's action row: solid, a 2px edge (no glass) ---------- */
 .m-contact,.mobile-menu .menu-acts{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-@media (max-width:720px){.m-contact{background:var(--void);border-top:2px solid var(--edge)}}
+@media (max-width:599px){.m-contact{background:var(--void);border-top:2px solid var(--edge)}}
 /* the visitor's line: its tape sits over the well's top edge */
 .proj .gain-k{z-index:6}
 .proj .body a.gain>span:first-child,.proj .body p.gain{border-inline-start:0;padding-inline-start:0}
@@ -5091,7 +5083,7 @@ html[dir="rtl"] .footer nav a{letter-spacing:0;text-transform:none}
 /* the founder's links: square chips with room inside */
 .fd-links a{padding:0 var(--s-3)!important;text-decoration:none}
 /* phone width: a 24px bar, the host truncated with an ellipsis */
-@media (max-width:719px){.proj .thumb,.proj .thumb:has(.shot),html[dir="rtl"] .proj .thumb:is(*,:has(.shot)){--bar:24px}}
+@media (max-width:599px){.proj .thumb,.proj .thumb:has(.shot),html[dir="rtl"] .proj .thumb:is(*,:has(.shot)){--bar:24px}}
 /* the build bar fills once as the offer arrives (five cells, five working days), then stays; with reduced motion it is filled at once */
 @media (prefers-reduced-motion:no-preference){
   .js-ready #apercu.reveal:not(.in) .ptl-build .ptl-m i{background:transparent}
@@ -5102,14 +5094,14 @@ html[dir="rtl"] .footer nav a{letter-spacing:0;text-transform:none}
   #apercu .ptl-build .ptl-m i:nth-child(5){transition-delay:calc(var(--m-reveal) + 4 * var(--m-step))}
 }
 /* a slab's label stays on one line from 1200px (one button geometry: 52px tall); the caps run at .02em so the longest label fits a tier */
-@media (min-width:1200px){.btn{white-space:nowrap;letter-spacing:.02em}}
+@media (min-width:960px){.btn{white-space:nowrap;letter-spacing:.02em}}
 /* a checked option is ink on parchment: its small print ("inclus") too */
 .estimator :is(.echip,.eopt):has(input:checked) :is(small,b,strong,em){color:var(--mr-ink)}
 /* one button geometry on a phone too: 52px at least everywhere in the page */
 main.wrap .btn.btn.btn{min-height:52px}
-@media (max-width:719px){main.wrap .btn{letter-spacing:0}}
+@media (max-width:599px){main.wrap .btn{letter-spacing:0}}
 /* ---------- the phone (to 719px): the same grammar, tighter, so the page keeps the height the gravure band left (design-check HOME_H) ---------- */
-@media (max-width:719px){
+@media (max-width:599px){
   main.wrap>section.proof{padding-block:var(--s-4)}
   .proof-line{gap:var(--s-1)}
   .proof-line .pc{min-height:0;padding:var(--s-1) var(--s-2);letter-spacing:.06em}
@@ -5131,9 +5123,9 @@ main.wrap .btn.btn.btn{min-height:52px}
   .footer,footer.footer{padding-top:calc(30px + var(--s-4))!important;margin-top:var(--s-6)}
   .footer::before{height:30px}
 }
-@media (max-width:1099px){.fd-id h3{font-size:var(--t-title)}}
+@media (max-width:959px){.fd-id h3{font-size:var(--t-title)}}
 /* tablet and phone: the service rows and the build log stay as compact as the rows they replaced */
-@media (max-width:1099px){
+@media (max-width:959px){
   #services .svc-grid>.svc-row{padding-top:var(--s-3)}
   #services .svc-grid>.svc-row h3{font-size:var(--t-lead)}
   #services .svc-grid>.svc-row h3::before{height:20px;padding:0 6px}
@@ -5145,14 +5137,14 @@ main.wrap .btn.btn.btn{min-height:52px}
   #apercu .ptl-build .ptl-m i{width:4px!important;height:8px!important;border-width:0!important}
   #apercu .ptl-d{padding:var(--s-1) var(--s-2)}
 }
-@media (max-width:719px){
+@media (max-width:599px){
   .work-foot .work-demo{padding-block:0 var(--s-1)}
   .work-foot .scene-link{margin-top:var(--s-2);padding-inline:var(--card-pad);letter-spacing:0}
   .proj .gain-k{margin-bottom:-4px}
   .proj .actions{padding-top:0}
 }
 /* tablet and phone, continued: the portals' seam, the offer's readout, the proof, the FAQ and the footer keep the old rows' height */
-@media (max-width:1099px){
+@media (max-width:959px){
   .portals{padding-block:calc(14px + var(--s-5)) var(--s-5)}
   .portals>.portals-k,html[dir="ltr"] .portals>.portals-k{margin:calc(-1 * var(--s-5) - 4px) 0 var(--s-3)}
   .portal-hq{margin-bottom:var(--s-3)}
@@ -5172,7 +5164,7 @@ main.wrap .btn.btn.btn{min-height:52px}
   #apercu .prev-head>.tag,#apercu .tag{height:32px}
   #founder .founder-card::before{top:8px}
 }
-@media (max-width:719px){
+@media (max-width:599px){
   .pr-cur legend{letter-spacing:.06em}
   #services .svc-grid>.svc-row h3,.cap h4{font-size:var(--t-ui)}
   details.capabilities>summary .chev{width:28px;height:28px}
@@ -5186,7 +5178,7 @@ main.wrap .btn.btn.btn{min-height:52px}
 }
 /* the lockup on the home's type steps; titles under the section heading on a phone */
 .navbar .logo .wm-t{font-size:var(--t-lead)}
-@media (max-width:719px){
+@media (max-width:599px){
   .navbar .logo .wm-t{font-size:var(--t-ui)}
   .proj--lead h3,#apercu h3{font-size:var(--t-title)}
   .btn.btn.btn{padding-inline:var(--card-pad)}
@@ -5196,7 +5188,7 @@ main.wrap .btn.btn.btn{min-height:52px}
 .footer nav a{color:#F3ECE1!important}
 @media (hover:hover){.footer nav a:hover{color:#E8806E!important}}
 /* the phone header's language drop: its trigger is text on the bar, the menu's ink or paper */
-@media (max-width:720px){html.js .navbar .lang>a[aria-current]{color:var(--ice);background:none}}
+@media (max-width:1279px){html.js .navbar .lang>a[aria-current]{color:var(--ice);background:none}}
 /* the Arabic page draws no kanji (the seal face is 17.8 KB the Arabic font budget has no room for: audit.mjs holds it at 232.5 kB): its seals, the footer's watermark and the lockup's kana stay on the French and English pages */
 :root:lang(ar) :is(.kseal,.wm-kana){display:none!important}
 :root:lang(ar) .footer .meta::after{content:none}
@@ -5228,11 +5220,11 @@ html[dir="rtl"] #services .cap h4{font-family:var(--f-cond);font-weight:700;text
 #services :is(.svc-grid>.svc-row h3,.cap h4){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}   /* the chip in its own column: a wrapped title hangs from the title's own start, not under the chip (2026-11-28) */
 #services :is(.svc-grid>.svc-row h3,.cap h4)::before{display:inline-flex;align-items:center;vertical-align:.2em;width:max-content;height:24px;padding:0 8px;margin:0;margin-inline-end:var(--s-2);
   background:var(--ice);color:var(--void);font-family:var(--font-mono);font-weight:700;font-size:var(--t-label);line-height:1;letter-spacing:.08em;text-transform:none;vertical-align:0}
-@media (max-width:1099px){
+@media (max-width:959px){
   #services .cap h4{font-size:var(--t-lead)}
   #services :is(.svc-grid>.svc-row h3,.cap h4)::before{height:20px;padding:0 6px}
 }
-@media (max-width:719px){#services :is(.svc-grid>.svc-row h3,.cap h4){font-size:var(--t-ui)}}
+@media (max-width:599px){#services :is(.svc-grid>.svc-row h3,.cap h4){font-size:var(--t-ui)}}
 /* the founder's dossier: its bar carries a readout (the atelier's
    coordinates) behind the red tick, and the 夜 seal sits at the inline end,
    as on La Carte and the night band */
@@ -5243,13 +5235,13 @@ html[dir="rtl"] #services .cap h4{font-family:var(--f-cond);font-weight:700;text
 #founder .fd-bar::before{content:"";flex:none;width:8px;height:14px;background:var(--mr-red);box-shadow:0 0 0 1px var(--mr-paper)}
 html[dir="rtl"] #founder .fd-bar{letter-spacing:0;text-transform:none;font-family:var(--font-ar-body)}
 #founder .founder-card>.kseal{inset-inline-start:auto;inset-inline-end:var(--s-3)}
-@media (max-width:1099px){#founder .fd-bar{height:32px;inset-inline-start:var(--card-pad)}}
+@media (max-width:959px){#founder .fd-bar{height:32px;inset-inline-start:var(--card-pad)}}
 #founder .fd-bar-s{display:none}
-@media (max-width:719px){#founder .fd-bar-l{display:none}#founder .fd-bar-s{display:inline}}
+@media (max-width:599px){#founder .fd-bar-l{display:none}#founder .fd-bar-s{display:inline}}
 /* the tier actions on a phone: the recommended tier's stays a slab (filled,
    hard drop, the arrow after its words); the two others are text links whose
    arrow follows the text (inline, start-aligned), not parked at the far end */
-@media (max-width:720px){
+@media (max-width:599px){
   .tiers.tt .tier .t-foot .actions-row .btn,.tier:not(.tier-pop) .actions-row .btn{display:block;text-align:start}
   .tiers.tt .tier.tier-pop .t-foot .actions-row .btn,.tier.tier-pop .actions-row .btn{display:block;width:100%;margin-inline-start:0;text-align:center;text-decoration:none;
     background:var(--crimson);color:var(--on-crimson);border-color:var(--edge);box-shadow:calc(6px * var(--dx)) 6px 0 var(--mr-btn-drop)}
@@ -5266,7 +5258,7 @@ html[dir="rtl"] #founder .fd-bar{letter-spacing:0;text-transform:none;font-famil
    what it does in the page's own. */
 :root{--idbar-h:28px}
 /* 2026-11-28 integration: on phones and touch screens the band is 45px so its link is a 44px tap target (vbugs SMALLTAP) */
-@media (max-width:680px),(pointer:coarse){:root{--idbar-h:45px}}
+@media (max-width:599px),(pointer:coarse){:root{--idbar-h:45px}}
 .idbar{position:relative;z-index:101;display:flex;justify-content:center;height:var(--idbar-h);background:var(--void);border-bottom:1px solid var(--hairline)}
 .idbar-a{display:inline-flex;align-items:center;gap:8px;padding-inline:var(--s-4);font:500 var(--fs-micro)/1 var(--font-mono);letter-spacing:.16em;color:var(--muted);text-decoration:none;transition:color var(--t-hover)}
 .idbar-a::before{content:"";width:6px;height:6px;border:1.5px solid currentColor;transform:rotate(45deg)}
@@ -5275,14 +5267,16 @@ html[dir="rtl"] #founder .fd-bar{letter-spacing:0;text-transform:none;font-famil
 /* 2026-11-28 review: the band read faint (small mono, muted, on the same dark ground): the label in the light ink, in a hairline box, so a client finds it */
 .idbar-a{position:relative;color:var(--ice)}
 .idbar-a::after{content:"";position:absolute;inset:4px 0;border:1px solid color-mix(in srgb,var(--ice) 40%,transparent);pointer-events:none}
-@media (max-width:680px),(pointer:coarse){.idbar-a::after{inset:8px 0}}
+@media (max-width:599px),(pointer:coarse){.idbar-a::after{inset:8px 0}}
 @media (hover:hover){.idbar-a:hover::after{border-color:var(--crimson)}}
-.navbar{top:var(--idbar-h)}
-@supports (animation-timeline:scroll()){
-  .navbar{top:0;translate:0 var(--idbar-h);animation:idbar-lift linear both;animation-timeline:scroll(root);animation-range:0 var(--idbar-h)}
-}
-@supports not (animation-timeline:scroll()){.idbar{position:sticky;top:0}}
-@keyframes idbar-lift{to{translate:none}}
+/* 2026-11-28 mobile pass: the navbar is in the page's flow, under the band
+   (and under the language row when it shows), and sticks at the top once they
+   have scrolled away: sticky, not fixed + a scroll-timeline lift, which left it
+   45px down the screen with reduced motion on (REPORT P1). The negative margin
+   gives its height back, so every "clear the navbar" padding (--nav-h) holds.
+   Solid at every width: no glass, nothing ghosting through it. */
+.navbar{position:sticky;top:0;inset-inline:auto;margin-block-end:calc(-1 * var(--nav-h));background:var(--void)}
+.idbar{position:relative}
 @media print{.idbar{display:none}}
 
 /* ============================================================
@@ -5299,7 +5293,7 @@ main.wrap>section.hero-pro{display:grid;grid-template-columns:minmax(0,1fr);gap:
   padding-block:calc(var(--nav-h) + var(--s-6)) var(--s-8)}
 .hero-pro>.offer-h,.hero-pro>.offer-body,.hero-pro>.hp-shot{grid-column:1/-1}
 /* 2026-11-28 integration: a phone held sideways has the 45px band (a touch tap target), so the hero starts closer to the navbar to keep its buttons in the first screen */
-@media (max-height:480px) and (orientation:landscape){main.wrap>section.hero-pro{padding-top:calc(var(--nav-h) + var(--s-3))}}
+@media (max-height:480px){main.wrap>section.hero-pro{padding-top:calc(var(--nav-h) + var(--s-3))}}
 .hero-pro .offer-lede{margin-top:0}
 /* the chips alone: the dots between them are text (the Arabic sheet sizes them, and on Daylight's paper they read --mr-dim, 2.6:1) */
 html .hero-pro .hp-proof{margin-top:var(--s-5);font-size:0;color:var(--muted)}
@@ -5328,4 +5322,60 @@ html[dir="rtl"] .hp-cap{font-family:var(--font-ar-body);font-size:var(--t-small)
   .hero-pro>.offer-body{grid-column:1/span 7;grid-row:2;align-self:start}
   .hero-pro>.offer-body>.offer-lede{margin-top:0}
   .hero-pro>.hp-shot{grid-column:8/-1;grid-row:1/span 2;align-self:center}
+}
+
+/* ============================================================
+   MOBILE PASS (owner's survey, 2026-11-28): one breakpoint scale, phone
+   under 600px, tablet 600-959px, desktop from 960px (BRAND.md's single
+   960 boundary plus the tablet band). A block switches layout at 600 and
+   960 only; within a band it keeps its row, its side and its order. The
+   rules below replace layouts that used to wrap by text width.
+   ============================================================ */
+/* the hero's two buttons and the FAQ's two: one under the other at every width (they sat side by side at 1440 and 900,
+   stacked at 1280, 1024 and 600: the row wrapped wherever the text ran out of room) */
+.hero-pro .offer-cta,.faq-ask{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-3)}
+.hero-pro .offer-cta>.btn,.faq-ask>.btn{margin:0}
+@media (max-width:599px){.hero-pro .offer-cta,.faq-ask{align-items:stretch}.hero-pro .offer-cta>.btn,.faq-ask>.btn{justify-content:center}}
+/* the phone bar is exactly the screen's width; its labels wrap inside their buttons (it was 323px wide at 320) */
+@media (max-width:599px){
+  .m-contact{box-sizing:border-box;width:100%;max-width:100vw}
+  .m-contact>*{min-width:0}
+  .m-contact .btn{flex:1 1 0;min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
+/* the header's one action stays in the bar from 600px up, 1280 included (it went at 1280, where the seven links
+   took its room, and came back at 1024: REPORT P2): the links sit closer from 1280 to 1499 (a spacing step, no layout switch) */
+@media (min-width:1280px) and (max-width:1499px){
+  .navbar .nav-links{gap:var(--s-3)}
+  .navbar .logo{margin-inline-end:var(--s-3)}
+  .navbar .bar{column-gap:var(--s-3)}
+  .navbar .nav-right{gap:var(--s-2)}
+}
+/* the hero on a tablet: the client site's capture at 60% of the column, at the start, so the first screen of an
+   upright tablet is the offer, not the picture (REPORT P2: it filled half of it) */
+/* (2026-11-29 review: the 60% capture under a left column read as the phone layout stretched, the right half empty at
+   768 and 820.) The tablet band has its own hero: one centred measure of 640px at most, the two buttons side by side,
+   then the client site's capture at the measure's full width. Width only, so it is the same held either way. */
+@media (min-width:600px) and (max-width:959px){
+  main.wrap>section.hero-pro{justify-items:center;text-align:center}
+  main.wrap>section.hero-pro>.offer-h,main.wrap>section.hero-pro>.offer-body,main.wrap>section.hero-pro>.hp-shot{width:100%;max-width:640px;justify-self:center}
+  .hero-pro .offer-cta{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center}
+  .hero-pro .hp-proof,.hero-pro .hp-cap,.hero-pro .hp-cap a{justify-content:center}
+  .hero-pro .offer-lede{margin-inline:auto}
+}
+/* the three tiers from 960 to 1279 (2026-11-29 review: at 1024 a tier is 277px; « 450 000 – 1 200 000 » ran into the
+   card's border and « DA » fell alone onto a line in two of the three): the figure is sized to its card (so the longest
+   range fits its inner width), the unit sits under it in all three on purpose, and the
+   gutters between the cards are a step narrower. From 1280 the figure and the unit share a line, as before. */
+@media (min-width:960px) and (max-width:1279.98px){
+  .tiers{column-gap:var(--s-4)}
+  .tier .t-range b{font-size:min(var(--t-display),3.3vw - 5px)}   /* a tier's inner width is about 26.25vw - 38px here (measured 960-1279); the range is 7.3em wide */
+  html[dir="rtl"] .tier .t-range b{font-size:min(var(--t-title),2.75vw - 4.5px)}   /* the Arabic range is 9.5em wide */
+  .tier .t-range .cur{display:block;margin-top:var(--s-1)}
+}
+/* a screen 480px tall or less (a phone on its side): the band, the language row and the navbar take 149px, so the
+   hero's title and lede step down a size and sit closer, and the lede ends inside the first screen (a type step only) */
+@media (max-height:480px){
+  main.wrap>section.hero-pro{row-gap:var(--s-3)}
+  main.wrap>section.hero-pro>.offer-h{font-size:clamp(1.75rem,4.2vw,2.5rem)}
+  main.wrap>section.hero-pro .offer-lede{font-size:var(--t-body)}
 }

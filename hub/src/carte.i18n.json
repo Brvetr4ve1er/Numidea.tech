@@ -374,14 +374,14 @@
             "Un fichier par méthode d’impression"
           ],
           "t": [
-            "Planche de 6 stickers",
+            "Design d’une planche de 6 stickers",
             "Design t-shirt ou tote"
           ],
           "cap": {
             "k": "Maison",
             "w": "Kūro"
           },
-          "alt": "Une planche de six stickers de Kūro",
+          "alt": "Le design d’une planche de six stickers de Kūro",
           "mk": "aux États-Unis, un design de t-shirt chez un freelance : {v}"
         },
         "deck": {
@@ -882,14 +882,14 @@
             "One file per printing method"
           ],
           "t": [
-            "Sheet of 6 stickers",
+            "Design of a sheet of 6 stickers",
             "T-shirt or tote design"
           ],
           "cap": {
             "k": "In-house",
             "w": "Kūro"
           },
-          "alt": "A sheet of six Kūro stickers",
+          "alt": "The design of a sheet of six Kūro stickers",
           "mk": "in the United States, a t-shirt design from a freelancer: {v}"
         },
         "deck": {
@@ -1390,14 +1390,14 @@
             "ملف لكل طريقة طباعة"
           ],
           "t": [
-            "لوحة من 6 ملصقات",
+            "تصميم لوحة من 6 ملصقات",
             "تصميم قميص أو حقيبة"
           ],
           "cap": {
             "k": "من الورشة",
             "w": "كورو"
           },
-          "alt": "لوحة من ستة ملصقات لكورو",
+          "alt": "تصميم لوحة من ستة ملصقات لكورو",
           "mk": "في الولايات المتحدة، تصميم قميص لدى مستقل: {v}"
         },
         "deck": {

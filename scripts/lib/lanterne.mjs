@@ -289,10 +289,16 @@ export function lanterne(ctx) {
       if (!existsSync(join(HUB, 'bible', 'art', r.art))) fail(`hub/src/lanterne/game.json: rank ${i + 1}'s art hub/bible/art/${r.art} is not a file`);
       if (!(r.w > 0 && r.h > 0)) fail(`hub/src/lanterne/game.json: rank ${i + 1} needs the art's true w and h`);
       need(`lant.ui.game.r.${i + 1}`, 'the game'); need(`lant.ui.game.u.${i + 1}`, 'the game');
+      /* the lantern part found at this rank (the Find, 2026-11-28): every rank but the first has one, with its name and its line */
+      if (i > 0) {
+        if (!/^[a-z]+$/.test(r.obj || '')) fail(`hub/src/lanterne/game.json: rank ${i + 1} needs an "obj" (the lantern part found there)`);
+        need(`lant.ui.game.o.${i + 1}`, 'the game'); need(`lant.ui.game.od.${i + 1}`, 'the game');
+      }
     });
+    if (GAME.find && !existsSync(join(HUB, 'bible', 'art', GAME.find.art))) fail(`hub/src/lanterne/game.json: the Find's art hub/bible/art/${GAME.find.art} is not a file`);
     for (const b of live) { if (!GAME.service[b.slug]) fail(`hub/src/lanterne/game.json: no service for the book « ${b.slug} »`); gameTitles.add(b.title); }
     const enq = ENQ ? json(join(LS, 'enquetes.json')).store : null;
-    const G0 = { pts: GAME.pts, seals: GAME.seals, discount: GAME.discount, ranks: GAME.ranks.map((r) => ({ at: r.at, art: r.art, w: r.w, h: r.h })), service: GAME.service, wa: GAME.wa,
+    const G0 = { pts: GAME.pts, seals: GAME.seals, discount: GAME.discount, ranks: GAME.ranks.map((r) => ({ at: r.at, art: r.art, w: r.w, h: r.h, obj: r.obj || null })), find: GAME.find || null, service: GAME.service, wa: GAME.wa,
       enq: enq ? { store: enq } : null, art: '../bible/art/', root: '../../',
       titles: Object.fromEntries(live.map((b) => [b.slug, b.title])),
       books: live.map((b) => ({ slug: b.slug, store: b.store, migrate: b.migrate || null, acts: ATLAS[b.slug].acts.map((a) => ({ side: !!a.side, d: a.districts })) })) };
@@ -462,11 +468,15 @@ export function lanterne(ctx) {
        modules' names are already sentences */
     const titled = !A.carnet;
     const optT = (id) => fr(dk(A, id, 'name')) + (titled ? ' · ' + fr(dk(A, id, 'sub')) : '');
+    /* under 960 the list is the route itself (mobile pass, 2026-11-28, the owner's « Lantern Courses » path frame): one
+       vertical path, each stop's full name and its place « n / N »; an act's group is one box so a tablet sets two side by side */
     const list = A.acts.map((a) => `
+        <div class="list__grp" data-lt-grp="${a.id}">
         <p class="list__act${a.side ? ' list__act--side' : ''}" id="act-${a.id}" data-i18n="${ak(A, `act.${a.id}`)}"></p>
         <ul class="list__ul" aria-labelledby="act-${a.id}">${a.districts.map((id) => `
-          <li><a class="list__btn" href="#${id}" data-lt-go="${id}"${A.course ? ` data-ls-tab="${id}"` : ''}><span class="list__mk" aria-hidden="true"></span>${A.districts[id].icon ? `<img class="list__ic" src="${up(A.districts[id].icon)}" alt="" width="260" height="260" loading="lazy" decoding="async">` : ''}<span class="list__w"><span class="list__n" data-i18n="${dk(A, id, 'name')}"></span>${titled ? `<span class="list__s" data-i18n="${dk(A, id, 'sub')}"></span>` : ''}</span><span class="sr list__st"></span></a></li>`).join('')}
-        </ul>`).join('');
+          <li><a class="list__btn" href="#${id}" data-lt-go="${id}"${A.course ? ` data-ls-tab="${id}"` : ''}><span class="list__mk" aria-hidden="true"></span><span class="list__i" aria-hidden="true" dir="ltr">${ids.indexOf(id) + 1} / ${ids.length}</span>${A.districts[id].icon ? `<img class="list__ic" src="${up(A.districts[id].icon)}" alt="" width="260" height="260" loading="lazy" decoding="async">` : ''}<span class="list__w"><span class="list__n" data-i18n="${dk(A, id, 'name')}"></span>${titled ? `<span class="list__s" data-i18n="${dk(A, id, 'sub')}"></span>` : ''}</span><span class="sr list__st"></span></a></li>`).join('')}
+        </ul>
+        </div>`).join('');
     const select = `<label class="jump js-only"><span class="sr" data-i18n="lant.ui.go"></span><select data-lt-jump>${A.acts.map((a) => `<optgroup data-i18n-label="${ak(A, `act.${a.id}`)}" label="${esc(fr(ak(A, `act.${a.id}`)))}">${a.districts.map((id) => `<option value="${id}" data-lt-opt>${esc(optT(id))}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
     const actStrip = `<div class="acts js-only" role="group" data-i18n-aria="lant.ui.acts">${A.acts.map((a) => `<button type="button" class="chip" data-lt-act-go="${a.id}" data-i18n="${ak(A, `actShort.${a.id}`)}"></button>`).join('')}</div>`;
     /* a note's two lines may carry a label (web3 vol. 2: « Idée reçue » before the misconception, « En fait » before the
@@ -581,7 +591,7 @@ export function lanterne(ctx) {
       <a href="./" class="mini__l mini__back"><span class="mini__bt" data-i18n="lant.ui.library"></span></a>
     </div>
     <div class="layout">
-      <nav class="list" data-i18n-aria="lant.ui.listLabel">
+      <nav class="list${ids.length > 12 ? ' list--many' : ''}" data-i18n-aria="lant.ui.listLabel">
         ${actStrip}
         ${list}
       </nav>
@@ -820,10 +830,14 @@ ${scripts([...(A.app ? ['../app.js'] : []), '../radio.js', '../lanterne.js', ...
         });
       });
       const right = Math.sin(th) >= 0, lx = tip[0] + (right ? 12 : -12), ly = tip[1] - 8;
+      /* under 960 the names give way to the branch's number (its line in the key under the drawing), at the tip */
+      /* (its size is the drawing's own, font-size="40" in viewBox units, not a type-scale size: design-check; its line box clear of the ring, sweep, 2026-11-29) */
+      const nx = tip[0] + (right ? 30 : -30), ny = tip[1] - 34;
+      const num = `<g class="tr__num" aria-hidden="true"><circle cx="${f1(nx)}" cy="${f1(ny)}" r="32"/><text x="${f1(nx)}" y="${f1(ny + 14)}" font-size="40">${i + 1}</text></g>`;
       return `<g class="tr__book" data-lt-tree-b="${b.slug}" style="--spine:${b.accent}">
         <clipPath id="tr-c-${b.slug}"><path d="${shape}"/></clipPath>
         <path class="tr__branch" d="${shape}"/><path class="tr__lit" d="${centre}" pathLength="1" clip-path="url(#tr-c-${b.slug})" data-lt-tree-lit/><path class="tr__edge" d="${shape}"/><path class="tr__bark" d="${bark}"/>${twigs}${leaves}
-        <text class="tr__name tr__name--${right ? 'r' : 'l'}" x="${f1(lx)}" y="${f1(ly)}" data-i18n="${b.title}"></text></g>`;
+        <text class="tr__name tr__name--${right ? 'r' : 'l'}" x="${f1(lx)}" y="${f1(ly)}" data-i18n="${b.title}"></text>${num}</g>`;
     };
     /* the trunk: a wobbled outline, hatched as bark, two knots; the roots tapered like the limbs */
     const trunkL = [], trunkR = [];
@@ -851,6 +865,8 @@ ${scripts([...(A.app ? ['../app.js'] : []), '../radio.js', '../lanterne.js', ...
         ${roots}<path class="tr__trunk" d="${trunk}"/><path class="tr__hatch" d="${hatch}"/>${knots}
         ${lantern}
       </svg></div>
+      <ol class="tree__key">${books.map((b, i) => { const A = ATLAS[b.slug], n = A ? A.acts.flatMap((a) => a.districts).length : b.ids.length;
+        return `<li style="--spine:${b.accent}"><a class="tree__kl" href="${b.slug}.html"><span class="tree__kn" aria-hidden="true">${i + 1}</span><span class="tree__kt" data-i18n="${b.title}"></span><span class="tree__kc" data-lt-tree-n="${b.slug}" dir="ltr">0 / ${n}</span></a></li>`; }).join('')}</ol>
       <p class="tree__cap hud" data-lt-tree-cap aria-hidden="true"><span class="tree__ks" data-lt-tree-ks hidden></span><span data-lt-tree-say><span data-i18n="${need('lant.shelf.treeHint', 'the shelf')}"></span></span></p>
     </div>`;
     const pt = (n) => fr(need('lant.shelf.passZero', 'the shelf')).replace('{N}', n).replace('{A}', books.length);

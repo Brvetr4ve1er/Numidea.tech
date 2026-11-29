@@ -54,6 +54,10 @@ body{margin:0;min-height:100vh;background:var(--navy);color:var(--on-navy);font:
 
 /* category chips, the estimator's .echip */
 .c-tabs,.c-chips{display:flex;flex-wrap:wrap;gap:8px}
+/* the aisles: a fixed grid, two to a row on a phone and the four in one row from 600px (they wrapped 3 + 1 at 600) */
+.c-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:600px){.c-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.c-tabs .c-chip{justify-content:center;min-width:0}
 .c-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font:700 var(--fs-small)/1.2 var(--f-wide);letter-spacing:var(--tr-ui);text-transform:uppercase}
 :lang(ar) .c-chip{text-transform:none;font-size:var(--fs-body)}
 .c-chip[aria-checked="true"]{background:var(--ink);color:var(--amber);box-shadow:3px 3px 0 var(--red)}
@@ -62,7 +66,10 @@ body{margin:0;min-height:100vh;background:var(--navy);color:var(--on-navy);font:
 .c-chip__n{font:500 var(--fs-micro)/1 var(--f-mono);opacity:.75}
 
 /* ---- loot cards ---- */
-.c-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px}
+.c-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+/* 2026-11-28 mobile pass: fixed columns per band (one on a phone, two on a tablet, three beside the bag), not as many as fit */
+@media (min-width:600px){.c-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.c-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .c-card{position:relative;display:grid;grid-template-rows:auto 1fr auto;background:#FBF7F0;border:2px solid var(--ink);box-shadow:var(--shadow-s);min-height:170px;transition:transform .12s,box-shadow .12s}
 /* the rarity strip: common, rare, epic, by price */
 .c-card::before{content:"";height:8px;background:var(--paper);border-bottom:2px solid var(--ink)}
@@ -81,6 +88,14 @@ body{margin:0;min-height:100vh;background:var(--navy);color:var(--on-navy);font:
 .c-add{min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--ink);color:var(--cream);cursor:pointer;font:800 var(--fs-micro)/1.1 var(--f-wide);letter-spacing:var(--tr-ui);text-transform:uppercase}
 :lang(ar) .c-add{text-transform:none;font-size:var(--fs-small)}
 @media (hover:hover){.c-add:hover{background:var(--red)}}
+/* PayPal off (2026-11-28, owner's audit): each card's own WhatsApp order, the teal outline beside « Ajouter »; the
+   footer wraps so the two stay 44px targets in a narrow card */
+.c-card__f{flex-wrap:wrap}
+.c-wa-i{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border:2px solid var(--teal);background:var(--cream);color:var(--teal);text-decoration:none;
+  font:800 var(--fs-micro)/1.1 var(--f-wide);letter-spacing:var(--tr-ui);text-transform:uppercase}
+:lang(ar) .c-wa-i{text-transform:none;font-size:var(--fs-small)}
+@media (hover:hover){.c-wa-i:hover{background:var(--teal);color:var(--cream)}}
+.c-wa-i:focus-visible,.c-add:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 /* the stepper, for what can be taken more than once */
 .c-step{display:inline-flex;align-items:center;border:2px solid var(--ink);background:var(--cream)}
 .c-step button{width:44px;height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;font:800 var(--fs-lead)/1 var(--f-mono)}
@@ -180,7 +195,7 @@ body{margin:0;min-height:100vh;background:var(--navy);color:var(--on-navy);font:
 .c-dock__go{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:var(--red);color:var(--cream);border:2px solid var(--cream);text-decoration:none;font:800 var(--fs-micro)/1 var(--f-wide);letter-spacing:var(--tr-ui);text-transform:uppercase}
 :lang(ar) .c-dock__go{text-transform:none;font-size:var(--fs-small)}
 
-@media (min-width:900px){
+@media (min-width:960px){
   .c-wrap{padding:32px 24px 64px}
   .c-kuro{width:140px}
   .c-shop{grid-template-columns:minmax(0,1fr) 360px}
@@ -207,6 +222,11 @@ body{margin:0;min-height:100vh;background:var(--navy);color:var(--on-navy);font:
   .c-card__b{padding:10px 12px 12px}
   .c-card__f{padding:10px 12px 12px 0;align-items:end}
   [dir="rtl"] .c-card__f{padding:10px 0 12px 12px}
+  /* 2026-11-28: with the WhatsApp order beside « Ajouter » the card's buttons go under its name and price (beside them
+     they squeezed the name to a few letters) */
+  .c-card{grid-template-columns:minmax(0,1fr)}
+  .c-card__f,[dir="rtl"] .c-card__f{padding:0 12px 12px;align-items:stretch}
+  .c-card__f>*{flex:1 1 auto;justify-content:center;text-align:center}
   .c-stamp{top:14px;bottom:auto;inset-inline-end:12px}
   .c-da{font-size:var(--fs-lead)}
 }

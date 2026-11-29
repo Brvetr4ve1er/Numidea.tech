@@ -12215,3 +12215,116 @@ Questions for you (each has a default already applied, reversible):
 - AR review: `offer.lede`, the home's hero sentence now writes the founder's name in Arabic, «ياسر حميس، المؤسّس،
   يصمّمها ويبرمجها ويسلّمها بنفسه.», the spelling the Studio already uses (`founder.name`); before, the Latin name
   opened the line inside the Arabic sentence. `assets/i18n/ar.js`
+
+## Yasser and Kūro alive: the dock cast, the talking big Yasser, the live « En scène », the Find (2026-11-28, PR #33's follow-up)
+- The dock cast (a small Yasser card with Kūro on its shoulder, in the corner) comes with every page. On the home it
+  stays out of the first screen (your rule: the first page is realistic and professional) and comes in once a screen
+  has scrolled by. It never appears on the LEGACY THEME pages, WorkspaceHQ, the legal page or Kūro's episode.
+- The game menu's big Yasser (the Studio's first screen) talks like a game character when clicked: a dialogue box
+  with written choices; only « ask your own question » reaches the talk route. While he talks, the big drawing and the
+  portrait in the box show the same face (one figure, one behaviour).
+- Kūro's tarot card in the menu is redrawn (a night arch, a numeral, the arcana his reaction draws).
+- The « En scène » card plays a small live preview of the room under the pointer (the Aperçu card plays the night
+  workshop); each preview moves for at most 5 s.
+- The Lantern game: from rank 2, each rank gives a lantern part that Yasser holds up (« Trouvaille »).
+
+### Arabic, for native review (2026-11-28, PR #33's follow-up)
+- AR review: every Arabic line of the dock, the dialogue, the room previews and the Find parts, in `assets/cast/lines.json`
+  (`ar` block) and `hub/src/i18n/ar.json` (`lant.ui.game.o`, `.od`, `.find`, `.sound`, `.soundK`).
+- AR review: the tarot ribbon names (العدالة، الاعتدال، الشمس، الإمبراطور، القمر، البرج، القوة، العشاق، الأحمق، الناسك) and
+  `menu.arcana` « العدالة » in `assets/i18n/ar.js`.
+
+## The mobile pass, part A: the site shell and the client pages (2026-11-28, your survey)
+- One breakpoint scale on the home (FR, EN, AR), the price guide, the case page and the counter: phone under 600px,
+  tablet 600 to 959px, desktop from 960px. Inside each band a block keeps its row, its side and its order; the header
+  alone also folds its seven links under 1280px (they do not fit beside the rest below that).
+- The header stays at the top, solid, at every width, with or without reduced motion (it floated 45px down with
+  reduced motion on, and it was see-through below 1280).
+- The language offer is one row at the very top of the page, under the LEGACY THEME band, at every width: « Aussi en
+  English · العربية » on the French pages (the other two on the English and Arabic ones), with a close button; closing it
+  is remembered. It no longer floats over the page.
+- The prices: Essentiel, Studio, Moteur in that order at every width; on a phone the three stack, Studio's list open
+  and marked « Recommandé », the two others folded (the home's one-at-a-time tabs are off).
+- The work cases, the store gates and the case page's index, phone captures and page captures stack on a phone (they
+  were sideways strips).
+- The four doors of the Numidea world now sit after the prices (below the offer); the three store gates that already
+  open tr4velerz.studio lost their « Bientôt » label (La Carte, still sealed, keeps it).
+- Le comptoir: while online payment is off, the whole catalogue shows, each item with its own « Commander sur
+  WhatsApp » button and a prefilled message; if the payment service does not answer, the page draws the catalogue from
+  the site's own copy instead of saying the counter is closed.
+- The sticker item is renamed « Design d'une planche de 6 stickers » and moved to Services (same id, same 25 000 DA).
+  To decide: the draft terms of sale (comptoir/conditions, not published yet) still call sticker sheets a physical
+  product with shipping; say whether the counter will ever sell printed sheets.
+
+### Arabic, for native review (2026-11-28, mobile pass A)
+- AR review: the language row, `langOffer.k` « لغات أخرى » and `langOffer.aria` « هذه الصفحة بلغة أخرى » in
+  `assets/i18n/ar.js`.
+- AR review: the counter's WhatsApp order lines in `comptoir/comptoir.js` (`waItem` « اطلب عبر واتساب », `waItemAria`,
+  `waItemMsg`, `sayWa`) and the renamed item « تصميم لوحة من 6 ملصقات » in `api/_shop.js`.
+
+## The mobile pass, integrated (2026-11-29, your survey of 2026-11-28)
+Parts A (home, price guide, case page, counter), B (the Studio and its game menu) and C (the Librairie Lanterne) are
+in one tree, checked together. BRAND.md « Responsive system, 2026-11-28 » holds your seven decisions as rules.
+- Fixed while putting them together: the free-preview button and the estimator's button ran past their panels between
+  960 and 1099 on the home and the price guide (they take two lines there now); Kūro's marks pushed an Arabic phone page
+  1px sideways; the footer wordmark and its kana made a 320px phone page 3px wider than the screen (the kana drops under
+  the wordmark there); the passport tree's numbers faded to 2.5:1 when a branch was pointed at on a phone; the Studio's
+  section heads moved their lead under the title near 1030px (now beside it from 960); the Studio estimator's screen
+  swapped its two lines at 320.
+
+### Arabic, for native review (mobile pass, all parts)
+- The only new Arabic is part A's, listed above: `langOffer.k` « لغات أخرى », `langOffer.aria` « هذه الصفحة بلغة أخرى »
+  (`assets/i18n/ar.js`); the counter's WhatsApp lines (`waItem` « اطلب عبر واتساب », `waItemAria`, `waItemMsg`, `sayWa`
+  in `comptoir/comptoir.js`); the renamed item « تصميم لوحة من 6 ملصقات » (`api/_shop.js`). Parts B and C reuse existing
+  keys (the tree's key reuses the atlas titles; the stall's goal line reuses `ui.goalAt.lantern`).
+
+### Still yours to decide
+- An iPad held sideways (1024 or 1180 wide) is desktop by the 960 rule, so it shows the stage, not the tablet column.
+  If you want the tablet picture both ways on an iPad, the tablet band would have to reach 1199 (default kept: 960).
+- Measured fits that stay outside 600/960 because the content does not fit below them: the home header's seven links
+  (fold under 1280), the Studio bar (1160), la carte's four cards a row (1200), the shelf's head beside the books (1100)
+  and its « Commencer un cours » link (1440). Say if any should give way instead.
+- The floating dock (Yasser's card and Kūro's bubble, bottom right) still covers part of the night stall's game panel
+  and of the lists on a phone. Options: hide it on the Lanterne's pages on phones, or dock it smaller there.
+- The legacy theme (`classique/`) keeps its floating language pill and its glass header: it is frozen as it was.
+- The draft terms of sale still call sticker sheets a physical product (part A's question above).
+
+## The mobile pass, review fixes (2026-11-29)
+A review of the integrated pass found nine must-fix points; all are fixed, with the cheap and safe shoulds.
+- The Studio's first screen at 320: the red exit wipe was parked over the left of the stage and hid the N of the name;
+  it is hidden now until a card is chosen. Under 360 the big cards' labels stay inside their card. On a tablet the
+  figure is held to about half the screen, so Tarifs and Contact show in the first screen.
+- The dock (Yasser's card and Kūro): on phones and tablets (under 960) it no longer floats. It sits in the page,
+  at the very end of the page, so it never covers a price, a list, a caption or the bottom bar (and arriving after the
+  page has loaded moves nothing). There he speaks only when tapped; his talk panel opens there too. From 960 it stays in the corner, but steps out while its place would cover words and comes back over a
+  quiet part of the page. During the night stall's game it keeps quiet and steps out.
+- The night stall: « Allumer la lanterne » brings the scene's top into view (at 320 the three hotspots were above the screen).
+- The legacy theme (`classique/`): its floating language pill is replaced by the same inline row as the main pages
+  (top of the page, in the flow, closable), on its homes and its price guides; its four client cases stack on a phone
+  (they were a sideways rail). This is a shell change only (scripts/freeze-classique.mjs `shell()`); the look stays frozen.
+- The home on a tablet (600-959): its own hero, one centred column with the two buttons side by side and Bordj Steel's
+  capture at the column's full width, the same either way the tablet is held.
+- The price guide from 960 to 1279: each tier's range is sized to fit its card and « DA » sits under it in all three.
+- The language row: no stray « · » before the first language; closing it moves the keyboard to the navbar.
+- Yasser's talk box (Studio menu): the keyboard stays in the box after a choice, so Escape and 1-9 keep working.
+- The Studio's carte now names the sticker item as the counter does: « Design d’une planche de 6 stickers ».
+- The Lab on « Le monde »: the counter reads the range on screen over all 35 pieces (« 1–4 / 35 », then « 13–16 / 35 »
+  in the second list). The bible's 12-post feed is three across on a phone, as Instagram's own grid. The route stays one
+  path on tablets. The Studio menu's room previews load only from 960 (phones no longer download them). The dock's and
+  the menu's blinks stop 30 s (or eight blinks) after your last move and start again at the next one.
+
+### Arabic, for native review (review fixes)
+- Legacy theme language row (`scripts/freeze-classique.mjs` OFFER): « لغات أخرى », « هذه الصفحة بلغة أخرى », close « إغلاق ».
+- La carte's sticker item (`hub/src/carte.i18n.json`, ar `carte.items.stick`): « تصميم لوحة من 6 ملصقات », image text
+  « تصميم لوحة من ستة ملصقات لكورو ».
+
+### Still yours to decide (review fixes)
+- The Studio's six client dossiers on a phone: dossier 1 is open, 2-6 are folded behind « Ouvrir le dossier + » (a
+  tablet shows them open). Does folded count as « stacked » for you, or should they all be open on a phone?
+- The Studio and Lanterne pages offer languages with the FR/EN/ع switch in the navbar, not the inline row; at 320 it is
+  in the menu only. Does that count as the language offer, or should these pages get the row too?
+- The Arabic home's top band reads « LEGACY THEME » in Latin capitals, as you named the button. Translate it for Arabic?
+- Viewport switches still off the 600/960 scale, kept as desktop fits: the header's language pill turns into a list
+  under 1280, the Lanterne masthead changes at 1440, the Studio bar at 1160/1200/1240, and the Find card uses a
+  smaller layout on screens under 640px tall (a phone on its side). Say which should move to 960.
+- The legacy theme's line under « Still yours to decide » above (floating pill) is now resolved.

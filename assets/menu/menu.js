@@ -15,7 +15,7 @@
   var SEEN = 'nl-intro-seen';                               // intro plays once per tab session
   var mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
   var mqFine = matchMedia('(hover: hover) and (pointer: fine)');
-  var mqDesk = matchMedia('(min-width: 760px) and (min-aspect-ratio: 4/5)');   // same switch as the CSS stacked layout
+  var mqDesk = matchMedia('(min-width: 960px)');   // same switch as the CSS stacked layout (width only since 2026-11-28: no aspect-ratio rule)
 
   var stage = root.querySelector('.nl-stage');
   var items = [].slice.call(root.querySelectorAll('.nl-item'));
@@ -33,7 +33,12 @@
   var ART = cutBase ? cutBase.src.replace(/yasser\/.*$/, '') : '';      // the kit's art/ folder, read off the first drawing
   var goLab = root.querySelector('.nl-golab');
   var goDest = root.querySelector('.nl-godest');
-  var INTRO = line ? line.getAttribute('data-text') || line.textContent || '' : '';
+  /* the line in the visitor's language from the first frame (2026-11-28): the Studio's head script knows the language
+     at once (NUMIDEA_LANG) but its dictionary can arrive after the intro has typed the line; the build puts the EN/AR
+     line on the element (data-line-en / data-line-ar) */
+  var LANG = window.NUMIDEA_LANG || document.documentElement.lang || 'fr';
+  var INTRO = line ? line.getAttribute('data-line-' + LANG) || line.getAttribute('data-text') || line.textContent || '' : '';
+  if (line && INTRO !== line.textContent) line.textContent = INTRO;
 
   var timers = [], on = 0, beat = 0, framesIn = false;
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
@@ -182,18 +187,20 @@
      the card's expression as a still frame, no talk, no blink, no idle beat. ---- */
   var RIG = fig && fig.getAttribute('data-rig'), rigImg = {}, figWant = 'base', figNow = 'base', rest = 'base', bigT = [], blinkT = 0;
   function big(f) {
-    if (!RIG || !f) return;
+    if (!RIG || !f || !mqDesk.matches) return;              // below 960 px the full-length drawing (a <source>) is shown, not the rig
     figWant = f;
     var im = rigImg[f];
     if (!im) { im = rigImg[f] = new Image(); im.decoding = 'async'; im.src = RIG + f + '.webp'; }
     var put = function () { if (figWant === f && figNow !== f && im.naturalWidth) { fig.src = im.src; figNow = f; } };
-    if (im.complete) put(); else im.addEventListener('load', put, { once: true });
+    // decoded before the swap: the NPC's talk (assets/cast/npc.js) changes frames every 125 ms, and an undecoded frame painted blank
+    var ready = function () { if (im.decode) im.decode().then(put, put); else put(); };
+    if (im.complete) ready(); else im.addEventListener('load', ready, { once: true });
   }
-  function breathe() { if (!mqReduce.matches) restart(fig, 'breathe'); }   // three more breaths (menu.css .breathe), finite each time
+  function breathe() { if (!mqReduce.matches) restart(fig, 'breathe'); }   // one more breath (menu.css .breathe, 2.7 s), finite each time
   function bigClear() { bigT.forEach(clearTimeout); bigT = []; }
   function bigLater(fn, ms) { bigT.push(setTimeout(fn, ms)); }
   function bigPick(a) {                                     // talk, then the card's expression, then back to rest
-    if (!RIG) return;
+    if (!RIG || held) return;
     bigClear(); rest = 'base';
     var x = a.dataset.rig || 'base';
     if (mqReduce.matches) { rest = x; big(x); return; }
@@ -202,11 +209,26 @@
     bigLater(function () { big(x); }, 520);
     bigLater(function () { big(rest); bigT = []; }, 3400);
   }
-  function liveOk() { return !mqReduce.matches && inView && !document.hidden && root.classList.contains('p4') && !root.classList.contains('going'); }
-  function blinkArm() {                                      // blinks go on while he is on screen; each one is a 120 ms frame
+  var held = false;                                          // the dialogue (assets/cast/npc.js) has the figure: no blink, no idle beat
+  function liveOk() { return !held && !mqReduce.matches && inView && !document.hidden && root.classList.contains('p4') && !root.classList.contains('going'); }
+  /* One figure, one owner (2026-11-28, PR #33 follow-up): the talking NPC (assets/cast/npc.js) does not run a second
+     animation on .nl-fig. While its dialogue is open it holds this rig (no blink, no idle beat), sets the frames through
+     frame() (the mouth while a line types, then the line's face), asks for breaths through breathe(), and on close hands
+     the figure back at rest. The rig's frame names are the dock's (cast.js Y): the same thirteen drawings. */
+  root.__big = {
+    frame: function (f) { if (!RIG) return; bigClear(); big(f); },
+    hold: function (on) { held = !!on; if (held) { bigClear(); clearTimeout(idleT); clearTimeout(blinkT); } else { big(rest); idleArm(); blinkArm(); } },
+    breathe: function () { breathe(); }
+  };
+  // blinks: a few after each input (BLINK_MAX), then he holds still until the next one (2026-11-29 review: they ran for as
+  // long as the page was open, against the « no infinite loops » rule); each one is a 120 ms frame
+  var BLINK_MAX = 8, blinkN = 0;
+  ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'].forEach(function (e) { addEventListener(e, function () { if (blinkN >= BLINK_MAX) { blinkN = 0; blinkArm(); } else blinkN = 0; }, { passive: true }); });
+  function blinkArm() {
     clearTimeout(blinkT);
-    if (!RIG || !liveOk()) return;
+    if (!RIG || !liveOk() || blinkN >= BLINK_MAX) return;
     blinkT = setTimeout(function () {
+      blinkN++;
       if (liveOk() && !bigT.length && /^(base|half|smirk)$/.test(figNow)) {
         var back = figNow; big('blink');
         bigLater(function () { big(back); bigT = []; }, 120);

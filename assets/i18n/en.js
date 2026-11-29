@@ -332,4 +332,7 @@ var I18N = {
   'menu.kuroName': 'Kūro',
   'identity.nav': 'Site theme',
   'identity.legacyAria': 'LEGACY THEME: see the site in its former theme, clean and professional',
+  'menu.arcana': 'Justice',
+  'langOffer.k': 'Also in',
+  'langOffer.aria': 'This page in another language',
 };

@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-kn6I9jZc9UiUuJ7WGn8kIu/ypXhTf5wzQntpjdslVkk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-kn6I9jZc9UiUuJ7WGn8kIu/ypXhTf5wzQntpjdslVkk=' 'sha256-7nGrtypoJGsZcflcGANglSnfi6Qmp0/D1/Y6xTjyTuY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title data-i18n="tarifs.title">The price of a website in Algeria (2026) — Numidea Labs</title>
 <meta name="description" content="How much does a website cost in Algeria in 2026? Our packages from 90,000 DZD, an estimator, and typical rates in Algeria, France and the United States." data-i18n-content="tarifs.desc">
 <meta name="theme-color" content="#0A1420">
@@ -106,10 +106,10 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="../../assets/fonts.css?v=202611282044">
-<link rel="stylesheet" href="../../assets/themes.css?v=202611282044">
-<link rel="stylesheet" href="../../assets/styles.css?v=202611282044">
-<link rel="stylesheet" href="../../tarifs/style.css?v=202611282044">
+<link rel="stylesheet" href="../../assets/fonts.css?v=202611290657">
+<link rel="stylesheet" href="../../assets/themes.css?v=202611290657">
+<link rel="stylesheet" href="../../assets/styles.css?v=202611290657">
+<link rel="stylesheet" href="../../tarifs/style.css?v=202611290657">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -122,6 +122,26 @@
 <!-- LEGACY THEME (2026-11-28): this page is classique/, the site as it was on 2026-11-26
      (scripts/freeze-classique.mjs). This band goes back to the main page, which clears the choice. -->
 <nav class="idbar" aria-label="Site theme" data-i18n-aria="identity.nav"><a class="idbar-a" href="../../../en/tarifs/?identity=numidea" aria-label="Numidea identity: back to the site in its current identity" data-i18n-aria="identity.numideaAria" data-i18n="identity.numidea">Numidea identity</a></nav>
+<!-- The language row (decision 6, 2026-11-29, scripts/freeze-classique.mjs shell()): in the flow under the band,
+     above the navbar, closable; never floating, never over the content. -->
+<nav class="lang-offer" aria-label="This page in another language" hidden><span class="lang-offer-k">Also in</span><a class="lang-offer-go" href="../../tarifs/" hreflang="fr" lang="fr">Français</a><a class="lang-offer-go" href="./" hreflang="en" lang="en" aria-current="page">English</a><a class="lang-offer-go" href="../../ar/tarifs/" hreflang="ar" lang="ar">العربية</a><button type="button" class="lang-offer-x" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></nav>
+<script>
+  (function () {
+    var row = document.querySelector('.lang-offer'), K = 'numidea-lang-offer';
+    if (!row) return;
+    try { if (localStorage.getItem(K)) return; } catch (e) {}
+    var keep = function () { try { localStorage.setItem(K, '1'); } catch (e) {} };
+    var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+    var top = row.querySelector('.lang-offer-go[hreflang="' + first + '"]:not([aria-current])');
+    if (top) row.insertBefore(top, row.querySelector('.lang-offer-k').nextSibling);
+    row.querySelectorAll('.lang-offer-go').forEach(function (a) { a.addEventListener('click', keep); });
+    row.querySelector('.lang-offer-x').addEventListener('click', function () {
+      keep(); row.hidden = true;
+      var n = document.querySelector('.navbar a[href]'); if (n) n.focus(); else document.body.focus();
+    });
+    row.hidden = false;
+  })();
+</script>
 <div class="progress" aria-hidden="true"></div>
 
 
@@ -677,8 +697,8 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="../../assets/i18n/en.js?v=202611282044" defer></script>
-<script src="../../assets/app.js?v=202611282044" defer></script>
-<script src="../../../assets/carry.js?v=202611282044" defer></script>
+<script src="../../assets/i18n/en.js?v=202611290657" defer></script>
+<script src="../../assets/app.js?v=202611290657" defer></script>
+<script src="../../../assets/carry.js?v=202611290657" defer></script>
 </body>
 </html>
