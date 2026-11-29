@@ -183,14 +183,14 @@ strong,b{font-weight:600}
 .cover-art img{width:92%;height:88%;object-fit:contain;object-position:center bottom;margin-bottom:6%}
 .cover-art .floor-line{position:absolute;left:0;right:0;bottom:0;height:6%;background:var(--floor);border-top:3px solid var(--ink)}
 .tag{position:absolute;left:12px;bottom:12px;font:500 12px/1.3 var(--mono);letter-spacing:.18em;background:var(--ink);color:var(--cream);padding:4px 8px;text-transform:uppercase}
-@media (min-width:860px){.cover{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.cover{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* phones and small tablets: the drawing comes right after the name, so the first screen shows who this is a bible of */
-@media (max-width:859px){
+@media (max-width:959.98px){
   .cover{gap:16px 0;padding-bottom:24px}
   .cover-copy{display:contents}
   .cover .bar{order:1}
   .cover .chip-row{order:2}
-  .cover h1{order:3;margin-top:0;font-size:clamp(56px,20vw,132px)}
+  .cover h1{order:3;margin-top:0;font-size:clamp(56px,20vw,94px)}   /* (94 max since 2026-11-28: it reached 132 px at 768, larger than the 94 px of the desktop cover at 960; a title only shrinks as the screen narrows) */
   .cover-art{order:4;margin-top:4px;aspect-ratio:auto;height:min(46svh,62vw,420px);min-height:190px}
   .cover .fr{order:5}
   .cover .seal-row{order:5;margin-top:6px}
@@ -201,7 +201,7 @@ strong,b{font-weight:600}
   .cover .back{order:10}
   .cover-art img{height:90%}
 }
-@media (max-width:359px){.profile{grid-template-columns:minmax(0,1fr)}.chip-row{gap:6px 10px;letter-spacing:.12em}.cover .seal-row{gap:12px}.sh h2{font-size:34px}}
+@media (max-width:359px){.ctrls{grid-template-columns:minmax(0,1fr)}.profile{grid-template-columns:minmax(0,1fr)}.chip-row{gap:6px 10px;letter-spacing:.12em}.cover .seal-row{gap:12px}.sh h2{font-size:34px}}
 
 /* ---------- 00 · the live rig ---------- */
 .live{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
@@ -255,7 +255,7 @@ strong,b{font-weight:600}
 .cutin img{position:absolute;right:8%;bottom:0;height:96%;width:auto;max-width:70%;object-fit:contain;object-position:right bottom}
 .cutin.on{transform:none;transition:transform var(--m-enter) var(--m-ease-enter)}
 .cutin.out{transform:translateX(102%);transition:transform var(--m-hover) var(--m-ease-exit)}
-.chat{display:grid;grid-template-columns:1fr;border:3px solid var(--ink);background:var(--ink);box-shadow:var(--shadow-s)}
+.chat{display:grid;grid-template-columns:minmax(0,1fr);border:3px solid var(--ink);background:var(--ink);box-shadow:var(--shadow-s)}
 .chat-cast{display:flex;align-items:flex-end;gap:10px;padding:12px 12px 0}
 .chat-face,.chat-kuro{position:relative;margin:0;overflow:hidden;transform:skewX(-8deg);border:2px solid var(--cream)}
 .chat-face{width:132px;aspect-ratio:1/1;background:var(--red)}
@@ -296,10 +296,10 @@ html:not(.js) .ctrls{display:none}
 .rules{border-top:2px solid var(--ink)}
 .rules>div{display:grid;grid-template-columns:1fr;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--ink);font-size:14px;line-height:1.4}
 .rules dt{font:500 12px/1.3 var(--mono);letter-spacing:.14em;color:var(--red-text);text-transform:uppercase;padding-top:2px}
-@media (min-width:480px){.rules>div{grid-template-columns:110px 1fr}}
+@media (min-width:600px){.rules>div{grid-template-columns:110px 1fr}}
 /* phones (one column): the talk box shows right under the rig, before the acts and rules (owner, 2026-11-26); Tab order stays rig, acts, talk */
-@media (max-width:899px){.live-side{order:1}}
-@media (min-width:900px){
+@media (max-width:959.98px){.live{grid-template-columns:minmax(0,1fr)}.live-side{order:1}}   /* (minmax: at 320 the one auto column took the controls' 356 px width, 2026-11-28) */
+@media (min-width:960px){
   .live{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* the talk box follows the acts in the markup (Tab order) but sits under the rig: the side spans both rows */
   .live-side{grid-column:2;grid-row:1 / span 2}
@@ -307,7 +307,7 @@ html:not(.js) .ctrls{display:none}
   /* not sticky since the talk box sits under the rig: the two columns are about one screen each */
   .bubble{left:5%;top:72px}
 }
-@media (min-width:1100px){.ctrls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.ctrls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- 01 · who he is ---------- */
 .who{display:grid;grid-template-columns:1fr;gap:24px}
@@ -320,8 +320,8 @@ html:not(.js) .ctrls{display:none}
 .four{display:grid;grid-template-columns:1fr;gap:2px;background:var(--ink);border:2px solid var(--ink)}
 .four div{min-width:0;overflow-wrap:break-word;background:var(--paper);padding:18px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.4}
 .four .label{color:var(--red-text)}
-@media (min-width:480px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.profile{grid-template-columns:120px minmax(0,1fr)}.card{padding:24px}}
-@media (min-width:860px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:600px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.profile{grid-template-columns:120px minmax(0,1fr)}.card{padding:24px}}
+@media (min-width:960px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 32px}
 .axis{display:flex;flex-direction:column;gap:8px}
 .axis .ends{display:flex;justify-content:space-between;gap:12px;font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
@@ -360,7 +360,7 @@ html:not(.js) .ctrls{display:none}
 /* a 44 px hit box (the touch-target floor) that takes the 32 px it always did: it reaches 6 px into the row's padding above and below */
 .marks .n{min-height:44px;margin-block:-6px;align-self:start;padding:6px 0;border:0;background:none;font:500 12px/1.3 var(--mono);color:var(--red-text);text-align:start;cursor:pointer}
 .marks li.is-shown .n{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-@media (min-width:860px){.sil{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.sil{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .swatches{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);background:var(--ink);gap:2px}
 .sw{display:flex;flex-direction:column;background:var(--cream)}
 .sw i{display:block;height:64px;border-bottom:2px solid var(--ink)}
@@ -369,7 +369,7 @@ html:not(.js) .ctrls{display:none}
 .sw span{font:500 12px/1.3 var(--mono);letter-spacing:.1em}
 .sw--skin i{background:#7A4E36}.sw--coat i{background:#E6DCC8}.sw--ink i{background:#211E1B}
 .sw--red i{background:#A34135}.sw--teal i{background:#236660}.sw--paper i{background:#D8CBB8}
-@media (min-width:640px){.swatches{grid-template-columns:repeat(6,1fr)}.sw i{height:72px}}
+@media (min-width:600px){.swatches{grid-template-columns:repeat(6,1fr)}.sw i{height:72px}}
 
 /* ---------- 03 · twelve faces ---------- */
 .faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -381,7 +381,7 @@ html:not(.js) .ctrls{display:none}
 .face .where{font:500 12px/1.3 var(--mono);letter-spacing:.14em;color:var(--red-text);text-transform:uppercase}
 .face .why{font-size:14px;line-height:1.35}
 @media (hover:hover){.face:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:5px 5px 0 var(--ink)}}
-@media (min-width:640px){.faces{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.face .name{font-size:18px}}
+@media (min-width:600px){.faces{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.face .name{font-size:18px}}
 
 /* ---------- 04 · what he does ---------- */
 .poses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
@@ -393,7 +393,7 @@ html:not(.js) .ctrls{display:none}
 .pose .name{font-weight:600;font-size:15px}
 .pose .where{font:500 12px/1.3 var(--mono);letter-spacing:.14em;color:var(--red-text);text-transform:uppercase;white-space:nowrap}
 .pose .line{font-size:14px;line-height:1.35}
-@media (min-width:640px){.poses{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}}
+@media (min-width:600px){.poses{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}}
 
 /* ---------- 04b · head to toe ---------- */
 .actors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
@@ -416,7 +416,7 @@ html:not(.js) .ctrls{display:none}
 .actor-fig .name{font-weight:600;font-size:15px}
 .actor-fig .where{font:500 12px/1.3 var(--mono);letter-spacing:.14em;color:var(--red-text);text-transform:uppercase;white-space:nowrap}
 .actor-fig .line{font-size:14px;line-height:1.35}
-@media (min-width:640px){.actors{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
+@media (min-width:600px){.actors{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
 /* six cards: three across on a wide screen, two full rows (four across left
    two empty places under the second row); below that the auto-fill above
    gives two or three across, full rows either way. The seated duo is a wide
@@ -425,7 +425,7 @@ html:not(.js) .ctrls{display:none}
    it over two places, the other proposal, leaves a hole: five single cards
    never fill rows of two or three.) */
 @media (min-width:600px){.actor--duo{width:100%;max-width:none;height:auto;align-self:flex-end}}
-@media (min-width:1100px){section#toe ul.actors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:960px){section#toe ul.actors{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* ---------- 05 · Kūro: the ink band ---------- */
 .kuro{background:var(--ink);color:var(--cream);margin:0 calc(-1 * var(--gx-r)) 0 calc(-1 * var(--gx-l));padding:clamp(32px,5vw,64px) var(--gx-r) clamp(32px,5vw,64px) var(--gx-l)}
@@ -440,13 +440,13 @@ html:not(.js) .ctrls{display:none}
 .kcard .pic img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .kcard figcaption{font:500 12px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .kcard figcaption span{display:block;color:var(--paper)}
-@media (min-width:860px){.kuro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.kuro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* his model sheet, full width under the grid: the paper it was drawn on, the cards' frame,
    and the five view names as text under their figures */
 .kuro-turn{margin-top:24px;max-width:1200px}
 .kuro-turn img{display:block;width:calc(100% - 4px);height:auto;margin:2px;outline:2px solid var(--cream);background:var(--paper)}   /* the frame is an outline, so the picture's box keeps the file's ratio at every width (a border made it 3% off on a 360 px phone) */
 .kuro-turn figcaption{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px;font:500 12px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:center;color:var(--paper)}
-@media (max-width:479px){.kuro-turn figcaption{letter-spacing:.02em}}
+@media (max-width:599.98px){.kuro-turn figcaption{letter-spacing:.02em}}
 
 /* ---------- 06 · how he talks ---------- */
 .talk{display:grid;grid-template-columns:1fr;gap:24px}
@@ -461,13 +461,13 @@ html:not(.js) .ctrls{display:none}
 .dn .hd--yes{background:var(--teal)}
 .dn .hd--no{background:var(--red)}
 .dn p{background:var(--cream);padding:12px;font-size:14px;line-height:1.4}
-@media (min-width:860px){.talk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.talk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* things he says: the old voice lines, written by hand on paper */
 .says{margin-top:28px;display:grid;gap:14px}
 .says-h{font:500 12px/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--red-text)}
 .says-list{display:grid;grid-template-columns:1fr;gap:10px 28px;border-top:3px solid var(--ink);padding-top:14px;padding-bottom:6px}   /* the marker face draws past its 1.25 line: room below the last line (WebKit, 2026-11-27) */
 .says-list li{font:400 clamp(20px,2.2vw,26px)/1.25 var(--marker);color:var(--ink);text-wrap:balance;padding-inline-start:14px;border-inline-start:3px solid var(--red)}
-@media (min-width:860px){.says-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.says-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- 07 · a day on Studio ---------- */
 .beats{border-top:3px solid var(--ink)}
@@ -475,7 +475,7 @@ html:not(.js) .ctrls{display:none}
 .beat .sec-n{font:500 12px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase}
 .beat .st{font:800 16px/1.2 var(--display);text-transform:uppercase}
 .beat .tr{font-size:15px;line-height:1.4}
-@media (min-width:720px){.beat{grid-template-columns:minmax(90px,140px) minmax(0,1fr) minmax(0,1.4fr)}}
+@media (min-width:600px){.beat{grid-template-columns:minmax(90px,140px) minmax(0,1fr) minmax(0,1.4fr)}}
 
 /* ---------- 08 · elsewhere ---------- */
 .outs{display:grid;grid-template-columns:1fr;gap:8px}
@@ -486,13 +486,13 @@ html:not(.js) .ctrls{display:none}
 .out b{font-weight:600;font-size:15px;white-space:nowrap;order:1}
 .out span{flex:1 1 100%;min-width:0;font:500 12px/1.3 var(--mono);letter-spacing:.06em;color:var(--ink-2);overflow-wrap:anywhere;order:3}
 .out i{font-style:normal;color:var(--red-text);margin-left:auto;order:2}
-@media (min-width:860px){.out span{flex:1 1 auto;order:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.out i{margin-left:0;order:3}}
+@media (min-width:960px){.out span{flex:1 1 auto;order:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.out i{margin-left:0;order:3}}
 .out:hover{color:var(--ink);box-shadow:var(--shadow-s);transform:translate(-1px,-1px)}
 .mail-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;font-size:16px}
 .mail-row .label{color:var(--red-text)}
 .mail{display:inline-flex;align-items:center;min-height:44px;font-weight:500;overflow-wrap:anywhere;padding:4px 0}   /* a 44px target on phones too */
-@media (min-width:480px){.outs--studio{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:860px){.outs--studio{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media (min-width:600px){.outs--studio{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.outs--studio{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 /* the founder's other places: one heading, the heading drawn at the right
    edge (a framed still since 2026-11-27), then the three groups each with its own line */
 .elsewhere{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-top:40px;border-top:3px solid var(--ink);padding-top:24px}
@@ -506,8 +506,8 @@ html:not(.js) .ctrls{display:none}
 .group h4{font:900 22px/1 var(--display);text-transform:uppercase;letter-spacing:-.01em;border-bottom:2px solid var(--ink);padding-bottom:8px}
 .group-line{font-size:14px;line-height:1.4;color:var(--ink-2);text-wrap:pretty}
 .group .outs{margin-top:4px}
-@media (min-width:480px) and (max-width:859px){.group .outs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:860px){.group-line{min-height:2.8em}.groups{grid-template-columns:repeat(3,minmax(0,1fr))}.group .outs{grid-template-columns:1fr}}
+@media (min-width:600px) and (max-width:959.98px){.group .outs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.group-line{min-height:2.8em}.groups{grid-template-columns:repeat(3,minmax(0,1fr))}.group .outs{grid-template-columns:1fr}}
 .mail-row{flex-direction:column;align-items:flex-start;gap:6px;margin-top:40px;border-top:3px solid var(--ink);padding-top:20px}
 .hello-h{font:900 clamp(40px,6vw,72px)/.9 var(--display);text-transform:uppercase;letter-spacing:-.03em}
 .mail-row .mail{font-size:clamp(17px,2.2vw,22px)}
@@ -589,7 +589,7 @@ html:not(.js) .ctrls{display:none}
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 .stories,.slides{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 @media (min-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.slides{grid-template-columns:repeat(2,minmax(0,1fr))}.stories{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:980px){.pgrid,.stories{grid-template-columns:repeat(3,minmax(0,1fr))}.slides{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:960px){.pgrid,.stories{grid-template-columns:repeat(3,minmax(0,1fr))}.slides{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* the frame, its grounds, its layers */
 .sp{--sp-bg:var(--cream);--sp-fg:var(--ink);position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1;background:var(--sp-bg);color:var(--sp-fg);border:2px solid var(--ink);font-family:var(--sans)}
@@ -723,7 +723,7 @@ html:not(.js) .ctrls{display:none}
 
 /* the rules */
 .krules{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-@media (min-width:760px){.krules{grid-template-columns:repeat(2,minmax(0,1fr))}.krule--wide,.krule--zones{grid-column:1/-1}}
+@media (min-width:960px){.krules{grid-template-columns:repeat(2,minmax(0,1fr))}.krule--wide,.krule--zones{grid-column:1/-1}}
 .krule{display:grid;gap:12px;align-content:start;min-width:0;padding:clamp(16px,2vw,24px);background:var(--cream);border:2px solid var(--ink)}
 .krule h4{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font:900 18px/1.15 var(--display);text-transform:uppercase;letter-spacing:-.005em}
 .krule h4 .lab{font:500 12px/1.3 var(--mono);letter-spacing:.12em;color:var(--red-text)}
@@ -735,7 +735,7 @@ html:not(.js) .ctrls{display:none}
 .krule--never li::before{background:color-mix(in srgb,var(--red) 70%,var(--cream))}
 .krule-s{color:var(--ink-2)}
 .zones{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 24px}
-@media (min-width:700px){.zones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:600px){.zones{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .zone{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
 .zone p{font-size:14px}
 .zn{position:relative;flex:none;background:repeating-linear-gradient(135deg,rgba(79,66,56,.35) 0 2px,transparent 2px 7px),var(--sand);border:2px solid var(--ink)}
@@ -750,7 +750,7 @@ html:not(.js) .ctrls{display:none}
 .tt code{font:500 13px/1.4 var(--mono);letter-spacing:.02em;white-space:nowrap}
 .ch{display:inline-block;width:12px;height:12px;margin-inline-end:7px;border:1.5px solid var(--ink);vertical-align:-1px}
 .ch--red{background:var(--red)}.ch--ink{background:var(--ink)}.ch--teal{background:var(--teal)}.ch--cream{background:var(--cream)}.ch--paper{background:var(--paper)}.ch--sand{background:var(--sand)}
-@media (max-width:640px){
+@media (max-width:599.98px){
   .tt thead{display:none}
   .tt tr{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--ink)}
   .tt tbody tr:first-child{border-top:0}
@@ -775,4 +775,10 @@ html:not(.js) .ctrls{display:none}
 .kit-fold[open]>summary{margin-bottom:18px}
 /* the feed at a phone's proportions on a wide screen (world-13): the grid stays three across and twelve posts, the
    stories three, but neither runs the full measure: each post is held to the ~300 px it has at 1024 px, where the posts are first set three across (BRAND), and no smaller */
-@media (min-width:980px){.feed .pgrid,.feed .stories{max-width:940px}}
+@media (min-width:960px){.feed .pgrid,.feed .stories{max-width:940px}}
+/* the feed's 12 posts on a phone: three across, as Instagram's own grid (2026-11-29 review: a 12-post sideways row had no
+   counter and no tab stop; book.css keeps the row for the brand books' sets). Each thumbnail is still scaled from its cell. */
+@media (max-width:560px){
+  html.pv #feed .pgrid.pv-set--grid.pv-on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;scroll-snap-type:none;padding:0}
+  html.pv #feed .pgrid.pv-set--grid.pv-on>.pv-cell{flex:none}
+}

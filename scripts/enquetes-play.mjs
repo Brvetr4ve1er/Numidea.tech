@@ -82,8 +82,10 @@ async function screenOk(p, where, name, tag) {
     const small = [], app = document.getElementById('enq');
     for (const b of app.querySelectorAll('button')) {
       if (!vis(b)) continue;
-      const q = b.getBoundingClientRect(), min = b.matches('.enq-ring,.enq-part,.enq-verdict,.enq-choose,.enq-go,.enq-next') ? 56 : 44;
-      if (q.height < min - 0.5 || q.width < Math.min(min, 44) - 0.5 || (b.matches('.enq-ring') && q.width < 55.5)) small.push(`${b.className.split(' ')[0]} ${Math.round(q.width)}×${Math.round(q.height)} (${min})`);
+      /* a ring is 56 px, 46 on a phone (under 600 px, so that at 320 the lantern and Kūro keep 9 px apart; mobile pass 2026-11-28) */
+      const ring = b.matches('.enq-ring') ? (innerWidth < 600 ? 46 : 56) : 0;
+      const q = b.getBoundingClientRect(), min = ring || (b.matches('.enq-part,.enq-verdict,.enq-choose,.enq-go,.enq-next') ? 56 : 44);
+      if (q.height < min - 0.5 || q.width < Math.min(min, 44) - 0.5 || (ring && q.width < ring - 0.5)) small.push(`${b.className.split(' ')[0]} ${Math.round(q.width)}×${Math.round(q.height)} (${min})`);
     }
     const rawKey = (app.innerText.match(/\blant\.enq\.[a-z0-9.]+|\{[a-z]+\}/i) || [''])[0];
     const tiny = [...app.querySelectorAll('*')].filter((n) => vis(n) && [...n.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim()) && parseFloat(getComputedStyle(n).fontSize) < 14).map((n) => n.className);
@@ -131,7 +133,10 @@ async function run(lang, w, pathName, path, opt = {}) {
     if (opt.keys) { await press('list'); assert(await p.locator('#enq.is-list').count() === 1 && await p.locator('.enq-art').isHidden(), `${where}: the list view drops the painting`); }
     await press('go'); await screenOk(p, where, 'stall', tag);
     if (!opt.keys) {
-      assert(await p.locator('.enq-ring').count() === D.rings.length + 1 && await p.locator('[data-f="ring-awning"]').count() === 1, `${where}: the painting's rings, tonight's slip on the awning the fourth`);
+      /* a phone shows the crop's three rings, tonight's slip back in the lantern (the owner's phone frame, decision 7 of 2026-11-28);
+         a wider screen the whole painting, the slip on the awning the fourth ring */
+      if (w < 600) assert(await p.locator('.enq-ring').count() === D.rings.length && await p.locator('[data-f="ring-awning"]').count() === 0 && (await p.locator('#enq [data-f="goal"]').textContent()).trim() === T('ui.goalAt.lantern'), `${where}: the crop's three rings, tonight's slip in the lantern`);
+      else assert(await p.locator('.enq-ring').count() === D.rings.length + 1 && await p.locator('[data-f="ring-awning"]').count() === 1, `${where}: the painting's rings, tonight's slip on the awning the fourth`);
       await press('ring-book'); await screenOk(p, where, 'sheet', tag); assert((await p.locator('.enq-talk__t').textContent()) === T('ring.book.line'), `${where}: a ring only looks`);
       await press('crew-yasser'); await screenOk(p, where, 'crew', tag);
     } else assert(await p.locator('.enq-rings-list button').count() === D.rings.length, `${where}: the rings are buttons in the list view`);

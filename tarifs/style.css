@@ -44,7 +44,7 @@ html[dir="rtl"] h1.sec{letter-spacing:0}
   .t-hero>.tarifs-top,#pricing>.t-jump{animation-delay:calc(3 * var(--m-step))}
   html:active-view-transition :is(.t-hero>*,#pricing>.t-jump){animation-play-state:paused}
 }
-@media screen and (min-width:760px){
+@media screen and (min-width:960px){
   .t-hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:calc(2 * var(--col-gap));
     grid-template-areas:"k a" "h a" "l a" "c a";grid-template-rows:auto auto auto 1fr}   /* a taller column of answers grows the last row only: spread over the four, it moved the title as the figures' face arrived */
   .t-hero>.kicker{grid-area:k}
@@ -130,12 +130,15 @@ html[dir="rtl"] .t-jump a{letter-spacing:0;text-transform:none}
   #pricing{--jump-h:0px}
   #pricing>.t-jump{position:static;height:auto;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;margin-top:var(--s-5)}
 }
-/* a phone's row is one line that slides sideways (the chips are 44px, and
-   the two rows they wrapped to took 96px of a screen), fading at its end */
+/* a phone's chips wrap in the flow (2026-11-28 mobile pass: no sideways bar
+   wider than the screen; it was one line sliding sideways, two chips cut at
+   the edge) */
 @media (max-width:599px){
-  #pricing>.t-jump{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);scroll-snap-type:x proximity}
-  html[dir="rtl"] #pricing>.t-jump{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent)}
-  .t-jump a{scroll-snap-align:start}
+  #pricing>.t-jump{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  html[dir="rtl"] #pricing>.t-jump{-webkit-mask-image:none;mask-image:none}
+  #pricing>.t-jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .t-jump a{justify-content:center;padding:0 var(--s-1);text-align:center;min-width:0;overflow-wrap:anywhere}
+  .t-jump a:last-child{margin-inline-end:0}
 }
 /* a short screen (landscape) keeps the chips wrapping, in the flow */
 @media (min-width:600px) and (max-height:520px){
@@ -149,7 +152,7 @@ html[dir="rtl"] .t-jump a{letter-spacing:0;text-transform:none}
 .tarifs-next{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);margin-top:var(--s-8)}
 .tarifs-next .btn{width:100%;justify-content:center}
 .tarifs-top{margin-top:var(--s-6);margin-bottom:0;max-width:640px}
-@media (max-width:559px){.tarifs-next{grid-template-columns:1fr}}
+@media (max-width:599px){.tarifs-next{grid-template-columns:1fr}}
 
 /* ---- the answers on a receipt (W06a, 2026-11-19): cream paper in both
    themes, ink and mono lines, dashed rules between the three ranges, the
@@ -163,7 +166,7 @@ html[dir="rtl"] .t-jump a{letter-spacing:0;text-transform:none}
   -webkit-mask:var(--zz);mask:var(--zz)}
 html[dir="rtl"] .t-receipt{box-shadow:-6px 6px 0 rgba(0,0,0,.28)}
 /* in the hero's narrow second column (760-1099) the widest range and its currency need the receipt's side margins */
-@media screen and (min-width:760px) and (max-width:1099px){.t-receipt{padding-inline:var(--s-3)}.t-receipt .t-range b{font-size:20px}}
+@media screen and (min-width:960px) and (max-width:959px){.t-receipt{padding-inline:var(--s-3)}.t-receipt .t-range b{font-size:20px}}
 .t-receipt .t-ans{margin:0;border-top:1px dashed rgba(33,30,27,.45)}
 .t-receipt .t-ans li{border-bottom:1px dashed rgba(33,30,27,.45)}
 .t-receipt :is(.t-ans-n,.t-time){color:#4A433B}
@@ -201,7 +204,7 @@ html[dir="rtl"] .t-console__cap{font-family:var(--font-ar-body);letter-spacing:0
    source), so it gets its own foot: 32px plus the badge's 12px lift, so the
    NOTRE MODÈLE tab never touches the lead's last line (2026-11-19) */
 #pricing .models>.sec-lead{margin-bottom:calc(var(--s-6) + 12px)}
-@media (min-width:1100px){
+@media (min-width:960px){
   /* the panel floats at the plate's top right, from the 04 numeral down: the
      rule stops at it and the heading starts right under the rule; 200px
      wide, its caption on one line */
@@ -326,7 +329,7 @@ html[dir="rtl"] .t-pl::after{text-align:start;
    14px: below it the figure ran out of its card); from 700 to 799px two
    cards under the recommended one, which takes the row, the others' lists in
    one column ---- */
-@media screen and (min-width:800px) and (max-width:960px){
+@media screen and (min-width:960px) and (max-width:959px){
   .tarifs .tiers{grid-template-columns:repeat(3,minmax(0,1fr))}
   .tarifs .tiers>.tier{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 6;align-content:start;padding:var(--s-4)}
   .tarifs .t-list{display:grid;columns:auto}
@@ -334,23 +337,21 @@ html[dir="rtl"] .t-pl::after{text-align:start;
   .tarifs .tier .t-range{font-size:14px}
   .tarifs .tier .t-pop{inset-inline-start:var(--s-4)}
 }
-@media screen and (min-width:700px) and (max-width:799px){
-  .tarifs .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tarifs .tier-pop{grid-column:1/-1;order:-1}
-  .tarifs .tier:not(.tier-pop) .t-list{columns:1}
-}
+/* 2026-11-28 mobile pass: one order at every width, Essentiel, Studio, Moteur
+   (owner's decision 5): on a tablet the three stack, each card across the
+   page (styles.css "the tiers on a tablet"); Studio no longer jumps first */
 /* the hero's two buttons stack in the narrower column of a tablet */
-@media screen and (min-width:760px) and (max-width:1099px){
+@media screen and (min-width:960px) and (max-width:959px){
   .tarifs-top{grid-template-columns:1fr}
 }
 
 /* ---- the models and what moves a quote, shorter on a phone (T5) ---- */
-@media (max-width:720px){
+@media (max-width:599px){
   .md-grid{gap:var(--s-3);margin-bottom:var(--s-6)}
   .md-card .md-where{padding-top:var(--s-2)}
   .md-sub{margin-bottom:var(--s-3)}
 }
-@media (min-width:340px) and (max-width:720px){
+@media (min-width:340px) and (max-width:599px){
   .md-drivers{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3) var(--s-4)}
   .md-drivers li{padding-inline-start:var(--s-3)}
   .md-drivers span{font-size:var(--t-small);line-height:1.5}
@@ -360,7 +361,7 @@ html[dir="rtl"] .t-pl::after{text-align:start;
    its side (below 600px tall styles.css leaves the panel in the flow above the
    options, out of sight while one ticks them). Two columns, the panel kept in
    view by sticking beside them, under the navbar. ---- */
-@media (min-width:640px) and (max-height:599px){
+@media (min-width:600px) and (max-height:599px){
   .est-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
   .est-out{order:0;position:sticky;top:calc(var(--nav-h) + var(--s-2));align-self:start;border-bottom:0;border-inline-start:1px solid var(--hairline);
     gap:var(--s-1);padding:var(--s-3) var(--s-4)}
@@ -369,20 +370,23 @@ html[dir="rtl"] .t-pl::after{text-align:start;
   .est-out .eo-k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .est-out .btn{min-height:44px;padding-block:var(--s-2);margin-top:var(--s-1)}
 }
+/* 2026-11-28 mobile pass: on a screen 520px tall or less (a phone on its side, now in the tablet band) the panel stays
+   beside the options but in the flow, not stuck: stuck, it and the navbar covered 31% of 844x390 and 33% of 640x400 */
+@media (min-width:600px) and (max-height:520px){.est-out,#pricing:has(>.t-jump) .est-out{position:relative;top:auto}}
 
 /* ---- enh3 (2026-11-23): the jump row from 720px, where its five chips fit.
    No end fade (it drew a dark patch at the row's end in the hero: there is
    nothing past it to hint at); stuck under the navbar (app.js sets .stuck)
    its backing runs the page's full width, so no card shows beside it; in
    the flow it has none (home-22) ---- */
-@media (min-width:720px) and (min-height:521px){
+@media (min-width:600px) and (min-height:521px){
   #pricing>.t-jump{-webkit-mask-image:none;mask-image:none;overflow:visible;
     box-shadow:0 0 0 100vmax var(--nav-glass);clip-path:inset(0 -100vmax)}
   #pricing>.t-jump a:last-child{margin-inline-end:0}
   html.js #pricing>.t-jump:not(.stuck){background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 }
 /* ---- the day-rate callout and the conversion note side by side from 1100 (craft-22: 700px of nothing beside them) ---- */
-@media (min-width:1100px){
+@media (min-width:960px){
   /* a flex row, not a grid (the section bands' gutter check reads a grid's spanned rows as columns) */
   #pricing .market{display:flex;flex-wrap:wrap;column-gap:calc(2 * var(--col-gap));align-items:flex-start}
   #pricing .market>*{flex:0 0 100%}
@@ -414,4 +418,4 @@ html[dir="rtl"] .t-jump a{letter-spacing:0;text-transform:none}
 .mk-table{border:2px solid var(--edge);border-radius:0}
 .mk-table thead th{background:var(--plum);font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;color:var(--ice)}
 .mk-table td{font-variant-numeric:tabular-nums}
-@media (max-width:719px){.mk-table tbody tr{border:2px solid var(--edge);border-radius:0}}
+@media (max-width:599px){.mk-table tbody tr{border:2px solid var(--edge);border-radius:0}}

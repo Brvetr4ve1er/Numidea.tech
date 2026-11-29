@@ -8,7 +8,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-OdR4Lqu2Ftxdm65p/fbLOdw49K5W9cJuvMioeE/+KLE=' 'sha256-jqvmeaJzhI0avE/Byblgel+6lAUwtfzShFKt7DLnhME='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-OdR4Lqu2Ftxdm65p/fbLOdw49K5W9cJuvMioeE/+KLE=' 'sha256-7nGrtypoJGsZcflcGANglSnfi6Qmp0/D1/Y6xTjyTuY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title>إنشاء مواقع ويب في الجزائر | Numidea Labs</title>
 <meta name="description" content="إنشاء مواقع ويب بالعربية والفرنسية والإنجليزية، من 90 000 دج. شاهد الصفحة الرئيسية لموقعك قبل أن تدفع. استوديو ويب في برج بوعريريج، الجزائر.">
 <meta name="theme-color" content="#0A1420">
@@ -137,10 +137,10 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="../assets/fonts.css?v=202611282051">
+<link rel="stylesheet" href="../assets/fonts.css?v=202611290748">
 <!-- themes first: theme blocks are :root[data-theme] (0,2,0); styles.css only reads them -->
-<link rel="stylesheet" href="../assets/themes.css?v=202611282051">
-<link rel="stylesheet" href="../assets/styles.css?v=202611282051">
+<link rel="stylesheet" href="../assets/themes.css?v=202611290748">
+<link rel="stylesheet" href="../assets/styles.css?v=202611290748">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -153,6 +153,26 @@
 <!-- LEGACY THEME (2026-11-28): this page is classique/, the site as it was on 2026-11-26
      (scripts/freeze-classique.mjs). This band goes back to the main page, which clears the choice. -->
 <nav class="idbar" aria-label="تصميم الموقع" data-i18n-aria="identity.nav"><a class="idbar-a" href="../../ar/?identity=numidea" aria-label="هوية نوميديا: العودة إلى الموقع بهويته الحالية" data-i18n-aria="identity.numideaAria" data-i18n="identity.numidea">هوية نوميديا</a></nav>
+<!-- The language row (decision 6, 2026-11-29, scripts/freeze-classique.mjs shell()): in the flow under the band,
+     above the navbar, closable; never floating, never over the content. -->
+<nav class="lang-offer" aria-label="هذه الصفحة بلغة أخرى" hidden><span class="lang-offer-k">لغات أخرى</span><a class="lang-offer-go" href="../" hreflang="fr" lang="fr">Français</a><a class="lang-offer-go" href="../en/" hreflang="en" lang="en">English</a><a class="lang-offer-go" href="./" hreflang="ar" lang="ar" aria-current="page">العربية</a><button type="button" class="lang-offer-x" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></nav>
+<script>
+  (function () {
+    var row = document.querySelector('.lang-offer'), K = 'numidea-lang-offer';
+    if (!row) return;
+    try { if (localStorage.getItem(K)) return; } catch (e) {}
+    var keep = function () { try { localStorage.setItem(K, '1'); } catch (e) {} };
+    var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+    var top = row.querySelector('.lang-offer-go[hreflang="' + first + '"]:not([aria-current])');
+    if (top) row.insertBefore(top, row.querySelector('.lang-offer-k').nextSibling);
+    row.querySelectorAll('.lang-offer-go').forEach(function (a) { a.addEventListener('click', keep); });
+    row.querySelector('.lang-offer-x').addEventListener('click', function () {
+      keep(); row.hidden = true;
+      var n = document.querySelector('.navbar a[href]'); if (n) n.focus(); else document.body.focus();
+    });
+    row.hidden = false;
+  })();
+</script>
 
 
 <!-- ================= NAV ================= -->
@@ -1231,57 +1251,6 @@
   </div>
 </footer>
 
-<!-- The page in the browser's own language, offered, never forced: a
-     visitor whose browser reads Arabic (or English) first and who has
-     chosen no language yet (app.js stores this page's language once
-     it runs, so this is the first visit) is offered that page in one
-     line, in its own name, by the header switch's own link. Following
-     it stores the choice, as the switch does; the close button stores
-     this page's. No redirect: the root stays French for every crawler
-     and every shared link (the x-default). The script is inline, right
-     after the line. The line waits: it appears once the visitor has
-     scrolled past the first screen, or after 8 seconds, never on the first
-     screen, where it sat over the hero capture's headline, and it leaves
-     again after 7 seconds. styles.css floats it at the foot of the screen
-     while it shows: it takes no height from the page, and nothing moves when
-     the deferred app.js arrives. -->
-<p class="lang-offer" hidden><a class="lang-offer-go" href="#top"></a><button type="button" class="lang-offer-x" aria-label="إغلاق" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></p>
-<script>
-  (function () {
-    var bar = document.querySelector('.lang-offer'), here = document.documentElement.getAttribute('lang');
-    var chosen = null;
-    try { chosen = localStorage.getItem('numidea-lang'); } catch (e) { return; }
-    var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
-    var NAMES = { fr: 'Français', en: 'English', ar: 'العربية' };
-    var src = !chosen && NAMES[first] && first !== here && document.querySelector('.navbar .lang a[hreflang="' + first + '"]');
-    if (!bar || !src) return;
-    var go = bar.querySelector('.lang-offer-go'), x = bar.querySelector('.lang-offer-x');
-    var keep = function (l) { try { localStorage.setItem('numidea-lang', l); } catch (e) {} };
-    go.textContent = NAMES[first];
-    go.setAttribute('href', src.getAttribute('href'));
-    go.setAttribute('hreflang', first); go.setAttribute('lang', first);
-    go.addEventListener('click', function () { keep(first); });
-    var gone = false, shown = false, timer = 0;
-    x.addEventListener('click', function () { keep(here); gone = true; bar.hidden = true; });
-    // Offered once, then gone: once the visitor has scrolled past the first
-    // screen, or after 8 seconds, whichever comes first, for 7 seconds. It
-    // stood for the whole page (and, on a phone, between 1,400 and 3,600px of
-    // it), fixed over the work cards' captions, a button of the Aperçu or a
-    // heading on every phone and tablet it was tried on (2026-11-14): a pill
-    // that floats over the content is never where nothing is. The header's
-    // switch is still there.
-    var show = function () {
-      if (shown || gone) return;
-      shown = true; clearTimeout(timer);
-      window.removeEventListener('scroll', onScroll);
-      bar.hidden = false;
-      setTimeout(function () { gone = true; bar.hidden = true; }, 7000);
-    };
-    var onScroll = function () { if (window.scrollY > window.innerHeight * 0.9) show(); };
-    timer = setTimeout(show, 8000);
-    window.addEventListener('scroll', onScroll, { passive: true });
-  })();
-</script>
 
 <!-- phones: the two ways to start, kept in reach once the visitor is past the
      hero; it steps aside while #contact, or the footer just below it, is on
@@ -1302,9 +1271,9 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="../assets/i18n/ar.js?v=202611282051" defer></script>
-<script src="../assets/app.js?v=202611282051" defer></script>
-<script src="../../assets/carry.js?v=202611282051" defer></script>
+<script src="../assets/i18n/ar.js?v=202611290748" defer></script>
+<script src="../assets/app.js?v=202611290748" defer></script>
+<script src="../../assets/carry.js?v=202611290748" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 </body>

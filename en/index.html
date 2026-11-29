@@ -8,7 +8,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-oXacp1JjO2sb8bUWkolFmfRrxC6IM3PlEtdg6cjMRK8=' 'sha256-Nqnn8clbgv+5l0PgxcTOldg8mkMKrFn4TvPL+rYUUGg=' 'sha256-jqvmeaJzhI0avE/Byblgel+6lAUwtfzShFKt7DLnhME='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-oXacp1JjO2sb8bUWkolFmfRrxC6IM3PlEtdg6cjMRK8=' 'sha256-o3G8PYtC821qn4/uYA2DYsKtTQvoDF38y6EFov+w7GI=' 'sha256-Nqnn8clbgv+5l0PgxcTOldg8mkMKrFn4TvPL+rYUUGg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title>Website design and development in Algeria | Numidea Labs</title>
 <meta name="description" content="Website design and development in English, French and Arabic, from 90,000 DZD. See your homepage before you pay. A web studio in Bordj Bou Arréridj, Algeria.">
 <meta name="theme-color" content="#211E1B">
@@ -219,10 +219,12 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="../assets/fonts.css?v=202611282051">
+<link rel="stylesheet" href="../assets/fonts.css?v=202611290748">
 <!-- themes first: theme blocks are :root[data-theme] (0,2,0); styles.css only reads them -->
-<link rel="stylesheet" href="../assets/themes.css?v=202611282051">
-<link rel="stylesheet" href="../assets/styles.css?v=202611282051">
+<link rel="stylesheet" href="../assets/themes.css?v=202611290748">
+<!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
+     the full sheet loads right before <main>, below -->
+<link rel="stylesheet" href="../assets/home-first.css?v=202611290748">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -237,6 +239,33 @@
      its accessible name says what it does in the page's language. A plain
      link: classique/ stores the choice (see the head script). -->
 <nav class="idbar" aria-label="Site theme" data-i18n-aria="identity.nav"><a class="idbar-a" href="../classique/en/?identity=classique" aria-label="LEGACY THEME: see the site in its former theme, clean and professional" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></nav>
+<!-- The language row (owner's decision 6, 2026-11-28): one line at the very
+     top of the page, in the flow, at every width, under the LEGACY THEME
+     band and above the navbar: the page's other languages, each named in
+     its own, and a close button. Never floating, never over the content, no
+     extra fixed bar. The links carry hreflang, so build-lang.mjs points them
+     from each language's page and marks the current one, which the sheet
+     hides. The browser's first language, when it is one of them, comes
+     first. The script runs right after the row, before the rest of the page
+     is parsed, so showing it moves nothing; closing it (or following a link)
+     is remembered (numidea-lang-offer); with storage blocked it simply shows.
+     The Arabic name is set in the system's face on the French and English
+     pages: the Arabic web font stays the Arabic page's. -->
+<nav class="lang-offer" aria-label="This page in another language" data-i18n-aria="langOffer.aria" hidden><span class="lang-offer-k" data-i18n="langOffer.k">Also in</span><a class="lang-offer-go" href="../" hreflang="fr" lang="fr">Français</a><a class="lang-offer-go" href="../en/" hreflang="en" lang="en" aria-current="page">English</a><a class="lang-offer-go" href="../ar/" hreflang="ar" lang="ar">العربية</a><button type="button" class="lang-offer-x" aria-label="Close" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></nav>
+<script>
+  (function () {
+    var row = document.querySelector('.lang-offer'), K = 'numidea-lang-offer';
+    if (!row) return;
+    try { if (localStorage.getItem(K)) return; } catch (e) {}
+    var keep = function () { try { localStorage.setItem(K, '1'); } catch (e) {} };
+    var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+    var top = row.querySelector('.lang-offer-go[hreflang="' + first + '"]:not([aria-current])');
+    if (top) row.insertBefore(top, row.querySelector('.lang-offer-k').nextSibling);
+    row.querySelectorAll('.lang-offer-go').forEach(function (a) { a.addEventListener('click', keep); });
+    row.querySelector('.lang-offer-x').addEventListener('click', function () { keep(); row.hidden = true; var n = document.querySelector('.navbar a[href]'); if (n) n.focus(); });
+    row.hidden = false;
+  })();
+</script>
 
 
 <!-- ================= NAV ================= -->
@@ -350,7 +379,7 @@
      (the empty script makes Firefox wait too). scripts/build-first.mjs says
      more. (menu.css came again after it until 2026-11-28, when the menu
      moved to the Studio.) -->
-<link rel="stylesheet" href="../assets/styles.css?v=202611282051">
+<link rel="stylesheet" href="../assets/styles.css?v=202611290748">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -419,65 +448,6 @@
       </ul>
     </div>
   </section>
-
-  <!-- ================= PORTALS (world map thread, 2026-11-27) =================
-       The four ways into the Numidea world (under the hero and the proof since
-       2026-11-28, when the menu above them moved to the Studio): one wide
-       primary (La Carte, the HQ: the map the stores sit on) and three store
-       gates. The three store gates open the owner's store, tr4velerz.studio
-       (shop/ in this repo); each lands on a "Bientôt" page there until it fills.
-       La Carte stays sealed (no link) until the map page exists.
-       Game hooks (game loop spec, slice 4): data-city, the empty
-       data-game-stamp spans, data-game-badge on the HQ chip, ?from=numidea on
-       the store links (not on "Toutes les boutiques": check.mjs pairs it with
-       the showcase's plain URL). Rank never gates a store link. Plan: the doc "La carte du monde Numidea". The map
-       is a hand-drawn silhouette of Algeria, not survey-accurate. -->
-  <nav class="portals" aria-label="The Numidea world: the map and the stores" data-i18n-aria="portals.aria">
-    <p class="portals-k kicker" data-i18n="portals.k">The Numidea world · 4 portals</p>
-    <div class="portal portal-hq is-sealed" data-city="hq">
-        <div class="portal-tx">
-          <span class="portal-city" data-i18n="portals.hq.city">HQ · Bordj Bou Arréridj</span>
-          <span class="portal-lab" data-i18n="portals.hq.label">The Map</span>
-          <span class="portal-sub" data-i18n="portals.hq.sub">All of Algeria, one store per city. The studio sits at the centre.</span>
-          <span class="portal-stamp" data-game-stamp hidden></span>
-          <span class="portal-chip" data-i18n="portals.soon" data-game-badge>Soon</span>
-        </div>
-        <span class="kseal" aria-hidden="true">技</span>
-        <svg class="portal-map" viewBox="0 0 430 420" aria-hidden="true" focusable="false">
-          <path class="pm-land" d="M136 53 180 35 240 15 280 15 352 13 348 51 344 77 332 95 370 161 376 209 378 242 386 288 418 308 330 365 296 398 264 405 244 407 242 389 204 370 84 275 6 224 6 194 40 176 80 167 108 145 156 119 152 103 146 70Z"/>
-          <path class="pm-route" d="M275 32 167 40M275 32 253 110 291 324"/>
-          <circle class="pm-pin pm-hq" cx="275" cy="32" r="9"/>
-          <circle class="pm-pin" cx="167" cy="40" r="6"/>
-          <circle class="pm-pin" cx="253" cy="110" r="6"/>
-          <circle class="pm-pin" cx="291" cy="324" r="6"/>
-        </svg>
-    </div>
-    <ul class="portals-grid">
-      <li class="portal" data-city="oran"><a class="portal-a" href="https://tr4velerz.studio/?from=numidea" target="_blank" rel="noopener">
-        <span class="portal-city" data-i18n="portals.wear.city">Oran</span>
-        <span class="portal-lab" data-i18n="portals.wear.label">The Wardrobe</span>
-        <span class="portal-sub" data-i18n="portals.wear.sub">Clothing, mangas, stickers: all the merch, on <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (opens in a new tab)</span></span>
-        <span class="portal-stamp" data-game-stamp hidden></span>
-        <span class="portal-chip" data-i18n="portals.soon">Soon</span>
-      </a></li>
-      <li class="portal" data-city="tamanrasset"><a class="portal-a" href="https://tr4velerz.studio/?from=numidea" target="_blank" rel="noopener">
-        <span class="portal-city" data-i18n="portals.arcade.city">Tamanrasset</span>
-        <span class="portal-lab" data-i18n="portals.arcade.label">The Arcade</span>
-        <span class="portal-sub" data-i18n="portals.arcade.sub">Our games, to download, on <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (opens in a new tab)</span></span>
-        <span class="portal-stamp" data-game-stamp hidden></span>
-        <span class="portal-chip" data-i18n="portals.arcade.chip">Soon</span>
-      </a></li>
-      <li class="portal" data-city="ghardaia"><a class="portal-a" href="https://tr4velerz.studio/?from=numidea" target="_blank" rel="noopener">
-        <span class="portal-city" data-i18n="portals.apps.city">Ghardaïa</span>
-        <span class="portal-lab" data-i18n="portals.apps.label">The App Shelf</span>
-        <span class="portal-sub" data-i18n="portals.apps.sub">Our apps, on <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (opens in a new tab)</span></span>
-        <span class="portal-stamp" data-game-stamp hidden></span>
-        <span class="portal-chip" data-i18n="portals.apps.chip">Soon</span>
-      </a></li>
-    </ul>
-    <p class="portals-all"><a href="https://tr4velerz.studio/" data-client="tr4velerz" target="_blank" rel="noopener" data-i18n="portals.all">All the stores: <bdi>tr4velerz.studio</bdi> <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
-  </nav>
-
 
   <!-- ================= SELECTED WORK ================= -->
   <section id="work" aria-labelledby="work-h">
@@ -979,6 +949,65 @@
 
 
 
+  <!-- ================= PORTALS (world map thread, 2026-11-27) =================
+       The four ways into the Numidea world (under the hero and the proof since
+       2026-11-28, when the menu above them moved to the Studio): one wide
+       primary (La Carte, the HQ: the map the stores sit on) and three store
+       gates. The three store gates open the owner's store, tr4velerz.studio
+       (shop/ in this repo); they link, so they carry no « Bientôt » label
+       (owner's audit, 28 Nov): only La Carte, still sealed, does. Below the
+       offer and the prices since 2026-11-28 (the same audit: a buyer met four
+       "not yet" doors before the offer); they were under the hero and the proof.
+       La Carte stays sealed (no link) until the map page exists.
+       Game hooks (game loop spec, slice 4): data-city, the empty
+       data-game-stamp spans, data-game-badge on the HQ chip, ?from=numidea on
+       the store links (not on "Toutes les boutiques": check.mjs pairs it with
+       the showcase's plain URL). Rank never gates a store link. Plan: the doc "La carte du monde Numidea". The map
+       is a hand-drawn silhouette of Algeria, not survey-accurate. -->
+  <nav class="portals" aria-label="The Numidea world: the map and the stores" data-i18n-aria="portals.aria">
+    <p class="portals-k kicker" data-i18n="portals.k">The Numidea world · 4 portals</p>
+    <div class="portal portal-hq is-sealed" data-city="hq">
+        <div class="portal-tx">
+          <span class="portal-city" data-i18n="portals.hq.city">HQ · Bordj Bou Arréridj</span>
+          <span class="portal-lab" data-i18n="portals.hq.label">The Map</span>
+          <span class="portal-sub" data-i18n="portals.hq.sub">All of Algeria, one store per city. The studio sits at the centre.</span>
+          <span class="portal-stamp" data-game-stamp hidden></span>
+          <span class="portal-chip" data-i18n="portals.soon" data-game-badge>Soon</span>
+        </div>
+        <span class="kseal" aria-hidden="true">技</span>
+        <svg class="portal-map" viewBox="0 0 430 420" aria-hidden="true" focusable="false">
+          <path class="pm-land" d="M136 53 180 35 240 15 280 15 352 13 348 51 344 77 332 95 370 161 376 209 378 242 386 288 418 308 330 365 296 398 264 405 244 407 242 389 204 370 84 275 6 224 6 194 40 176 80 167 108 145 156 119 152 103 146 70Z"/>
+          <path class="pm-route" d="M275 32 167 40M275 32 253 110 291 324"/>
+          <circle class="pm-pin pm-hq" cx="275" cy="32" r="9"/>
+          <circle class="pm-pin" cx="167" cy="40" r="6"/>
+          <circle class="pm-pin" cx="253" cy="110" r="6"/>
+          <circle class="pm-pin" cx="291" cy="324" r="6"/>
+        </svg>
+    </div>
+    <ul class="portals-grid">
+      <li class="portal" data-city="oran"><a class="portal-a" href="https://tr4velerz.studio/?from=numidea" target="_blank" rel="noopener">
+        <span class="portal-city" data-i18n="portals.wear.city">Oran</span>
+        <span class="portal-lab" data-i18n="portals.wear.label">The Wardrobe</span>
+        <span class="portal-sub" data-i18n="portals.wear.sub">Clothing, mangas, stickers: all the merch, on <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (opens in a new tab)</span></span>
+        <span class="portal-stamp" data-game-stamp hidden></span>
+      </a></li>
+      <li class="portal" data-city="tamanrasset"><a class="portal-a" href="https://tr4velerz.studio/?from=numidea" target="_blank" rel="noopener">
+        <span class="portal-city" data-i18n="portals.arcade.city">Tamanrasset</span>
+        <span class="portal-lab" data-i18n="portals.arcade.label">The Arcade</span>
+        <span class="portal-sub" data-i18n="portals.arcade.sub">Our games, to download, on <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (opens in a new tab)</span></span>
+        <span class="portal-stamp" data-game-stamp hidden></span>
+      </a></li>
+      <li class="portal" data-city="ghardaia"><a class="portal-a" href="https://tr4velerz.studio/?from=numidea" target="_blank" rel="noopener">
+        <span class="portal-city" data-i18n="portals.apps.city">Ghardaïa</span>
+        <span class="portal-lab" data-i18n="portals.apps.label">The App Shelf</span>
+        <span class="portal-sub" data-i18n="portals.apps.sub">Our apps, on <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (opens in a new tab)</span></span>
+        <span class="portal-stamp" data-game-stamp hidden></span>
+      </a></li>
+    </ul>
+    <p class="portals-all"><a href="https://tr4velerz.studio/" data-client="tr4velerz" target="_blank" rel="noopener" data-i18n="portals.all">All the stores: <bdi>tr4velerz.studio</bdi> <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+  </nav>
+
+
   <!-- ================= FOUNDER ================= -->
 
   <section id="founder" class="band" aria-labelledby="founder-h">
@@ -1315,58 +1344,6 @@
   </div>
 </footer>
 
-<!-- The page in the browser's own language, offered, never forced: a
-     visitor whose browser reads Arabic (or English) first and who has
-     chosen no language yet (app.js stores this page's language once
-     it runs, so this is the first visit) is offered that page in one
-     line, in its own name, by the header switch's own link. Following
-     it stores the choice, as the switch does; the close button stores
-     this page's. No redirect: the root stays French for every crawler
-     and every shared link (the x-default). The script is inline, right
-     after the line. The line waits: it appears once the visitor has
-     scrolled past the first screen, or after 8 seconds, never on the first
-     screen, where it sat over the first screen's headline, and it leaves
-     again after 7 seconds. styles.css floats it at the foot of the screen
-     while it shows: it takes no height from the page, and nothing moves when
-     the deferred app.js arrives. -->
-<p class="lang-offer" hidden><a class="lang-offer-go" href="#top"></a><button type="button" class="lang-offer-x" aria-label="Close" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></p>
-<script>
-  (function () {
-    var bar = document.querySelector('.lang-offer'), here = document.documentElement.getAttribute('lang');
-    var chosen = null;
-    try { chosen = localStorage.getItem('numidea-lang'); } catch (e) { return; }
-    var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
-    var NAMES = { fr: 'Français', en: 'English', ar: 'العربية' };
-    var src = !chosen && NAMES[first] && first !== here && document.querySelector('.navbar .lang a[hreflang="' + first + '"]');
-    if (!bar || !src) return;
-    var go = bar.querySelector('.lang-offer-go'), x = bar.querySelector('.lang-offer-x');
-    var keep = function (l) { try { localStorage.setItem('numidea-lang', l); } catch (e) {} };
-    go.textContent = NAMES[first];
-    go.setAttribute('href', src.getAttribute('href'));
-    go.setAttribute('hreflang', first); go.setAttribute('lang', first);
-    go.addEventListener('click', function () { keep(first); });
-    var gone = false, shown = false, timer = 0;
-    x.addEventListener('click', function () { keep(here); gone = true; bar.hidden = true; });
-    // Offered once, then gone: once the visitor has scrolled past the first
-    // screen, or after 8 seconds, whichever comes first, for 7 seconds. It
-    // stood for the whole page (and, on a phone, between 1,400 and 3,600px of
-    // it), fixed over the work cards' captions, a button of the Aperçu or a
-    // heading on every phone and tablet it was tried on (2026-11-14): a pill
-    // that floats over the content is never where nothing is. The header's
-    // switch is still there.
-    var show = function () {
-      if (shown || gone) return;
-      shown = true; clearTimeout(timer);
-      window.removeEventListener('scroll', onScroll);
-      bar.hidden = false;
-      setTimeout(function () { gone = true; bar.hidden = true; }, 7000);
-    };
-    var onScroll = function () { if (window.scrollY > window.innerHeight * 0.9) show(); };
-    timer = setTimeout(show, 8000);
-    window.addEventListener('scroll', onScroll, { passive: true });
-  })();
-</script>
-
 <!-- phones: the two ways to start, kept in reach once the visitor is past the
      menu and the offer band; it steps aside while #contact, or the footer just below it, is on
      screen, where #contact already offers both -->
@@ -1386,10 +1363,10 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="../assets/i18n/en.js?v=202611282051" defer></script>
+<script src="../assets/i18n/en.js?v=202611290748" defer></script>
 
-<script src="../assets/app.js?v=202611282051" defer></script>
-<script src="../assets/carry.js?v=202611282051" defer></script>
+<script src="../assets/app.js?v=202611290748" defer></script>
+<script src="../assets/carry.js?v=202611290748" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">

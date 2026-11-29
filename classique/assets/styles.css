@@ -4826,10 +4826,31 @@ html[dir="rtl"] .hero-h .swash{background-position:100% 100%}
 .idbar-a:hover{color:var(--ice)}
 .idbar-a:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
 html[dir="rtl"] .idbar-a{letter-spacing:0;font-size:13px}
-.navbar{top:var(--idbar-h)}
-@supports (animation-timeline:scroll()){
-  .navbar{top:0;translate:0 var(--idbar-h);animation:idbar-lift linear both;animation-timeline:scroll(root);animation-range:0 var(--idbar-h)}
-}
-@supports not (animation-timeline:scroll()){.idbar{position:sticky;top:0}}
-@keyframes idbar-lift{to{translate:none}}
+/* 2026-11-28 mobile pass, a shell fix only (the look stays frozen): the navbar is in the flow under the band and sticks at
+   the top once the band has scrolled away (sticky, not fixed + a scroll-timeline lift, which left it 45px down the screen
+   with reduced motion on); the negative margin gives its height back, so every --nav-h padding holds */
+.navbar{position:sticky;top:0;margin-block-end:calc(-1 * var(--nav-h))}
 @media print{.idbar{display:none}}
+
+/* ---- shell (2026-11-29 review, scripts/freeze-classique.mjs SHELL_CSS): the language row, in the flow ---- */
+.lang-offer{position:relative;inset:auto;z-index:101;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 var(--s-2);margin:0;
+  min-height:44px;padding:0 max(4px,env(safe-area-inset-right)) 0 max(var(--gutter),env(safe-area-inset-left));border:0;border-bottom:1px solid var(--hairline-2);border-radius:0;
+  background:var(--navy);box-shadow:none;transform:none;font-size:var(--t-small);color:var(--muted)}
+html.mbar-on .lang-offer{transform:none}
+.lang-offer[hidden]{display:none}
+.lang-offer-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase}
+html[dir="rtl"] .lang-offer-k{letter-spacing:0;text-transform:none}
+.lang-offer-go{text-decoration:underline;text-underline-offset:4px}
+.lang-offer .lang-offer-go[aria-current]{display:none}
+.lang-offer-go:not([aria-current])~.lang-offer-go:not([aria-current])::before{content:"·";content:"·" / "";margin-inline-end:var(--s-2);color:var(--muted);text-decoration:none;display:inline-block}
+html[dir="ltr"] .lang-offer .lang-offer-go[lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+.lang-offer-x{margin-inline-start:var(--s-2)}
+.lang-offer-go:focus-visible,.lang-offer-x:focus-visible{outline:2px solid var(--crimson);outline-offset:-2px}
+@media (prefers-reduced-motion:no-preference){.lang-offer,.lang-offer[hidden]{transition:none}}
+@media (max-width:720px){.lang-offer,html.mbar-on .lang-offer{top:auto;bottom:auto;inset-inline:auto;justify-content:center;transform:none}}
+/* the four client cases stack on a phone (decision 4), the rail and its dots off */
+@media (max-width:720px){
+  #work .work-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6) 0;margin-inline:0;padding:0;overflow:visible;scroll-snap-type:none}
+  #work .work-grid>.proj{flex:none}
+  .rail-dots{display:none!important}
+}

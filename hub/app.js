@@ -1699,8 +1699,14 @@
     var paint = function () {
       if (!swipes()) return;
       var rr = row.getBoundingClientRect(), rtl = root.dir === 'rtl', max = row.scrollWidth - row.clientWidth, k = 0;
-      items.forEach(function (it) { var r = it.getBoundingClientRect(); if ((rtl ? r.left >= rr.left - 4 : r.right <= rr.right + 4)) k++; });
-      nEl.textContent = Math.max(1, k) + ' / ' + items.length;
+      var f = 0;
+      items.forEach(function (it, i) { var r = it.getBoundingClientRect(); if ((rtl ? r.left >= rr.left - 4 : r.right <= rr.right + 4)) k++; if (!f && (rtl ? r.right <= rr.right + 4 : r.left >= rr.left - 4)) f = i + 1; });
+      /* the place over the whole collection: a row continued by another (the Lab's 12, then 23 more under « Voir les
+         35 pièces ») says where it starts (data-row-start) and the total (data-row-total); with several cards on screen
+         the count is their range, « 1–4 / 35 », so it reads 1 at rest and the total at the end (2026-11-29 review) */
+      var o = Number(row.getAttribute('data-row-start')) || 0, tot = Number(row.getAttribute('data-row-total')) || items.length;
+      k = Math.max(1, k); f = Math.max(1, Math.min(f || 1, k));
+      nEl.textContent = (f < k ? (o + f) + '–' + (o + k) : String(o + k)) + ' / ' + tot;
       bar.style.setProperty('--p', max > 0 ? Math.abs(row.scrollLeft) / max : 0);
       pEl.parentNode.style.setProperty('--p', max > 0 ? Math.abs(row.scrollLeft) / max : 0);
     };

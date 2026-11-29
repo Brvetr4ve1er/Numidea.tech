@@ -75,7 +75,7 @@ html.js .note-nojs,html.js .board__nojs{display:none}
 /* hero: navy copy beside the art, never under a gradient (§0.7); the layer stack is dir=ltr */
 .hero{position:relative;margin:24px 0 56px;background:var(--navy);color:var(--cream);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center}
 .hero__copy{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:clamp(24px,3.4vw,56px);min-width:0;container-type:inline-size;align-self:stretch}
-.hero__stage{min-width:0;align-self:end}
+.hero__stage{min-width:0;align-self:center}
 .hero__art{position:relative;width:100%;max-width:1200px;aspect-ratio:3/2;margin-inline:auto;container-type:size}
 .hero__back{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .hero__lead,.hero__comp,.hero__prop{position:absolute;filter:drop-shadow(6px 6px 0 rgba(33,30,27,.55))}
@@ -120,7 +120,7 @@ html.js .note-nojs,html.js .board__nojs{display:none}
 .layout{display:grid;grid-template-columns:212px minmax(0,1fr);gap:18px;align-items:start}
 .list{position:sticky;top:14px;display:grid;gap:6px}
 /* a list taller than the screen (33 districts) scrolls within itself, so Tab brings a district into view */
-@media (min-width:1011px){.list{max-height:calc(100vh - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 10px 10px 4px;margin:-4px -10px -10px -4px}}
+@media (min-width:960px){.list{max-height:calc(100vh - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 10px 10px 4px;margin:-4px -10px -10px -4px}}
 .list__act{font:700 var(--fs-label)/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 0 2px}
 .list__act--side{color:var(--teal-text)}
 :lang(ar) .list__act{letter-spacing:0;text-transform:none;font-family:var(--f-body);font-size:var(--fs-small)}
@@ -137,6 +137,7 @@ html.js .note-nojs,html.js .board__nojs{display:none}
 .list__btn[data-lt-state=answered] .list__mk:dir(rtl){background:linear-gradient(-90deg,currentColor 50%,transparent 50%)}
 .list__btn[data-lt-state=done] .list__mk{background:currentColor}
 .acts{display:none}
+.list__grp{display:contents}.list__i{display:none}
 .view{min-width:0}
 html.js .district:not(.is-current){display:none}
 .district+.district{margin-top:48px}
@@ -186,7 +187,7 @@ html.motion-off .layer{transform:none!important}
 .dossier__ex{display:grid;gap:4px;padding:12px 14px;border:1px dashed var(--line);background:rgba(33,30,27,.03)}
 .dossier__ext{font:800 var(--fs-lead)/1.25 var(--f-body)}
 .dossier__exb{font-size:var(--fs-body);line-height:1.5;color:var(--muted)}
-@media (min-width:1011px){
+@media (min-width:960px){
   .dossier--after{align-self:stretch;display:flex;flex-direction:column}
   .dossier--after .dossier__ex{margin-top:auto}
   .dossier--after .to-ex{align-self:flex-start}
@@ -284,7 +285,7 @@ html.motion-off .layer{transform:none!important}
 .note[data-done=true]{border-inline-start:5px solid var(--teal)}
 .note__go{font-weight:800;text-decoration:underline;min-height:24px}
 /* phones: a 44 px target */
-@media (max-width:650px){.note__go{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:599.98px){.note__go{display:inline-flex;align-items:center;min-height:44px}}
 .note__hand{font-size:var(--fs-small);color:var(--muted)}
 .note__dec{font-size:var(--fs-small);font-weight:700;color:var(--teal-text)}
 html.js .note:not([data-done=true]){display:none}
@@ -322,7 +323,7 @@ html:not(.js) .ks img,html:not(.js) .ks__d,html:not(.js) .ks__n{display:none}
 .menu__h{font:900 var(--fs-h4)/1 var(--f-cond);letter-spacing:0;text-transform:uppercase}
 .menu__list{display:grid;gap:4px}
 .menu__motion{margin-bottom:10px}
-@media (min-width:651px){.menu__motion{display:none!important}}
+@media (min-width:960px){.menu__motion{display:none!important}}
 .menu__list a{display:flex;align-items:center;min-height:48px;padding:0 12px;border:1px solid var(--ink);background:#fff8ee;font-weight:800;text-decoration:none}
 .menu__list a:hover{background:#F6E2BF}
 
@@ -378,7 +379,7 @@ html:not(.js) .ks img,html:not(.js) .ks__d,html:not(.js) .ks__n{display:none}
 .slot__cat{position:absolute;left:50%;top:24px;width:42%;height:auto;margin-left:-14%;transform:rotate(-4deg);filter:drop-shadow(3px 3px 0 rgba(33,30,27,.5))}
 /* books of their own heights stand on the plank (align-items:start, review 2026-11-22) */
 .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px;align-items:start;padding-inline:6px}
-@media (min-width:900px){
+@media (min-width:960px){
   .book:only-child{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
   .book:only-child .book__link{display:flex;align-items:center;height:100%;border-bottom:0;border-inline-end:2px solid var(--ink)}
   .book:only-child .book__obj{flex:1}
@@ -445,23 +446,37 @@ html:not(.js) .ks img,html:not(.js) .ks__d,html:not(.js) .ks__n{display:none}
 .pass__act{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
 .pass__act .lnk{display:inline-flex;align-items:center;min-height:44px}
 
-/* 1011 to 1279 (L-03): the bar keeps the courses, the toolbox, the night cases; the rest is in the Menu */
-@media (min-width:1011px) and (max-width:1279px){.lt-shelf .mast__more,.lt-shelf .mast__cta{display:none}.lt-shelf .menu-btn{display:inline-flex}}
-/* ---------- ≤ 1010: act strip, select, mini bar, Menu ---------- */
-@media (max-width:1010px){
+/* 960 to 1439 (L-03; to 1439 since 2026-11-28: at 1280 the bar wrapped to two rows): the bar keeps the courses, the toolbox, the night cases; the rest is in the Menu */
+@media (min-width:960px) and (max-width:1439.98px){.lt-shelf .mast__more,.lt-shelf .mast__cta{display:none}.lt-shelf .menu-btn{display:inline-flex}}
+/* ---------- < 960 (phones and tablets): the route as a path, the mini bar, Menu ---------- */
+@media (max-width:959.98px){
   .mast__title,.mast__nav{display:none}
   html:not(.js) .mast__nav{display:flex;flex-wrap:wrap;flex-basis:100%}
   .menu-btn{display:inline-flex}
   .mast{justify-content:space-between}
+  /* one row from 959 down: the way back and the Mouvement switch are in the Menu, « Commencer un cours » leaves it under 1440 (it wrapped to two rows at 600) */
+  .mast>.mast__back,.mast__motion,.mast__cta{display:none}.mast .lang{margin-inline-start:auto}
   .hero{display:flex;flex-direction:column;align-items:stretch}
   .hero__copy{padding:32px 28px 26px}
   .hero__stage{width:100%}
-  .hero__h,.hero--shelf .hero__h{font-size:var(--fs-h1)}
-  :lang(ar) .hero__h{font-size:var(--fs-h1)}
+  /* the title never grows as the screen narrows (it was 44 px at 1024 and 80 at 900): at most its 960 px size */
+  .hero__h{font-size:min(var(--fs-h2),2.75rem)}
+  .hero--shelf .hero__h,.hero__h--long,:lang(ar) .hero__h{font-size:2.5rem}
   .layout{display:block}
-  html.js .list{position:static;display:block}
-  html.js .list__act,html.js .list__ul{display:none}
-  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  /* the route (decision 7): one vertical path, each stop's full name and « n / N », the stop on show under it; a
+     tablet sets the acts two to a row; a long atlas (over 12 stops) lists the act on show, the acts as chips */
+  html.js .list{position:static;display:grid;grid-template-columns:minmax(0,1fr);gap:14px 18px;margin-bottom:22px}
+  .list__grp{display:grid;gap:8px;align-content:start}
+  .list__act{padding:0}
+  .list__ul{position:relative;gap:8px}
+  .list__ul::before{content:"";position:absolute;inset-block:14px;inset-inline-start:19px;border-inline-start:2px dashed var(--ink);pointer-events:none}
+  .list__btn{position:relative;min-height:52px}
+  .list__w{flex:1}
+  .list__i{display:inline;flex:none;font:700 var(--fs-small)/1 var(--f-mono);color:var(--muted);white-space:nowrap}
+  .list__btn[aria-current=true] .list__i{color:inherit}
+  .acts{display:none}
+  .list--many .acts{display:flex;flex-wrap:wrap;gap:8px}
+  html.js .list--many .list__grp:not(.is-current){display:none}
   .chip{min-height:44px;padding:8px 14px;background:var(--cream);border:1px solid var(--ink);font-weight:800}
   .chip[aria-pressed=true]{background:var(--ink);color:var(--cream)}
   .mini{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:30;margin:0 calc(-1 * var(--gut)) 14px;padding:8px var(--gut);background:var(--paper);border-block:2px solid var(--ink)}
@@ -469,8 +484,9 @@ html:not(.js) .ks img,html:not(.js) .ks__d,html:not(.js) .ks__n{display:none}
   .mini__arrow::before{content:"›";font:900 var(--fs-h4)/1 var(--f-disp)}
   .mini__arrow--prev::before{content:"‹"}
   /* no :dir(rtl) swap: bidi mirrors ‹ and › */
-  .mini__pos{font:700 var(--fs-small) var(--f-mono);min-width:56px;text-align:center}
-  .jump{flex:1;min-width:0;position:relative}
+  .mini__pos{flex:1;font:700 var(--fs-small) var(--f-mono);min-width:56px;text-align:center}
+  /* the path lists every stop by its full name: the bar keeps « n / N » and its arrows, not a cut-off picker */
+  .jump{display:none;flex:1;min-width:0;position:relative}
   .jump select{width:100%;min-height:44px;padding:6px 8px;padding-inline-end:30px;background:var(--cream);border:1px solid var(--ink);font-weight:700;appearance:none;-webkit-appearance:none;border-radius:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
   .jump::after{content:"";position:absolute;inset-inline-end:12px;top:50%;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
   .mini__l{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;font-weight:700;font-size:var(--fs-small);background:var(--cream);border:1px solid var(--ink);text-decoration:none;white-space:nowrap}
@@ -483,8 +499,13 @@ html:not(.js) .ks img,html:not(.js) .ks__d,html:not(.js) .ks__n{display:none}
   .case{padding:12px 14px}
   .case__art{display:none}
 }
-/* ---------- ≤ 650: phones; the plate at column width, the district's name above it (first screen) ---------- */
-@media (max-width:650px){
+/* ---------- 600 to 959: tablets, the same at either hold: the route's acts and the tree's key two to a row ---------- */
+@media (min-width:600px) and (max-width:959.98px){
+  html.js .list:not(.list--many){grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.js [data-lt-atlas=route] .list{grid-template-columns:1fr}   /* route: one path, 1-8 (2026-11-29) */
+}
+/* ---------- < 600: phones; the plate at column width, the district's name above it (first screen) ---------- */
+@media (max-width:599.98px){
   .stage{grid-template-columns:1fr}
   .dio__cap{order:0;margin:0 0 10px}
   .dio__name{display:block;font:900 var(--fs-h3)/.95 var(--f-cond);letter-spacing:0;text-transform:uppercase;margin-bottom:6px}
@@ -504,8 +525,6 @@ html:not(.js) .ks img,html:not(.js) .ks__d,html:not(.js) .ks__n{display:none}
   .motion span:last-child{font-size:var(--fs-small)}
   .hero{margin:16px 0 40px}
   .hero__copy{padding:26px 20px 22px}
-  .hero__h,.hero--shelf .hero__h{font-size:var(--fs-h1)}
-  :lang(ar) .hero__h{font-size:var(--fs-h2)}
   .heading h2{font-size:var(--fs-h2)}
   .hud{text-align:start;justify-items:start}
   .case{flex-direction:column;align-items:stretch}
@@ -514,7 +533,6 @@ html:not(.js) .ks img,html:not(.js) .ks__d,html:not(.js) .ks__n{display:none}
   .dio__cap strong{font-size:var(--fs-body)}
   .dossier__h{font-size:var(--fs-h3)}
   .mini{gap:6px}
-  .mini__pos{display:none}
   .terrain__head{flex-direction:column}
   .klanes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ksample{min-width:0;width:calc(50% - 5px)}
@@ -573,12 +591,12 @@ html:not(.js) .ks img,html:not(.js) .ks__d,html:not(.js) .ks__n{display:none}
   html:not(.motion-off) .book:is(:hover,:focus-within) .book__obj>.book__cover{transform:rotateY(-38deg) scale(.9)}
   html:not(.motion-off) .book:is(:hover,:focus-within) .book__obj:dir(rtl)>.book__cover{transform:rotateY(38deg) scale(.9)}
 }
-@media (max-width:520px){.book__link{padding:18px 22px 34px}.book__link--cast{padding-top:44px}}
+@media (max-width:599.98px){.book__link{padding:18px 22px 34px}.book__link--cast{padding-top:44px}}
 .book__note{font-size:var(--fs-small);line-height:1.45;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
 /* the shop's Studio blocks after the books */
 .lt-shelf .st-radio{margin-top:72px}
 .lt-shelf .st-foot{margin-top:0}
-@media (max-width:650px){
+@media (max-width:599.98px){
   .lt-rchip{flex-wrap:wrap;padding-inline-start:8px}
   .lt-rchip__k{flex-basis:100%;margin:4px 0 2px}
   .lt-foot{flex-direction:column;align-items:flex-start}
@@ -602,10 +620,10 @@ html:not(.js) .ks img,html:not(.js) .ks__d,html:not(.js) .ks__n{display:none}
 .lt-end__t{max-width:72ch;line-height:1.5}
 /* the end line's link keeps one box */
 .lt-end__t .lnk{display:inline-block}
-@media (max-width:650px){.lt-end__t .lnk{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}}
+@media (max-width:599.98px){.lt-end__t .lnk{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}}
 /* the skip link's targets take focus without a ring */
 .world:focus,.rayons:focus{outline:none}
-@media (max-width:480px){.mini{gap:4px;padding-block:6px}.mini__l{padding:0 6px;font-size:var(--fs-small)}.mini__back{padding:0}.mini__back::before{margin:0}.mini__bt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}}
+@media (max-width:599.98px){.mini{gap:4px;padding-block:6px}.mini__l{padding:0 6px;font-size:var(--fs-small)}.mini__back{padding:0}.mini__back::before{margin:0}.mini__bt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}}
 /* 280 to 340: the hero's title steps down */
 @media (max-width:340px){.hero__h,.hero--shelf .hero__h{font-size:var(--fs-h2)}:lang(ar) .hero__h{font-size:var(--fs-h3)}}
 
@@ -617,8 +635,8 @@ html:not(.js) .ks img,html:not(.js) .ks__d,html:not(.js) .ks__n{display:none}
 [dir=rtl] .dio__paper{right:auto;left:-10px;flex-direction:row-reverse}
 .stage--wide .dio__name{display:block;font:800 var(--fs-lead)/1.25 var(--f-body)}
 .stage--wide .dio__cap strong{display:none}
-@media (min-width:1011px){.stage--wide .dio-wrap{position:sticky;top:14px}}  /* the plate stays beside a long rule */
-@media (max-width:1010px){.stage--wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (min-width:960px){.stage--wide .dio-wrap{position:sticky;top:14px}}  /* the plate stays beside a long rule */
+@media (max-width:959.98px){.stage--wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .dio__paper .dio__lead,.dio__paper .dio__comp{position:static;max-width:none;width:auto;object-fit:contain}
 .dio__paper .dio__lead{height:min(100%,var(--nh))}
 .dio__paper .dio__comp{height:min(64%,var(--nh))}
@@ -667,7 +685,7 @@ html.js .ks--seal:not([data-earned=true]) .ks__seal,html:not(.js) .ks--seal .ks_
 .book__vol{display:grid;gap:2px;padding:8px 10px;min-height:44px;border:1px solid var(--ink);background:var(--cream);color:inherit;text-decoration:none}
 .book__vol:hover{background:#F6E2BF}
 .book__vol span{font-weight:400;font-size:var(--fs-small);color:var(--muted)}
-@media (max-width:650px){
+@media (max-width:599.98px){
   .stage--wide{grid-template-columns:1fr}
   .stage--wide .dio__name{font:900 var(--fs-h3)/.95 var(--f-cond);letter-spacing:0;text-transform:uppercase;margin-bottom:6px}
   :lang(ar) .stage--wide .dio__name{font-weight:700;letter-spacing:0;line-height:1.25}
@@ -685,21 +703,21 @@ html.js .ks--seal:not([data-earned=true]) .ks__seal,html:not(.js) .ks--seal .ks_
 }
 /* phones (L-22): the navy panel and the board give back their side padding and the dashed group frames, so the text
    column keeps the width */
-@media (max-width:650px){
+@media (max-width:599.98px){
   .terrain{padding:16px 0}
   .terrain>:not(.board){padding-inline:14px}
   .terrain>.board{padding-inline:10px}
   .board:is([data-lt-ex=pick],[data-lt-ex^="calc:"],[data-lt-ex=fiche],[data-lt-ex=bins],[data-lt-ex=flow],[data-lt-ex=law],[data-lt-ex=states],[data-lt-ex=marktest],[data-lt-ex^="web3x:"]){padding:14px 4px;border-inline:0}
   .board .st-bins__row{border:0;border-top:1px solid var(--line);padding-inline:0}
 }
-@media (max-width:480px){
+@media (max-width:599.98px){
   .board[data-lt-ex^="web3x:"]{padding:8px}
   .board[data-lt-ex^="web3x:"] .st-wlab{padding:10px 8px}
 }
 
 /* the cover at desktop: a long title steps down; a scene cover fills the hero's height (16:9 at least, cropped at the
    sides, Yasser's side kept) */
-@media (min-width:1011px){
+@media (min-width:960px){
   .hero__h--long{font-size:clamp(2.5rem,11.5cqi,7rem)}
   :lang(ar) .hero__h--long{font-size:clamp(2.375rem,10.5cqi,4.25rem)}
   .hero__stage:has(> .hero__art--scene){align-self:stretch;display:flex;container-type:inline-size}
@@ -707,7 +725,7 @@ html.js .ks--seal:not([data-earned=true]) .ks__seal,html:not(.js) .ks--seal .ks_
   .hero__art--scene .hero__back{object-fit:cover;object-position:64% 50%}
 }
 /* the carnet at desktop: nine seals in one row */
-@media (min-width:900px){.sac--carnet{grid-template-columns:repeat(9,minmax(0,1fr));max-width:none}}
+@media (min-width:960px){.sac--carnet{grid-template-columns:repeat(9,minmax(0,1fr));max-width:none}}
 /* the journal's folded acts (web3 vol. 2): the act's title is the fold's handle */
 .notes__mod{border-top:1px solid var(--line)}
 .notes__mod>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none}
@@ -717,7 +735,7 @@ html.js .ks--seal:not([data-earned=true]) .ks__seal,html:not(.js) .ks--seal .ks_
 .notes__mod>summary .notes__act{margin:12px 0}
 .notes__mod[open]>.notes{margin-bottom:14px}
 /* a passport row of more than 16 stamps: eleven to a line at desktop */
-@media (min-width:1011px){.pass__grid--many{display:grid;grid-template-columns:repeat(11,72px);justify-content:start}}
+@media (min-width:960px){.pass__grid--many{display:grid;grid-template-columns:repeat(11,72px);justify-content:start}}
 /* the Mouvement toggle stops the page's glide too */
 html.motion-off{scroll-behavior:auto}
 /* the law the legal line names, one tap from every module head */
@@ -778,7 +796,24 @@ html.motion-off{scroll-behavior:auto}
   .tree:not([hidden]) .tr__lit{animation:tr-grow var(--m-draw,1000ms) var(--m-ease-enter,ease-out) both}
 }
 @keyframes tr-grow{from{stroke-dashoffset:1}}
-@media (max-width:760px){.tree__scroll{overflow-x:auto;overscroll-behavior-x:contain}.tree__svg{width:960px;max-width:none}}
+/* under 960 (mobile pass, 2026-11-28, the owner's decision 7): the whole tree fits its box, each branch numbered at its
+   tip, and the key under it names the eight atlases, each a link with its count */
+.tr__num,.tree__key{display:none}
+.tr__num circle{fill:var(--cream);stroke:var(--spine);stroke-width:7}
+.tr__num text{font-family:var(--f-cond);font-weight:900;line-height:1;fill:var(--ink);text-anchor:middle}
+@media (max-width:959.98px){
+  .tr__name{display:none}
+  .tr__num{display:inline}
+  .tree[data-focus] .tr__book{opacity:1}
+  .tree__svg{max-height:none}
+  .tree__key{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:14px 0 0}
+  .tree__kl{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px 6px 8px;border:1px solid var(--ink);background:#fff8ee;font-weight:800;line-height:1.25;text-decoration:none}
+  .tree__kl:hover{background:#F6E2BF}
+  .tree__kn{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cream);border:4px solid var(--spine);box-shadow:0 0 0 1px var(--ink);font:900 var(--fs-body)/1 var(--f-cond)}
+  .tree__kt{flex:1;min-width:0}
+  .tree__kc{flex:none;font:700 var(--fs-small)/1 var(--f-mono);color:var(--muted)}
+}
+@media (min-width:600px) and (max-width:959.98px){.tree__key{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* the Lantern objects (2026-11-24, lb2 SPEC §4.4): a code-drawn teaching machine after a district's rule, one idea each; the
    drawing on navy, its caption and its control on cream. The kit's classes are the same for every drawing; each drawing's own
@@ -827,7 +862,7 @@ html.motion-off .lt-panel--wait{opacity:1;translate:none}
 }
 .lo__cap [hidden]{display:none}
 .lo--terrain{margin-block:16px 0}
-@media (min-width:900px){
+@media (min-width:960px){
   .terrain:has(> .lt-panel--terrain,> .lo--terrain){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);column-gap:32px;align-items:start}
   .terrain:has(> .lt-panel--terrain,> .lo--terrain)>*{grid-column:1/-1}
   .terrain:has(> .lt-panel--terrain,> .lo--terrain)>:is(.terrain__head,.terrain__brief,.board){grid-column:1}
@@ -853,20 +888,36 @@ html.motion-off .lt-panel--wait{opacity:1;translate:none}
 .book__vol span{font:500 var(--fs-micro)/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
 .tape{position:relative;margin:4px calc(var(--gut) * -1) 34px;padding:9px 0;background:var(--amber);border-block:2px solid var(--ink);overflow:hidden;transform:rotate(-1.6deg);white-space:nowrap}
 .tape span{display:block;font:800 var(--fs-label)/1 var(--f-wide);letter-spacing:.12em;color:var(--ink)}
-@media (min-width:1100px){
-  .rayon{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:32px;align-items:start}
-  .rayon__head{grid-column:1;flex-direction:column;align-items:flex-start;gap:6px;position:sticky;top:110px;margin:28px 0 0}
-  .rayon__head::after{width:100%;flex:none}
-  .rayon>.books{grid-column:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding-top:34px}
-  .rayon>.plank,.rayon>.legal{grid-column:1/-1}
+/* the books (2026-11-28): one column on a phone; two on a tablet, an odd last one across both (it stood alone at 768
+   to 1024); three from 960. The head moves beside them from 1100, where it fits (a measured fit) */
+.books{grid-template-columns:minmax(0,1fr)}
+@media (min-width:600px) and (max-width:959.98px){
+  .books{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .books>.book:not(.book--slot):nth-child(odd):not(:has(~ .book:not(.book--slot))){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .books>.book:not(.book--slot):nth-child(odd):not(:has(~ .book:not(.book--slot))) .book__link{display:flex;align-items:center;height:100%;border-bottom:0;border-inline-end:2px solid var(--ink)}
+  .books>.book:not(.book--slot):nth-child(odd):not(:has(~ .book:not(.book--slot))) .book__obj{flex:1}
+}
+@media (min-width:960px){
+  .rayon>.books{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding-top:34px}
   .books>.book:nth-child(3n+2){margin-top:56px}
   .book--slot{display:block;position:relative;align-self:stretch;min-height:360px;border:2px dashed rgba(33,30,27,.45);background:repeating-linear-gradient(-45deg,transparent 0 12px,rgba(33,30,27,.06) 12px 24px);box-shadow:none}
-  .rayon__host{position:static;height:min(300px,24vw);max-width:100%;object-fit:contain;object-position:50% 100%;margin:18px 0 -40px;align-self:center}/* clamped by its column: keeps its ratio */
   .book:not(.book--slot) .book__link{overflow:visible;margin-top:-34px;background:none;border-bottom:0;padding:0 16px 30px}
   .book:not(.book--slot) .book__link::after{inset-inline:0;bottom:0;height:30px;background:radial-gradient(120% 90% at 50% 0,var(--navy-2),var(--navy) 70%);border-block:2px solid var(--ink);border-bottom:0}
   .books>.book:nth-child(even) .book__obj{transform:rotateX(8deg) rotateZ(1.2deg)}
   .books>.book:nth-child(odd) .book__obj{transform:rotateX(8deg) rotateZ(-1deg)}
 }
+@media (min-width:1100px){
+  .rayon{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:32px;align-items:start}
+  .rayon__head{grid-column:1;flex-direction:column;align-items:flex-start;gap:6px;position:sticky;top:110px;margin:28px 0 0}
+  .rayon__head::after{width:100%;flex:none}
+  .rayon>.books{grid-column:2}
+  .rayon>.plank,.rayon>.legal{grid-column:1/-1}
+  .rayon__host{position:static;height:min(300px,24vw);max-width:100%;object-fit:contain;object-position:50% 100%;margin:18px 0 -40px;align-self:center}/* clamped by its column: keeps its ratio */
+}
+/* the head on top (under 1100): the host turns to point back along the head, never off the screen's edge; on a phone the
+   title steps down so it keeps whole words on a line at 320 */
+@media (max-width:1099.98px){.rayon__host{transform:scaleX(-1)}.rayon__host:dir(rtl){transform:none}}
+@media (max-width:599.98px){.rayon__h{font-size:clamp(1.75rem,1rem + 4vw,2.5rem)}.rayon__head{padding-inline-end:72px}.rayon__host{height:68px}}
 .book__body:has(>.book__start){padding-top:34px}
 :lang(ar) :is(.book__go,.book__start,.tape span){font-size:var(--fs-small)}
 :lang(ar) .book__vol b{font-size:var(--fs-lead);line-height:1.3}
@@ -928,6 +979,9 @@ html:not(.motion-off) :is(.gm-chip,.gm-btn){transition:translate 120ms ease-out,
 .gm-card--com :focus-visible{outline-color:var(--gm-amber)}
 .gm-card :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .gm-reset{margin-block-start:8px}
+/* the passport's head: the count, then the reset under it, in that order at every width (it swapped sides at 768) */
+.heading>.gm-reset{flex-basis:100%;margin:0;text-align:end}
+@media (max-width:599.98px){.heading>.gm-reset{text-align:start}}
 :root:lang(ar) :is(.gm-chip,.gm-label,.gm-card__tape,.gm-card__upk,.gm-rank__name,.gm-card__stamp,.gm-btn,.gm-card__h){text-transform:none;letter-spacing:0}
 :root:lang(ar) :is(.gm-card__tape,.gm-btn){font-size:var(--fs-body)}
 :root:lang(ar) .gm-card__art{scale:-1 1}
@@ -944,6 +998,35 @@ html:not(.motion-off) .gm-card.is-in .gm-bar__fill{animation:gm-fill 700ms cubic
 .gm-rank__seal::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,226,184,.75) 50%,transparent 65%);translate:-120% 0;pointer-events:none}
 html:not(.motion-off) .gm-card.is-in[data-gm-up] .gm-rank .gm-rank__seal::after{animation:gm-shine 650ms ease-out 420ms 1 both}
 @media (prefers-reduced-motion:reduce){html .gm-card.is-in :is(.gm-card__gain,.gm-card__stamp,.gm-card__art,.gm-bar__fill){animation:none}html .gm-card.is-in .gm-rank__seal::after{animation:none}html :is(.gm-chip,.gm-btn){transition:none}}
+/* the Find (2026-11-28, the Zelda-feel plan): a rank's lantern part held up by Yasser over a burst of ink rays; the name heads the card, Encre drops to a footnote */
+.gm-card__tape{z-index:4}
+.gm-find{display:grid;grid-template-columns:104px 1fr;column-gap:14px;align-items:end}
+.gm-find__stage{position:relative;block-size:184px}
+.gm-find__y{position:absolute;inset-block-end:-8px;inset-inline-start:0;inline-size:auto;block-size:168px;filter:drop-shadow(3px 3px 0 rgba(33,30,27,.45))}
+.gm-find__obj{position:absolute;z-index:2;inset-inline-start:-10px;inset-block-start:2px;inline-size:52px}
+.gm-find__rays{position:absolute;inset-inline-start:-46px;inset-block-start:-34px;inline-size:124px;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(var(--gm-amber) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent)}
+:root:lang(ar) .gm-find__y{scale:-1 1}
+.gm-find__name{margin:0;font:900 var(--fs-h3)/var(--lh-disp,.9) var(--f-cond);text-transform:uppercase}
+.gm-find__line{margin:8px 0 0;max-inline-size:24ch;font-size:var(--fs-small);line-height:var(--lh-body,1.5)}
+.gm-card__gain--foot .gm-num{font-size:var(--fs-lead);line-height:1;text-shadow:2px 2px 0 var(--gm-amber)}
+.gm-ico{display:block;inline-size:100%;block-size:auto;overflow:visible;filter:drop-shadow(2px 2px 0 rgba(33,30,27,.5))}
+.gm-ico path{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.gm-ico__f,.gm-ico__e{fill:var(--gm-amber)}.gm-ico__p{fill:var(--paper)}.gm-ico__k{fill:var(--ink)}.gm-ico__n,.gm-ico__w{fill:none}.gm-ico__w{stroke-width:4.5}
+:is(.gm-card--find,.gm-card--quiet) .gm-card__go{padding-inline-end:0}
+.gm-card--quiet .gm-card__art{display:none}.gm-card--quiet .gm-card__gain .gm-num{font-size:var(--fs-h3)}
+.gm-card__snd::before{content:"\266A" / "";margin-inline-end:6px}
+.gm-card__snd[aria-pressed=true]{background:var(--gm-amber);color:var(--ink)}
+:root:lang(ar) .gm-find__name{text-transform:none;letter-spacing:0}
+@media (max-width:420px){.gm-find{grid-template-columns:80px 1fr}.gm-find__y{block-size:140px}.gm-find__stage{block-size:156px}}
+@media (max-height:640px){.gm-find{grid-template-columns:52px 1fr}.gm-find__stage{block-size:56px}.gm-find__y,.gm-find__rays{display:none}.gm-find__obj{inset-inline-start:0}}
+@keyframes gm-rise{from{transform:translateY(28px) scale(.4) rotate(-20deg);opacity:0}60%{transform:translateY(-6px) scale(1.12) rotate(4deg);opacity:1}to{transform:none;opacity:1}}
+@keyframes gm-rays{from{opacity:0;transform:scale(.3)}35%{opacity:1}to{opacity:.8;transform:scale(1) rotate(30deg)}}
+@keyframes gm-ping{from{background:var(--gm-amber)}to{background:var(--cream)}}
+html:not(.motion-off) .gm-card.is-in .gm-find__y{animation:gm-pop 220ms cubic-bezier(.2,1.4,.4,1) 1 both}
+html:not(.motion-off) .gm-card.is-in .gm-find__obj{animation:gm-rise 520ms cubic-bezier(.2,1.2,.4,1) 200ms 1 both}
+html:not(.motion-off) .gm-card.is-in .gm-find__rays{animation:gm-rays 900ms ease-out 160ms 1 both}
+html:not(.motion-off) .gm-chip--ping{animation:gm-ping 900ms ease-out 1}
+@media (prefers-reduced-motion:reduce){html .gm-card.is-in :is(.gm-find__y,.gm-find__obj,.gm-find__rays),html .gm-chip--ping{animation:none}}
 /* under 360px the full wordmark, the language switch (3 x 44px) and the menu button can't share a row: "LABS" steps out (the link's name keeps it), the switch stays */
 @media (max-width:359px){.mast .st-wm__l{display:none}.mast .st-wm__t{font-size:var(--fs-body)}}
 /* the collage, owned (2026-11-27, zero credits): cel cut-outs on painted plates read as pasted, so they are pasted on purpose.

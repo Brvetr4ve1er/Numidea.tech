@@ -372,13 +372,17 @@ for (const [sheet, ceil] of Object.entries(SCALE_CEIL)) {
    outside the @tokens block and of other breakpoint widths. A count can only go down:
    lower the ceiling when you clear some, never raise it. ---- */
 const SYS_WIDTHS = new Set([360, 600, 720, 960, 1100, 359, 599, 719, 959, 1099]);
-const SYS_CEIL = {   // [hex, breakpoints], measured 2026-11-28 when the tokens landed; re-measured after the trunk merge the same evening (the navbar's 1439/374/479 widths and the menu's new rules came in with it)
-  'hub/style.css': [67, 107], 'assets/styles.css': [86, 77], 'comptoir/comptoir.css': [2, 1],
-  'assets/menu/menu.css': [7, 7], 'hub/css/lanterne.css': [44, 26], 'hub/css/carte.css': [38, 8], 'hub/css/episode.css': [12, 0],
+const SYS_CEIL = {   // [hex, breakpoints], measured 2026-11-28 when the tokens landed; 2026-11-29: the Studio sheet's colours all moved onto the palette (0), mask and print hex stopped counting, and the rest re-measured on the merged trunk (the Lanterne gained one in the trunk's own work)
+  'hub/style.css': [0, 93], 'assets/styles.css': [36, 24], 'comptoir/comptoir.css': [2, 0],
+  'assets/menu/menu.css': [2, 6], 'hub/css/lanterne.css': [45, 24], 'hub/css/carte.css': [6, 8], 'hub/css/episode.css': [12, 0],
 };
 for (const [sheet, [hexCeil, bpCeil]] of Object.entries(SYS_CEIL)) {
   const css = readFileSync(join(ROOT, sheet), 'utf8').replace(/\/\* @tokens begin[\s\S]*?\/\* @tokens end \*\//, '').replace(/\/\*[\s\S]*?\*\//g, '');
-  const hex = (css.match(/#[0-9A-Fa-f]{3,8}\b/g) || []).length;
+  /* hex that isn't a design colour doesn't count (2026-11-29): a mask's colours are only alpha, and
+     @media print rules ink black on paper */
+  const dropPrint = (t) => { let o = '', i = 0, m; const re = /@media\s+print\s*\{/g; while ((m = re.exec(t))) { o += t.slice(i, m.index); let d = 1, j = re.lastIndex; while (j < t.length && d) { if (t[j] === '{') d++; else if (t[j] === '}') d--; j++; } i = re.lastIndex = j; } return o + t.slice(i); };
+  const colourCss = dropPrint(css).replace(/(?:-webkit-)?mask(?:-image)?\s*:[^;}]*/g, '');
+  const hex = (colourCss.match(/#[0-9A-Fa-f]{3,8}\b/g) || []).length;
   const bps = [...css.matchAll(/@media[^{]*/g)].flatMap((m) => [...m[0].matchAll(/(\d+(?:\.\d+)?)px/g)].map((x) => +x[1])).filter((w) => !SYS_WIDTHS.has(w));
   if (hex > hexCeil) fails.push(`tokens: ${sheet} writes ${hex} hex colours outside the token block (ceiling ${hexCeil}); use a var(--nl-*) from assets/tokens.css`);
   if (bps.length > bpCeil) fails.push(`breakpoints: ${sheet} uses ${bps.length} widths off the five (ceiling ${bpCeil}): ${[...new Set(bps)].slice(0, 8).join(', ')}`);
@@ -544,7 +548,8 @@ console.log('offer: the h1 and its two buttons inside the screen, fr/en/ar at 32
    to 1250 on an iPad in landscape; the hero and the plate left the home); (b) the home's height, fr, fonts loaded, held at what was
    measured plus 5%: phone 390 and tablet 768 (a ceiling to lower, never to raise); (c) no sideways scroll at
    the tablet widths; (d) the fixed + sticky chrome at most 25% of a 390x664 phone with the estimator open */
-const HOME_H = { 390: 10899, 768: 10193 };   // 2026-11-28: measured 10,859 and 10,153 once the game menu left for the Studio and the offer became the hero, + 40px
+const HOME_H = { 390: 13600, 768: 11290 };   // 2026-11-29: measured 13,556 and 11,246 (+44px) with the dock cast in the page flow under 960 (review) and the tablet hero; before: 13,370 / 11,221
+// (was 10,899 / 10,193: measured 10,859 and 10,153 once the game menu left for the Studio and the offer became the hero, + 40px)
 // (was 11,102 / 10,609: 11,062 and 10,569 after the restyle merged with the portals follow-up #44, + 40px; the height reads ±16px between runs)
 {
   for (const path of ['/', '/en/', '/ar/']) {

@@ -865,12 +865,16 @@ async function studio(p, lang) {
   }
   // the rig: Yasser and Kūro each answer
   const said = () => p.evaluate(() => (document.querySelector('[data-ytext]') || {}).textContent || '');
-  const s0 = await said();
-  await key('.st-rig__y', 'Space');
-  // the line types itself out after a beat (a reduced-motion visitor gets it whole)
-  await p.waitForFunction(() => ((document.querySelector('[data-ytext]') || {}).textContent || '').length > 3, null, { timeout: 4000 }).catch(() => {});
-  const s1 = await said();
-  if (!s1 || s1 === s0) bad.push('Space on Yasser says nothing new');
+  // (2026-11-28, mobile pass B: below 960 px the intro shows no second large Yasser under the game menu's, so his
+  // rig is tested where it is shown; Kūro answers on every width)
+  if (await p.locator('.st-rig__y').isVisible()) {
+    const s0 = await said();
+    await key('.st-rig__y', 'Space');
+    // the line types itself out after a beat (a reduced-motion visitor gets it whole)
+    await p.waitForFunction(() => ((document.querySelector('[data-ytext]') || {}).textContent || '').length > 3, null, { timeout: 4000 }).catch(() => {});
+    const s1 = await said();
+    if (!s1 || s1 === s0) bad.push('Space on Yasser says nothing new');
+  }
   await key('.st-rig__k');
   // the estimator (enabled once the script runs)
   await p.waitForFunction(() => document.querySelector('[data-type]') && !document.querySelector('[data-type]').disabled, null, { timeout: 5000 }).catch(() => bad.push('the estimator stays disabled'));
