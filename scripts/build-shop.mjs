@@ -44,6 +44,11 @@ const T = {
     copy: 'Copier le message', copied: 'Copié',
     ref: 'Commande', msgHi: 'Bonjour Tr4velerz ! Je voudrais commander :',
     need: 'Il manque :', from: 'Un projet de', numidea: 'Numidea Labs', map: 'La Carte du monde Numidea',
+    preview: 'Aperçu', previewNote: 'Aperçu dessiné à partir des illustrations de Kūro : la photo du vrai produit arrive avec le prix.',
+    pSayReady: 'Ajoute-le au sac et envoie-le sur WhatsApp : on confirme tout avec toi, et tu paies à la livraison.',
+    pSayTeaser: 'Pas encore en vente. Laisse-moi ton numéro sur WhatsApp et je te préviens le jour où il arrive.',
+    waitItem: (s) => `Bonjour Tr4velerz ! Prévenez-moi quand « ${s} » est en vente.`,
+    inSection: 'Rayon',
     langName: 'Français', skip: 'Aller au contenu', da: 'DA',
   },
   en: {
@@ -70,6 +75,11 @@ const T = {
     copy: 'Copy the message', copied: 'Copied',
     ref: 'Order', msgHi: 'Hi Tr4velerz! I would like to order:',
     need: 'Missing:', from: 'A project by', numidea: 'Numidea Labs', map: 'The Numidea world map',
+    preview: 'Preview', previewNote: 'A preview drawn from Kūro’s illustrations: the photo of the real product comes with the price.',
+    pSayReady: 'Add it to your bag and send it on WhatsApp: we confirm everything with you, and you pay on delivery.',
+    pSayTeaser: 'Not on sale yet. Leave me your number on WhatsApp and I’ll tell you the day it arrives.',
+    waitItem: (s) => `Hi Tr4velerz! Let me know when “${s}” goes on sale.`,
+    inSection: 'Aisle',
     langName: 'English', skip: 'Skip to content', da: 'DA',
   },
   ar: {
@@ -96,6 +106,11 @@ const T = {
     copy: 'انسخ الرسالة', copied: 'نُسخت',
     ref: 'الطلب', msgHi: 'مرحبًا Tr4velerz! أود أن أطلب:',
     need: 'ينقص:', from: 'مشروع من', numidea: 'Numidea Labs', map: 'خريطة عالم نوميديا',
+    preview: 'معاينة', previewNote: 'معاينة مرسومة من رسومات كورو: صورة المنتج الحقيقي تصل مع السعر.',
+    pSayReady: 'أضفه إلى حقيبتك وأرسله على واتساب: نؤكد كل شيء معك، وتدفع عند الاستلام.',
+    pSayTeaser: 'ليس للبيع بعد. اترك لي رقمك على واتساب وسأخبرك يوم وصوله.',
+    waitItem: (s) => `مرحبًا Tr4velerz! أعلموني عندما يصبح «${s}» متاحًا للبيع.`,
+    inSection: 'القسم',
     langName: 'العربية', skip: 'انتقل إلى المحتوى', da: 'دج',
   },
 };
@@ -163,28 +178,82 @@ function say(l, kuro, text, cls = '') {
 </div>`;
 }
 
-function card(l, p) {
+const pageOf = (p, l) => (p.page ? p.page[l] : PRE[l] + 'p/' + p.id + '/');
+const shown = () => PRODUCTS.filter((p) => p.showcase !== false);
+
+// The sticker-sheet preview (owner pick, round 2): Kūro's poses on a white sheet, marked "Aperçu".
+function sheet(l, p, big = false) {
+  const moods = (p.moods || []).slice(0, 6);
+  return `<div class="sheet${big ? ' sheet--big' : ''}" role="img" aria-label="${esc(`${T[l].preview} · ${p.name[l]}`)}">
+  ${moods.map((m, i) => `<img class="sheet__s sheet__s--${i + 1}" src="/assets/kuro/${m}.webp" alt="" loading="lazy" width="240" height="190">`).join('')}
+  <span class="sheet__cut" aria-hidden="true"></span>
+</div>`;
+}
+
+function pic(l, p, big = false) {
+  if (p.img) return `<img src="/${p.img}" alt="" loading="lazy" width="560" height="559">`;
+  if (p.mock === 'sheet') return sheet(l, p, big);
+  return `<img class="card__kuro" src="/assets/kuro/${p.kuro || 'judge'}.webp" alt="" loading="lazy" width="240" height="190">`;
+}
+
+function chips(l, p) {
   const t = T[l];
-  const pic = p.img
-    ? `<img src="/${p.img}" alt="" loading="lazy" width="560" height="559">`
-    : `<img class="card__kuro" src="/assets/kuro/${p.kuro || 'judge'}.webp" alt="" loading="lazy" width="240" height="190">`;
-  const price = p.price != null ? `<p class="card__price g-num">${fmt(p.price, l)}</p>` : `<p class="card__price card__price--soon g-label">${t.priceSoon}</p>`;
-  const opt = p.ready && p.options
+  return (p.ready ? '' : `<span class="chip chip--soon g-label">${t.teaser}</span>`)
+    + (!p.img && p.mock ? `<span class="chip chip--mock g-label">${t.preview}</span>` : '');
+}
+
+function opts(l, p) {
+  return p.ready && p.options
     ? `<label class="card__opt"><span class="g-label">${esc(p.options.label[l])}</span><select data-opt="${p.id}">${p.options.values.map((v) => `<option value="${v.id}">${esc(v[l])}</option>`).join('')}</select></label>`
     : '';
-  const page = p.page ? `<a class="g-btn" href="/${p.page[l]}">${t.see}</a>` : '';
+}
+
+function priceTag(l, p) {
+  return p.price != null ? `<p class="card__price g-num">${fmt(p.price, l)}</p>` : `<p class="card__price card__price--soon g-label">${T[l].priceSoon}</p>`;
+}
+
+function card(l, p) {
+  const t = T[l];
+  const page = `<a class="g-btn" href="/${pageOf(p, l)}">${t.see}</a>`;
   const add = p.ready && p.price != null ? `<button class="g-btn g-btn--hot" type="button" data-add="${p.id}" data-added="${esc(t.added)}">${t.add}</button>` : '';
-  const chip = p.ready ? '' : `<span class="chip chip--soon g-label">${t.teaser}</span>`;
   return `<article class="card${p.ready ? '' : ' card--teaser'}" id="p-${p.id}">
-  <div class="card__pic">${pic}${chip}</div>
+  <div class="card__pic">${pic(l, p)}${chips(l, p)}</div>
   <div class="card__body">
-    <h3 class="card__name">${esc(p.name[l])}</h3>
+    <h3 class="card__name"><a href="/${pageOf(p, l)}">${esc(p.name[l])}</a></h3>
     ${p.note ? `<p class="card__note">${esc(p.note[l])}</p>` : ''}
-    ${price}
-    ${opt}
+    ${priceTag(l, p)}
+    ${opts(l, p)}
     <div class="card__go">${add}${page}</div>
   </div>
 </article>`;
+}
+
+// A product's own page (owner pick, round 2: real pages generated from the catalogue).
+function product(l, p) {
+  const t = T[l];
+  const s = SECTIONS.find((x) => x.id === p.section);
+  const path = pageOf(p, l).slice(PRE[l].length);
+  const buy = p.ready && p.price != null
+    ? `${opts(l, p)}<div class="card__go"><button class="g-btn g-btn--hot g-btn--big" type="button" data-add="${p.id}" data-added="${esc(t.added)}">${t.add}</button><a class="g-btn" href="${url(l, 'sac/')}">${t.bag}</a></div>`
+    : (() => { const m = t.waitItem(p.name[l]); return `<div class="wait"><p class="g-label">${t.waitH}</p><a class="g-btn g-btn--hot" data-wa="${esc(m)}" href="https://wa.me/${WHATSAPP_FALLBACK}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${t.waitBtn}</a></div>`; })();
+  return head(l, { title: `${p.name[l]} · ${t.store}`, desc: `${p.name[l]}${p.note ? '. ' + p.note[l] : ''}. ${s.name[l]}, ${t.store}.`, path, noindex: !p.ready }) + '\n' + top(l, path) + `
+<main id="main" class="prod sec--${s.id}">
+  <p class="crumb"><a href="${url(l)}">${esc(t.back)}</a> / <a href="${url(l, s.id + '/')}">${esc(s.name[l])}</a></p>
+  <div class="prod__grid">
+    <div class="prod__pic card__pic">${pic(l, p, true)}${chips(l, p)}</div>
+    <section class="prod__info">
+      <p class="g-label">${t.inSection} ${s.n} · ${esc(s.name[l])}</p>
+      <h1 class="hero__h prod__h">${esc(p.name[l])}</h1>
+      ${p.note ? `<p class="sec__sub">${esc(p.note[l])}</p>` : ''}
+      ${priceTag(l, p)}
+      ${buy}
+      <p class="sac__note">${esc(t.delivery)}</p>
+      ${!p.img && p.mock ? `<p class="prod__mock">${esc(t.previewNote)}</p>` : ''}
+      ${say(l, p.ready ? s.kuro : 'peek', p.ready ? t.pSayReady : t.pSayTeaser)}
+    </section>
+  </div>
+</main>
+` + foot(l);
 }
 
 function slots(l, n) {
@@ -206,7 +275,8 @@ function hub(l) {
   </a>
 </li>`;
   }).join('\n');
-  const shown = PRODUCTS.slice(0, 4).map((p) => card(l, p)).join('\n');
+  const win = shown().slice(0, 4);
+  const showcase = win.map((p) => card(l, p)).join('\n') + '\n' + slots(l, Math.max(0, 3 - win.length));
   const steps = t.steps.map(([h, p], i) => `<li><span class="step__n g-num" aria-hidden="true">${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
   return head(l, { title: `${t.store} · ${t.tag}`, desc: t.heroSay, path: '' }) + '\n' + top(l, '') + `
 <main id="main">
@@ -224,7 +294,7 @@ ${doors}
   <section class="band" aria-labelledby="h-show">
     <h2 class="band__h" id="h-show">${esc(t.showcase)}</h2>
     <div class="shelf">
-${shown}
+${showcase}
     </div>
   </section>
   <section class="band band--ink" aria-labelledby="h-how">
@@ -312,7 +382,7 @@ function catalogJs() {
 }
 
 function sitemap() {
-  const pages = [''].concat(SECTIONS.filter(isOpen).map((s) => s.id + '/'));
+  const pages = [''].concat(SECTIONS.filter(isOpen).map((s) => s.id + '/'), PRODUCTS.filter((p) => p.ready && !p.page).map((p) => 'p/' + p.id + '/'));
   const rows = pages.map((p) => LANGS.map((l) => `<url><loc>${abs(l, p)}</loc>${LANGS.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${abs(x, p)}"/>`).join('')}</url>`).join('\n')).join('\n');
   const buds = ['gadgets/cmf-buds-2a/', 'ar/gadgets/cmf-buds-2a/'].map((p) => `<url><loc>${BASE}${p}</loc><xhtml:link rel="alternate" hreflang="fr-DZ" href="${BASE}gadgets/cmf-buds-2a/"/><xhtml:link rel="alternate" hreflang="ar-DZ" href="${BASE}ar/gadgets/cmf-buds-2a/"/></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows}\n${buds}\n</urlset>\n`;
@@ -323,6 +393,7 @@ for (const l of LANGS) {
   out.set(PRE[l] + 'index.html', hub(l));
   for (const s of SECTIONS) out.set(PRE[l] + s.id + '/index.html', section(l, s));
   out.set(PRE[l] + 'sac/index.html', bag(l));
+  for (const p of PRODUCTS) if (!p.page) out.set(PRE[l] + 'p/' + p.id + '/index.html', product(l, p));
 }
 out.set('assets/catalog.js', catalogJs());
 out.set('sitemap.xml', sitemap());

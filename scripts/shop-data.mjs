@@ -18,6 +18,11 @@
  *   page     path of its own product page (optional)
  *   max      most per order (default 5)
  *   ready    false = shown on the shelf as a teaser, not sold yet
+ *   showcase false = kept off the hub's window and Numidea's shop window (still on its section's shelf)
+ *   mock     'sheet' = draw a CSS sticker-sheet preview from `moods` (Kūro poses under shop/assets/kuro/),
+ *            marked "Aperçu"; replaced by a real photo once `img` is set
+ *
+ * A product with no `page` gets one generated at /p/<id>/ (FR), /en/p/<id>/, /ar/p/<id>/.
  */
 
 export const WHATSAPP_FALLBACK = '213672412578'; // the live number comes from shop/config.js (CMF_CONFIG.whatsapp)
@@ -77,7 +82,8 @@ export const SECTIONS = [
 
 export const PRODUCTS = [
   {
-    id: 'cmf-buds-2a', section: 'gadgets', ready: true, price: 6500, max: 3,
+    // Owner pick (survey round 2, 2026-11-29): stays in Gadgets, off the showcase.
+    id: 'cmf-buds-2a', section: 'gadgets', ready: true, showcase: false, price: 6500, max: 3,
     name: { fr: 'CMF Buds 2a', en: 'CMF Buds 2a', ar: 'CMF Buds 2a' },
     note: { fr: 'Réduction de bruit active · 3 couleurs', en: 'Active noise cancelling · 3 colours', ar: 'عزل نشط للضجيج · 3 ألوان' },
     img: 'assets/three-cases.webp',
@@ -92,8 +98,9 @@ export const PRODUCTS = [
     },
   },
   {
-    // Moved from Numidea's /comptoir/ (2026-11-28). Its price there (25 000 DA) was wrong; the owner sets the real one.
+    // The Vestiaire's first line (survey round 2, 2026-11-29). No price yet: the owner sets it, then ready: true.
     id: 'stickers-kuro', section: 'vetements', ready: false, price: null,
+    mock: 'sheet', moods: ['smug', 'love', 'peek', 'loaf', 'shook', 'mug'],
     name: { fr: 'Planche de 6 stickers Kūro', en: 'Sheet of 6 Kūro stickers', ar: 'لوحة من 6 ملصقات كورو' },
     note: { fr: 'Six humeurs de Kūro', en: 'Six Kūro moods', ar: 'ست حالات لكورو' },
     kuro: 'stamp',
