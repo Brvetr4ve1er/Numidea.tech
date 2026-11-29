@@ -3,9 +3,9 @@
    Motion: transform and opacity, nothing loops or starts alone; reduced motion or the Mouvement toggle stops it. RTL:
    logical properties only. */
 :root{
-  --navy:#0F1E30;--navy-2:#1A2D45;--amber:#F0B05A;--on-navy:#FFE2B8;--on-navy-2:#E9D9C2;
-  --right:#C7DFBF;--right-line:#185743;--retry:#F3D4C3;--retry-line:#8A3127;
-  --wood:#6E4B33;--wood-2:#4E3524;--gut:clamp(16px,4vw,64px);
+  --navy:var(--nl-navy);--navy-2:var(--nl-navy-2);--amber:var(--nl-amber);--on-navy:var(--nl-on-navy);--on-navy-2:#E9D9C2;
+  --right:#C7DFBF;--right-line:#185743;--retry:#F3D4C3;--retry-line:var(--nl-red-text);
+  --wood:var(--nl-wood);--wood-2:var(--nl-wood-2);--gut:clamp(16px,4vw,64px);
 }
 .lt-wrap{margin:0 auto;max-width:1510px;padding:0 var(--gut)}
 :where(.lt-wrap,.lt-foot) img{display:block}
@@ -927,7 +927,7 @@ html.motion-off .lt-panel--wait{opacity:1;translate:none}
    shake, --m-reveal long), nothing that loops; under reduced motion or « Mouvement » off it is simply there. The card
    never takes the focus and never covers the bar: it sits at the foot of the screen, inline-end, and closes on its button
    or Escape. Words in the type system's roles: DISPLAY for the gain, UI for the buttons, LABEL for the rank and counts. */
-.gm-chip,.gm-card{--gm-amber:#F0B05A;--gm-navy:#0F1E30;--gm-on-navy:#FFE2B8}
+.gm-chip,.gm-card{--gm-amber:var(--nl-amber);--gm-navy:var(--nl-navy);--gm-on-navy:var(--nl-on-navy)}
 .gm-num{font-family:"Archivo Condensed","Archivo","Arial Narrow",sans-serif;font-weight:900;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .gm-label{font:500 var(--fs-micro)/1.2 var(--f-mono);letter-spacing:var(--tr-label,.14em);text-transform:uppercase}
 .gm-rank__seal{position:relative;display:grid;place-items:center;inline-size:36px;aspect-ratio:1;background:var(--gm-amber);clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);overflow:hidden}
