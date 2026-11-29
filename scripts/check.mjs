@@ -1418,6 +1418,7 @@ runtimeDeps.length
     'classique': 376 * kB,              // 341,186 on 2026-11-28 (assets/styles.css as live at 9c3f0d6, frozen for the legacy theme)
     'classique/assets/illus': 203 * kB, // 183,670 on 2026-11-28 (vista-near.webp, the 9c3f0d6 engraving restored for the legacy theme)
     'assets/cast': 95 * kB,       // 90,954 on 2026-11-28 (yasser.webp, the dock's 13 faces in one strip: scripts/cast-art.py)
+    'assets/arcade': 41 * kB,     // 37,252 on 2026-11-29 (rack-boom.webp, the Studio game's blown rack; the arcade's scripts are each under it)
     'hub/bible/art': 98 * kB,           // 89,038 on 2026-11-27 (every-world-720.webp, section 08 from the owner's story book; the animation it replaced is gone)
     'hub/fonts': 46 * kB,         // 45,936 on 2026-11-07 (aref-ruqaa-700-arabic.woff2; the Studio's subsets joined the bible's)
     'hub/img': 741 * kB,          // 672,831 on 2026-11-09 (mercury/mercury-act2.mp4, the 10 s Act 2 clip, +10%); before: 297 kB at 270,032 on 2026-11-07 (alliance/heroes/hero__bali--bg--mobile.webp)
