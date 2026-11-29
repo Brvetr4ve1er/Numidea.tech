@@ -174,12 +174,24 @@
               <span class="ct-plate"><span class="ct-plate__c" data-t="tamanrassetCity">Tamanrasset</span><span class="ct-plate__n" data-t="tamanrassetName">L’Arcade</span><span class="ct-chip" data-t="soon">Bientôt</span></span>
             </button>
           </li>
+          <!-- the secret place: shown once the passport holds its four stamps (carte.js) -->
+          <li class="ct-city ct-city--secret" data-city="djanet" data-side="w" style="--x:83.36%;--y:70.48%" hidden>
+            <button type="button" class="ct-pin" aria-controls="ct-dossier" aria-pressed="false">
+              <span class="ct-seal" aria-hidden="true">秘</span>
+              <span class="ct-plate"><span class="ct-plate__c" data-t="djanetCity">Djanet</span><span class="ct-plate__n" data-t="djanetName">La tanière de Kūro</span><span class="ct-chip" data-t="secret">Secret</span></span>
+            </button>
+          </li>
         </ul>
+      </div>
+      <!-- zoom: buttons everywhere, and two fingers on a touch screen (carte.js) -->
+      <div class="ct-zoom" role="group" aria-label="Zoom de la carte" data-t-aria="zoomNav">
+        <button type="button" class="ct-zoom__b" data-z="in" aria-label="Rapprocher" data-t-aria="zoomIn">+</button>
+        <button type="button" class="ct-zoom__b" data-z="out" aria-label="Éloigner" data-t-aria="zoomOut" disabled>−</button>
       </div>
     </div>
 
     <!-- the dossier: the legend until a city is chosen, then that city's file -->
-    <aside class="ct-dossier" id="ct-dossier" aria-live="polite">
+    <aside class="ct-dossier" id="ct-dossier" aria-live="polite" aria-label="Dossier de la ville" data-t-aria="dossierNav">
       <div class="ct-dos" id="ct-dos-legend">
         <p class="ct-dos__bar"><span data-t="legendBar">Légende</span><span class="ct-num">00</span></p>
         <h3 class="ct-dos__h" data-t="legendH">Comment lire la carte</h3>
@@ -189,6 +201,7 @@
           <li><span class="ct-lg ct-lg--fog" aria-hidden="true"></span><span data-t="lgFog">Les hachures : terres à venir. Elles s’ouvriront avec ton rang.</span></li>
           <li><span class="ct-lg ct-lg--paw" aria-hidden="true"></span><span data-t="lgPaw">La patte de Kūro : vous êtes ici.</span></li>
         </ul>
+        <button type="button" class="ct-back" id="ct-replay" data-t="replay">Refaire la visite avec Kūro</button>
       </div>
       <div class="ct-dos" id="ct-dos-city" hidden>
         <p class="ct-dos__bar"><span id="ct-d-city"></span><span class="ct-num" id="ct-d-n"></span></p>
@@ -255,6 +268,16 @@
 <!-- LOG:end -->
     <p class="ct-note" data-t="note">Carte dessinée à la main : les villes sont à leur vraie place, les frontières à main levée.</p>
   </section>
+
+  <!-- Kūro's first-visit quest: an RPG dialogue box, shown by carte.js on a first visit (never without script) -->
+  <aside class="ct-quest" id="ct-quest" aria-labelledby="ct-q-who" hidden>
+    <img class="ct-quest__face" src="img/kuro-hq.webp" width="128" height="121" alt="" decoding="async">
+    <div class="ct-quest__box">
+      <p class="ct-quest__who" id="ct-q-who">Kūro <span class="ct-num" id="ct-q-n"></span></p>
+      <p class="ct-quest__say" id="ct-q-say" aria-live="polite"></p>
+      <p class="ct-quest__do"><button type="button" class="ct-quest__go" id="ct-q-go"></button><button type="button" class="ct-quest__skip" id="ct-q-skip"></button></p>
+    </div>
+  </aside>
 </main>
 </body>
 </html>

@@ -104,7 +104,15 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 /* the sheet: a parchment plate thrown on the table, a hard red drop */
 .ct-sheet{position:relative;direction:ltr;background:var(--paper);border:3px solid var(--paper);box-shadow:calc(14px * var(--dx)) 14px 0 var(--red),calc(14px * var(--dx)) 14px 0 3px var(--deep);
   transform:rotate(-.6deg);padding:0}
-.ct-map{position:relative}
+.ct-map{position:relative;transform-origin:0 0;touch-action:pan-x pan-y}
+.ct-sheet.is-zoomed{overflow:hidden}
+.ct-sheet.is-zoomed .ct-map{touch-action:none}
+.ct-sheet.is-zoomed .ct-city{transform:scale(calc(1 / var(--z, 1)))}
+.ct-zoom{position:absolute;z-index:4;inset-inline-end:10px;top:10px;display:grid;gap:6px}
+.ct-zoom__b{width:44px;height:44px;display:grid;place-items:center;padding:0;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:700 var(--fs-lead)/1 var(--f-mono);cursor:pointer}
+.ct-zoom__b:disabled{opacity:.45;cursor:default;box-shadow:none}
+.ct-zoom__b:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ct-zoom__b:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .m{display:block;width:100%;height:auto;background:var(--paper)}
 
 /* the drawing (classes written by scripts/build-carte.mjs) */
@@ -173,6 +181,8 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 .ct-cities{list-style:none;margin:0;padding:0;position:absolute;inset:0;pointer-events:none}
 .ct-city{position:absolute;left:var(--x);top:var(--y);width:0;height:0;pointer-events:none}
 .ct-city[data-n]::after{content:attr(data-n);position:absolute;left:14px;top:-36px;z-index:2;min-width:22px;height:22px;padding:0 5px;display:grid;place-items:center;border-radius:11px;background:var(--ink);color:var(--paper);box-shadow:0 0 0 2px var(--paper);font:700 var(--fs-micro)/1 var(--f-mono);pointer-events:none}
+.ct-city.is-quest .ct-pin::before{content:"";position:absolute;inset:-9px;border:3px dashed var(--red);border-radius:50%;box-shadow:0 0 0 2px var(--paper),inset 0 0 0 2px var(--paper)}
+.ct-city--secret .ct-pin>.ct-seal{background:var(--ink);color:var(--paper);box-shadow:0 0 0 3px var(--red),0 0 0 5px var(--paper),4px 5px 0 5px var(--ink)}
 .ct-pin{pointer-events:auto;position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:block;width:56px;height:56px;padding:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit;text-align:start}
 .ct-seal{display:inline-grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--red);color:var(--paper);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink),calc(4px * var(--dx)) 5px 0 5px var(--ink);
   font:900 var(--fs-h4)/1 var(--f-seal);transform:rotate(-6deg);user-select:none}
@@ -183,6 +193,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
   box-shadow:4px 4px 0 var(--red);transform:translateY(-50%);transition:transform var(--m-press) var(--m-ease),box-shadow var(--m-press) var(--m-ease)}
 .ct-city[data-side="e"] .ct-plate{left:66px}
 .ct-city[data-side="w"] .ct-plate{right:66px;text-align:end;justify-items:end}
+.ct-city--secret .ct-plate{top:-24px}
 .ct-plate__c{font:500 var(--fs-micro)/1.2 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .ct-plate__n{font:900 var(--fs-h4)/1 var(--f-cond);text-transform:uppercase;letter-spacing:.01em}
 :lang(ar) :is(.ct-plate__c,.ct-plate__n){text-transform:none;letter-spacing:0}
@@ -254,6 +265,22 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 .ct-back{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:500 var(--fs-small)/1.2 var(--f-mono);text-decoration:underline;cursor:pointer}
 .ct-back:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
+/* ---------- Kūro's quest: an RPG dialogue box at the foot of the screen ---------- */
+.ct-quest{position:fixed;z-index:50;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));max-width:640px;margin:0 auto;display:grid;grid-template-columns:76px minmax(0,1fr);align-items:end}
+.ct-quest[hidden]{display:none}
+.ct-quest__face{width:76px;height:auto;margin-bottom:6px;margin-inline-end:-10px;position:relative;z-index:1}
+.ct-quest__box{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:calc(6px * var(--dx)) 6px 0 var(--red);padding:12px 16px}
+.ct-quest__who{margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;font:900 var(--fs-small)/1 var(--f-cond);text-transform:uppercase}
+.ct-quest__who .ct-num{font:500 var(--fs-micro)/1 var(--f-mono);color:#6B5A4C}
+.ct-quest__say{margin:0;font-size:var(--fs-body);line-height:1.45}
+.ct-quest__do{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.ct-quest__go{min-height:44px;padding:0 16px;background:var(--red);color:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:900 var(--fs-small)/1 var(--f-wide);text-transform:uppercase;cursor:pointer}
+:lang(ar) .ct-quest__go{text-transform:none}
+.ct-quest__go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.ct-quest__skip{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:500 var(--fs-small)/1.2 var(--f-mono);text-decoration:underline;cursor:pointer}
+:is(.ct-quest__go,.ct-quest__skip):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#ct-replay{margin-top:18px}
+
 /* ---------- the carnet de route ---------- */
 .ct-carnet{margin-top:72px;display:grid;gap:12px}
 .ct-carnet__h{margin:0;font:900 var(--fs-h3)/1 var(--f-cond);text-transform:uppercase}
@@ -292,6 +319,11 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
   .ct-city[data-side="w"] .ct-plate{right:44px}
   .ct-paw{left:-34px;top:-6px;width:20px;height:20px}
   .ct-city[data-n]::after{left:8px;top:-28px;min-width:18px;height:18px;padding:0 4px}
+  .ct-quest{left:8px;right:8px;grid-template-columns:56px minmax(0,1fr)}
+  .ct-quest__face{width:56px}
+  .ct-quest__box{padding:10px 12px}
+  .ct-quest__say{font-size:var(--fs-small)}
+  .ct-zoom__b{width:40px;height:40px}
 }
 /* the smallest phones: the east plates wrap instead of running off the sheet */
 @media (max-width:359px){

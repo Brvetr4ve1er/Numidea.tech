@@ -269,7 +269,7 @@ export function withLog(html) {
   const a = html.indexOf(LSTART), b = html.indexOf(LEND);
   if (a < 0 || b < a) throw new Error('carte/index.html: the LOG markers are missing');
   html = html.slice(0, a + LSTART.length) + '\n' + log + '\n' + html.slice(b);
-  return html.replace(/<li class="ct-city" data-city="(\w+)"(?: data-n="\d+")?/g, (m, c) => `<li class="ct-city" data-city="${c}" data-n="${count(c)}"`);
+  return html.replace(/<li class="ct-city" data-city="(\w+)"(?: data-n="\d+")?/g, (m, c) => (ORDER.includes(c) ? `<li class="ct-city" data-city="${c}" data-n="${count(c)}"` : m));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

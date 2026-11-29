@@ -34,6 +34,21 @@
       tamanrassetP: 'Le bout de la route, au pied du Hoggar. Nos jeux, à télécharger.', tamanrassetGo: 'Entrer à l’Arcade',
       fine: 'Sur tr4velerz.studio, dans un nouvel onglet. La boutique ouvre bientôt.', hqFine: '',
       stamped: (n) => `Tampon posé : ${n}.`,
+      replay: 'Refaire la visite avec Kūro', secret: 'Secret',
+      dossierNav: 'Dossier de la ville', zoomNav: 'Zoom de la carte', zoomIn: 'Rapprocher', zoomOut: 'Éloigner',
+      djanetCity: 'Djanet', djanetName: 'La tanière de Kūro', djanetWhat: 'Lieu secret',
+      djanetP: 'Personne ne monte jusqu’ici. Tu as tes quatre tampons, alors je t’ouvre ma tanière : l’épisode où tout a commencé, et la bible où je suis le plus beau.',
+      lKuro: 'Le dernier départ, avec Kūro', lBible: 'La bible des personnages',
+      q: {
+        hi: 'Yo, voyageur. Moi c’est Kūro, le gardien de cette carte. Tout ce que le studio a fabriqué est rangé ici, ville par ville. Je te fais le tour ?',
+        hiGo: 'On y va ▸', later: 'Plus tard', skip: 'Passer la visite', end: 'Fermer',
+        toG: (n) => `Le chiffre sur un sceau, c’est le nombre de trucs à voir dans la ville. Ghardaïa en a ${n}. Touche son sceau, je t’attends.`,
+        atG: 'Les livres de la Lanterne, les outils, WorkspaceHQ : tout est là, et presque tout est gratuit. Prochaine étape : Oran, le Vestiaire. Touche son sceau.',
+        atO: 'Le Vestiaire. Fringues, mangas, stickers. Passe la porte rouge et ton passeport prend un tampon. Dernière étape : Tamanrasset, tout au sud.',
+        atT: 'Le bout de la route : les jeux et les histoires. Pose les quatre tampons et je te montre un coin que personne ne connaît. Bonne route !',
+        found: 'Psst. Quatre tampons. Une ville vient d’apparaître au sud-est, dans le Tassili. Va voir, c’est chez moi.', look: 'J’y vais ▸',
+      },
+      passSecret: 'Quatre tampons : une cinquième ville vient d’apparaître sur la carte.',
     },
     en: {
       title: 'The Map · Numidea Labs', skip: 'Skip to the map', home: '← Numidea Labs', readMap: 'THE MAP', readSheet: 'SHEET 1', langNav: 'Language',
@@ -63,6 +78,21 @@
       tamanrassetP: 'The end of the road, at the foot of the Hoggar. Our games, to download.', tamanrassetGo: 'Enter the Arcade',
       fine: 'On tr4velerz.studio, in a new tab. The store opens soon.', hqFine: '',
       stamped: (n) => `Stamp added: ${n}.`,
+      replay: 'Take the tour with Kūro again', secret: 'Secret',
+      dossierNav: 'City file', zoomNav: 'Map zoom', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
+      djanetCity: 'Djanet', djanetName: 'Kūro’s den', djanetWhat: 'Secret place',
+      djanetP: 'Nobody climbs up here. You have your four stamps, so I’m opening my den: the episode where it all began, and the bible where I look my best.',
+      lKuro: 'The last departure, with Kūro', lBible: 'The character bible',
+      q: {
+        hi: 'Yo, traveller. I’m Kūro, keeper of this map. Everything the studio has made is filed here, city by city. Want the tour?',
+        hiGo: 'Let’s go ▸', later: 'Later', skip: 'Skip the tour', end: 'Close',
+        toG: (n) => `The number on a seal is how many things there are to see in that city. Ghardaïa has ${n}. Tap its seal, I’ll wait.`,
+        atG: 'The Lanterne’s books, the tools, WorkspaceHQ: it’s all here, and nearly all of it is free. Next stop: Oran, the Wardrobe. Tap its seal.',
+        atO: 'The Wardrobe. Clothes, mangas, stickers. Walk through the red door and your passport gets a stamp. Last stop: Tamanrasset, all the way south.',
+        atT: 'The end of the road: games and stories. Collect all four stamps and I’ll show you a spot nobody knows. Safe travels!',
+        found: 'Psst. Four stamps. A city just appeared in the south-east, in the Tassili. Go and look, it’s my place.', look: 'On my way ▸',
+      },
+      passSecret: 'Four stamps: a fifth city just appeared on the map.',
     },
     ar: {
       title: 'الخريطة · نوميديا لابز', skip: 'انتقل إلى الخريطة', home: 'نوميديا لابز →', readMap: 'الخريطة', readSheet: 'الورقة 1', langNav: 'اللغة',
@@ -92,10 +122,28 @@
       tamanrassetP: 'آخر الطريق، عند سفح الهقار. ألعابنا، للتحميل.', tamanrassetGo: 'ادخل الأركيد',
       fine: 'على tr4velerz.studio، في تبويب جديد. المتجر يفتح قريبًا.', hqFine: '',
       stamped: (n) => `وُضع الختم: ${n}.`,
+      replay: 'أعد الجولة مع كورو', secret: 'سرّي',
+      dossierNav: 'ملف المدينة', zoomNav: 'تكبير الخريطة', zoomIn: 'تكبير', zoomOut: 'تصغير',
+      djanetCity: 'جانت', djanetName: 'عرين كورو', djanetWhat: 'مكان سرّي',
+      djanetP: 'لا أحد يصعد إلى هنا. معك أختامك الأربعة، فسأفتح لك عريني: الحلقة التي بدأ فيها كل شيء، والدليل الذي أبدو فيه في أجمل حالاتي.',
+      lKuro: 'الرحلة الأخيرة، مع كورو', lBible: 'دليل الشخصيات',
+      q: {
+        hi: 'أهلًا يا مسافر. أنا كورو، حارس هذه الخريطة. كل ما صنعه الاستوديو مرتب هنا، مدينةً مدينة. أأخذك في جولة؟',
+        hiGo: 'هيا بنا ◂', later: 'لاحقًا', skip: 'تخطَّ الجولة', end: 'إغلاق',
+        toG: (n) => `الرقم على الختم هو عدد ما يمكن رؤيته في المدينة. في غرداية ${n}. المس ختمها، سأنتظرك.`,
+        atG: 'كتب الفانوس، والأدوات، وWorkspaceHQ: كلها هنا، وأغلبها مجاني. المحطة التالية: وهران، غرفة الملابس. المس ختمها.',
+        atO: 'غرفة الملابس. ملابس، مانغا، ملصقات. ادخل من الباب الأحمر وسيُختم جوازك. المحطة الأخيرة: تمنراست، في أقصى الجنوب.',
+        atT: 'آخر الطريق: الألعاب والحكايات. اجمع الأختام الأربعة وسأريك مكانًا لا يعرفه أحد. طريق السلامة!',
+        found: 'بسّ. أربعة أختام. ظهرت مدينة في الجنوب الشرقي، في الطاسيلي. اذهب وانظر، إنه بيتي.', look: 'أنا قادم ◂',
+      },
+      passSecret: 'أربعة أختام: ظهرت مدينة خامسة على الخريطة.',
     },
   };
-  const SEAL = { hq: '旅', oran: '品', ghardaia: '技', tamanrasset: '遊' };
-  const ORDER = ['hq', 'oran', 'ghardaia', 'tamanrasset'];
+  const SEAL = { hq: '旅', oran: '品', ghardaia: '技', tamanrasset: '遊', djanet: '秘' };
+  const ORDER = ['hq', 'oran', 'ghardaia', 'tamanrasset', 'djanet'];
+  const CITIES = ORDER.slice(0, 4);
+  // the secret place's file: its two links (it has no store door)
+  const DEN = [['../hub/lanterne/kuro.html', 'lKuro'], ['../hub/bible/', 'lBible']];
 
   const q = new URLSearchParams(location.search);
   const lang = T[q.get('lang')] ? q.get('lang') : 'fr';
@@ -123,22 +171,113 @@
   /* ---------- the passport ---------- */
   const KEY = 'numidea-carte-stamps';
   let stamps = ['hq'];
-  try { const s = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(s)) stamps = [...new Set(['hq', ...s.filter((c) => SEAL[c])])]; } catch { /* storage may be off */ }
+  try { const s = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(s)) stamps = [...new Set(['hq', ...s.filter((c) => CITIES.includes(c))])]; } catch { /* storage may be off */ }
   const drawPass = (fresh) => {
     document.querySelectorAll('.ct-stamp').forEach((li) => {
       const on = stamps.includes(li.dataset.city); li.classList.toggle('is-on', on);
       if (on && li.dataset.city === fresh && !still) { li.classList.remove('is-new'); void li.offsetWidth; li.classList.add('is-new'); }
     });
     $('ct-pass-n').textContent = `${stamps.length}/4`;
-    if (stamps.length === 4) document.querySelector('.ct-pass__h').textContent = t.passDone;
+    if (stamps.length === 4) { document.querySelector('.ct-pass__h').textContent = t.passSecret; reveal(); }
   };
+  // four stamps open the fifth city, Djanet: Kūro's den (survey 2026-11-29, « a 5th secret pin unlocks »)
+  const reveal = () => { const li = document.querySelector('.ct-city[data-city="djanet"]'); if (li && li.hidden) { li.hidden = false; game('map-secret-djanet'); } };
   const stamp = (city) => {
     if (stamps.includes(city)) return;
     stamps.push(city); drawPass(city);
+    if (stamps.length === 4) quest.found();
     try { localStorage.setItem(KEY, JSON.stringify(stamps)); } catch { /* storage may be off */ }
     game(`map-stamp-${city}`);
   };
   drawPass();
+
+  /* ---------- zoom (survey 2026-11-29: pinch and drag on a phone) ----------
+     The map scales inside its sheet (which clips it only while zoomed); the seals keep their size. Two fingers
+     pinch, one finger drags once zoomed; the + and − buttons do the same around the centre, for every pointer
+     and the keyboard. At 1× the page scrolls through the map as before. */
+  {
+    const sheet = $('ct-sheet'), mapEl = $('ct-map'), bIn = document.querySelector('[data-z="in"]'), bOut = document.querySelector('[data-z="out"]');
+    let z = 1, tx = 0, ty = 0, moved = false;
+    const MAX = 3, pts = new Map(); let g = null;
+    const set = (nz, cx, cy) => {   // nz around the point (cx, cy) in the sheet's own pixels
+      const w = mapEl.offsetWidth, h = mapEl.offsetHeight;
+      nz = Math.min(MAX, Math.max(1, nz));
+      tx = cx - (cx - tx) * (nz / z); ty = cy - (cy - ty) * (nz / z); z = nz;
+      tx = Math.min(0, Math.max(w * (1 - z), tx)); ty = Math.min(0, Math.max(h * (1 - z), ty));
+      if (z === 1) { tx = 0; ty = 0; }
+      mapEl.style.transform = z === 1 ? '' : `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${z.toFixed(3)})`;
+      mapEl.style.setProperty('--z', z.toFixed(3));
+      sheet.classList.toggle('is-zoomed', z > 1);
+      bIn.disabled = z >= MAX; bOut.disabled = z <= 1;
+    };
+    const local = (e) => { const r = mapEl.parentNode.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    [bIn, bOut].forEach((b) => b.addEventListener('click', () => set(b === bIn ? z * 1.6 : z / 1.6, mapEl.offsetWidth / 2, mapEl.offsetHeight / 2)));
+    mapEl.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch' && z === 1) return;
+      pts.set(e.pointerId, local(e)); moved = false;
+      const [a, b] = [...pts.values()];
+      g = b ? { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z } : { x: a.x, y: a.y, tx, ty };
+    });
+    mapEl.addEventListener('pointermove', (e) => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, local(e));
+      const [a, b] = [...pts.values()];
+      if (b && g.d) { moved = true; const nz = g.z * Math.hypot(a.x - b.x, a.y - b.y) / g.d; set(nz, (a.x + b.x) / 2, (a.y + b.y) / 2); }
+      else if (!b && z > 1 && g && g.tx !== undefined) {
+        const dx = a.x - g.x, dy = a.y - g.y; if (Math.hypot(dx, dy) > 6) moved = true;
+        if (moved) { tx = g.tx + dx; ty = g.ty + dy; set(z, 0, 0); }
+      }
+    });
+    const up = (e) => { pts.delete(e.pointerId); const [a] = [...pts.values()]; g = a ? { x: a.x, y: a.y, tx, ty } : null; };
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => mapEl.addEventListener(n, up));
+    // a drag or a pinch is not a tap on a seal
+    mapEl.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+    addEventListener('resize', () => set(z, 0, 0));
+  }
+
+  /* ---------- Kūro's quest (survey 2026-11-29: a first-visit tour, playful, tutoiement) ----------
+     An RPG dialogue box at the foot of the screen: Kūro asks, then sends the visitor to Ghardaïa, Oran and
+     Tamanrasset in turn, one seal at a time (the seal to touch wears a dashed ring). Shown once per browser
+     (localStorage, a convenience); the legend's button replays it. Four stamps bring him back once, for Djanet. */
+  const QKEY = 'numidea-carte-quest', box = $('ct-quest');
+  const mem = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } return null; };
+  const ring = (city) => document.querySelectorAll('.ct-city').forEach((li) => li.classList.toggle('is-quest', li.dataset.city === city));
+  const count = (city) => (document.querySelector(`.ct-city[data-city="${city}"]`) || {}).dataset?.n || '';
+  const STEPS = [
+    { say: () => t.q.hi, go: 'hiGo', skip: 'later', want: null },
+    { say: () => t.q.toG(count('ghardaia')), skip: 'skip', want: 'ghardaia' },
+    { say: () => t.q.atG, skip: 'skip', want: 'oran' },
+    { say: () => t.q.atO, skip: 'skip', want: 'tamanrasset' },
+    { say: () => t.q.atT, go: 'end', want: null, last: true },
+  ];
+  const quest = {
+    at: -1,
+    draw() {
+      const st = STEPS[this.at], go = $('ct-q-go'), skip = $('ct-q-skip');
+      $('ct-q-say').textContent = st.say(); $('ct-q-n').textContent = `${this.at + 1}/${STEPS.length}`;
+      go.hidden = !st.go; if (st.go) go.textContent = t.q[st.go];
+      skip.hidden = !st.skip; if (st.skip) skip.textContent = t.q[st.skip];
+      ring(st.want); box.hidden = false; document.body.classList.add('is-quest'); land(box);
+    },
+    start(focus) { if (!box) return; this.at = 0; this.draw(); if (focus) $('ct-q-go').focus({ preventScroll: true }); },   // never steals focus on load
+    stop() { this.at = -1; box.hidden = true; ring(null); document.body.classList.remove('is-quest'); mem(QKEY, 'done'); },
+    next() { if (this.at < 0) return; if (STEPS[this.at].last) { this.stop(); return; } this.at += 1; this.draw(); },
+    on(city) { if (this.at > 0 && STEPS[this.at].want === city) this.next(); },
+    first() { if (box && mem(QKEY) !== 'done') this.start(); },
+    found() {   // the den is open: Kūro says so once
+      if (!box || mem('numidea-carte-den') === 'seen') return; mem('numidea-carte-den', 'seen');
+      this.at = -1; $('ct-q-say').textContent = t.q.found; $('ct-q-n').textContent = '秘';
+      const go = $('ct-q-go'); go.hidden = false; go.textContent = t.q.look; $('ct-q-skip').hidden = true;
+      ring('djanet'); box.hidden = false; document.body.classList.add('is-quest'); land(box); box.dataset.den = '1';
+    },
+  };
+  if (box) {
+    $('ct-q-go').addEventListener('click', () => {
+      if (box.dataset.den) { delete box.dataset.den; box.hidden = true; ring(null); document.body.classList.remove('is-quest'); show('djanet', true); return; }
+      quest.next();
+    });
+    $('ct-q-skip').addEventListener('click', () => quest.stop());
+  }
 
   /* ---------- the dossier ---------- */
   const map = $('ct-map'), legend = $('ct-dos-legend'), file = $('ct-dos-city');
@@ -190,7 +329,8 @@
     const go = $('ct-d-go');
     // the city's inventory: the road log's own links (its store door excepted: that is the big button)
     document.querySelectorAll(`.ct-log li[data-city="${city}"] .ct-log__l a:not([target])`).forEach((a) => { const li = document.createElement('li'); li.append(a.cloneNode(true)); links.append(li); });
-    if (city === 'hq') {
+    if (city === 'djanet') DEN.forEach(([href, k]) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = withLang(href); a.textContent = t[k]; li.append(a); links.append(li); });
+    if (city === 'hq' || city === 'djanet') {
       go.hidden = true; $('ct-d-fine').textContent = t.hqFine;
     } else {
       go.hidden = false; go.href = storeHref(city); go.dataset.city = city;
@@ -200,6 +340,7 @@
     legend.hidden = true; file.hidden = false; land(file);
     walk(city);
     game(`map-open-${city}`);
+    quest.on(city);
     if (focus) {
       $('ct-d-h').focus({ preventScroll: true });
       // on a phone the dossier sits under the map: bring it into view
@@ -223,6 +364,7 @@
     b.addEventListener('blur', () => { if (!open) light(null); });
   });
   $('ct-d-back').addEventListener('click', reset);
+  const replay = $('ct-replay'); if (replay) replay.addEventListener('click', () => quest.start(true));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) reset(); });
   // taking a store's door stamps the passport
   $('ct-d-go').addEventListener('click', (e) => stamp(e.currentTarget.dataset.city));
@@ -230,5 +372,7 @@
     a.href = storeHref(li.dataset.city); a.addEventListener('click', () => stamp(li.dataset.city));
   }));
   // a link may name a city: /carte/?city=oran opens its file
-  const asked = q.get('city'); if (SEAL[asked]) show(asked, false);
+  const asked = q.get('city');
+  if (CITIES.includes(asked) || (asked === 'djanet' && stamps.length === 4)) show(asked, false);
+  else if (stamps.length === 4) quest.found(); else quest.first();
 })();
