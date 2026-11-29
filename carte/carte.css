@@ -103,13 +103,18 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 
 /* the sheet: a parchment plate thrown on the table, a hard red drop */
 .ct-sheet{position:relative;direction:ltr;background:var(--paper);border:3px solid var(--paper);box-shadow:calc(14px * var(--dx)) 14px 0 var(--red),calc(14px * var(--dx)) 14px 0 3px var(--deep);
-  transform:rotate(-.6deg);padding:0}
+  transform:rotate(-.6deg);padding:0;container:sheet/inline-size;
+  /* everything over the drawing is sized from the sheet's own width, so it keeps the same share of the map at every size
+     (owner, 2026-11-29: the seals and plates were fixed px over a fluid map: huge on a tablet, crowded on a phone) */
+  --seal:clamp(30px,5.4cqw,52px);--pin:calc(var(--seal) + 4px);--badge:clamp(16px,2.5cqw,22px);--gap:clamp(6px,1.3cqw,12px);--btn:clamp(32px,5cqw,44px)}
 .ct-map{position:relative;transform-origin:0 0;touch-action:pan-x pan-y}
 .ct-sheet.is-zoomed{overflow:hidden}
 .ct-sheet.is-zoomed .ct-map{touch-action:none}
 .ct-sheet.is-zoomed .ct-city{transform:scale(calc(1 / var(--z, 1)))}
-.ct-zoom{position:absolute;z-index:4;inset-inline-end:10px;top:10px;display:grid;gap:6px}
-.ct-zoom__b{width:44px;height:44px;display:grid;place-items:center;padding:0;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:700 var(--fs-lead)/1 var(--f-mono);cursor:pointer}
+.ct-zoom{position:absolute;z-index:4;inset-inline-end:var(--gap);top:var(--gap);display:grid;gap:6px}
+.ct-zoom__b{width:var(--btn);height:var(--btn);display:grid;place-items:center;padding:0;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:700 clamp(1rem,2.6cqw,1.25rem)/1 var(--f-mono);cursor:pointer}
+.ct-zoom__b[data-z="labels"]{font:900 clamp(.875rem,2.2cqw,1.25rem)/1 var(--f-seal)}
+.ct-zoom__b[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .ct-zoom__b:disabled{opacity:.45;cursor:default;box-shadow:none}
 .ct-zoom__b:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .ct-zoom__b:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
@@ -180,22 +185,22 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 /* ---------- the seals over the drawing ---------- */
 .ct-cities{list-style:none;margin:0;padding:0;position:absolute;inset:0;pointer-events:none}
 .ct-city{position:absolute;left:var(--x);top:var(--y);width:0;height:0;pointer-events:none}
-.ct-city[data-n]::after{content:attr(data-n);position:absolute;left:14px;top:-36px;z-index:2;min-width:22px;height:22px;padding:0 5px;display:grid;place-items:center;border-radius:11px;background:var(--ink);color:var(--paper);box-shadow:0 0 0 2px var(--paper);font:700 var(--fs-micro)/1 var(--f-mono);pointer-events:none}
-.ct-city.is-quest .ct-pin::before{content:"";position:absolute;inset:-9px;border:3px dashed var(--red);border-radius:50%;box-shadow:0 0 0 2px var(--paper),inset 0 0 0 2px var(--paper)}
+.ct-city[data-n]::after{content:attr(data-n);position:absolute;left:calc(var(--seal) * .27);top:calc(var(--seal) * -.69);z-index:2;min-width:var(--badge);height:var(--badge);padding:0 calc(var(--badge) / 4.4);display:grid;place-items:center;border-radius:calc(var(--badge) / 2);background:var(--ink);color:var(--paper);box-shadow:0 0 0 2px var(--paper);font:700 var(--fs-micro)/1 var(--f-mono);pointer-events:none}
+.ct-city.is-quest .ct-pin::before{content:"";position:absolute;inset:calc(var(--seal) * -.17);border:3px dashed var(--red);border-radius:50%;box-shadow:0 0 0 2px var(--paper),inset 0 0 0 2px var(--paper)}
 .ct-city--secret .ct-pin>.ct-seal{background:var(--ink);color:var(--paper);box-shadow:0 0 0 3px var(--red),0 0 0 5px var(--paper),4px 5px 0 5px var(--ink)}
-.ct-pin{pointer-events:auto;position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:block;width:56px;height:56px;padding:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit;text-align:start}
-.ct-seal{display:inline-grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--red);color:var(--paper);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink),calc(4px * var(--dx)) 5px 0 5px var(--ink);
+.ct-pin{pointer-events:auto;position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:block;width:var(--pin);height:var(--pin);padding:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit;text-align:start}
+.ct-seal{display:inline-grid;place-items:center;flex:none;width:var(--seal,52px);height:var(--seal,52px);border-radius:50%;background:var(--red);color:var(--paper);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink),calc(4px * var(--dx)) 5px 0 5px var(--ink);
   font:900 var(--fs-h4)/1 var(--f-seal);transform:rotate(-6deg);user-select:none}
-.ct-pin>.ct-seal{position:absolute;left:2px;top:2px;transition:transform var(--m-press) var(--m-ease)}
+.ct-pin>.ct-seal{font-size:clamp(1rem,2.6cqw,1.5rem);position:absolute;left:2px;top:2px;transition:transform var(--m-press) var(--m-ease)}
 .ct-city[data-city="hq"] .ct-pin>.ct-seal{background:var(--ink);color:var(--paper);box-shadow:0 0 0 3px var(--red),0 0 0 5px var(--ink),4px 5px 0 5px var(--ink)}
 /* the plate: the district's name on an ink slab with a hard red drop, to one side of the seal */
-.ct-plate{position:absolute;top:50%;display:grid;gap:2px;width:max-content;max-width:15em;padding:8px 12px 9px;background:var(--ink);color:var(--paper);border:2px solid var(--paper);
+.ct-plate{position:absolute;top:50%;display:grid;gap:2px;width:max-content;max-width:15em;padding:clamp(3px,.9cqw,8px) clamp(6px,1.4cqw,12px) clamp(4px,1cqw,9px);background:var(--ink);color:var(--paper);border:2px solid var(--paper);
   box-shadow:4px 4px 0 var(--red);transform:translateY(-50%);transition:transform var(--m-press) var(--m-ease),box-shadow var(--m-press) var(--m-ease)}
-.ct-city[data-side="e"] .ct-plate{left:66px}
-.ct-city[data-side="w"] .ct-plate{right:66px;text-align:end;justify-items:end}
-.ct-city--secret .ct-plate{top:-24px}
-.ct-plate__c{font:500 var(--fs-micro)/1.2 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.ct-plate__n{font:900 var(--fs-h4)/1 var(--f-cond);text-transform:uppercase;letter-spacing:.01em}
+.ct-city[data-side="e"] .ct-plate{left:calc(var(--pin) + var(--gap))}
+.ct-city[data-side="w"] .ct-plate{right:calc(var(--pin) + var(--gap));text-align:end;justify-items:end}
+.ct-city--secret .ct-plate{top:calc(var(--seal) * -.45)}
+.ct-plate__c{font:500 var(--fs-micro)/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.ct-plate__n{font:900 clamp(.875rem,2.6cqw,1.5rem)/1 var(--f-cond);text-transform:uppercase;letter-spacing:.01em}
 :lang(ar) :is(.ct-plate__c,.ct-plate__n){text-transform:none;letter-spacing:0}
 .ct-chip{justify-self:start;display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:2px 8px;border:2px dashed var(--dim);font:500 var(--fs-micro)/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--paper-2)}
 .ct-city[data-side="w"] .ct-chip{justify-self:end}
@@ -204,7 +209,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 .ct-chip.is-here::before{background:var(--red-text);box-shadow:none}
 :lang(ar) .ct-chip{text-transform:none;letter-spacing:0}
 /* Kūro's paw: you are here, stamped beside the HQ */
-.ct-paw{position:absolute;left:-58px;top:6px;width:30px;height:30px;transform:rotate(-18deg);pointer-events:none;
+.ct-paw{position:absolute;left:calc(var(--seal) * -1.1);top:calc(var(--seal) * .1);width:calc(var(--seal) * .58);height:calc(var(--seal) * .58);transform:rotate(-18deg);pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg fill='%23211E1B'%3E%3Cellipse cx='15' cy='20' rx='7' ry='6'/%3E%3Cellipse cx='6' cy='12' rx='3' ry='3.8'/%3E%3Cellipse cx='12' cy='7' rx='3' ry='3.8'/%3E%3Cellipse cx='19' cy='7' rx='3' ry='3.8'/%3E%3Cellipse cx='25' cy='12' rx='3' ry='3.8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 /* hover, focus, chosen: the plate lifts, its route turns solid, the others step back */
 @media (hover:hover){
@@ -217,6 +222,19 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 .ct-pin[aria-pressed="true"] :is(.ct-plate__c,.ct-chip){color:var(--paper);border-color:var(--paper)}
 .ct-pin[aria-pressed="true"] .ct-chip{border-color:var(--paper);color:var(--paper)}
 .ct-pin:active .ct-plate{transform:translate(2px,calc(-50% + 2px));box-shadow:2px 2px 0 var(--red)}
+/* a small sheet keeps only the names: the city and the chip come back from 640px of map up */
+@container sheet (max-width:640px){
+  .ct-pin>.ct-seal{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+  .ct-city[data-city="hq"] .ct-pin>.ct-seal{box-shadow:0 0 0 2px var(--red),0 0 0 4px var(--ink)}
+  .ct-plate{box-shadow:3px 3px 0 var(--red);max-width:9em}
+  .ct-plate__c,.ct-chip{display:none}
+}
+@container sheet (max-width:820px){.ct-chip{display:none}}
+@container sheet (max-width:359px){.ct-plate{max-width:6.5em}}
+/* labels off (the 名 button): the plates and counts step out of sight so the drawing shows; the names stay for screen readers */
+.ct-sheet.is-bare .ct-plate{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;border:0;box-shadow:none;white-space:nowrap}
+.ct-sheet.is-bare .ct-city::after,.ct-sheet.is-bare .ct-paw{display:none}
+.ct-sheet.is-bare .ct-pin:is(:hover,:focus-visible) .ct-plate,.ct-sheet.is-bare .ct-pin[aria-pressed="true"] .ct-plate{clip-path:none;width:max-content;height:auto;overflow:visible;padding:clamp(3px,.9cqw,8px) clamp(6px,1.4cqw,12px) clamp(4px,1cqw,9px);border:2px solid var(--paper);white-space:normal}
 /* the other cities step back without losing their words' contrast: the seal fades, the plate goes from solid ink to an outline */
 .ct-map.is-focus .ct-city:not(.is-on) .ct-pin>.ct-seal{opacity:.45}
 .ct-map.is-focus .ct-city:not(.is-on) .ct-plate{background:var(--land);color:var(--ink);border-color:var(--ink);border-style:dashed;box-shadow:none}
@@ -308,22 +326,10 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
   :lang(ar) .ct-sheet{box-shadow:-8px 8px 0 var(--red)}
   .m-geo,.m-stop-t,.m-deg,.m-cart,.m-nb-t,.m-sea-t,.m-fog-t,.m-ship{display:none}
   .m-ruler-b{stroke-width:20}
-  .ct-pin{width:40px;height:40px}
-  .ct-seal{width:34px;height:34px;font-size:var(--fs-body);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
-  .ct-pin>.ct-seal{left:3px;top:3px}
-  .ct-city[data-city="hq"] .ct-pin>.ct-seal{box-shadow:0 0 0 2px var(--red),0 0 0 4px var(--ink)}
-  .ct-plate{padding:4px 7px;box-shadow:3px 3px 0 var(--red);max-width:9em}
-  .ct-plate__c,.ct-chip{display:none}
-  .ct-plate__n{font-size:var(--fs-small)}
-  .ct-city[data-side="e"] .ct-plate{left:44px}
-  .ct-city[data-side="w"] .ct-plate{right:44px}
-  .ct-paw{left:-34px;top:-6px;width:20px;height:20px}
-  .ct-city[data-n]::after{left:8px;top:-28px;min-width:18px;height:18px;padding:0 4px}
   .ct-quest{left:8px;right:8px;grid-template-columns:56px minmax(0,1fr)}
   .ct-quest__face{width:56px}
   .ct-quest__box{padding:10px 12px}
   .ct-quest__say{font-size:var(--fs-small)}
-  .ct-zoom__b{width:40px;height:40px}
 }
 /* the smallest phones: the east plates wrap instead of running off the sheet */
 @media (max-width:359px){

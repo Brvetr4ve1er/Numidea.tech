@@ -35,7 +35,7 @@
       fine: 'Sur tr4velerz.studio, dans un nouvel onglet. La boutique ouvre bientôt.', hqFine: '',
       stamped: (n) => `Tampon posé : ${n}.`,
       replay: 'Refaire la visite avec Kūro', secret: 'Secret',
-      dossierNav: 'Dossier de la ville', zoomNav: 'Zoom de la carte', zoomIn: 'Rapprocher', zoomOut: 'Éloigner',
+      dossierNav: 'Dossier de la ville', zoomNav: 'Zoom de la carte', zoomIn: 'Rapprocher', zoomOut: 'Éloigner', labelsOff: 'Masquer les étiquettes',
       djanetCity: 'Djanet', djanetName: 'La tanière de Kūro', djanetWhat: 'Lieu secret',
       djanetP: 'Personne ne monte jusqu’ici. Tu as tes quatre tampons, alors je t’ouvre ma tanière : l’épisode où tout a commencé, et la bible où je suis le plus beau.',
       lKuro: 'Le dernier départ, avec Kūro', lBible: 'La bible des personnages',
@@ -79,7 +79,7 @@
       fine: 'On tr4velerz.studio, in a new tab. The store opens soon.', hqFine: '',
       stamped: (n) => `Stamp added: ${n}.`,
       replay: 'Take the tour with Kūro again', secret: 'Secret',
-      dossierNav: 'City file', zoomNav: 'Map zoom', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
+      dossierNav: 'City file', zoomNav: 'Map zoom', zoomIn: 'Zoom in', zoomOut: 'Zoom out', labelsOff: 'Hide the labels',
       djanetCity: 'Djanet', djanetName: 'Kūro’s den', djanetWhat: 'Secret place',
       djanetP: 'Nobody climbs up here. You have your four stamps, so I’m opening my den: the episode where it all began, and the bible where I look my best.',
       lKuro: 'The last departure, with Kūro', lBible: 'The character bible',
@@ -123,7 +123,7 @@
       fine: 'على tr4velerz.studio، في تبويب جديد. المتجر يفتح قريبًا.', hqFine: '',
       stamped: (n) => `وُضع الختم: ${n}.`,
       replay: 'أعد الجولة مع كورو', secret: 'سرّي',
-      dossierNav: 'ملف المدينة', zoomNav: 'تكبير الخريطة', zoomIn: 'تكبير', zoomOut: 'تصغير',
+      dossierNav: 'ملف المدينة', zoomNav: 'تكبير الخريطة', zoomIn: 'تكبير', zoomOut: 'تصغير', labelsOff: 'إخفاء التسميات',
       djanetCity: 'جانت', djanetName: 'عرين كورو', djanetWhat: 'مكان سرّي',
       djanetP: 'لا أحد يصعد إلى هنا. معك أختامك الأربعة، فسأفتح لك عريني: الحلقة التي بدأ فيها كل شيء، والدليل الذي أبدو فيه في أجمل حالاتي.',
       lKuro: 'الرحلة الأخيرة، مع كورو', lBible: 'دليل الشخصيات',
@@ -233,6 +233,11 @@
     // a drag or a pinch is not a tap on a seal
     mapEl.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
     addEventListener('resize', () => set(z, 0, 0));
+    // 名: the plates step aside so the drawing shows; a seal still names itself on hover, focus or choice (remembered here)
+    const bare = document.querySelector('[data-z="labels"]');
+    const setBare = (on) => { sheet.classList.toggle('is-bare', on); bare.setAttribute('aria-pressed', String(on)); };
+    try { setBare(localStorage.getItem('numidea-carte-bare') === '1'); } catch { /* storage may be off */ }
+    bare.addEventListener('click', () => { const on = !sheet.classList.contains('is-bare'); setBare(on); try { localStorage.setItem('numidea-carte-bare', on ? '1' : '0'); } catch { /* storage may be off */ } });
   }
 
   /* ---------- Kūro's quest (survey 2026-11-29: a first-visit tour, playful, tutoiement) ----------
