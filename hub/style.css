@@ -4693,7 +4693,7 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
    Aperçu, Studio, FAQ, La fabrique, Le monde) starts on the first screen of a phone again; every link and line stays */
 .st-menu__nav{flex-flow:row wrap;align-content:flex-start;column-gap:16px}
 .st-menu__nav > *{flex:0 0 100%;min-width:0}
-.st-menu__nav a.st-menu__door{flex:1 1 calc(50% - 8px);min-height:56px;font-size:clamp(1.125rem,4.6vw,1.5rem);gap:2px;padding-block:6px}
+.st-menu__nav a.st-menu__door{flex:1 1 calc(50% - 8px);min-height:56px;font-size:clamp(1rem,4.6vw,1.5rem);gap:2px;padding-block:6px}
 .st-menu__nav a.st-menu__door small{font-size:var(--fs-small)}
 @media (min-width:600px){.st-menu__nav a.st-menu__door{flex-basis:calc(33.333% - 11px)}}
 /* text size: three steps of the root size, so every rem grows (the head script restores the choice) */
