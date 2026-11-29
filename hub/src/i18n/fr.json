@@ -7871,10 +7871,10 @@
       },
       "banque": {
         "book": "Ma banque, sans piège.",
-        "kind": "/ ONZE QUARTIERS · LA BANQUE",
+        "kind": "/ DOUZE QUARTIERS · LA BANQUE",
         "title1": "Ma banque,",
         "title2": "sans piège.",
-        "kicker": "/ ONZE QUARTIERS · LA BANQUE EN LIGNE",
+        "kicker": "/ DOUZE QUARTIERS · LA BANQUE EN LIGNE",
         "pitch": "Ouvrir son accès, lire son solde, allumer les alertes, puis démonter les arnaques qui visent le CCP, BaridiMob, Edahabia et la CIB : la banque en ligne, quartier par quartier.",
         "caseLabel": "Le téléphone de Lina · exemple inventé",
         "search": "Ma banque, sans piège · Librairie Lanterne | Numidea Labs",
@@ -7930,7 +7930,7 @@
             "name": "L’inscription",
             "sub": "Ouvrir son accès sans se faire piéger",
             "lore": "Pour activer l’appli, Lina doit prouver qui elle est. Le même jour, un inconnu « du service client » appelle pour l’aider.",
-            "rule": "Prouver son identité est normal : cela se fait dans l’appli officielle ou au guichet. Le code reçu par SMS ne se donne à personne, même pas à « la banque ».",
+            "rule": "Prouver son identité est normal : cela se fait dans l’appli officielle ou au guichet. Le code reçu par SMS ne se donne à personne, même pas à « la banque », et une demande de validation que vous n’avez pas lancée se refuse.",
             "keep": "Le tampon « Accès »",
             "scene": "Lina active son accès",
             "handoff": "L’accès est ouvert. Le premier écran affiche deux soldes différents.",
@@ -7980,7 +7980,7 @@
             "name": "Les alertes",
             "sub": "Vos yeux sur le compte",
             "lore": "Lina allume ses alertes. Le soir même, une « alerte » lui demande de cliquer pour annuler un paiement qu’elle n’a jamais fait.",
-            "rule": "Une vraie alerte informe, en quelques secondes. Elle ne demande jamais de code, et aucun lien n’est à suivre : pour vérifier, ouvrez vous-même l’appli.",
+            "rule": "Une vraie alerte informe, en quelques secondes. Elle ne demande jamais de code, et aucun lien n’est à suivre : pour vérifier, ouvrez vous-même l’appli. Plus de réseau et des alertes de compte en même temps : appelez la banque et l’opérateur depuis un autre téléphone.",
             "keep": "Le tampon « Alertes »",
             "scene": "Lina allume ses alertes",
             "handoff": "Fin de l’acte I : Lina sait lire son compte. Les escrocs, eux, ont déjà son numéro.",
@@ -8055,7 +8055,7 @@
             "name": "Les familles",
             "sub": "Le trop-perçu et ses cousins",
             "lore": "Lina vend son ancien téléphone 25 000 DA. L’acheteur « se trompe » et vire 40 000 DA, puis demande qu’elle rende la différence, vite.",
-            "rule": "Toutes ces arnaques tirent la même ficelle : vous payez, installez ou rendez quelque chose avant de recevoir. Et « en attente » n’est pas « à vous ».",
+            "rule": "Toutes ces arnaques tirent la même ficelle : vous payez, installez ou rendez quelque chose avant de recevoir. Et « en attente » n’est pas « à vous ». Si l’on vous paie pour faire passer de l’argent par votre compte, c’est vous que la justice retrouve.",
             "keep": "Le tampon « Ficelle »",
             "scene": "Lina reçoit trop",
             "handoff": "Le téléphone sonne : « Service sécurité de votre banque. »",
@@ -8080,7 +8080,7 @@
             "name": "Raccrocher, rappeler",
             "sub": "La règle d’or",
             "lore": "L’appel affiche le numéro de la banque. La voix est calme, polie, et connaît les quatre derniers chiffres de la carte de Lina.",
-            "rule": "Raccrochez, puis composez vous-même le numéro au dos de votre carte ou dans l’appli. L’affichage peut mentir ; le numéro que vous composez, non.",
+            "rule": "Raccrochez, puis composez vous-même le numéro au dos de votre carte ou dans l’appli. L’affichage peut mentir ; le numéro que vous composez, non. On vous demande de partager l’écran ou d’installer une appli d’assistance : raccrochez.",
             "keep": "Le tampon « Raccroché »",
             "scene": "Lina raccroche",
             "handoff": "Fin de l’acte II. Lina règle son téléphone pour la prochaine fois.",
@@ -8108,7 +8108,7 @@
             "rule": "Le verrouillage de l’écran protège tout le reste : sans lui, un téléphone perdu est un portefeuille ouvert.",
             "keep": "Le tampon « Réglé »",
             "scene": "Lina règle son téléphone",
-            "handoff": "Une dernière chose : une carte pour le jour où ça arrive quand même.",
+            "handoff": "Et si c’est déjà arrivé ? Les dix premières minutes comptent plus que tout le reste.",
             "decision": "Écran verrouillé, appli officielle, mot de passe unique, double vérification, alertes, et aucun code en clair.",
             "ex": {
               "t": "Huit réglages",
@@ -8126,11 +8126,36 @@
               "La sonnerie ne protège rien. C’est le verrouillage de l’écran qui garde tout le reste fermé."
             ]
           },
+          "apres": {
+            "name": "Après l’erreur",
+            "sub": "Les dix premières minutes",
+            "lore": "Le cousin de Lina a tapé un code qu’il n’aurait pas dû. Il a honte, il hésite. Lina pose son café : on ne cache pas, on appelle.",
+            "rule": "Après une erreur, appelez tout de suite le numéro officiel et dites précisément ce qui s’est passé. Être trompé n’est pas une faute ; se taire laisse le temps à l’escroc. Et une « récupération des fonds » payante est une deuxième arnaque.",
+            "keep": "Le dossier",
+            "scene": "Lina ouvre un dossier",
+            "handoff": "Une dernière chose : une carte pour le jour où ça arrive quand même.",
+            "decision": "J’appelle tout de suite le numéro officiel, je donne heure, montant et référence, je garde un dossier, et je ne paie personne pour « récupérer » l’argent.",
+            "ex": {
+              "t": "Les dix minutes",
+              "brief": "Jouez l’après : choisissez ce qui vient d’arriver, puis trouvez le bon geste à chaque étape."
+            },
+            "q": "Hier, on vous a volé 25 000 DA. Un compte promet de tout récupérer contre 3 000 DA de frais. Que faites-vous ?",
+            "a": [
+              "Je paie : ils connaissent le montant exact",
+              "Je ne paie rien, je garde les preuves et je suis mon dossier au numéro officiel",
+              "Je leur envoie la référence de mon dossier pour qu’ils avancent"
+            ],
+            "f": [
+              "Connaître le montant ne prouve rien : l’escroc l’a appris, ou deviné. Un vrai remboursement ne demande jamais de frais.",
+              "Oui. Une récupération payante est une deuxième arnaque : vous suivez votre dossier vous-même, au numéro officiel.",
+              "Votre référence ne sert qu’à vous et à votre banque. Ne donnez rien à ce compte, suivez le dossier vous-même."
+            ]
+          },
           "carte": {
             "name": "La carte d’urgence",
             "sub": "Pour le jour où ça arrive",
             "lore": "Le jour où ça arrive, on réfléchit mal. Lina remplit une petite carte, l’imprime et l’aimante sur le frigo.",
-            "rule": "Si on vous a piégé : bloquez la carte, changez vos mots de passe depuis un appareil sûr, appelez la banque sur son numéro officiel, puis portez plainte.",
+            "rule": "Si on vous a piégé : bloquez la carte, changez vos mots de passe depuis un appareil sûr, appelez la banque sur son numéro officiel, puis portez plainte (police 1548, gendarmerie 1055).",
             "keep": "Le tampon « Carte »",
             "scene": "Lina remplit sa carte",
             "handoff": "Le livre est fini. Reste le grand quiz, pour l’œil.",
@@ -8638,6 +8663,106 @@
             ],
             "where": "Pour Algérie Poste, le service client cité par l’entreprise est le 1530. Ailleurs, le numéro officiel est imprimé au dos de votre carte et sur le site de votre banque."
           },
+          "apres": {
+            "steps": [
+              {
+                "ask": "Ça vient d’arriver. Que s’est-il passé ?",
+                "who": {
+                  "you": "La situation",
+                  "bank": "Le conseiller",
+                  "msg": "Un message"
+                },
+                "nodes": {
+                  "n0": {
+                    "say": "Choisissez ce qui vous arrive.",
+                    "o": [
+                      {
+                        "t": "J’ai tapé ma carte ou un code sur une page douteuse"
+                      },
+                      {
+                        "t": "Un « technicien » contrôle encore mon téléphone à distance"
+                      },
+                      {
+                        "t": "J’ai validé moi-même un virement, poussé par un mensonge"
+                      }
+                    ]
+                  },
+                  "n1": {
+                    "say": "La page a tout reçu. Premier geste ?",
+                    "o": [
+                      {
+                        "t": "Je change mon mot de passe et j’attends",
+                        "w": "Un nouveau mot de passe ne reprend pas les données de carte déjà envoyées. Faites d’abord bloquer la carte."
+                      },
+                      {
+                        "t": "J’appelle tout de suite le 1530 ou le numéro officiel et je fais bloquer la carte"
+                      }
+                    ]
+                  },
+                  "n2": {
+                    "say": "L’appli d’assistance tourne encore. Premier geste ?",
+                    "o": [
+                      {
+                        "t": "J’appelle la banque depuis ce même téléphone",
+                        "w": "Tant qu’il est contrôlé, l’escroc voit tout. Coupez d’abord le Wi-Fi et les données."
+                      },
+                      {
+                        "t": "Je coupe le Wi-Fi et les données, puis j’appelle depuis un autre téléphone"
+                      }
+                    ]
+                  },
+                  "n3": {
+                    "say": "L’argent est parti. Premier geste ?",
+                    "o": [
+                      {
+                        "t": "J’ai honte, je ne dis rien",
+                        "w": "La banque ne peut agir que si elle sait. Être trompé n’est pas une faute à cacher, et chaque minute compte."
+                      },
+                      {
+                        "t": "J’appelle tout de suite le numéro officiel"
+                      }
+                    ]
+                  },
+                  "n4": {
+                    "say": "On vous répond. Que dites-vous ?",
+                    "note": "Le numéro est celui que vous avez composé vous-même.",
+                    "o": [
+                      {
+                        "t": "« Il y a un problème sur mon compte. »",
+                        "w": "Trop vague : on perd du temps. Donnez l’heure, le montant, la référence et ce que vous avez fait."
+                      },
+                      {
+                        "t": "« J’ai donné un code ou validé une opération après avoir été trompé. Voici l’heure, le montant et la référence. Pouvez-vous bloquer, rappeler, contester ? Quel est mon numéro de dossier ? »"
+                      }
+                    ]
+                  },
+                  "n5": {
+                    "say": "Le lendemain, sur un réseau social :",
+                    "sms": "Récupération Fonds DZ : nous savons que vous avez perdu 25 000 DA. Remboursement total garanti, frais de dossier 3 000 DA.",
+                    "o": [
+                      {
+                        "t": "Je paie : il connaît le montant"
+                      },
+                      {
+                        "t": "Je réponds avec ma référence de dossier",
+                        "w": "Ne lui donnez rien. Votre dossier se suit au numéro officiel, par vous."
+                      },
+                      {
+                        "t": "J’ignore, je garde les preuves, je suis mon dossier au numéro officiel et je signale au 1548 ou au 1055"
+                      }
+                    ]
+                  }
+                },
+                "lose": {
+                  "h": "Deuxième arnaque : 3 000 DA de plus.",
+                  "why": "Connaître le montant ne prouve rien. Un vrai remboursement ne demande jamais de frais."
+                },
+                "win": "Dans votre dossier : l’heure, le montant, la référence, ce que vous avez donné ou validé, et le numéro de dossier. Jamais un code, un PIN ou un mot de passe."
+              }
+            ],
+            "where": "En Algérie : Algérie Poste au 1530 pour un CCP ou une carte Edahabia ; police (DGSN) au 1548 ; Gendarmerie nationale au 1055.",
+            "replay": "Rejouer l’après"
+          },
           "quiz": {
             "startB": "Commencer le quiz",
             "nextB": "Message suivant",
@@ -8649,9 +8774,10 @@
             ],
             "items": [
               {
-                "f": "Livraison Express",
-                "b": "Votre colis est bloqué. Payez 150 DA de frais ici : colis-dz-suivi.com",
-                "why": "Faux livreur : un petit montant pour obtenir les données de votre carte."
+                "ctx": "Hier, on vous a volé 25 000 DA.",
+                "f": "Récupération Fonds DZ",
+                "b": "Nous savons que vous avez perdu 25 000 DA. Remboursement total garanti : frais de dossier 3 000 DA.",
+                "why": "Une récupération payante est une deuxième arnaque. Votre dossier se suit au numéro officiel."
               },
               {
                 "f": "Votre appli bancaire",
@@ -8665,9 +8791,10 @@
                 "why": "Faux support : une appli de contrôle à distance donne votre téléphone à l’escroc."
               },
               {
-                "f": "Votre banque",
-                "b": "Votre relevé mensuel est disponible. Ouvrez votre appli pour le consulter.",
-                "why": "Aucun lien, aucune donnée demandée : il vous renvoie vers l’appli."
+                "ctx": "Après un SMS suspect, vous avez ouvert l’appli vous-même.",
+                "f": "Votre appli bancaire",
+                "b": "Facture Sonelgaz de 4 380 DA prélevée, comme prévu.",
+                "why": "Vous avez ouvert l’appli vous-même, et le montant et le bénéficiaire sont ceux que vous attendiez."
               },
               {
                 "f": "Sarah",
@@ -8675,9 +8802,9 @@
                 "why": "Arnaque sentimentale, ou compte d’un proche piraté : appelez la personne sur son numéro habituel."
               },
               {
-                "f": "AlgeriePoste",
-                "b": "Remboursement de 2 750 DA en attente. Saisissez votre numéro de carte et votre CVV pour le recevoir.",
-                "why": "On ne donne jamais son CVV pour recevoir de l’argent."
+                "f": "Votre fournisseur",
+                "b": "Nous avons changé de compte bancaire. Réglez la facture de ce mois sur ce nouveau compte, aujourd’hui.",
+                "why": "Un compte qui « change » avec urgence : vérifiez au numéro que vous connaissez, jamais à celui du message."
               },
               {
                 "f": "Votre appli bancaire",
@@ -8701,9 +8828,10 @@
                 "why": "Un message de prévention, sans lien ni demande."
               },
               {
-                "f": "Concours Anniversaire",
-                "b": "Vous êtes le 1000e visiteur ! Répondez avec votre numéro de carte pour réclamer votre cadeau.",
-                "why": "Un cadeau qui demande un numéro de carte n’est pas un cadeau."
+                "ctx": "Vous n’avez rien lancé. Un « conseiller » au téléphone vous demande d’accepter la notification.",
+                "f": "Votre appli bancaire",
+                "b": "Nouvel appareil : autoriser la connexion ?",
+                "why": "Une validation que vous n’avez pas lancée ouvre votre compte à quelqu’un d’autre. Refusez, raccrochez."
               },
               {
                 "f": "Votre opérateur",

@@ -1,6 +1,6 @@
 /* ============================================================
    Numidea Labs — « Ma banque, sans piège » (hub/lanterne/banque.html,
-   2026-11-27): the book's eleven exercises, rebuilt from PR #14's banking
+   2026-11-27): the book's twelve exercises (apres, 2026-11-29, reuses the call lab), rebuilt from PR #14's banking
    course (hub/banque.js there) for the Librairie. Loaded by hub/lanterne.js
    like the web3 labs (the atlas's "labs"), when an exercise comes near; its
    bridge is window.NUMIDEA_W3X (t, lang, onLang, reduce, emit, atlas).
@@ -350,6 +350,9 @@
       x.lang(function () { if (!end.hidden) o('end').textContent = t('quizDone', { n: score }); });
     }
   };
+
+  /* apres (2026-11-29): after the mistake, the same branching walk as the call */
+  LABS.after = LABS.call;
 
   $$('[data-lab]').forEach(function (root) {
     var fn = LABS[root.getAttribute('data-lab')]; if (!fn) return;

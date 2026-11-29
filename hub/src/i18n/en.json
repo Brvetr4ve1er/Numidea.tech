@@ -7871,10 +7871,10 @@
       },
       "banque": {
         "book": "My bank, no traps.",
-        "kind": "/ ELEVEN DISTRICTS · BANKING",
+        "kind": "/ TWELVE DISTRICTS · BANKING",
         "title1": "My bank,",
         "title2": "no traps.",
-        "kicker": "/ ELEVEN DISTRICTS · ONLINE BANKING",
+        "kicker": "/ TWELVE DISTRICTS · ONLINE BANKING",
         "pitch": "Open your access, read your balance, switch on alerts, then take apart the scams aimed at CCP, BaridiMob, Edahabia and CIB users: online banking, district by district.",
         "caseLabel": "Lina’s phone · an invented example",
         "search": "My bank, no traps · Lanterne Library | Numidea Labs",
@@ -7930,7 +7930,7 @@
             "name": "Signing up",
             "sub": "Opening your access without a trap",
             "lore": "To activate the app, Lina has to prove who she is. The same day, a stranger “from customer service” calls to help.",
-            "rule": "Proving your identity is normal: it happens in the official app or at the counter. The code you get by text is for no one, not even “the bank”.",
+            "rule": "Proving your identity is normal: it happens in the official app or at the counter. The code you get by text is for no one, not even “the bank”, and an approval request you didn’t start gets refused.",
             "keep": "The “Access” stamp",
             "scene": "Lina activates her access",
             "handoff": "The access is open. The first screen shows two different balances.",
@@ -7980,7 +7980,7 @@
             "name": "Alerts",
             "sub": "Your eyes on the account",
             "lore": "Lina switches on her alerts. That same evening, an “alert” asks her to tap to cancel a payment she never made.",
-            "rule": "A real alert informs, within seconds. It never asks for a code, and there is no link to follow: to check, open the app yourself.",
+            "rule": "A real alert informs, within seconds. It never asks for a code, and there is no link to follow: to check, open the app yourself. No signal and account alerts at the same time: call the bank and your carrier from another phone.",
             "keep": "The “Alerts” stamp",
             "scene": "Lina switches on her alerts",
             "handoff": "End of Act I: Lina can read her account. The scammers already have her number.",
@@ -8055,7 +8055,7 @@
             "name": "The families",
             "sub": "Overpayment and its cousins",
             "lore": "Lina sells her old phone for 25,000 DA. The buyer “makes a mistake” and sends 40,000 DA, then asks her to send the difference back, quickly.",
-            "rule": "All these scams pull the same string: you pay, install or send something back before you receive. And “pending” is not “yours”.",
+            "rule": "All these scams pull the same string: you pay, install or send something back before you receive. And “pending” is not “yours”. If someone pays you to pass money through your account, you are the one the law comes for.",
             "keep": "The “String” stamp",
             "scene": "Lina gets too much",
             "handoff": "The phone rings: “Your bank’s security team.”",
@@ -8080,7 +8080,7 @@
             "name": "Hang up, call back",
             "sub": "The golden rule",
             "lore": "The call shows the bank’s number. The voice is calm, polite, and knows the last four digits of Lina’s card.",
-            "rule": "Hang up, then dial yourself the number on the back of your card or in the app. Caller ID can lie; the number you dial can’t.",
+            "rule": "Hang up, then dial yourself the number on the back of your card or in the app. Caller ID can lie; the number you dial can’t. Asked to share your screen or install a support app: hang up.",
             "keep": "The “Hung up” stamp",
             "scene": "Lina hangs up",
             "handoff": "End of Act II. Lina sets up her phone for next time.",
@@ -8108,7 +8108,7 @@
             "rule": "The screen lock protects everything else: without it, a lost phone is an open wallet.",
             "keep": "The “Set up” stamp",
             "scene": "Lina sets up her phone",
-            "handoff": "One last thing: a card for the day it happens anyway.",
+            "handoff": "And if it has already happened? The first ten minutes matter more than everything else.",
             "decision": "Screen lock, official app, a unique password, two-step verification, alerts, and no codes in plain sight.",
             "ex": {
               "t": "Eight settings",
@@ -8126,11 +8126,36 @@
               "The ringtone protects nothing. The screen lock is what keeps everything else shut."
             ]
           },
+          "apres": {
+            "name": "After the mistake",
+            "sub": "The first ten minutes",
+            "lore": "Lina’s cousin typed in a code he shouldn’t have. He is ashamed and stalling. Lina puts down her coffee: you don’t hide it, you call.",
+            "rule": "After a mistake, call the official number right away and say exactly what happened. Being tricked is not a fault; staying silent gives the scammer time. And a paid “fund recovery” is a second scam.",
+            "keep": "The case file",
+            "scene": "Lina opens a file",
+            "handoff": "One last thing: a card for the day it happens anyway.",
+            "decision": "I call the official number right away, give the time, amount and reference, keep a file, and pay no one to “recover” the money.",
+            "ex": {
+              "t": "The ten minutes",
+              "brief": "Play the aftermath: pick what just happened, then find the right move at each step."
+            },
+            "q": "Yesterday, 25,000 DA was stolen from you. An account promises to get it all back for a 3,000 DA fee. What do you do?",
+            "a": [
+              "I pay: they know the exact amount",
+              "I pay nothing, keep the evidence and follow my case on the official number",
+              "I send them my case reference so they can move faster"
+            ],
+            "f": [
+              "Knowing the amount proves nothing: the scammer learned it, or guessed. A real refund never asks for fees.",
+              "Yes. A paid recovery is a second scam: you follow your case yourself, on the official number.",
+              "Your reference is for you and your bank only. Give that account nothing and follow the case yourself."
+            ]
+          },
           "carte": {
             "name": "The emergency card",
             "sub": "For the day it happens",
             "lore": "On the day it happens, you think badly. Lina fills in a small card, prints it and sticks it on the fridge.",
-            "rule": "If you’ve been caught: block the card, change your passwords from a safe device, call the bank on its official number, then report it to the police.",
+            "rule": "If you’ve been caught: block the card, change your passwords from a safe device, call the bank on its official number, then report it (police 1548, gendarmerie 1055).",
             "keep": "The “Card” stamp",
             "scene": "Lina fills in her card",
             "handoff": "The book is done. The big quiz is left, for the eye.",
@@ -8638,6 +8663,106 @@
             ],
             "where": "For Algérie Poste, the customer service number the company gives is 1530. Elsewhere, the official number is printed on the back of your card and on your bank’s website."
           },
+          "apres": {
+            "steps": [
+              {
+                "ask": "It just happened. What was it?",
+                "who": {
+                  "you": "The situation",
+                  "bank": "The adviser",
+                  "msg": "A message"
+                },
+                "nodes": {
+                  "n0": {
+                    "say": "Pick what is happening to you.",
+                    "o": [
+                      {
+                        "t": "I typed my card or a code into a dodgy page"
+                      },
+                      {
+                        "t": "A “technician” still controls my phone remotely"
+                      },
+                      {
+                        "t": "I approved a transfer myself, pushed by a lie"
+                      }
+                    ]
+                  },
+                  "n1": {
+                    "say": "The page got everything. First move?",
+                    "o": [
+                      {
+                        "t": "I change my password and wait",
+                        "w": "A new password doesn’t take back card details already sent. Get the card blocked first."
+                      },
+                      {
+                        "t": "I call 1530 or the official number right away and get the card blocked"
+                      }
+                    ]
+                  },
+                  "n2": {
+                    "say": "The support app is still running. First move?",
+                    "o": [
+                      {
+                        "t": "I call the bank from that same phone",
+                        "w": "While it is controlled, the scammer sees everything. Turn off Wi-Fi and mobile data first."
+                      },
+                      {
+                        "t": "I turn off Wi-Fi and data, then call from another phone"
+                      }
+                    ]
+                  },
+                  "n3": {
+                    "say": "The money is gone. First move?",
+                    "o": [
+                      {
+                        "t": "I’m ashamed, I say nothing",
+                        "w": "The bank can only act if it knows. Being tricked is not a fault to hide, and every minute counts."
+                      },
+                      {
+                        "t": "I call the official number right away"
+                      }
+                    ]
+                  },
+                  "n4": {
+                    "say": "Someone answers. What do you say?",
+                    "note": "It is the number you dialled yourself.",
+                    "o": [
+                      {
+                        "t": "“There’s a problem with my account.”",
+                        "w": "Too vague: time gets lost. Give the time, amount, reference and what you did."
+                      },
+                      {
+                        "t": "“I gave a code or approved a payment after being tricked. Here are the time, amount and reference. Can you block, recall, dispute it? What is my case number?”"
+                      }
+                    ]
+                  },
+                  "n5": {
+                    "say": "The next day, on social media:",
+                    "sms": "DZ Fund Recovery: we know you lost 25,000 DA. Full refund guaranteed, 3,000 DA case fee.",
+                    "o": [
+                      {
+                        "t": "I pay: they know the amount"
+                      },
+                      {
+                        "t": "I reply with my case reference",
+                        "w": "Give them nothing. Your case is followed on the official number, by you."
+                      },
+                      {
+                        "t": "I ignore it, keep the evidence, follow my case on the official number and report it to 1548 or 1055"
+                      }
+                    ]
+                  }
+                },
+                "lose": {
+                  "h": "Second scam: 3,000 DA more.",
+                  "why": "Knowing the amount proves nothing. A real refund never asks for fees."
+                },
+                "win": "In your file: the time, the amount, the reference, what you gave or approved, and the case number. Never a code, a PIN or a password."
+              }
+            ],
+            "where": "In Algeria: Algérie Poste on 1530 for a CCP account or an Edahabia card; police (DGSN) on 1548; National Gendarmerie on 1055.",
+            "replay": "Replay the aftermath"
+          },
           "quiz": {
             "startB": "Start the quiz",
             "nextB": "Next message",
@@ -8649,9 +8774,10 @@
             ],
             "items": [
               {
-                "f": "Express Delivery",
-                "b": "Your parcel is held. Pay a 150 DA fee here: colis-dz-suivi.com",
-                "why": "Fake courier: a tiny amount to get your card details."
+                "ctx": "Yesterday, 25,000 DA was stolen from you.",
+                "f": "DZ Fund Recovery",
+                "b": "We know you lost 25,000 DA. Full refund guaranteed: 3,000 DA case fee.",
+                "why": "A paid recovery is a second scam. Your case is followed on the official number."
               },
               {
                 "f": "Your banking app",
@@ -8665,9 +8791,10 @@
                 "why": "Fake support: a remote-control app hands your phone to the scammer."
               },
               {
-                "f": "Your bank",
-                "b": "Your monthly statement is ready. Open your app to view it.",
-                "why": "No link, no details asked: it sends you to the app."
+                "ctx": "After a suspicious text, you opened the app yourself.",
+                "f": "Your banking app",
+                "b": "Sonelgaz bill of 4,380 DA paid, as scheduled.",
+                "why": "You opened the app yourself, and the amount and payee are the ones you expected."
               },
               {
                 "f": "Sarah",
@@ -8675,9 +8802,9 @@
                 "why": "A romance scam, or a friend’s hacked account: call the person on their usual number."
               },
               {
-                "f": "AlgeriePoste",
-                "b": "A 2,750 DA refund is waiting. Enter your card number and CVV to receive it.",
-                "why": "You never give your CVV to receive money."
+                "f": "Your supplier",
+                "b": "We have changed bank accounts. Pay this month’s invoice to this new account, today.",
+                "why": "An account that “changes” in a hurry: check on the number you already know, never the one in the message."
               },
               {
                 "f": "Your banking app",
@@ -8701,9 +8828,10 @@
                 "why": "A prevention message, with no link and no request."
               },
               {
-                "f": "Anniversary Giveaway",
-                "b": "You’re our 1000th visitor! Reply with your card number to claim your gift.",
-                "why": "A gift that asks for a card number is not a gift."
+                "ctx": "You started nothing. An “adviser” on the phone asks you to accept the notification.",
+                "f": "Your banking app",
+                "b": "New device: allow this sign-in?",
+                "why": "An approval you didn’t start opens your account to someone else. Refuse, hang up."
               },
               {
                 "f": "Your mobile operator",

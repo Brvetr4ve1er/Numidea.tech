@@ -31,7 +31,7 @@
       { "slug": "banque", "key": "banque", "title": "lant.at.banque.book", "kind": "lant.at.banque.kind", "line": "lant.at.banque.pitch", "guide": "kuro",
         "cover": { "src": "img/lanterne/plates/bank-desk-close-600.webp" }, "accent": "#2F6B4F",
         "store": "numidea-lanterne-banque",
-        "ids": ["porte", "acces", "solde", "alerte", "lien", "urgence", "familles", "rappel", "reglages", "carte", "quiz"] }
+        "ids": ["porte", "acces", "solde", "alerte", "lien", "urgence", "familles", "rappel", "reglages", "apres", "carte", "quiz"] }
     ] },
     { "id": "shelf3", "host": {"src": "img/lanterne/kit/yasser-pose-shrug.webp", "w": 560, "h": 422}, "sleeper": {"src": "img/lanterne/kit/kuro-react-loaf.webp", "w": 240, "h": 111}, "books": [
       { "slug": "jeu", "key": "jeu", "title": "jeu.title", "kind": "jeu.kicker", "line": "jeu.lead", "guide": "kuro",

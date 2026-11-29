@@ -1,5 +1,5 @@
 {
-  "_note": "« Ma banque, sans piège » (2026-11-27): PR #14's online-banking course rebuilt as the eighth book (game/slice3/PR14-ASSESSMENT.md), three acts and a side act, eleven districts. Copy under lant.at.banque.* (the exercises' words under lant.at.banque.x.*, moved from PR #14's bank.*). Exercises: hub/banque-x.js (the labs, loaded like web3x.js, kinds bank:*), markup in ex/banque/. Case: Lina, an invented example. Art: the owner's banking panels and plates already on the site (0 credits): the plates where they are whole scenes (no cut-out on them), act plates of other books with the cast where a scene is missing; keepsakes are PR #14's own lesson drawings (hub/img/studio/bank/, 480 px and 240 px: the same drawings as the panels, which stay one place each), the card the existing bank-card panel's. Storage: numidea-lanterne-banque only; the emergency card writes numidea-bank-card only when the reader ticks « Garder ». Transfers from abroad and fees are Argent's: linked in _end, not repeated.",
+  "_note": "« Ma banque, sans piège » (2026-11-27): PR #14's online-banking course rebuilt as the eighth book (game/slice3/PR14-ASSESSMENT.md), three acts and a side act, twelve districts (« Après l’erreur » added 2026-11-29 from the owner’s anti-scam training guide, game/banque/sources/). Copy under lant.at.banque.* (the exercises' words under lant.at.banque.x.*, moved from PR #14's bank.*). Exercises: hub/banque-x.js (the labs, loaded like web3x.js, kinds bank:*), markup in ex/banque/. Case: Lina, an invented example. Art: the owner's banking panels and plates already on the site (0 credits): the plates where they are whole scenes (no cut-out on them), act plates of other books with the cast where a scene is missing; keepsakes are PR #14's own lesson drawings (apres: a code-drawn case-file placeholder, l9-1, until a drawing exists) (hub/img/studio/bank/, 480 px and 240 px: the same drawings as the panels, which stay one place each), the card the existing bank-card panel's. Storage: numidea-lanterne-banque only; the emergency card writes numidea-bank-card only when the reader ticks « Garder ». Transfers from abroad and fees are Argent's: linked in _end, not repeated.",
   "slug": "banque",
   "key": "banque",
   "store": "numidea-lanterne-banque",
@@ -47,6 +47,7 @@
       "plate": "route-a3",
       "districts": [
         "reglages",
+        "apres",
         "carte"
       ]
     },
@@ -159,6 +160,18 @@
       "right": 1,
       "ex": "bank:check",
       "keep": "img/studio/bank/l8-2.webp",
+      "keys": {
+        "alt": "lant.at.route.plate.r3"
+      }
+    },
+    "apres": {
+      "guide": "kuro",
+      "lead": "raven",
+      "companion": "kuro",
+      "prop": "paper",
+      "right": 1,
+      "ex": "bank:after",
+      "keep": "img/studio/bank/l9-1.webp",
       "keys": {
         "alt": "lant.at.route.plate.r3"
       }
