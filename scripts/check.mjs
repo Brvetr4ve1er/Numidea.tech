@@ -1470,6 +1470,9 @@ runtimeDeps.length
     'hub/lanterne/i18n/web3-modules.en.js': 175 * kB, // 158,511
     'hub/lanterne/i18n/web3-modules.fr.js': 87 * kB,  // 78,922
     'hub/web3x.js': 159 * kB,             // 144,192
+    // « Ma banque, sans piège », twelfth district « Après l'erreur » (2026-11-29, from the owner's anti-scam guide): its own
+    // ceiling so the hub/lanterne row (264 kB) stays tight for the other books
+    'hub/lanterne/banque.html': 296 * kB,   // 288,635
     // « La boîte à outils » (2026-11-22, measured + 10%): the tools page, its sheet and its two dictionaries (within the
     // hub/lanterne, hub/css and hub/lanterne/i18n budgets above; named here so they cannot grow unseen)
     'hub/lanterne/outils.html': 71 * kB,          // 64,226 on 2026-11-22 (review round 3: the free option boxed first, the terms line per card, the two disclosure states; before: 60 kB at 53,661)
