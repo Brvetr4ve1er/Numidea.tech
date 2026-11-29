@@ -12417,3 +12417,20 @@ No new copy in any language came from the integration pass; the Arabic to review
 8. Searchability: whether ?lang= on a hub page that has no English or Arabic twin (hub/bible/) should still redirect
    to /en/hub/…, where the French page is served; the 1.5 s paint hold on a baked English or Arabic Studio page.
 9. Size: the site is 82.3 MB under the 83 MB ceiling raised for the SEO pages (your « we gotta get the SEO done »).
+
+### The round's review fixes (2026-11-29)
+- The home, /ar/ and /tarifs/ at 320: the Menu button is the three-bar square again under 360 (the word « Menu » cut
+  the logo to « NUMIDEA LAE »); from 360 it keeps its word. Its spoken name is unchanged.
+- The Studio's Menu sheet: the six doors sit two to a row (three from 600), smaller, so your v2 menu under them starts
+  on a phone's first screen again. Every link and line is still there; the doors that repeat a menu entry are kept.
+- La Carte: Kūro's first-visit tour waits until the map comes up the screen, so it no longer covers the hero.
+- Le comptoir: the course line on a card (« De l'éducation : ni conseil financier… ») is in the muted ink now (AA).
+- The English and Arabic Librairie pages name their own language as the current one in the baked HTML.
+- Netlify only: the two ?lang= redirects of /hub/ are forced, so they run although the French files exist.
+- Intentional, for the record: from 960 to 1279 the Lanterne and route pages show the five doors in the bar, while the
+  home, /ar/, /tarifs/ and /hub/ keep the trunk's 1280 rule and show FR + Aperçu + Menu (every door is in the Menu).
+  Say if those four should show the doors from 960 too, once they fit.
+- Left as they are, yours to decide: a phone bag chip on Le comptoir (the bag is after the 21 cards); the door style
+  for « Aperçu gratuit » and « Services » in the home's sheet; ?lang= on /tarifs/ (it follows the stored choice, as
+  it always has); narrowing the /hub/ ?lang= redirects to pages that have twins (item 8 above).
+No new copy in any language.

@@ -5450,6 +5450,8 @@ html[dir="rtl"] .menu-toggle .menu-word{font-family:var(--font-ar-body)}
 /* (2026-11-29 merge, the owner's 600/960 scale) one shape per band: on a phone the word at the small size with a
    closer gap, the same from 320 to 599 (it switched at 360 and 375 inside the phone band) */
 @media (max-width:599px){.menu-toggle{gap:4px;padding-inline:6px 8px}.menu-toggle .menu-word{font-size:var(--fs-small)}}
+/* (2026-11-29 review) under 360 the word cut the logo: the trunk's three-bar square there (aria-label: Menu) */
+@media (max-width:359px){.menu-toggle{width:44px;padding-inline:0}.menu-toggle .menu-word{display:none}}
 
 /* the menu's doors carry their plain line under the name */
 .mobile-menu nav a.menu-door{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:56px;padding-block:4px}

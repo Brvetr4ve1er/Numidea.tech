@@ -482,6 +482,9 @@ function localize(h, frFile, lang) {
   // the game layer's art folder (#game-data "art", read by hub/game.js at run time): the French tree's, as the markup's
   // pictures are, not a copy under en/ or ar/ (2026-11-29; its "root" stays: it is the same language's home)
   h = h.replace(/("art":")(\.\.\/bible\/art\/)"/g, (all, a, u) => `${a}${relTo(posix.join(lang, posix.dirname(frFile)), posix.normalize(posix.join(posix.dirname(frFile), u)))}"`);
+  // the Librairie's language row names this page's language as the current one (2026-11-29 review: it said FR on
+  // every English and Arabic page until lanterne.js ran)
+  h = h.replace(/(\sdata-lt-lang="(fr|en|ar)" aria-current=")(?:true|false)"/g, (all, a, l) => `${a}${l === lang}"`);
   return relink(h, frFile, lang);
 }
 for (const [f] of PRE) for (const l of L10N) GENERATED.add(`../${l}/${f}`);   // relative to hub/, as gen() reads them

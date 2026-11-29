@@ -4689,6 +4689,13 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
 .st-menu__nav a.st-menu__door{flex-direction:column;align-items:flex-start;gap:4px;min-height:72px;font-size:clamp(1.5rem,7vw,2.375rem);flex:none;padding-block:6px}   /* flex:none (2026-11-29): the sheet's column shrank a door under its name and line (77px into 72 at 768 and 1440); the column scrolls instead */
 .st-menu__door small{font-family:var(--f-body);font-weight:400;font-size:var(--fs-body);line-height:1.3;letter-spacing:0;text-transform:none;color:var(--muted, var(--ink))}
 .st-menu__nav a.st-menu__door[aria-current]{color:var(--red-text)}
+/* (2026-11-29 review) the six doors sit two to a row, at a smaller size, so the owner's v2 menu under them (Services,
+   Aperçu, Studio, FAQ, La fabrique, Le monde) starts on the first screen of a phone again; every link and line stays */
+.st-menu__nav{flex-flow:row wrap;align-content:flex-start;column-gap:16px}
+.st-menu__nav > *{flex:0 0 100%;min-width:0}
+.st-menu__nav a.st-menu__door{flex:1 1 calc(50% - 8px);min-height:56px;font-size:clamp(1.125rem,4.6vw,1.5rem);gap:2px;padding-block:6px}
+.st-menu__nav a.st-menu__door small{font-size:var(--fs-small)}
+@media (min-width:600px){.st-menu__nav a.st-menu__door{flex-basis:calc(33.333% - 11px)}}
 /* text size: three steps of the root size, so every rem grows (the head script restores the choice) */
 html[data-text="1"]{font-size:112.5%}
 html[data-text="2"]{font-size:125%}

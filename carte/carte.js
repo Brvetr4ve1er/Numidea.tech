@@ -379,5 +379,11 @@
   // a link may name a city: /carte/?city=oran opens its file
   const asked = q.get('city');
   if (CITIES.includes(asked) || (asked === 'djanet' && stamps.length === 4)) show(asked, false);
-  else if (stamps.length === 4) quest.found(); else quest.first();
+  // (2026-11-29 review) the first-visit tour waits for the map: the box opened over the hero's art and caption on
+  // a phone; it now opens once the map's top has come up past the screen's middle (at once where it already has)
+  else if (stamps.length === 4) quest.found();
+  else if ('IntersectionObserver' in window && map) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); quest.first(); } }, { rootMargin: '0px 0px -50% 0px' });
+    io.observe(map);
+  } else quest.first();
 })();

@@ -21,18 +21,23 @@
 # The English and Arabic Studio and Librairie (2026-11-28: en/hub/, ar/hub/,
 # one page per language). An old ?lang= address goes to its page for good;
 # a file those pages name that only the French tree holds (art, sheets,
-# scripts, dictionaries) is served from it. Not forced: a file that exists
-# under /en/ or /ar/ always answers first. Same rules as vercel.json.
+# scripts, dictionaries) is served from it. The two ?lang= 301s are forced
+# (2026-11-29 review): /hub/index.html and the other French files exist, and
+# Netlify skips an unforced rule when a file answers. The two 200 rewrites
+# stay unforced: a file that exists under /en/ or /ar/ always answers first.
+# Same rules as vercel.json.
 [[redirects]]
   from = "/hub/*"
   to = "/en/hub/:splat"
   status = 301
+  force = true
   query = {lang = "en"}
 
 [[redirects]]
   from = "/hub/*"
   to = "/ar/hub/:splat"
   status = 301
+  force = true
   query = {lang = "ar"}
 
 [[redirects]]
