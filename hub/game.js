@@ -374,6 +374,35 @@
     });
   }
 
+  /* ---- the satchel, in the passport (the Zelda-feel plan, Z4, 2026-11-29): every lantern part, found or still ahead ----
+     A found part shows its icon, name and line; one still ahead is a dashed slot with the rank that brings it (the parts
+     are known, so nothing is spoiled). Kūro's marks show only as a count of those found, never a total (Z2's rule).
+     Drawn only once there is something in it: rank 2 reached or one mark found. */
+  function bag() {
+    var host = $('[data-gm-bag]'); if (!host) return;
+    var M = get('numidea-marks'), nm = M && isObj(M.f) ? Object.keys(M.f).length : 0;
+    if (s.rank < 2 && !nm) { host.hidden = true; return; }
+    host.textContent = '';
+    host.appendChild(el('h3', 'gm-bag__h', t('lant.ui.game.bagH')));
+    var ul = el('ul', 'gm-bag__grid');
+    D.ranks.forEach(function (R, i) {
+      if (!R.obj) return;
+      var n = i + 1, got = s.rank >= n, li = el('li', 'gm-bag__slot' + (got ? ' is-got' : ''));
+      if (got) {
+        var ic = el('span', 'gm-bag__ico'); ic.appendChild(icon(R.obj)); li.appendChild(ic);
+        li.appendChild(el('span', 'gm-bag__name', t('lant.ui.game.o.' + n)));
+        li.title = t('lant.ui.game.od.' + n);
+      } else {
+        li.appendChild(el('span', 'gm-bag__ico', '?')).setAttribute('aria-hidden', 'true');
+        li.appendChild(el('span', 'gm-bag__name', t('lant.ui.game.bagAt', { n: num(n) })));
+      }
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+    if (nm) host.appendChild(el('p', 'gm-bag__marks', t('lant.ui.game.bagMarks', { n: num(nm) })));
+    host.hidden = false;
+  }
+
   /* ---- what other parts of the site may use (the episodes, the hub's memory) ---- */
   /* a world flag: a short lower-case key, a plain value (true, a number, a short string) */
   var setWorld = function (k, v) {
@@ -394,7 +423,7 @@
   };
 
   var start = function () {
-    paintChip(); reset();
+    paintChip(); reset(); bag();
     /* the atlas last opened, for the home menu's way back in (assets/menu/menu.js reads it) */
     if (here && D.books.some(function (b) { return b.slug === here; }) && s.last !== here) { s.last = here; write(); }
     /* a rank earned elsewhere (a night case, a seal) since the last page: its card, once */

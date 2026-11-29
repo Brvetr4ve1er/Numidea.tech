@@ -939,6 +939,18 @@ html:not(.motion-off) :is(.gm-chip,.gm-btn){transition:translate 120ms ease-out,
 .gm-card--com :focus-visible{outline-color:var(--gm-amber)}
 .gm-card :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .gm-reset{margin-block-start:8px}
+/* the satchel (Z4, 2026-11-29): the lantern parts found so far, in the passport; a part still ahead is a dashed slot */
+.gm-bag{--gm-amber:#F0B05A;margin-block:0 28px}
+.gm-bag__h{margin:0 0 12px;font:900 var(--fs-h3)/var(--lh-disp,.9) var(--f-cond);text-transform:uppercase}
+.gm-bag__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.gm-bag__slot{display:grid;justify-items:center;align-content:start;gap:6px;padding:10px 6px;border:2px dashed var(--ink);background:rgba(33,30,27,.04);text-align:center;min-block-size:104px}
+.gm-bag__slot.is-got{border-style:solid;background:#F6E2BF}
+.gm-bag__ico{display:grid;place-items:center;inline-size:44px;block-size:44px;font:900 22px/1 var(--f-cond);opacity:.55}
+.is-got .gm-bag__ico{opacity:1}
+.gm-bag__name{font-size:var(--fs-small);line-height:1.25}
+.gm-bag__marks{margin:12px 0 0;font-size:var(--fs-small)}
+:root:lang(ar) .gm-bag__h{text-transform:none;letter-spacing:0}
+:root:lang(ar) .gm-bag__name{font-size:max(13px,var(--fs-small))}
 :root:lang(ar) :is(.gm-chip,.gm-label,.gm-card__tape,.gm-card__upk,.gm-rank__name,.gm-card__stamp,.gm-btn,.gm-card__h){text-transform:none;letter-spacing:0}
 :root:lang(ar) :is(.gm-card__tape,.gm-btn){font-size:var(--fs-body)}
 :root:lang(ar) .gm-card__art{scale:-1 1}

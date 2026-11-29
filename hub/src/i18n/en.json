@@ -6487,6 +6487,9 @@
         "find": "Found",
         "sound": "Sound",
         "soundK": "Play a sound on each find",
+        "bagH": "The satchel",
+        "bagAt": "Rank {n}",
+        "bagMarks": "Kūro’s marks found: {n}",
         "codeGo": "Put it in the bag →"
       }
     },

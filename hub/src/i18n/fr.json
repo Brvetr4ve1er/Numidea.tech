@@ -6487,6 +6487,9 @@
         "find": "Trouvaille",
         "sound": "Son",
         "soundK": "Jouer un son à chaque trouvaille",
+        "bagH": "La sacoche",
+        "bagAt": "Rang {n}",
+        "bagMarks": "Marques de Kūro trouvées : {n}",
         "codeGo": "Le mettre dans le sac →"
       }
     },
