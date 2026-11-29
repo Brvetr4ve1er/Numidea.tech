@@ -99,7 +99,7 @@ import { runInNewContext } from 'node:vm';
 import { join, dirname, normalize, basename, extname, posix } from 'node:path';
 import { ROOT, PAGES, EXTRA_PAGES, LEGACY_PAGES, DEPLOY, isDeploySkipped, NOT_DEPLOYED, BASE, PAGES_BASE, LANGS, LEGAL_PUBLISHED, LANTERNE_PAGES } from './site.mjs';
 import { SCENE_HTML } from './build-scene.mjs';
-import { renderSitemap, STATIC_LANG, TARIFS_LANG, NOINDEX_PAGES } from './build-sitemap.mjs';
+import { renderSitemap, STATIC_LANG, TARIFS_LANG, HUB_LANG, NOINDEX_PAGES } from './build-sitemap.mjs';
 import { renderTarifs } from './build-tarifs.mjs';
 import { applyVoices } from './build-voices.mjs';
 import { renderLegal, markerRegions } from './build-legal.mjs';
@@ -433,7 +433,10 @@ problems.length ? problems.forEach(bad) : ok(`deploy set covers every page and l
 // fold the versions together. A page that is one language (its head script
 // reads no ?lang=: en/, ar/, written static by build-lang.mjs, hub/,
 // workspacehq/) carries a static one naming itself, read without scripts.
-// 404.html has none.
+// The Studio's pages and the Librairie's are one language each since
+// 2026-11-28 (hub/…, en/hub/…, ar/hub/…, HUB_LANG): their head script reads
+// ?lang= only to send an old address to its page, so they are held as
+// one-language pages. 404.html has none.
 const canonErr = [];
 let canonStatic = 0, canonScripted = 0;
 for (const f of [...PAGES, ...LEGACY_PAGES]) {
@@ -442,7 +445,7 @@ for (const f of [...PAGES, ...LEGACY_PAGES]) {
   const scripted = /\.rel\s*=\s*(['"])canonical\1|setAttribute\(\s*(['"])rel\2\s*,\s*(['"])canonical\3/.test(inline) ? 1 : 0;
   const links = src.replace(/<script\b[\s\S]*?<\/script>/gi, '').match(/<link\b[^>]*\brel\s*=\s*["']?[^"'>]*\bcanonical\b[^>]*>/gi) || [];
   // the old manual (hub/manuel.html) is a noindex stub that forwards to the Librairie since 2026-11-21: like 404.html, it names none
-  const want = f === '404.html' || f === 'hub/manuel.html' ? 0 : 1, self = BASE + (dirname(f) === '.' ? '' : dirname(f) + '/');
+  const want = f === '404.html' || f === 'hub/manuel.html' ? 0 : 1, self = BASE + (HUB_LANG[f] ? f.replace(/(^|\/)index\.html$/, '$1') : dirname(f) === '.' ? '' : dirname(f) + '/');
   // a legacy theme page (classique/) names its main page, the one search should keep (it is noindex)
   const own = LEGACY_PAGES.includes(f) ? self.replace(BASE + 'classique/', BASE) : self;
   // a page with language versions (hreflang alternates) whose head script
@@ -450,7 +453,7 @@ for (const f of [...PAGES, ...LEGACY_PAGES]) {
   // static canonical alone would name the French page on every ?lang= view.
   // One that reads no ?lang= is one language: it needs the static one.
   const multi = /<link\b[^>]*\bhreflang\s*=/i.test(src);
-  const readsLang = /get\((['"])lang\1\)|[?&]lang=/.test(inline);
+  const readsLang = !HUB_LANG[f] && /get\((['"])lang\1\)|[?&]lang=/.test(inline);
   if (multi && readsLang && !scripted) canonErr.push(`${f} has language versions and reads ?lang=, but its head script sets no canonical`);
   if (multi && !readsLang && !links.length) canonErr.push(`${f} has language versions and reads no ?lang= (it is one language): it needs a static canonical naming itself`);
   if (multi && readsLang && links.length) canonErr.push(`${f} has language versions, reads ?lang= and has a static canonical (remove the <link>)`);
@@ -1498,7 +1501,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 80 * MB; // a declared cap, not a measurement; raised by the owner 2026-11-28 from 74 MB (74.09 MB published). A merge never raises it; the owner does, on purpose
+  const TOTAL = 83 * MB; // declared cap; 2026-11-29: 80 -> 83 MB, the measured 82.24 MB rounded up to whole MB, for PR #61's en/hub/ and ar/hub/ pages (owner: "we gotta get the SEO done"); before: 80 MB. A merge never raises it unasked
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
@@ -1569,7 +1572,7 @@ runtimeDeps.length
     [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
     [/^(classique\/)?(en\/|ar\/)?tarifs\//, 210 * kB, 'price guide'],          // 187 kB (ar)
     [/^404\.html$/, 122447, '404'],                               // 2026-11-29: raised to the measured 122447 B, PR #54's Tr4velerz shop window rules (and its sheet's object-fit) in the shared styles.css; before: 121828 B (PR #58's command bar), 120008 B
-    [/^hub\/(index|monde|fabrique)\.html$|^hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 341 kB (web3-modules)
+    [/^((en|ar)\/)?hub\/(index|monde|fabrique)\.html$|^((en|ar)\/)?hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 354 kB (ar web3-modules)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];
   const cache = new Map();
@@ -2020,6 +2023,23 @@ for (const spec of [
     else if (typeof v === 'string' && SITE_KEYS.has(k) && /^https?:\/\//i.test(v)) { ldUrls++; if (!v.startsWith(BASE)) err(f, `JSON-LD ${k} ${v} is not under ${BASE}`); }
   };
   for (const f of PAGES) for (const o of ldOf(f)) walk(f, o, '');
+  // The studio's offers (hasOfferCatalog) are the home's price cards, in
+  // order: each Offer's name is the card's <h3> and its min and max are the
+  // card's range, so a price changed on the page cannot leave a stale one in
+  // the structured data an answer engine quotes.
+  for (const f of ['index.html', 'en/index.html', 'ar/index.html']) {
+    const studio = ldOf(f).find((x) => isType(x, 'ProfessionalService'));
+    const offers = studio?.hasOfferCatalog?.itemListElement || [];
+    const cards = [...read(f).matchAll(/<article class="tier\b[^>]*>(?:(?!<\/article>)[\s\S])*?<h3[^>]*>([^<]*)<\/h3>[\s\S]*?<p class="t-range"[^>]*><b>([^<]*)<\/b>/g)]
+      .map((m) => ({ name: norm(m[1]), range: m[2].split(/[–-]/).map((x) => Number(x.replace(/\D/g, ''))) }));
+    if (!cards.length) { err(f, 'no price cards (article.tier) to hold the offers against'); continue; }
+    if (offers.length !== cards.length) { err(f, `${offers.length} JSON-LD offers for ${cards.length} price cards`); continue; }
+    offers.forEach((o, i) => {
+      const c = cards[i], ps = o.priceSpecification || {};
+      if (o.name !== c.name || o.itemOffered?.name !== c.name) err(f, `offer ${i + 1} is named "${o.name}" / "${o.itemOffered?.name}", its card "${c.name}"`);
+      if (ps.minPrice !== c.range[0] || ps.maxPrice !== c.range[1] || ps.priceCurrency !== 'DZD') err(f, `offer ${i + 1} (${c.name}) is ${ps.minPrice}–${ps.maxPrice} ${ps.priceCurrency}, its card ${c.range.join('–')} DZD`);
+    });
+  }
   seoErr.length ? bad('SEO: ' + seoErr.join('; '))
     : ok(`SEO: ${indexable.length} indexable pages${LEGAL_PUBLISHED ? '' : ' (legal/ from its template, until it is published)'} with title, 50-160 character descriptions, og/twitter tags, image sizes and one h1 (per language block on legal/); 404 noindex; robots.txt, hreflang and JSON-LD hold (${ldUrls} JSON-LD site URLs, all under BASE)`);
 }

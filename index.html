@@ -39,12 +39,21 @@
 <meta name="twitter:description" content="Votre page d'accueil, avec votre contenu, en 5 jours ouvrés. Gratuit et sans engagement, pour les entreprises immatriculées, 4 par mois au maximum.">
 <meta name="twitter:image" content="https://www.numedialab.dev/assets/og.jpg">
 <!-- Structured data: only facts the page itself states (check.mjs compares the
-     phone and email with the page). The profiles are the founder's own. -->
+     phone and email with the page, and the offers with the price cards). The
+     profiles are the founder's own; alternateName catches the domain's
+     spelling (numedialab). build-lang writes the description and the offers'
+     names (price.t1name…) in each language. -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "ProfessionalService",
+ "@id": "https://www.numedialab.dev/#studio",
  "name": "Numidea Labs",
+ "alternateName": [
+  "Numidea Lab",
+  "NumediaLab",
+  "Numedia Lab"
+ ],
  "url": "https://www.numedialab.dev/",
  "image": "https://www.numedialab.dev/assets/og.jpg",
  "logo": "https://www.numedialab.dev/assets/favicon.svg",
@@ -66,6 +75,54 @@
   "DZ",
   "FR"
  ],
+ "hasOfferCatalog": {
+  "@type": "OfferCatalog",
+  "name": "Tarifs",
+  "itemListElement": [
+   {
+    "@type": "Offer",
+    "name": "Essentiel",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Essentiel"
+    },
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 90000,
+     "maxPrice": 160000,
+     "priceCurrency": "DZD"
+    }
+   },
+   {
+    "@type": "Offer",
+    "name": "Studio",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Studio"
+    },
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 180000,
+     "maxPrice": 420000,
+     "priceCurrency": "DZD"
+    }
+   },
+   {
+    "@type": "Offer",
+    "name": "Moteur",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Moteur"
+    },
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 450000,
+     "maxPrice": 1200000,
+     "priceCurrency": "DZD"
+    }
+   }
+  ]
+ },
  "founder": {
   "@type": "Person",
   "name": "Yasser Hamisse",
@@ -305,7 +362,7 @@
 <header class="navbar">
   <div class="nav-inner">
     <div class="bar">
-      <a class="logo" href="#top" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" aria-hidden="true">ヌミディア・ラボ</span></a>
+      <a class="logo" href="#top" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
       <!-- phones fold the links into the menu; this names the section you are in -->
       <span class="crumb" id="crumb" aria-hidden="true"><i>/</i><b id="crumbNow"></b></span>
       <!-- the command bar: five doors, named as the home menu names them
@@ -614,7 +671,7 @@
       <img class="nsp-img" src="assets/illus/workbench-night.webp" srcset="assets/illus/workbench-night-560.webp 560w, assets/illus/workbench-night.webp 1000w" sizes="(min-width:1000px) min(46vw, 650px), calc(100vw - 32px)" width="1000" height="671" alt="Yasser, à sa table d’atelier la nuit, tient une planche dessinée ; Kūro, le chat noir, est assis sur un plan à côté de lui, près d’un gobelet de café." data-i18n-alt="atelier.alt" loading="lazy" decoding="async">
     </figure>
     <div class="nsp-copy">
-      <span class="kseal" aria-hidden="true">夜</span>
+      <span class="kseal" lang="ja" aria-hidden="true">夜</span>
       <p class="nsp-kick" data-i18n="atelier.kicker">Bordj Bou Arréridj · 36°04′N 4°46′E</p>
       <h2 class="nsp-h" id="nsp-h" data-i18n="atelier.title">L’atelier de nuit.</h2>
       <p class="nsp-line" data-i18n="atelier.line">Numidea est un atelier de nuit à Bordj Bou Arréridj où un bâtisseur et son chat noir construisent votre page d’accueil avant que vous ne payiez, et où chaque projet livré ouvre une porte vers un autre monde.</p>
@@ -640,7 +697,7 @@
              narrower it is display:contents, so its lines flow as before -->
         <div class="prev-head">
           <span class="tag" data-i18n="prev.tag">Offre signature</span>
-          <span class="kseal" aria-hidden="true">技</span>
+          <span class="kseal" lang="ja" aria-hidden="true">技</span>
           <h3 id="prev-h" data-i18n="prev.name">L’Aperçu</h3>
           <p class="promise" data-i18n="prev.promise">Zéro risque : vous voyez avant de payer.</p>
           <p class="prev-terms" data-i18n="prev.terms">Gratuit et sans engagement · réservé aux entreprises immatriculées · 4 Aperçus par mois au maximum, tous clients confondus.</p>
@@ -900,7 +957,7 @@
       <div class="pm-body">
       <div class="estimator" id="estimator">
         <div class="est-head">
-          <span class="kseal" aria-hidden="true">技</span>
+          <span class="kseal" lang="ja" aria-hidden="true">技</span>
           <svg class="ai ai-corner" viewBox="0 0 24 24" aria-hidden="true"><path class="p" pathLength="1" d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/><circle class="f a-sl" style="--i:0" cx="8.5" cy="6.5" r="2"/><circle class="f a-sl" style="--i:1" cx="15" cy="12" r="2"/><circle class="f a-sl" style="--i:2" cx="7" cy="17.5" r="2"/></svg>
           <p data-i18n="price.estP">Indiquez ce dont vous avez besoin : la fourchette se met à jour en direct. Pour un site vitrine, un site sur mesure ou une application web, ce sont les mêmes chiffres que dans les formules ci-dessus.</p>
         </div>
@@ -1094,7 +1151,7 @@
          founder, with freelancers when a project needs one (owner, 2026-10-30):
          the team block under the card says so, and names nobody. -->
     <div class="founder-card reveal">
-      <span class="kseal" aria-hidden="true">夜</span>
+      <span class="kseal" lang="ja" aria-hidden="true">夜</span>
       <!-- the dossier's bar readout, as La Carte's and the night band's: the atelier's coordinates (the same words as #atelier's kicker, so hidden from readers); a phone, too narrow for them, reads the section's own kicker -->
       <span class="fd-bar" aria-hidden="true"><span class="fd-bar-l" data-i18n="atelier.kicker">Bordj Bou Arréridj · 36°04′N 4°46′E</span><span class="fd-bar-s" data-i18n="founder.kicker">Le fondateur</span></span>
       <!-- no photograph: the founder's face on the site is the drawn Yasser
@@ -1385,7 +1442,7 @@
 <!-- ================= FOOTER ================= -->
 <footer class="footer wrap">
   <div class="footer-top">
-    <a class="logo" href="#top" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" aria-hidden="true">ヌミディア・ラボ</span></a>
+    <a class="logo" href="#top" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
     <nav aria-label="Pied de page" data-i18n-aria="footer.navAria">
       <a href="#work" data-i18n="nav.work">Réalisations</a>
       <a href="#services" data-i18n="nav.services">Services</a>

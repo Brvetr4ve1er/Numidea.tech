@@ -1,0 +1,38 @@
+# Numidea Labs
+
+> Studio web et logiciel à Bordj Bou Arréridj, Algérie (aussi écrit Numidea Lab, NumediaLab ; site : numedialab.dev). Création de sites web et d'applications en français, anglais et arabe (arabe RTL natif), conçus et codés par les mêmes mains. Avant tout paiement, une entreprise immatriculée reçoit la page d'accueil de son nouveau site, avec son propre contenu, en 5 jours ouvrés (l'Aperçu, gratuit, 4 par mois au maximum).
+
+Faits publiés sur le site (www.numedialab.dev), à citer tels quels :
+
+- Formules, en dinars : Essentiel 90 000 – 160 000 DA (vitrine ou landing, 1 à 5 pages, 2 à 4 semaines) ; Studio 180 000 – 420 000 DA (site sur mesure, 6 à 15 pages, trilingue FR/EN/AR, CMS, 3 à 7 semaines) ; Moteur 450 000 – 1 200 000 DA (application web sur mesure : plateforme, portail ou outil métier, 8 à 16 semaines).
+- Maintenance en option : 18 000 – 60 000 DA par mois, sans engagement de durée, après 30 jours de corrections et 1, 3 ou 6 mois de support inclus selon la formule.
+- Services : sites et applications web, identité et systèmes visuels, automatisation et pipelines de données, intelligence marché et produit, stratégie et conseil ; aussi boutique et réservation, design graphique, data science, systèmes de connaissance, outils IA.
+- Clients : Bordj Steel (construction métallique), Alliance Travel (agence de voyages), AlmaFlowClim (climatisation et chauffage), Nomara Voyages (voyages et Omra).
+- Fondateur : Yasser Hamisse. Le studio est à Bordj Bou Arréridj et livre partout, y compris pour des clients en France.
+- Contact : WhatsApp +213 672 41 25 78, ou le formulaire de la page d'accueil.
+
+## Pages
+
+- [Accueil (FR)](https://www.numedialab.dev/): l'offre, l'Aperçu, les formules, les réalisations, la FAQ et le contact
+- [Prix d'un site web en Algérie (2026)](https://www.numedialab.dev/tarifs/): les formules, un estimateur, et les tarifs courants en Algérie, en France et aux États-Unis
+- [Le studio](https://www.numedialab.dev/hub/): la méthode, les prix, la marque, la vitesse et le référencement, l'équipe
+- [Réalisations](https://www.numedialab.dev/scene/): les projets livrés, en détail
+
+## English
+
+- [Home (EN)](https://www.numedialab.dev/en/): Numidea Labs is a web and software studio in Bordj Bou Arréridj, Algeria. Websites in English, French and Arabic, from 90,000 DZD. A registered business sees its new homepage, with its own content, in 5 working days before paying anything.
+- [Website prices in Algeria (EN)](https://www.numedialab.dev/en/tarifs/): Essential 90,000–160,000 DZD, Studio 180,000–420,000 DZD, Engine 450,000–1,200,000 DZD
+- [The studio (EN)](https://www.numedialab.dev/en/hub/): the method, prices, brand, speed and search, the team
+- [The Lantern Bookshop (EN)](https://www.numedialab.dev/en/hub/lanterne/): the studio's free lessons (brand, web3, money, play, tools)
+
+## العربية
+
+- [الصفحة الرئيسية](https://www.numedialab.dev/ar/): استوديو ويب وبرمجيات في برج بوعريريج، الجزائر. إنشاء مواقع ويب بالعربية والفرنسية والإنجليزية، من 90 000 دج.
+- [أسعار المواقع](https://www.numedialab.dev/ar/tarifs/)
+- [الاستوديو](https://www.numedialab.dev/ar/hub/)
+- [مكتبة الفانوس](https://www.numedialab.dev/ar/hub/lanterne/)
+
+## Optional
+
+- [La Librairie Lanterne](https://www.numedialab.dev/hub/lanterne/): leçons gratuites du studio (marque, web3, argent, jeu, outils), jouées comme des atlas
+- [Le monde de Yasser et Kūro](https://www.numedialab.dev/hub/monde.html): les projets personnels du fondateur (bible des personnages, MERCURY, codex). Rien n'y est à vendre.

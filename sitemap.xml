@@ -43,318 +43,318 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/tarifs/"/>
   </url>
   <url>
+    <loc>https://www.numedialab.dev/en/hub/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/monde.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/monde.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/monde.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/monde.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/monde.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/fabrique.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/fabrique.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/fabrique.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/fabrique.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/fabrique.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/lanterne/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/lanterne/marque.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/marque.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/marque.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/marque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/marque.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/lanterne/web3.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/web3.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/web3.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/web3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/web3.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/lanterne/web3-modules.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/web3-modules.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/web3-modules.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/lanterne/cours-du-soir.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/cours-du-soir.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/cours-du-soir.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/lanterne/argent.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/argent.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/argent.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/argent.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/argent.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/lanterne/route.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/route.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/route.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/route.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/route.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/lanterne/banque.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/banque.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/lanterne/jeu.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/jeu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/jeu.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/jeu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/jeu.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/lanterne/outils.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/outils.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/outils.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/outils.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/outils.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/lanterne/enquetes.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/enquetes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/enquetes.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/enquetes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/enquetes.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/en/hub/lanterne/kuro.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/kuro.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/kuro.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/kuro.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/kuro.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/monde.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/monde.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/monde.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/monde.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/monde.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/fabrique.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/fabrique.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/fabrique.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/fabrique.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/fabrique.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/lanterne/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/lanterne/marque.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/marque.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/marque.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/marque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/marque.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/lanterne/web3.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/web3.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/web3.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/web3.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/web3.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/lanterne/web3-modules.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/web3-modules.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/web3-modules.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/lanterne/cours-du-soir.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/cours-du-soir.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/cours-du-soir.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/lanterne/argent.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/argent.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/argent.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/argent.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/argent.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/lanterne/route.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/route.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/route.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/route.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/route.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/lanterne/banque.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/banque.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/lanterne/jeu.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/jeu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/jeu.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/jeu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/jeu.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/lanterne/outils.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/outils.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/outils.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/outils.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/outils.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/lanterne/enquetes.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/enquetes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/enquetes.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/enquetes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/enquetes.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/lanterne/kuro.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/kuro.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/kuro.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/kuro.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/kuro.html"/>
+  </url>
+  <url>
     <loc>https://www.numedialab.dev/hub/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/lanterne/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/lanterne/marque.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/marque.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/marque.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/marque.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/marque.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/marque.html?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/marque.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/marque.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/marque.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/marque.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/marque.html?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/marque.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/marque.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/marque.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/marque.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/marque.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/marque.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/lanterne/web3.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/web3.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/web3.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/web3.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/web3.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/web3.html?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/web3.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/web3.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/web3.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/web3.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/web3.html?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/web3.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/web3.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/web3.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/web3.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/web3.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/web3.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/lanterne/web3-modules.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/web3-modules.html?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/web3-modules.html?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/web3-modules.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/web3-modules.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/web3-modules.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/lanterne/cours-du-soir.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/cours-du-soir.html?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/cours-du-soir.html?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/cours-du-soir.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/cours-du-soir.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/cours-du-soir.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/lanterne/argent.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/argent.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/argent.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/argent.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/argent.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/argent.html?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/argent.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/argent.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/argent.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/argent.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/argent.html?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/argent.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/argent.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/argent.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/argent.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/argent.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/argent.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/lanterne/route.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/route.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/route.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/route.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/route.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/route.html?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/route.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/route.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/route.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/route.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/route.html?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/route.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/route.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/route.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/route.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/route.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/route.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/lanterne/banque.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/banque.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/banque.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/banque.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/banque.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/banque.html?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/banque.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/banque.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/banque.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/banque.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/banque.html?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/banque.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/banque.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/banque.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/banque.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/banque.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/lanterne/jeu.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/jeu.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/jeu.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/jeu.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/jeu.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/jeu.html?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/jeu.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/jeu.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/jeu.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/jeu.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/jeu.html?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/jeu.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/jeu.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/jeu.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/jeu.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/jeu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/jeu.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/lanterne/outils.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/outils.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/outils.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/outils.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/outils.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/outils.html?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/outils.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/outils.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/outils.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/outils.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/outils.html?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/outils.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/outils.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/outils.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/outils.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/outils.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/outils.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/lanterne/enquetes.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/enquetes.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/enquetes.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/enquetes.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/enquetes.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/enquetes.html?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/enquetes.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/enquetes.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/enquetes.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/enquetes.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/enquetes.html?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/enquetes.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/enquetes.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/enquetes.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/enquetes.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/enquetes.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/enquetes.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/lanterne/kuro.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/kuro.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/kuro.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/kuro.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/kuro.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/kuro.html?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/kuro.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/kuro.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/kuro.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/kuro.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/lanterne/kuro.html?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/kuro.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/lanterne/kuro.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/lanterne/kuro.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/kuro.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/kuro.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/kuro.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/monde.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/monde.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/monde.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/monde.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/monde.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/monde.html?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/monde.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/monde.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/monde.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/monde.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/monde.html?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/monde.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/monde.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/monde.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/monde.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/monde.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/monde.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/fabrique.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/fabrique.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/fabrique.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/fabrique.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/fabrique.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/fabrique.html?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/fabrique.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/fabrique.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/fabrique.html?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/fabrique.html"/>
-  </url>
-  <url>
-    <loc>https://www.numedialab.dev/hub/fabrique.html?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/fabrique.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/hub/fabrique.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/hub/fabrique.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/fabrique.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/fabrique.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/fabrique.html"/>
   </url>
   <url><loc>https://www.numedialab.dev/hub/bible/</loc></url>

@@ -54,7 +54,7 @@ import { join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, BASE, LANGS } from './site.mjs';
 import { loadDicts, i18nNodes, toMarkup, faqLd, I18N_FILES } from './lib/i18n.mjs';
-import { MULTILINGUAL, LANG_FOLDERS } from './build-sitemap.mjs';
+import { MULTILINGUAL, LANG_FILES } from './build-sitemap.mjs';
 import { withCsp } from './lib/csp.mjs';
 import { withGtag } from './lib/gtag.mjs';
 
@@ -138,7 +138,7 @@ const up = (u, depth) => (u === '' || !RELATIVE.test(u) ? u : (u === './' ? '' :
 const versioned = (u) => {
   if (u === '' || !RELATIVE.test(u)) return false;
   const p = u.split(/[?#]/)[0].replace(/^\.\//, '');
-  return LANG_FOLDERS.some((f) => p === f || p === f + 'index.html');
+  return LANG_FILES.has(p === '' || p.endsWith('/') ? p + 'index.html' : p);
 };
 /* a link into a folder that switches language with ?lang= carries the
    page's language, before any #fragment */
@@ -146,7 +146,10 @@ const versioned = (u) => {
    the home's footer and menu) the same */
 const SWITCHING_FILES = [...MULTILINGUAL].filter((p) => !/(^|\/)index\.html$/.test(p)).map((p) => p.replace(/[.]/g, '\\.'));
 const langed = (u, lang) => {
-  const m = new RegExp(`^((?:\\.\\./)*(?:(?:${SWITCHING.join('|')})/|${SWITCHING_FILES.join('|')}))(\\?[^#]*)?(#.*)?$`).exec(u);
+  // no empty alternative: with no switching file left (the Studio's pages each have a page per language since 2026-11-28),
+  // "(?:…/|)" matched every bare #fragment, and "#work" became "?lang=fr#work" (the price guides lost their links home)
+  const alt = [`(?:${SWITCHING.join('|')})/`, ...SWITCHING_FILES].join('|');
+  const m = new RegExp(`^((?:\\.\\./)*(?:${alt}))(\\?[^#]*)?(#.*)?$`).exec(u);
   if (!m) return u;
   return m[1] + (m[2] ? m[2] + '&lang=' + lang : '?lang=' + lang) + (m[3] || '');
 };
@@ -233,7 +236,17 @@ export function bakeLang(html, lang, dict = loadDicts()[lang], { depth = lang ==
       studio++;
       const re = /("description":\s*)"(?:[^"\\]|\\.)*"/;
       if (!re.test(body)) throw new Error('the ProfessionalService JSON-LD in index.html has no "description"');
-      return open + body.replace(re, (_, key) => key + JSON.stringify(dict['meta.desc'])) + close;
+      let out = body.replace(re, (_, key) => key + JSON.stringify(dict['meta.desc']));
+      // the offers' names are the price cards' (price.t1name, t2, t3), in place
+      if (o.hasOfferCatalog && need('nav.pricing') != null) out = out.replace(`"name": ${JSON.stringify(o.hasOfferCatalog.name)}`, `"name": ${JSON.stringify(dict['nav.pricing'])}`);
+      const offers = o.hasOfferCatalog?.itemListElement || [];
+      offers.forEach((of, i) => {
+        const name = need(`price.t${i + 1}name`);
+        if (name == null) return;
+        const was = JSON.stringify(of.name);
+        out = out.split(`"name": ${was}`).join(`"name": ${JSON.stringify(dict[`price.t${i + 1}name`])}`);
+      });
+      return open + out + close;
     });
     if (studio !== 1) throw new Error(`index.html has ${studio} ProfessionalService JSON-LD blocks (want one)`);
     html = between(html, LD, ldText(dict), '<script type="application/ld+json" id="ld-faq">');

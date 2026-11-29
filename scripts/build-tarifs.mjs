@@ -404,6 +404,19 @@ export function renderTemplate(lang, home = read('index.html'), dicts = loadDict
     { '@type': 'ListItem', position: 2, name: dicts[lang]['nav.pricing'], item: BASE + u[lang].replace(/index\.html$/, '') },
   ] }).replace(/</g, '\\u003c');
   const tiers = slot(home, 'tiers'), estimator = unfold(slot(home, 'estimator'));
+  // the formulas as offers of the studio (the home's ProfessionalService, by
+  // its @id), from the home's own JSON-LD, the cards' names in this language:
+  // what an answer engine quotes for "prix d'un site web" is the card's range
+  const studioLd = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((m) => { try { return JSON.parse(m[1]); } catch { return null; } }).find((o) => o && o['@type'] === 'ProfessionalService');
+  const homeOffers = studioLd?.hasOfferCatalog?.itemListElement;
+  if (!studioLd?.['@id'] || !homeOffers?.length) throw new Error('index.html: the ProfessionalService JSON-LD has no @id or no hasOfferCatalog offers');
+  const offers = JSON.stringify({ '@context': 'https://schema.org', '@type': 'OfferCatalog', name: dicts[lang]['nav.pricing'],
+    itemListElement: homeOffers.map((o, i) => {
+      const name = dicts[lang][`price.t${i + 1}name`];
+      if (!name) throw new Error(`I18N.${lang}: no price.t${i + 1}name for the offer`);
+      return { ...o, name, itemOffered: { ...o.itemOffered, name }, offeredBy: { '@id': studioLd['@id'] } };
+    }) }).replace(/</g, '\\u003c');
   // the paper footer's facts, the home's: its address, the WhatsApp number
   const mail = (/href="mailto:([^"?]+)/.exec(home) || [])[1], wa = (/window\.NUMIDEA_WA = '(\d{12})'/.exec(home) || [])[1];
   if (!mail || !wa) throw new Error('index.html: no mailto: address or no 12-digit NUMIDEA_WA for the printed footer');
@@ -452,6 +465,9 @@ export function renderTemplate(lang, home = read('index.html'), dicts = loadDict
 <!-- Where the page sits: the home, then this guide (for search results; the
      page itself shows no breadcrumb, its navbar marks Tarifs). -->
 <script type="application/ld+json" id="ld-crumbs">${crumbs}</script>
+<!-- The three formulas and their ranges, as the home states them (check.mjs
+     holds the home's offers against its price cards). -->
+<script type="application/ld+json" id="ld-offers">${offers}</script>
 
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">

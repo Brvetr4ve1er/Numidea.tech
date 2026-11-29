@@ -147,10 +147,18 @@
     }
     fn();
   };
+  /* each language is its own page since 2026-11-28 (/hub/, /en/hub/, /ar/hub/, written by the build): a switch goes to the
+     page's hreflang alternate, the #hash kept; only a page without one swaps in place */
+  var away = function (l) {
+    var a = $('link[rel="alternate"][hreflang="' + l + '"]');
+    try { var u = a && new URL(a.href); if (u && u.pathname !== location.pathname) { location.assign(u.pathname + location.hash); return true; } } catch (e) {}
+    return false;
+  };
   $$('.st-lang button').forEach(function (b) {
     b.addEventListener('click', function () {
       var l = b.getAttribute('data-lang');
       try { localStorage.setItem('numidea-lang', l); } catch (e) {}
+      if (away(l)) return;
       withDicts(l, function () { faces(l).then(function () { if (wanted === l) swap(function () { if (wanted === l) { apply(l); syncUrl(l); } }); }); });
     });
   });
@@ -174,7 +182,7 @@
   else if (window.NUMIDEA_DICT) {
     // the dictionary is on its way (async): the page stays unpainted until it lands, or the head's 1.5 s backstop
     var landed = function () {
-      if (have()) apply(start); else { root.lang = 'fr'; root.dir = 'ltr'; lang = 'fr'; }
+      if (have()) apply(start); else if (!root.hasAttribute('data-l10n')) { root.lang = 'fr'; root.dir = 'ltr'; lang = 'fr'; }   // a page baked in its language keeps it
       root.removeAttribute('data-i18n-pending');
     };
     window.NUMIDEA_DICT.addEventListener('load', landed); window.NUMIDEA_DICT.addEventListener('error', landed);
@@ -184,7 +192,7 @@
     if (!e.persisted) return;
     var l = null;
     try { l = localStorage.getItem('numidea-lang'); } catch (x) {}
-    if (l && /^(fr|en|ar)$/.test(l) && l !== lang) withDicts(l, function () { apply(l); });
+    if (l && /^(fr|en|ar)$/.test(l) && l !== lang && !away(l)) withDicts(l, function () { apply(l); });
   });
 
   /* ---------------- 1 · the sting ----------------

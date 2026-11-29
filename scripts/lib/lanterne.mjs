@@ -323,9 +323,9 @@ export function lanterne(ctx) {
     h = swap(h, '{{caseCss}}\n', '', 1, "the cases' sheets");
     h = swap(h, '"ui.title"', `"${ui}.title"`, 3, 'the title key');
     h = swap(h, '"ui.desc"', `"${ui}.desc"`, 3, 'the description key');
-    const at = /\{\{base\}\}hub\/(?=["'?])/g, n = (h.match(at) || []).length;
+    const at = /\{\{base\}\}((?:en|ar)\/)?hub\/(?=["'?])/g, n = (h.match(at) || []).length;
     if (n !== 7) fail(`the head of hub/lanterne/${file || 'index.html'}: the Studio's address found ${n} times, 7 expected`);
-    h = h.replace(at, `{{base}}hub/lanterne/${file}`);
+    h = h.replace(at, (all, l) => `{{base}}${l || ''}hub/lanterne/${file}`);
     h = swap(h, `{"@type":"ListItem","position":2,"name":"Studio","item":"{{base}}hub/lanterne/${file}"}]}`,
       `{"@type":"ListItem","position":2,"name":"Studio","item":"{{base}}hub/"}${crumbs.map(([name, f], i) => `,{"@type":"ListItem","position":${3 + i},"name":${JSON.stringify(name)},"item":"{{base}}hub/lanterne/${f}"}`).join('')}]}`, 1, 'the breadcrumb');
     h = swap(h, "sc.src='i18n.'+l+'.js?v={{stamp}}'", `sc.src='i18n/${page}.'+l+'.js?v={{stamp}}'`, 1, "the head script's dictionary");

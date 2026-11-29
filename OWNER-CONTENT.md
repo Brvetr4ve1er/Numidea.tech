@@ -12383,3 +12383,10 @@ Added at the merge:
 - `scripts/build-terms.mjs` the counter's « ما يبيعه المتجر »: « وتُباع أشياء أخرى (ملابس، ملصقات، كتب) في متجر
   Tr4velerz Studio على tr4velerz.studio بشروطه الخاصة. » (French: « D’autres objets (vêtements, stickers, livres) se
   vendent aussi sur la boutique Tr4velerz Studio, tr4velerz.studio, sous ses propres conditions. »)
+
+### Arabic to review: the per-language Studio pages (PR #61 searchability, merged 2026-11-29)
+One changed line from the SEO thread, for native review (`hub/src/i18n/ar.json`, the French beside it is the source):
+- `lant.ui.sacH` « الحقيبة » became « الجرد » (French: « Le sac »): it no longer repeats the passport satchel's
+  « الحقيبة » (`lant.ui.game.bagH`, « La sacoche »). Say if « الجرد » (inventory) reads right for the journal's bag.
+The English and Arabic Studio and Librairie pages (en/hub/…, ar/hub/…) carry no new copy: they are baked from the
+existing dictionaries, the offers' names in each language are the price cards' own (`price.t1name`…).

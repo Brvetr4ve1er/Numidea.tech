@@ -44,6 +44,9 @@
 <!-- Where the page sits: the home, then this guide (for search results; the
      page itself shows no breadcrumb, its navbar marks Tarifs). -->
 <script type="application/ld+json" id="ld-crumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Numidea Labs","item":"https://www.numedialab.dev/ar/"},{"@type":"ListItem","position":2,"name":"الأسعار","item":"https://www.numedialab.dev/ar/tarifs/"}]}</script>
+<!-- The three formulas and their ranges, as the home states them (check.mjs
+     holds the home's offers against its price cards). -->
+<script type="application/ld+json" id="ld-offers">{"@context":"https://schema.org","@type":"OfferCatalog","name":"الأسعار","itemListElement":[{"@type":"Offer","name":"الأساسي","itemOffered":{"@type":"Service","name":"الأساسي"},"priceSpecification":{"@type":"PriceSpecification","minPrice":90000,"maxPrice":160000,"priceCurrency":"DZD"},"offeredBy":{"@id":"https://www.numedialab.dev/#studio"}},{"@type":"Offer","name":"الاستوديو","itemOffered":{"@type":"Service","name":"الاستوديو"},"priceSpecification":{"@type":"PriceSpecification","minPrice":180000,"maxPrice":420000,"priceCurrency":"DZD"},"offeredBy":{"@id":"https://www.numedialab.dev/#studio"}},{"@type":"Offer","name":"المحرّك","itemOffered":{"@type":"Service","name":"المحرّك"},"priceSpecification":{"@type":"PriceSpecification","minPrice":450000,"maxPrice":1200000,"priceCurrency":"DZD"},"offeredBy":{"@id":"https://www.numedialab.dev/#studio"}}]}</script>
 
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -175,7 +178,7 @@
 <header class="navbar">
   <div class="nav-inner">
     <div class="bar">
-      <a class="logo" href="../" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" aria-hidden="true">ヌミディア・ラボ</span></a>
+      <a class="logo" href="../" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
       <!-- phones fold the links into the menu; this names the section you are in -->
       <span class="crumb" id="crumb" aria-hidden="true"><i>/</i><b id="crumbNow"></b></span>
       <!-- the command bar: five doors, named as the home menu names them
@@ -184,8 +187,8 @@
       <nav class="nav-links cmd-bar" aria-label="التنقّل الرئيسي" data-i18n-aria="ui.navPrimary">
         <a class="cmd-slab" href="../#work" data-i18n="menu.travaux.label">الأعمال</a>
         <a class="cmd-slab" href="../tarifs/" data-i18n="nav.pricing" aria-current="page">الأسعار</a>
-        <a class="cmd-slab" href="../../hub/lanterne/?lang=ar" data-i18n="menu.lanterne.label">الفانوس</a>
-        <a class="cmd-slab" href="../../hub/?lang=ar" data-i18n="menu.atelier.label">الورشة</a>
+        <a class="cmd-slab" href="../hub/lanterne/" data-i18n="menu.lanterne.label">الفانوس</a>
+        <a class="cmd-slab" href="../hub/" data-i18n="menu.atelier.label">الورشة</a>
         <a class="cmd-slab" href="../#contact" data-i18n="nav.contact">تواصل</a>
       </nav>
       <div class="nav-right">
@@ -249,8 +252,8 @@
        like "La Lanterne" says what it is to someone who has never been -->
   <a href="../#work" class="menu-door"><span data-i18n="menu.travaux.label">الأعمال</span><small data-i18n="menu.travaux.sub">مواقع منشورة</small></a>
   <a href="../#pricing" class="menu-door"><span data-i18n="nav.pricing">الأسعار</span><small data-i18n="menu.tarifs.sub">سعر ثابت، مكتوب مسبقًا</small></a>
-  <a href="../../hub/lanterne/?lang=ar" class="menu-door"><span data-i18n="menu.lanterne.label">الفانوس</span><small data-i18n="menu.lanterne.sub">الدروس</small></a>
-  <a href="../../hub/?lang=ar" class="menu-door"><span data-i18n="menu.atelier.label">الورشة</span><small data-i18n="menu.atelier.sub">أدوات، عروض، كواليس</small></a>
+  <a href="../hub/lanterne/" class="menu-door"><span data-i18n="menu.lanterne.label">الفانوس</span><small data-i18n="menu.lanterne.sub">الدروس</small></a>
+  <a href="../hub/" class="menu-door"><span data-i18n="menu.atelier.label">الورشة</span><small data-i18n="menu.atelier.sub">أدوات، عروض، كواليس</small></a>
   <a href="../../hub/bible/" class="menu-door"><span data-i18n="menu.bible.label">الدليل</span><small data-i18n="menu.bible.sub">من أنا، والقط</small></a>
   <a href="../#contact" class="menu-door"><span data-i18n="nav.contact">تواصل</span><small data-i18n="menu.contact.sub">واتساب، معي مباشرة</small></a>
   <!-- the rest of the home, under a rule: plain links -->
@@ -260,7 +263,7 @@
   <a class="menu-far" href="../#apercu" data-i18n="nav.about">معاينة مجانية</a>
   <a class="menu-far" href="../#founder" data-i18n="nav.team">المؤسّس</a>
   <a class="menu-far" href="../#faq" data-i18n="nav.faq">الأسئلة</a>
-  <a class="menu-far" href="../../hub/monde.html?lang=ar" data-i18n="nav.monde">العالم</a>
+  <a class="menu-far" href="../hub/monde.html" data-i18n="nav.monde">العالم</a>
   </div>
   </nav>
   <!-- text size for whoever finds the page small: three steps, kept
@@ -433,7 +436,7 @@
       <p class="sec-lead" data-i18n="price.estHint">الأتمتة، المتجر الإلكتروني، الهوية البصرية، الخيارات خارج الباقة، والتنفيذ المستعجل: ما لا تُسعّره الباقات.</p>
       <div class="estimator" id="estimator">
         <div class="est-head">
-          <span class="kseal" aria-hidden="true">技</span>
+          <span class="kseal" lang="ja" aria-hidden="true">技</span>
           <svg class="ai ai-corner" viewBox="0 0 24 24" aria-hidden="true"><path class="p" pathLength="1" d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/><circle class="f a-sl" style="--i:0" cx="8.5" cy="6.5" r="2"/><circle class="f a-sl" style="--i:1" cx="15" cy="12" r="2"/><circle class="f a-sl" style="--i:2" cx="7" cy="17.5" r="2"/></svg>
           <p data-i18n="price.estP">اضبط ما تحتاجه، فيُعاد حساب السعر التقديري مباشرة. وللمواقع وتطبيقات الويب، هي الأرقام نفسها المعلنة في الباقات أعلاه.</p>
         </div>
@@ -604,7 +607,7 @@
       <span class="t-pl" aria-hidden="true"></span>
       <h2 class="sec font-swap-display" id="md-h" data-i18n="md.h">كيف يُسعَّر المشروع</h2>
       <!-- the Studio's price console, framed at the head of the models (W06b): one link to it -->
-      <a class="t-console" href="../../hub/?lang=ar#pricing"><span class="t-console__art"><img src="../../hub/img/studio/douro-kuro.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="t-console__cap" data-i18n="tarifs.console">DOURO·8 · منصّة الاستوديو</span></a>
+      <a class="t-console" href="../hub/#pricing"><span class="t-console__art"><img src="../../hub/img/studio/douro-kuro.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="t-console__cap" data-i18n="tarifs.console">DOURO·8 · منصّة الاستوديو</span></a>
       <p class="sec-lead" data-i18n="md.p">هناك أربع طرق لفوترة مشروع، ولكلٍّ منها سوقٌ تسود فيه.</p>
       <div class="md-grid">
         <article class="md-card md-ours">
@@ -693,7 +696,7 @@
 <!-- ================= FOOTER (the home page's) ================= -->
 <footer class="footer wrap">
   <div class="footer-top">
-    <a class="logo" href="../" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" aria-hidden="true">ヌミディア・ラボ</span></a>
+    <a class="logo" href="../" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
     <nav aria-label="تذييل الصفحة" data-i18n-aria="footer.navAria">
       <a href="../#work" data-i18n="nav.work">الأعمال</a>
       <a href="../#services" data-i18n="nav.services">الخدمات</a>
@@ -702,9 +705,9 @@
       <a href="../#founder" data-i18n="nav.team">المؤسّس</a>
       <a href="../#faq" data-i18n="nav.faq">الأسئلة</a>
       <a href="../#contact" data-i18n="nav.contact">تواصل</a>
-      <a href="../../hub/?lang=ar" data-i18n="footer.studio">الاستوديو</a>
-      <a href="../../hub/lanterne/?lang=ar" data-i18n="nav.librairie">الفانوس</a>
-      <a href="../../hub/monde.html?lang=ar" data-i18n="nav.monde">العالم</a>
+      <a href="../hub/" data-i18n="footer.studio">الاستوديو</a>
+      <a href="../hub/lanterne/" data-i18n="nav.librairie">الفانوس</a>
+      <a href="../hub/monde.html" data-i18n="nav.monde">العالم</a>
       <a href="../../workspacehq/" data-i18n="footer.whq">أداتنا WorkspaceHQ بالإنجليزية</a>
     </nav>
     <!-- how to reach the studio, as #contact gives it (home-19): the number, the address, the town -->

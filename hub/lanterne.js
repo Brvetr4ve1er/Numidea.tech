@@ -114,18 +114,22 @@
       a.addEventListener('click', function () {
         var l = a.getAttribute('data-lt-lang');
         try { localStorage.setItem('numidea-lang', l); } catch (e) {}
-        a.setAttribute('href', '?lang=' + l + location.hash);
+        /* each language is its own page (2026-11-28): the hreflang alternate, the district kept */
+        var alt = $('link[rel="alternate"][hreflang="' + l + '"]'), to = null;
+        try { to = alt && new URL(alt.href).pathname; } catch (e) {}
+        a.setAttribute('href', (to || '?lang=' + l) + location.hash);
         /* the reader's place (L-24): the last block with an id above the top, and how far into it */
         var at = null, y = scrollY;
         $$('main [id]').forEach(function (n) { if (!/^(SECTION|DIV|LI|ASIDE|NAV)$/.test(n.tagName) || !n.offsetParent) return; var top = n.getBoundingClientRect().top + y; if (top <= y + 80 && (!at || top >= at.top)) at = { id: n.id, top: top }; });
-        try { sessionStorage.setItem(PLACE, JSON.stringify({ p: location.pathname, id: at && at.id, d: at ? Math.round(y - at.top) : 0, y: Math.round(y), t: Date.now() })); } catch (e) {}
+        try { sessionStorage.setItem(PLACE, JSON.stringify({ p: same(location.pathname), id: at && at.id, d: at ? Math.round(y - at.top) : 0, y: Math.round(y), t: Date.now() })); } catch (e) {}
       });
     });
   }
   var PLACE = 'numidea-lt-place';
+  var same = function (p) { return p.replace(/^\/(en|ar)\//, '/'); };   // one page in its three languages is one place
   function place() {
     var P = null; try { P = JSON.parse(sessionStorage.getItem(PLACE) || 'null'); sessionStorage.removeItem(PLACE); } catch (e) {}
-    if (!P || P.p !== location.pathname || Date.now() - P.t > 30000) return;
+    if (!P || P.p !== same(location.pathname) || Date.now() - P.t > 30000) return;
     var moved = false, go = function () {
       if (moved) return;
       var n = P.id && d.getElementById(P.id), y = n && n.offsetParent ? n.getBoundingClientRect().top + scrollY + Math.min(P.d, Math.max(0, n.offsetHeight - 80)) : P.y;

@@ -64,7 +64,11 @@ export async function serve(root = ROOT, { compress = false, fallback404 = false
     } catch { r.writeHead(400); r.end(); return; }
     if (!file.startsWith(top + sep)) { r.writeHead(403); r.end(); return; }
     let b;
+    // as the hosts do (vercel.json rewrites, netlify.toml): a file under /en/ or /ar/ that only the French tree holds is
+    // served from it (the English and Arabic Studio pages name the French tree's art, sheets and scripts)
     try { b = await readFile(file); } catch {
+      const fr = /^\/(?:en|ar)(\/.*)$/.exec(decodeURIComponent(q.url.split('?')[0]));
+      if (fr) { try { const f2 = join(top, fr[1].endsWith('/') ? fr[1] + 'index.html' : fr[1]); if (f2.startsWith(top + sep)) { send(q, r, 200, f2, await readFile(f2)); return; } } catch { /* not in the French tree either */ } }
       const page = fallback404 && join(top, '404.html');
       try { if (page) { send(q, r, 404, page, await readFile(page)); return; } } catch { /* no 404.html */ }
       r.writeHead(404); r.end(); return;

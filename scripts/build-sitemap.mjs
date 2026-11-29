@@ -17,7 +17,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT, BASE, LANGS, PAGES, LANTERNE_PAGES } from './site.mjs';
+import { ROOT, BASE, LANGS, PAGES, HUB_FR } from './site.mjs';
 
 /* The pages that exist once per language, static: a French page and its
    English and Arabic versions one folder down (en/, ar/). The landing page's
@@ -28,15 +28,20 @@ import { ROOT, BASE, LANGS, PAGES, LANTERNE_PAGES } from './site.mjs';
    stays in the page's own language). */
 export const STATIC_LANG = { 'index.html': 'fr', 'en/index.html': 'en', 'ar/index.html': 'ar' };
 export const TARIFS_LANG = { 'tarifs/index.html': 'fr', 'en/tarifs/index.html': 'en', 'ar/tarifs/index.html': 'ar' };
-const STATIC = { ...STATIC_LANG, ...TARIFS_LANG };
+// the Studio's pages, the world, la fabrique and the Librairie, the same way since 2026-11-28 (build-hub.mjs)
+export const HUB_LANG = Object.fromEntries(HUB_FR.flatMap((p) => LANGS.map((l) => [(l === 'fr' ? '' : l + '/') + p, l])));
+const STATIC = { ...STATIC_LANG, ...TARIFS_LANG, ...HUB_LANG };
 const frOf = (p) => p.replace(/^(?:en|ar)\//, '');
 export const versions = (p) => Object.fromEntries(LANGS.map((l) => [l, (l === 'fr' ? '' : l + '/') + frOf(p)]));
-export const LANG_FOLDERS = [...new Set(Object.keys(STATIC).map((p) => frOf(p).replace(/index\.html$/, '')))];
+export const LANG_FOLDERS = [...new Set(Object.keys(STATIC).filter((p) => /(^|\/)index\.html$/.test(p)).map((p) => frOf(p).replace(/index\.html$/, '')))];
+// and every French page that has its English and Arabic beside it, by file (hub/monde.html)
+export const LANG_FILES = new Set(Object.keys(STATIC).map(frOf));
 // pages whose language follows ?lang= (an inline dictionary, page-i18n.js;
 // the Studio's hub/i18n.js); a link to one of them from en/ or ar/ carries
 // ?lang= (build-lang.mjs)
 // the old manual (hub/manuel.html) is a noindex stub since 2026-11-21: the Librairie's pages take its place
-export const MULTILINGUAL = new Set(['scene/index.html', 'legal/index.html', 'hub/index.html', ...LANTERNE_PAGES, 'hub/monde.html', 'hub/fabrique.html', 'carte/index.html']);
+// (the Studio's pages left this set on 2026-11-28: each language is its own page now, above)
+export const MULTILINGUAL = new Set(['scene/index.html', 'legal/index.html', 'carte/index.html']);
 
 const url = (page) => BASE + page.replace(/index\.html$/, '');
 const xhtml = (l, href) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${href}"/>`;
