@@ -1215,7 +1215,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 .st-story{content-visibility:visible}
 .st-story__in{display:flex;flex-direction:column;gap:clamp(40px,5vw,72px);padding:clamp(16px,2.4vw,32px)}
 .st-story__lead{max-width:24ch;margin-bottom:calc(clamp(40px,5vw,72px) * -.4)}
-.st-story__cover{position:relative;display:block;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--floor);color:var(--cream);text-decoration:none}
+.st-story__cover{position:relative;display:block;border:2px solid var(--ink);box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink);background:var(--floor);color:var(--cream);text-decoration:none}
 .st-story__cover img{display:block;width:100%;height:auto}
 .st-story__go{position:absolute;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);padding:10px 16px;background:var(--ink);border:2px solid var(--cream);font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h3);line-height:1;text-transform:uppercase}
 [dir="rtl"] .st-story__go{left:auto;right:clamp(12px,2vw,24px)}
