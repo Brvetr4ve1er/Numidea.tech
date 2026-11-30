@@ -22,15 +22,15 @@
     fr: { back: 'Retour à l’atelier', lessons: 'Carnet', kept: 'Leçon gardée', pick: 'Choisis un objet dans la scène.',
           what: 'Que faire ?', replay: 'Rejouer l’épisode', encre: '+{n} Encre', of: '{a} leçons sur {b}',
           locked: 'Leçon manquée : rejoue pour la trouver.', tarifs: 'Voir les tarifs', contact: 'Écrire à Yasser',
-          scene: 'La scène', lang: 'Langue', empty: 'Aucune leçon pour l’instant.', resumed: 'Reprise là où tu t’étais arrêté.' },
+          scene: 'La scène', lang: 'Langue', empty: 'Aucune leçon pour l’instant.', resumed: 'Reprise là où tu t’étais arrêté.', next: 'Épisode suivant', eps: 'Épisodes', epN: 'Épisode {n}' },
     en: { back: 'Back to the studio', lessons: 'Notebook', kept: 'Lesson kept', pick: 'Pick an object in the scene.',
           what: 'What now?', replay: 'Play it again', encre: '+{n} Encre', of: '{a} of {b} lessons',
           locked: 'Missed lesson: play again to find it.', tarifs: 'See the prices', contact: 'Write to Yasser',
-          scene: 'The scene', lang: 'Language', empty: 'No lessons yet.', resumed: 'Picked up where you left off.' },
+          scene: 'The scene', lang: 'Language', empty: 'No lessons yet.', resumed: 'Picked up where you left off.', next: 'Next episode', eps: 'Episodes', epN: 'Episode {n}' },
     ar: { back: 'العودة إلى الورشة', lessons: 'الدفتر', kept: 'درس محفوظ', pick: 'اختر شيئاً من المشهد.',
           what: 'ماذا تفعل؟', replay: 'أعد الحلقة', encre: '+{n} حبر', of: '{a} من {b} دروس',
           locked: 'درس فائت: أعد اللعب لتجده.', tarifs: 'اطّلع على الأسعار', contact: 'راسل ياسر',
-          scene: 'المشهد', lang: 'اللغة', empty: 'لا دروس بعد.', resumed: 'تابعت من حيث توقّفت.' }
+          scene: 'المشهد', lang: 'اللغة', empty: 'لا دروس بعد.', resumed: 'تابعت من حيث توقّفت.', next: 'الحلقة التالية', eps: 'الحلقات', epN: 'الحلقة {n}' }
   };
   var LINKS = { back: '/hub/lanterne/', tarifs: '/tarifs/', contact: '/#contact' };
   var KIT = null, SHELL = false;
@@ -41,6 +41,11 @@
   KIT = root.getAttribute('data-kit'); SHELL = root.hasAttribute('data-shell');
   /* the site's page gives its own ways out, relative, so a mirror under a subpath works too */
   if (root.getAttribute('data-links')) { try { var LL = JSON.parse(root.getAttribute('data-links')); for (var lk in LL) if (Object.prototype.hasOwnProperty.call(LL, lk)) LINKS[lk] = LL[lk]; } catch (e) {} }
+  /* several episodes on one page (2026-11-30): data-eps lists them in order, [{id, src}]; ?ep=N picks one, else the first
+     one this device has not finished, else the last. data-src alone is one episode, as before. */
+  var EPS = []; try { EPS = JSON.parse(root.getAttribute('data-eps') || '[]') || []; } catch (e) { EPS = []; }
+  if (!EPS.length && root.getAttribute('data-src')) EPS = [{ id: '', src: root.getAttribute('data-src') }];
+  var EPI = 0;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lang = pickLang();
   var ep, st, sel = null;
@@ -127,6 +132,15 @@
     var back = el('a', 'ep-back', u('back')); back.href = LINKS.back; back.setAttribute('data-track', 'exit-back');
     var h = el('div', 'ep-h');
     h.appendChild(el('p', 'ep-kicker', t(ep.kicker)));
+    if (EPS.length > 1) {
+      var en = el('nav', 'ep-eps'); en.setAttribute('aria-label', u('eps'));
+      EPS.forEach(function (x, i) {
+        var a = el('a', 'ep-eps__a', u('epN', { n: i + 1 })); a.href = '?ep=' + (i + 1);
+        if (i === EPI) a.setAttribute('aria-current', 'page');
+        en.appendChild(a);
+      });
+      h.appendChild(en);
+    }
     /* on the site the page's own h1 names the episode (one per page): the big title is a paragraph there */
     var h1 = el(SHELL ? 'p' : 'h1', 'ep-title', t(ep.title)); h1.tabIndex = -1; h.appendChild(h1);
     var langs = el('nav', 'ep-lang'); langs.setAttribute('aria-label', u('lang'));
@@ -156,7 +170,7 @@
       img.decoding = 'async';
       b.appendChild(img);
       b.appendChild(el('span', 'ep-hs__name', t(hs.name)));
-      if (hs.id === 'bag') { var k = el('img', 'ep-kuro'); k.alt = ''; k.src = src('kuro-loaf', 'kuro'); k.hidden = true; b.appendChild(k); }
+      if (hs.id === 'bag' || hs.kuro) { var k = el('img', 'ep-kuro'); k.alt = ''; k.src = src('kuro-loaf', 'kuro'); k.hidden = true; b.appendChild(k); }
       room.appendChild(b);
     });
     var y = el('button', 'ep-yasser'); y.type = 'button'; y.setAttribute('data-hs', 'yasser'); y.setAttribute('aria-pressed', 'false');
@@ -180,6 +194,7 @@
     box.appendChild(el('p', 'ep-who', 'Yasser'));
     var line = el('p', 'ep-line'); line.setAttribute('aria-live', 'polite'); box.appendChild(line);
     var toast = el('p', 'ep-toast'); toast.setAttribute('role', 'status'); box.appendChild(toast);
+    var go = el('p', 'ep-go'); go.hidden = true; box.appendChild(go);
     talk.appendChild(face); talk.appendChild(box);
     root.appendChild(talk);
 
@@ -207,7 +222,7 @@
       var img = b.querySelector('[data-art]');
       var art = (st.swap[hs.id]) || hs.art;
       if (img.getAttribute('src') !== src(art)) img.src = src(art);
-      var k = b.querySelector('.ep-kuro'); if (k) k.hidden = !has('freed');
+      var k = b.querySelector('.ep-kuro'); if (k) k.hidden = hs.kuro ? !((!hs.kuro.when || has(hs.kuro.when)) && !(hs.kuro.unless && has(hs.kuro.unless))) : !has('freed');
       b.setAttribute('aria-pressed', String(sel === hs.id));
     });
     $('.ep-yasser').setAttribute('aria-pressed', String(sel === 'yasser'));
@@ -251,6 +266,13 @@
     if (a.wrong) track('wrong-' + hs.id + '-' + a.id);
     react(a, a.line);
     var toast = $('.ep-toast'); toast.textContent = '';
+    /* an action may point out of the scene (the Tr4velerz sheet to the shop): a plain link under the line, opened on purpose */
+    var go = $('.ep-go'); go.textContent = ''; go.hidden = true;
+    if (a.link && LINKS[a.link.to]) {
+      var gl = el('a', 'lnk', t(a.link.label)); gl.href = LINKS[a.link.to]; gl.setAttribute('data-track', 'exit-' + a.link.to);
+      if (/^https:/.test(LINKS[a.link.to])) { gl.target = '_blank'; gl.rel = 'noopener'; }
+      go.appendChild(gl); go.hidden = false;
+    }
     if (a.lesson && st.lessons.indexOf(a.lesson) === -1) {
       st.lessons.push(a.lesson);
       var ls = ep.lessons.filter(function (x) { return x.id === a.lesson; })[0];
@@ -289,6 +311,7 @@
     var row = el('div', 'ep-end__row');
     var back = el('a', 'ep-btn ep-btn--main', u('back')); back.href = LINKS.back; back.setAttribute('data-track', 'exit-back');
     var again = el('button', 'ep-btn', u('replay')); again.type = 'button'; again.setAttribute('data-replay', '');
+    if (EPI + 1 < EPS.length) { var nx = el('a', 'ep-btn ep-btn--main', u('next')); nx.href = '?ep=' + (EPI + 2); nx.setAttribute('data-track', 'exit-next'); row.appendChild(nx); back.className = 'ep-btn'; }
     row.appendChild(back); row.appendChild(again); dlg.appendChild(row);
     var biz = el('p', 'ep-end__biz');
     var a1 = el('a', null, u('tarifs')); a1.href = LINKS.tarifs; a1.setAttribute('data-track', 'exit-tarifs');
@@ -339,7 +362,11 @@
   });
 
   /* ---------- load ---------- */
-  fetch(root.getAttribute('data-src'), { credentials: 'same-origin' })
+  if (!EPS.length) return;
+  var want = /[?&]ep=(\d+)/.exec(location.search);
+  if (want && +want[1] >= 1 && +want[1] <= EPS.length) EPI = +want[1] - 1;
+  else { EPI = EPS.length - 1; for (var ei = 0; ei < EPS.length; ei++) if (!EPS[ei].id || !store.wasDone(EPS[ei].id)) { EPI = ei; break; } }
+  fetch(EPS[EPI].src, { credentials: 'same-origin' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
       ep = data;

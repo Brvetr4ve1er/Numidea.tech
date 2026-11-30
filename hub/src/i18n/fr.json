@@ -9796,10 +9796,10 @@
       }
     },
     "kuro": {
-      "title": "Le dernier départ : un épisode avec Kūro · La Librairie Lanterne",
-      "desc": "Le scooter est prêt, le colis aussi, et Kūro a disparu. Fouillez l’atelier, trouvez le chat, gardez quatre leçons de studio. Gratuit.",
-      "mast": "Le dernier départ",
-      "lead": "Un épisode avec Kūro : fouillez l’atelier, trouvez le chat. Le terminer rapporte de l’Encre.",
+      "title": "Les épisodes de Kūro · La Librairie Lanterne",
+      "desc": "Deux épisodes dans l’atelier : retrouver Kūro avant le départ, puis ouvrir le colis à ton nom. Quatre leçons de studio chacun. Gratuit.",
+      "mast": "Les épisodes de Kūro",
+      "lead": "Des épisodes courts avec Kūro dans l’atelier. Chacun terminé rapporte de l’Encre.",
       "noscript": "Cet épisode se joue avec JavaScript. Les livres de la Librairie se lisent sans.",
       "skip": "Aller à l’épisode"
     }

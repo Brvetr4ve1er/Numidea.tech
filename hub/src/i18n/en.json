@@ -9795,10 +9795,10 @@
       }
     },
     "kuro": {
-      "title": "The Last Run: an episode with Kūro · La Librairie Lanterne",
-      "desc": "The scooter is ready, so is the parcel, and Kūro has vanished. Search the studio, find the cat, keep four studio lessons. A short, free episode in this browser.",
-      "mast": "The Last Run",
-      "lead": "An episode with Kūro: search the studio, find the cat. Finishing it earns Encre.",
+      "title": "Kūro’s episodes · La Librairie Lanterne",
+      "desc": "Two episodes in the studio: find Kūro before the run, then open the parcel with your name. Four studio lessons each. Free.",
+      "mast": "Kūro’s episodes",
+      "lead": "Short episodes with Kūro in the studio. Each one finished earns Encre.",
       "noscript": "This episode needs JavaScript. The Librairie’s books read without it.",
       "skip": "Skip to the episode"
     }
