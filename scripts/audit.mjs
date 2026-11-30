@@ -551,6 +551,8 @@ await run('hub ar','/hub/index.html',{...D,lang:'ar',lede:true});
 // the Librairie Lanterne (hub/lanterne/, 2026-11-21) took the manual's place: the shelf and the atlases (hub/manuel.html is a stub)
 await run('hub lanterne fr','/hub/lanterne/',{...D,lang:'fr'});
 await run('hub lanterne ar','/hub/lanterne/',{...D,lang:'ar'});
+await run('hub kuro fr','/hub/lanterne/kuro.html',{...D,lang:'fr'});
+await run('hub kuro ar','/hub/lanterne/kuro.html?ep=2',{...D,lang:'ar'});
 for (const p of LANTERNE_PAGES.slice(1)) { await run('hub atlas '+p.slice(13,-5)+' fr','/'+p,{...D,lang:'fr'}); await run('hub atlas '+p.slice(13,-5)+' ar','/'+p,{...D,lang:'ar'}); }
 // the web3 course's nine modules (2026-11-21, web3x/SPEC.md) are an atlas since 2026-11-22 (hub/lanterne/web3-modules.html, in
 // LANTERNE_PAGES above): its labs' script loads when an exercise comes near
@@ -602,6 +604,8 @@ await run('hub ar xs','/hub/index.html',{lang:'ar',w:280,h:653});
 await run('hub lanterne fr m','/hub/lanterne/',{lang:'fr',w:390,h:844});
 await run('hub lanterne ar m','/hub/lanterne/',{lang:'ar',w:390,h:844});
 await run('hub lanterne en m','/hub/lanterne/',{lang:'en',w:390,h:844});
+await run('hub kuro ar m','/hub/lanterne/kuro.html?ep=2',{lang:'ar',w:390,h:844});
+await run('hub kuro fr xs','/hub/lanterne/kuro.html?ep=2',{lang:'fr',w:280,h:653});
 await run('hub lanterne fr xs','/hub/lanterne/',{lang:'fr',w:280,h:653});
 for (const p of LANTERNE_PAGES.slice(1)) { await run('hub atlas '+p.slice(13,-5)+' ar m','/'+p,{lang:'ar',w:390,h:844}); await run('hub atlas '+p.slice(13,-5)+' fr xs','/'+p,{lang:'fr',w:280,h:653}); }
 
