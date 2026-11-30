@@ -5,15 +5,16 @@
    A surface themes a component through its --k-* hooks, never by
    restyling the class: .lanterne /* .k-btn's whole skin is hooks (2026-11-30): colours, edge and drop, the rest/hover/press offsets, height,
    padding, type and ring. A surface sets hooks, never properties. .st-btn is the Studio's skin of this
-   same button (its markup predates the kit), so it is listed here beside .k-btn. */
-:is(.k-btn,.st-btn){--k-fill:var(--nl-red);--k-text:var(--nl-cream);--k-edge:var(--nl-ink);--k-drop:var(--k-edge);--k-bw:2px;
+   same button (its markup predates the kit), and so are its toggles (.st-tbtn, .st-obtn): they are listed here beside .k-btn. [aria-pressed="true"] is the button's toggled state. */
+:is(.k-btn,.st-btn,.st-tbtn,.st-obtn){--k-fill:var(--nl-red);--k-text:var(--nl-cream);--k-edge:var(--nl-ink);--k-drop:var(--k-edge);--k-bw:2px;
   --k-off:3px;--k-rise:1px;--k-press:3px;--k-h:44px;--k-pad:var(--s-2) var(--s-5);--k-gap:var(--s-2);
   --k-font:var(--f-cond,"Archivo",sans-serif);--k-weight:800;--k-size:var(--fs-body);--k-track:var(--tr-ui);--k-ring:var(--nl-teal);--k-ease:var(--m-press);
   display:inline-flex;align-items:center;justify-content:center;gap:var(--k-gap);min-height:var(--k-h);padding:var(--k-pad);
-  font-family:var(--k-font);font-weight:var(--k-weight);font-size:var(--k-size);line-height:var(--lh-ui);letter-spacing:var(--k-track);text-transform:uppercase;text-decoration:none;text-align:center;
+  font-family:var(--k-font);font-weight:var(--k-weight);font-size:var(--k-size);line-height:var(--lh-ui);letter-spacing:var(--k-track);text-transform:var(--k-case,uppercase);text-decoration:none;text-align:center;
   color:var(--k-text);background:var(--k-fill);border:var(--k-bw) solid var(--k-edge);border-radius:var(--rad-0);box-shadow:var(--k-off) var(--k-off) 0 var(--k-drop);cursor:pointer;
   transition:transform var(--k-ease) var(--m-ease-enter),box-shadow var(--k-ease) var(--m-ease-enter),background-color var(--k-ease) var(--m-ease-enter),color var(--k-ease) var(--m-ease-enter)}
-:is(.k-btn,.st-btn):active{transform:translate(var(--k-press),var(--k-press));box-shadow:calc(var(--k-off) - var(--k-press)) calc(var(--k-off) - var(--k-press)) 0 var(--k-drop)}
+:is(.k-btn,.st-btn,.st-tbtn,.st-obtn):active{transform:translate(var(--k-press),var(--k-press));box-shadow:calc(var(--k-off) - var(--k-press)) calc(var(--k-off) - var(--k-press)) 0 var(--k-drop)}
+:is(.k-btn,.st-btn,.st-tbtn,.st-obtn)[aria-pressed="true"]{transform:translate(var(--k-press),var(--k-press));box-shadow:calc(var(--k-off) - var(--k-press)) calc(var(--k-off) - var(--k-press)) 0 var(--k-drop);background:var(--k-fill-on,var(--k-fill));color:var(--k-text-on,var(--k-text))}
 .k-btn--primary{--k-fill:var(--nl-amber);--k-text:var(--nl-ink)}
 .k-btn--quiet{--k-fill:transparent;--k-text:currentColor;--k-off:0px;--k-rise:0px;--k-press:0px}
 .k-chip{--k-fill:var(--nl-cream);--k-text:var(--nl-ink);
@@ -27,12 +28,12 @@
   display:flex;align-items:center;gap:var(--s-3);min-height:44px;padding:var(--s-3) var(--s-4);
   color:var(--k-text);background:var(--k-fill);border:2px solid var(--nl-ink);box-shadow:var(--lift-s);text-decoration:none;
   transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter)}
-@media (hover:hover){:is(.k-btn,.st-btn):hover{transform:translate(calc(-1 * var(--k-rise)),calc(-1 * var(--k-rise)));box-shadow:calc(var(--k-off) + var(--k-rise)) calc(var(--k-off) + var(--k-rise)) 0 var(--k-drop);background:var(--k-fill-h,var(--k-fill));color:var(--k-text-h,var(--k-text))}.k-slab:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--nl-ink)}}
+@media (hover:hover){:is(.k-btn,.st-btn,.st-tbtn,.st-obtn):hover:where(:not(:disabled,[aria-pressed="true"])){transform:translate(calc(-1 * var(--k-rise)),calc(-1 * var(--k-rise)));box-shadow:calc(var(--k-off) + var(--k-rise)) calc(var(--k-off) + var(--k-rise)) 0 var(--k-drop);background:var(--k-fill-h,var(--k-fill));color:var(--k-text-h,var(--k-text))}.k-slab:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--nl-ink)}}
 .k-key{display:inline-grid;place-items:center;min-width:1.75em;padding:0 var(--s-1);
   font-family:var(--f-mono,"Geist Mono",monospace);font-size:var(--fs-label);line-height:1.6;
   color:var(--nl-ink);background:var(--nl-white);border:1.5px solid var(--nl-ink);border-bottom-width:3px}
 .k-head{display:flex;align-items:flex-end;gap:var(--s-4)}
 .k-head>.k-head__n{font-family:var(--f-cond,"Archivo",sans-serif);font-weight:900;font-size:var(--fs-h2);line-height:var(--lh-disp);color:transparent;-webkit-text-stroke:2px var(--nl-ink);text-shadow:4px 4px 0 var(--nl-amber)}
 .k-head>.k-head__t{font-family:var(--f-cond,"Archivo",sans-serif);font-weight:900;font-size:var(--fs-h3);line-height:var(--lh-head);text-transform:uppercase}
-:is(.k-slab,.k-chip):focus-visible{outline:3px solid var(--nl-teal);outline-offset:3px}:is(.k-btn,.st-btn):focus-visible{outline:3px solid var(--k-ring);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.k-btn,.st-btn,.k-slab{transition:none}:is(.k-btn,.st-btn):active{transform:none}}@media (prefers-reduced-motion:reduce) and (hover:hover){:is(.k-btn,.st-btn):hover,.k-slab:hover{transform:none}}
+:is(.k-slab,.k-chip):focus-visible{outline:3px solid var(--nl-teal);outline-offset:3px}:is(.k-btn,.st-btn,.st-tbtn,.st-obtn):focus-visible{outline:3px solid var(--k-ring);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.k-btn,.st-btn,.st-tbtn,.st-obtn,.k-slab{transition:none}:is(.k-btn,.st-btn,.st-tbtn,.st-obtn):active{transform:none}}@media (prefers-reduced-motion:reduce) and (hover:hover){:is(.k-btn,.st-btn,.st-tbtn,.st-obtn):hover,.k-slab:hover{transform:none}}
