@@ -1,0 +1,898 @@
+/* Le monde and La fabrique (hub/monde.html, hub/fabrique.html): the codex, the dossiers, the motion line, the making page.
+   Cut from hub/style.css (2026-11-30); loads after it, on the pages scripts/lib/studio-sheets.mjs names. */
+.st-actor--duo{width:380px;max-width:100%;aspect-ratio:673/520}
+/* ---------------- motion: "Le mouvement" (hub/app.js 14) ----------------
+   The reel (in the Lab since 2026-11-16, on ink: .st-reel--dark): the head
+   and five landscape tiles in two columns, the portrait clip tall beside
+   them. A tile is its poster until the pointer rests on it or it is pressed.
+   The motion offer itself is la carte's motion card since 2026-11-21 (hub/css/carte.css); the reel is in la fabrique. */
+.st-lab .st-reel,.st-services .st-reel{margin-top:clamp(40px,5vw,72px);scroll-margin-top:90px}
+/* under the motion line since the Lab left for the world's page (2026-11-18) */
+.st-reel__go{margin-top:8px !important}
+.st-reel--dark .st-reel__b.is-on,.st-reel--dark .st-reel__b[aria-pressed="true"]{box-shadow:var(--drop-3) var(--drop-3) 0 var(--red)}
+.st-reel--dark .st-btn--primary{background:var(--red);box-shadow:var(--drop-6) var(--drop-6) 0 var(--cream)}
+.st-reel--dark :focus-visible{outline-color:var(--cream)}
+.st-reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.st-reel__head{grid-column:1;display:flex;flex-direction:column;gap:10px;min-width:0;padding-block:6px}
+.st-reel__head p{margin:0}
+.st-reel__title{margin:0;font-family:var(--f-disp);font-weight:900;font-size:var(--t-h3l);line-height:.95;letter-spacing:-.015em;text-transform:uppercase}
+.st-reel__lead{font-size:var(--t-lead);line-height:1.45;color:var(--ink-2)}
+.st-reel__grid{display:contents;list-style:none;margin:0;padding:0}
+.st-reel__tile{min-width:0}
+.st-reel__tile--tall{grid-column:3;grid-row:1 / span 3;align-self:stretch}
+.st-reel__tile--tall .st-reel__b video{object-position:50% 35%}
+.st-reel__b{position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:2px solid var(--ink);background:var(--ink);color:var(--cream);box-shadow:var(--shadow);text-align:start;cursor:pointer;transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter)}
+/* a tile lifts like every card; a press answers in an eighth; the play mark shrinks away while the clip runs */
+.st-reel__b:active{transition-duration:var(--m-press)}
+@media (hover:hover) {
+  .st-reel--dark .st-reel__b:hover{box-shadow:calc(var(--drop-6) + var(--drop-3)) calc(var(--drop-6) + var(--drop-3)) 0 var(--red)}
+}
+.st-reel__b video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;background:var(--tile-dark);transition:opacity var(--m-quick) var(--m-ease-enter)}
+/* a clip that stops dips out before its poster comes back (hub/app.js 14) */
+.st-reel__b.is-stop video{opacity:0;transition-timing-function:var(--m-ease-exit)}
+.st-reel__tile--tall .st-reel__b video{flex:1;aspect-ratio:auto;min-height:0;height:100%}
+/* never taller than the screen under the nav (74 px) with a margin, so its focus ring is seen whole (2026-11-19: it
+   had grown to 952 px at 1440×900); the film is cut to the box (object-fit:cover) */
+.st-reel__tile--tall .st-reel__b{max-height:calc(100svh - 74px - 32px)}
+.st-reel__cap{display:flex;flex-direction:column;gap:2px;padding:10px 14px 12px;border-top:2px solid var(--ink);background:var(--cream);color:var(--ink);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.06em;line-height:1.4}
+.st-reel__cap b{font-family:var(--f-disp);font-weight:900;font-size:var(--fs-body);letter-spacing:0;line-height:1.15}
+/* a play mark on the poster, gone while the clip runs */
+.st-reel__b::after{content:"";position:absolute;top:12px;inset-inline-end:12px;width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--cream);filter:drop-shadow(2px 2px 0 var(--ink));transition:opacity var(--m-hover) var(--m-ease-enter),transform var(--m-hover) var(--m-ease-enter)}
+.st-reel__b.is-on::after{opacity:0;transform:scale(.6);transition-duration:var(--m-quick);transition-timing-function:var(--m-ease-exit)}
+/* (the mark goes a step quicker than it comes back, on the exit curve) */
+.st-reel__b.is-on,.st-reel__b[aria-pressed="true"]{box-shadow:var(--shadow-s)}
+.st-reel__b[aria-pressed="true"]{border-color:var(--red)}
+:lang(ar) .st-reel__title{letter-spacing:0;line-height:1.2}
+/* the reel in la fabrique's scene 04 (#mouvement, since 2026-11-21: la carte took its place on the Studio): inside a
+   half-width card, two columns at every width (one on a phone, below), the head across, the tall clip as a tile */
+.st-reel--fab{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:4px;scroll-margin-top:84px}
+.st-reel--fab .st-reel__head{grid-column:1 / -1}
+.st-reel--fab .st-reel__title{font-size:var(--t-h3)}
+.st-reel--fab .st-reel__tile--tall{grid-column:auto;grid-row:auto}
+.st-reel--fab .st-reel__tile--tall .st-reel__b{max-height:none}
+.st-reel--fab .st-reel__tile--tall .st-reel__b video{flex:none;height:auto;aspect-ratio:16 / 9;object-position:50% 30%}
+/* (world-06, 2026-11-24) the reel is the scenes grid's last item, out of scene 04's card: one row across both columns,
+   its clips four to a row from 1100 px (two across inside the old half-width card) */
+.st-scenes__grid > .st-reel--fab{grid-column:1 / -1}
+@media (min-width:960px) {
+  .st-scenes__grid > .st-reel--fab{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.st-ls__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:28px}
+.st-ls__head > div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.st-ls__title{margin:0;font-family:var(--f-disp);font-weight:900;font-size:var(--t-h3l);line-height:.95;letter-spacing:-.015em;text-transform:uppercase}
+.st-ls__lead{font-size:var(--t-lead);line-height:1.45;color:var(--on-dark);max-width:52ch}
+.st-ls__pass{font-family:var(--f-mono);font-size:var(--t-mono);letter-spacing:.1em;color:var(--on-dark-2);white-space:nowrap}
+.st-ls__pass b{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.5rem;line-height:1;letter-spacing:0;color:var(--cream)}
+.st-ls__tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.st-ls__tab{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;padding:8px 8px 12px;background:transparent;border:2px solid rgba(243,236,225,.28);color:var(--cream);font-family:var(--f-body);text-align:start;cursor:pointer;transition:border-color var(--m-hover) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter)}
+.st-ls__tab img{display:block;width:100%;height:auto;aspect-ratio:1}
+.st-ls__n{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.14em;color:var(--on-dark-2)}
+.st-ls__t{min-width:0;font-weight:600;font-size:var(--t-small);line-height:1.25;overflow-wrap:anywhere}
+.st-ls__tab[aria-selected="true"]{border-color:var(--cream);background:rgba(243,236,225,.1)}
+@media (hover:hover) {
+  .st-ls__tab:hover{border-color:var(--cream)}
+}
+.st-ls__stamp{position:absolute;top:6px;inset-inline-end:6px;width:40px;height:40px;display:grid;place-items:center;background:var(--red);border:2px solid var(--cream);font-family:var(--f-jp);font-weight:900;font-size:var(--fs-lead);line-height:1;color:var(--cream);transform:rotate(-8deg);pointer-events:none}
+.st-ls__stamp[hidden]{display:none}
+@media (min-width:960px) {
+  .st-ls__tab img{display:none}
+}
+@media (hover:hover) {
+  .st-ls__a:not(.is-right):not(.is-wrong):not(:disabled):hover{background:var(--paper);box-shadow:var(--drop-4) var(--drop-4) 0 var(--red)}
+}
+.st-ls__ask{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:var(--t-body);line-height:1.35}
+.st-ls__as{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;padding:0 3px 3px 0}
+.st-ls__a{min-height:48px;padding:10px 14px;border:2px solid var(--ink);background:var(--white);color:var(--ink);box-shadow:var(--drop-3) var(--drop-3) 0 var(--ink);font-family:var(--f-body);font-size:var(--t-small);line-height:1.3;text-align:start;cursor:pointer;transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter)}
+.st-ls__a.is-right{background:var(--teal);color:var(--cream);box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
+.st-ls__a.is-wrong{background:var(--paper);border-style:dashed;box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
+.st-ls__fb{min-height:1.5em;font-size:var(--t-small);line-height:1.45}
+.st-ls__fb p[hidden]{display:none}
+.st-ls__ok{font-weight:600;color:var(--teal-text)}
+.st-ls__no{color:var(--red-text)}
+/* each case and the project is laid out ahead of the scroll, in an idle moment while the page is at rest (hub/app.js 12), not in the frame that scrolls it in */
+.st-proj__bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:12px 16px;background:var(--ink);color:var(--cream);border-bottom:3px solid var(--red)}
+.st-proj__bar .st-seal{width:44px;height:44px;flex:none;font-size:var(--fs-lead)}
+.st-proj__id{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.st-proj__hud{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.14em;color:var(--on-dark-2)}
+:lang(ar) .st-proj__hud,:lang(ar) .st-proj__tag,:lang(ar) .st-proj__lang{letter-spacing:0}
+.st-proj__name{font-family:"Archivo","Arial Black",sans-serif;font-weight:900;font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.05;letter-spacing:-.005em;overflow-wrap:anywhere}
+.st-proj__std{color:var(--on-dark-2)}
+.st-proj__tag{font-family:var(--f-mono)}
+.st-proj__body{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;padding:clamp(16px,2.4vw,32px)}
+.st-proj__sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,12px);min-width:0}
+.st-proj__tile{display:block;overflow:hidden;aspect-ratio:320/270;border:2px solid var(--ink);border-radius:var(--rad-2);background:var(--floor)}
+.st-proj__tile:nth-child(even){background:var(--paper)}
+.st-proj__tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+@media (hover:hover) {
+  .st-proj__tile img{transition:transform var(--m-reveal) var(--m-ease-enter)}
+  .st-proj__tile:hover img{transform:scale(1.04)}
+}
+.st-proj__copy{min-width:0;display:flex;flex-direction:column;gap:16px}
+.st-proj__sub{font-size:clamp(1.5rem,3vw,2.5rem);text-wrap:balance}
+.st-proj__facts{display:flex;flex-wrap:wrap;gap:8px}
+.st-proj__facts li{padding:6px 12px;border:2px solid var(--ink);background:var(--paper);font-family:var(--f-mono);font-weight:600;font-size:var(--t-label);letter-spacing:.06em;line-height:1.3}
+.st-proj__facts li:first-child{background:var(--ink);color:var(--cream)}
+.st-proj__lang{align-self:center}
+[dir="rtl"] .st-proj__arr{display:inline-block;transform:scaleX(-1)}
+@media (max-width:959.98px) {
+  .st-proj__body{grid-template-columns:minmax(0,1fr);align-items:stretch}
+  .st-proj__sheet{order:0}
+}
+/* two by three on a phone: a 320px file is at most about twice its box there */
+@media (max-width:599.98px) {
+  .st-proj__sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:419px) {
+  .st-proj__tag{white-space:normal}
+}
+/* 07 · MERCURY: the same plate, a portrait reel for the clip and a strip of five key frames */
+.st-proj--film .st-proj__body{grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:center;justify-content:center}
+.st-proj__reel{min-width:0;border:2px solid var(--ink);border-radius:var(--rad-2);overflow:hidden;background:var(--ink);box-shadow:var(--drop-6) var(--drop-6) 0 var(--red)}
+.st-proj__reel video{display:block;width:100%;height:auto;aspect-ratio:540/946;background:var(--ink)}
+/* (world-23) MERCURY's film is the reel's press-to-play tile: inside the film's frame it draws no second frame; the play
+   mark is a large centred triangle on a dark disc, both gone while it plays */
+.st-proj__reel .st-reel__b{border:0;box-shadow:none;background:var(--ink)}
+@media (hover:hover) {
+  .st-proj__reel .st-reel__b:hover{transform:none;box-shadow:none}
+}
+.st-proj__play::before{content:"";position:absolute;z-index:1;top:50%;left:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(33,30,27,.72);box-shadow:0 0 0 2px var(--cream);transition:opacity var(--m-hover) var(--m-ease-enter)}
+.st-proj__play::after{z-index:2;top:calc(50% - 16px);left:calc(50% - 9px);inset-inline-end:auto;border-width:16px 0 16px 27px}
+.st-proj__play.is-on::before{opacity:0}
+.st-proj__lang--note{align-self:flex-start;text-wrap:balance}
+.st-proj__strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);padding:0 clamp(16px,2.4vw,32px) clamp(16px,2.4vw,32px);margin:0;list-style:none}
+.st-proj__frame{position:relative;margin:0;overflow:hidden;aspect-ratio:480/840;border:2px solid var(--ink);border-radius:var(--rad-2);background:var(--floor)}
+.st-proj__frame img{display:block;width:100%;height:100%;object-fit:cover}
+.st-proj__frame figcaption{position:absolute;inset:auto auto 6px 6px;padding:2px 7px;background:var(--ink);color:var(--cream);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.1em;line-height:1.3}
+[dir="rtl"] .st-proj__frame figcaption{inset:auto 6px 6px auto}
+@media (max-width:599.98px) {
+  .st-proj--film .st-proj__body{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .st-proj--film .st-proj__reel{width:min(100%,360px)}
+  .st-proj--film .st-proj__copy{justify-self:stretch}
+}
+@media (max-width:599.98px) {
+  .st-proj__strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* MERCURY's five posters (2026-11-11): each keeps its own shape, uncropped. One row on wide screens, every
+   poster the same height (each item grows by its width/height ratio); two columns on phones. Each opens
+   full size in the one viewer, as the set "mercury". */
+.st-proj__strip--posters{--g:clamp(10px,1.4vw,18px);display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--g)}
+/* each poster's basis is its share of the first row (the five ratios add up to 3.9672), so the five fill it and the
+   two reference sheets (06, 07, 2026-11-19) wrap under them, square, at the posters' height, from the start edge */
+.st-proj__strip--posters li{--u:calc((100% - 4 * var(--g) - 1px) / 3.9672);flex:var(--r,1) 1 calc(var(--r,1) * var(--u));min-width:0}
+.st-proj__strip--posters li:nth-child(n+6){flex:0 0 var(--u)}
+.st-proj__strip--posters li:nth-child(1){--r:1}
+.st-proj__strip--posters li:nth-child(2){--r:.6672}
+.st-proj__strip--posters li:nth-child(3),.st-proj__strip--posters li:nth-child(4){--r:.75}
+.st-proj__strip--posters li:nth-child(5){--r:.8}
+/* wide screens: the two reference sheets share their row half and half (2026-11-20; alone at the posters' width they
+   left three empty columns), each square sheet whole on a band of its own paper colour, sampled from the file's edge */
+@media (min-width:600px) {
+  .st-proj__strip--posters li:nth-child(n+6){flex:1 1 0}
+  .st-proj__strip--posters li:nth-child(n+6) .st-proj__poster{background:var(--sheet)}
+  .st-proj__strip--posters li:nth-child(n+6) .st-proj__poster img{inline-size:100%;block-size:clamp(220px,25vw,380px);object-fit:contain}
+  .st-proj__strip--posters li:nth-child(6){--sheet:var(--nl-kraft)}
+  .st-proj__strip--posters li:nth-child(7){--sheet:var(--nl-on-navy)}
+}
+.st-proj__zoom{display:block;color:inherit;text-decoration:none;border-radius:var(--rad-2)}
+.st-proj__zoom:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.st-proj__poster{aspect-ratio:auto;background:var(--ink);transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter)}
+.st-proj__poster img{height:auto;object-fit:contain}
+.st-proj__poster figcaption{position:static;display:block;padding:6px 8px;border-top:2px solid var(--ink);text-wrap:balance}
+.st-proj__zoom:hover .st-proj__poster{transform:translateY(-3px);box-shadow:var(--shadow-s)}
+@media (prefers-reduced-motion:reduce) {
+  .st-proj__poster{transition:none}
+  .st-proj__zoom:hover .st-proj__poster{transform:none}
+}
+@media (max-width:599.98px) {
+  /* phones: the square GZANA across the row, then the four upright posters two by two at one
+     height (the picture sits whole on the ink, never cropped) */
+  .st-proj__strip--posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .st-proj__strip--posters li:first-child{grid-column:1/-1}
+  .st-proj__strip--posters .st-proj__zoom,.st-proj__strip--posters .st-proj__poster{height:100%}
+  .st-proj__strip--posters .st-proj__poster{display:flex;flex-direction:column}
+  .st-proj__strip--posters .st-proj__poster img{flex:1 1 auto;min-height:0;height:100%}
+  .st-proj__strip--posters li:first-child .st-proj__poster img{max-height:min(86vw,520px)}
+}
+/* 08 · "Sur Behance": the same plate. A band (the drawing of Yasser at his
+   work table, its left half empty paper that carries the title and the
+   profile link on a wide screen), then the twelve covers, four across (two on
+   a phone), each a link out with its title and "↗ Behance"; the three with a
+   case above carry a second link up to it. Kūro sits on the plate's lower
+   edge as a die-cut sticker. */
+.st-be{content-visibility:visible;margin-bottom:28px}
+.st-be__band{position:relative;border-bottom:2px solid var(--ink);background:var(--nl-on-dark)}
+.st-be__art{display:block}
+.st-be__art img{display:block;width:100%;height:auto}
+.st-be__copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(16px,2.4vw,32px)}
+.st-be__copy .st-proj__sub{font-size:clamp(1.75rem,3.6vw,3.5rem)}
+@media (min-width:960px) {
+  .st-be__art img{aspect-ratio:1280/640;object-fit:cover;object-position:50% 72%}
+  .st-be__copy{position:absolute;inset-block:0;inset-inline-start:0;width:46%;justify-content:center;padding-inline-start:clamp(24px,4vw,56px)}
+  [dir="rtl"] .st-be__copy{inset-inline-start:auto;inset-inline-end:auto;left:0;right:auto;padding-inline-start:clamp(16px,2.4vw,32px);padding-inline-end:clamp(24px,4vw,56px)}
+}
+.st-be__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px) clamp(10px,1.4vw,20px);margin:0;padding:clamp(16px,2.4vw,32px) clamp(16px,2.4vw,32px) clamp(104px,10vw,124px);list-style:none}
+.st-be__item{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.st-be__cover{display:flex;flex-direction:column;gap:10px;width:100%;color:var(--ink);text-decoration:none}
+.st-be__img{display:block;overflow:hidden;aspect-ratio:640/501;border:2px solid var(--ink);border-radius:var(--rad-2);background:var(--floor)}
+.st-be__img img{display:block;width:100%;height:100%;object-fit:cover}
+@media (hover:hover) {
+  .st-be__img img{transition:transform var(--m-reveal) var(--m-ease-enter)}
+  .st-be__cover:hover .st-be__img img{transform:scale(1.04)}
+}
+.st-be__t{display:flex;flex-direction:column;gap:2px;font-size:var(--t-small);line-height:1.35;font-weight:600;text-wrap:balance}
+.st-be__cover:hover .st-be__name,.st-be__cover:focus-visible .st-be__name{text-decoration:underline;text-underline-offset:3px}
+.st-be__case{display:inline-flex;align-items:center;min-height:44px;color:var(--red-text);font-size:var(--t-small);font-weight:600;text-underline-offset:3px}
+.st-be__kuro{position:absolute;inset-block-end:-26px;inset-inline-end:clamp(16px,3vw,40px);width:clamp(76px,7vw,92px);height:auto;transform:rotate(5deg);pointer-events:none;
+  filter:drop-shadow(2px 0 0 var(--nl-white)) drop-shadow(-2px 0 0 var(--nl-white)) drop-shadow(0 2px 0 var(--nl-white)) drop-shadow(0 -2px 0 var(--nl-white)) drop-shadow(0 4px 6px rgba(33,30,27,.3))}
+[dir="rtl"] .st-be__kuro{transform:rotate(-5deg) scaleX(-1)}
+.st-be__kuro{aspect-ratio:240/358;object-fit:contain}
+/* the file's own ratio, whatever box it is given (2026-11-23) */
+@media (max-width:959.98px) {
+  .st-be__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:599.98px) {
+  .st-be__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.st-story__in{display:flex;flex-direction:column;gap:clamp(40px,5vw,72px);padding:clamp(16px,2.4vw,32px)}
+.st-story__cover{position:relative;display:block;border:2px solid var(--ink);box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink);background:var(--floor);color:var(--cream);text-decoration:none}
+.st-story__cover img{display:block;width:100%;height:auto}
+.st-story__go{position:absolute;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);padding:10px 16px;background:var(--ink);border:2px solid var(--cream);font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h3);line-height:1;text-transform:uppercase}
+[dir="rtl"] .st-story__go{left:auto;right:clamp(12px,2vw,24px)}
+:lang(ar) .st-story__go{text-transform:none}
+.st-story__cover:hover .st-story__go,.st-story__cover:focus-visible .st-story__go{background:var(--red)}
+.st-story__cover:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.st-story__tl{max-width:60ch;margin:0;font-size:var(--fs-body);line-height:1.45}
+/* "start here" is a night panel: the link to the story keeps the panel's own light ink, underlined */
+.st-start__story{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media (hover:hover) {
+  .st-start__story:hover{text-decoration-thickness:3px}
+}
+.st-lab__mark{position:absolute;inset-inline-end:2%;top:2%;font-family:serif;font-weight:700;font-size:var(--fs-art-lab);line-height:1;color:var(--red);opacity:.22;pointer-events:none}
+.st-lab__grid{list-style:none;margin:0;padding:24px 0;column-count:3;column-gap:clamp(10px,1.6vw,20px)}
+.st-lab__grid > li{break-inside:avoid;margin-bottom:clamp(10px,1.6vw,20px)}
+.st-tile{position:relative;overflow:hidden;background:var(--floor);border:2px solid var(--cream);transition:transform var(--m-reveal) var(--m-ease-enter)}
+.st-tile img{display:block;width:100%;height:auto}
+figure.st-tile{margin:0}
+.st-tile figcaption{position:absolute;bottom:6px;inset-inline-start:6px;padding:2px 6px;background:var(--ink);color:var(--cream);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.14em}
+.st-tile--link{display:flex;flex-direction:column;gap:8px;padding:22px 18px;background:var(--red);color:var(--cream);text-decoration:none}
+.st-tile--link b{font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h4);line-height:1.05;text-transform:uppercase}
+.st-tile--link span{font-size:var(--t-small);line-height:1.45}
+@media (max-width:599.98px) {
+  .st-lab__grid{column-count:2}
+  .st-tile figcaption{letter-spacing:.04em}
+  .st-tile--link{padding:18px 12px}
+  .st-tile--link b{font-size:var(--fs-lead);overflow-wrap:anywhere}
+}
+/* (world-04, 2026-11-24) the first twelve pieces, then « Voir les 36 pièces »: a ghost button in cream on the ink wall,
+   its mark turning + to −; four columns from 1200 px keep the closed wall short */
+.st-lab__more{margin-top:4px}
+.st-lab__more-s{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 20px;border:2px solid var(--cream);color:var(--cream);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;list-style:none}
+.st-lab__more-s::-webkit-details-marker{display:none}
+.st-lab__more-s::after{content:"+";font-size:var(--fs-lead);line-height:1}
+.st-lab__more[open] > .st-lab__more-s::after{content:"−"}
+.st-lab__more[open] > .st-lab__more-s{margin-bottom:8px}
+@media (hover:hover) {
+  .st-lab__more-s:hover{background:var(--cream);color:var(--ink)}
+}
+@media (min-width:1200px) {
+  .st-lab__grid{column-count:4}
+}
+/* the studio diary, a sub-row of the lab: the night desk as its head, eight titled prints */
+.st-diary{margin-top:clamp(28px,4vw,56px);padding-bottom:clamp(8px,2vw,20px)}
+.st-diary__head{display:flex;flex-direction:column;border:2px solid var(--cream);background:var(--ink)}
+.st-diary__art{display:block}
+.st-diary__art img{display:block;width:100%;height:auto}
+.st-diary__copy{display:flex;flex-direction:column;gap:14px;padding:20px clamp(16px,3vw,32px) 24px}
+.st-diary__copy .st-h3l{max-width:12em;font-size:clamp(1.5rem,5.4vw,2.5rem);text-wrap:balance}
+.st-diary__grid{list-style:none;margin:clamp(10px,1.6vw,20px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+.st-diary__a,.st-lab__a{display:block;color:inherit;text-decoration:none;cursor:zoom-in}
+.st-lab__a:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.st-diary__tile img{aspect-ratio:3/2;object-fit:cover;height:auto}
+.st-diary__tile figcaption{position:static;display:block;padding:10px 12px;background:var(--ink);border-top:2px solid var(--cream);font-size:var(--t-label);line-height:1.3;letter-spacing:.1em;text-transform:uppercase;overflow-wrap:anywhere}
+.st-diary__tile figcaption span:first-child{color:var(--on-dark-2)}
+.st-diary__tile figcaption span:last-child{color:var(--cream);font-weight:600}
+.st-lab__end{margin-top:clamp(10px,1.6vw,20px);margin-bottom:clamp(24px,3vw,40px)}
+@media (min-width:600px) {
+  .st-lab__end{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:22px 24px}
+  .st-lab__end span{max-width:34em;text-align:end}
+}
+/* (Q-08, 2026-11-24) the founder's extras in the diary: the three modes under the head's title (cream frames on the
+   night band), then the coffee break and the two polaroids at the strip's end, side by side from 700 px */
+.st-diary__modes{max-width:440px;margin-top:4px}
+.st-diary__modes img{border-color:var(--cream);background:var(--nl-navy)}
+@media (max-width:599.98px) {
+  .st-diary__modes{gap:10px}
+}
+.st-diary__end{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:36px clamp(24px,4vw,56px);margin-top:clamp(36px,4vw,56px)}
+.st-diary__end .st-founder__floor{margin-inline:0;box-shadow:var(--drop-6) var(--drop-6) 0 rgba(0,0,0,.45)}
+.st-diary__end .st-founder__floorl{background:var(--cream);color:var(--ink);border:2px solid var(--ink)}
+.st-diary__end .st-polas{flex:1 1 380px;max-width:560px;margin-top:0;padding-bottom:6px}
+.st-diary__end .st-pola{box-shadow:var(--drop-6) var(--drop-6) 0 rgba(0,0,0,.45);color:var(--ink)}
+/* the diary is night, the polaroid is paper: its caption in ink, not the section's cream (2026-11-24) */
+@media (min-width:960px) {
+  .st-diary__head{position:relative;background:var(--nl-navy);min-height:0}
+  .st-diary__copy{position:absolute;inset-block:0;left:0;width:40%;justify-content:center;padding:clamp(20px,3vw,48px)}
+  .st-diary__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.st-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.st-modes figure{display:flex;flex-direction:column;gap:6px}
+.st-modes img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--floor);border:2px solid var(--ink)}
+.st-pos-m0{object-position:85% 50%}
+/* (Kūro asleep and Yasser's face, 2026-11-18) */
+.st-pos-m1{object-position:72% 35%}
+.st-pos-m2{object-position:62% 30%}
+/* the duo's floor is a framed panel (2026-11-18): their feet on its bottom edge, a label on its top edge */
+/* the frame is as wide as the duo (2026-11-19: a full-width frame left its far side empty paper), centred under the photo */
+.st-founder__floor{position:relative;display:flex;justify-content:center;width:fit-content;max-width:100%;margin-inline:auto;padding:18px 18px 0;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow)}
+.st-founder__floor .st-actor{margin-bottom:-2px}
+:lang(ar) .st-founder__floorl{letter-spacing:0}
+.st-polas{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;padding-bottom:24px}
+.st-pola{flex:1 1 200px;padding:8px 8px 10px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--drop-4) var(--drop-4) 0 rgba(33,30,27,.3)}
+.st-pola--l{transform:rotate(-2.5deg)}
+.st-pola--r{transform:rotate(2deg)}
+.st-pola img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.st-pola figcaption{padding-top:6px;font-family:var(--f-hand);font-size:var(--fs-lead)}
+/* start here, above the dossiers (night plate) and the see-also lines */
+.st-start{display:grid;gap:18px;padding:clamp(20px,2.6vw,36px);background:var(--nl-navy);color:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow);scroll-margin-top:90px}
+.st-start .st-kick{color:var(--on-dark)}
+.st-start :focus-visible,.st-start:focus-visible{outline-color:var(--cream)}
+.st-start__t{font-family:var(--f-disp);font-weight:900;font-size:clamp(1.5rem,3.2vw,2.5rem);line-height:1;text-transform:uppercase;letter-spacing:-.01em;margin-top:10px}
+:lang(ar) .st-start__t{text-transform:none;letter-spacing:0;line-height:1.25}
+.st-start__p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;font-size:var(--t-card);line-height:1.55}
+.st-start__l{display:block}
+.st-start__l b{display:inline-block;margin-bottom:8px;padding:3px 10px;background:var(--red);color:var(--cream);font-family:var(--f-mono);font-weight:600;font-size:var(--t-label);letter-spacing:.12em}
+:lang(ar) .st-start__l b{letter-spacing:0}
+.st-start__l > span{display:block}
+/* W1: the crew on the ledge (2026-11-19), a cream plate in an ink frame with the hard shadow; its file is 830 px, so never wider than 415 */
+.st-start__crew{margin:0;justify-self:start;inline-size:100%;max-inline-size:415px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--drop-6) var(--drop-6) 0 rgb(0 0 0 / .55)}
+.st-start__crew img{display:block;inline-size:100%;block-size:auto;object-fit:cover;object-position:50% 100%}
+/* wide screens: the three layers stacked at the start, the crew beside them at the end (2026-11-20: under the three
+   columns it sat alone with 830 px of empty navy to its side) */
+@media (min-width:960px) {
+  .st-start{grid-template-columns:minmax(0,1fr) minmax(0,415px);column-gap:clamp(28px,3.4vw,48px)}
+  .st-start > *{grid-column:1 / -1}
+  .st-start > .st-start__p{grid-column:1;grid-template-columns:minmax(0,1fr);gap:16px;align-self:center;max-inline-size:72ch}
+  .st-start > .st-start__crew{grid-column:2;grid-row:2;align-self:center;justify-self:end}
+}
+/* the codex: the site's own names as entries that open one by one (native <details>, no script). A number, a name, a type
+   tag; inside, three or four sentences and the link to where the thing lives. */
+.st-codex{display:grid;gap:12px;padding-top:20px;border-top:2px dashed rgba(243,236,225,.3)}
+.st-codex__lead{margin:0;max-width:72ch;font-size:var(--t-card);line-height:1.55;color:var(--on-dark)}
+.st-codex__g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;align-items:start}
+.st-codex__e{min-width:0;border:2px solid rgba(243,236,225,.28);background:rgba(243,236,225,.04)}
+.st-codex__e[open]{border-color:var(--cream);background:rgba(243,236,225,.1)}
+.st-codex__e summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;cursor:pointer;list-style:none}
+.st-codex__e summary::-webkit-details-marker{display:none}
+.st-codex__e summary::after{content:"+";flex:none;font-family:var(--f-mono);font-size:var(--fs-lead);line-height:1;color:var(--on-dark-2)}
+.st-codex__e[open] summary::after{content:"\2212"}
+.st-codex__n{flex:none;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.08em;color:var(--on-dark-2)}
+.st-codex__name{flex:1 1 auto;min-width:0;font-family:var(--f-disp);font-weight:900;font-size:var(--fs-body);line-height:1.15;overflow-wrap:anywhere}
+:lang(ar) .st-codex__name:not([dir="ltr"]){line-height:1.4}
+.st-codex__t{flex:none;padding:2px 8px;border:1px solid rgba(243,236,225,.55);font-family:var(--f-mono);font-size:var(--t-label);line-height:1.5;letter-spacing:.1em;color:var(--on-dark)}
+:lang(ar) .st-codex__t,:lang(ar) .st-codex .st-label{letter-spacing:0}
+.st-codex__e p{margin:0;padding:2px 12px 0;font-size:var(--t-small);line-height:1.6;color:var(--on-dark)}
+.st-codex__e a{display:inline-flex;align-items:center;min-height:44px;margin:0 12px 6px;color:var(--cream);font-weight:600;font-size:var(--t-small);text-underline-offset:3px}
+@media (hover:hover) {
+  .st-codex__e summary:hover .st-codex__name{text-decoration:underline;text-underline-offset:3px}
+}
+@media (max-width:959.98px) {
+  .st-codex__g{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:599.98px) {
+  .st-codex__g{grid-template-columns:minmax(0,1fr)}
+  .st-codex__e summary{padding:6px 10px}
+}
+.st-start__go{display:flex;flex-wrap:wrap;gap:8px}
+@media (hover:hover) {
+  .st-start__go a:hover{background:var(--cream);color:var(--nl-navy)}
+}
+@media (max-width:959.98px) {
+  .st-start__p{grid-template-columns:1fr}
+}
+@media (max-width:599px) {
+  .st-lab__grid,.st-diary__grid,.st-proj__strip--posters,.st-be__grid{position:relative;display:grid;grid-auto-flow:column;grid-template-columns:none;grid-template-rows:none;align-items:stretch;gap:12px;max-width:none;column-count:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1 * var(--gx));padding:2px var(--gx) 10px;scroll-padding-inline:var(--gx)}
+  .st-lab__grid::-webkit-scrollbar,.st-diary__grid::-webkit-scrollbar,.st-proj__strip--posters::-webkit-scrollbar,.st-be__grid::-webkit-scrollbar{display:none}
+  .st-lab__grid > *,.st-diary__grid > *,.st-proj__strip--posters > *,.st-be__grid > *{scroll-snap-align:start;min-width:0}
+}
+@media (max-width:599px) {
+  .st-proj__bar{padding:10px 12px;gap:8px 12px}
+  .st-proj__body{padding:14px;gap:16px}
+  .st-proj__sheet{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .st-proj__sub{font-size:var(--fs-h4)}
+  .st-proj__copy{gap:12px}
+  .st-proj__facts{gap:6px}
+  .st-proj__facts li{padding:5px 9px}
+  /* MERCURY: the reel beside its title and its facts, the story under both, the five posters in one row */
+  .st-proj--film .st-proj__body{grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:10px 14px;align-items:start;justify-items:stretch}
+  .st-proj--film .st-proj__copy{display:contents}
+  .st-proj--film .st-proj__reel{grid-column:1;grid-row:1 / span 3;width:auto}
+  .st-proj--film .st-proj__sub{grid-column:2;grid-row:1;font-size:var(--fs-lead)}
+  .st-proj--film .st-proj__facts{grid-column:2;grid-row:2}
+  .st-proj--film .st-proj__lang{grid-column:2;grid-row:3;align-self:start}
+  .st-proj--film .st-body{grid-column:1 / -1;grid-row:4;font-size:var(--fs-body)}
+  .st-proj__strip--posters{margin-inline:0;padding:2px 14px 12px;scroll-padding-inline:14px;grid-template-columns:none;grid-auto-columns:max-content;align-items:start}
+  .st-proj__strip--posters li:first-child{grid-column:auto}
+  .st-proj__strip--posters .st-proj__zoom,.st-proj__strip--posters .st-proj__poster{height:auto}
+  .st-proj__strip--posters .st-proj__poster{display:block}
+  .st-proj__strip--posters .st-proj__poster img{width:auto;max-width:none;height:216px;min-height:0}
+  .st-proj__strip--posters li:first-child .st-proj__poster img{max-height:none}
+  /* Behance: a shorter band, twelve covers in a row, Kūro on the plate's foot */
+  .st-be{margin-bottom:20px;padding-bottom:30px}
+  .st-be__art img{aspect-ratio:16/10;object-fit:cover;object-position:50% 55%}
+  .st-be__copy{padding:14px}
+  .st-be__copy .st-proj__sub{font-size:1.75rem}
+  .st-be__grid{margin-inline:0;padding:14px 14px 12px;scroll-padding-inline:14px;grid-auto-columns:min(62%,230px);gap:12px}
+  .st-be .st-rowbar{margin-inline-end:96px}
+  .st-be__kuro{inset-block-end:-18px;width:58px}
+  /* the Lab: thirty pieces in two rows that swipe, the diary a row of prints */
+  .st-lab__mark{font-size:var(--fs-art-lab-s)}
+  .st-lab__grid{display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:10px;height:372px;padding-block:2px 12px}
+  .st-lab__grid > li{margin:0;flex:none}
+  .st-tile img{max-width:none}
+  .st-lab__grid .st-tile img{height:168px;width:auto}
+  .st-diary{margin-top:28px;padding-bottom:0}
+  .st-diary__art img{aspect-ratio:2/1;object-fit:cover;object-position:50% 22%}
+  .st-diary__copy{padding:14px 16px 18px;gap:10px}
+  .st-diary__grid{grid-auto-columns:min(80%,300px);gap:12px;margin-top:12px}
+  .st-lab__end{margin-top:16px}
+  .st-modes{gap:8px}
+  .st-founder__floor{padding-top:8px}
+  .st-actor--duo{width:230px}
+  .st-polas{flex-wrap:nowrap;gap:12px;margin-top:10px;padding-bottom:8px}
+  .st-pola{flex:1 1 0;min-width:0}
+  .st-pola figcaption{font-size:var(--fs-body)}
+}
+@media (min-width:600px) and (max-width:959.98px) {
+  /* the reel beside the story, the five posters in one row (the 699px rules above keep a phone's) */
+  .st-proj--film .st-proj__body{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+  .st-proj__strip--posters{display:flex}
+}
+@media (min-width:600px) and (max-width:959.98px) {
+  .st-proj--film .st-proj__body{grid-template-columns:minmax(0,300px) minmax(0,1fr);justify-items:stretch}
+  .st-proj--film .st-proj__reel{width:auto}
+  .st-proj__strip--posters{display:flex;align-items:flex-start}
+  .st-proj__strip--posters li:first-child{grid-column:auto}
+}
+@media (max-width:959.98px) {
+  .st-ls__tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:599px) {
+  .st-ls__head{margin-bottom:18px}
+  .st-ls__pass b{font-size:2.375rem}
+  .st-ls__tabs{gap:8px}
+  .st-ls__tab{padding:6px 6px 10px}
+  .st-ls__t{font-size:var(--fs-small);hyphens:auto}
+  .st-ls__stamp{top:4px;inset-inline-end:4px;width:32px;height:32px;font-size:var(--fs-body)}
+  .st-ls__as{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:359px) {
+  .st-ls__tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* ---- the motion line and the reel, by width ---- */
+@media (max-width:959.98px) {
+  .st-reel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-reel__head{grid-column:1 / -1}
+  .st-reel__tile--tall{grid-column:auto;grid-row:auto}
+  .st-reel__tile--tall .st-reel__b video{flex:none;height:auto;aspect-ratio:16 / 9;object-position:50% 30%}
+}
+@media (max-width:599px) {
+  .st-reel{grid-template-columns:minmax(0,1fr);gap:16px}
+  .st-reel__b{box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink)}
+  .st-reel--dark .st-reel__b{box-shadow:var(--drop-4) var(--drop-4) 0 var(--red)}
+}
+/* six links here (three sets of lessons, the services, the radio, the Studio): a label never breaks in two, and the kana waits for the width that holds it */
+.st-manual .st-nav__links a,.st-monde .st-nav__links a,.st-fab .st-nav__links a{white-space:nowrap}
+@media (max-width:1239px) {
+  .st-manual .st-nav__links a,.st-monde .st-nav__links:not(.cmd-bar) a,.st-fab .st-nav__links:not(.cmd-bar) a{padding:0 5px}
+}
+/* the French bar ran 23px over at 1160 */
+.st-manual .st-mny__kit{margin-bottom:0}
+.st-jeu__hud{margin:0;min-width:0;font-family:"Press Start 2P",var(--f-mono);font-size:var(--fs-label);line-height:1.7;letter-spacing:.02em;color:var(--brass)}
+:lang(ar) .st-jeu__hud{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:0}
+.st-ls--jeu .st-ls__pass b{color:var(--brass)}
+.st-jeu__xp{height:14px;margin:0 0 18px;padding:2px;border:2px solid var(--cream);background:rgba(243,236,225,.08)}
+.st-jeu__xp i{display:block;height:100%;width:100%;background:var(--brass);transform:scaleX(calc(var(--n,0) / 8));transform-origin:left center;transition:transform var(--m-enter) var(--m-ease-enter)}
+[dir="rtl"] .st-jeu__xp i{transform-origin:right center}
+.st-jeu__album{list-style:none;margin:0 0 22px;padding:14px 12px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;align-items:center;border:2px dashed rgba(243,236,225,.3)}
+.st-jeu__album li{min-width:0;display:grid;place-items:center}
+.st-jeu__album img{display:block;width:100%;max-width:104px;height:auto;aspect-ratio:1;object-fit:contain;filter:grayscale(1) brightness(.28);opacity:.55;transition:filter var(--m-hover) var(--m-ease-enter),opacity var(--m-hover) var(--m-ease-enter)}
+.st-jeu__album .is-earned img{filter:none;opacity:1;animation:st-seal var(--m-hover) var(--m-ease-enter) both}
+.st-ls--jeu .st-ls__tab img{image-rendering:pixelated}
+:lang(ar) .st-ls--jeu .st-ls__n{font-family:var(--f-mono);font-size:var(--t-label)}
+@media (max-width:599.98px) {
+  .st-jeu__key{margin-bottom:24px}
+  .st-jeu__album{grid-template-columns:repeat(4,minmax(0,1fr));padding:10px 8px;gap:8px}
+  .st-ls--jeu .st-ls__t{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .st-ls--jeu .st-ls__n{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.06em}
+  /* the arcade face at 12 px is wider than a phone's tab */
+  @media (max-width:359px) {
+    .st-ls--jeu .st-ls__n span{display:none}
+  }
+  /* the number alone: "NIV. 1" is wider than a 280 px screen's tab */
+  .st-jeu__hud{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.06em}
+}
+/* ---------------- the world's page (hub/monde.html, 2026-11-18) ----------------
+   The night door's page: the codex, the personal dossiers, the Lab and the
+   diary, which were the Studio's. Its blocks keep their own rules above;
+   only the head is new: a label, the heading, the premise, and one plain
+   line saying nothing here is a client's. */
+.st-mondehead{padding-bottom:clamp(28px,4vw,56px)}
+/* the room under the heading is the section's own: as a margin it fell outside, and the heading's last line stood on the section's edge */
+.st-mondehead .st-head{margin-bottom:0}
+.st-mondehead__lead{flex:1 1 340px;max-width:30em;display:flex;flex-direction:column;gap:14px;min-width:0}
+/* the two lines stand where a section's lead stands */
+.st-mondehead__lead p{margin:0}
+.st-mondehead__lead .st-lead{flex:none;max-width:none}
+.st-mondehead__note{max-width:60ch;font-size:var(--t-small);line-height:1.55;color:var(--ink-2)}
+.st-monde .st-world{padding-top:clamp(20px,3vw,40px)}
+/* ---------------- the client courses (manual, 2026-11-19): "Le logo vient après" (#marque), "Le web3, sans fumée" (#web3) ----------------
+   The road book's shell again (.st-ls--nmd: the strip of stops, the HUD, the tabs), nine and eight stops wide
+   (--k, --k2 for half a row). Inside a stop: chips (several, or one of a radiogroup: inked when chosen, and a
+   tick, so the state is never colour alone), sorting rows, three sliders, the specimens, the 16-pixel test, the
+   six-question flow, the law cards, the six states of a transaction; at the end the brief, set as the console's
+   receipt on paper. With scripts, a block that waits for an answer ([data-show-if], a result line still empty)
+   is not drawn; without them everything is laid out and the controls are inert. Nothing moves by itself: what
+   changes is a cut; the seal stamps once on a press (st-seal), and not at all with reduced motion. */
+.st-crs__scene img{aspect-ratio:16 / 9;object-fit:cover;object-position:50% 45%}
+@media (min-width:960px) {
+  .st-crs__scene img{aspect-ratio:21 / 9}
+}
+/* ---------------- the making page (hub/fabrique.html, 2026-11-19) ----------------
+   Four scenes, each a framed plate with the studio's own visual and the owner's character on its ground line, then
+   two six-lesson sets in the manual's shell. Tokens only; the night navy is the doors' var(--nl-navy). Nothing moves on its
+   own: the one transition (the character on an open breakdown) is under no-preference, the rest are cuts. */
+.st-fabhead .st-h2{max-inline-size:14ch}
+.st-scenes{padding-top:clamp(28px,4vw,48px)}
+.st-scenes__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px);align-items:start}
+.st-scene{position:relative;display:flex;flex-direction:column;gap:16px;min-width:0;padding-bottom:18px;background:var(--floor);border:2px solid var(--ink);box-shadow:var(--shadow);scroll-margin-top:84px}
+.st-scene > :not(.st-svc__bar){margin-inline:16px}
+.st-scene__h{margin:0;font-family:var(--f-disp);font-weight:900;font-size:clamp(1.75rem,3.1vw,2.5rem);line-height:.95;letter-spacing:-.015em;text-transform:uppercase;text-wrap:balance;max-inline-size:14ch}
+.st-scene__fig{margin-block:0;container-type:inline-size;display:flex;flex-direction:column;gap:10px;min-width:0}
+/* the plate: a framed scene, cream paper or night navy, its ground line at about 9 % of the frame's height from the foot */
+.st-scene__plate{--g:7cqw;position:relative;min-block-size:77cqw;padding:52px 14px calc(var(--g) + 12px);border:2px solid var(--ink);box-shadow:var(--shadow-l);background:var(--nl-navy);color:var(--cream);overflow:hidden}
+.st-scene__plate::after{content:"";position:absolute;inset-inline:0;inset-block-end:var(--g);block-size:2px;background:rgb(243 236 225 / .5);pointer-events:none}
+.st-scene__plate--cream{background:var(--cream);color:var(--ink)}
+.st-scene__plate--cream::after{background:rgb(33 30 27 / .5)}
+.st-scene__plate--fly{overflow:visible}
+.st-scene__tool{position:absolute;z-index:3;inset-block-start:12px;inset-inline-start:12px;padding:5px 9px;background:var(--ink);color:var(--cream);border:1px solid rgb(243 236 225 / .45);font-family:"Geist Mono",ui-monospace,monospace;font-size:var(--t-label);line-height:1.3;letter-spacing:.04em}
+.st-scene__who{position:absolute;z-index:1;inset-block-end:calc(var(--g) + 1px);block-size:auto;pointer-events:none}
+.st-scene__who--y{inset-inline-end:3%;inline-size:40%}
+.st-scene__who--k{inset-inline-end:4%;inline-size:30%}
+/* (world-21) the three copies of THE MARK, told apart by their language: a small boxed code before the number */
+.st-scene__lng{display:inline-block;margin-inline-end:6px;padding:1px 6px;border:1.5px solid currentColor;font-weight:500;letter-spacing:.08em;line-height:1.3}
+.st-scene__who--r{inset-inline-start:4%;inline-size:30%}
+.st-scene__who--p{inset-inline-end:-6%;inline-size:30%}
+@media (prefers-reduced-motion:no-preference) {
+  .st-scene__who{transition:transform var(--m-hover) var(--m-ease-enter)}
+  .st-scene:has(.st-scene__more[open]) .st-scene__who{transform:translateY(-6px) rotate(-2deg)}
+}
+/* the character's line: a speech card in ink; red is the voice, as a rule at inline-start (red on ink is 2.66:1, too low for the name) */
+.st-scene__line{position:relative;z-index:2;margin:-30px 14px 0 auto;inline-size:min(80%,30em);padding:11px 14px;background:var(--ink);color:var(--cream);border-inline-start:3px solid var(--red);box-shadow:var(--drop-3) var(--drop-3) 0 var(--red);font-size:var(--t-card);line-height:1.4}
+.st-scene--start .st-scene__line{margin-inline:14px auto}
+/* the box never overlaps the plate by more than its floor band (--g, 7cqw of the figure): a character standing on the
+   floor keeps its feet on a narrow plate */
+.st-scene__line{margin-block-start:max(-30px,calc(2px - 7cqw))}
+.st-scene__line b{display:block;margin-bottom:2px;font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark)}
+.st-scene__cap{font-size:var(--t-small);line-height:1.45;color:var(--ink-2)}
+/* the breakdown */
+.st-scene__more{border-top:2px dashed var(--ink)}
+.st-scene__more > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-family:var(--f-mono);font-size:var(--t-mono);font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;list-style:none}
+.st-scene__more > summary::-webkit-details-marker{display:none}
+.st-scene__more > summary::after{content:"+";flex:none;inline-size:28px;block-size:28px;display:grid;place-items:center;border:2px solid var(--ink);font-size:var(--fs-lead);line-height:1}
+.st-scene__more[open] > summary::after{content:"\2212";background:var(--ink);color:var(--cream)}
+.st-scene__more > :not(summary){margin:0 0 12px;font-size:var(--t-card);line-height:1.55}
+.st-scene__more[open]{padding:0 14px 6px;background:var(--cream);border:2px solid var(--ink);border-top-style:dashed}
+.st-scene__more .st-label{display:block;margin-bottom:2px;color:var(--red-text);letter-spacing:.12em}
+.st-scene__price b,.st-scene__lines b{font-family:var(--f-disp);font-weight:800;font-size:var(--fs-lead)}
+.st-scene__lines{display:flex;flex-direction:column;gap:6px}
+.st-scene__lines li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.st-scene__learn a{color:var(--ink);text-underline-offset:3px}
+.st-scene__ref{display:inline-flex;align-items:center;justify-content:center;min-inline-size:44px;min-block-size:44px;font-family:var(--f-mono);font-size:var(--t-label)}
+.st-scene__more .st-actions .st-btn{white-space:normal;text-align:center;line-height:1.3;padding-block:10px}
+/* scene 01: the artboards, beside Yasser */
+.st-scene__plate--side{display:flex;flex-direction:column}
+.st-artb{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto 1fr 1fr;gap:8px;margin-inline-end:42%}
+.st-artb__a--48{grid-row:2 / 4}
+/* the live mark has the room to reach 104 px */
+.st-artb__a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 4px 8px;background:var(--cream);color:var(--ink);overflow:hidden}
+.st-artb__a--240{grid-column:1 / -1;padding:18px 10px 10px}
+.st-artb__a--240 .wm{display:block;inline-size:min(240px,100%);block-size:auto}
+.st-artb__a--16,.st-artb__a--ink{min-block-size:clamp(70px,14cqw,96px)}
+.st-fav{display:block;inline-size:48px;block-size:48px;flex:none}
+.st-artb__a--48 .st-fav{inline-size:min(var(--mk,48px),100%);block-size:auto;aspect-ratio:1}
+.st-artb__a--16 .st-fav{inline-size:16px;block-size:16px}
+.st-artb__a--ink .st-fav rect{fill:currentColor}
+.st-artb__a--ink .st-fav path{fill:var(--cream)}
+.st-artb__l{font-family:var(--f-mono);font-size:var(--fs-label);line-height:1.25;letter-spacing:.06em;text-align:center;color:var(--ink-2);overflow-wrap:break-word}
+.st-scale{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-block:-4px 0;font-family:var(--f-mono);font-size:var(--t-mono)}
+.st-scale output{font-weight:600}
+.st-scale .st-calc__r{flex:1 1 100%}
+html:not(.js) .st-scale{display:none}
+/* scene 02: the Studio's own card three times (cream plate, so Kūro's indigo fur reads) */
+.st-scene__plate--low{padding-block-end:calc(var(--g) + 30cqw)}
+.st-scene__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+/* wide plates: the plate ends under the cards and Kūro crouches against the foot of the shortest one (the Arabic card,
+   always on his side), instead of alone in a cream band */
+@container (min-width:480px) {
+  .st-scene__plate--cream{min-block-size:0;padding-block-end:calc(var(--g) + 11cqw)}
+  .st-scene__who--k{inline-size:19%}
+}
+.st-svc--spec{box-shadow:var(--shadow-s);transition:none}
+.st-svc--spec .st-svc__bar{padding:7px 9px;font-size:var(--fs-label);letter-spacing:.06em}
+.st-svc--spec .st-svc__kanji{inline-size:24px;block-size:24px;font-size:var(--fs-label)}
+.st-svc--spec .st-svc__body{gap:8px;padding:10px 10px 12px}
+.st-svc--spec .st-h3{font-size:clamp(.875rem,3.1cqw,1.25rem);line-height:1.05}
+.st-svc--spec .st-plus{gap:5px}
+.st-svc--spec .st-plus li{font-size:clamp(.75rem,2.2cqw,.875rem);line-height:1.3;gap:6px}
+.st-svc--spec:lang(ar) .st-plus li{font-size:var(--fs-small)}
+/* each copy in its own language's faces, whatever the page's language */
+.st-svc--spec:lang(ar){--f-disp:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--f-body:"IBM Plex Sans Arabic","Geist",sans-serif;--f-mono:"IBM Plex Sans Arabic","Geist Mono",sans-serif;font-family:var(--f-body)}
+.st-svc--spec:not(:lang(ar)){--f-disp:"Archivo","Arial Black",sans-serif;--f-body:"Geist",system-ui,sans-serif;--f-mono:"Geist Mono",ui-monospace,monospace;font-family:var(--f-body)}
+.st-svc--spec:lang(ar) .st-svc__bar{letter-spacing:0;font-size:var(--fs-small)}
+/* the Arabic family name (S-24) keeps the 13px Arabic floor */
+/* scene 03: one master, four windows; left and width are physical on purpose (a picture is not mirrored in RTL) */
+.st-scene__plate:has(.st-crop__m){padding-block-end:calc(var(--g) + 24cqw)}
+@container (min-width:480px) {
+  /* wide plates: the rat stands at the plate's end and Yasser's line rises beside it, so the band under the master holds
+     both instead of a lone rat */
+  .st-scene__plate:has(.st-crop__m){min-block-size:0;padding-block-end:calc(var(--g) + 17cqw)}
+  .st-scene__who--r{inset-inline-start:auto;inset-inline-end:4%;inline-size:23%}
+  /* it rises 14cqw into the band and is at least that tall plus 16 px, so it always ends below the plate (the caption
+     after it is never under the plate, whatever the line's length) */
+  .st-scene--start .st-scene__line{inline-size:min(68%,30em);margin-block-start:-14cqw;min-block-size:calc(14cqw + 16px)}
+}
+.st-crop__m{position:relative;overflow:hidden;border:2px solid var(--cream)}
+.st-crop__m img{display:block;inline-size:100%;block-size:auto}
+.st-crop__frame{position:absolute;inset-block:0;left:var(--x,0%);width:var(--w,100%);outline:3px solid var(--red);outline-offset:-3px;box-shadow:0 0 0 100vmax rgb(33 30 27 / .55);pointer-events:none}
+.st-crop:has([data-pick-b="1"][aria-pressed="true"]) .st-crop__frame{--x:13.33%;--w:45%}
+.st-crop:has([data-pick-b="2"][aria-pressed="true"]) .st-crop__frame{--x:45.83%;--w:45%}
+.st-crop:has([data-pick-b="3"][aria-pressed="true"]) .st-crop__frame{--x:52.08%;--w:31.67%}
+.st-crop__ui{display:flex;flex-direction:column;gap:8px}
+/* the crop figure's caption comes last in the markup (a figcaption is a first or last child) and is shown under the line, above the controls */
+.st-crop > .st-crop__ui,.st-crop > .st-crop__ps{order:1}
+.st-crop__ui .st-label{color:var(--red-text)}
+.st-crop__ps{min-height:0}
+/* with the script, the picked window is said once (the live region) and seen in the frame; without it, the four names are listed */
+html.js .st-crop__ps{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.st-crop__ps .st-pick__p{padding:6px 10px;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.08em}
+html:not(.js) .st-crop__ui{display:none}
+html:not(.js) .st-crop__frame{display:none}
+/* scene 04: the site's own entrance curve over the reel's opening */
+.st-scene__plate:has(.st-ease){padding-block-end:calc(var(--g) + 12cqw)}
+/* the pigeon flies over the still's corner; the band holds the ms ruler */
+.st-scene__plate:has(.st-ease) .st-scene__who--p{inline-size:24%}
+.st-ease{position:relative;border:2px solid var(--cream)}
+.st-ease__poster{display:block;inline-size:100%;block-size:auto;aspect-ratio:640 / 332;object-fit:cover;object-position:50% 0}
+/* the still's foot strip (4 px type at this size) is cut off */
+.st-ease__g{position:absolute;inset-block-end:5%;inset-inline-start:3%;width:50%;height:36%;padding:14px 12px 20px 24px;background:var(--cream);color:var(--ink);border:2px solid var(--ink)}
+.st-ease__g svg{display:block;inline-size:100%;block-size:100%;overflow:visible}
+.st-ease__ax{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.st-ease__c{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.st-ease__g span{position:absolute;font-family:var(--f-mono);font-size:var(--fs-label);line-height:1;letter-spacing:.06em;white-space:nowrap}
+.st-ease__p{left:6px;top:4px}
+.st-ease__t{right:8px;bottom:5px}
+.st-ease__start{left:36px;bottom:28px;color:var(--red-text)}
+/* off the y axis (24 px in) */
+.st-ease__settle{right:12px;top:22px;color:var(--red-text)}
+.st-ease__ticks{position:absolute;z-index:2;inset-inline-start:14px;inset-block-end:calc(var(--g) + 10px);display:flex;flex-wrap:wrap;gap:4px 10px;max-inline-size:58%;margin:0;font-family:"Geist Mono",ui-monospace,monospace;font-size:var(--fs-label);line-height:1.3;color:var(--cream)}
+.st-ease__ticks span:last-child{color:var(--on-dark-2)}
+/* the ticks are numbers (dir="ltr"), so their own inline start is always the left: in Arabic the pigeon stands on the left (the plate's inline end), and the ticks move to the right, off it */
+[dir="rtl"] .st-ease__ticks{inset-inline-start:auto;inset-inline-end:14px;justify-content:flex-end}
+/* the course head and the three tracks */
+.st-tracks__nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:22px;font-family:var(--f-mono);font-size:var(--t-mono);letter-spacing:.1em;text-transform:uppercase}
+.st-tracks__nav a{display:inline-flex;align-items:center;min-block-size:44px;color:var(--ink);text-underline-offset:4px}
+.st-tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);align-items:stretch}
+.st-track{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow);overflow:hidden}
+.st-track::after{content:"";position:absolute;inset-inline:0;inset-block-end:16px;block-size:2px;background:rgb(33 30 27 / .35);pointer-events:none}
+.st-track__body{flex:1;display:flex;flex-direction:column;gap:12px;padding-block:18px 40px;padding-inline:18px 36%;min-block-size:240px}
+.st-track__body p{margin:0;font-size:var(--t-small);line-height:1.5}
+.st-track__t{margin:0;font-family:var(--f-disp);font-weight:800;font-size:clamp(1.25rem,1.7vw,1.5rem);line-height:1.12;text-wrap:balance}
+.st-track__go{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:auto!important}
+.st-track__also{display:inline-flex;align-items:center;min-block-size:44px;color:var(--ink);text-underline-offset:3px}
+.st-track__who{position:absolute;inset-inline-end:3%;inset-block-end:17px;inline-size:31%;block-size:auto;pointer-events:none}
+/* the two lesson sets: the manual's shell, text-only tabs (no pictures yet, P8) */
+.st-fabls .st-ls__tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.st-ls--bare .st-ls__tab{min-block-size:64px;justify-content:flex-start;padding-inline-end:48px}
+@media (min-width:960px) {
+  .st-ls--bare .st-ls__panel:not([hidden]){display:flex}
+}
+.st-ch__n{margin-inline-end:6px;font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;letter-spacing:.12em;color:var(--red-text);vertical-align:middle}
+.st-ch__h{margin:0;font-family:var(--f-disp);font-weight:800;font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.12;text-wrap:balance}
+.st-ch__more{border-top:2px dashed var(--ink)}
+.st-ch__more > summary{display:flex;align-items:center;gap:10px;min-height:48px;font-family:var(--f-mono);font-size:var(--t-mono);font-weight:600;letter-spacing:.1em;cursor:pointer;list-style:none}
+.st-ch__more > summary::-webkit-details-marker{display:none}
+.st-ch__more > summary::before{content:"+";flex:none;inline-size:24px;block-size:24px;display:grid;place-items:center;border:2px solid var(--ink);font-size:var(--fs-body);line-height:1}
+.st-ch__more[open] > summary::before{content:"\2212";background:var(--ink);color:var(--cream)}
+.st-ch__more > p{margin:0 0 10px!important;max-width:74ch;font-size:var(--t-card);line-height:1.55}
+.st-ch__more b{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;color:var(--red-text)}
+/* the labs: the booking request, the receipt; three cells per state */
+.st-tlab{padding:14px;background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow-s)}
+.st-tlab__t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.st-tlab__t b{font-family:var(--f-disp);font-weight:900;font-size:clamp(1rem,1.7vw,1.5rem);line-height:1.1}
+.st-tlab .st-pick__p{padding:12px;max-width:none}
+.st-tlab__k{margin:0 0 8px!important}
+.st-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.st-path > div{min-width:0;padding:10px 12px;background:var(--cream);border:2px solid var(--ink)}
+.st-path dt{margin-bottom:4px;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.1em;color:var(--muted)}
+.st-path dd{margin:0;font-size:var(--t-card);line-height:1.4;overflow-wrap:anywhere}
+.st-path code{font-family:"Geist Mono",ui-monospace,monospace;font-size:var(--fs-small);font-weight:600}
+.st-tlab__src{margin-top:10px!important;font-size:var(--t-small);line-height:1.5;color:var(--ink-2)}
+html:not(.js) .st-tlab .st-pick__p[hidden]{display:block}
+/* the web3 set's head: the owner's line and the two legal lines, on the night plate */
+.st-w3__notes{display:flex;flex-direction:column;gap:8px;margin:-10px 0 22px;padding:12px 16px;border-inline-start:3px solid var(--red);background:rgb(243 236 225 / .06)}
+.st-w3__notes p{margin:0;max-width:90ch}
+.st-w3__scope{font-weight:600;line-height:1.45;color:var(--cream)}
+.st-w3__notes .st-mny__note{color:var(--on-dark-2)}
+.st-fabls .st-jeu__all{background:var(--cream);color:var(--ink)}
+.st-fabls .st-ls > .st-jeu__refs{margin-top:14px;color:var(--on-dark-2)}
+.st-fabls .st-ls > .st-jeu__refs a{color:var(--cream)}
+.st-fabls + .st-fabls{border-top:0;padding-top:0}
+/* the capstone and the references */
+.st-fabend__in{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.st-fabend__in .st-h2{max-inline-size:18ch}
+.st-fabend__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:fab;inline-size:100%}
+.st-fabend__list li{counter-increment:fab;padding:16px 16px 18px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow-s);font-size:var(--t-card);line-height:1.5}
+.st-fabend__list li::before{content:counter(fab,decimal-leading-zero);display:block;margin-bottom:6px;font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;letter-spacing:.12em;color:var(--red-text)}
+.st-fabend__review{max-width:80ch;padding:14px 16px;border:2px dashed var(--ink);font-size:var(--t-card);line-height:1.55}
+.st-fabrefs__card{padding:clamp(18px,2.4vw,28px);background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow)}
+.st-fabrefs .st-h3{margin:0 0 8px}
+.st-fabrefs__note{max-width:80ch;margin:0 0 14px;font-size:var(--t-small);color:var(--ink-2)}
+.st-fabrefs__list{list-style:decimal;margin:0;padding-inline-start:30px;display:flex;flex-direction:column;gap:4px;font-size:var(--t-small);line-height:1.5}
+.st-fabrefs__list li{scroll-margin-top:96px;overflow-wrap:anywhere;break-inside:avoid}
+@media (min-width:960px) {
+  .st-fabrefs__list{display:block;columns:2;column-gap:48px}
+  .st-fabrefs__list li + li{margin-top:4px}
+}
+.st-fabrefs__list li::marker{font-family:var(--f-mono);font-size:var(--t-label);color:var(--muted)}
+.st-fabrefs__list a{display:inline-flex;align-items:center;min-block-size:44px;color:var(--ink);text-underline-offset:3px}
+.st-fabrefs__list li:target{background:rgb(163 65 53 / .1)}
+/* Arabic: labels without capitals or tracking */
+:lang(ar) .st-artb__l{font-size:var(--fs-small)}
+:lang(ar) .st-scene__more > summary,:lang(ar) .st-scene__line b,:lang(ar) .st-artb__l,:lang(ar) .st-ch__more > summary,:lang(ar) .st-ch__more b,:lang(ar) .st-tracks__nav,:lang(ar) .st-path dt,:lang(ar) .st-fabend__list li::before,:lang(ar) .st-crop__ps .st-pick__p{letter-spacing:0;text-transform:none}
+/* by width */
+@media (max-width:959.98px) {
+  .st-fabls .st-ls__tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* phones: the text-only tab gives its title the full width (a 48px end gutter broke «الصلاحيات» mid-word at 390); the number row is as tall as the stamp, so the title starts under it */
+@media (max-width:599px) {
+  .st-ls--bare .st-ls__tab{padding-inline-end:6px}
+  .st-ls--bare .st-ls__n{min-block-size:30px}
+}
+@media (max-width:359px) {
+  .st-fabls .st-ls__tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-scene__h{font-size:clamp(1.25rem,8vw,1.75rem)}
+}
+/* «RECOGNIZABLE.» ran 31 px past its card at 280 */
+/* three columns of 70px cut «Confiance» and «Requête» in two */
+@media (max-width:959.98px) {
+  .st-scenes__grid{grid-template-columns:minmax(0,1fr);max-inline-size:600px;margin-inline:auto}
+  .st-fabend__list{grid-template-columns:minmax(0,1fr)}
+}
+/* the three tracks one under the other up to 1023 px (2026-11-23: at 768 three columns left each text 180 px wide
+   beside its figure), at most 640 px wide and centred on a tablet */
+@media (max-width:959.98px) {
+  .st-tracks{grid-template-columns:minmax(0,1fr)}
+  .st-track::after{display:none}
+  .st-track > .st-svc__bar{order:-2}
+  .st-track__who{position:static;order:-1;align-self:flex-end;inline-size:min(34%,150px);margin:12px 16px -2px;border-bottom:2px solid rgb(33 30 27 / .35)}
+  .st-track__body{padding:16px 18px 20px;min-block-size:0}
+}
+@media (min-width:600px) and (max-width:959.98px) {
+  .st-tracks{max-inline-size:640px;margin-inline:auto}
+}
+@media (max-width:599px) {
+  .st-path{grid-template-columns:minmax(0,1fr)}
+  .st-scene > :not(.st-svc__bar){margin-inline:12px}
+}
+@container (max-width:479px) {
+  .st-artb{margin-inline-end:0;gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  /* the narrow cell keeps «réelle» whole */
+  /* the tiles take the plate's width; Yasser stands under them, on the floor, not on a tile */
+  .st-scene__plate--side{padding-block-end:calc(var(--g) + 36cqw)}
+  .st-artb__l{letter-spacing:0}
+  .st-scene__who--y{inline-size:26%}
+  .st-artb__a--16,.st-artb__a--ink{min-block-size:64px}
+  .st-scene__cards{grid-template-columns:minmax(0,1fr)}
+  .st-scene__line{inline-size:auto;margin-inline:10px}
+  .st-ease__g{position:relative;inset-inline-start:auto;inset-block-end:auto;width:auto;height:96px;border-width:2px 0 0;padding:12px 8px 18px 22px}
+  .st-ease__g span{font-size:var(--fs-label)}
+  .st-ease__start{left:32px;bottom:22px}
+  .st-scene__plate:has(.st-ease){padding-block-end:calc(var(--g) + 36cqw)}
+  .st-ease__ticks{max-inline-size:60%;font-size:var(--fs-label);gap:2px 8px}
+}
+.st-ls__fb .st-ls__no + .st-ls__no{margin-top:0}
+/* the course's closing line belongs to the last stop */
+html.js .st-ls--crs:not(.is-last) + .st-jeu__cta{display:none}
+/* W3X:begin (scratchpad enh/w3x.css) */
+/* ---------------- the web3 course in nine modules (manual, 2026-11-21, web3x/SPEC.md) ----------------
+   Two ways in, the sommaire and the carnet, the chapters (one shown at a time with the script: a cut), the module
+   shell (text-only tabs), the lab's place, the misconception card, the bridge and its asks, the way on, the dock.
+   Logical properties only (RTL follows); nothing here moves (no transition, no animation): every change is a cut */
+html.js .st-chap:not(.is-on),html.js .st-nojs{display:none}
+.st-wpath{display:flex;flex-direction:column;gap:10px;margin:8px 0 22px}
+.st-wpath__k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px;padding:0 3px 3px 0}
+.st-wpath__o{display:flex;flex-direction:column;gap:8px;min-width:0}
+.st-crs .st-wpath__o .st-chip{min-height:52px;white-space:normal;text-align:start;font-size:var(--t-card)}
+.st-wpath__o .st-crs__fine{margin:0}
+.st-wpath__say:empty{display:none}
+.st-chaps{display:flex;flex-direction:column;gap:12px;margin:0 0 28px}
+.st-chaps__h{margin:0}
+.st-chaps__buy{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;min-height:56px;padding:12px 16px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--shadow-s);text-decoration:none;font-size:var(--t-small)}
+.st-chaps__buy b{font-family:var(--f-disp);font-weight:900;font-size:clamp(1rem,1.6vw,1.5rem);line-height:1.1;text-transform:uppercase}
+.st-chaps__n{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.06em;color:var(--muted);unicode-bidi:isolate}
+.st-chaps__buy .st-chaps__n{margin-inline-start:auto}
+.st-chaps a[aria-current="true"]{outline:3px solid var(--red);outline-offset:-5px}
+.st-chaps__prog{border:2px solid var(--ink);background:var(--cream);color:var(--ink)}
+.st-chaps__prog > summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-height:52px;padding:6px 16px;cursor:pointer;list-style:none}
+.st-chaps__prog > summary::-webkit-details-marker{display:none}
+.st-chaps__prog > summary::before{content:"+";flex:none;inline-size:24px;block-size:24px;display:grid;place-items:center;border:2px solid var(--ink);font-family:var(--f-mono);font-size:var(--fs-body);line-height:1}
+.st-chaps__prog[open] > summary::before{content:"\2212";background:var(--ink);color:var(--cream)}
+.st-chaps__prog > summary b{font-family:var(--f-disp);font-weight:900;font-size:clamp(1rem,1.6vw,1.5rem);text-transform:uppercase}
+.st-chaps__tot{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.06em;color:var(--muted)}
+.st-chaps__prog > .st-crs__fine{margin:0 16px 12px}
+.st-chaps__body{display:flex;flex-direction:column;gap:14px;padding:0 16px 16px}
+.st-chaps__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.st-chaps__list a{display:grid;grid-template-columns:112px minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:12px;row-gap:2px;align-items:start;block-size:100%;padding:8px;background:var(--white);color:var(--ink);border:2px solid var(--ink);text-decoration:none}
+.st-chaps__pic{grid-column:1;grid-row:1 / 4;display:block;inline-size:112px;block-size:auto;aspect-ratio:160 / 70;object-fit:cover;border:2px solid var(--ink);background:var(--nl-navy)}
+.st-chaps__list a > .st-label,.st-chaps__t,.st-chaps__meta{grid-column:2}
+.st-chaps__list .st-label{color:var(--red-text)}
+.st-chaps__t{font-weight:700;font-size:var(--t-small);line-height:1.3;overflow-wrap:anywhere}
+.st-chaps__meta{display:flex;flex-wrap:wrap;gap:2px 12px;align-self:end}
+.st-chaps__min{font-family:var(--f-mono);font-size:var(--t-label);color:var(--muted)}
+.st-chaps__seal{grid-column:3;grid-row:1 / 3;inline-size:34px;block-size:34px;font-size:var(--fs-body);border-width:2px;border-style:dashed;background:var(--cream);color:var(--muted)}
+.st-chaps__list a.is-done .st-chaps__seal{background:var(--red);border:2px solid var(--red);color:var(--cream)}
+@media (hover:hover) {
+  .st-chaps__buy:hover,.st-chaps__list a:hover{border-color:var(--red)}
+}
+.st-carnet{padding:12px 14px 14px;border:2px dashed var(--ink);background:var(--paper)}
+.st-carnet > p{margin:0 0 6px}
+.st-carnet__print{display:none}
+.st-carnet__grid{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-inline-size:420px}
+.st-carnet__grid li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;background:var(--cream);border:2px dashed var(--line);text-align:center}
+.st-carnet__seal{inline-size:40px;block-size:40px;display:grid;place-items:center;border:2px dashed var(--line);font-family:var(--f-jp);font-weight:900;font-size:var(--fs-lead);color:var(--muted)}
+.st-carnet__cap{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.02em;line-height:1.25;overflow-wrap:anywhere}
+.st-carnet__grid li.is-done{border-style:solid;border-color:var(--ink)}
+.st-carnet__grid li.is-done .st-carnet__seal{background:var(--red);border:2px solid var(--red);color:var(--cream)}
+@media (min-width:960px) {
+  .st-chaps__body{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);align-items:start}
+}
+.st-carnet__all{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:10px}
+.st-carnet__all[hidden]{display:none}
+.st-carnet__all p{margin:0}
+/* a module chapter: its picture, its head on the plate's paper, then the lessons' night shell with text-only tabs */
+.st-chap--mod{display:flex;flex-direction:column;gap:18px;scroll-margin-top:calc(var(--nav-h,74px) + 12px)}
+.st-chap [data-ls-tab],.st-chap [data-ls-panel],.st-chap .st-fiche{scroll-margin-top:calc(var(--nav-h,74px) + 12px)}
+.st-chap__pic{margin:0}
+.st-chap__pic img{display:block;inline-size:100%;block-size:auto;aspect-ratio:1200 / 520;border:2px solid var(--ink);box-shadow:var(--shadow);background:var(--nl-navy)}
+.st-chap__head{display:flex;flex-direction:column;gap:10px}
+.st-chap__head .st-mny__note{margin:0}
+.st-chap__h{margin:0;max-inline-size:30ch;text-wrap:balance}
+.st-chap__h:focus{outline:none}
+.st-chap__h:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.st-chap__head .st-lead{flex:none;max-width:62ch}
+.st-ls--mod .st-ls__tabs{grid-template-columns:repeat(var(--k,4),minmax(0,1fr))}
+.st-ls--mod .st-ls__n{font-weight:600}
+.st-ls--mod .st-ls__panel:not([hidden]){display:flex}
+.st-ls--mod .st-ls__h{font-size:clamp(1.5rem,2.6vw,2.375rem);line-height:1.1;text-wrap:balance}
+.st-chap__done{background:var(--cream)}
+.st-ls--mod .st-wlab,.st-ls--mod .st-myth__cards,.st-ls--mod .st-dzcard{align-self:stretch;max-inline-size:96ch}
+.st-ls--mod .st-myth{align-self:stretch}
+/* le monde: the MERCURY line to « Le cours du soir » keeps one box (a wrapped inline link left its centre outside its lines) and is a 44 px target */
+.st-proj__lant a{display:inline-flex;align-items:center;min-height:44px}
+/* ---- the chapter strip (2026-11-28, owner's pick « doors on top, chapters below »): on Le monde and La
+   fabrique the bar holds the site's doors and this strip, under it and not sticky, holds the page's own
+   chapters; 44px links in the body face at body size, one row that scrolls sideways when it runs out of room.
+   The Menu sheet lists the same chapters for a phone. ---- */
+.st-chapbar{border-bottom:2px solid var(--ink);background:var(--paper)}
+.st-chapbar__in{display:flex;gap:4px 8px;overflow-x:auto;scrollbar-width:thin;padding-block:4px}
+.st-chapbar a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-family:var(--f-body);font-weight:600;font-size:var(--fs-body);color:var(--ink);text-decoration:none;white-space:nowrap}
+.st-chapbar a:hover{color:var(--red-text);text-decoration:underline;text-underline-offset:4px}
+.st-chapbar a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.st-chapbar a[aria-current]{color:var(--red-text);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+@media (max-width:599px) {
+  .st-chapbar{display:none}
+}
+/* the phone band (it was 679, inside the tablet band; 2026-11-29 merge) */
+/* the bar from 1160 (measured 2026-11-28 and again 2026-11-29 with the Menu kept and the action in the bar): the
+   kana waits for 1440 and the doors close up under it (the max-width:1439px rule by the manual's), the bar's gap and
+   the action step down from 1160 (the min-width:1160px rule at the bar's top); no new width (design-check ratchet) */

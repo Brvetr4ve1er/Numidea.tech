@@ -331,7 +331,7 @@ console.log(`design-check (${STRICT ? 'strict' : 'report-only: DESIGN_REPORT=1'}
    when it is var(--fs-*), inherit/0/1em/100% (relative to an on-scale parent), or a clamp() whose min and max are
    rem endpoints of the scale, or a bare rem step of it. Measured 2026-11-26 before the roll-out: lanterne 137, Studio 691, home 253; Studio 423 after PR #28, 92 on 2026-11-27 (aliases snapped), then 0 the same day (headings by eye, art tier --fs-art-* for the watermark glyphs); home 253 -> 6 (only the old hero, which the menu replaces); Le comptoir 0. ---- */
 const SCALE_REM = new Set([0.75, 0.875, 1, 1.25, 1.5, 1.75, 2.375, 2.5, 3.5, 4.25, 7, 8]);
-const SCALE_CEIL = { 'hub/css/lanterne.css': 0, 'hub/style.css': 0, 'assets/styles.css': 0, 'comptoir/comptoir.css': 0, 'carte/carte.css': 0, 'assets/menu/menu.css': 0 }   // menu.css: 0 since 2026-11-27 (the two label sizes snapped to the scale's clamp); added the same day at its measured 9 (the menu thread's sheet: 10-14px labels, 40-130px display and art sizes); home 6 -> 0 once the old hero left;
+const SCALE_CEIL = { 'hub/css/lanterne.css': 0, 'hub/style.css': 0, 'hub/css/studio.css': 0, 'hub/css/monde.css': 0, 'hub/css/manuel.css': 0, 'hub/css/web3-labs.css': 0, 'assets/styles.css': 0, 'comptoir/comptoir.css': 0, 'carte/carte.css': 0, 'assets/menu/menu.css': 0 }   // menu.css: 0 since 2026-11-27 (the two label sizes snapped to the scale's clamp); added the same day at its measured 9 (the menu thread's sheet: 10-14px labels, 40-130px display and art sizes); home 6 -> 0 once the old hero left;
 const SIZE_RE = String.raw`(?:var\(--[\w-]+\)|clamp\([^()]*(?:\([^()]*\)[^()]*)*\)|calc\([^()]*(?:\([^()]*\)[^()]*)*\)|[\d.]+(?:px|rem|em|%|vw))`;
 const onScale = (v) => {
   v = v.trim();
@@ -357,18 +357,20 @@ const themeOnScale = (() => {
   for (const m of readFileSync(join(ROOT, 'assets/themes.css'), 'utf8').matchAll(new RegExp(`(--h1-fs[\\w-]*)\\s*:\\s*(${SIZE_RE})`, 'g'))) (defs[m[1]] = defs[m[1]] || []).push(m[2]);
   return new Set(Object.entries(defs).filter(([, vs]) => vs.every(onScale)).map(([k]) => k));
 })();
-const offScale = (css) => {
+const offScale = (css, aliasCss = css) => {
   css = css.replace(/\/\*[\s\S]*?\*\//g, '');
   /* the visitor's text-size steps (html[data-text], styles.css, 2026-11-28) scale the root, the scale itself: not a size on it */
   css = css.replace(/html\[data-text="\d"\]\{font-size:[^}]*\}/g, '');
-  const ok = aliasesOnScale(css), on = (v) => onScale(v) || ok.has((/^var\((--(?:t-[\w-]+|k-size))\)$/.exec(v.trim()) || [])[1]) || themeOnScale.has((/^var\((--h1-fs[\w-]*)\)$/.exec(v.trim()) || [])[1]);
+  const ok = aliasesOnScale(aliasCss === css ? css : aliasCss.replace(/\/\*[\s\S]*?\*\//g, '')), on = (v) => onScale(v) || ok.has((/^var\((--(?:t-[\w-]+|k-size))\)$/.exec(v.trim()) || [])[1]) || themeOnScale.has((/^var\((--h1-fs[\w-]*)\)$/.exec(v.trim()) || [])[1]);
   const off = [];
   for (const m of css.matchAll(new RegExp(`font-size\\s*:\\s*(${SIZE_RE})`, 'g'))) if (!on(m[1])) off.push(m[1]);
   for (const m of css.matchAll(new RegExp(`(?<![-\\w])font\\s*:\\s*(?:(?:italic|normal|[1-9]00|bold|small-caps)\\s+)*(${SIZE_RE})(?:\\s*/|\\s+['"\\w])`, 'g'))) if (!on(m[1])) off.push(m[1]);
   return off;
 };
 for (const [sheet, ceil] of Object.entries(SCALE_CEIL)) {
-  const off = offScale(readFileSync(join(ROOT, sheet), 'utf8'));
+  /* a piece of the Studio's sheet (scripts/lib/studio-sheets.mjs) reads its size aliases from style.css, which loads first, and its own */
+  const own = readFileSync(join(ROOT, sheet), 'utf8');
+  const off = offScale(own, /^hub\/css\/(?:studio|monde|manuel|web3-labs)\.css$/.test(sheet) ? readFileSync(join(ROOT, 'hub/style.css'), 'utf8') + '\n' + own : own);
   if (off.length > ceil) fails.push(`scale: ${sheet} writes ${off.length} font sizes off the type scale (ceiling ${ceil}): ${[...new Set(off)].slice(0, 8).join(', ')}`);
   else if (off.length) above.push(`scale: ${sheet} ${off.length} off-scale sizes (target 0)`);
   else console.log(`  ✓ scale: ${sheet} on the type scale`);
@@ -383,7 +385,8 @@ for (const [sheet, ceil] of Object.entries(SCALE_CEIL)) {
 const SYS_WIDTHS = new Set([360, 420, 600, 720, 960, 1100, 1500, 359, 419, 599, 719, 959, 1099, 1499]);   // 1500 added 2026-11-30: the wide-screen step (navbar round two's bar pictures and kana)
 const sysWidth = (w) => SYS_WIDTHS.has(w) || (Math.abs((w % 1) - 0.98) < 1e-6 && SYS_WIDTHS.has(Math.floor(w)));
 const SYS_CEIL = {   // [hex, breakpoints], measured 2026-11-28; 2026-11-30: breakpoints re-measured once the gate read x.98 as its width, skipped heights and took 420, and the Studio's phone tweaks snapped (93 -> 7) when the tokens landed; 2026-11-29: the Studio sheet's colours all moved onto the palette (0), mask and print hex stopped counting, and the rest re-measured on the merged trunk (the Lanterne gained one in the trunk's own work); 2026-11-29 (PR #59 merged on #60): Le comptoir 2 -> 3, the WhatsApp seal's brand green #25D366 (no palette token; its three #fff now --nl-white)
-  'hub/style.css': [0, 7], 'assets/styles.css': [3, 12],   /* 2026-11-30: 1500 joined the system (the wide-screen step), so 1500 and 1499 stop counting: 15 -> 12 (374, navbar round two's phone tab labels, still counts) */
+  'hub/style.css': [0, 5], 'hub/css/studio.css': [0, 0], 'hub/css/monde.css': [0, 2], 'hub/css/manuel.css': [0, 1], 'hub/css/web3-labs.css': [0, 0],   /* 2026-11-30: the Studio's sheet cut in five (scripts/lib/studio-sheets.mjs): its 7 shared out, 8 now because one 1200 query holds rules of both the shell and Le monde's piece, so it is written in each */
+  'assets/styles.css': [3, 12],   /* 2026-11-30: 1500 joined the system (the wide-screen step), so 1500 and 1499 stop counting: 15 -> 12 (374, navbar round two's phone tab labels, still counts) */
   'comptoir/comptoir.css': [3, 0],
   'assets/menu/menu.css': [2, 0], 'hub/css/lanterne.css': [45, 2], 'hub/css/carte.css': [6, 4], 'hub/css/episode.css': [12, 0],
 };
@@ -406,7 +409,8 @@ for (const [sheet, [hexCeil, bpCeil]] of Object.entries(SYS_CEIL)) {
    hand in a hard drop's two offsets (inset rings and soft blurs don't count) and in border radii (50%
    circles and 0 don't count). A count can only go down, like the colours above. ---- */
 const SHAPE_CEIL = {   // [drop px, radius px], measured 2026-11-30 when the drops and corners moved onto tokens
-  'hub/style.css': [2, 17], 'assets/styles.css': [1, 9], 'comptoir/comptoir.css': [0, 1],
+  'hub/style.css': [2, 2], 'hub/css/studio.css': [0, 12], 'hub/css/monde.css': [0, 0], 'hub/css/manuel.css': [0, 3], 'hub/css/web3-labs.css': [0, 0],   /* 2026-11-30: the Studio's [2, 17] shared out by the split */
+  'assets/styles.css': [1, 9], 'comptoir/comptoir.css': [0, 1],
   'assets/menu/menu.css': [10, 2], 'hub/css/lanterne.css': [39, 6], 'hub/css/carte.css': [14, 7], 'hub/css/episode.css': [0, 16],
 };
 for (const [sheet, [dropCeil, radCeil]] of Object.entries(SHAPE_CEIL)) {

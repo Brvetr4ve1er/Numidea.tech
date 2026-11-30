@@ -1,0 +1,633 @@
+/* the Librairie (hub/lanterne/*): the atlases, the lessons, the console, the radio, the night round, the client courses.
+   Cut from hub/style.css (2026-11-30); loads after it, on the pages scripts/lib/studio-sheets.mjs names. */
+/* no note, no hole: the band it kept read as an empty field above Kūro (2026-11-19) */
+/* ---------------- the radio (hub/app.js 15) ----------------
+   A shelf under the two doors: the set (a paper body, a speaker grille, a
+   night dial, Kuro asleep on top), then its keys and its four tracks. The
+   same family as the console: keys that travel 3px, red for the one that
+   starts it. Nothing on it moves unless it plays, and then only the clock
+   and the bar. The chip is the same radio, small, at the foot of the screen
+   once the shelf is out of sight. */
+.st-radio{background:var(--floor);border-block:2px solid var(--ink);padding:clamp(22px,3vw,34px) 0}
+.st-radio__in{display:flex;flex-wrap:wrap;align-items:center;gap:22px clamp(24px,4vw,56px)}
+.st-radio__set{position:relative;flex:0 1 430px;min-width:0;display:flex;align-items:stretch;gap:14px;margin-top:34px;padding:14px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:var(--drop-6) var(--drop-6) 0 var(--red)}
+.st-radio__kuro{position:absolute;inset-inline-end:26px;bottom:calc(100% - 9px);width:74px;height:auto;pointer-events:none}
+.st-radio__grille{flex:none;width:76px;border:2px solid var(--ink);border-radius:var(--rad-3);background:radial-gradient(circle at 50% 50%,var(--ink) 0 1.6px,transparent 2px) 0 0 / 9px 9px,var(--stone)}
+.st-radio__dial{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;padding:12px 14px;background:var(--nl-navy);color:var(--cream);border:2px solid var(--ink);border-radius:var(--rad-3);font-family:var(--f-mono)}
+.st-radio__dial p{margin:0}
+.st-radio__state{display:flex;align-items:center;gap:8px;font-size:var(--t-label);letter-spacing:.16em;color:var(--on-dark-2)}
+.st-radio__led{flex:none;width:9px;height:9px;border-radius:50%;background:var(--stone)}
+.st-radio.is-on .st-radio__led{background:var(--red);box-shadow:0 0 0 3px rgba(163,65,53,.35)}
+.st-radio__now{font-family:var(--f-disp);font-weight:900;font-size:var(--fs-lead);line-height:1.15;letter-spacing:0;overflow-wrap:anywhere}
+.st-radio__time{font-size:var(--t-label);letter-spacing:.08em;color:var(--on-dark-2);font-variant-numeric:tabular-nums}
+.st-radio__bar{display:block;height:5px;margin-top:2px;background:rgba(243,236,225,.2)}
+/* the place in the track: a scale, not a width (no layout while it plays); its transition is the cadence of the audio's timeupdate (about four a second), linear so the steps join into one glide */
+.st-radio__bar i{display:block;height:100%;width:100%;background:var(--cream);transform:scaleX(var(--p,0));transform-origin:left center;transition:transform 250ms linear}
+[dir="rtl"] .st-radio__bar i{transform-origin:right center}
+.st-radio__ctl{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.st-radio__ctl p{margin:0}
+.st-radio__h{margin:0;font-family:var(--f-disp);font-weight:900;font-size:clamp(1.5rem,2.6vw,2.375rem);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+.st-radio__note{font-size:var(--t-small);line-height:1.45;color:var(--ink-2);max-width:56ch}
+.st-radio__keys{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:0 3px 3px 0}
+.st-radio__k,.st-radio__t,.st-rchip__b{transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter)}
+.st-radio__k{width:48px;height:48px;padding:0;display:grid;place-items:center;border:2px solid var(--ink);background:var(--cream);color:var(--ink);box-shadow:var(--drop-3) var(--drop-3) 0 var(--ink);cursor:pointer}
+.st-radio__k--play{width:58px;height:58px;border-radius:50%;background:var(--red);color:var(--cream)}
+.st-radio__k[aria-pressed="true"]{box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
+.st-radio__k:disabled,.st-radio__t:disabled{cursor:default;opacity:.55;box-shadow:none}
+.st-ico{display:block;width:20px;height:20px;fill:currentColor}
+.st-ico [hidden]{display:none}
+.st-radio__vol{display:flex;align-items:center;gap:10px;margin-inline-start:6px !important}
+.st-radio__vol input{width:120px;height:44px;margin:0;accent-color:var(--red);cursor:pointer}
+.st-radio__list{display:flex;flex-wrap:wrap;gap:8px 10px;padding:0 3px 3px 0}
+.st-radio__t{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);box-shadow:var(--drop-3) var(--drop-3) 0 var(--ink);font-family:var(--f-body);font-weight:600;font-size:var(--t-small);line-height:1.2;text-align:start;cursor:pointer}
+.st-radio__tn{font-family:var(--f-mono);font-size:var(--t-label);color:var(--red-text)}
+.st-radio__t[aria-pressed="true"]{background:var(--ink);color:var(--cream);box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
+.st-radio__t[aria-pressed="true"] .st-radio__tn{color:var(--on-dark-2)}
+@media (hover:hover) {
+  .st-radio__k:hover:not(:disabled):not([aria-pressed="true"]),.st-radio__t:hover:not(:disabled):not([aria-pressed="true"]){transform:translate(1px,1px);box-shadow:var(--drop-2) var(--drop-2) 0 var(--ink)}
+}
+.st-rchip{position:fixed;inset-inline-start:max(14px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:44;display:flex;align-items:center;gap:2px;max-width:min(340px,calc(100vw - 28px));padding:4px;background:var(--ink);color:var(--cream);border:2px solid var(--ink);box-shadow:var(--drop-4) var(--drop-4) 0 var(--red)}
+.st-rchip[hidden]{display:none}
+.st-rchip :focus-visible{outline-color:var(--cream)}
+.st-rchip__b{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--cream);cursor:pointer}
+.st-rchip__b:first-child{background:var(--red)}
+.st-rchip__t{min-width:0;padding:0 10px;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.06em;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (hover:hover) {
+  .st-rchip__b:hover{background:var(--red)}
+}
+:lang(ar) .st-radio__h{letter-spacing:0;line-height:1.2}
+.st-mny__scene{margin:0 0 40px;border:2px solid var(--ink);box-shadow:var(--shadow-l);background:var(--nl-navy)}
+.st-mny__scene img{display:block;width:100%;height:auto}
+.st-mny__svc{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.st-mny__card{display:flex;flex-direction:column;min-width:0;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow)}
+.st-mny__bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:10px 16px;border-bottom:2px solid var(--ink);background:var(--ink);color:var(--cream);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.14em}
+.st-mny__kanji{font-family:var(--f-jp);font-weight:900;font-size:var(--fs-lead);letter-spacing:0;color:var(--on-dark-2)}
+.st-mny__body{flex:1;display:flex;flex-direction:column;gap:10px;padding:18px 16px 18px}
+.st-mny__body p{margin:0}
+.st-mny__name{margin:0;font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h4);line-height:1.05;letter-spacing:-.01em;overflow-wrap:break-word}
+.st-mny__price{font-family:var(--f-mono);font-size:var(--t-mono);line-height:1.5;color:var(--ink-2)}
+.st-mny__price b{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.75rem;line-height:1.1;letter-spacing:-.01em;color:var(--red-text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-mny__meta{color:var(--muted)}
+.st-mny__line{font-size:var(--t-small);line-height:1.5;color:var(--ink-2)}
+.st-mny__act{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto !important;padding-top:8px}
+.st-mny__bag{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--red-text,currentColor);font-weight:600;font-size:var(--t-label);text-decoration:underline;text-underline-offset:3px}
+.st-mny__bag::before{content:"";width:12px;height:13px;flex:none;border:2px solid currentColor;border-radius:var(--rad-1) var(--rad-1) 4px 4px;box-shadow:inset 0 3px 0 -1px currentColor}
+/* the bundle */
+.st-mny__kit{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:0 0 18px;padding:18px 22px;background:var(--red);color:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow)}
+.st-mny__kit p{margin:0}
+.st-mny__kit :focus-visible{outline-color:var(--cream)}
+.st-mny__kit .st-mny__bag{color:var(--cream)}
+.st-mny__kitk{font-family:var(--f-disp);font-weight:900;font-size:clamp(1.5rem,2.6vw,2.375rem);line-height:1;letter-spacing:-.01em}
+.st-mny__kitl{flex:1 1 320px;font-size:var(--t-body);line-height:1.4}
+.st-mny__kitl b{font-family:"Archivo",sans-serif;font-weight:900;font-size:var(--fs-h4);white-space:nowrap}
+.st-mny__was{white-space:nowrap;opacity:.92}
+/* the open lesson's own drawing beside it (2026-11-18), from 1000: a framed figure in a second column, its number
+   under it; the question and its answers keep the full width. Under 1000 the tabs carry the pictures; from 1000 the
+   tabs are words and numbers only, so one drawing is never shown twice on one screen (2026-11-19). */
+.st-ls__fig{display:none}
+@media (min-width:960px) {
+  .st-ls__fig{display:flex;flex-direction:column;gap:8px;grid-column:2;grid-row:1 / span 3;align-self:start;margin:0}
+  .st-ls__fig img{display:block;width:100%;height:auto;aspect-ratio:1;border:2px solid var(--ink);box-shadow:var(--shadow);background:var(--nl-navy)}
+  .st-ls--jeu .st-ls__fig img{image-rendering:pixelated}
+  /* the open lesson's number and title, one line ("L1 · Se faire payer de l'étranger"), cut with an ellipsis */
+  .st-ls__fig figcaption{display:block;color:var(--ink-2)!important;letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  :lang(ar) .st-ls__fig figcaption{letter-spacing:0}
+}
+.st-ls__list{display:flex;flex-direction:column;gap:8px}
+.st-ls__list ul{margin:0;padding-inline-start:1.2em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px;font-size:var(--t-small);line-height:1.45}
+.st-calc__f{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.st-calc__l{margin:8px 0 0;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.06em;line-height:1.4;color:var(--muted)}
+.st-calc__l output{font-weight:700;color:var(--ink)}
+.st-calc__i{width:100%;min-height:46px;padding:8px 12px;border:2px solid var(--ink);background:var(--white);color:var(--ink);font-family:var(--f-mono);font-size:var(--fs-body);font-variant-numeric:tabular-nums}
+.st-calc__out{display:flex;flex-direction:column;gap:12px;padding:18px;background:var(--paper);border:2px solid var(--ink);box-shadow:var(--shadow-s);font-size:var(--t-small);line-height:1.4}
+html:not(.js) .st-calc__out{display:none}
+.st-calc__out p[hidden]{display:none}
+.st-calc__big{display:block;font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(2.375rem,4.4vw,3.5rem);line-height:1;color:var(--red-text);font-variant-numeric:tabular-nums}
+.st-calc__mid{display:block;font-family:"Archivo",sans-serif;font-weight:900;font-size:var(--fs-h4);line-height:1;font-variant-numeric:tabular-nums}
+.st-calc__fine{font-weight:600}
+.st-calc__unit{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.04em;color:var(--muted)}
+/* ---- money and the lessons, by width (after every other width rule, so these win) ---- */
+@media (max-width:959.98px) {
+  .st-mny__svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:599px) {
+  .st-mny__scene{margin-bottom:24px;box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink)}
+  .st-mny__svc{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:20px}
+  .st-mny__card{box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink)}
+  .st-mny__kit{padding:14px;box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink)}
+  .st-ls__list ul{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:359px) {
+  .st-mny__price b{font-size:var(--fs-h4)}
+}
+/* ---- the radio, by width: on a phone the chip sits above the dock ---- */
+@media (max-width:599.98px) {
+  .st-rchip{bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+@media (max-width:599px) {
+  .st-radio{padding:18px 0 20px}
+  .st-radio__set{flex-basis:100%;margin-top:30px;padding:10px;gap:10px;box-shadow:var(--drop-6) var(--drop-6) 0 var(--red)}
+  .st-radio__grille{width:52px}
+  .st-radio__kuro{width:62px;inset-inline-end:18px}
+  .st-radio__vol{flex:1 1 100%;margin-inline-start:0 !important}
+  .st-radio__vol input{flex:1;width:auto}
+  .st-radio__t{flex:1 1 calc(50% - 10px);min-width:0}
+}
+/* ---------------- the manual page (hub/manuel.html, 2026-11-16) ----------------
+   The learner's page beside the Studio: same nav, cards, lessons and radio
+   (their rules are above); here only what the page itself needs. */
+.st-man{border-top:0}
+.st-man .st-mny__scene{margin-bottom:0}
+/* the scene is a band here, not a full plate: the radio and the lessons start on the first screens */
+@media (min-width:600px) {
+  .st-man .st-mny__scene img{aspect-ratio:1224 / 600;object-fit:cover;object-position:50% 30%}
+}
+/* (heads clear the top edge, 2026-11-18) */
+.st-manual .st-nav__links .st-nav__world,.st-monde .st-nav__links .st-nav__world,.st-fab .st-nav__links .st-nav__world{display:inline-flex}
+/* ---------------- the night round: Kūro lives on the manual (hub/life.js, 2026-11-16) ----------------
+   The strip is a night card with room above it: its top edge is where a
+   game starts. Kūro is one sprite on a layer that takes no click; his
+   sheet (8 x 6 cells, a cream sticker edge baked in so he reads on paper,
+   on the navy and on ink) is fetched when the layer is first shown.
+   Nothing here is an animation of its own: the script steps the cells and
+   moves him while the visitor's event lasts. The one keyframe is a seal's
+   pop when it is taken. */
+.st-game{padding-block:clamp(88px,9vw,116px) clamp(10px,2vw,24px);border-top:2px solid var(--ink)}
+html:not(.js) .st-game{display:none}
+.st-game__in{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 44px;padding:clamp(18px,2.4vw,30px);background:var(--nl-navy);color:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow)}
+.st-game__copy{flex:1 1 340px;display:flex;flex-direction:column;gap:10px;min-width:0;max-width:44em}
+.st-game__copy p,.st-game__act p{margin:0}
+.st-game .st-label{color:var(--on-dark-2)}
+.st-game__h{margin:0;font-family:var(--f-disp);font-weight:900;font-size:clamp(1.5rem,3vw,2.5rem);line-height:1;text-transform:uppercase;letter-spacing:-.015em}
+:lang(ar) .st-game__h{text-transform:none;letter-spacing:0;line-height:1.25}
+.st-game__d{font-size:var(--t-card);line-height:1.55;color:var(--on-dark)}
+.st-game__act{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.st-game__count{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:var(--t-mono);letter-spacing:.06em;color:var(--on-dark)}
+.st-game__count b{font-family:var(--f-disp);font-weight:900;font-size:1.75rem;line-height:1;color:var(--cream)}
+.st-game .st-btn--primary{background:var(--red);box-shadow:var(--drop-6) var(--drop-6) 0 var(--cream)}
+.st-game .st-btn--primary[aria-pressed="true"]{background:var(--cream);color:var(--ink);box-shadow:var(--drop-6) var(--drop-6) 0 var(--red)}
+.st-game .st-btn:disabled{opacity:.6;cursor:default}
+.st-game .st-btn--ghost{border-color:var(--cream);color:var(--cream)}
+.st-game .st-btn[hidden]{display:none}
+.st-game__keys{letter-spacing:.04em;text-transform:none}
+.st-game__rm{display:none;max-width:30em;font-size:var(--t-small);line-height:1.5;color:var(--on-dark)}
+.st-game :focus-visible{outline-color:var(--cream)}
+@media (hover:none) {
+  .st-game__keys{display:none}
+}
+@media (prefers-reduced-motion:reduce) {
+  .st-game__act > :not(.st-game__rm){display:none}
+  .st-game__rm{display:block}
+}
+.st-life{position:absolute;top:0;left:0;width:0;height:0;z-index:40;pointer-events:none}
+.st-life[hidden]{display:none}
+.has-life .st-radio__kuro{visibility:hidden}
+/* his wake (hub/life.js sets has-life and is-ready together once his sheet
+   has decoded): the sleeping picture fades out as the sprite fades in, a
+   crossfade of 250 ms instead of a swap */
+@media (prefers-reduced-motion:no-preference) {
+  .st-radio__kuro{transition:opacity var(--m-hover) var(--m-ease-enter),visibility 0s}
+  /* (what leaves goes a step quicker, on the exit curve: the sleeping picture in 167 as the sprite comes in over 250) */
+  .has-life .st-radio__kuro{opacity:0;visibility:hidden;transition:opacity var(--m-quick) var(--m-ease-exit),visibility 0s linear var(--m-quick)}
+  .st-kuro.is-ready i{opacity:1;transition:opacity var(--m-hover) var(--m-ease-enter)}
+}
+/* air for him to sit in, laid out before the first paint (the js class is the head script's) so nothing shifts when he wakes:
+   where a lesson's text runs the full width, above the line over its question; on a wide screen, above the four cards */
+@media (prefers-reduced-motion:no-preference) and (max-width:959.98px) {
+  html.js .st-manual .st-ls__q{margin-top:72px}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:960px) {
+  html.js .st-manual .st-calc{margin-bottom:64px}
+}
+/* a calculator fills the width: without this he sat on the corner of its result */
+@media (min-width:960px) {
+  .st-manual #services .st-head{margin-bottom:86px}
+}
+.st-say{position:absolute;top:0;left:0;padding:6px 10px 7px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--drop-3) var(--drop-3) 0 var(--ink);font-family:var(--f-mono);font-weight:600;font-size:var(--fs-small);line-height:1.3;white-space:nowrap;opacity:0}
+.st-say--y{white-space:normal;width:max-content;max-width:230px}
+.st-say.is-on{opacity:1}
+.st-sealt{position:absolute;top:0;left:0;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:var(--cream);border:2px solid var(--cream);box-shadow:0 0 0 2px var(--ink);font-family:var(--f-jp);font-weight:900;font-size:var(--fs-body);font-style:normal;line-height:1}
+.st-sealt[hidden]{display:none}
+.st-sealt.is-got{animation:st-seal-got var(--m-reveal) var(--m-ease-enter) forwards}
+@keyframes st-seal-got{33.333%{scale:1.5;opacity:1}100%{scale:.2;opacity:0}}
+/* while he is played the page does not smooth its own scroll (the script keeps him in the middle band), and the radio's control stands above the pad */
+html.is-playing{scroll-behavior:auto}
+/* (moved, not re-laid: 64px is the pad's height above the chip's resting 14px, the place bottom:78px gave it) */
+.is-playing .st-rchip{translate:0 -64px}
+.st-pad{position:fixed;inset-inline:0;bottom:0;z-index:46;display:flex;align-items:center;justify-content:center;gap:10px 18px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(15,30,48,.97);color:var(--cream);border-top:2px solid var(--ink)}
+.st-pad[hidden]{display:none}
+.st-pad:focus{outline:none}
+.st-pad__count{margin:0;display:flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:var(--t-mono);white-space:nowrap}
+.st-pad__count b{font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h4);line-height:1}
+.st-pad__keys{display:flex;gap:6px;direction:ltr}
+.st-pad__k,.st-pad__x{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:2px solid var(--cream);background:var(--teal);color:var(--cream);font-family:var(--f-mono);font-weight:700;font-size:var(--fs-body);line-height:1;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.st-pad__k--a{border-radius:50%;background:var(--red);margin-inline-start:8px}
+.st-pad__x{background:var(--ink)}
+.st-pad__k:active{transform:translateY(2px)}
+.st-pad :focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+.st-prize{width:min(900px,calc(100vw - 28px));max-height:calc(100vh - 28px);padding:0;border:2px solid var(--ink);background:var(--nl-navy);color:var(--cream);box-shadow:var(--drop-8) var(--drop-8) 0 var(--red);overflow:auto}
+.st-prize::backdrop{background:rgba(15,30,48,.84)}
+.st-prize__fig{margin:0}
+.st-prize__fig img{display:block;width:100%;height:auto}
+.st-prize figcaption{display:flex;flex-direction:column;gap:8px;padding:18px 20px 22px}
+.st-prize figcaption p{margin:0}
+.st-prize .st-label{color:var(--on-dark-2)}
+.st-prize__h{margin:0;font-family:var(--f-disp);font-weight:900;font-size:clamp(1.5rem,3vw,2.375rem);line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+:lang(ar) .st-prize__h{text-transform:none;letter-spacing:0;line-height:1.25}
+.st-prize__d{font-size:var(--t-card);line-height:1.55;color:var(--on-dark)}
+/* the bubbles, the seals, the pad and the prize arrive and leave instead of
+   appearing (hub/life.js only sets classes and the hidden attribute, and
+   writes transform for a bubble's place: the motion here uses translate
+   and scale, which add to it). Exits a step quicker than entrances. */
+@media (prefers-reduced-motion:no-preference) {
+  .st-say{opacity:0;translate:0 6px;scale:.96;transition:opacity var(--m-quick) var(--m-ease-exit),translate var(--m-quick) var(--m-ease-exit),scale var(--m-quick) var(--m-ease-exit)}
+  .st-say.is-on{opacity:1;translate:0 0;scale:1;transition-duration:var(--m-hover);transition-timing-function:var(--m-ease-enter)}
+  .st-sealt{transition:opacity var(--m-hover) var(--m-ease-enter),scale var(--m-hover) var(--m-ease-enter),display var(--m-hover) allow-discrete;transition-delay:calc(var(--m-beat) / 16 * var(--i,0))}
+  .st-sealt[hidden]{display:none;opacity:0;scale:.6;transition-delay:0s;transition-duration:var(--m-quick);transition-timing-function:var(--m-ease-exit)}
+  .st-pad{transform:none;transition:transform var(--m-enter) var(--m-ease-enter),display var(--m-enter) allow-discrete}
+  .st-pad[hidden]{display:none;transform:translateY(100%);transition-duration:var(--m-hover);transition-timing-function:var(--m-ease-exit)}
+  .st-pad__k{transition:transform var(--m-press) var(--m-ease-enter)}
+  .st-rchip{transition:translate var(--m-hover) var(--m-ease-exit)}
+  .is-playing .st-rchip{transition:translate var(--m-enter) var(--m-ease-enter)}
+  /* the prize opens and closes like every other dialog: 333 in on the enter curve, 250 out on the exit curve */
+  .st-prize{opacity:0;translate:0 24px;transition:opacity var(--m-enter) var(--m-ease-enter),translate var(--m-enter) var(--m-ease-enter),overlay var(--m-enter) allow-discrete,display var(--m-enter) allow-discrete}
+  .st-prize[open]{opacity:1;translate:0 0}
+  .st-prize:not([open]),.st-prize:not([open])::backdrop{transition-duration:var(--m-hover);transition-timing-function:var(--m-ease-exit)}
+  .st-prize::backdrop{opacity:0;transition:opacity var(--m-enter) var(--m-ease-enter),overlay var(--m-enter) allow-discrete,display var(--m-enter) allow-discrete}
+  .st-prize[open]::backdrop{opacity:1}
+  .st-game .st-btn{transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter),opacity var(--m-hover) var(--m-ease-enter)}
+}
+.st-prize__x{position:absolute;top:10px;inset-inline-end:10px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid var(--cream);background:var(--ink);color:var(--cream);font-size:var(--fs-lead);line-height:1;cursor:pointer}
+.st-prize :focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+@media (max-width:599.98px) {
+  .st-game{padding-top:84px}
+  .st-game__act{flex:1 1 100%}
+  .st-game__act .st-btn{align-self:stretch}
+}
+@media (max-width:419px) {
+  .st-pad{gap:6px 8px;padding-inline:6px}
+  .st-pad__count{display:none}
+  .st-pad__k,.st-pad__x{width:44px;height:44px}
+  .st-pad__keys{gap:4px}
+  .st-pad__k--a{margin-inline-start:4px}
+}
+@media (max-width:299px) {
+  .st-pad__k,.st-pad__x{width:40px;height:40px}
+}
+/* held off-list: at 300px and up the keys keep their 44px tap size */
+/* ---------------- "Le jeu juste": the gamification course (manual, 2026-11-16) ----------------
+   The lessons' shell in a console's dress: a HUD line in the arcade face
+   (Press Start 2P, the file WorkspaceHQ hosts, fetched as the plate nears),
+   a brass bar that fills with the stickers, a sticker book, eight pixel
+   tabs. Same night navy, cream, red, teal and brass as the rest: the dress
+   is the page's own palette, not a second brand. Nothing moves by itself;
+   a sticker pops once when it is earned. */
+.st-jeu__key{margin-bottom:40px}
+.st-jeu__key img{aspect-ratio:16 / 9;object-fit:cover;object-position:50% 38%}
+@media (min-width:960px) {
+  .st-jeu__key img{aspect-ratio:2 / 1;object-position:50% 15%}
+}
+.st-jeu__bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-width:560px}
+.st-jeu__bars li{display:grid;grid-template-columns:minmax(84px,150px) minmax(0,1fr) auto;align-items:center;gap:10px;font-size:var(--t-small);font-weight:600}
+.st-jeu__bars i{display:block;height:14px;background:linear-gradient(var(--teal),var(--teal)) 0 0 / calc(var(--v) * 1%) 100% no-repeat,rgba(33,30,27,.12);border:2px solid var(--ink)}
+.st-jeu__bars b{font-family:var(--f-mono);font-size:var(--t-label);color:var(--ink-2)}
+[dir="rtl"] .st-jeu__bars i{background-position:100% 0,0 0}
+.st-jeu__try{display:block;margin-top:6px;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.04em}
+.st-jeu__try a{display:inline-flex;align-items:center;min-height:44px;color:var(--red-text);font-weight:600;text-underline-offset:3px}
+.st-jeu__src{margin-top:18px;border:2px solid var(--ink);background:var(--cream)}
+.st-jeu__src summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;font-family:var(--f-mono);font-size:var(--t-mono);font-weight:600;letter-spacing:.06em;cursor:pointer}
+.st-jeu__src > p{margin:0;padding:4px 16px 0;max-width:80ch;font-size:var(--t-small);line-height:1.5;color:var(--ink-2)}
+.st-jeu__src ol{list-style:decimal;margin:10px 0 16px;padding-inline:44px 16px;display:flex;flex-direction:column;gap:6px;font-size:var(--t-small);line-height:1.5}
+.st-jeu__src li{scroll-margin-top:96px;overflow-wrap:anywhere}
+.st-jeu__src li::marker{font-family:var(--f-mono);font-size:var(--t-label);color:var(--muted)}
+.st-jeu__src li:target{background:rgba(210,178,106,.35)}
+.st-jeu__src cite{font-style:normal}
+.st-jeu__src a{display:inline-flex;align-items:center;min-height:44px;color:var(--red-text);font-weight:600;text-underline-offset:3px}
+@media (max-width:599.98px) {
+  .st-jeu__bars li{grid-template-columns:minmax(64px,96px) minmax(0,1fr) auto;gap:6px}
+  .st-jeu__src ol{padding-inline-start:32px}
+}
+.st-calc__grp{display:flex;flex-direction:column;gap:12px}
+.st-calc__grp[hidden]{display:none}
+.st-calc__win output{font-family:"Archivo",sans-serif;font-weight:900;font-size:var(--fs-h4);line-height:1;font-variant-numeric:tabular-nums}
+@media (max-width:599.98px) {
+  .st-nmd__scene{margin-bottom:24px}
+  .st-nmd__hud{font-size:var(--t-label);letter-spacing:.08em}
+  .st-nmd__book{grid-template-columns:repeat(4,minmax(0,1fr));padding:14px 6px 10px}
+  .st-nmd__ring{width:48px;height:48px;font-size:var(--fs-lead)}
+  .st-nmd__book li + li::before{top:23px;inset-inline-end:calc(50% + 29px);width:calc(100% - 58px)}
+  .st-nmd__book li:nth-child(5)::before{content:none}
+  .st-ls--nmd .st-ls__tabs{gap:6px}
+  .st-ls--nmd .st-ls__tab{padding:4px 4px 8px}
+  .st-ls--nmd .st-ls__t{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  /* read, not drawn: the open lesson's page carries its title in full */
+}
+@media (max-width:359px) {
+  .st-ls--crs[data-ls="brandc"] .st-ls__tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* five a row spilt «ÉTAPE», «STEP» and «الخطوة» out of the tiles */
+  .st-ls--crs .st-ls__n{letter-spacing:.04em}
+}
+.st-ls__more{margin:0;font-size:var(--t-small);line-height:1.5;max-width:74ch}
+.st-ls--crs .st-ls__t{font-size:var(--fs-small)}
+.st-crs__to{margin:0;align-self:flex-end;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.06em}
+.st-crs__to a{display:inline-flex;align-items:center;min-height:44px;color:var(--red-text);font-weight:600;text-underline-offset:3px}
+@media (min-width:960px) {
+  .st-ls--crs .st-ls__panel:not([hidden]){grid-template-rows:none}
+  .st-ls--crs .st-ls__fig{grid-row:1 / span 6}
+  .st-ls--crs .st-crs__to{justify-self:end}
+}
+/* the controls */
+.st-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 3px 3px 0}
+.st-chips--list{flex-direction:column;align-items:flex-start}
+.st-label--sub{color:var(--ink-2)!important}
+.st-calc__i--t{font-family:var(--f-body);font-size:var(--fs-body)}
+.st-calc__i--t::placeholder{color:var(--muted);opacity:1}
+.st-crs__fine{max-width:74ch;font-size:var(--t-small);line-height:1.5;color:var(--muted)}
+.st-crs__aside{max-width:74ch;font-size:var(--t-small);line-height:1.5;color:var(--ink-2)}
+.st-crs__aside .st-label{margin-inline-end:6px}
+.st-crs__sub{display:flex;flex-direction:column;gap:10px;padding-inline-start:14px;border-inline-start:3px solid var(--line)}
+.st-crs__togs{display:flex;flex-wrap:wrap;gap:8px;padding:0 3px 3px 0}
+.st-crs__count:empty{display:none}
+.st-crs__ours{display:flex;flex-direction:column;gap:8px;padding:12px 14px;background:var(--white);border:2px solid var(--ink);font-size:var(--t-small);line-height:1.5}
+.st-crs__ours b{font-weight:700}
+.st-crs__scope{margin:0;padding:12px 14px;border:2px dashed var(--red);font-weight:600;font-size:var(--t-small);line-height:1.5;max-width:74ch}
+.st-crs__sup{display:flex;flex-direction:column;gap:10px}
+/* sorting rows: the line, then its bins; a press says how the workshop sorts it (teal, never red for "not ours") */
+.st-bins{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.st-bins__row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 14px;background:var(--paper);border:2px dashed var(--line)}
+.st-bins--4 .st-bins__row{grid-template-columns:minmax(0,1fr)}
+.st-bins__k{font-weight:600;font-size:var(--t-small);line-height:1.4}
+.st-bins__bs{display:grid;grid-template-columns:repeat(var(--b,2),minmax(0,auto));justify-content:start;gap:8px;padding:0 3px 3px 0}
+.st-bins__why{grid-column:1 / -1;font-size:var(--t-small);line-height:1.45;color:var(--teal-text)}
+html.js .st-bins__why:empty{display:none}
+.st-bins__row.is-on{border-style:solid;border-color:var(--ink)}
+.st-bins__row.is-match .st-bins__why::before{content:"印";display:inline-grid;place-items:center;width:22px;height:22px;margin-inline-end:8px;background:var(--red);color:var(--cream);font-family:var(--f-jp);font-weight:900;font-size:var(--fs-label);line-height:1;vertical-align:-5px}
+/* a wrong row says so in its colour and its own mark, not only in its words: the reason in the text red behind a hollow ✕, where a right row has teal behind the red seal (2026-11-24) */
+.st-bins__row.is-off .st-bins__why{color:var(--red-text)}
+.st-bins__row.is-off .st-bins__why::before{content:"✕";display:inline-grid;place-items:center;width:22px;height:22px;margin-inline-end:8px;border:2px solid var(--red-text);box-sizing:border-box;color:var(--red-text);font-weight:900;font-size:var(--fs-label);line-height:1;vertical-align:-5px}
+/* every chip of a sort keeps room for the tick a press adds, so a pressed label never wraps to a new line and the row never grows (2026-11-24) */
+.st-crs .st-bins .st-chip::before{content:"✓\00a0";visibility:hidden}
+.st-crs .st-bins .st-chip[aria-pressed="true"]::before{visibility:visible}
+.st-bins__ours{grid-column:1 / -1;margin:0;padding-inline-start:10px;border-inline-start:4px solid var(--red);font-size:var(--t-small);line-height:1.45}
+html.js .st-bins__row:not(.is-on) .st-bins__ours{display:none}
+.st-bins__score{font-family:var(--f-mono);font-weight:700;font-size:var(--t-mono);letter-spacing:.04em}
+.st-bins__score:empty{display:none}
+/* the person, the grid, the meter */
+.st-crs__card{display:flex;flex-direction:column;gap:8px;padding:14px 16px;background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow-s)}
+.st-crs__card dl,.st-grid4{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.st-crs__card dl > div,.st-grid4 > div{min-width:0;padding:8px 12px;border-inline-start:2px dashed var(--line)}
+.st-crs__card dl > div:first-child,.st-grid4 > div:first-child{border-inline-start:0;padding-inline-start:0}
+.st-crs__card dt,.st-grid4 dt,.st-mtest__family b{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;color:var(--red-text)}
+:lang(ar) .st-crs__card dt,:lang(ar) .st-grid4 dt,:lang(ar) .st-mtest__family b{letter-spacing:0}
+.st-crs__card dd,.st-grid4 dd{margin:4px 0 0;font-size:var(--t-small);line-height:1.4;overflow-wrap:anywhere}
+.st-crs__card dd.is-empty,.st-grid4 dd.is-empty{color:var(--muted)}
+.st-grid4{padding:12px 14px;background:var(--white);border:2px solid var(--ink)}
+.st-grid4__line{max-width:74ch;font-weight:700;font-size:var(--t-body);line-height:1.45}
+html.js .st-grid4__line:empty{display:none}
+.st-meter{font-weight:600;font-size:var(--t-small);line-height:1.45;color:var(--ink-2)}
+.st-meter[data-m="ok"]{color:var(--teal-text)}
+html.js .st-meter:empty{display:none}
+/* three sliders, the character in words, the nearest identity of the three */
+.st-tone{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px}
+.st-tone__ends{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:var(--t-label);color:var(--muted)}
+.st-spec__you{font-family:var(--f-disp);font-weight:800;font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.25}
+html.js .st-spec__you:empty{display:none}
+.st-spec{display:flex;flex-direction:column;gap:10px}
+.st-spec__card{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 20px;padding:16px 18px;background:var(--sp-bg);color:var(--sp-fg);border:2px solid var(--ink);box-shadow:var(--shadow-s)}
+html.js .st-spec__card:not(.is-on){display:none}
+.st-spec__name{grid-column:1 / -1;font-weight:800;font-size:var(--fs-lead);letter-spacing:.02em}
+.st-spec__aa{font-family:var(--f-disp);font-weight:900;font-size:3.5rem;line-height:1;color:var(--sp-ac)}
+.st-spec__sw{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 12px}
+.st-spec__sw li{display:flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:var(--fs-label)}
+.st-spec__sw i{width:22px;height:22px;background:var(--sw);border:1px solid currentColor}
+.st-spec__card figcaption{grid-column:1 / -1;font-size:var(--t-small);line-height:1.45}
+.st-spec__card a{color:inherit}
+.st-spec--alma .st-spec__name,.st-spec--alma .st-spec__aa{font-family:"Montserrat",var(--f-disp);font-weight:800}
+.st-spec--trav .st-spec__name,.st-spec--trav .st-spec__aa{font-family:"Archivo Condensed","Archivo",var(--f-disp);font-weight:900;text-transform:uppercase}
+.st-spec--numi .st-spec__aa{font-family:"Archivo",var(--f-disp)}
+.st-spec--numi .st-spec__name{font-family:var(--f-hand);font-weight:400}
+.st-spec__note{margin:0}
+/* the 16-pixel test: the marks follow the slider at once; each cell keeps its height, so nothing below moves */
+.st-mtest{display:flex;flex-direction:column;gap:10px}
+.st-mtest__cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
+.st-mtest__cell{margin:0;min-block-size:212px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;background:var(--white);border:2px solid var(--ink)}
+.st-mtest__cell svg{display:block;inline-size:var(--mk,64px);block-size:var(--mk,64px);color:var(--ink)}
+.st-mtest__cell figcaption{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.06em}
+.st-mtest .mk-c{color:var(--teal)}
+.st-mtest.is-ink .mk-c{color:currentColor}
+.st-mtest__actual{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.st-mtest__pair{display:inline-flex;gap:12px;padding:8px 10px;background:var(--white);border:2px solid var(--ink);color:var(--ink)}
+.st-mtest__pair svg{display:block;inline-size:16px;block-size:16px}
+.st-mtest [data-mk-ink]{align-self:flex-start}
+.st-mtest__family{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st-mtest__family li{display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:var(--white);border:2px solid var(--ink);font-size:var(--t-small);line-height:1.35}
+/* B2: the fork, then one question at a time */
+.st-crs__road{margin:0}
+.st-crs__road img{display:block;width:100%;height:auto;border:2px solid var(--ink);background:var(--nl-navy)}
+:root[dir="rtl"] .st-crs__road--ltr,:root:not([dir="rtl"]) .st-crs__road--rtl{display:none!important}
+.st-flow{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--white);border:2px solid var(--ink)}
+html.js .st-flow.is-off{display:none}
+.st-flow__q{margin:0;padding:0;border:0;min-width:0;display:flex;flex-direction:column;gap:10px}
+.st-flow__q legend{padding:0;margin-bottom:10px;font-weight:700;font-size:var(--t-body);line-height:1.35}
+html.js .st-flow__q:not(.is-on){display:none}
+.st-flow__bs{display:flex;flex-wrap:wrap;gap:10px;padding:0 3px 3px 0}
+html.js .st-flow__no{display:none}
+.st-flow__no{font-size:var(--t-small);color:var(--muted)}
+.st-flow__trail{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.st-flow__trail:empty{display:none}
+.st-flow__trail li{padding:2px 8px;border:1px solid var(--line);font-family:var(--f-mono);font-size:var(--t-label)}
+html.js .st-flow__end:not(.is-on){display:none}
+html:not(.js) .st-flow__end,html:not(.js) .st-flow__acts,html:not(.js) .st-flow__trail{display:none}
+.st-flow__end{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-inline-start:4px solid var(--teal);background:rgba(35,102,96,.08);font-size:var(--t-small);line-height:1.5}
+.st-flow__end:focus-visible{outline:2px solid var(--red-text);outline-offset:2px}
+.st-flow__v{font-family:var(--f-disp);font-weight:900;font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.2}
+.st-flow__acts{margin:0}
+html.js .st-flow__step:empty,html.js .st-flow [data-flow-step]:empty{display:none}
+/* B3: the requests */
+.st-pick--req .st-pick__p{display:flex;flex-direction:column;gap:12px}
+.st-pick--req .st-pick__p[hidden]{display:none}
+.st-req{margin:0;display:flex;flex-direction:column;gap:10px}
+.st-req dt{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-text)}
+:lang(ar) .st-req dt{letter-spacing:0}
+.st-req dd{margin:2px 0 0;display:flex;flex-direction:column;gap:6px}
+.st-req .st-mny__note{margin:0}
+.st-pick__more summary{display:inline-flex;align-items:center;min-height:44px;font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.st-pick__more[open] summary{margin-bottom:8px}
+/* B4, the cards; B6, the law */
+.st-crs__cards{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.st-crs__cards > div{padding:12px 14px;background:var(--white);border:2px solid var(--ink)}
+.st-crs__cards dt{font-weight:700;font-size:var(--t-small)}
+.st-crs__cards dd{margin:4px 0 0;font-size:var(--t-small);line-height:1.45}
+.st-crs__alt{display:flex;flex-direction:column;gap:12px}
+.st-law{display:flex;flex-direction:column;gap:10px}
+.st-law__card{display:flex;flex-direction:column;gap:8px;padding:12px 14px;background:var(--white);border:2px solid var(--ink);font-size:var(--t-small);line-height:1.5}
+html.js .st-law__card:not(.is-on){display:none}
+.st-law__k{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;color:var(--red-text)}
+.st-law__card .st-mny__note{margin:0}
+/* B8: six states, one shown at a time (a cut) */
+.st-states{display:flex;flex-direction:column;gap:10px}
+.st-states__step:empty{display:none}
+.st-states__t{width:100%;border-collapse:collapse;background:var(--white);font-size:var(--t-small);line-height:1.4}
+.st-states__t th,.st-states__t td{padding:8px 10px;border:1px solid var(--line);text-align:start;vertical-align:top;overflow-wrap:anywhere}
+.st-states__t thead th{background:var(--ink);color:var(--cream);font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;letter-spacing:.06em}
+html.js .st-states__t tbody tr:not(.is-on){display:none}
+.st-states__acts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.st-states__acts > div{padding:12px 14px;background:var(--white);border:2px solid var(--ink)}
+.st-states__acts dt{font-weight:700;font-size:var(--t-small)}
+.st-states__acts dd{margin:4px 0 0;font-size:var(--t-small);line-height:1.45}
+/* the brief, set as the console's receipt on paper */
+.st-fiche{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(18px,2.4vw,28px);background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--shadow)}
+.st-fiche--paper{background:var(--nl-cream)}
+.st-fiche__kuro{position:absolute;top:12px;inset-inline-end:76px;width:72px;height:auto}
+.st-fiche__rows{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.st-fiche__rows > div{min-width:0;padding:8px 0;border-bottom:1px dashed var(--line)}
+.st-fiche__rows dt{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+:lang(ar) .st-fiche__rows dt{letter-spacing:0}
+.st-fiche__rows dd{margin:2px 0 0;font-size:var(--t-small);line-height:1.45;overflow-wrap:anywhere}
+.st-fiche__notes{display:flex;flex-direction:column;gap:6px}
+.st-fiche__notes:empty{display:none}
+.st-fiche__est{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:2px solid var(--ink)}
+.st-fiche__notes--legal{padding-top:10px;border-top:1px dashed var(--line)}
+.st-crs__mini{padding:12px 14px;background:var(--white);border:2px solid var(--ink)}
+.st-fiche__blank{margin:0;padding-inline-start:1.4em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;font-size:var(--t-small)}
+.st-fiche__blank li{padding:14px 0 4px;border-bottom:1px dotted var(--ink)}
+html.js .st-fiche__nojs,html.js .st-fiche__blank{display:none}
+.st-fiche__raw summary{display:inline-flex;align-items:center;min-height:44px;font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;letter-spacing:.08em;cursor:pointer}
+.st-fiche__txt{width:100%;margin-top:6px;padding:8px;border:2px solid var(--ink);background:var(--white);color:var(--ink);font-family:var(--f-mono);font-size:var(--fs-small);line-height:1.45;resize:vertical}
+.st-fiche__st{min-height:1.4em;font-weight:600;font-size:var(--t-small);color:var(--teal-text)}
+.st-fiche__keep{margin:0}
+.st-fiche__next{padding-top:10px;border-top:2px dashed var(--line);font-size:var(--t-small);line-height:1.5;color:var(--ink-2)}
+@media (max-width:959.98px) {
+  .st-tone{grid-template-columns:minmax(0,1fr)}
+  .st-states__acts{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:599.98px) {
+  .st-ls--crs .st-nmd__book{grid-template-columns:repeat(var(--k2,4),minmax(0,1fr))}
+  .st-ls--crs[style*="--k2:5"] .st-nmd__book li:nth-child(5)::before{content:""}
+  .st-ls--crs[style*="--k2:5"] .st-nmd__book li:nth-child(6)::before{content:none}
+  .st-crs__card dl,.st-grid4,.st-mtest__family{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-crs__card dl > div:nth-child(3),.st-grid4 > div:nth-child(3){border-inline-start:0;padding-inline-start:0}
+  .st-bins__row{grid-template-columns:minmax(0,1fr)}
+  .st-bins__bs{grid-template-columns:repeat(var(--b,2),minmax(0,1fr))}
+  /* the four layers: as many columns as a whole word fits ("Identité", "Système" cut at 280 and from 420 to 600) */
+  .st-bins--4 .st-bins__bs{grid-template-columns:repeat(auto-fit,minmax(min(100%,116px),1fr))}
+  .st-fiche__kuro{display:none}
+  /* each state a card, the column's name above each cell */
+  .st-states__t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
+  .st-states__t tr{display:block;border:2px solid var(--ink)}
+  .st-states__t th,.st-states__t td{display:block;border:0;border-top:1px dashed var(--line)}
+  .st-states__t tbody th{border-top:0;font-weight:700}
+  .st-states__t td::before{content:attr(data-head);display:block;font-family:var(--f-mono);font-size:var(--t-label);color:var(--muted)}
+}
+@media (max-width:419px) {
+  .st-fiche__rows,.st-fiche__blank{grid-template-columns:minmax(0,1fr)}
+  .st-spec__card{grid-template-columns:minmax(0,1fr)}
+  .st-spec__aa{font-size:2.5rem}
+}
+/* the case beside the stop, and the folds */
+.st-crs__case,.st-crs__fold{max-width:74ch;padding:0 14px;background:var(--white);border:2px dashed var(--line);font-size:var(--t-small);line-height:1.5}
+.st-crs__fold{max-width:none;border-style:solid;border-color:var(--ink)}
+.st-crs__case summary,.st-crs__fold summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;padding:6px 0;font-weight:700;cursor:pointer}
+.st-crs__case summary .st-label{font-weight:600;color:var(--red-text)}
+.st-crs__case[open],.st-crs__fold[open]{padding-bottom:12px}
+.st-crs__case p,.st-crs__case ul{margin:0}
+.st-crs__case ul{padding-inline-start:1.2em;display:flex;flex-direction:column;gap:4px}
+.st-crs__case--fiche{max-width:none}
+.st-crs__case-in{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:14px;align-items:start}
+.st-crs__case-art{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+@media (max-width:599.98px) {
+  .st-crs__case-in{grid-template-columns:minmax(0,1fr)}
+  .st-crs__case-art{max-width:320px}
+}
+/* (a <details> does not lay its content out as a flex column everywhere: the blocks inside are spaced by margins) */
+.st-ls--crs .st-ls__panel .st-crs__fold > * + *{margin-top:12px}
+.st-ls--crs .st-ls__panel .st-crs__fold > summary + *{margin-top:4px}
+.st-ls--crs .st-ls__panel .st-crs__fold--stop > * + *{margin-top:18px}
+.st-ls--crs .st-ls__panel .st-crs__fold--stop > summary + *{margin-top:6px}
+.st-crs__frame{margin:0;max-width:68ch;padding-inline-start:12px;border-inline-start:4px solid var(--red);font-family:var(--f-disp);font-weight:900;font-size:clamp(1rem,2vw,1.5rem);line-height:1.25}
+.st-crs__verdict{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-inline-start:4px solid var(--teal);background:rgba(35,102,96,.08);font-size:var(--t-small);line-height:1.5}
+.st-crs__verdict .st-crs__to{align-self:flex-start}
+.st-crs__verdict .st-crs__to a::after,.st-ls__next .st-btn::after{content:"\00a0→"}
+[dir="rtl"] .st-crs__verdict .st-crs__to a::after,[dir="rtl"] .st-ls__next .st-btn::after{content:"\00a0←"}
+.st-pick__hint{margin:0}
+.st-crs__allgo{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700;text-underline-offset:3px}
+/* the 16-pixel test: the visitor's own logo */
+.st-mtest__own{display:grid;place-items:center;inline-size:var(--mk,64px);block-size:var(--mk,64px)}
+.st-mtest__own img,.st-mtest__own16 img{display:block;inline-size:100%;block-size:100%;object-fit:contain}
+.st-mtest__own16{display:block;inline-size:16px;block-size:16px}
+.st-mtest__ownin{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:10px;border-top:2px dashed var(--line)}
+.st-mtest__file{max-width:100%;min-height:44px;font-family:var(--f-body);font-size:var(--t-small);color:var(--ink)}
+.st-mtest__file::file-selector-button{min-height:44px;margin-inline-end:12px;padding:0 14px;border:2px solid var(--ink);background:var(--white);color:var(--ink);font-family:var(--f-body);font-weight:600;font-size:var(--t-small);cursor:pointer}
+.st-mtest__st{margin:0;font-size:var(--t-small);color:var(--red-text)}
+.st-mtest__st:empty{display:none}
+/* the six states: a state's name is never cut inside a word */
+.st-states__t tbody th{min-width:9.5em;overflow-wrap:normal;word-break:normal}
+/* the fiche: whose it is, its one sentence, the console's two conversion lines, Yasser's line */
+.st-fiche__who{margin:-6px 0 0;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.06em;color:var(--muted)}
+.st-fiche__who:empty{display:none}
+.st-fiche__lead{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-block:2px solid var(--ink)}
+.st-fiche__lead .st-label{color:var(--red-text)}
+.st-fiche__one{margin:0;font-family:var(--f-disp);font-weight:900;font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.25;overflow-wrap:anywhere}
+:lang(ar) .st-fiche__one{line-height:1.5}
+.st-fiche__next{display:block}
+.st-fiche__y{float:inline-start;width:56px;height:auto;margin-inline-end:12px;margin-block-end:4px}
+.st-fiche__next::after{content:"";display:block;clear:both}
+@media print {
+  html.is-print-brief .st-fiche__y{display:none!important}
+  html.is-print-brief .st-fiche__lead{padding:6px 0}
+  html.is-print-brief .st-fiche__one{font-size:var(--fs-body)}
+}
+@media print {
+  html.is-print-brief .st-fiche{border:0;box-shadow:none;background:var(--nl-white);color:#000;padding:0}
+  html.is-print-brief .st-fiche *{color:#000!important;box-shadow:none!important}
+  html.is-print-brief .st-fiche{gap:5px}
+  html.is-print-brief .st-fiche__rows{gap:0 20px}
+  html.is-print-brief .st-fiche__rows > div{padding:2px 0;break-inside:avoid}
+  html.is-print-brief .st-fiche__est{gap:5px;padding-top:8px;break-inside:avoid}
+  html.is-print-brief .st-fiche__notes,html.is-print-brief .st-fiche__keep,html.is-print-brief .st-fiche__next{break-inside:avoid}
+  html.is-print-brief .st-fiche__keep{break-after:avoid}
+  /* on paper an empty field is a line to write on: its link to the step (underline, arrow) means nothing there */
+  html.is-print-brief .st-fiche__rows dd.is-empty a,html.is-print-brief .st-fiche__est .st-fiche__go{display:none!important}
+  html.is-print-brief .st-fiche__rows dd.is-empty{height:1.5em;border-bottom:1px solid var(--nl-line)}
+}
+.st-webs .st-wlab__acts .st-chip{white-space:normal}
+.st-bins--grid .st-bins__bs{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:column}
+.st-crs .st-pipe__track .st-chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;inline-size:100%;block-size:100%;white-space:normal;text-align:start}
+.st-crs .st-gov__pref .st-chip{flex:1 1 0}
+/* the dock: the fiche, one press away, at the course's foot */
+.st-fdock{position:sticky;inset-block-end:12px;z-index:43;display:flex;align-items:center;justify-content:center;inline-size:fit-content;max-inline-size:100%;min-height:44px;margin:18px 0 0 auto;padding:0 18px;background:var(--ink);color:var(--cream);border:2px solid var(--cream);box-shadow:var(--shadow-s);font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;letter-spacing:.06em;text-decoration:none}
+.st-fdock:focus-visible{outline-color:var(--red)}
+.st-fdock.is-off{visibility:hidden}
+@media (hover:hover) {
+  .st-fdock:hover{background:var(--red)}
+}
+/* by width */
+@media (max-width:599.98px) {
+  .st-fdock{inline-size:auto;margin-inline:0;inset-block-end:calc(12px + var(--rchip-h,0px))}
+  .st-wpath__k{grid-template-columns:minmax(0,1fr)}
+  /* the buyer chapter has its own bar to the fiche on a phone (the course bar under the page's): no dock there */
+  html.js #web3[data-chap-on="achat"] .st-fdock{display:none}
+}
+@media (max-width:599px) {
+  .st-chaps__list{grid-template-columns:minmax(0,1fr)}
+  .st-chaps__body{padding-inline:10px}
+  .st-carnet{padding-inline:10px}
+  .st-chaps__list a{grid-template-columns:88px minmax(0,1fr) auto}
+  .st-chaps__pic{inline-size:88px}
+  .st-ls--mod .st-ls__tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* phones: the stop's own picture stays, small, beside its title (it was hidden under 1000 px) */
+@media (max-width:599px) {
+  .st-ls--crs .st-ls__panel:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 84px;column-gap:12px;align-items:start}
+}
+/* 2.3's three pairs: one per line below 480 px; up to 539 px since every chip of a sort keeps room for its tick
+   (2026-11-24: « Gamification » in three columns cut in two from 480 to 530 px) */
+@media (max-width:599.98px) {
+  .st-bins[style*="--b:3"] .st-bins__bs{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:359px) {
+  .st-ls--crs .st-ls__panel:not([hidden]){grid-template-columns:minmax(0,1fr) 64px}
+  /* every sorting row and chip pair: one choice per line, long words hyphenated in the page's language */
+  .st-bins__bs,.st-bins--4 .st-bins__bs,.st-bins--grid .st-bins__bs{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+  .st-crs .st-chips > .st-chip{flex:1 1 100%}
+}
