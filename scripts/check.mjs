@@ -1422,6 +1422,7 @@ runtimeDeps.length
     'classique/assets/illus': 203 * kB, // 183,670 on 2026-11-28 (vista-near.webp, the 9c3f0d6 engraving restored for the legacy theme)
     'assets/cast': 95 * kB,       // 90,954 on 2026-11-28 (yasser.webp, the dock's 13 faces in one strip: scripts/cast-art.py)
     'assets/arcade': 41 * kB,     // 37,252 on 2026-11-29 (rack-boom.webp, the Studio game's blown rack; the arcade's scripts are each under it)
+    'assets/dawn': 101 * kB,      // 91,889 on 2026-11-30 (pretext.js, the comic panel's line layout, MIT; dawn.js and the art are each under it)
     'hub/bible/art': 98 * kB,           // 89,038 on 2026-11-27 (every-world-720.webp, section 08 from the owner's story book; the animation it replaced is gone)
     'hub/fonts': 46 * kB,         // 45,936 on 2026-11-07 (aref-ruqaa-700-arabic.woff2; the Studio's subsets joined the bible's)
     'hub/img': 741 * kB,          // 672,831 on 2026-11-09 (mercury/mercury-act2.mp4, the 10 s Act 2 clip, +10%); before: 297 kB at 270,032 on 2026-11-07 (alliance/heroes/hero__bali--bg--mobile.webp)
@@ -1505,7 +1506,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 83 * MB; // declared cap; 2026-11-29: 80 -> 83 MB, the measured 82.24 MB rounded up to whole MB, for PR #61's en/hub/ and ar/hub/ pages (owner: "we gotta get the SEO done"); before: 80 MB. A merge never raises it unasked
+  const TOTAL = 84 * MB; // declared cap; 2026-11-30: 83 -> 84 MB for the home dawn studio (assets/dawn, 0.25 MB), asked of the owner on its draft PR; before: 83 MB (PR #61). A merge never raises it unasked
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
