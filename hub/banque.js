@@ -1,9 +1,9 @@
 /* hub/banque.js: the banking course's exercises, XP and ranks (hub/banque.html, 2026-11-21). Loaded after
    hub/app.js, which already runs the lessons' shell (tabs, the question, the stamps in localStorage
-   'numidea-lessons-bank1|5|8') and the language switch. This file adds:
+   'numidea-lessons-bank1|3|5|7|8') and the language switch. This file adds:
    - the exercises ([data-bq] blocks): the doors, the traps, the dashboard, the alerts, the quiz, the checklist
      and the emergency card, and module 5's step runs (ON.run: one step at a time, try first, then why;
-     the steps are STEP.pick, sort, tap, pairs, build and call);
+     the steps are STEP.pick, sort, tap, pairs, build, order and call; modules 3 and 7 since 2026-11-30);
    - the logbook: 100 XP a stamp, 50 an exercise done, 10 a right answer in the quiz's best run; five ranks;
      a seal per module once its lessons are all stamped; a pill in the corner and a rank-up line.
    Every word on screen is the page's own (data-i18n, swapped by app.js); this script only shows, hides and
@@ -17,8 +17,8 @@
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var KEY = 'numidea-bank', CARD = 'numidea-bank-card';
-  var SETS = { m1: ['bank1', ['k11', 'k12', 'k13', 'k14']], m5: ['bank5', ['k51', 'k52', 'k53', 'k54']], m8: ['bank8', ['k81', 'k82', 'k83']] };
-  var RANKS = [0, 300, 700, 1200, 1600];
+  var SETS = { m1: ['bank1', ['k11', 'k12', 'k13', 'k14']], m3: ['bank3', ['k31', 'k32', 'k33', 'k34']], m5: ['bank5', ['k51', 'k52', 'k53', 'k54']], m7: ['bank7', ['k71', 'k72', 'k73', 'k74']], m8: ['bank8', ['k81', 'k82', 'k83']] };
+  var RANKS = [0, 500, 1200, 2000, 2700]; // 19 lessons: 1,900 + 950 + 120 at most (2026-11-30)
   var BADGE = ['初', '注', '警', '守', '鉄'];
 
   var load = function (k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
@@ -327,6 +327,26 @@
       });
     });
   };
+  // in order: tap the moves as they must happen; one out of turn shakes and says why it waits
+  STEP.order = function (s, ok) {
+    var bs = $$('[data-ord]', s), n = $('[data-bq-n]', s), dn = $('[data-st-done]', s), ws = $$('[data-ow]', s), at = 0;
+    bs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.classList.contains('is-set')) return;
+        var i = +b.getAttribute('data-ord');
+        ws.forEach(function (w) { w.hidden = true; });
+        if (i === at) {
+          b.classList.add('is-set'); b.setAttribute('aria-disabled', 'true'); $('[data-ord-n]', b).textContent = String(at + 1);
+          at++; n.textContent = String(at);
+          if (at === bs.length) { dn.hidden = false; ok(); }
+          return;
+        }
+        var w = $('[data-ow="' + i + '"]', s); if (w) w.hidden = false;
+        b.classList.remove('is-no'); void b.offsetWidth; b.classList.add('is-no');
+        setTimeout(function () { b.classList.remove('is-no'); }, 700);
+      });
+    });
+  };
   // the call: each reply moves to another turn; the trap drains the account, the right path ends it
   STEP.call = function (s, ok) {
     var c = $('[data-call]', s), nodes = $$('[data-node]', s), bal = $('[data-bal]', s), timer = null;
@@ -351,7 +371,7 @@
         var sp = document.createElement('span'); sp.setAttribute('data-i18n', o.getAttribute('data-i18n')); sp.textContent = o.textContent; me.appendChild(sp);
         n.appendChild(me);
         var nx = node(go); nx.hidden = false;
-        if (go === 'lose') { c.classList.add('is-over', 'is-lost'); timer = setTimeout(function () { runTo(bal, 10500, 1100); }, reduce ? 0 : 350); focusIn($('[data-call-again]', nx)); }
+        if (go === 'lose') { c.classList.add('is-over', 'is-lost'); timer = setTimeout(function () { runTo(bal, +c.getAttribute('data-lose'), 1100); }, reduce ? 0 : 350); focusIn($('[data-call-again]', nx)); }
         else if (go === 'win') { c.classList.add('is-over'); ok(); focusIn($('[data-call-again]', nx)); }
         else focusIn($('.bq-opt', nx));
         if (!reduce && nx.scrollIntoView) { var r = nx.getBoundingClientRect(); if (r.bottom > innerHeight) nx.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
@@ -527,7 +547,7 @@
   if (reset && sure) {
     reset.addEventListener('click', function () { sure.hidden = false; sure.focus(); });
     sure.addEventListener('click', function () {
-      try { [KEY, CARD, 'numidea-lessons-bank1', 'numidea-lessons-bank5', 'numidea-lessons-bank8'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+      try { [KEY, CARD, 'numidea-lessons-bank1', 'numidea-lessons-bank3', 'numidea-lessons-bank5', 'numidea-lessons-bank7', 'numidea-lessons-bank8'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
       location.reload();
     });
   }

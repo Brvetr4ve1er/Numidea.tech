@@ -7,7 +7,7 @@
      (the owner's decision of 2026-11-21). Written by the scratch generator gen-bank.mjs; edit the text in
      hub/src/i18n (the "bank" group). Its head is the Studio's (re-addressed by scripts/build-hub.mjs) plus
      css/banque.css; this file is its body: the hero and the logbook, the path, modules 1, 5 and 8 in the lessons'
-     shell (hub/app.js 13: data-ls="bank1|bank5|bank8"), the sources, the way back. The exercises, the XP and the
+     shell (hub/app.js 13: data-ls="bank1|bank3|bank5|bank7|bank8"), the sources, the way back. The exercises, the XP and the
      ranks are hub/banque.js; progress stays in this browser (localStorage 'numidea-bank', 'numidea-lessons-bank*').
      The messages in the exercises are invented; the facts named come from the sources at the end. -->
 <header class="st-nav">
@@ -16,7 +16,9 @@
     <nav class="st-nav__links" data-i18n-aria="bank.nav.aria">
       <a href="#parcours" data-i18n="bank.nav.map"></a>
       <a href="#m1" data-i18n="bank.nav.m1"></a>
+      <a href="#m3" data-i18n="bank.nav.m3"></a>
       <a href="#m5" data-i18n="bank.nav.m5"></a>
+      <a href="#m7" data-i18n="bank.nav.m7"></a>
       <a href="#m8" data-i18n="bank.nav.m8"></a>
       <a class="st-nav__world" href="./" data-i18n="manual.nav.studio"></a>
     </nav>
@@ -62,11 +64,11 @@
       <ol class="bq-seals">
         <li><a class="bq-seal" href="#m1" data-bq-seal="m1"><span class="bq-seal__k" aria-hidden="true" lang="ja">始</span><span class="bq-seal__n" dir="ltr">01</span><span class="st-sr" data-i18n="bank.map.mods.0.t"></span></a></li>
         <li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">日</span><span class="bq-seal__n" dir="ltr">02</span><span class="bq-seal__soon" data-i18n="bank.hud.soon"></span></span></li>
-        <li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">守</span><span class="bq-seal__n" dir="ltr">03</span><span class="bq-seal__soon" data-i18n="bank.hud.soon"></span></span></li>
+        <li><a class="bq-seal" href="#m3" data-bq-seal="m3"><span class="bq-seal__k" aria-hidden="true" lang="ja">守</span><span class="bq-seal__n" dir="ltr">03</span><span class="st-sr" data-i18n="bank.map.mods.2.t"></span></a></li>
         <li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">機</span><span class="bq-seal__n" dir="ltr">04</span><span class="bq-seal__soon" data-i18n="bank.hud.soon"></span></span></li>
         <li><a class="bq-seal" href="#m5" data-bq-seal="m5"><span class="bq-seal__k" aria-hidden="true" lang="ja">詐</span><span class="bq-seal__n" dir="ltr">05</span><span class="st-sr" data-i18n="bank.map.mods.4.t"></span></a></li>
         <li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">買</span><span class="bq-seal__n" dir="ltr">06</span><span class="bq-seal__soon" data-i18n="bank.hud.soon"></span></span></li>
-        <li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">救</span><span class="bq-seal__n" dir="ltr">07</span><span class="bq-seal__soon" data-i18n="bank.hud.soon"></span></span></li>
+        <li><a class="bq-seal" href="#m7" data-bq-seal="m7"><span class="bq-seal__k" aria-hidden="true" lang="ja">救</span><span class="bq-seal__n" dir="ltr">07</span><span class="st-sr" data-i18n="bank.map.mods.6.t"></span></a></li>
         <li><a class="bq-seal" href="#m8" data-bq-seal="m8"><span class="bq-seal__k" aria-hidden="true" lang="ja">極</span><span class="bq-seal__n" dir="ltr">08</span><span class="st-sr" data-i18n="bank.map.mods.7.t"></span></a></li>
       </ol>
       <p class="bq-hud__local" data-i18n="bank.hud.local"></p>
@@ -100,12 +102,12 @@
         <ul class="bq-map__l"><li data-i18n="bank.map.mods.1.l.0"></li><li data-i18n="bank.map.mods.1.l.1"></li><li data-i18n="bank.map.mods.1.l.2"></li><li data-i18n="bank.map.mods.1.l.3"></li></ul>
         <p class="bq-map__soon" data-i18n="bank.hud.soon"></p>
       </li>
-      <li class="bq-map__m is-soon" style="--i:2">
+      <li class="bq-map__m" data-bq-card="m3" style="--i:2">
         <p class="bq-map__n" dir="ltr" aria-hidden="true">03</p>
         <span class="bq-map__seal" aria-hidden="true" lang="ja">守</span>
         <h3 class="bq-map__t" data-i18n="bank.map.mods.2.t"></h3>
         <ul class="bq-map__l"><li data-i18n="bank.map.mods.2.l.0"></li><li data-i18n="bank.map.mods.2.l.1"></li><li data-i18n="bank.map.mods.2.l.2"></li><li data-i18n="bank.map.mods.2.l.3"></li></ul>
-        <p class="bq-map__soon" data-i18n="bank.hud.soon"></p>
+        <a class="bq-map__go" href="#m3"><span data-i18n="bank.map.open"></span><span class="st-sr" data-i18n="bank.map.mods.2.t"></span><span aria-hidden="true">&nbsp;→</span></a>
       </li>
       <li class="bq-map__m is-soon" style="--i:3">
         <p class="bq-map__n" dir="ltr" aria-hidden="true">04</p>
@@ -128,12 +130,12 @@
         <ul class="bq-map__l"><li data-i18n="bank.map.mods.5.l.0"></li><li data-i18n="bank.map.mods.5.l.1"></li><li data-i18n="bank.map.mods.5.l.2"></li><li data-i18n="bank.map.mods.5.l.3"></li></ul>
         <p class="bq-map__soon" data-i18n="bank.hud.soon"></p>
       </li>
-      <li class="bq-map__m is-soon" style="--i:6">
+      <li class="bq-map__m" data-bq-card="m7" style="--i:6">
         <p class="bq-map__n" dir="ltr" aria-hidden="true">07</p>
         <span class="bq-map__seal" aria-hidden="true" lang="ja">救</span>
         <h3 class="bq-map__t" data-i18n="bank.map.mods.6.t"></h3>
         <ul class="bq-map__l"><li data-i18n="bank.map.mods.6.l.0"></li><li data-i18n="bank.map.mods.6.l.1"></li><li data-i18n="bank.map.mods.6.l.2"></li><li data-i18n="bank.map.mods.6.l.3"></li></ul>
-        <p class="bq-map__soon" data-i18n="bank.hud.soon"></p>
+        <a class="bq-map__go" href="#m7"><span data-i18n="bank.map.open"></span><span class="st-sr" data-i18n="bank.map.mods.6.t"></span><span aria-hidden="true">&nbsp;→</span></a>
       </li>
       <li class="bq-map__m" data-bq-card="m8" style="--i:7">
         <p class="bq-map__n" dir="ltr" aria-hidden="true">08</p>
@@ -374,6 +376,508 @@
               <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m1.l.3.ok"></p>
               <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden></p>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== MODULE 03 ============================== -->
+<section class="st-sec bq-mod" id="m3" aria-labelledby="m3-h" data-bq-mod="m3">
+  <div class="st-wrap">
+    <header class="bq-mod__head">
+      <div class="bq-mod__copy">
+        <p class="bq-mod__num" aria-hidden="true" dir="ltr">03</p>
+        <p class="st-kick"><span class="st-seal st-seal--red" aria-hidden="true" lang="ja">守</span><span data-i18n="bank.m3.kicker"></span></p>
+        <h2 class="st-h2 bq-mod__h" id="m3-h" data-i18n="bank.m3.title"></h2>
+        <p class="st-lead" data-i18n="bank.m3.lead"></p>
+      </div>
+      <figure class="bq-mod__fig"><img src="img/studio/bank/m3.webp" srcset="img/studio/bank/m3-800.webp 800w, img/studio/bank/m3.webp 1600w" sizes="(min-width:1100px) 560px, 100vw" data-i18n-alt="bank.m3.sceneAlt" loading="lazy" decoding="async"></figure>
+    </header>
+    <div class="st-ls bq-ls" data-ls="bank3" data-ls-bar style="--k:4">
+      <div class="st-ls__head">
+        <div>
+          <p class="st-label" data-i18n="bank.common.hud"></p>
+        </div>
+        <p class="st-ls__pass" data-ls-pass><b data-ls-count>0</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span> <span data-i18n="money.ls.pass"></span></p>
+      </div>
+      <div class="bq-ls__bar" aria-hidden="true"><i></i></div>
+      <div class="st-ls__tabs" role="tablist" data-i18n-aria="bank.m3.tabs">
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k31" aria-controls="ls-p-k31" aria-selected="true" data-ls-tab="k31">
+          <img src="img/studio/bank/l3-1-240.webp" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">3.1</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m3.l.0.t"></span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden></span>
+        </button>
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k32" aria-controls="ls-p-k32" aria-selected="false" data-ls-tab="k32">
+          <img src="img/studio/bank/l3-2-240.webp" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">3.2</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m3.l.1.t"></span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden></span>
+        </button>
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k33" aria-controls="ls-p-k33" aria-selected="false" data-ls-tab="k33">
+          <img src="img/studio/bank/l3-3-240.webp" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">3.3</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m3.l.2.t"></span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden></span>
+        </button>
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k34" aria-controls="ls-p-k34" aria-selected="false" data-ls-tab="k34">
+          <img src="img/studio/bank/l3-4-240.webp" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">3.4</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m3.l.3.t"></span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden></span>
+        </button>
+      </div>
+      <div class="st-ls__panels">
+        <div class="st-ls__panel bq-p" id="ls-p-k31" role="tabpanel" aria-labelledby="ls-t-k31" tabindex="0" data-ls-panel="k31">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l3-1.webp" srcset="img/studio/bank/l3-1-240.webp 240w, img/studio/bank/l3-1.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m3.l.0.alt" loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">3.1</span> <span data-i18n="bank.m3.l.0.t"></span></h3>
+              <p class="st-ls__d" data-i18n="bank.m3.l.0.d"></p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k31" style="--k:5">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step"></span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.0.steps.0.ask"></p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.0.steps.0.ask">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m3.l.0.steps.0.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.0.steps.0.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.0.steps.0.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.0.steps.0.o.0.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.0.steps.0.o.1.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.0.steps.0.o.2.fb"></p>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.0.steps.1.ask"></p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.0.steps.1.ask">
+                <button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m3.l.0.steps.1.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.0.steps.1.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.0.steps.1.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.0.steps.1.o.0.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.0.steps.1.o.1.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.0.steps.1.o.2.fb"></p>
+              </div>
+              <div class="bq-fx bq-ledger" data-fx-el="ledger" hidden>
+                <ol class="bq-ledger__l">
+                  <li data-seq><span data-i18n="bank.m3.l.0.steps.1.ledger.0.t"></span></li>
+                  <li data-seq><span data-i18n="bank.m3.l.0.steps.1.ledger.1.t"></span></li>
+                  <li data-seq><span data-i18n="bank.m3.l.0.steps.1.ledger.2.t"></span></li>
+                </ol>
+                <button type="button" class="bq-again" data-rewind data-i18n="bank.common.run.rewind"></button>
+              </div>
+            </div>
+            <div class="bq-st" data-step="2" data-st="build">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.0.steps.2.ask"></p>
+              <div class="bq-build">
+                <div class="bq-build__slots">
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m3.l.0.steps.2.slots.0.l" data-slot="0">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m3.l.0.steps.2.slots.0.l"></p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m3.l.0.steps.2.slots.0.o.0.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m3.l.0.steps.2.slots.0.o.1.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m3.l.0.steps.2.slots.0.o.2.t"></button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m3.l.0.steps.2.slots.1.l" data-slot="1">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m3.l.0.steps.2.slots.1.l"></p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m3.l.0.steps.2.slots.1.o.0.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m3.l.0.steps.2.slots.1.o.1.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m3.l.0.steps.2.slots.1.o.2.t"></button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m3.l.0.steps.2.slots.2.l" data-slot="2">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m3.l.0.steps.2.slots.2.l"></p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m3.l.0.steps.2.slots.2.o.0.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m3.l.0.steps.2.slots.2.o.1.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m3.l.0.steps.2.slots.2.o.2.t"></button>
+                  </div>
+                </div>
+                <div class="bq-build__out">
+                  <p class="bq-meter"><span data-i18n="bank.m3.l.0.steps.2.meter"></span> <b data-bq-n>0</b><span aria-hidden="true"> / 6</span><span class="st-sr"> / 6</span></p>
+                  <div class="bq-gauge bq-gauge--heat" aria-hidden="true"><i></i></div>
+                  <div class="bq-sms bq-sms--sm bq-build__msg">
+                    <p class="st-label" data-i18n="bank.m3.l.0.steps.2.preview"></p>
+                    <p class="bq-msg__b"><span data-out="0">…</span> <span data-out="1">…</span> <span data-out="2">…</span></p>
+                  </div>
+                </div>
+              </div>
+              <p class="bq-press__fb" aria-live="polite"><span data-build-more hidden data-i18n="bank.m3.l.0.steps.2.more"></span><span data-build-done hidden data-i18n="bank.m3.l.0.steps.2.done"></span></p>
+            </div>
+            <div class="bq-st" data-step="3" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.0.steps.3.ask"></p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.0.steps.3.ask">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m3.l.0.steps.3.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.0.steps.3.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.0.steps.3.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.0.steps.3.o.0.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.0.steps.3.o.1.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.0.steps.3.o.2.fb"></p>
+              </div>
+            </div>
+            <div class="bq-st bq-st--q" data-step="4" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last"></p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL"></span></p><p data-i18n="bank.m3.l.0.where"></p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q"></span><span data-i18n="bank.m3.l.0.q"></span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.0.a.0"></button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m3.l.0.a.1"></button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.0.a.2"></button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m3.l.0.ok"></p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden></p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next"></button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone"></span></p>
+          </div>
+        </div>
+        <div class="st-ls__panel bq-p" id="ls-p-k32" role="tabpanel" aria-labelledby="ls-t-k32" tabindex="0" data-ls-panel="k32">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l3-2.webp" srcset="img/studio/bank/l3-2-240.webp 240w, img/studio/bank/l3-2.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m3.l.1.alt" loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">3.2</span> <span data-i18n="bank.m3.l.1.t"></span></h3>
+              <p class="st-ls__d" data-i18n="bank.m3.l.1.d"></p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k32" style="--k:5">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step"></span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.1.steps.0.ask"></p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.1.steps.0.ask">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m3.l.1.steps.0.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m3.l.1.steps.0.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m3.l.1.steps.0.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.1.steps.0.o.0.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m3.l.1.steps.0.o.1.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m3.l.1.steps.0.o.2.fb"></p>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="pairs">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.1.steps.1.ask"></p>
+              <div class="bq-pairs__cols">
+                <div class="bq-pairs__col">
+                  <p class="st-label" data-i18n="bank.m3.l.1.steps.1.colA"></p>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="0" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.0.a"></button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="1" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.1.a"></button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="2" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.2.a"></button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="3" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.3.a"></button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="4" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.4.a"></button>
+                </div>
+                <div class="bq-pairs__col">
+                  <p class="st-label" data-i18n="bank.m3.l.1.steps.1.colB"></p>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="3" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.3.b"></button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="0" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.0.b"></button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="4" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.4.b"></button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="1" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.1.b"></button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="2" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.2.b"></button>
+                </div>
+              </div>
+              <p class="bq-meter"><b data-bq-n>0</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+              <p class="bq-pairs__fb" aria-live="polite"><span data-pairs-no hidden data-i18n="bank.m3.l.1.steps.1.no"></span><span data-pairs-done hidden data-i18n="bank.m3.l.1.steps.1.done"></span></p>
+            </div>
+            <div class="bq-st" data-step="2" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.1.steps.2.ask"></p>
+              <div class="bq-sms bq-sms--sm">
+                <p class="bq-msg__top"><span class="bq-msg__ch"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="bank.common.channels.sms"></span></span><b class="bq-msg__from" data-i18n="bank.m3.l.1.steps.2.sms.f"></b></p>
+                <p class="bq-msg__b" data-i18n="bank.m3.l.1.steps.2.sms.b"></p>
+              </div>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.1.steps.2.ask">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m3.l.1.steps.2.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.1.steps.2.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.1.steps.2.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.1.steps.2.o.0.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.1.steps.2.o.1.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.1.steps.2.o.2.fb"></p>
+              </div>
+            </div>
+            <div class="bq-st" data-step="3" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.1.steps.3.ask"></p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.1.steps.3.ask">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m3.l.1.steps.3.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m3.l.1.steps.3.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m3.l.1.steps.3.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.1.steps.3.o.0.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m3.l.1.steps.3.o.1.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m3.l.1.steps.3.o.2.fb"></p>
+              </div>
+            </div>
+            <div class="bq-st bq-st--q" data-step="4" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last"></p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL"></span></p><p data-i18n="bank.m3.l.1.where"></p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q"></span><span data-i18n="bank.m3.l.1.q"></span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.1.a.0"></button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m3.l.1.a.1"></button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.1.a.2"></button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m3.l.1.ok"></p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden></p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next"></button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone"></span></p>
+          </div>
+        </div>
+        <div class="st-ls__panel bq-p" id="ls-p-k33" role="tabpanel" aria-labelledby="ls-t-k33" tabindex="0" data-ls-panel="k33">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l3-3.webp" srcset="img/studio/bank/l3-3-240.webp 240w, img/studio/bank/l3-3.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m3.l.2.alt" loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">3.3</span> <span data-i18n="bank.m3.l.2.t"></span></h3>
+              <p class="st-ls__d" data-i18n="bank.m3.l.2.d"></p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k33" style="--k:4">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step"></span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.2.steps.0.ask"></p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.2.steps.0.ask">
+                <button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m3.l.2.steps.0.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.2.steps.0.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.2.steps.0.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.2.steps.0.o.0.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.2.steps.0.o.1.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.2.steps.0.o.2.fb"></p>
+              </div>
+              <div class="bq-fx bq-ledger" data-fx-el="ledger" hidden>
+                <ol class="bq-ledger__l">
+                  <li data-seq><span data-i18n="bank.m3.l.2.steps.0.ledger.0.t"></span></li>
+                  <li data-seq><span data-i18n="bank.m3.l.2.steps.0.ledger.1.t"></span></li>
+                  <li data-seq><span data-i18n="bank.m3.l.2.steps.0.ledger.2.t"></span></li>
+                </ol>
+                <button type="button" class="bq-again" data-rewind data-i18n="bank.common.run.rewind"></button>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="sort">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.2.steps.1.ask"></p>
+              <ol class="bq-links">
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m3.l.2.steps.1.o.0.t"></p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m3.l.2.steps.1.o.0.why"></span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m3.l.2.steps.1.o.1.t"></p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m3.l.2.steps.1.o.1.why"></span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m3.l.2.steps.1.o.2.t"></p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m3.l.2.steps.1.o.2.why"></span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m3.l.2.steps.1.o.3.t"></p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m3.l.2.steps.1.o.3.why"></span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m3.l.2.steps.1.o.4.t"></p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m3.l.2.steps.1.o.4.why"></span></p>
+                </li>
+              </ol>
+              <p class="bq-rule" data-st-done hidden data-i18n="bank.m3.l.2.steps.1.done"></p>
+            </div>
+            <div class="bq-st" data-step="2" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.2.steps.2.ask"></p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.2.steps.2.ask">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m3.l.2.steps.2.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.2.steps.2.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.2.steps.2.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.2.steps.2.o.0.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.2.steps.2.o.1.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.2.steps.2.o.2.fb"></p>
+              </div>
+            </div>
+            <div class="bq-st bq-st--q" data-step="3" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last"></p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL"></span></p><p data-i18n="bank.m3.l.2.where"></p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q"></span><span data-i18n="bank.m3.l.2.q"></span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.2.a.0"></button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m3.l.2.a.1"></button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.2.a.2"></button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m3.l.2.ok"></p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden></p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next"></button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone"></span></p>
+          </div>
+        </div>
+        <div class="st-ls__panel bq-p" id="ls-p-k34" role="tabpanel" aria-labelledby="ls-t-k34" tabindex="0" data-ls-panel="k34">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l3-4.webp" srcset="img/studio/bank/l3-4-240.webp 240w, img/studio/bank/l3-4.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m3.l.3.alt" loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">3.4</span> <span data-i18n="bank.m3.l.3.t"></span></h3>
+              <p class="st-ls__d" data-i18n="bank.m3.l.3.d"></p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k34" style="--k:4">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step"></span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.3.steps.0.ask"></p>
+              <div class="bq-acct">
+                <div class="bq-acct__bal"><p class="st-label" data-i18n="bank.m3.l.3.steps.0.acct.l"></p><p class="bq-acct__v"><bdi dir="ltr"><span data-bal="62000">62 000</span> DA</bdi></p></div>
+                <p class="bq-acct__in" data-i18n="bank.m3.l.3.steps.0.acct.in"></p>
+              </div>
+
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.3.steps.0.ask">
+                <button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m3.l.3.steps.0.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.3.steps.0.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.3.steps.0.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.3.steps.0.o.0.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.3.steps.0.o.1.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.3.steps.0.o.2.fb"></p>
+              </div>
+              <div class="bq-fx bq-ledger" data-fx-el="ledger" hidden>
+                <ol class="bq-ledger__l">
+                  <li data-seq data-to="62000"><span data-i18n="bank.m3.l.3.steps.0.ledger.0.t"></span></li>
+                  <li data-seq data-to="62000"><span data-i18n="bank.m3.l.3.steps.0.ledger.1.t"></span></li>
+                  <li data-seq data-to="7000"><span data-i18n="bank.m3.l.3.steps.0.ledger.2.t"></span></li>
+                </ol>
+                <button type="button" class="bq-again" data-rewind data-i18n="bank.common.run.rewind"></button>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="pairs">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.3.steps.1.ask"></p>
+              <div class="bq-pairs__cols">
+                <div class="bq-pairs__col">
+                  <p class="st-label" data-i18n="bank.m3.l.3.steps.1.colA"></p>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="0" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.0.a"></button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="1" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.1.a"></button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="2" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.2.a"></button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="3" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.3.a"></button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="4" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.4.a"></button>
+                </div>
+                <div class="bq-pairs__col">
+                  <p class="st-label" data-i18n="bank.m3.l.3.steps.1.colB"></p>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="3" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.3.b"></button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="0" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.0.b"></button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="4" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.4.b"></button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="1" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.1.b"></button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="2" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.2.b"></button>
+                </div>
+              </div>
+              <p class="bq-meter"><b data-bq-n>0</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+              <p class="bq-pairs__fb" aria-live="polite"><span data-pairs-no hidden data-i18n="bank.m3.l.3.steps.1.no"></span><span data-pairs-done hidden data-i18n="bank.m3.l.3.steps.1.done"></span></p>
+            </div>
+            <div class="bq-st" data-step="2" data-st="build">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.3.steps.2.ask"></p>
+              <div class="bq-build">
+                <div class="bq-build__slots">
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m3.l.3.steps.2.slots.0.l" data-slot="0">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m3.l.3.steps.2.slots.0.l"></p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m3.l.3.steps.2.slots.0.o.0.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m3.l.3.steps.2.slots.0.o.1.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m3.l.3.steps.2.slots.0.o.2.t"></button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m3.l.3.steps.2.slots.1.l" data-slot="1">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m3.l.3.steps.2.slots.1.l"></p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m3.l.3.steps.2.slots.1.o.0.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m3.l.3.steps.2.slots.1.o.1.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m3.l.3.steps.2.slots.1.o.2.t"></button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m3.l.3.steps.2.slots.2.l" data-slot="2">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m3.l.3.steps.2.slots.2.l"></p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m3.l.3.steps.2.slots.2.o.0.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m3.l.3.steps.2.slots.2.o.1.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m3.l.3.steps.2.slots.2.o.2.t"></button>
+                  </div>
+                </div>
+                <div class="bq-build__out">
+                  <p class="bq-meter"><span data-i18n="bank.m3.l.3.steps.2.meter"></span> <b data-bq-n>0</b><span aria-hidden="true"> / 6</span><span class="st-sr"> / 6</span></p>
+                  <div class="bq-gauge bq-gauge--heat" aria-hidden="true"><i></i></div>
+                  <div class="bq-sms bq-sms--sm bq-build__msg">
+                    <p class="st-label" data-i18n="bank.m3.l.3.steps.2.preview"></p>
+                    <p class="bq-msg__b"><span data-out="0">…</span> <span data-out="1">…</span> <span data-out="2">…</span></p>
+                  </div>
+                </div>
+              </div>
+              <p class="bq-press__fb" aria-live="polite"><span data-build-more hidden data-i18n="bank.m3.l.3.steps.2.more"></span><span data-build-done hidden data-i18n="bank.m3.l.3.steps.2.done"></span></p>
+            </div>
+            <div class="bq-st bq-st--q" data-step="3" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last"></p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL"></span></p><p data-i18n="bank.m3.l.3.where"></p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q"></span><span data-i18n="bank.m3.l.3.q"></span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.3.a.0"></button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m3.l.3.a.1"></button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.3.a.2"></button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m3.l.3.ok"></p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden></p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next"></button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone"></span></p>
           </div>
         </div>
       </div>
@@ -672,6 +1176,7 @@
                 <div class="bq-acct__bal"><p class="st-label" data-i18n="bank.m5.l.2.steps.0.acct.l"></p><p class="bq-acct__v"><bdi dir="ltr"><span data-bal="70000">70 000</span> DA</bdi></p></div>
                 <p class="bq-acct__in" data-i18n="bank.m5.l.2.steps.0.acct.in"></p>
               </div>
+
               <div class="bq-chat"><p class="bq-bub bq-bub--them"><b class="bq-bub__who" data-i18n="bank.m5.l.2.steps.0.who"></b> <span data-i18n="bank.m5.l.2.steps.0.chat"></span></p></div>
               <div class="bq-chs" role="group" data-i18n-aria="bank.m5.l.2.steps.0.ask">
                 <button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m5.l.2.steps.0.o.0.t"></button>
@@ -765,7 +1270,7 @@
             </div>
             <div class="bq-st" data-step="0" data-st="call">
               <p class="bq-st__ask" data-i18n="bank.m5.l.3.steps.0.ask"></p>
-              <div class="bq-call" data-call>
+              <div class="bq-call" data-call data-lose="10500">
                 <div class="bq-call__bar"><span class="bq-call__dot" aria-hidden="true"></span><b data-i18n="bank.m5.l.3.steps.0.who.caller"></b><span class="bq-call__no" dir="ltr" aria-hidden="true">+213 •• •• •• ••</span></div>
                 <p class="bq-call__acct"><span data-i18n="bank.m5.l.3.steps.0.acct"></span> <bdi dir="ltr"><span data-bal="48500">48 500</span> DA</bdi></p>
                 <div class="bq-call__log">
@@ -827,6 +1332,565 @@
             </div>
             <div class="st-ls__fb" aria-live="polite">
               <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m5.l.3.ok"></p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden></p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next"></button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone"></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== MODULE 07 ============================== -->
+<section class="st-sec bq-mod" id="m7" aria-labelledby="m7-h" data-bq-mod="m7">
+  <div class="st-wrap">
+    <header class="bq-mod__head">
+      <div class="bq-mod__copy">
+        <p class="bq-mod__num" aria-hidden="true" dir="ltr">07</p>
+        <p class="st-kick"><span class="st-seal st-seal--red" aria-hidden="true" lang="ja">救</span><span data-i18n="bank.m7.kicker"></span></p>
+        <h2 class="st-h2 bq-mod__h" id="m7-h" data-i18n="bank.m7.title"></h2>
+        <p class="st-lead" data-i18n="bank.m7.lead"></p>
+      </div>
+      <figure class="bq-mod__fig"><img src="img/studio/bank/m7.webp" srcset="img/studio/bank/m7-800.webp 800w, img/studio/bank/m7.webp 1600w" sizes="(min-width:1100px) 560px, 100vw" data-i18n-alt="bank.m7.sceneAlt" loading="lazy" decoding="async"></figure>
+    </header>
+    <div class="st-ls bq-ls" data-ls="bank7" data-ls-bar style="--k:4">
+      <div class="st-ls__head">
+        <div>
+          <p class="st-label" data-i18n="bank.common.hud"></p>
+        </div>
+        <p class="st-ls__pass" data-ls-pass><b data-ls-count>0</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span> <span data-i18n="money.ls.pass"></span></p>
+      </div>
+      <div class="bq-ls__bar" aria-hidden="true"><i></i></div>
+      <div class="st-ls__tabs" role="tablist" data-i18n-aria="bank.m7.tabs">
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k71" aria-controls="ls-p-k71" aria-selected="true" data-ls-tab="k71">
+          <img src="img/studio/bank/l7-1-240.webp" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">7.1</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m7.l.0.t"></span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden></span>
+        </button>
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k72" aria-controls="ls-p-k72" aria-selected="false" data-ls-tab="k72">
+          <img src="img/studio/bank/l7-2-240.webp" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">7.2</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m7.l.1.t"></span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden></span>
+        </button>
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k73" aria-controls="ls-p-k73" aria-selected="false" data-ls-tab="k73">
+          <img src="img/studio/bank/l7-3-240.webp" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">7.3</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m7.l.2.t"></span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden></span>
+        </button>
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k74" aria-controls="ls-p-k74" aria-selected="false" data-ls-tab="k74">
+          <img src="img/studio/bank/l7-4-240.webp" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">7.4</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m7.l.3.t"></span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden></span>
+        </button>
+      </div>
+      <div class="st-ls__panels">
+        <div class="st-ls__panel bq-p" id="ls-p-k71" role="tabpanel" aria-labelledby="ls-t-k71" tabindex="0" data-ls-panel="k71">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l7-1.webp" srcset="img/studio/bank/l7-1-240.webp 240w, img/studio/bank/l7-1.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m7.l.0.alt" loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">7.1</span> <span data-i18n="bank.m7.l.0.t"></span></h3>
+              <p class="st-ls__d" data-i18n="bank.m7.l.0.d"></p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k71" style="--k:4">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step"></span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="sort">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.0.steps.0.ask"></p>
+              <ol class="bq-links">
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.0.steps.0.o.0.t"></p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m7.l.0.steps.0.o.0.why"></span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.0.steps.0.o.1.t"></p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m7.l.0.steps.0.o.1.why"></span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.0.steps.0.o.2.t"></p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m7.l.0.steps.0.o.2.why"></span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.0.steps.0.o.3.t"></p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m7.l.0.steps.0.o.3.why"></span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.0.steps.0.o.4.t"></p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m7.l.0.steps.0.o.4.why"></span></p>
+                </li>
+              </ol>
+              <p class="bq-rule" data-st-done hidden data-i18n="bank.m7.l.0.steps.0.done"></p>
+            </div>
+            <div class="bq-st" data-step="1" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.0.steps.1.ask"></p>
+              <div class="bq-acct">
+                <div class="bq-acct__bal"><p class="st-label" data-i18n="bank.m7.l.0.steps.1.acct.l"></p><p class="bq-acct__v"><bdi dir="ltr"><span data-bal="54000">54 000</span> DA</bdi></p></div>
+                <p class="bq-acct__in" data-i18n="bank.m7.l.0.steps.1.acct.in"></p>
+              </div>
+
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m7.l.0.steps.1.ask">
+                <button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m7.l.0.steps.1.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m7.l.0.steps.1.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m7.l.0.steps.1.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m7.l.0.steps.1.o.0.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m7.l.0.steps.1.o.1.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m7.l.0.steps.1.o.2.fb"></p>
+              </div>
+              <div class="bq-fx bq-ledger" data-fx-el="ledger" hidden>
+                <ol class="bq-ledger__l">
+                  <li data-seq data-to="53970"><span data-i18n="bank.m7.l.0.steps.1.ledger.0.t"></span></li>
+                  <li data-seq data-to="29070"><span data-i18n="bank.m7.l.0.steps.1.ledger.1.t"></span></li>
+                  <li data-seq data-to="4170"><span data-i18n="bank.m7.l.0.steps.1.ledger.2.t"></span></li>
+                </ol>
+                <button type="button" class="bq-again" data-rewind data-i18n="bank.common.run.rewind"></button>
+              </div>
+            </div>
+            <div class="bq-st" data-step="2" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.0.steps.2.ask"></p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m7.l.0.steps.2.ask">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m7.l.0.steps.2.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m7.l.0.steps.2.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m7.l.0.steps.2.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m7.l.0.steps.2.o.0.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m7.l.0.steps.2.o.1.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m7.l.0.steps.2.o.2.fb"></p>
+              </div>
+            </div>
+            <div class="bq-st bq-st--q" data-step="3" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last"></p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL"></span></p><p data-i18n="bank.m7.l.0.where"></p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q"></span><span data-i18n="bank.m7.l.0.q"></span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.0.a.0"></button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m7.l.0.a.1"></button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.0.a.2"></button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m7.l.0.ok"></p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden></p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next"></button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone"></span></p>
+          </div>
+        </div>
+        <div class="st-ls__panel bq-p" id="ls-p-k72" role="tabpanel" aria-labelledby="ls-t-k72" tabindex="0" data-ls-panel="k72">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l7-2.webp" srcset="img/studio/bank/l7-2-240.webp 240w, img/studio/bank/l7-2.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m7.l.1.alt" loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">7.2</span> <span data-i18n="bank.m7.l.1.t"></span></h3>
+              <p class="st-ls__d" data-i18n="bank.m7.l.1.d"></p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k72" style="--k:4">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step"></span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="order">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.1.steps.0.ask"></p>
+              <ol class="bq-order">
+                <li><button type="button" class="bq-ord" data-ord="2" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m7.l.1.steps.0.o.2.t"></span></button></li>
+                <li><button type="button" class="bq-ord" data-ord="4" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m7.l.1.steps.0.o.4.t"></span></button></li>
+                <li><button type="button" class="bq-ord" data-ord="0" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m7.l.1.steps.0.o.0.t"></span></button></li>
+                <li><button type="button" class="bq-ord" data-ord="3" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m7.l.1.steps.0.o.3.t"></span></button></li>
+                <li><button type="button" class="bq-ord" data-ord="1" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m7.l.1.steps.0.o.1.t"></span></button></li>
+              </ol>
+              <p class="bq-meter"><span data-i18n="bank.m7.l.1.steps.0.meter"></span> <b data-bq-n>0</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-ow="1" hidden data-i18n="bank.m7.l.1.steps.0.o.1.w"></p>
+                <p class="bq-fb bq-fb--no" data-ow="2" hidden data-i18n="bank.m7.l.1.steps.0.o.2.w"></p>
+                <p class="bq-fb bq-fb--no" data-ow="3" hidden data-i18n="bank.m7.l.1.steps.0.o.3.w"></p>
+                <p class="bq-fb bq-fb--no" data-ow="4" hidden data-i18n="bank.m7.l.1.steps.0.o.4.w"></p>
+                <p class="bq-rule" data-st-done hidden data-i18n="bank.m7.l.1.steps.0.done"></p>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="call">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.1.steps.1.ask"></p>
+              <div class="bq-call bq-call--narr" data-call data-lose="7000">
+                <p class="bq-call__acct"><span data-i18n="bank.m7.l.1.steps.1.acct"></span> <bdi dir="ltr"><span data-bal="62000">62 000</span> DA</bdi></p>
+                <div class="bq-call__log">
+                  <div class="bq-turn" data-node="n0">
+                    <p class="bq-bub bq-bub--them"><span data-i18n="bank.m7.l.1.steps.1.nodes.n0.say"></span></p>
+                    <div class="bq-opts">
+                      <button type="button" class="bq-opt" data-j="0" data-i18n="bank.m7.l.1.steps.1.nodes.n0.o.0.t"></button>
+                      <button type="button" class="bq-opt" data-go="lose" data-j="1" data-i18n="bank.m7.l.1.steps.1.nodes.n0.o.1.t"></button>
+                      <button type="button" class="bq-opt" data-go="n1" data-j="2" data-i18n="bank.m7.l.1.steps.1.nodes.n0.o.2.t"></button>
+                    </div>
+                    <p class="bq-opt__w" data-w="0" hidden data-i18n="bank.m7.l.1.steps.1.nodes.n0.o.0.w"></p>
+                  </div>
+                  <div class="bq-turn" data-node="n1" hidden>
+                    <p class="bq-bub bq-bub--them"><span data-i18n="bank.m7.l.1.steps.1.nodes.n1.say"></span></p>
+                    <div class="bq-opts">
+                      <button type="button" class="bq-opt" data-j="0" data-i18n="bank.m7.l.1.steps.1.nodes.n1.o.0.t"></button>
+                      <button type="button" class="bq-opt" data-go="n2" data-j="1" data-i18n="bank.m7.l.1.steps.1.nodes.n1.o.1.t"></button>
+                    </div>
+                    <p class="bq-opt__w" data-w="0" hidden data-i18n="bank.m7.l.1.steps.1.nodes.n1.o.0.w"></p>
+                  </div>
+                  <div class="bq-turn" data-node="n2" hidden>
+                    <p class="bq-bub bq-bub--them"><span data-i18n="bank.m7.l.1.steps.1.nodes.n2.say"></span></p>
+                    <div class="bq-opts">
+                      <button type="button" class="bq-opt" data-j="0" data-i18n="bank.m7.l.1.steps.1.nodes.n2.o.0.t"></button>
+                      <button type="button" class="bq-opt" data-go="win" data-j="1" data-i18n="bank.m7.l.1.steps.1.nodes.n2.o.1.t"></button>
+                    </div>
+                    <p class="bq-opt__w" data-w="0" hidden data-i18n="bank.m7.l.1.steps.1.nodes.n2.o.0.w"></p>
+                  </div>
+                  <div class="bq-call__end bq-call__end--lose" data-node="lose" hidden>
+                    <p class="bq-hang bq-hang--lose" data-i18n="bank.m7.l.1.steps.1.lose.h"></p>
+                    <p data-i18n="bank.m7.l.1.steps.1.lose.why"></p>
+                    <button type="button" class="bq-again" data-call-again data-i18n="bank.common.run.rewind"></button>
+                  </div>
+                  <div class="bq-call__end" data-node="win" hidden>
+                    <p data-i18n="bank.m7.l.1.steps.1.win"></p>
+                    <button type="button" class="bq-again" data-call-again data-i18n="bank.common.run.replay"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bq-st" data-step="2" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.1.steps.2.ask"></p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m7.l.1.steps.2.ask">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m7.l.1.steps.2.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m7.l.1.steps.2.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m7.l.1.steps.2.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m7.l.1.steps.2.o.0.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m7.l.1.steps.2.o.1.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m7.l.1.steps.2.o.2.fb"></p>
+              </div>
+            </div>
+            <div class="bq-st bq-st--q" data-step="3" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last"></p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL"></span></p><p data-i18n="bank.m7.l.1.where"></p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q"></span><span data-i18n="bank.m7.l.1.q"></span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.1.a.0"></button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m7.l.1.a.1"></button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.1.a.2"></button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m7.l.1.ok"></p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden></p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next"></button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone"></span></p>
+          </div>
+        </div>
+        <div class="st-ls__panel bq-p" id="ls-p-k73" role="tabpanel" aria-labelledby="ls-t-k73" tabindex="0" data-ls-panel="k73">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l7-3.webp" srcset="img/studio/bank/l7-3-240.webp 240w, img/studio/bank/l7-3.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m7.l.2.alt" loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">7.3</span> <span data-i18n="bank.m7.l.2.t"></span></h3>
+              <p class="st-ls__d" data-i18n="bank.m7.l.2.d"></p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k73" style="--k:5">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step"></span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.2.steps.0.ask"></p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m7.l.2.steps.0.ask">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m7.l.2.steps.0.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m7.l.2.steps.0.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m7.l.2.steps.0.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m7.l.2.steps.0.o.0.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m7.l.2.steps.0.o.1.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m7.l.2.steps.0.o.2.fb"></p>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="build">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.2.steps.1.ask"></p>
+              <div class="bq-build">
+                <div class="bq-build__slots">
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m7.l.2.steps.1.slots.0.l" data-slot="0">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m7.l.2.steps.1.slots.0.l"></p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m7.l.2.steps.1.slots.0.o.0.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m7.l.2.steps.1.slots.0.o.1.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m7.l.2.steps.1.slots.0.o.2.t"></button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m7.l.2.steps.1.slots.1.l" data-slot="1">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m7.l.2.steps.1.slots.1.l"></p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m7.l.2.steps.1.slots.1.o.0.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m7.l.2.steps.1.slots.1.o.1.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m7.l.2.steps.1.slots.1.o.2.t"></button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m7.l.2.steps.1.slots.2.l" data-slot="2">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m7.l.2.steps.1.slots.2.l"></p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m7.l.2.steps.1.slots.2.o.0.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m7.l.2.steps.1.slots.2.o.1.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m7.l.2.steps.1.slots.2.o.2.t"></button>
+                  </div>
+                </div>
+                <div class="bq-build__out">
+                  <p class="bq-meter"><span data-i18n="bank.m7.l.2.steps.1.meter"></span> <b data-bq-n>0</b><span aria-hidden="true"> / 6</span><span class="st-sr"> / 6</span></p>
+                  <div class="bq-gauge bq-gauge--heat" aria-hidden="true"><i></i></div>
+                  <div class="bq-sms bq-sms--sm bq-build__msg">
+                    <p class="st-label" data-i18n="bank.m7.l.2.steps.1.preview"></p>
+                    <p class="bq-msg__b"><span data-out="0">…</span> <span data-out="1">…</span> <span data-out="2">…</span></p>
+                  </div>
+                </div>
+              </div>
+              <p class="bq-press__fb" aria-live="polite"><span data-build-more hidden data-i18n="bank.m7.l.2.steps.1.more"></span><span data-build-done hidden data-i18n="bank.m7.l.2.steps.1.done"></span></p>
+            </div>
+            <div class="bq-st" data-step="2" data-st="sort">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.2.steps.2.ask"></p>
+              <ol class="bq-links">
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.2.steps.2.o.0.t"></p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m7.l.2.steps.2.o.0.why"></span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.2.steps.2.o.1.t"></p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m7.l.2.steps.2.o.1.why"></span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.2.steps.2.o.2.t"></p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m7.l.2.steps.2.o.2.why"></span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.2.steps.2.o.3.t"></p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m7.l.2.steps.2.o.3.why"></span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.2.steps.2.o.4.t"></p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.real"></button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.scam"></button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right"></b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss"></b> <span data-i18n="bank.m7.l.2.steps.2.o.4.why"></span></p>
+                </li>
+              </ol>
+              <p class="bq-rule" data-st-done hidden data-i18n="bank.m7.l.2.steps.2.done"></p>
+            </div>
+            <div class="bq-st" data-step="3" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.2.steps.3.ask"></p>
+              <div class="bq-sms bq-sms--sm">
+                <p class="bq-msg__top"><span class="bq-msg__ch"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="bank.common.channels.sms"></span></span><b class="bq-msg__from" data-i18n="bank.m7.l.2.steps.3.sms.f"></b></p>
+                <p class="bq-msg__b" data-i18n="bank.m7.l.2.steps.3.sms.b"></p>
+              </div>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m7.l.2.steps.3.ask">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m7.l.2.steps.3.o.0.t"></button>
+                <button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m7.l.2.steps.3.o.1.t"></button>
+                <button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m7.l.2.steps.3.o.2.t"></button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m7.l.2.steps.3.o.0.fb"></p>
+                <p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m7.l.2.steps.3.o.1.fb"></p>
+                <p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m7.l.2.steps.3.o.2.fb"></p>
+              </div>
+            </div>
+            <div class="bq-st bq-st--q" data-step="4" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last"></p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL"></span></p><p data-i18n="bank.m7.l.2.where"></p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q"></span><span data-i18n="bank.m7.l.2.q"></span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.2.a.0"></button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m7.l.2.a.1"></button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.2.a.2"></button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m7.l.2.ok"></p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden></p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next"></button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone"></span></p>
+          </div>
+        </div>
+        <div class="st-ls__panel bq-p" id="ls-p-k74" role="tabpanel" aria-labelledby="ls-t-k74" tabindex="0" data-ls-panel="k74">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l7-4.webp" srcset="img/studio/bank/l7-4-240.webp 240w, img/studio/bank/l7-4.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m7.l.3.alt" loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">7.4</span> <span data-i18n="bank.m7.l.3.t"></span></h3>
+              <p class="st-ls__d" data-i18n="bank.m7.l.3.d"></p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k74" style="--k:4">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step"></span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="call">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.3.steps.0.ask"></p>
+              <div class="bq-call" data-call data-lose="11000">
+                <div class="bq-call__bar"><span class="bq-call__dot" aria-hidden="true"></span><b data-i18n="bank.m7.l.3.steps.0.who.caller"></b><span class="bq-call__no" dir="ltr" aria-hidden="true">+213 •• •• •• ••</span></div>
+                <p class="bq-call__acct"><span data-i18n="bank.m7.l.3.steps.0.acct"></span> <bdi dir="ltr"><span data-bal="41000">41 000</span> DA</bdi></p>
+                <div class="bq-call__log">
+                  <div class="bq-turn" data-node="n0">
+                    <p class="bq-bub bq-bub--them"><span class="st-sr" data-i18n="bank.m7.l.3.steps.0.who.caller"></span><span data-i18n="bank.m7.l.3.steps.0.nodes.n0.say"></span></p>
+                    <div class="bq-opts">
+                      <button type="button" class="bq-opt" data-go="lose" data-j="0" data-i18n="bank.m7.l.3.steps.0.nodes.n0.o.0.t"></button>
+                      <button type="button" class="bq-opt" data-j="1" data-i18n="bank.m7.l.3.steps.0.nodes.n0.o.1.t"></button>
+                      <button type="button" class="bq-opt" data-go="n1" data-j="2" data-i18n="bank.m7.l.3.steps.0.nodes.n0.o.2.t"></button>
+                    </div>
+                    <p class="bq-opt__w" data-w="1" hidden data-i18n="bank.m7.l.3.steps.0.nodes.n0.o.1.w"></p>
+                  </div>
+                  <div class="bq-turn" data-node="n1" hidden>
+                    <p class="bq-bub bq-bub--them"><span class="st-sr" data-i18n="bank.m7.l.3.steps.0.who.caller"></span><span data-i18n="bank.m7.l.3.steps.0.nodes.n1.say"></span></p>
+                    <div class="bq-opts">
+                      <button type="button" class="bq-opt" data-go="lose" data-j="0" data-i18n="bank.m7.l.3.steps.0.nodes.n1.o.0.t"></button>
+                      <button type="button" class="bq-opt" data-go="n2" data-j="1" data-i18n="bank.m7.l.3.steps.0.nodes.n1.o.1.t"></button>
+                    </div>
+                  </div>
+                  <div class="bq-turn" data-node="n2" hidden>
+                    <p class="bq-bub bq-bub--them"><span class="st-sr" data-i18n="bank.m7.l.3.steps.0.who.caller"></span><span data-i18n="bank.m7.l.3.steps.0.nodes.n2.say"></span></p>
+                    <div class="bq-opts">
+                      <button type="button" class="bq-opt" data-j="0" data-i18n="bank.m7.l.3.steps.0.nodes.n2.o.0.t"></button>
+                      <button type="button" class="bq-opt" data-go="win" data-j="1" data-i18n="bank.m7.l.3.steps.0.nodes.n2.o.1.t"></button>
+                    </div>
+                    <p class="bq-opt__w" data-w="0" hidden data-i18n="bank.m7.l.3.steps.0.nodes.n2.o.0.w"></p>
+                  </div>
+                  <div class="bq-call__end bq-call__end--lose" data-node="lose" hidden>
+                    <p class="bq-hang bq-hang--lose" data-i18n="bank.m7.l.3.steps.0.lose.h"></p>
+                    <p data-i18n="bank.m7.l.3.steps.0.lose.why"></p>
+                    <button type="button" class="bq-again" data-call-again data-i18n="bank.common.run.rewind"></button>
+                  </div>
+                  <div class="bq-call__end" data-node="win" hidden>
+                    <p data-i18n="bank.m7.l.3.steps.0.win"></p>
+                    <button type="button" class="bq-again" data-call-again data-i18n="bank.common.run.replay"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="pairs">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.3.steps.1.ask"></p>
+              <div class="bq-pairs__cols">
+                <div class="bq-pairs__col">
+                  <p class="st-label" data-i18n="bank.m7.l.3.steps.1.colA"></p>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="0" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.0.a"></button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="1" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.1.a"></button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="2" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.2.a"></button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="3" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.3.a"></button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="4" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.4.a"></button>
+                </div>
+                <div class="bq-pairs__col">
+                  <p class="st-label" data-i18n="bank.m7.l.3.steps.1.colB"></p>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="3" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.3.b"></button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="0" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.0.b"></button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="4" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.4.b"></button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="1" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.1.b"></button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="2" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.2.b"></button>
+                </div>
+              </div>
+              <p class="bq-meter"><b data-bq-n>0</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+              <p class="bq-pairs__fb" aria-live="polite"><span data-pairs-no hidden data-i18n="bank.m7.l.3.steps.1.no"></span><span data-pairs-done hidden data-i18n="bank.m7.l.3.steps.1.done"></span></p>
+            </div>
+            <div class="bq-st" data-step="2" data-st="build">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.3.steps.2.ask"></p>
+              <div class="bq-build">
+                <div class="bq-build__slots">
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m7.l.3.steps.2.slots.0.l" data-slot="0">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m7.l.3.steps.2.slots.0.l"></p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m7.l.3.steps.2.slots.0.o.0.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m7.l.3.steps.2.slots.0.o.1.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m7.l.3.steps.2.slots.0.o.2.t"></button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m7.l.3.steps.2.slots.1.l" data-slot="1">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m7.l.3.steps.2.slots.1.l"></p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m7.l.3.steps.2.slots.1.o.0.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m7.l.3.steps.2.slots.1.o.1.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m7.l.3.steps.2.slots.1.o.2.t"></button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m7.l.3.steps.2.slots.2.l" data-slot="2">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m7.l.3.steps.2.slots.2.l"></p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m7.l.3.steps.2.slots.2.o.0.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m7.l.3.steps.2.slots.2.o.1.t"></button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m7.l.3.steps.2.slots.2.o.2.t"></button>
+                  </div>
+                </div>
+                <div class="bq-build__out">
+                  <p class="bq-meter"><span data-i18n="bank.m7.l.3.steps.2.meter"></span> <b data-bq-n>0</b><span aria-hidden="true"> / 6</span><span class="st-sr"> / 6</span></p>
+                  <div class="bq-gauge bq-gauge--heat" aria-hidden="true"><i></i></div>
+                  <div class="bq-sms bq-sms--sm bq-build__msg">
+                    <p class="st-label" data-i18n="bank.m7.l.3.steps.2.preview"></p>
+                    <p class="bq-msg__b"><span data-out="0">…</span> <span data-out="1">…</span> <span data-out="2">…</span></p>
+                  </div>
+                </div>
+              </div>
+              <p class="bq-press__fb" aria-live="polite"><span data-build-more hidden data-i18n="bank.m7.l.3.steps.2.more"></span><span data-build-done hidden data-i18n="bank.m7.l.3.steps.2.done"></span></p>
+            </div>
+            <div class="bq-st bq-st--q" data-step="3" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last"></p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL"></span></p><p data-i18n="bank.m7.l.3.where"></p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q"></span><span data-i18n="bank.m7.l.3.q"></span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.3.a.0"></button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m7.l.3.a.1"></button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.3.a.2"></button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m7.l.3.ok"></p>
               <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden></p>
             </div>
           </div>
@@ -1175,7 +2239,7 @@
   </div>
 </section>
 
-<!-- the end of the open modules: shown by hub/banque.js once the eleven lessons are stamped -->
+<!-- the end of the open modules: shown by hub/banque.js once the nineteen lessons are stamped -->
 <section class="st-sec bq-fin" aria-labelledby="fin-h" data-bq-fin hidden>
   <div class="st-wrap bq-fin__in">
     <span class="bq-fin__seal" aria-hidden="true" lang="ja">極</span>
@@ -1256,7 +2320,9 @@
     <a href="#carnet"><span class="st-menu__n" aria-hidden="true" lang="ja">印</span><span data-i18n="bank.hud.title"></span></a>
     <a href="#parcours"><span class="st-menu__n" aria-hidden="true" lang="ja">道</span><span data-i18n="bank.nav.map"></span></a>
     <a href="#m1"><span class="st-menu__n" aria-hidden="true" lang="ja">始</span><span data-i18n="bank.nav.m1"></span></a>
+    <a href="#m3"><span class="st-menu__n" aria-hidden="true" lang="ja">守</span><span data-i18n="bank.nav.m3"></span></a>
     <a href="#m5"><span class="st-menu__n" aria-hidden="true" lang="ja">詐</span><span data-i18n="bank.nav.m5"></span></a>
+    <a href="#m7"><span class="st-menu__n" aria-hidden="true" lang="ja">救</span><span data-i18n="bank.nav.m7"></span></a>
     <a href="#m8"><span class="st-menu__n" aria-hidden="true" lang="ja">極</span><span data-i18n="bank.nav.m8"></span></a>
     <a href="#refs"><span class="st-menu__n" aria-hidden="true" lang="ja">見</span><span data-i18n="bank.nav.refs"></span></a>
     <p class="st-menu__g st-menu__g--night st-label" data-i18n="nav.groupSite"></p>

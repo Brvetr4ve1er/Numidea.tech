@@ -103,11 +103,22 @@
   .bq-build__out{position:static}
   .bq-run__next{width:100%}
 }
+/* modules 3 and 7 (2026-11-30): lines you judge in words, the moves in order, a narrated scene */
+.bq-link__u--t{font-family:var(--f-body);font-size:var(--t-small);border-radius:6px}
+.bq-order{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.bq-ord{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);box-shadow:4px 4px 0 var(--ink);font-family:var(--f-body);font-size:var(--t-body);line-height:1.35;text-align:start;cursor:pointer;transition:transform .12s,box-shadow .12s,background-color .2s}
+.bq-ord:hover:not(.is-set){transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.bq-ord__n{flex:none;display:grid;place-items:center;width:30px;height:30px;border:2px dashed var(--ink);border-radius:50%;font-family:var(--f-mono);font-size:14px}
+.bq-ord.is-set{background:var(--teal);color:var(--cream);box-shadow:0 0 0 var(--ink);transform:translate(4px,4px);cursor:default}
+.bq-ord.is-set .bq-ord__n{border-style:solid;border-color:var(--cream);background:var(--cream);color:var(--teal)}
+.bq-ord.is-no{border-style:dashed;background:var(--paper)}
+.bq-call--narr .bq-call__acct{margin-top:0}
 @media (prefers-reduced-motion:no-preference){
   .bq-st.is-in{animation:bq-st-in .38s cubic-bezier(.2,.8,.2,1) both}
   .bq-fb:not([hidden]),.bq-fx:not([hidden]),.bq-rule:not([hidden]){animation:bq-st-up .32s ease-out both}
   .bq-ledger__l li.is-in{animation:bq-st-up .4s ease-out both}
   .bq-call.is-lost{animation:bq-shake .45s ease-in-out 1}
+  .bq-ord.is-no{animation:bq-shake .45s ease-in-out 1}
   .bq-run__dots li{transition:background-color .3s}
 }
 @keyframes bq-st-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}

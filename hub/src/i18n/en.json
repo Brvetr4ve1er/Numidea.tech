@@ -3442,7 +3442,9 @@
       "aria": "The online banking course",
       "map": "The path",
       "m1": "01 Start",
+      "m3": "03 Defenses",
       "m5": "05 Scams",
+      "m7": "07 Respond",
       "m8": "08 Capstone",
       "refs": "Sources",
       "course": "The banking course"
@@ -3481,7 +3483,7 @@
     "map": {
       "kicker": "/ THE PATH",
       "title": "Eight modules, one habit per lesson.",
-      "lead": "Three modules are open: the start, the scams and the capstone. The other five are on their way.",
+      "lead": "Five modules are open: the start, the defenses, the scams, responding and the capstone. The other three are on their way.",
       "open": "Open",
       "mods": [
         {
@@ -3733,6 +3735,463 @@
             "A bug, I ignore it"
           ],
           "ok": "Yes. An alert informs; it asks for no tap and no code."
+        }
+      ]
+    },
+    "m3": {
+      "kicker": "/ MODULE 03 · DEFENSES",
+      "title": "Strong account defenses.",
+      "lead": "An account has several doors: the password, the code you receive, the phone, the backup email. The scammer looks for the weakest. Here, you shut them one by one.",
+      "sceneAlt": "At night, Yasser looks at his phone; on the desk, a small safe and a security key, and Kūro stands guard in front of a big glowing padlock shield.",
+      "tabs": "The four lessons of module 3",
+      "l": [
+        {
+          "t": "Passphrases",
+          "alt": "Kūro proudly holds a chain of wooden tiles linked like a key, next to a small safe.",
+          "d": "A robot tries billions of passwords a second. Which one lasts longest?",
+          "steps": [
+            {
+              "ask": "Three passwords. Which will the robot take longest to find?",
+              "o": [
+                {
+                  "t": "Yasser1998!",
+                  "fb": "A first name and a birth year: they’re on your profile. The robot tries that kind of mix first."
+                },
+                {
+                  "t": "P@ssw0rd2026",
+                  "fb": "Swapping “a” for “@” and “o” for “0” is an old trick robots know. It’s in their lists."
+                },
+                {
+                  "t": "lamp carpet lemon cliff",
+                  "fb": "Yes. Four words picked at random: long, unrelated to you, and easy to remember. Length beats symbols."
+                }
+              ]
+            },
+            {
+              "ask": "A small shopping site had its passwords stolen. You used the same one for your email. Your move?",
+              "o": [
+                {
+                  "t": "Nothing, it’s only a shop.",
+                  "fb": "The shop was only the way in. With your email, almost everything else can be reset."
+                },
+                {
+                  "t": "I change only the shop password.",
+                  "fb": "The scammer won’t try the shop, he already has that one. He’ll try your email."
+                },
+                {
+                  "t": "I change the email one first, then everywhere I used it, a different one each time.",
+                  "fb": "Yes. Email first, because it opens everything else. And one password per site: a leak then breaks only one door."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "The stolen list circulates online, with your email and password"
+                },
+                {
+                  "t": "A robot tries it on your mailbox: it opens"
+                },
+                {
+                  "t": "It requests “forgot password” everywhere: the links land with him"
+                }
+              ]
+            },
+            {
+              "ask": "Build a password even Kūro couldn’t guess. One line per box.",
+              "slots": [
+                {
+                  "l": "The base",
+                  "o": [
+                    {
+                      "t": "My first name"
+                    },
+                    {
+                      "t": "A dictionary word"
+                    },
+                    {
+                      "t": "Four random words"
+                    }
+                  ]
+                },
+                {
+                  "l": "Where it’s used",
+                  "o": [
+                    {
+                      "t": "Everywhere, it’s simpler"
+                    },
+                    {
+                      "t": "On two or three sites"
+                    },
+                    {
+                      "t": "On one account only"
+                    }
+                  ]
+                },
+                {
+                  "l": "Where it’s kept",
+                  "o": [
+                    {
+                      "t": "On a sticky note on the screen"
+                    },
+                    {
+                      "t": "In a notebook at home"
+                    },
+                    {
+                      "t": "In a password manager"
+                    }
+                  ]
+                }
+              ],
+              "meter": "Strength",
+              "preview": "Your recipe",
+              "more": "The robot would get there eventually. Strengthen a box.",
+              "done": "Solid. A notebook at home is fine; a manager does better, it remembers everything and only fills in the real site."
+            },
+            {
+              "ask": "With thirty accounts, how do you keep thirty different passwords?",
+              "o": [
+                {
+                  "t": "I memorise them all.",
+                  "fb": "Nobody manages it for long. You end up reusing one, and that’s a guaranteed leak."
+                },
+                {
+                  "t": "Variations: Kuro1, Kuro2, Kuro3…",
+                  "fb": "The robot that found Kuro1 tries Kuro2 right away. A variation is the same password."
+                },
+                {
+                  "t": "A manager: one passphrase opens an encrypted vault that remembers the rest.",
+                  "fb": "Yes. And a bonus: it only fills the password on the real address. On a fake page it stays silent, and that should warn you."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "In Algeria as elsewhere, the email linked to your accounts is the master key: it receives the reset links. More and more services also offer passkeys: your phone unlocks instead of a password. When your bank offers it, it’s a good choice.",
+          "q": "Which password best protects your email?",
+          "a": [
+            "The same as the bank one, so you don’t forget",
+            "A phrase of several random words, used nowhere else",
+            "My birth date with a “!”"
+          ],
+          "ok": "Yes. Long, random and unique: all three at once."
+        },
+        {
+          "t": "Two-step verification",
+          "alt": "Kūro, a security key in his paw, stands guard between two doors: one with a padlock, the other with a phone showing a countdown.",
+          "d": "The thief has your password. There’s still a second door… if you shut it.",
+          "steps": [
+            {
+              "ask": "The thief has your password. What still stops him?",
+              "o": [
+                {
+                  "t": "The padlock in the address bar",
+                  "fb": "The padlock encrypts the connection; it doesn’t check who types the password."
+                },
+                {
+                  "t": "A code sent to my phone, which he doesn’t have",
+                  "fb": "Yes. That’s the second step: something you know, plus something you have. One without the other isn’t enough."
+                },
+                {
+                  "t": "Nothing, it’s over",
+                  "fb": "Only if two-step verification is off. Turned on, the password alone opens nothing."
+                }
+              ]
+            },
+            {
+              "ask": "There are several second doors. Tap one, then what you need to know about it.",
+              "pairs": [
+                {
+                  "a": "Code by text",
+                  "b": "Hijacked if your line is stolen"
+                },
+                {
+                  "a": "Authenticator app",
+                  "b": "The code is made inside the phone, nothing travels"
+                },
+                {
+                  "a": "Physical security key",
+                  "b": "Only answers the real site: a fake page gets nothing"
+                },
+                {
+                  "a": "The “Is this you?” prompt",
+                  "b": "Dangerous if you tap “Yes” without having asked for anything"
+                },
+                {
+                  "a": "Printed backup codes",
+                  "b": "Save you if the phone is lost: keep them away from the phone"
+                }
+              ],
+              "colA": "The door",
+              "colB": "What to know",
+              "done": "Five out of five. None is perfect, but any of them beats none.",
+              "no": "Not that pair. Try again."
+            },
+            {
+              "ask": "This text arrives. You weren’t trying to log in. What’s going on?",
+              "sms": {
+                "f": "MaBanque",
+                "b": "Code 731204 to log in. Don’t share it with anyone."
+              },
+              "o": [
+                {
+                  "t": "A glitch, I ignore it.",
+                  "fb": "This code is only sent once someone has typed your password. That someone wasn’t you."
+                },
+                {
+                  "t": "I forward it to the bank to report it.",
+                  "fb": "Never forward a code, even to “the bank”: that’s exactly what the scammer about to call you wants."
+                },
+                {
+                  "t": "Someone has my password: I change it in the official app and tell the bank.",
+                  "fb": "Yes. The second door held, but the first one fell. Shut it before he finds a way to get the code."
+                }
+              ]
+            },
+            {
+              "ask": "Your bank only offers codes by text. Do you turn it on?",
+              "o": [
+                {
+                  "t": "No, texts aren’t perfect.",
+                  "fb": "Not perfect, but far better than nothing: without it, the password alone is enough for the scammer."
+                },
+                {
+                  "t": "Yes, and I also protect my phone line (lesson 3.4).",
+                  "fb": "Yes. Turn on what exists today, and switch to the app or a key when the bank offers them."
+                },
+                {
+                  "t": "No, I’ll wait for something better.",
+                  "fb": "While you wait, the door stays wide open."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "The one-time codes (OTP) sent to cardholders are exactly what the DGSN and Algérie Poste warn about: you give them to nobody. Elsewhere, many banks confirm inside their app instead of by text.",
+          "q": "A verification code arrives when you didn’t ask for one. It means…",
+          "a": [
+            "That the bank is testing your phone",
+            "That someone is trying to get in with your password",
+            "That you should send it back to cancel it"
+          ],
+          "ok": "Yes. Change the password, keep the code to yourself."
+        },
+        {
+          "t": "Fingerprint and face",
+          "alt": "Kūro presses a paw on a glowing fingerprint pad on a big phone screen.",
+          "d": "Your face opens the phone in a second. But what really protects it?",
+          "steps": [
+            {
+              "ask": "Your phone opens with your face, and its backup code is 0000. A thief grabs it. What happens?",
+              "o": [
+                {
+                  "t": "Nothing: without my face, he can’t open it.",
+                  "fb": "Every face or fingerprint phone has a backup code. The thief goes through that."
+                },
+                {
+                  "t": "I turn off face unlock, it’s too risky.",
+                  "fb": "Your face isn’t the problem: it saves you typing the code in front of everyone. The problem is 0000."
+                },
+                {
+                  "t": "The backup code matters as much as the face: I make it long.",
+                  "fb": "Yes. The phone is never stronger than its code. At least six digits, not a date, not 123456."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "He taps “Use passcode”"
+                },
+                {
+                  "t": "He tries 0000: the phone opens"
+                },
+                {
+                  "t": "He opens the banking app with the same code"
+                }
+              ]
+            },
+            {
+              "ask": "Good idea or bad idea?",
+              "lab": {
+                "real": "Good idea",
+                "scam": "Bad idea"
+              },
+              "o": [
+                {
+                  "t": "Adding my brother’s fingerprint to my phone, just in case",
+                  "why": "Every saved fingerprint also opens the banking app and approves your payments."
+                },
+                {
+                  "t": "Opening the banking app with my fingerprint",
+                  "why": "Quick, and nobody sees a code over your shoulder."
+                },
+                {
+                  "t": "A Z-shaped unlock pattern",
+                  "why": "A simple pattern can be guessed from a distance, sometimes from finger smudges on the screen."
+                },
+                {
+                  "t": "Lending my unlocked phone to a stranger for “a call”",
+                  "why": "Unlocked, it gives access to texts, codes and apps in seconds."
+                },
+                {
+                  "t": "A random six-digit code",
+                  "why": "That’s the phone’s real lock; the fingerprint is just a faster key."
+                }
+              ],
+              "done": "Your finger and face stay yours alone. The code has to be strong."
+            },
+            {
+              "ask": "When you put your finger down to pay, where does your fingerprint go?",
+              "o": [
+                {
+                  "t": "To the bank, which compares it",
+                  "fb": "No. The bank never sees your fingerprint."
+                },
+                {
+                  "t": "Online, in a file",
+                  "fb": "No. It never leaves the phone."
+                },
+                {
+                  "t": "Nowhere: a chip in the phone checks and only says “it’s really them”",
+                  "fb": "Yes. That’s why it unlocks the device instead of being a secret you send. And why you don’t add anyone else’s."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "Depending on the phone, face unlock uses a plain camera or a depth sensor; the first is less secure, and some phones say so in their settings. When in doubt, keep the fingerprint or the code for the banking app.",
+          "q": "Your face opens your phone. What really protects it from a thief is…",
+          "a": [
+            "The camera",
+            "The phone’s backup code",
+            "The case"
+          ],
+          "ok": "Yes. Face and fingerprint are shortcuts; the code is the lock."
+        },
+        {
+          "t": "Your number and your email",
+          "alt": "Kūro, fur on end, covers a SIM card with his paw while a grey hand reaches in.",
+          "d": "“Forgot password?”: that door opens with your number or your email. The scammer knows it.",
+          "steps": [
+            {
+              "ask": "Mid-afternoon, at home, your phone suddenly shows “No service”. Your move?",
+              "acct": {
+                "l": "Your balance",
+                "in": "Your phone: No service"
+              },
+              "o": [
+                {
+                  "t": "I restart and wait for it to come back.",
+                  "fb": "It’s a SIM swap: the scammer had your SIM reissued to them. Your text codes now go to them."
+                },
+                {
+                  "t": "I post on Facebook that my number isn’t working.",
+                  "fb": "Mostly the scammer learns that you noticed. And it alerts neither the carrier nor the bank."
+                },
+                {
+                  "t": "I call my carrier from another phone, then my bank.",
+                  "fb": "Yes. “No service” for no reason, somewhere you usually have signal, is an alarm. Minutes count."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "Your line moves to a new SIM, in the scammer’s hands"
+                },
+                {
+                  "t": "He requests “forgot password”: the code lands on his SIM"
+                },
+                {
+                  "t": "55,000 DA transfer to an unknown account"
+                }
+              ]
+            },
+            {
+              "ask": "To pose as you, the scammer collects what’s lying around. Tap a detail, then what he uses it for.",
+              "pairs": [
+                {
+                  "a": "Your birth date in public",
+                  "b": "Answering a security question"
+                },
+                {
+                  "a": "A photo of your ID card sent in a group chat",
+                  "b": "Getting your SIM reissued or opening an account in your name"
+                },
+                {
+                  "a": "Your number posted everywhere",
+                  "b": "A target for fake texts and fake calls"
+                },
+                {
+                  "a": "Your mother’s maiden name",
+                  "b": "The most classic secret question"
+                },
+                {
+                  "a": "A backup email you no longer read",
+                  "b": "Hacking alerts arrive where nobody looks"
+                }
+              ],
+              "colA": "What’s lying around",
+              "colB": "What he uses it for",
+              "done": "Five out of five. The less you leave lying around, the less he has to pose as you.",
+              "no": "Not that pair. Try again."
+            },
+            {
+              "ask": "Lock your backup doors. One line per box.",
+              "slots": [
+                {
+                  "l": "The backup email",
+                  "o": [
+                    {
+                      "t": "An old forgotten address"
+                    },
+                    {
+                      "t": "An address shared with family"
+                    },
+                    {
+                      "t": "My own address, with its own two-step verification"
+                    }
+                  ]
+                },
+                {
+                  "l": "The linked number",
+                  "o": [
+                    {
+                      "t": "An old number I no longer have"
+                    },
+                    {
+                      "t": "A relative’s number"
+                    },
+                    {
+                      "t": "My current number, checked in the app"
+                    }
+                  ]
+                },
+                {
+                  "l": "What I post",
+                  "o": [
+                    {
+                      "t": "Birth date and ID photo"
+                    },
+                    {
+                      "t": "Birth date for friends only"
+                    },
+                    {
+                      "t": "None of that"
+                    }
+                  ]
+                }
+              ],
+              "meter": "Strength of the backup doors",
+              "preview": "Your backup doors",
+              "more": "One door is still ajar. Shut it.",
+              "done": "Well locked. Remember to check the linked number again each time you change SIM or phone."
+            },
+            {}
+          ],
+          "where": "SIM swapping is reported in many countries. For BaridiMob, the press says you can change the number linked to the account or turn BaridiMob off from an Algérie Poste ATM. Elsewhere, ask your carrier whether it offers a PIN or a lock against line transfers.",
+          "q": "“No service” all of a sudden, for no reason, and texts stop arriving. The right reflex?",
+          "a": [
+            "Wait until tomorrow",
+            "Call the carrier and the bank from another phone",
+            "Restart again and again"
+          ],
+          "ok": "Yes. If it’s an outage, you lost ten minutes; if it’s a swap, you saved the account."
         }
       ]
     },
@@ -4133,6 +4592,502 @@
         }
       ]
     },
+    "m7": {
+      "kicker": "/ MODULE 07 · RESPOND",
+      "title": "Monitor, respond, recover.",
+      "lead": "Even careful people get caught. What matters then is the first ten minutes and doing things in the right order. You’ll play them before you ever need them.",
+      "sceneAlt": "At night, Yasser, phone to his ear, holds up a card; Kūro puts a paw on it, next to a big red button, a padlock and a notebook.",
+      "tabs": "The four lessons of module 7",
+      "l": [
+        {
+          "t": "Reading your statements",
+          "alt": "Kūro leans over a long receipt with a big magnifying glass; one line is circled in red.",
+          "d": "Fraud almost always leaves a trace before the big hit. You just have to see it.",
+          "steps": [
+            {
+              "ask": "Your week: groceries, a phone top-up, a cash withdrawal. Nothing else. Read the statement line by line.",
+              "lab": {
+                "real": "That’s me",
+                "scam": "Not me"
+              },
+              "o": [
+                {
+                  "t": "El Baraka grocery · 6,420 DA",
+                  "why": "Your groceries for the week."
+                },
+                {
+                  "t": "APP*VERIF · 30 DA",
+                  "why": "A tiny charge from an unknown name: it’s often the scammer testing the card before the big one."
+                },
+                {
+                  "t": "Phone top-up · 1,000 DA",
+                  "why": "Your top-up."
+                },
+                {
+                  "t": "STREAMPLUS subscription · 1,990 DA",
+                  "why": "You haven’t subscribed to anything. An unknown subscription is fraud, or a forgotten free trial: either way, you check."
+                },
+                {
+                  "t": "ATM withdrawal · 10,000 DA",
+                  "why": "Your withdrawal."
+                }
+              ],
+              "done": "Two lines that aren’t yours. The most dangerous one is the smallest."
+            },
+            {
+              "ask": "That 30 DA charge is almost nothing. What do you do?",
+              "acct": {
+                "l": "Your balance",
+                "in": "Unknown charge: APP*VERIF, 30 DA"
+              },
+              "o": [
+                {
+                  "t": "I let it go, 30 DA is nothing.",
+                  "fb": "The test worked, so the scammer knows the card is live. The real charges come in the next few days."
+                },
+                {
+                  "t": "I’ll wait for next month’s statement to see.",
+                  "fb": "A month is plenty of time to empty the account. The test announces the big charge, it doesn’t replace it."
+                },
+                {
+                  "t": "I block the card and tell my bank today.",
+                  "fb": "Yes. You may lose a day without your card; the scammer loses everything. A new card can always be made."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "Tuesday: 30 DA test goes through"
+                },
+                {
+                  "t": "Wednesday: 24,900 DA online purchase"
+                },
+                {
+                  "t": "Thursday: another 24,900 DA"
+                }
+              ]
+            },
+            {
+              "ask": "To spot a line like that in time, when should you look?",
+              "o": [
+                {
+                  "t": "Once a year, when doing the accounts",
+                  "fb": "The 30 DA test and the big charge fit in the same week. A year later the money is long gone."
+                },
+                {
+                  "t": "Alerts every day, a proper look at the statement every week",
+                  "fb": "Yes. Alerts (module 1) tell you about each charge; the weekly statement catches what they didn’t."
+                },
+                {
+                  "t": "Only when the balance looks low",
+                  "fb": "When the balance looks low, the big charge has already gone through."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "Depending on your bank, the history is in the app, on the website or at the counter. Everywhere the same signs come back: a small charge from an unknown name, a subscription you never asked for, a purchase in a country you’re not in.",
+          "q": "A 25 DA charge from an unknown name shows up on your account. It’s…",
+          "a": [
+            "A harmless mistake",
+            "Maybe a test before a big charge: I block the card and tell the bank",
+            "Normal bank fees"
+          ],
+          "ok": "Yes. Your bank’s fees carry its name; an unknown name gets checked."
+        },
+        {
+          "t": "The emergency plan",
+          "alt": "Kūro, focused, pulls a big red lever; next to it, a bank card is frozen in a block of ice.",
+          "d": "It just happened. Don’t panic: there’s an order, and the order saves the money.",
+          "steps": [
+            {
+              "ask": "You just read the code from your text to a fake adviser. Tap the moves in order, most urgent first.",
+              "meter": "Moves placed",
+              "o": [
+                {
+                  "t": "Block the card: app, the number on the back of the card, or the counter"
+                },
+                {
+                  "t": "Call the bank on its official number and report everything",
+                  "w": "Not yet: as long as the card works, money can leave while you wait on hold."
+                },
+                {
+                  "t": "Change the app password and the email password",
+                  "w": "Important, but later: first shut the tap (the card), then tell the bank."
+                },
+                {
+                  "t": "Write everything down: times, numbers, amounts, screenshots",
+                  "w": "The evidence won’t vanish in ten minutes; the money can."
+                },
+                {
+                  "t": "File a complaint with the police, even with no loss",
+                  "w": "The last move: the complaint is stronger with your notes and the reference from your bank report."
+                }
+              ],
+              "done": "Block, report, secure, write down, file a complaint. That order is on the emergency card in module 8."
+            },
+            {
+              "ask": "Another emergency. Play the evening: each choice changes what happens next.",
+              "acct": "Your account",
+              "nodes": {
+                "n0": {
+                  "say": "At the café. You reach for your phone: it’s no longer on the table. Your banking app is on it.",
+                  "o": [
+                    {
+                      "t": "I search everywhere for an hour.",
+                      "w": "Search, yes, but after blocking. An hour is long for someone who already has the phone."
+                    },
+                    {
+                      "t": "I go home, I’ll deal with it tomorrow."
+                    },
+                    {
+                      "t": "I borrow a phone and call right away."
+                    }
+                  ]
+                },
+                "n1": {
+                  "say": "The waiter lends you his phone. Who do you call first?",
+                  "o": [
+                    {
+                      "t": "My own number, so the thief answers",
+                      "w": "The thief won’t give anything back, and you lose precious minutes."
+                    },
+                    {
+                      "t": "My card’s service, to block it"
+                    }
+                  ]
+                },
+                "n2": {
+                  "say": "Card blocked. That leaves the line and the app: with your SIM, the thief can receive your codes by text.",
+                  "o": [
+                    {
+                      "t": "My phone has a passcode, that’s enough",
+                      "w": "And if the thief saw it over your shoulder? The SIM works in any phone."
+                    },
+                    {
+                      "t": "I call the carrier to block the SIM, and get the number linked to my banking app changed"
+                    }
+                  ]
+                }
+              },
+              "lose": {
+                "h": "Next morning: three transfers from your app.",
+                "why": "All night, the phone, the SIM and the app were in their hands. Every hour of waiting helped them."
+              },
+              "win": "Card, SIM and app shut in a few minutes. Now you can look for the phone calmly, then file a complaint."
+            },
+            {
+              "ask": "Last case. You tapped a trapped link, but you didn’t type anything. Now what?",
+              "o": [
+                {
+                  "t": "Nothing, since I didn’t type anything.",
+                  "fb": "Almost. But some pages ask you to install an app or a “file”: check that nothing was downloaded."
+                },
+                {
+                  "t": "I throw the phone away.",
+                  "fb": "No need. The phone isn’t “infected” by a single tap."
+                },
+                {
+                  "t": "I close the page, check that no app was installed, and watch my alerts for a few days.",
+                  "fb": "Yes. And if an app did get installed, delete it and tell the bank: some take control of the phone."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "For the Edahabia card, the press describes three ways to block it: at the counter, by calling 1530, or in BaridiMob (Services, then block, 30 DA). If it’s the BaridiMob account that was hacked, you can change the linked number or turn BaridiMob off from an Algérie Poste ATM. Elsewhere, the blocking number is on the back of the card.",
+          "q": "You gave your code away by mistake. The very first move?",
+          "a": [
+            "File a complaint",
+            "Block the card and the account",
+            "Change phones"
+          ],
+          "ok": "Yes. The complaint will come, but first you shut the tap."
+        },
+        {
+          "t": "Disputing and reporting",
+          "alt": "Kūro sits up straight holding a folder sealed with red wax, next to a stack of papers and a pen.",
+          "d": "The card is blocked. Now the bank and the law need to be able to act. That takes preparation.",
+          "steps": [
+            {
+              "ask": "A 24,900 DA charge you didn’t make. What do you tell the bank?",
+              "o": [
+                {
+                  "t": "“There’s a problem with my account.”",
+                  "fb": "Too vague: the adviser doesn’t know what to look for, and you waste a call."
+                },
+                {
+                  "t": "“On the 28th, a 24,900 DA charge at this merchant: it wasn’t me. I dispute it and ask for a claim number.”",
+                  "fb": "Yes. The date, the amount, the name, and “it wasn’t me”. The claim number is your proof that you reported it."
+                },
+                {
+                  "t": "I shout: that way they’ll go faster.",
+                  "fb": "The person on the line isn’t to blame, and anger doesn’t replace a date and an amount."
+                }
+              ]
+            },
+            {
+              "ask": "Build your file. Pick one line per box: the stronger it is, the more it counts.",
+              "slots": [
+                {
+                  "l": "The evidence",
+                  "o": [
+                    {
+                      "t": "My memory"
+                    },
+                    {
+                      "t": "A screenshot of the charge"
+                    },
+                    {
+                      "t": "Screenshots of the charge and the texts, with times"
+                    }
+                  ]
+                },
+                {
+                  "l": "When",
+                  "o": [
+                    {
+                      "t": "Next month"
+                    },
+                    {
+                      "t": "This week"
+                    },
+                    {
+                      "t": "The same day"
+                    }
+                  ]
+                },
+                {
+                  "l": "The paper trail",
+                  "o": [
+                    {
+                      "t": "One call, nothing written down"
+                    },
+                    {
+                      "t": "A call and the adviser’s name"
+                    },
+                    {
+                      "t": "A call, then a dated written request I keep a copy of"
+                    }
+                  ]
+                }
+              ],
+              "meter": "Weight of the file",
+              "preview": "Your file",
+              "more": "An adviser could still say “we never got anything”. Make it stronger.",
+              "done": "A solid file: dated evidence, fast, and in writing. That’s what moves a dispute forward."
+            },
+            {
+              "ask": "After the fraud, do these moves help or hurt?",
+              "lab": {
+                "real": "Do it",
+                "scam": "Avoid"
+              },
+              "o": [
+                {
+                  "t": "File a complaint, even with no money lost",
+                  "why": "The complaint opens an investigation and protects you if the scammer uses your name later."
+                },
+                {
+                  "t": "Delete the scammer’s texts to forget",
+                  "why": "They’re your evidence. Screenshot them, keep them."
+                },
+                {
+                  "t": "Keep the bank’s claim number",
+                  "why": "Without it, nothing proves you reported in time."
+                },
+                {
+                  "t": "Reply to the scammer to scare them",
+                  "why": "They aren’t afraid of you, and they learn your number answers. They may come back under another name."
+                },
+                {
+                  "t": "Pay someone who promises to get the money back",
+                  "why": "That’s the classic second scam: it targets the victims of the first one."
+                }
+              ],
+              "done": "Keep the evidence, keep the number, file a complaint. And pay nobody anything more."
+            },
+            {
+              "ask": "Two days later, this text arrives. Your answer?",
+              "sms": {
+                "f": "Recovery Office",
+                "b": "Victim of a bank scam? We recover your money in 72 h. File fee: 5,000 DA."
+              },
+              "o": [
+                {
+                  "t": "I pay: 5,000 DA to get back 24,900 is worth it.",
+                  "fb": "They recover nothing, and they already know you’re a victim: that’s why they’re writing."
+                },
+                {
+                  "t": "I don’t reply: my bank and my complaint are the only channels.",
+                  "fb": "Yes. No genuine service charges upfront to recover stolen money. Add this text to your file."
+                },
+                {
+                  "t": "I ask how they got my number.",
+                  "fb": "They’ll make up a reassuring answer. Not replying at all is safer."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "In Algeria, the press reports the advice to file a complaint with the police or gendarmerie, even if no money was lost, and to contact customer service (1530 for Algérie Poste). Elsewhere, many countries have a national online platform for reporting fraud.",
+          "q": "After a fraud, an “office” offers to get your money back for a fee. It’s…",
+          "a": [
+            "Welcome help",
+            "Often a second scam",
+            "A required step"
+          ],
+          "ok": "Yes. Your bank and your complaint are enough; don’t pay anyone to “recover”."
+        },
+        {
+          "t": "Protecting your family",
+          "alt": "Kūro sits on the lap of a grandmother in a headscarf holding a phone; he rests a protective paw on the screen.",
+          "d": "Scammers often target those least at ease with phones. Your mother calls you…",
+          "steps": [
+            {
+              "ask": "Your mother is worried. Choose your answers: she’ll do what you say.",
+              "who": {
+                "caller": "Mum"
+              },
+              "acct": "Her account",
+              "nodes": {
+                "n0": {
+                  "say": "Hello? A man from the post office called: my card is going to be blocked. He wants the code he just sent me by text. Should I give it to him?",
+                  "o": [
+                    {
+                      "t": "Yes, if he’s from the post office."
+                    },
+                    {
+                      "t": "Do what you think is best, Mum.",
+                      "w": "She called you precisely because she doesn’t know. She needs a clear answer."
+                    },
+                    {
+                      "t": "No! Give nothing and hang up. No real person asks for that code."
+                    }
+                  ]
+                },
+                "n1": {
+                  "say": "He called back. He’s very polite, he knows my name and address, and he says it’s urgent…",
+                  "o": [
+                    {
+                      "t": "Then maybe it’s true."
+                    },
+                    {
+                      "t": "The more he insists, the more fake it is. Let’s call the number on the back of your card together."
+                    }
+                  ]
+                },
+                "n2": {
+                  "say": "All right… The post office says my card is fine. But what do I do next time?",
+                  "o": [
+                    {
+                      "t": "I’ll keep your card and codes, then you’re safe.",
+                      "w": "She loses her independence, and you become the target. A clear rule works better."
+                    },
+                    {
+                      "t": "A simple rule: no code to anyone, and when in doubt, you call me first."
+                    }
+                  ]
+                }
+              },
+              "lose": {
+                "h": "Code given: 30,000 DA gone from her account.",
+                "why": "The code wasn’t for “unblocking” the card, it confirmed the scammer’s payment. She trusted your “yes”."
+              },
+              "win": "Well done. The rule fits in one sentence, and she’ll repeat it. Write it down with the number from the back of her card, next to the phone."
+            },
+            {
+              "ask": "What you notice in a relative, and what it often means. Tap a sign, then its meaning.",
+              "pairs": [
+                {
+                  "a": "An “adviser” calls them often",
+                  "b": "A scammer is laying the ground"
+                },
+                {
+                  "a": "Small withdrawals they can’t explain",
+                  "b": "Someone may be using their card"
+                },
+                {
+                  "a": "An app installed “for the bank” because a stranger asked",
+                  "b": "An app that controls the phone remotely"
+                },
+                {
+                  "a": "A new online friend with money troubles",
+                  "b": "A romance scam in progress"
+                },
+                {
+                  "a": "They’re ashamed and won’t talk about it",
+                  "b": "Normal: reassure first, the fault is the scammer’s"
+                }
+              ],
+              "colA": "The sign",
+              "colB": "What it often means",
+              "done": "Five out of five. The last one matters most: without shame, they tell you in time.",
+              "no": "Not that pair. Try again."
+            },
+            {
+              "ask": "Write the family rule, the one that goes on the fridge. One line per box.",
+              "slots": [
+                {
+                  "l": "Codes",
+                  "o": [
+                    {
+                      "t": "Only to the bank"
+                    },
+                    {
+                      "t": "To nobody on the phone"
+                    },
+                    {
+                      "t": "To nobody, ever, not even me"
+                    }
+                  ]
+                },
+                {
+                  "l": "When someone rushes us",
+                  "o": [
+                    {
+                      "t": "We act fast"
+                    },
+                    {
+                      "t": "We think for a moment"
+                    },
+                    {
+                      "t": "We hang up and call family"
+                    }
+                  ]
+                },
+                {
+                  "l": "The number to call back",
+                  "o": [
+                    {
+                      "t": "The one the caller gives"
+                    },
+                    {
+                      "t": "A number found online"
+                    },
+                    {
+                      "t": "The one on the back of the card, written next to the phone"
+                    }
+                  ]
+                }
+              ],
+              "meter": "Strength of the rule",
+              "preview": "The rule, on the fridge",
+              "more": "A patient scammer would still find a gap. Tighten it.",
+              "done": "A rule with no exceptions: that’s exactly what makes it easy to follow, even under pressure."
+            },
+            {}
+          ],
+          "where": "Everywhere, scammers target older, isolated or less phone-confident people. A short rule, written down and repeated, protects better than a long explanation.",
+          "q": "Your father gave his code to a scammer and he’s ashamed. Your first words?",
+          "a": [
+            "“How could you do that?”",
+            "“It’s not your fault. Let’s block the card together, right now.”",
+            "“Never touch your phone again.”"
+          ],
+          "ok": "Yes. Shame wastes time; blocking the card saves it."
+        }
+      ]
+    },
     "m8": {
       "kicker": "/ MODULE 08 · CAPSTONE",
       "title": "Capstone and safe habits.",
@@ -4338,8 +5293,8 @@
       ]
     },
     "fin": {
-      "t": "Three modules out of eight: well done.",
-      "d": "The next five are coming: transfers, passwords, devices, shopping online, and what to do when it happens. Your logbook will wait for you here."
+      "t": "Five modules out of eight: well done.",
+      "d": "The next three are coming: transfers, devices and shopping online. Your logbook will wait for you here."
     },
     "refs": {
       "kicker": "/ SOURCES",

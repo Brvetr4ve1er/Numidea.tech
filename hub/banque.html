@@ -94,7 +94,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
      (the owner's decision of 2026-11-21). Written by the scratch generator gen-bank.mjs; edit the text in
      hub/src/i18n (the "bank" group). Its head is the Studio's (re-addressed by scripts/build-hub.mjs) plus
      css/banque.css; this file is its body: the hero and the logbook, the path, modules 1, 5 and 8 in the lessons'
-     shell (hub/app.js 13: data-ls="bank1|bank5|bank8"), the sources, the way back. The exercises, the XP and the
+     shell (hub/app.js 13: data-ls="bank1|bank3|bank5|bank7|bank8"), the sources, the way back. The exercises, the XP and the
      ranks are hub/banque.js; progress stays in this browser (localStorage 'numidea-bank', 'numidea-lessons-bank*').
      The messages in the exercises are invented; the facts named come from the sources at the end. -->
 <header class="st-nav">
@@ -103,7 +103,9 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
     <nav class="st-nav__links" data-i18n-aria="bank.nav.aria" aria-label="Le cours de banque en ligne">
       <a href="#parcours" data-i18n="bank.nav.map">Le parcours</a>
       <a href="#m1" data-i18n="bank.nav.m1">01 Débuter</a>
+      <a href="#m3" data-i18n="bank.nav.m3">03 Défenses</a>
       <a href="#m5" data-i18n="bank.nav.m5">05 Arnaques</a>
+      <a href="#m7" data-i18n="bank.nav.m7">07 Réagir</a>
       <a href="#m8" data-i18n="bank.nav.m8">08 Le bilan</a>
       <a class="st-nav__world" href="./" data-i18n="manual.nav.studio">Le Studio</a>
     </nav>
@@ -149,11 +151,11 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
       <ol class="bq-seals">
         <li><a class="bq-seal" href="#m1" data-bq-seal="m1"><span class="bq-seal__k" aria-hidden="true" lang="ja">始</span><span class="bq-seal__n" dir="ltr">01</span><span class="st-sr" data-i18n="bank.map.mods.0.t">Débuter avec la banque en ligne</span></a></li>
         <li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">日</span><span class="bq-seal__n" dir="ltr">02</span><span class="bq-seal__soon" data-i18n="bank.hud.soon">bientôt</span></span></li>
-        <li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">守</span><span class="bq-seal__n" dir="ltr">03</span><span class="bq-seal__soon" data-i18n="bank.hud.soon">bientôt</span></span></li>
+        <li><a class="bq-seal" href="#m3" data-bq-seal="m3"><span class="bq-seal__k" aria-hidden="true" lang="ja">守</span><span class="bq-seal__n" dir="ltr">03</span><span class="st-sr" data-i18n="bank.map.mods.2.t">Des défenses solides</span></a></li>
         <li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">機</span><span class="bq-seal__n" dir="ltr">04</span><span class="bq-seal__soon" data-i18n="bank.hud.soon">bientôt</span></span></li>
         <li><a class="bq-seal" href="#m5" data-bq-seal="m5"><span class="bq-seal__k" aria-hidden="true" lang="ja">詐</span><span class="bq-seal__n" dir="ltr">05</span><span class="st-sr" data-i18n="bank.map.mods.4.t">Reconnaître les arnaques</span></a></li>
         <li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">買</span><span class="bq-seal__n" dir="ltr">06</span><span class="bq-seal__soon" data-i18n="bank.hud.soon">bientôt</span></span></li>
-        <li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">救</span><span class="bq-seal__n" dir="ltr">07</span><span class="bq-seal__soon" data-i18n="bank.hud.soon">bientôt</span></span></li>
+        <li><a class="bq-seal" href="#m7" data-bq-seal="m7"><span class="bq-seal__k" aria-hidden="true" lang="ja">救</span><span class="bq-seal__n" dir="ltr">07</span><span class="st-sr" data-i18n="bank.map.mods.6.t">Surveiller, réagir, récupérer</span></a></li>
         <li><a class="bq-seal" href="#m8" data-bq-seal="m8"><span class="bq-seal__k" aria-hidden="true" lang="ja">極</span><span class="bq-seal__n" dir="ltr">08</span><span class="st-sr" data-i18n="bank.map.mods.7.t">Le bilan et vos réflexes</span></a></li>
       </ol>
       <p class="bq-hud__local" data-i18n="bank.hud.local">Votre progression reste dans ce navigateur. Rien n’est envoyé.</p>
@@ -170,7 +172,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
         <p class="st-kick"><span class="st-seal st-seal--red" aria-hidden="true" lang="ja">道</span><span data-i18n="bank.map.kicker">/ LE PARCOURS</span></p>
         <h2 class="st-h2" id="path-h" data-i18n="bank.map.title">Huit modules, un réflexe par leçon.</h2>
       </div>
-      <p class="st-lead" data-i18n="bank.map.lead">Trois modules sont ouverts : le départ, les arnaques et le bilan. Les cinq autres arrivent.</p>
+      <p class="st-lead" data-i18n="bank.map.lead">Cinq modules sont ouverts : le départ, les défenses, les arnaques, réagir et le bilan. Les trois autres arrivent.</p>
     </div>
     <ol class="bq-map">
       <li class="bq-map__m" data-bq-card="m1" style="--i:0">
@@ -187,12 +189,12 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
         <ul class="bq-map__l"><li data-i18n="bank.map.mods.1.l.0">Virements entre vos comptes</li><li data-i18n="bank.map.mods.1.l.1">Payer quelqu’un sans erreur</li><li data-i18n="bank.map.mods.1.l.2">Factures et prélèvements</li><li data-i18n="bank.map.mods.1.l.3">Le chèque, en sécurité</li></ul>
         <p class="bq-map__soon" data-i18n="bank.hud.soon">bientôt</p>
       </li>
-      <li class="bq-map__m is-soon" style="--i:2">
+      <li class="bq-map__m" data-bq-card="m3" style="--i:2">
         <p class="bq-map__n" dir="ltr" aria-hidden="true">03</p>
         <span class="bq-map__seal" aria-hidden="true" lang="ja">守</span>
         <h3 class="bq-map__t" data-i18n="bank.map.mods.2.t">Des défenses solides</h3>
         <ul class="bq-map__l"><li data-i18n="bank.map.mods.2.l.0">Phrases de passe</li><li data-i18n="bank.map.mods.2.l.1">La double vérification</li><li data-i18n="bank.map.mods.2.l.2">Empreinte et visage</li><li data-i18n="bank.map.mods.2.l.3">Votre numéro et votre e-mail</li></ul>
-        <p class="bq-map__soon" data-i18n="bank.hud.soon">bientôt</p>
+        <a class="bq-map__go" href="#m3"><span data-i18n="bank.map.open">Ouvrir</span><span class="st-sr" data-i18n="bank.map.mods.2.t">Des défenses solides</span><span aria-hidden="true">&nbsp;→</span></a>
       </li>
       <li class="bq-map__m is-soon" style="--i:3">
         <p class="bq-map__n" dir="ltr" aria-hidden="true">04</p>
@@ -215,12 +217,12 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
         <ul class="bq-map__l"><li data-i18n="bank.map.mods.5.l.0">Débit, crédit, virtuelle</li><li data-i18n="bank.map.mods.5.l.1">Portefeuilles numériques</li><li data-i18n="bank.map.mods.5.l.2">Payer sans piège</li><li data-i18n="bank.map.mods.5.l.3">Bloquer, plafonner</li></ul>
         <p class="bq-map__soon" data-i18n="bank.hud.soon">bientôt</p>
       </li>
-      <li class="bq-map__m is-soon" style="--i:6">
+      <li class="bq-map__m" data-bq-card="m7" style="--i:6">
         <p class="bq-map__n" dir="ltr" aria-hidden="true">07</p>
         <span class="bq-map__seal" aria-hidden="true" lang="ja">救</span>
         <h3 class="bq-map__t" data-i18n="bank.map.mods.6.t">Surveiller, réagir, récupérer</h3>
         <ul class="bq-map__l"><li data-i18n="bank.map.mods.6.l.0">Relire ses relevés</li><li data-i18n="bank.map.mods.6.l.1">Le plan d’urgence</li><li data-i18n="bank.map.mods.6.l.2">Contester une opération</li><li data-i18n="bank.map.mods.6.l.3">Protéger ses proches</li></ul>
-        <p class="bq-map__soon" data-i18n="bank.hud.soon">bientôt</p>
+        <a class="bq-map__go" href="#m7"><span data-i18n="bank.map.open">Ouvrir</span><span class="st-sr" data-i18n="bank.map.mods.6.t">Surveiller, réagir, récupérer</span><span aria-hidden="true">&nbsp;→</span></a>
       </li>
       <li class="bq-map__m" data-bq-card="m8" style="--i:7">
         <p class="bq-map__n" dir="ltr" aria-hidden="true">08</p>
@@ -461,6 +463,508 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
               <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m1.l.3.ok">Oui. Une alerte informe ; elle ne demande ni clic ni code.</p>
               <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== MODULE 03 ============================== -->
+<section class="st-sec bq-mod" id="m3" aria-labelledby="m3-h" data-bq-mod="m3">
+  <div class="st-wrap">
+    <header class="bq-mod__head">
+      <div class="bq-mod__copy">
+        <p class="bq-mod__num" aria-hidden="true" dir="ltr">03</p>
+        <p class="st-kick"><span class="st-seal st-seal--red" aria-hidden="true" lang="ja">守</span><span data-i18n="bank.m3.kicker">/ MODULE 03 · LES DÉFENSES</span></p>
+        <h2 class="st-h2 bq-mod__h" id="m3-h" data-i18n="bank.m3.title">Des défenses solides.</h2>
+        <p class="st-lead" data-i18n="bank.m3.lead">Un compte a plusieurs portes : le mot de passe, le code reçu, le téléphone, l’e-mail de secours. L’escroc cherche la plus faible. Ici, vous les fermez une à une.</p>
+      </div>
+      <figure class="bq-mod__fig"><img src="img/studio/bank/m3.webp" width="1600" height="882" srcset="img/studio/bank/m3-800.webp 800w, img/studio/bank/m3.webp 1600w" sizes="(min-width:1100px) 560px, 100vw" data-i18n-alt="bank.m3.sceneAlt" alt="La nuit, Yasser regarde son téléphone ; sur le bureau, un petit coffre-fort et une clé de sécurité, et Kūro monte la garde devant un grand bouclier lumineux en forme de cadenas." loading="lazy" decoding="async"></figure>
+    </header>
+    <div class="st-ls bq-ls" data-ls="bank3" data-ls-bar style="--k:4">
+      <div class="st-ls__head">
+        <div>
+          <p class="st-label" data-i18n="bank.common.hud">Chaque bonne réponse : un tampon et 100 XP. Chaque exercice réussi : 50 XP de plus.</p>
+        </div>
+        <p class="st-ls__pass" data-ls-pass><b data-ls-count>0</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span> <span data-i18n="money.ls.pass">tampons</span></p>
+      </div>
+      <div class="bq-ls__bar" aria-hidden="true"><i></i></div>
+      <div class="st-ls__tabs" role="tablist" data-i18n-aria="bank.m3.tabs" aria-label="Les quatre leçons du module 3">
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k31" aria-controls="ls-p-k31" aria-selected="true" data-ls-tab="k31">
+          <img src="img/studio/bank/l3-1-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">3.1</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m3.l.0.t">Phrases de passe</span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>leçon tamponnée</span>
+        </button>
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k32" aria-controls="ls-p-k32" aria-selected="false" data-ls-tab="k32">
+          <img src="img/studio/bank/l3-2-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">3.2</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m3.l.1.t">La double vérification</span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>leçon tamponnée</span>
+        </button>
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k33" aria-controls="ls-p-k33" aria-selected="false" data-ls-tab="k33">
+          <img src="img/studio/bank/l3-3-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">3.3</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m3.l.2.t">Empreinte et visage</span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>leçon tamponnée</span>
+        </button>
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k34" aria-controls="ls-p-k34" aria-selected="false" data-ls-tab="k34">
+          <img src="img/studio/bank/l3-4-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">3.4</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m3.l.3.t">Votre numéro et votre e-mail</span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>leçon tamponnée</span>
+        </button>
+      </div>
+      <div class="st-ls__panels">
+        <div class="st-ls__panel bq-p" id="ls-p-k31" role="tabpanel" aria-labelledby="ls-t-k31" tabindex="0" data-ls-panel="k31">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l3-1.webp" width="480" height="480" srcset="img/studio/bank/l3-1-240.webp 240w, img/studio/bank/l3-1.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m3.l.0.alt" alt="Kūro tient fièrement une chaîne de tuiles en bois reliées comme une clé, à côté d’un petit coffre-fort." loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">3.1</span> <span data-i18n="bank.m3.l.0.t">Phrases de passe</span></h3>
+              <p class="st-ls__d" data-i18n="bank.m3.l.0.d">Un robot essaie des milliards de mots de passe par seconde. Lequel tient le plus longtemps ?</p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k31" style="--k:5">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step">Étape</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.0.steps.0.ask">Trois mots de passe. Lequel le robot mettra-t-il le plus de temps à trouver ?</p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.0.steps.0.ask" aria-label="Trois mots de passe. Lequel le robot mettra-t-il le plus de temps à trouver ?">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m3.l.0.steps.0.o.0.t">Yasser1998!</button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.0.steps.0.o.1.t">P@ssw0rd2026</button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.0.steps.0.o.2.t">lampe tapis citron falaise</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.0.steps.0.o.0.fb">Un prénom et une année de naissance : c’est sur votre profil. Le robot essaie ce genre de mélange en premier.</p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.0.steps.0.o.1.fb">Remplacer « a » par « @ » et « o » par « 0 », les robots le savent depuis longtemps. C’est dans leurs listes.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.0.steps.0.o.2.fb">Oui. Quatre mots tirés au hasard : long, sans lien avec vous, et facile à retenir. La longueur bat les symboles.</p>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.0.steps.1.ask">Un petit site de vente en ligne s’est fait voler ses mots de passe. Vous utilisiez le même pour votre e-mail. Votre geste ?</p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.0.steps.1.ask" aria-label="Un petit site de vente en ligne s’est fait voler ses mots de passe. Vous utilisiez le même pour votre e-mail. Votre geste ?">
+                <button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m3.l.0.steps.1.o.0.t">Rien, ce n’est qu’une boutique.</button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.0.steps.1.o.1.t">Je change seulement celui de la boutique.</button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.0.steps.1.o.2.t">Je change d’abord celui de l’e-mail, puis partout où je l’ai utilisé, un différent à chaque fois.</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.0.steps.1.o.0.fb">La boutique n’était que la porte d’entrée. Avec votre e-mail, on réinitialise presque tout le reste.</p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.0.steps.1.o.1.fb">L’escroc n’essaiera pas la boutique, il a déjà son mot de passe. Il essaiera votre e-mail.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.0.steps.1.o.2.fb">Oui. L’e-mail d’abord, parce qu’il ouvre tout le reste. Et un mot de passe par site : une fuite ne casse alors qu’une porte.</p>
+              </div>
+              <div class="bq-fx bq-ledger" data-fx-el="ledger" hidden>
+                <ol class="bq-ledger__l">
+                  <li data-seq><span data-i18n="bank.m3.l.0.steps.1.ledger.0.t">La liste volée circule en ligne, avec votre e-mail et votre mot de passe</span></li>
+                  <li data-seq><span data-i18n="bank.m3.l.0.steps.1.ledger.1.t">Un robot l’essaie sur votre boîte e-mail : elle s’ouvre</span></li>
+                  <li data-seq><span data-i18n="bank.m3.l.0.steps.1.ledger.2.t">Il demande « mot de passe oublié » partout : les liens arrivent chez lui</span></li>
+                </ol>
+                <button type="button" class="bq-again" data-rewind data-i18n="bank.common.run.rewind">Rembobiner et rejouer</button>
+              </div>
+            </div>
+            <div class="bq-st" data-step="2" data-st="build">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.0.steps.2.ask">Fabriquez un mot de passe que Kūro lui-même ne devinerait pas. Une ligne par case.</p>
+              <div class="bq-build">
+                <div class="bq-build__slots">
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m3.l.0.steps.2.slots.0.l" aria-label="La base" data-slot="0">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m3.l.0.steps.2.slots.0.l">La base</p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m3.l.0.steps.2.slots.0.o.0.t">Mon prénom</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m3.l.0.steps.2.slots.0.o.1.t">Un mot du dictionnaire</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m3.l.0.steps.2.slots.0.o.2.t">Quatre mots au hasard</button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m3.l.0.steps.2.slots.1.l" aria-label="Où il sert" data-slot="1">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m3.l.0.steps.2.slots.1.l">Où il sert</p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m3.l.0.steps.2.slots.1.o.0.t">Partout, c’est plus simple</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m3.l.0.steps.2.slots.1.o.1.t">Sur deux ou trois sites</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m3.l.0.steps.2.slots.1.o.2.t">Sur un seul compte</button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m3.l.0.steps.2.slots.2.l" aria-label="Où il est gardé" data-slot="2">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m3.l.0.steps.2.slots.2.l">Où il est gardé</p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m3.l.0.steps.2.slots.2.o.0.t">Sur un post-it collé à l’écran</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m3.l.0.steps.2.slots.2.o.1.t">Dans un carnet rangé chez moi</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m3.l.0.steps.2.slots.2.o.2.t">Dans un gestionnaire de mots de passe</button>
+                  </div>
+                </div>
+                <div class="bq-build__out">
+                  <p class="bq-meter"><span data-i18n="bank.m3.l.0.steps.2.meter">Solidité</span> <b data-bq-n>0</b><span aria-hidden="true"> / 6</span><span class="st-sr"> / 6</span></p>
+                  <div class="bq-gauge bq-gauge--heat" aria-hidden="true"><i></i></div>
+                  <div class="bq-sms bq-sms--sm bq-build__msg">
+                    <p class="st-label" data-i18n="bank.m3.l.0.steps.2.preview">Votre recette</p>
+                    <p class="bq-msg__b"><span data-out="0">…</span> <span data-out="1">…</span> <span data-out="2">…</span></p>
+                  </div>
+                </div>
+              </div>
+              <p class="bq-press__fb" aria-live="polite"><span data-build-more hidden data-i18n="bank.m3.l.0.steps.2.more">Le robot finirait par le trouver. Renforcez une case.</span><span data-build-done hidden data-i18n="bank.m3.l.0.steps.2.done">Solide. Le carnet chez vous est acceptable ; le gestionnaire fait mieux, il retient tout et ne remplit que le vrai site.</span></p>
+            </div>
+            <div class="bq-st" data-step="3" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.0.steps.3.ask">Avec trente comptes, comment garder trente mots de passe différents ?</p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.0.steps.3.ask" aria-label="Avec trente comptes, comment garder trente mots de passe différents ?">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m3.l.0.steps.3.o.0.t">Je les retiens tous de tête.</button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.0.steps.3.o.1.t">Une variante : Kuro1, Kuro2, Kuro3…</button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.0.steps.3.o.2.t">Un gestionnaire : une seule phrase de passe ouvre un coffre chiffré qui retient les autres.</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.0.steps.3.o.0.fb">Personne n’y arrive longtemps. On finit par réutiliser le même, et c’est la fuite assurée.</p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.0.steps.3.o.1.fb">Le robot qui a trouvé Kuro1 essaie aussitôt Kuro2. Une variante, c’est le même mot de passe.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.0.steps.3.o.2.fb">Oui. Et bonus : il ne remplit le mot de passe que sur la vraie adresse. Sur une fausse page, il reste muet, et ça doit vous alerter.</p>
+              </div>
+            </div>
+            <div class="bq-st bq-st--q" data-step="4" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last">Dernière étape : la question qui vaut le tampon.</p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">CHEZ NOUS, AILLEURS</span></p><p data-i18n="bank.m3.l.0.where">En Algérie comme ailleurs, l’e-mail lié à vos comptes est la clé maîtresse : il reçoit les liens de réinitialisation. De plus en plus de services proposent aussi des « clés d’accès » (passkeys) : le téléphone se déverrouille à la place du mot de passe. Quand votre banque le propose, c’est un bon choix.</p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">LA QUESTION</span><span data-i18n="bank.m3.l.0.q">Quel mot de passe protège le mieux votre e-mail ?</span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.0.a.0">Le même que celui de la banque, pour ne pas l’oublier</button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m3.l.0.a.1">Une phrase de plusieurs mots au hasard, utilisée nulle part ailleurs</button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.0.a.2">Ma date de naissance avec un « ! »</button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m3.l.0.ok">Oui. Longue, au hasard, et unique : les trois à la fois.</p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">Continuer</button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">Exercice réussi : +50 XP.</span></p>
+          </div>
+        </div>
+        <div class="st-ls__panel bq-p" id="ls-p-k32" role="tabpanel" aria-labelledby="ls-t-k32" tabindex="0" data-ls-panel="k32">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l3-2.webp" width="480" height="480" srcset="img/studio/bank/l3-2-240.webp 240w, img/studio/bank/l3-2.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m3.l.1.alt" alt="Kūro, une clé de sécurité à la patte, monte la garde entre deux portes : l’une a un cadenas, l’autre un téléphone avec un compte à rebours." loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">3.2</span> <span data-i18n="bank.m3.l.1.t">La double vérification</span></h3>
+              <p class="st-ls__d" data-i18n="bank.m3.l.1.d">Le voleur a votre mot de passe. Il reste une deuxième porte… si vous l’avez fermée.</p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k32" style="--k:5">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step">Étape</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.1.steps.0.ask">Le voleur a votre mot de passe. Qu’est-ce qui l’arrête encore ?</p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.1.steps.0.ask" aria-label="Le voleur a votre mot de passe. Qu’est-ce qui l’arrête encore ?">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m3.l.1.steps.0.o.0.t">Le cadenas dans la barre d’adresse</button>
+                <button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m3.l.1.steps.0.o.1.t">Un code qui arrive sur mon téléphone, qu’il n’a pas</button>
+                <button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m3.l.1.steps.0.o.2.t">Rien, c’est fini</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.1.steps.0.o.0.fb">Le cadenas chiffre la connexion, il ne vérifie pas qui tape le mot de passe.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m3.l.1.steps.0.o.1.fb">Oui. C’est la deuxième vérification : quelque chose que vous savez, plus quelque chose que vous avez. L’un sans l’autre ne suffit pas.</p>
+                <p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m3.l.1.steps.0.o.2.fb">Seulement si la double vérification est éteinte. Allumée, le mot de passe seul n’ouvre plus rien.</p>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="pairs">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.1.steps.1.ask">Il existe plusieurs deuxièmes portes. Touchez-en une, puis ce qu’il faut savoir d’elle.</p>
+              <div class="bq-pairs__cols">
+                <div class="bq-pairs__col">
+                  <p class="st-label" data-i18n="bank.m3.l.1.steps.1.colA">La porte</p>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="0" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.0.a">Le code par SMS</button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="1" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.1.a">L’appli d’authentification</button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="2" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.2.a">La clé de sécurité physique</button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="3" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.3.a">La notification « C’est vous ? »</button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="4" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.4.a">Les codes de secours imprimés</button>
+                </div>
+                <div class="bq-pairs__col">
+                  <p class="st-label" data-i18n="bank.m3.l.1.steps.1.colB">Ce qu’il faut savoir</p>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="3" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.3.b">Dangereuse si on touche « Oui » sans rien avoir demandé</button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="0" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.0.b">Détourné si on vole votre ligne</button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="4" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.4.b">Vous sauvent si le téléphone est perdu : à garder hors du téléphone</button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="1" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.1.b">Le code est calculé dans le téléphone, rien ne voyage</button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="2" aria-pressed="false" data-i18n="bank.m3.l.1.steps.1.pairs.2.b">Ne répond qu’au vrai site : une fausse page n’obtient rien</button>
+                </div>
+              </div>
+              <p class="bq-meter"><b data-bq-n>0</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+              <p class="bq-pairs__fb" aria-live="polite"><span data-pairs-no hidden data-i18n="bank.m3.l.1.steps.1.no">Pas cette paire. Réessayez.</span><span data-pairs-done hidden data-i18n="bank.m3.l.1.steps.1.done">Cinq sur cinq. Aucune n’est parfaite, mais n’importe laquelle vaut mieux qu’aucune.</span></p>
+            </div>
+            <div class="bq-st" data-step="2" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.1.steps.2.ask">Ce SMS arrive. Vous n’essayiez pas de vous connecter. Que se passe-t-il ?</p>
+              <div class="bq-sms bq-sms--sm">
+                <p class="bq-msg__top"><span class="bq-msg__ch"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="bank.common.channels.sms">SMS</span></span><b class="bq-msg__from" data-i18n="bank.m3.l.1.steps.2.sms.f">MaBanque</b></p>
+                <p class="bq-msg__b" data-i18n="bank.m3.l.1.steps.2.sms.b">Code 731204 pour vous connecter. Ne le communiquez à personne.</p>
+              </div>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.1.steps.2.ask" aria-label="Ce SMS arrive. Vous n’essayiez pas de vous connecter. Que se passe-t-il ?">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m3.l.1.steps.2.o.0.t">Un bug, j’ignore.</button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.1.steps.2.o.1.t">Je le transfère à la banque pour signaler.</button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.1.steps.2.o.2.t">Quelqu’un a mon mot de passe : je le change dans l’appli officielle et je préviens la banque.</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.1.steps.2.o.0.fb">Ce code ne part que si quelqu’un a tapé votre mot de passe. Ce quelqu’un, ce n’était pas vous.</p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.1.steps.2.o.1.fb">On ne transfère jamais un code, même à « la banque » : c’est exactement ce que veut l’escroc qui va vous appeler.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.1.steps.2.o.2.fb">Oui. La deuxième porte a tenu, mais la première est tombée. Refermez-la avant qu’il trouve un moyen d’obtenir le code.</p>
+              </div>
+            </div>
+            <div class="bq-st" data-step="3" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.1.steps.3.ask">Votre banque ne propose que le code par SMS. Vous l’activez ?</p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.1.steps.3.ask" aria-label="Votre banque ne propose que le code par SMS. Vous l’activez ?">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m3.l.1.steps.3.o.0.t">Non, le SMS n’est pas parfait.</button>
+                <button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m3.l.1.steps.3.o.1.t">Oui, et je protège aussi ma ligne téléphonique (leçon 3.4).</button>
+                <button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m3.l.1.steps.3.o.2.t">Non, j’attends qu’ils proposent mieux.</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.1.steps.3.o.0.fb">Pas parfait, mais beaucoup mieux que rien : sans lui, le mot de passe seul suffit à l’escroc.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m3.l.1.steps.3.o.1.fb">Oui. Activez ce qui existe aujourd’hui, et passez à l’appli ou à la clé le jour où la banque les propose.</p>
+                <p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m3.l.1.steps.3.o.2.fb">Pendant l’attente, la porte reste grande ouverte.</p>
+              </div>
+            </div>
+            <div class="bq-st bq-st--q" data-step="4" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last">Dernière étape : la question qui vaut le tampon.</p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">CHEZ NOUS, AILLEURS</span></p><p data-i18n="bank.m3.l.1.where">Les codes à usage unique (OTP) envoyés aux titulaires de cartes sont exactement ceux contre lesquels la DGSN et Algérie Poste mettent en garde : on ne les donne à personne. Ailleurs, beaucoup de banques font valider dans leur appli au lieu du SMS.</p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">LA QUESTION</span><span data-i18n="bank.m3.l.1.q">Un code de vérification arrive alors que vous n’avez rien demandé. Cela veut dire…</span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.1.a.0">Que la banque teste votre téléphone</button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m3.l.1.a.1">Que quelqu’un essaie d’entrer avec votre mot de passe</button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.1.a.2">Qu’il faut le renvoyer pour l’annuler</button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m3.l.1.ok">Oui. Changez le mot de passe, gardez le code pour vous.</p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">Continuer</button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">Exercice réussi : +50 XP.</span></p>
+          </div>
+        </div>
+        <div class="st-ls__panel bq-p" id="ls-p-k33" role="tabpanel" aria-labelledby="ls-t-k33" tabindex="0" data-ls-panel="k33">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l3-3.webp" width="480" height="480" srcset="img/studio/bank/l3-3-240.webp 240w, img/studio/bank/l3-3.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m3.l.2.alt" alt="Kūro pose une patte sur une empreinte lumineuse affichée sur l’écran d’un grand téléphone." loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">3.3</span> <span data-i18n="bank.m3.l.2.t">Empreinte et visage</span></h3>
+              <p class="st-ls__d" data-i18n="bank.m3.l.2.d">Le visage ouvre le téléphone en une seconde. Mais qu’est-ce qui le protège vraiment ?</p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k33" style="--k:4">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step">Étape</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.2.steps.0.ask">Votre téléphone s’ouvre avec votre visage, et son code de secours est 0000. Un voleur le prend. Que se passe-t-il ?</p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.2.steps.0.ask" aria-label="Votre téléphone s’ouvre avec votre visage, et son code de secours est 0000. Un voleur le prend. Que se passe-t-il ?">
+                <button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m3.l.2.steps.0.o.0.t">Rien : sans mon visage, il ne peut pas l’ouvrir.</button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.2.steps.0.o.1.t">Je désactive le visage, c’est trop risqué.</button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.2.steps.0.o.2.t">Le code de secours compte autant que le visage : je le choisis long.</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.2.steps.0.o.0.fb">Tout téléphone à visage ou empreinte a un code de secours. Le voleur passe par là.</p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.2.steps.0.o.1.fb">Le visage n’est pas le problème : il évite de taper le code devant tout le monde. Le problème, c’est 0000.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.2.steps.0.o.2.fb">Oui. Le téléphone n’est jamais plus solide que son code. Six chiffres au moins, pas une date, pas 123456.</p>
+              </div>
+              <div class="bq-fx bq-ledger" data-fx-el="ledger" hidden>
+                <ol class="bq-ledger__l">
+                  <li data-seq><span data-i18n="bank.m3.l.2.steps.0.ledger.0.t">Il touche « Utiliser le code »</span></li>
+                  <li data-seq><span data-i18n="bank.m3.l.2.steps.0.ledger.1.t">Il essaie 0000 : le téléphone s’ouvre</span></li>
+                  <li data-seq><span data-i18n="bank.m3.l.2.steps.0.ledger.2.t">Il ouvre l’appli bancaire avec le même code</span></li>
+                </ol>
+                <button type="button" class="bq-again" data-rewind data-i18n="bank.common.run.rewind">Rembobiner et rejouer</button>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="sort">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.2.steps.1.ask">Bonne ou mauvaise idée ?</p>
+              <ol class="bq-links">
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m3.l.2.steps.1.o.0.t">Enregistrer l’empreinte de mon frère sur mon téléphone, pour dépanner</p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.real">Bonne idée</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.scam">Mauvaise idée</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m3.l.2.steps.1.o.0.why">Chaque empreinte enregistrée ouvre aussi l’appli bancaire et valide vos paiements.</span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m3.l.2.steps.1.o.1.t">Ouvrir l’appli bancaire avec mon empreinte</p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.real">Bonne idée</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.scam">Mauvaise idée</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m3.l.2.steps.1.o.1.why">Rapide, et personne ne voit un code par-dessus votre épaule.</span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m3.l.2.steps.1.o.2.t">Un schéma en forme de Z pour déverrouiller</p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.real">Bonne idée</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.scam">Mauvaise idée</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m3.l.2.steps.1.o.2.why">Un schéma simple se devine à distance, et parfois aux traces de doigts sur l’écran.</span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m3.l.2.steps.1.o.3.t">Prêter mon téléphone déverrouillé à un inconnu pour « un appel »</p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.real">Bonne idée</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.scam">Mauvaise idée</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m3.l.2.steps.1.o.3.why">Ouvert, il donne accès aux SMS, aux codes et aux applis en quelques secondes.</span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m3.l.2.steps.1.o.4.t">Un code de six chiffres au hasard</p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.real">Bonne idée</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m3.l.2.steps.1.lab.scam">Mauvaise idée</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m3.l.2.steps.1.o.4.why">C’est la vraie serrure du téléphone ; l’empreinte n’est qu’une clé plus rapide.</span></p>
+                </li>
+              </ol>
+              <p class="bq-rule" data-st-done hidden data-i18n="bank.m3.l.2.steps.1.done">Votre doigt et votre visage restent à vous seul. Le code, lui, doit être solide.</p>
+            </div>
+            <div class="bq-st" data-step="2" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.2.steps.2.ask">Quand vous posez le doigt pour payer, où va votre empreinte ?</p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.2.steps.2.ask" aria-label="Quand vous posez le doigt pour payer, où va votre empreinte ?">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m3.l.2.steps.2.o.0.t">À la banque, qui la compare</button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.2.steps.2.o.1.t">Sur Internet, dans un fichier</button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.2.steps.2.o.2.t">Nulle part : une puce du téléphone vérifie et dit seulement « c’est bien lui »</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.2.steps.2.o.0.fb">Non. La banque ne voit jamais votre empreinte.</p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.2.steps.2.o.1.fb">Non. Elle ne quitte pas le téléphone.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.2.steps.2.o.2.fb">Oui. C’est pour ça qu’elle sert à déverrouiller l’appareil, pas de secret à envoyer. Et qu’on ne l’« enregistre » pour personne d’autre.</p>
+              </div>
+            </div>
+            <div class="bq-st bq-st--q" data-step="3" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last">Dernière étape : la question qui vaut le tampon.</p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">CHEZ NOUS, AILLEURS</span></p><p data-i18n="bank.m3.l.2.where">Selon le téléphone, le déverrouillage par le visage se fait avec une simple caméra ou avec un capteur en relief ; le premier est moins sûr, et certains téléphones le disent dans leurs réglages. Dans le doute, gardez l’empreinte ou le code pour l’appli bancaire.</p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">LA QUESTION</span><span data-i18n="bank.m3.l.2.q">Le visage ouvre votre téléphone. Ce qui le protège vraiment d’un voleur, c’est…</span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.2.a.0">La caméra</button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m3.l.2.a.1">Le code de secours du téléphone</button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.2.a.2">La coque</button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m3.l.2.ok">Oui. Visage et empreinte sont des raccourcis ; le code est la serrure.</p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">Continuer</button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">Exercice réussi : +50 XP.</span></p>
+          </div>
+        </div>
+        <div class="st-ls__panel bq-p" id="ls-p-k34" role="tabpanel" aria-labelledby="ls-t-k34" tabindex="0" data-ls-panel="k34">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l3-4.webp" width="480" height="480" srcset="img/studio/bank/l3-4-240.webp 240w, img/studio/bank/l3-4.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m3.l.3.alt" alt="Kūro, le poil hérissé, couvre une carte SIM de sa patte pendant qu’une main grise s’approche." loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">3.4</span> <span data-i18n="bank.m3.l.3.t">Votre numéro et votre e-mail</span></h3>
+              <p class="st-ls__d" data-i18n="bank.m3.l.3.d">« Mot de passe oublié ? » : cette porte-là s’ouvre avec votre numéro ou votre e-mail. L’escroc le sait.</p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k34" style="--k:4">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step">Étape</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.3.steps.0.ask">En pleine journée, chez vous, votre téléphone affiche soudain « Pas de service ». Votre geste ?</p>
+              <div class="bq-acct">
+                <div class="bq-acct__bal"><p class="st-label" data-i18n="bank.m3.l.3.steps.0.acct.l">Votre solde</p><p class="bq-acct__v"><bdi dir="ltr"><span data-bal="62000">62 000</span> DA</bdi></p></div>
+                <p class="bq-acct__in" data-i18n="bank.m3.l.3.steps.0.acct.in">Votre téléphone : Pas de service</p>
+              </div>
+
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m3.l.3.steps.0.ask" aria-label="En pleine journée, chez vous, votre téléphone affiche soudain « Pas de service ». Votre geste ?">
+                <button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m3.l.3.steps.0.o.0.t">Je redémarre et j’attends que ça revienne.</button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m3.l.3.steps.0.o.1.t">Je poste sur Facebook que mon numéro ne marche plus.</button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m3.l.3.steps.0.o.2.t">J’appelle mon opérateur depuis un autre téléphone, puis ma banque.</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m3.l.3.steps.0.o.0.fb">C’est un détournement de ligne : l’escroc a fait refaire votre puce à son nom. Vos codes par SMS arrivent chez lui.</p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m3.l.3.steps.0.o.1.fb">L’escroc apprend surtout que vous l’avez remarqué. Et ça ne prévient ni l’opérateur ni la banque.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m3.l.3.steps.0.o.2.fb">Oui. « Pas de service » sans raison, à un endroit où le réseau passe d’habitude, est un signal d’alarme. Quelques minutes comptent.</p>
+              </div>
+              <div class="bq-fx bq-ledger" data-fx-el="ledger" hidden>
+                <ol class="bq-ledger__l">
+                  <li data-seq data-to="62000"><span data-i18n="bank.m3.l.3.steps.0.ledger.0.t">Votre ligne passe sur une nouvelle puce, chez l’escroc</span></li>
+                  <li data-seq data-to="62000"><span data-i18n="bank.m3.l.3.steps.0.ledger.1.t">Il demande « mot de passe oublié » : le code arrive sur sa puce</span></li>
+                  <li data-seq data-to="7000"><span data-i18n="bank.m3.l.3.steps.0.ledger.2.t">Virement de 55 000 DA vers un compte inconnu</span></li>
+                </ol>
+                <button type="button" class="bq-again" data-rewind data-i18n="bank.common.run.rewind">Rembobiner et rejouer</button>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="pairs">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.3.steps.1.ask">Pour se faire passer pour vous, l’escroc ramasse ce qui traîne. Touchez une info, puis à quoi elle lui sert.</p>
+              <div class="bq-pairs__cols">
+                <div class="bq-pairs__col">
+                  <p class="st-label" data-i18n="bank.m3.l.3.steps.1.colA">Ce qui traîne</p>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="0" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.0.a">Votre date de naissance en public</button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="1" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.1.a">Une photo de votre pièce d’identité envoyée dans un groupe</button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="2" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.2.a">Votre numéro affiché partout</button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="3" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.3.a">Le nom de jeune fille de votre mère</button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="4" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.4.a">Un e-mail de secours que vous ne lisez plus</button>
+                </div>
+                <div class="bq-pairs__col">
+                  <p class="st-label" data-i18n="bank.m3.l.3.steps.1.colB">À quoi ça lui sert</p>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="3" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.3.b">La question secrète la plus classique</button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="0" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.0.b">Répondre à une question de sécurité</button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="4" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.4.b">Les alertes de piratage arrivent là où personne ne regarde</button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="1" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.1.b">Faire refaire votre puce ou ouvrir un compte à votre nom</button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="2" aria-pressed="false" data-i18n="bank.m3.l.3.steps.1.pairs.2.b">Cible des faux SMS et des faux appels</button>
+                </div>
+              </div>
+              <p class="bq-meter"><b data-bq-n>0</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+              <p class="bq-pairs__fb" aria-live="polite"><span data-pairs-no hidden data-i18n="bank.m3.l.3.steps.1.no">Pas cette paire. Réessayez.</span><span data-pairs-done hidden data-i18n="bank.m3.l.3.steps.1.done">Cinq sur cinq. Moins vous en laissez traîner, moins il a de quoi se faire passer pour vous.</span></p>
+            </div>
+            <div class="bq-st" data-step="2" data-st="build">
+              <p class="bq-st__ask" data-i18n="bank.m3.l.3.steps.2.ask">Verrouillez vos portes de secours. Une ligne par case.</p>
+              <div class="bq-build">
+                <div class="bq-build__slots">
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m3.l.3.steps.2.slots.0.l" aria-label="L’e-mail de secours" data-slot="0">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m3.l.3.steps.2.slots.0.l">L’e-mail de secours</p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m3.l.3.steps.2.slots.0.o.0.t">Une vieille adresse oubliée</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m3.l.3.steps.2.slots.0.o.1.t">Une adresse partagée avec la famille</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m3.l.3.steps.2.slots.0.o.2.t">Mon adresse, avec sa propre double vérification</button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m3.l.3.steps.2.slots.1.l" aria-label="Le numéro lié" data-slot="1">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m3.l.3.steps.2.slots.1.l">Le numéro lié</p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m3.l.3.steps.2.slots.1.o.0.t">Un ancien numéro que je n’ai plus</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m3.l.3.steps.2.slots.1.o.1.t">Le numéro d’un proche</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m3.l.3.steps.2.slots.1.o.2.t">Mon numéro actuel, vérifié dans l’appli</button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m3.l.3.steps.2.slots.2.l" aria-label="Ce que je publie" data-slot="2">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m3.l.3.steps.2.slots.2.l">Ce que je publie</p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m3.l.3.steps.2.slots.2.o.0.t">Date de naissance et photo de pièce d’identité</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m3.l.3.steps.2.slots.2.o.1.t">Date de naissance pour les amis seulement</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m3.l.3.steps.2.slots.2.o.2.t">Rien de tout ça</button>
+                  </div>
+                </div>
+                <div class="bq-build__out">
+                  <p class="bq-meter"><span data-i18n="bank.m3.l.3.steps.2.meter">Solidité des portes de secours</span> <b data-bq-n>0</b><span aria-hidden="true"> / 6</span><span class="st-sr"> / 6</span></p>
+                  <div class="bq-gauge bq-gauge--heat" aria-hidden="true"><i></i></div>
+                  <div class="bq-sms bq-sms--sm bq-build__msg">
+                    <p class="st-label" data-i18n="bank.m3.l.3.steps.2.preview">Vos portes de secours</p>
+                    <p class="bq-msg__b"><span data-out="0">…</span> <span data-out="1">…</span> <span data-out="2">…</span></p>
+                  </div>
+                </div>
+              </div>
+              <p class="bq-press__fb" aria-live="polite"><span data-build-more hidden data-i18n="bank.m3.l.3.steps.2.more">Une porte reste entrouverte. Fermez-la.</span><span data-build-done hidden data-i18n="bank.m3.l.3.steps.2.done">Bien fermé. Pensez à revérifier le numéro lié chaque fois que vous changez de puce ou de téléphone.</span></p>
+            </div>
+            <div class="bq-st bq-st--q" data-step="3" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last">Dernière étape : la question qui vaut le tampon.</p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">CHEZ NOUS, AILLEURS</span></p><p data-i18n="bank.m3.l.3.where">Le détournement de ligne (« SIM swap ») est signalé dans de nombreux pays. Pour BaridiMob, la presse indique qu’on peut changer le numéro lié au compte ou désactiver BaridiMob depuis un distributeur d’Algérie Poste. Ailleurs, demandez à votre opérateur s’il propose un code ou un verrou contre le transfert de ligne.</p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">LA QUESTION</span><span data-i18n="bank.m3.l.3.q">« Pas de service » d’un coup, sans raison, et les SMS n’arrivent plus. Le bon réflexe ?</span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.3.a.0">Attendre demain</button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m3.l.3.a.1">Appeler l’opérateur et la banque depuis un autre téléphone</button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m3.l.3.a.2">Redémarrer encore et encore</button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m3.l.3.ok">Oui. Si c’est une panne, vous aurez perdu dix minutes ; si c’est un détournement, vous aurez sauvé le compte.</p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">Continuer</button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">Exercice réussi : +50 XP.</span></p>
           </div>
         </div>
       </div>
@@ -759,6 +1263,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
                 <div class="bq-acct__bal"><p class="st-label" data-i18n="bank.m5.l.2.steps.0.acct.l">Solde affiché</p><p class="bq-acct__v"><bdi dir="ltr"><span data-bal="70000">70 000</span> DA</bdi></p></div>
                 <p class="bq-acct__in" data-i18n="bank.m5.l.2.steps.0.acct.in">Virement reçu : + 40 000 DA (en attente)</p>
               </div>
+
               <div class="bq-chat"><p class="bq-bub bq-bub--them"><b class="bq-bub__who" data-i18n="bank.m5.l.2.steps.0.who">L’acheteur</b> <span data-i18n="bank.m5.l.2.steps.0.chat">Oups, j’ai envoyé 40 000 au lieu de 25 000 ! Vous pouvez me rendre les 15 000 DA ? C’est urgent, svp 🙏</span></p></div>
               <div class="bq-chs" role="group" data-i18n-aria="bank.m5.l.2.steps.0.ask" aria-label="Votre appli affiche le virement. L’acheteur écrit aussitôt. Que faites-vous ?">
                 <button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m5.l.2.steps.0.o.0.t">Je lui renvoie 15 000 DA, c’est honnête.</button>
@@ -852,7 +1357,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
             </div>
             <div class="bq-st" data-step="0" data-st="call">
               <p class="bq-st__ask" data-i18n="bank.m5.l.3.steps.0.ask">Vous décrochez. Choisissez vos répliques : il existe plusieurs chemins, et un seul piège.</p>
-              <div class="bq-call" data-call>
+              <div class="bq-call" data-call data-lose="10500">
                 <div class="bq-call__bar"><span class="bq-call__dot" aria-hidden="true"></span><b data-i18n="bank.m5.l.3.steps.0.who.caller">L’appelant</b><span class="bq-call__no" dir="ltr" aria-hidden="true">+213 •• •• •• ••</span></div>
                 <p class="bq-call__acct"><span data-i18n="bank.m5.l.3.steps.0.acct">Votre compte</span> <bdi dir="ltr"><span data-bal="48500">48 500</span> DA</bdi></p>
                 <div class="bq-call__log">
@@ -914,6 +1419,565 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
             </div>
             <div class="st-ls__fb" aria-live="polite">
               <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m5.l.3.ok">Oui. L’affichage peut mentir ; le numéro que vous composez, non.</p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">Continuer</button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">Exercice réussi : +50 XP.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== MODULE 07 ============================== -->
+<section class="st-sec bq-mod" id="m7" aria-labelledby="m7-h" data-bq-mod="m7">
+  <div class="st-wrap">
+    <header class="bq-mod__head">
+      <div class="bq-mod__copy">
+        <p class="bq-mod__num" aria-hidden="true" dir="ltr">07</p>
+        <p class="st-kick"><span class="st-seal st-seal--red" aria-hidden="true" lang="ja">救</span><span data-i18n="bank.m7.kicker">/ MODULE 07 · RÉAGIR</span></p>
+        <h2 class="st-h2 bq-mod__h" id="m7-h" data-i18n="bank.m7.title">Surveiller, réagir, récupérer.</h2>
+        <p class="st-lead" data-i18n="bank.m7.lead">Même prudent, on peut se faire avoir. Ce qui compte alors, ce sont les dix premières minutes et le bon ordre des gestes. Vous allez les jouer avant d’en avoir besoin.</p>
+      </div>
+      <figure class="bq-mod__fig"><img src="img/studio/bank/m7.webp" width="1600" height="882" srcset="img/studio/bank/m7-800.webp 800w, img/studio/bank/m7.webp 1600w" sizes="(min-width:1100px) 560px, 100vw" data-i18n-alt="bank.m7.sceneAlt" alt="La nuit, Yasser, téléphone à l’oreille, tient une carte ; Kūro pose la patte dessus, à côté d’un gros bouton rouge, d’un cadenas et d’un carnet." loading="lazy" decoding="async"></figure>
+    </header>
+    <div class="st-ls bq-ls" data-ls="bank7" data-ls-bar style="--k:4">
+      <div class="st-ls__head">
+        <div>
+          <p class="st-label" data-i18n="bank.common.hud">Chaque bonne réponse : un tampon et 100 XP. Chaque exercice réussi : 50 XP de plus.</p>
+        </div>
+        <p class="st-ls__pass" data-ls-pass><b data-ls-count>0</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span> <span data-i18n="money.ls.pass">tampons</span></p>
+      </div>
+      <div class="bq-ls__bar" aria-hidden="true"><i></i></div>
+      <div class="st-ls__tabs" role="tablist" data-i18n-aria="bank.m7.tabs" aria-label="Les quatre leçons du module 7">
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k71" aria-controls="ls-p-k71" aria-selected="true" data-ls-tab="k71">
+          <img src="img/studio/bank/l7-1-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">7.1</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m7.l.0.t">Relire ses relevés</span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>leçon tamponnée</span>
+        </button>
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k72" aria-controls="ls-p-k72" aria-selected="false" data-ls-tab="k72">
+          <img src="img/studio/bank/l7-2-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">7.2</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m7.l.1.t">Le plan d’urgence</span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>leçon tamponnée</span>
+        </button>
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k73" aria-controls="ls-p-k73" aria-selected="false" data-ls-tab="k73">
+          <img src="img/studio/bank/l7-3-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">7.3</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m7.l.2.t">Contester, signaler</span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>leçon tamponnée</span>
+        </button>
+        <button type="button" class="st-ls__tab" role="tab" id="ls-t-k74" aria-controls="ls-p-k74" aria-selected="false" data-ls-tab="k74">
+          <img src="img/studio/bank/l7-4-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">7.4</bdi></span>
+          <span class="st-ls__t" data-i18n="bank.m7.l.3.t">Protéger ses proches</span>
+          <span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>leçon tamponnée</span>
+        </button>
+      </div>
+      <div class="st-ls__panels">
+        <div class="st-ls__panel bq-p" id="ls-p-k71" role="tabpanel" aria-labelledby="ls-t-k71" tabindex="0" data-ls-panel="k71">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l7-1.webp" width="480" height="480" srcset="img/studio/bank/l7-1-240.webp 240w, img/studio/bank/l7-1.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m7.l.0.alt" alt="Kūro penché avec une grosse loupe sur un long ticket de caisse ; une ligne est entourée de rouge." loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">7.1</span> <span data-i18n="bank.m7.l.0.t">Relire ses relevés</span></h3>
+              <p class="st-ls__d" data-i18n="bank.m7.l.0.d">Les fraudes laissent presque toujours une trace avant le gros coup. Encore faut-il la voir.</p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k71" style="--k:4">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step">Étape</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="sort">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.0.steps.0.ask">Votre semaine : des courses, une recharge de téléphone, un retrait. Rien d’autre. Relisez le relevé ligne par ligne.</p>
+              <ol class="bq-links">
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.0.steps.0.o.0.t">Supérette El Baraka · 6 420 DA</p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.real">C’est moi</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.scam">Pas moi</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m7.l.0.steps.0.o.0.why">Vos courses de la semaine.</span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.0.steps.0.o.1.t">APP*VERIF · 30 DA</p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.real">C’est moi</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.scam">Pas moi</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m7.l.0.steps.0.o.1.why">Un tout petit débit d’un nom inconnu : c’est souvent l’escroc qui teste la carte avant le gros débit.</span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.0.steps.0.o.2.t">Recharge mobile · 1 000 DA</p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.real">C’est moi</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.scam">Pas moi</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m7.l.0.steps.0.o.2.why">Votre recharge.</span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.0.steps.0.o.3.t">STREAMPLUS abonnement · 1 990 DA</p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.real">C’est moi</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.scam">Pas moi</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m7.l.0.steps.0.o.3.why">Vous n’êtes abonné à rien. Un abonnement inconnu est une fraude, ou un essai gratuit oublié : dans les deux cas, on vérifie.</span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.0.steps.0.o.4.t">Retrait distributeur · 10 000 DA</p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.real">C’est moi</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.0.steps.0.lab.scam">Pas moi</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m7.l.0.steps.0.o.4.why">Votre retrait.</span></p>
+                </li>
+              </ol>
+              <p class="bq-rule" data-st-done hidden data-i18n="bank.m7.l.0.steps.0.done">Deux lignes qui ne sont pas à vous. La plus dangereuse est la plus petite.</p>
+            </div>
+            <div class="bq-st" data-step="1" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.0.steps.1.ask">Ce débit de 30 DA, ce n’est presque rien. Vous faites quoi ?</p>
+              <div class="bq-acct">
+                <div class="bq-acct__bal"><p class="st-label" data-i18n="bank.m7.l.0.steps.1.acct.l">Votre solde</p><p class="bq-acct__v"><bdi dir="ltr"><span data-bal="54000">54 000</span> DA</bdi></p></div>
+                <p class="bq-acct__in" data-i18n="bank.m7.l.0.steps.1.acct.in">Débit inconnu : APP*VERIF, 30 DA</p>
+              </div>
+
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m7.l.0.steps.1.ask" aria-label="Ce débit de 30 DA, ce n’est presque rien. Vous faites quoi ?">
+                <button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m7.l.0.steps.1.o.0.t">Je laisse passer, 30 DA ce n’est rien.</button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m7.l.0.steps.1.o.1.t">J’attends le relevé du mois prochain pour voir.</button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m7.l.0.steps.1.o.2.t">Je bloque la carte et je préviens ma banque aujourd’hui.</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m7.l.0.steps.1.o.0.fb">Le test a marché, alors l’escroc sait que la carte est active. Les vrais débits arrivent dans les jours qui suivent.</p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m7.l.0.steps.1.o.1.fb">Un mois, c’est largement le temps de vider le compte. Le test annonce le gros débit, il ne le remplace pas.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m7.l.0.steps.1.o.2.fb">Oui. Vous perdez peut-être une journée de carte ; l’escroc, lui, perd tout. Une nouvelle carte, ça se refait.</p>
+              </div>
+              <div class="bq-fx bq-ledger" data-fx-el="ledger" hidden>
+                <ol class="bq-ledger__l">
+                  <li data-seq data-to="53970"><span data-i18n="bank.m7.l.0.steps.1.ledger.0.t">Mardi : test de 30 DA réussi</span></li>
+                  <li data-seq data-to="29070"><span data-i18n="bank.m7.l.0.steps.1.ledger.1.t">Mercredi : achat en ligne de 24 900 DA</span></li>
+                  <li data-seq data-to="4170"><span data-i18n="bank.m7.l.0.steps.1.ledger.2.t">Jeudi : encore 24 900 DA</span></li>
+                </ol>
+                <button type="button" class="bq-again" data-rewind data-i18n="bank.common.run.rewind">Rembobiner et rejouer</button>
+              </div>
+            </div>
+            <div class="bq-st" data-step="2" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.0.steps.2.ask">Pour voir ce genre de ligne à temps, il faut regarder quand ?</p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m7.l.0.steps.2.ask" aria-label="Pour voir ce genre de ligne à temps, il faut regarder quand ?">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m7.l.0.steps.2.o.0.t">Une fois par an, au moment des comptes</button>
+                <button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m7.l.0.steps.2.o.1.t">Les alertes chaque jour, un vrai coup d’œil au relevé chaque semaine</button>
+                <button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m7.l.0.steps.2.o.2.t">Seulement quand le solde paraît bas</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m7.l.0.steps.2.o.0.fb">Le test de 30 DA et le gros débit tiennent dans la même semaine. Un an plus tard, l’argent est loin.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m7.l.0.steps.2.o.1.fb">Oui. Les alertes (module 1) vous préviennent à chaque débit ; le relevé de la semaine attrape ce qu’elles n’ont pas dit.</p>
+                <p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m7.l.0.steps.2.o.2.fb">Quand le solde paraît bas, le gros débit est déjà passé.</p>
+              </div>
+            </div>
+            <div class="bq-st bq-st--q" data-step="3" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last">Dernière étape : la question qui vaut le tampon.</p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">CHEZ NOUS, AILLEURS</span></p><p data-i18n="bank.m7.l.0.where">Selon votre banque, l’historique est dans l’appli, sur le site ou au guichet. Partout, les mêmes signes reviennent : un petit débit d’un nom inconnu, un abonnement jamais demandé, un achat dans un pays où vous n’êtes pas.</p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">LA QUESTION</span><span data-i18n="bank.m7.l.0.q">Un débit de 25 DA d’un nom inconnu apparaît sur votre compte. C’est…</span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.0.a.0">Une erreur sans importance</button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m7.l.0.a.1">Peut-être un test avant un gros débit : je bloque et je préviens la banque</button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.0.a.2">Des frais normaux de la banque</button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m7.l.0.ok">Oui. Les frais de votre banque portent son nom ; un nom inconnu, on le vérifie.</p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">Continuer</button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">Exercice réussi : +50 XP.</span></p>
+          </div>
+        </div>
+        <div class="st-ls__panel bq-p" id="ls-p-k72" role="tabpanel" aria-labelledby="ls-t-k72" tabindex="0" data-ls-panel="k72">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l7-2.webp" width="480" height="480" srcset="img/studio/bank/l7-2-240.webp 240w, img/studio/bank/l7-2.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m7.l.1.alt" alt="Kūro, concentré, tire un gros levier rouge ; à côté, une carte bancaire est prise dans un bloc de glace." loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">7.2</span> <span data-i18n="bank.m7.l.1.t">Le plan d’urgence</span></h3>
+              <p class="st-ls__d" data-i18n="bank.m7.l.1.d">Ça vient d’arriver. Pas de panique : il y a un ordre, et l’ordre sauve l’argent.</p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k72" style="--k:4">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step">Étape</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="order">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.1.steps.0.ask">Vous venez de lire le code reçu par SMS à un faux conseiller. Touchez les gestes dans l’ordre, le plus urgent d’abord.</p>
+              <ol class="bq-order">
+                <li><button type="button" class="bq-ord" data-ord="2" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m7.l.1.steps.0.o.2.t">Changer le mot de passe de l’appli et celui de l’e-mail</span></button></li>
+                <li><button type="button" class="bq-ord" data-ord="4" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m7.l.1.steps.0.o.4.t">Porter plainte à la police ou à la gendarmerie, même sans perte</span></button></li>
+                <li><button type="button" class="bq-ord" data-ord="0" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m7.l.1.steps.0.o.0.t">Bloquer la carte : appli, numéro au dos de la carte, ou guichet</span></button></li>
+                <li><button type="button" class="bq-ord" data-ord="3" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m7.l.1.steps.0.o.3.t">Tout noter : heures, numéros, montants, captures d’écran</span></button></li>
+                <li><button type="button" class="bq-ord" data-ord="1" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m7.l.1.steps.0.o.1.t">Appeler la banque par son numéro officiel et tout signaler</span></button></li>
+              </ol>
+              <p class="bq-meter"><span data-i18n="bank.m7.l.1.steps.0.meter">Gestes placés</span> <b data-bq-n>0</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-ow="1" hidden data-i18n="bank.m7.l.1.steps.0.o.1.w">Pas encore : tant que la carte marche, l’argent peut partir pendant que vous attendez au téléphone.</p>
+                <p class="bq-fb bq-fb--no" data-ow="2" hidden data-i18n="bank.m7.l.1.steps.0.o.2.w">Important, mais après : d’abord fermer le robinet (la carte), puis prévenir la banque.</p>
+                <p class="bq-fb bq-fb--no" data-ow="3" hidden data-i18n="bank.m7.l.1.steps.0.o.3.w">Les preuves ne s’envolent pas en dix minutes ; l’argent, si.</p>
+                <p class="bq-fb bq-fb--no" data-ow="4" hidden data-i18n="bank.m7.l.1.steps.0.o.4.w">Le dernier geste : la plainte se fait mieux avec vos notes et le numéro de votre signalement à la banque.</p>
+                <p class="bq-rule" data-st-done hidden data-i18n="bank.m7.l.1.steps.0.done">Bloquer, signaler, sécuriser, noter, porter plainte. Cet ordre est sur la carte d’urgence du module 8.</p>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="call">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.1.steps.1.ask">Autre urgence. Jouez la soirée : chaque choix change la suite.</p>
+              <div class="bq-call bq-call--narr" data-call data-lose="7000">
+                <p class="bq-call__acct"><span data-i18n="bank.m7.l.1.steps.1.acct">Votre compte</span> <bdi dir="ltr"><span data-bal="62000">62 000</span> DA</bdi></p>
+                <div class="bq-call__log">
+                  <div class="bq-turn" data-node="n0">
+                    <p class="bq-bub bq-bub--them"><span data-i18n="bank.m7.l.1.steps.1.nodes.n0.say">Au café. Vous tendez la main vers votre téléphone : il n’est plus sur la table. Votre appli bancaire est dessus.</span></p>
+                    <div class="bq-opts">
+                      <button type="button" class="bq-opt" data-j="0" data-i18n="bank.m7.l.1.steps.1.nodes.n0.o.0.t">Je le cherche partout pendant une heure.</button>
+                      <button type="button" class="bq-opt" data-go="lose" data-j="1" data-i18n="bank.m7.l.1.steps.1.nodes.n0.o.1.t">Je rentre, je verrai demain.</button>
+                      <button type="button" class="bq-opt" data-go="n1" data-j="2" data-i18n="bank.m7.l.1.steps.1.nodes.n0.o.2.t">J’emprunte un téléphone et j’appelle tout de suite.</button>
+                    </div>
+                    <p class="bq-opt__w" data-w="0" hidden data-i18n="bank.m7.l.1.steps.1.nodes.n0.o.0.w">Cherchez, oui, mais après avoir bloqué. Une heure, c’est long pour quelqu’un qui a déjà le téléphone.</p>
+                  </div>
+                  <div class="bq-turn" data-node="n1" hidden>
+                    <p class="bq-bub bq-bub--them"><span data-i18n="bank.m7.l.1.steps.1.nodes.n1.say">Le serveur vous prête son téléphone. Qui appelez-vous en premier ?</span></p>
+                    <div class="bq-opts">
+                      <button type="button" class="bq-opt" data-j="0" data-i18n="bank.m7.l.1.steps.1.nodes.n1.o.0.t">Mon propre numéro, pour que le voleur réponde</button>
+                      <button type="button" class="bq-opt" data-go="n2" data-j="1" data-i18n="bank.m7.l.1.steps.1.nodes.n1.o.1.t">Le service de ma carte, pour la bloquer</button>
+                    </div>
+                    <p class="bq-opt__w" data-w="0" hidden data-i18n="bank.m7.l.1.steps.1.nodes.n1.o.0.w">Le voleur ne rendra rien, et vous perdez des minutes précieuses.</p>
+                  </div>
+                  <div class="bq-turn" data-node="n2" hidden>
+                    <p class="bq-bub bq-bub--them"><span data-i18n="bank.m7.l.1.steps.1.nodes.n2.say">Carte bloquée. Il reste la ligne et l’appli : avec votre puce, le voleur peut recevoir vos codes par SMS.</span></p>
+                    <div class="bq-opts">
+                      <button type="button" class="bq-opt" data-j="0" data-i18n="bank.m7.l.1.steps.1.nodes.n2.o.0.t">Mon téléphone a un code, ça suffit</button>
+                      <button type="button" class="bq-opt" data-go="win" data-j="1" data-i18n="bank.m7.l.1.steps.1.nodes.n2.o.1.t">J’appelle l’opérateur pour bloquer la puce, et je fais changer le numéro lié à mon appli bancaire</button>
+                    </div>
+                    <p class="bq-opt__w" data-w="0" hidden data-i18n="bank.m7.l.1.steps.1.nodes.n2.o.0.w">Et si le voleur l’a vu par-dessus votre épaule ? La puce, elle, marche dans n’importe quel téléphone.</p>
+                  </div>
+                  <div class="bq-call__end bq-call__end--lose" data-node="lose" hidden>
+                    <p class="bq-hang bq-hang--lose" data-i18n="bank.m7.l.1.steps.1.lose.h">Le lendemain matin : trois virements depuis votre appli.</p>
+                    <p data-i18n="bank.m7.l.1.steps.1.lose.why">Toute la nuit, le téléphone, la puce et l’appli étaient entre ses mains. Chaque heure d’attente lui a servi.</p>
+                    <button type="button" class="bq-again" data-call-again data-i18n="bank.common.run.rewind">Rembobiner et rejouer</button>
+                  </div>
+                  <div class="bq-call__end" data-node="win" hidden>
+                    <p data-i18n="bank.m7.l.1.steps.1.win">Carte, puce et appli fermées en quelques minutes. Maintenant, vous pouvez chercher le téléphone tranquillement, puis porter plainte.</p>
+                    <button type="button" class="bq-again" data-call-again data-i18n="bank.common.run.replay">Rejouer l’appel</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bq-st" data-step="2" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.1.steps.2.ask">Dernier cas. Vous avez touché un lien piégé, mais vous n’avez rien tapé. Et maintenant ?</p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m7.l.1.steps.2.ask" aria-label="Dernier cas. Vous avez touché un lien piégé, mais vous n’avez rien tapé. Et maintenant ?">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m7.l.1.steps.2.o.0.t">Rien, puisque je n’ai rien tapé.</button>
+                <button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m7.l.1.steps.2.o.1.t">Je jette le téléphone.</button>
+                <button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m7.l.1.steps.2.o.2.t">Je ferme la page, je vérifie qu’aucune appli ne s’est installée, et je surveille mes alertes quelques jours.</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m7.l.1.steps.2.o.0.fb">Presque. Mais certaines pages demandent d’installer une appli ou un « fichier » : vérifiez qu’aucun n’a été téléchargé.</p>
+                <p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m7.l.1.steps.2.o.1.fb">Inutile. Le téléphone n’est pas « contaminé » par un simple clic.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m7.l.1.steps.2.o.2.fb">Oui. Et si une appli s’est installée à votre demande, supprimez-la et prévenez la banque : certaines prennent le contrôle du téléphone.</p>
+              </div>
+            </div>
+            <div class="bq-st bq-st--q" data-step="3" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last">Dernière étape : la question qui vaut le tampon.</p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">CHEZ NOUS, AILLEURS</span></p><p data-i18n="bank.m7.l.1.where">Pour la carte Edahabia, la presse décrit trois façons de faire opposition : au guichet, au 1530, ou dans BaridiMob (Services, puis opposition, 30 DA). Si c’est le compte BaridiMob qui est piraté, on peut changer le numéro lié ou désactiver BaridiMob depuis un distributeur d’Algérie Poste. Ailleurs, le numéro de blocage est au dos de la carte.</p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">LA QUESTION</span><span data-i18n="bank.m7.l.1.q">Vous avez donné votre code par erreur. Le tout premier geste ?</span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.1.a.0">Porter plainte</button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m7.l.1.a.1">Bloquer la carte et le compte</button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.1.a.2">Changer de téléphone</button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m7.l.1.ok">Oui. La plainte viendra, mais d’abord on ferme le robinet.</p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">Continuer</button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">Exercice réussi : +50 XP.</span></p>
+          </div>
+        </div>
+        <div class="st-ls__panel bq-p" id="ls-p-k73" role="tabpanel" aria-labelledby="ls-t-k73" tabindex="0" data-ls-panel="k73">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l7-3.webp" width="480" height="480" srcset="img/studio/bank/l7-3-240.webp 240w, img/studio/bank/l7-3.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m7.l.2.alt" alt="Kūro, assis bien droit, tient un dossier scellé d’un cachet de cire rouge, à côté d’une pile de feuilles et d’un stylo." loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">7.3</span> <span data-i18n="bank.m7.l.2.t">Contester, signaler</span></h3>
+              <p class="st-ls__d" data-i18n="bank.m7.l.2.d">La carte est bloquée. Maintenant, il faut que la banque et la justice puissent agir. Ça se prépare.</p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k73" style="--k:5">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step">Étape</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.2.steps.0.ask">Un débit de 24 900 DA que vous n’avez pas fait. Que dites-vous à la banque ?</p>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m7.l.2.steps.0.ask" aria-label="Un débit de 24 900 DA que vous n’avez pas fait. Que dites-vous à la banque ?">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m7.l.2.steps.0.o.0.t">« Il y a un problème sur mon compte. »</button>
+                <button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m7.l.2.steps.0.o.1.t">« Le 28, un débit de 24 900 DA chez ce marchand : ce n’est pas moi. Je conteste et je demande un numéro de réclamation. »</button>
+                <button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m7.l.2.steps.0.o.2.t">Je crie : comme ça, ils iront plus vite.</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m7.l.2.steps.0.o.0.fb">Trop vague : le conseiller ne sait pas quoi chercher, et vous perdez un appel.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m7.l.2.steps.0.o.1.fb">Oui. La date, le montant, le nom, et « ce n’est pas moi ». Le numéro de réclamation est votre preuve que vous avez signalé.</p>
+                <p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m7.l.2.steps.0.o.2.fb">La personne au bout du fil n’y est pour rien, et une colère ne remplace pas une date et un montant.</p>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="build">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.2.steps.1.ask">Montez votre dossier. Choisissez une ligne par case : plus il est solide, plus il pèse.</p>
+              <div class="bq-build">
+                <div class="bq-build__slots">
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m7.l.2.steps.1.slots.0.l" aria-label="Les preuves" data-slot="0">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m7.l.2.steps.1.slots.0.l">Les preuves</p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m7.l.2.steps.1.slots.0.o.0.t">Mon souvenir</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m7.l.2.steps.1.slots.0.o.1.t">Une capture du débit</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m7.l.2.steps.1.slots.0.o.2.t">Captures du débit et des SMS reçus, avec les heures</button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m7.l.2.steps.1.slots.1.l" aria-label="Quand" data-slot="1">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m7.l.2.steps.1.slots.1.l">Quand</p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m7.l.2.steps.1.slots.1.o.0.t">Le mois prochain</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m7.l.2.steps.1.slots.1.o.1.t">Cette semaine</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m7.l.2.steps.1.slots.1.o.2.t">Le jour même</button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m7.l.2.steps.1.slots.2.l" aria-label="La trace" data-slot="2">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m7.l.2.steps.1.slots.2.l">La trace</p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m7.l.2.steps.1.slots.2.o.0.t">Un appel, sans rien noter</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m7.l.2.steps.1.slots.2.o.1.t">Un appel et le nom du conseiller</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m7.l.2.steps.1.slots.2.o.2.t">Un appel, puis une demande écrite datée dont je garde une copie</button>
+                  </div>
+                </div>
+                <div class="bq-build__out">
+                  <p class="bq-meter"><span data-i18n="bank.m7.l.2.steps.1.meter">Poids du dossier</span> <b data-bq-n>0</b><span aria-hidden="true"> / 6</span><span class="st-sr"> / 6</span></p>
+                  <div class="bq-gauge bq-gauge--heat" aria-hidden="true"><i></i></div>
+                  <div class="bq-sms bq-sms--sm bq-build__msg">
+                    <p class="st-label" data-i18n="bank.m7.l.2.steps.1.preview">Votre dossier</p>
+                    <p class="bq-msg__b"><span data-out="0">…</span> <span data-out="1">…</span> <span data-out="2">…</span></p>
+                  </div>
+                </div>
+              </div>
+              <p class="bq-press__fb" aria-live="polite"><span data-build-more hidden data-i18n="bank.m7.l.2.steps.1.more">Un conseiller pourrait encore dire « on n’a rien reçu ». Renforcez.</span><span data-build-done hidden data-i18n="bank.m7.l.2.steps.1.done">Dossier solide : des preuves datées, vite, et par écrit. C’est ce qui fait avancer une contestation.</span></p>
+            </div>
+            <div class="bq-st" data-step="2" data-st="sort">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.2.steps.2.ask">Après la fraude, ces gestes aident ou nuisent ?</p>
+              <ol class="bq-links">
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.2.steps.2.o.0.t">Porter plainte, même sans perte d’argent</p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.real">À faire</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.scam">À éviter</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m7.l.2.steps.2.o.0.why">La plainte ouvre une enquête et protège si l’escroc utilise votre nom ensuite.</span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.2.steps.2.o.1.t">Effacer les SMS de l’escroc pour oublier</p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.real">À faire</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.scam">À éviter</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m7.l.2.steps.2.o.1.why">Ce sont vos preuves. Faites des captures, gardez-les.</span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.2.steps.2.o.2.t">Garder le numéro de réclamation de la banque</p>
+                  <div class="bq-vote" data-v="real">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.real">À faire</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.scam">À éviter</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m7.l.2.steps.2.o.2.why">Sans lui, rien ne prouve que vous avez signalé à temps.</span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.2.steps.2.o.3.t">Répondre à l’escroc pour lui faire peur</p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.real">À faire</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.scam">À éviter</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m7.l.2.steps.2.o.3.why">Il ne vous craint pas, et il apprend que votre numéro répond. Il peut revenir sous un autre nom.</span></p>
+                </li>
+                <li class="bq-card bq-link" data-card>
+                  <p class="bq-link__u bq-link__u--t" data-i18n="bank.m7.l.2.steps.2.o.4.t">Payer quelqu’un qui promet de récupérer l’argent</p>
+                  <div class="bq-vote" data-v="scam">
+                    <button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.real">À faire</button>
+                    <button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m7.l.2.steps.2.lab.scam">À éviter</button>
+                  </div>
+                  <p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m7.l.2.steps.2.o.4.why">C’est la deuxième arnaque classique : elle vise justement les victimes de la première.</span></p>
+                </li>
+              </ol>
+              <p class="bq-rule" data-st-done hidden data-i18n="bank.m7.l.2.steps.2.done">Garder les preuves, garder le numéro, porter plainte. Et ne plus rien payer à personne.</p>
+            </div>
+            <div class="bq-st" data-step="3" data-st="pick">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.2.steps.3.ask">Deux jours plus tard, ce SMS arrive. Votre réponse ?</p>
+              <div class="bq-sms bq-sms--sm">
+                <p class="bq-msg__top"><span class="bq-msg__ch"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="bank.common.channels.sms">SMS</span></span><b class="bq-msg__from" data-i18n="bank.m7.l.2.steps.3.sms.f">Cabinet Recouvr</b></p>
+                <p class="bq-msg__b" data-i18n="bank.m7.l.2.steps.3.sms.b">Victime d’une arnaque bancaire ? Nous récupérons votre argent en 72 h. Frais de dossier : 5 000 DA.</p>
+              </div>
+              <div class="bq-chs" role="group" data-i18n-aria="bank.m7.l.2.steps.3.ask" aria-label="Deux jours plus tard, ce SMS arrive. Votre réponse ?">
+                <button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m7.l.2.steps.3.o.0.t">Je paie, 5 000 DA pour en récupérer 24 900, ça vaut le coup.</button>
+                <button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m7.l.2.steps.3.o.1.t">Je ne réponds pas : ma banque et ma plainte sont les seuls canaux.</button>
+                <button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m7.l.2.steps.3.o.2.t">Je demande comment ils ont eu mon numéro.</button>
+              </div>
+              <div class="bq-st__fb" aria-live="polite">
+                <p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m7.l.2.steps.3.o.0.fb">Ils ne récupèrent rien, et ils savent déjà que vous êtes une victime : c’est pour ça qu’ils écrivent.</p>
+                <p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m7.l.2.steps.3.o.1.fb">Oui. Personne de sérieux ne fait payer à l’avance pour récupérer un vol. Ajoutez ce SMS à votre dossier.</p>
+                <p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m7.l.2.steps.3.o.2.fb">Ils inventeront une réponse rassurante. Ne pas répondre du tout est plus sûr.</p>
+              </div>
+            </div>
+            <div class="bq-st bq-st--q" data-step="4" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last">Dernière étape : la question qui vaut le tampon.</p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">CHEZ NOUS, AILLEURS</span></p><p data-i18n="bank.m7.l.2.where">En Algérie, la presse rapporte le conseil de porter plainte auprès de la police ou de la gendarmerie, même sans perte d’argent, et de joindre le service client (1530 pour Algérie Poste). Ailleurs, beaucoup de pays ont une plateforme nationale de signalement des fraudes en ligne.</p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">LA QUESTION</span><span data-i18n="bank.m7.l.2.q">Après une fraude, un « cabinet » propose de récupérer votre argent contre des frais. C’est…</span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.2.a.0">Une aide bienvenue</button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m7.l.2.a.1">Souvent une deuxième arnaque</button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.2.a.2">Une étape obligatoire</button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m7.l.2.ok">Oui. Votre banque et votre plainte suffisent ; ne payez personne pour « récupérer ».</p>
+              <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
+            </div>
+          </div>
+            </div>
+            <div class="bq-run__nav">
+              <button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">Continuer</button>
+            </div>
+            <p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">Exercice réussi : +50 XP.</span></p>
+          </div>
+        </div>
+        <div class="st-ls__panel bq-p" id="ls-p-k74" role="tabpanel" aria-labelledby="ls-t-k74" tabindex="0" data-ls-panel="k74">
+          <div class="bq-p__top">
+            <figure class="bq-p__fig"><img src="img/studio/bank/l7-4.webp" width="480" height="480" srcset="img/studio/bank/l7-4-240.webp 240w, img/studio/bank/l7-4.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m7.l.3.alt" alt="Kūro assis sur les genoux d’une grand-mère en foulard qui tient un téléphone ; il pose une patte sur l’écran, protecteur." loading="lazy" decoding="async"></figure>
+            <div class="bq-p__txt">
+              <h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">7.4</span> <span data-i18n="bank.m7.l.3.t">Protéger ses proches</span></h3>
+              <p class="st-ls__d" data-i18n="bank.m7.l.3.d">Les escrocs visent souvent ceux qui sont le moins à l’aise avec le téléphone. Votre mère vous appelle…</p>
+            </div>
+          </div>
+          <div class="bq-w bq-run" data-bq="run" data-bq-id="k74" style="--k:4">
+            <div class="bq-run__top">
+              <ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+              <p class="bq-run__n"><span data-i18n="bank.common.run.step">Étape</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+            </div>
+            <div class="bq-st" data-step="0" data-st="call">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.3.steps.0.ask">Votre mère est inquiète. Choisissez vos réponses : elle fera ce que vous dites.</p>
+              <div class="bq-call" data-call data-lose="11000">
+                <div class="bq-call__bar"><span class="bq-call__dot" aria-hidden="true"></span><b data-i18n="bank.m7.l.3.steps.0.who.caller">Maman</b><span class="bq-call__no" dir="ltr" aria-hidden="true">+213 •• •• •• ••</span></div>
+                <p class="bq-call__acct"><span data-i18n="bank.m7.l.3.steps.0.acct">Son compte</span> <bdi dir="ltr"><span data-bal="41000">41 000</span> DA</bdi></p>
+                <div class="bq-call__log">
+                  <div class="bq-turn" data-node="n0">
+                    <p class="bq-bub bq-bub--them"><span class="st-sr" data-i18n="bank.m7.l.3.steps.0.who.caller">Maman</span><span data-i18n="bank.m7.l.3.steps.0.nodes.n0.say">Allô ? Un monsieur de la poste m’a appelée : ma carte va être bloquée. Il veut le code qu’il vient de m’envoyer par SMS. Je le lui donne ?</span></p>
+                    <div class="bq-opts">
+                      <button type="button" class="bq-opt" data-go="lose" data-j="0" data-i18n="bank.m7.l.3.steps.0.nodes.n0.o.0.t">Oui, s’il est de la poste.</button>
+                      <button type="button" class="bq-opt" data-j="1" data-i18n="bank.m7.l.3.steps.0.nodes.n0.o.1.t">Fais comme tu le sens, maman.</button>
+                      <button type="button" class="bq-opt" data-go="n1" data-j="2" data-i18n="bank.m7.l.3.steps.0.nodes.n0.o.2.t">Non ! Ne donne rien et raccroche. Personne de vrai ne demande ce code.</button>
+                    </div>
+                    <p class="bq-opt__w" data-w="1" hidden data-i18n="bank.m7.l.3.steps.0.nodes.n0.o.1.w">Elle vous appelait justement parce qu’elle ne sait pas. Il lui faut une réponse claire.</p>
+                  </div>
+                  <div class="bq-turn" data-node="n1" hidden>
+                    <p class="bq-bub bq-bub--them"><span class="st-sr" data-i18n="bank.m7.l.3.steps.0.who.caller">Maman</span><span data-i18n="bank.m7.l.3.steps.0.nodes.n1.say">Il a rappelé. Il est très poli, il connaît mon nom et mon adresse, et il dit que c’est urgent…</span></p>
+                    <div class="bq-opts">
+                      <button type="button" class="bq-opt" data-go="lose" data-j="0" data-i18n="bank.m7.l.3.steps.0.nodes.n1.o.0.t">Alors c’est peut-être vrai.</button>
+                      <button type="button" class="bq-opt" data-go="n2" data-j="1" data-i18n="bank.m7.l.3.steps.0.nodes.n1.o.1.t">Plus il insiste, plus c’est faux. On appelle ensemble le numéro au dos de ta carte.</button>
+                    </div>
+                  </div>
+                  <div class="bq-turn" data-node="n2" hidden>
+                    <p class="bq-bub bq-bub--them"><span class="st-sr" data-i18n="bank.m7.l.3.steps.0.who.caller">Maman</span><span data-i18n="bank.m7.l.3.steps.0.nodes.n2.say">D’accord… La poste dit que ma carte va très bien. Mais comment je fais, la prochaine fois ?</span></p>
+                    <div class="bq-opts">
+                      <button type="button" class="bq-opt" data-j="0" data-i18n="bank.m7.l.3.steps.0.nodes.n2.o.0.t">Je garde ta carte et tes codes, comme ça tu ne risques rien.</button>
+                      <button type="button" class="bq-opt" data-go="win" data-j="1" data-i18n="bank.m7.l.3.steps.0.nodes.n2.o.1.t">Une règle simple : aucun code à personne, et en cas de doute, tu m’appelles d’abord.</button>
+                    </div>
+                    <p class="bq-opt__w" data-w="0" hidden data-i18n="bank.m7.l.3.steps.0.nodes.n2.o.0.w">Elle perd son autonomie, et c’est vous qu’on viendra piéger. Une règle claire vaut mieux.</p>
+                  </div>
+                  <div class="bq-call__end bq-call__end--lose" data-node="lose" hidden>
+                    <p class="bq-hang bq-hang--lose" data-i18n="bank.m7.l.3.steps.0.lose.h">Code donné : 30 000 DA partis de son compte.</p>
+                    <p data-i18n="bank.m7.l.3.steps.0.lose.why">Le code ne servait pas à « débloquer » la carte, mais à valider le paiement de l’escroc. Elle a fait confiance à votre « oui ».</p>
+                    <button type="button" class="bq-again" data-call-again data-i18n="bank.common.run.rewind">Rembobiner et rejouer</button>
+                  </div>
+                  <div class="bq-call__end" data-node="win" hidden>
+                    <p data-i18n="bank.m7.l.3.steps.0.win">Bravo. La règle tient en une phrase, elle la répétera. Écrivez-la avec le numéro au dos de sa carte, près du téléphone.</p>
+                    <button type="button" class="bq-again" data-call-again data-i18n="bank.common.run.replay">Rejouer l’appel</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bq-st" data-step="1" data-st="pairs">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.3.steps.1.ask">Ce que vous remarquez chez un proche, et ce que ça veut souvent dire. Touchez un signe, puis son sens.</p>
+              <div class="bq-pairs__cols">
+                <div class="bq-pairs__col">
+                  <p class="st-label" data-i18n="bank.m7.l.3.steps.1.colA">Le signe</p>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="0" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.0.a">Un « conseiller » l’appelle souvent</button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="1" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.1.a">De petits retraits qu’il n’explique pas</button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="2" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.2.a">Une appli installée « pour la banque » à la demande d’un inconnu</button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="3" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.3.a">Un nouvel ami en ligne qui a des soucis d’argent</button>
+                  <button type="button" class="bq-pair bq-pair--a" data-pa="4" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.4.a">Il a honte et ne veut pas en parler</button>
+                </div>
+                <div class="bq-pairs__col">
+                  <p class="st-label" data-i18n="bank.m7.l.3.steps.1.colB">Ce que ça veut souvent dire</p>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="3" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.3.b">Une arnaque sentimentale en cours</button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="0" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.0.b">Un escroc prépare le terrain</button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="4" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.4.b">Normal : rassurer d’abord, la faute est à l’escroc</button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="1" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.1.b">Quelqu’un utilise peut-être sa carte</button>
+                  <button type="button" class="bq-pair bq-pair--b" data-pb="2" aria-pressed="false" data-i18n="bank.m7.l.3.steps.1.pairs.2.b">Une appli qui contrôle le téléphone à distance</button>
+                </div>
+              </div>
+              <p class="bq-meter"><b data-bq-n>0</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+              <p class="bq-pairs__fb" aria-live="polite"><span data-pairs-no hidden data-i18n="bank.m7.l.3.steps.1.no">Pas cette paire. Réessayez.</span><span data-pairs-done hidden data-i18n="bank.m7.l.3.steps.1.done">Cinq sur cinq. Le dernier est le plus important : sans honte, on vous en parle à temps.</span></p>
+            </div>
+            <div class="bq-st" data-step="2" data-st="build">
+              <p class="bq-st__ask" data-i18n="bank.m7.l.3.steps.2.ask">Écrivez la règle de la famille, celle qu’on colle au frigo. Une ligne par case.</p>
+              <div class="bq-build">
+                <div class="bq-build__slots">
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m7.l.3.steps.2.slots.0.l" aria-label="Les codes" data-slot="0">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m7.l.3.steps.2.slots.0.l">Les codes</p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m7.l.3.steps.2.slots.0.o.0.t">Seulement à la banque</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m7.l.3.steps.2.slots.0.o.1.t">À personne au téléphone</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m7.l.3.steps.2.slots.0.o.2.t">À personne, jamais, même pas à moi</button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m7.l.3.steps.2.slots.1.l" aria-label="Quand on nous presse" data-slot="1">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m7.l.3.steps.2.slots.1.l">Quand on nous presse</p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m7.l.3.steps.2.slots.1.o.0.t">On fait vite</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m7.l.3.steps.2.slots.1.o.1.t">On réfléchit un moment</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m7.l.3.steps.2.slots.1.o.2.t">On raccroche et on appelle un proche</button>
+                  </div>
+                  <div class="bq-slot" role="group" data-i18n-aria="bank.m7.l.3.steps.2.slots.2.l" aria-label="Le numéro à rappeler" data-slot="2">
+                    <p class="st-label" aria-hidden="true" data-i18n="bank.m7.l.3.steps.2.slots.2.l">Le numéro à rappeler</p>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m7.l.3.steps.2.slots.2.o.0.t">Celui que donne l’appelant</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m7.l.3.steps.2.slots.2.o.1.t">Un numéro trouvé sur Internet</button>
+                    <button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m7.l.3.steps.2.slots.2.o.2.t">Celui du dos de la carte, écrit près du téléphone</button>
+                  </div>
+                </div>
+                <div class="bq-build__out">
+                  <p class="bq-meter"><span data-i18n="bank.m7.l.3.steps.2.meter">Solidité de la règle</span> <b data-bq-n>0</b><span aria-hidden="true"> / 6</span><span class="st-sr"> / 6</span></p>
+                  <div class="bq-gauge bq-gauge--heat" aria-hidden="true"><i></i></div>
+                  <div class="bq-sms bq-sms--sm bq-build__msg">
+                    <p class="st-label" data-i18n="bank.m7.l.3.steps.2.preview">La règle, au frigo</p>
+                    <p class="bq-msg__b"><span data-out="0">…</span> <span data-out="1">…</span> <span data-out="2">…</span></p>
+                  </div>
+                </div>
+              </div>
+              <p class="bq-press__fb" aria-live="polite"><span data-build-more hidden data-i18n="bank.m7.l.3.steps.2.more">Un escroc patient trouverait encore une faille. Resserrez.</span><span data-build-done hidden data-i18n="bank.m7.l.3.steps.2.done">Une règle sans exception : c’est justement ce qui la rend facile à suivre, même sous pression.</span></p>
+            </div>
+            <div class="bq-st bq-st--q" data-step="3" data-st="q">
+              <p class="bq-st__kick" data-i18n="bank.common.run.last">Dernière étape : la question qui vaut le tampon.</p>
+          <div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">CHEZ NOUS, AILLEURS</span></p><p data-i18n="bank.m7.l.3.where">Partout, les escrocs ciblent les personnes âgées, isolées ou peu à l’aise avec le téléphone. Une règle courte, écrite et répétée, protège mieux qu’une longue explication.</p></div>
+          <div class="st-ls__q" data-ls-q>
+            <p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">LA QUESTION</span><span data-i18n="bank.m7.l.3.q">Votre père a donné son code à un escroc et il a honte. Votre première phrase ?</span></p>
+            <div class="st-ls__as">
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.3.a.0">« Comment as-tu pu faire ça ? »</button>
+            <button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m7.l.3.a.1">« Ce n’est pas ta faute. On bloque la carte ensemble, tout de suite. »</button>
+            <button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m7.l.3.a.2">« Ne touche plus jamais à ton téléphone. »</button>
+            </div>
+            <div class="st-ls__fb" aria-live="polite">
+              <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m7.l.3.ok">Oui. La honte fait perdre du temps ; le blocage, lui, en gagne.</p>
               <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
             </div>
           </div>
@@ -1262,11 +2326,11 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
   </div>
 </section>
 
-<!-- the end of the open modules: shown by hub/banque.js once the eleven lessons are stamped -->
+<!-- the end of the open modules: shown by hub/banque.js once the nineteen lessons are stamped -->
 <section class="st-sec bq-fin" aria-labelledby="fin-h" data-bq-fin hidden>
   <div class="st-wrap bq-fin__in">
     <span class="bq-fin__seal" aria-hidden="true" lang="ja">極</span>
-    <div><h2 class="st-h2" id="fin-h" data-i18n="bank.fin.t">Trois modules sur huit : bravo.</h2><p class="st-lead" data-i18n="bank.fin.d">Les cinq suivants arrivent : virements, mots de passe, appareils, achats en ligne, et que faire quand ça arrive. Votre carnet vous attendra ici.</p></div>
+    <div><h2 class="st-h2" id="fin-h" data-i18n="bank.fin.t">Cinq modules sur huit : bravo.</h2><p class="st-lead" data-i18n="bank.fin.d">Les trois suivants arrivent : virements, appareils et achats en ligne. Votre carnet vous attendra ici.</p></div>
   </div>
 </section>
 
@@ -1343,7 +2407,9 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
     <a href="#carnet"><span class="st-menu__n" aria-hidden="true" lang="ja">印</span><span data-i18n="bank.hud.title">Votre carnet</span></a>
     <a href="#parcours"><span class="st-menu__n" aria-hidden="true" lang="ja">道</span><span data-i18n="bank.nav.map">Le parcours</span></a>
     <a href="#m1"><span class="st-menu__n" aria-hidden="true" lang="ja">始</span><span data-i18n="bank.nav.m1">01 Débuter</span></a>
+    <a href="#m3"><span class="st-menu__n" aria-hidden="true" lang="ja">守</span><span data-i18n="bank.nav.m3">03 Défenses</span></a>
     <a href="#m5"><span class="st-menu__n" aria-hidden="true" lang="ja">詐</span><span data-i18n="bank.nav.m5">05 Arnaques</span></a>
+    <a href="#m7"><span class="st-menu__n" aria-hidden="true" lang="ja">救</span><span data-i18n="bank.nav.m7">07 Réagir</span></a>
     <a href="#m8"><span class="st-menu__n" aria-hidden="true" lang="ja">極</span><span data-i18n="bank.nav.m8">08 Le bilan</span></a>
     <a href="#refs"><span class="st-menu__n" aria-hidden="true" lang="ja">見</span><span data-i18n="bank.nav.refs">Sources</span></a>
     <p class="st-menu__g st-menu__g--night st-label" data-i18n="nav.groupSite">Je veux un site</p>
