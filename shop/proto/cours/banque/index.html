@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Bac à sable · Cours Banque · Tr4velerz</title>
+<link rel="stylesheet" href="/proto/proto.css">
+</head>
+<body>
+<div class="pr-note"><span><a href="/proto/bibliotheque/">← La Bibliothèque</a> · BAC À SABLE, round 1</span><button class="pr-crk" type="button" data-cracks>Voir les fissures</button></div>
+
+<section class="room" style="padding-bottom:30px">
+  <div class="room-in" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:24px;align-items:end">
+    <div>
+      <p style="margin:0;font:700 .75rem/1 var(--f-mono);letter-spacing:.14em;color:var(--amber)">LANTERNE+ · COURS 01</p>
+      <h1>Banque, sans arnaque</h1>
+      <p style="max-width:56ch;color:#e8dccb">Le livre en 12 quartiers reste gratuit sur Numidea. Le cours, c'est ce que tu gardes dans ta poche et ce qu'on fait ensemble.</p>
+    </div>
+    <img src="/proto/img/bank-desk.webp" alt="" style="border:3px solid #000;box-shadow:6px 6px 0 var(--hot)">
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="split">
+    <div class="col free"><h2>Gratuit, sur numedialab</h2><ul><li>Les 3 actes, 12 quartiers, le quiz</li><li>L'Encre et les rangs (le jeu)</li><li>La fiche d'urgence à garder</li></ul><p><a class="btn ghost" href="https://www.numedialab.dev/hub/lanterne/banque.html">Lire le livre ↗</a></p></div>
+    <div class="col paid"><h2>Ce que tu achètes ici</h2><ul><li>Le carnet imprimé (format poche)</li><li>Le cahier d'exercices PDF</li><li>1 appel de 60 min avec Yasser</li><li>Une attestation après le quiz</li></ul><p class="price q">Prix ?</p><div class="row2"><a class="btn hot" id="buy" href="#">Commander sur WhatsApp</a></div></div>
+  </div>
+  <div class="crack"><b>FISSURE 8</b>Le paiement passe par WhatsApp : tu reçois l'argent, puis tu envoies le code à la main. Pas instantané.</div>
+  <div class="crack"><b>FISSURE 2</b>Le rang et l'Encre gagnés sur numedialab ne se voient pas ici (autre site). Pas de réduction automatique.</div>
+
+  <div class="unlock">
+    <b style="font:900 1.6rem/1 var(--f-cond);text-transform:uppercase">Tu as un code ?</b>
+    <p style="margin:6px 0 0;color:#d8cbbb">Après paiement, on t'envoie un code sur WhatsApp. Pour essayer : <code>TR4-BANQUE-DEMO</code></p>
+    <form id="f"><label for="code" class="sr-only" style="position:absolute;left:-9999px">Code</label><input id="code" autocomplete="off" placeholder="TR4-…"><button class="btn hot" type="submit">Débloquer</button></form>
+    <p id="msg" aria-live="polite" style="margin:8px 0 0"></p>
+  </div>
+  <div class="crack"><b>FISSURE 4</b>Ce code est vérifié dans le navigateur. N'importe qui peut le lire dans le code source ou le partager. Sans comptes, pas de vrai verrou.</div>
+
+  <div class="locked" id="locked">
+    <h2 style="margin:0;font:900 1.6rem/1 var(--f-cond);text-transform:uppercase">Le cahier d'exercices</h2>
+    <p id="lockedTxt">Verrouillé.</p>
+  </div>
+</main>
+
+<script src="/proto/proto.js"></script>
+<script>
+{
+const KEY='tr4-proto-banque', OK='TR4-BANQUE-DEMO';
+const box=document.getElementById('locked'), txt=document.getElementById('lockedTxt'), msg=document.getElementById('msg');
+const open=()=>{box.classList.add('on');txt.textContent='Débloqué. Ici : le PDF à télécharger, la date de ton appel, ton attestation. (Dans ce brouillon, rien de tout ça n’existe encore.)';};
+try{if(localStorage.getItem(KEY)==='1')open();}catch(e){}
+document.getElementById('f').addEventListener('submit',(e)=>{e.preventDefault();const v=document.getElementById('code').value.trim().toUpperCase();
+  if(v===OK){open();msg.textContent='Code accepté.';try{localStorage.setItem(KEY,'1');}catch(e){}}else{msg.textContent='Code inconnu.';}});
+const wa=(window.CMF_CONFIG&&window.CMF_CONFIG.whatsapp)||'213672412578';
+document.getElementById('buy').href='https://wa.me/'+wa+'?text='+encodeURIComponent('Bonjour Tr4velerz ! Je voudrais le cours Banque (carnet + cahier + appel).');
+}
+</script>
+</body>
+</html>
