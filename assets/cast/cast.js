@@ -139,6 +139,8 @@
     // covers a price, a caption or the bottom bar, and arriving after load moves nothing above it (2026-11-29 review)
     d.body.appendChild(root);
     ready = true;
+    // the arcade's laser pen joins the stage now, not on a later poll (arcade.js pen())
+    try { d.dispatchEvent(new CustomEvent('numidea:cast-ready')); } catch (e) {}
     face('base');
     wire();
     life();

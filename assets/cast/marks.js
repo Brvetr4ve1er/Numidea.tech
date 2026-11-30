@@ -109,20 +109,37 @@
     b.appendChild(draw(m.k));
     if (dark(a)) b.classList.add('ck-mark--on-dark');
     b.addEventListener('click', function () { find(m, b); });
-    d.body.appendChild(b);
-    here.push({ m: m, a: a, b: b });
+    var inside = getComputedStyle(a).contentVisibility === 'auto';
+    (inside ? a : d.body).appendChild(b);
+    here.push({ m: m, a: a, b: b, in: inside });
   }
+  /* Inside its anchor (2026-11-30): a section with content-visibility:auto (the Studio's, hub/) is laid out for real
+     only as it nears the screen, frame after frame for a quarter second around the network going quiet, and each pass
+     moved the marks anchored to it (20 to 780px); re-placed by script 120ms later, that was a write after load, the
+     reduced-motion watch's « script still moving things » (keys.mjs hub/ rm). Such a section is the containing block of
+     its absolute children (layout containment), so the mark goes inside it and its height is a percentage: it follows
+     the section with no script. Only its start/end clamp is in pixels, and that moves with the width alone. Every other
+     anchor keeps the mark in <body>, placed by script as before. The numbers are the same either way: the drawing's
+     centre at (x, y) of the anchor's box, kept 12px inside the start edge and 62px inside the end edge of the page. */
+  var set = function (e, k, v) { if (e.style.getPropertyValue(k) !== v) e.style.setProperty(k, v); };
   function put() {
     var sx = W.scrollX || 0, sy = W.scrollY || 0, rtl = html.getAttribute('dir') === 'rtl';
     here.forEach(function (h) {
-      var r = h.a.getBoundingClientRect(); if (!r.width && !r.height) { h.b.hidden = true; return; }
-      h.b.hidden = false;
+      var r = h.a.getBoundingClientRect(); if (!r.width && !r.height) { if (!h.b.hidden) h.b.hidden = true; return; }
+      if (h.b.hidden) h.b.hidden = false;
       var x = rtl ? 1 - h.m.x : h.m.x;
       /* kept 8px inside the page edge: a mark past it (tilted, it spans ~45px) would make a phone scroll sideways.
          2026-11-28: the button is a 44px target now (cast.css, the 32px drawing inside a 6px pad, vbugs SMALLTAP), so the
          centre stays where the drawing was and the clamp leaves room for the tilted 44px box (about 62px, 9px past the box on
          each side: 2026-11-29, at 8px from the start edge it ran 1px past an Arabic phone's edge, audit « scene ar m ») */
-      var vw = html.clientWidth, lx = Math.min(Math.max(r.left + r.width * x - 22, 12), vw - 62);
+      var vw = html.clientWidth;
+      if (h.in) {
+        var ox = Math.round(r.left + h.a.clientLeft);
+        set(h.b, 'left', 'clamp(' + (12 - ox) + 'px, calc(' + +(x * 100).toFixed(2) + '% - 22px), ' + (vw - 62 - ox) + 'px)');
+        set(h.b, 'top', 'calc(' + +(h.m.y * 100).toFixed(2) + '% - 22px)');
+        return;
+      }
+      var lx = Math.min(Math.max(r.left + r.width * x - 22, 12), vw - 62);
       // a re-place after the page settles can land a rounding pixel away: leave a mark that is already there alone
       var L = Math.round(lx + sx), T = Math.round(r.top + sy + r.height * h.m.y - 22);
       if (h.L == null || Math.abs(L - h.L) > 1) { h.L = L; h.b.style.left = L + 'px'; }

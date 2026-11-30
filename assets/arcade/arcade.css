@@ -65,8 +65,11 @@ html.arc-laser-on .cast-dock .cast-kb{visibility:hidden}   /* Kūro has jumped o
 .arc-door:focus-visible{outline:3px solid #ff5a3c;outline-offset:3px;border-radius:6px}
 /* 404: over Kūro on the marker (the picture is a 3:2 cover, bottom-anchored); a kana stamp sits at his paws */
 .arc-door--404{left:61%;top:39%;width:15%;height:30%;border-radius:40% 40% 10% 10%}
+/* the picture is the door's box (2026-11-30 sweep: without it the door hung from the nearest positioned ancestor, the scene
+   while its entrance transform ran and the page under reduced motion, and its stamp sat on the caption's « Kūro », 2.45:1) */
+.e404-art:has(>.arc-door--404){position:relative}
 html[dir="rtl"] .arc-door--404{left:61%;right:auto}
-.arc-door-k{position:absolute;right:-18%;top:-8%;display:grid;place-items:center;width:26px;height:26px;border:2px solid #ff5a3c;border-radius:50%;color:#ff5a3c;font:700 14px/1 "Hiragino Mincho ProN","Yu Mincho",serif;background:rgba(13,10,8,.55);transform:rotate(-8deg) scale(.9);opacity:.85}
+.arc-door-k{position:absolute;right:-18%;top:-8%;display:grid;place-items:center;width:26px;height:26px;border:2px solid #ff5a3c;border-radius:50%;color:#ff5a3c;font:700 14px/1 "Hiragino Mincho ProN","Yu Mincho",serif;background:rgba(13,10,8,.78);transform:rotate(-8deg) scale(.9)}   /* full ink on a darker disc: 4.5:1 or more over the night sky (2026-11-30 sweep, 3.8:1 at .85 on .55) */
 .arc-door--404:focus-visible .arc-door-k{opacity:1;transform:rotate(-8deg) scale(1.08)}
 @media (hover:hover){.arc-door--404:hover .arc-door-k{opacity:1;transform:rotate(-8deg) scale(1.08)}}
 /* the Scène: a bug on the first screenshot */
