@@ -14,8 +14,9 @@
    The palette is prefixed --nl- so it never collides with the themes
    contract's role names (--navy, --teal, --muted mean roles there).
    Breakpoints can't be custom properties; use these widths only:
-     360 · 600 · 720 · 960 · 1100  (max-width forms: 359 · 599 · 719 · 959 · 1099)
-   design-check counts any other width, and hex written outside a token block.
+     360 · 420 · 600 · 720 · 960 · 1100  (max-width forms: 359 · 419 · 599 · 719 · 959 · 1099,
+     or the gap-free 359.98 · 419.98 …). 420 is the big phone (2026-11-30).
+   design-check counts any other width (heights don't count), and hex written outside a token block.
    ============================================================ */
 :root{
   /* palette — paper is two colours with two names: cream (cards, panels) and kraft (page grounds) */

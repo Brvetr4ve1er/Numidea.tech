@@ -344,8 +344,11 @@ const onScale = (v) => {
    sheet, at every breakpoint and language, is on the scale (added 2026-11-27 with the aliases' definitions snapped) */
 const aliasesOnScale = (css) => {
   const defs = {};
-  for (const m of css.matchAll(new RegExp(`(--t-[\\w-]+)\\s*:\\s*(${SIZE_RE}|min\\([^;}]*\\))`, 'g'))) (defs[m[1]] = defs[m[1]] || []).push(m[2]);
-  return new Set(Object.entries(defs).filter(([, vs]) => vs.every(onScale)).map(([k]) => k));
+  for (const m of css.matchAll(new RegExp(`(--(?:t-[\\w-]+|k-size))\\s*:\\s*(${SIZE_RE}|min\\([^;}]*\\))`, 'g'))) (defs[m[1]] = defs[m[1]] || []).push(m[2]);
+  /* a kit size hook (--k-size, 2026-11-30) counts like a --t-* alias; an alias may point at another on-scale alias */
+  const good = new Set(Object.entries(defs).filter(([, vs]) => vs.every(onScale)).map(([k]) => k));
+  for (const [k, vs] of Object.entries(defs)) if (vs.every((v) => onScale(v) || good.has((/^var\((--t-[\w-]+)\)$/.exec(v.trim()) || [])[1]))) good.add(k);
+  return good;
 };
 /* the theme contract's display sizes (--h1-fs, --h1-fs-wide in assets/themes.css) count like a sheet's alias when every
    theme defines them on the scale (added 2026-11-27 with the offer band's h1) */
@@ -358,7 +361,7 @@ const offScale = (css) => {
   css = css.replace(/\/\*[\s\S]*?\*\//g, '');
   /* the visitor's text-size steps (html[data-text], styles.css, 2026-11-28) scale the root, the scale itself: not a size on it */
   css = css.replace(/html\[data-text="\d"\]\{font-size:[^}]*\}/g, '');
-  const ok = aliasesOnScale(css), on = (v) => onScale(v) || ok.has((/^var\((--t-[\w-]+)\)$/.exec(v.trim()) || [])[1]) || themeOnScale.has((/^var\((--h1-fs[\w-]*)\)$/.exec(v.trim()) || [])[1]);
+  const ok = aliasesOnScale(css), on = (v) => onScale(v) || ok.has((/^var\((--(?:t-[\w-]+|k-size))\)$/.exec(v.trim()) || [])[1]) || themeOnScale.has((/^var\((--h1-fs[\w-]*)\)$/.exec(v.trim()) || [])[1]);
   const off = [];
   for (const m of css.matchAll(new RegExp(`font-size\\s*:\\s*(${SIZE_RE})`, 'g'))) if (!on(m[1])) off.push(m[1]);
   for (const m of css.matchAll(new RegExp(`(?<![-\\w])font\\s*:\\s*(?:(?:italic|normal|[1-9]00|bold|small-caps)\\s+)*(${SIZE_RE})(?:\\s*/|\\s+['"\\w])`, 'g'))) if (!on(m[1])) off.push(m[1]);
@@ -372,14 +375,16 @@ for (const [sheet, ceil] of Object.entries(SCALE_CEIL)) {
 }
 
 /* ---- the style system's ratchet (2026-11-28): colours come from assets/tokens.css, and
-   @media uses only its five widths (360 600 720 960 1100, or 359 599 719 959 1099 in
-   max-width form). Each sheet on the system is held at its count of hex literals written
+   @media uses only its six widths (360 420 600 720 960 1100, or 359 419 599 719 959 1099 in
+   max-width form, or the gap-free x.98 form of those; 420 added 2026-11-30). Only widths
+   count; a height query (phones held sideways) is another axis. Each sheet on the system is held at its count of hex literals written
    outside the @tokens block and of other breakpoint widths. A count can only go down:
    lower the ceiling when you clear some, never raise it. ---- */
-const SYS_WIDTHS = new Set([360, 600, 720, 960, 1100, 359, 599, 719, 959, 1099]);
-const SYS_CEIL = {   // [hex, breakpoints], measured 2026-11-28 when the tokens landed; 2026-11-29: the Studio sheet's colours all moved onto the palette (0), mask and print hex stopped counting, and the rest re-measured on the merged trunk (the Lanterne gained one in the trunk's own work); 2026-11-29 (PR #59 merged on #60): Le comptoir 2 -> 3, the WhatsApp seal's brand green #25D366 (no palette token; its three #fff now --nl-white)
-  'hub/style.css': [0, 93], 'assets/styles.css': [36, 24], 'comptoir/comptoir.css': [3, 0],
-  'assets/menu/menu.css': [2, 6], 'hub/css/lanterne.css': [45, 24], 'hub/css/carte.css': [6, 8], 'hub/css/episode.css': [12, 0],
+const SYS_WIDTHS = new Set([360, 420, 600, 720, 960, 1100, 359, 419, 599, 719, 959, 1099]);
+const sysWidth = (w) => SYS_WIDTHS.has(w) || (Math.abs((w % 1) - 0.98) < 1e-6 && SYS_WIDTHS.has(Math.floor(w)));
+const SYS_CEIL = {   // [hex, breakpoints], measured 2026-11-28; 2026-11-30: breakpoints re-measured once the gate read x.98 as its width, skipped heights and took 420, and the Studio's phone tweaks snapped (93 -> 7) when the tokens landed; 2026-11-29: the Studio sheet's colours all moved onto the palette (0), mask and print hex stopped counting, and the rest re-measured on the merged trunk (the Lanterne gained one in the trunk's own work); 2026-11-29 (PR #59 merged on #60): Le comptoir 2 -> 3, the WhatsApp seal's brand green #25D366 (no palette token; its three #fff now --nl-white)
+  'hub/style.css': [0, 7], 'assets/styles.css': [36, 13], 'comptoir/comptoir.css': [3, 0],
+  'assets/menu/menu.css': [2, 0], 'hub/css/lanterne.css': [45, 2], 'hub/css/carte.css': [6, 4], 'hub/css/episode.css': [12, 0],
 };
 for (const [sheet, [hexCeil, bpCeil]] of Object.entries(SYS_CEIL)) {
   const css = readFileSync(join(ROOT, sheet), 'utf8').replace(/\/\* @tokens begin[\s\S]*?\/\* @tokens end \*\//, '').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -388,7 +393,7 @@ for (const [sheet, [hexCeil, bpCeil]] of Object.entries(SYS_CEIL)) {
   const dropPrint = (t) => { let o = '', i = 0, m; const re = /@media\s+print\s*\{/g; while ((m = re.exec(t))) { o += t.slice(i, m.index); let d = 1, j = re.lastIndex; while (j < t.length && d) { if (t[j] === '{') d++; else if (t[j] === '}') d--; j++; } i = re.lastIndex = j; } return o + t.slice(i); };
   const colourCss = dropPrint(css).replace(/(?:-webkit-)?mask(?:-image)?\s*:[^;}]*/g, '');
   const hex = (colourCss.match(/#[0-9A-Fa-f]{3,8}\b/g) || []).length;
-  const bps = [...css.matchAll(/@media[^{]*/g)].flatMap((m) => [...m[0].matchAll(/(\d+(?:\.\d+)?)px/g)].map((x) => +x[1])).filter((w) => !SYS_WIDTHS.has(w));
+  const bps = [...css.matchAll(/@media[^{]*/g)].flatMap((m) => [...m[0].matchAll(/width\s*[:<>=]+\s*(\d+(?:\.\d+)?)px/g)].map((x) => +x[1])).filter((w) => !sysWidth(w));
   if (hex > hexCeil) fails.push(`tokens: ${sheet} writes ${hex} hex colours outside the token block (ceiling ${hexCeil}); use a var(--nl-*) from assets/tokens.css`);
   if (bps.length > bpCeil) fails.push(`breakpoints: ${sheet} uses ${bps.length} widths off the five (ceiling ${bpCeil}): ${[...new Set(bps)].slice(0, 8).join(', ')}`);
   if (hex < hexCeil || bps.length < bpCeil) above.push(`ratchet: ${sheet} is at ${hex} hex / ${bps.length} breakpoints; lower SYS_CEIL to that`);
