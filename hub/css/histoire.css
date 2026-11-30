@@ -73,6 +73,7 @@
 .ht--js[data-lit="0"] .ht-lens{opacity:1}
 .ht-off-only{display:none}
 .ht--js[data-lit="0"] .ht-off-only{display:block}
+.ht--js[data-lit="0"] .ht-cap .ht-off-only{display:inline}
 .ht--js[data-lit="0"] .ht-lit-only{display:none}
 .ht-up{all:unset;cursor:pointer;color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .ht-up:focus-visible{outline:2px solid var(--red);outline-offset:2px}
