@@ -58,10 +58,10 @@ export const LANTERNE_PAGES = ['hub/lanterne/index.html', ...LANTERNE_ATLASES.ma
    build-tarifs.mjs */
 /* the Studio, the world, la fabrique and the Librairie in English and Arabic (2026-11-28, owner: one page per language,
    as the home and the price guide): en/hub/… and ar/hub/…, written by build-hub.mjs beside the French pages */
-export const HUB_FR = ['hub/index.html', 'hub/monde.html', 'hub/fabrique.html', ...LANTERNE_PAGES];
+export const HUB_FR = ['hub/index.html', 'hub/monde.html', 'hub/fabrique.html', 'hub/histoire.html', ...LANTERNE_PAGES];
 export const HUB_L10N = ['en', 'ar'].flatMap((l) => HUB_FR.map((p) => `${l}/${p}`));
 export const PAGES = ['index.html', 'en/index.html', 'ar/index.html', 'tarifs/index.html', 'en/tarifs/index.html', 'ar/tarifs/index.html', ...HUB_L10N,
-  '404.html', 'hub/index.html', 'hub/manuel.html', ...LANTERNE_PAGES, 'hub/monde.html', 'hub/fabrique.html', 'hub/bible/index.html', 'hub/brand/almaflow/index.html', 'hub/brand/alliance/index.html', 'hub/brand/traveler/index.html', 'hub/brand/numidea/index.html', 'hub/brand/exploration/index.html',
+  '404.html', 'hub/index.html', 'hub/manuel.html', ...LANTERNE_PAGES, 'hub/monde.html', 'hub/fabrique.html', 'hub/histoire.html', 'hub/bible/index.html', 'hub/brand/almaflow/index.html', 'hub/brand/alliance/index.html', 'hub/brand/traveler/index.html', 'hub/brand/numidea/index.html', 'hub/brand/exploration/index.html',
   'scene/index.html', 'workspacehq/index.html', 'comptoir/index.html', 'carte/index.html']
   .concat(LEGAL_PUBLISHED ? ['legal/index.html'] : [])
   .concat(TERMS_PUBLISHED ? ['comptoir/conditions/index.html'] : []);

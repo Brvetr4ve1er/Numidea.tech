@@ -73,7 +73,7 @@
  *                        ceiling, every share card (og.jpg, og-en.jpg, og-ar.jpg…) ≤ 300 kB,
  *                        the whole published set under its total, and no two published
  *                        files alike (licence texts aside)
- *                        ceilings in whole kB (TOTAL whole MB), each note one line
+ *                        ceilings in whole kB (TOTAL tenths of an MB), each note one line
  *  17c. first-load weight — per page: the page, its sheets, scripts and preloads (gzip)
  *                        under its kind's budget (home, price guide, 404, Studio and
  *                        Librairie, other pages)
@@ -1505,7 +1505,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 83 * MB; // declared cap; 2026-11-29: 80 -> 83 MB, the measured 82.24 MB rounded up to whole MB, for PR #61's en/hub/ and ar/hub/ pages (owner: "we gotta get the SEO done"); before: 80 MB. A merge never raises it unasked
+  const TOTAL = 832 * MB / 10; // declared cap; 2026-11-30: 83 -> 83.2 MB for PR #75's story page (owner chose it on a card); 2026-11-29: 80 -> 83 MB for PR #61's en/ar hub pages. A merge never raises it unasked
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
@@ -1548,11 +1548,11 @@ runtimeDeps.length
     const top = [...files].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([f, n]) => `${f} ${fmt(n)}`).join(', ');
     budgetErr.push(`the published set is ${bytes(total)} in ${files.length} files, over its ceiling of ${bytes(TOTAL)} (largest: ${top})`);
   }
-  // A budget is a number someone chose, not a measurement copied in: every ceiling is whole kB (TOTAL whole MB), and its
+  // A budget is a number someone chose, not a measurement copied in: every ceiling is whole kB (TOTAL tenths of an MB), and its
   // note is one line. Byte-exact ceilings (zero headroom, so every edit raised them) and notes that merges concatenated
   // (TOTAL's had grown to 7 MB, two thirds of this file) made block 17 a ledger instead of a budget.
   for (const [k, v] of [...Object.entries(BUDGET), ...Object.entries(FILES)]) if (v % kB) budgetErr.push(`${k}: the ceiling ${bytes(v)} is not whole kB (set a budget, not a measurement)`);
-  if (TOTAL % MB) budgetErr.push(`TOTAL ${bytes(TOTAL)} is not whole MB`);
+  if (TOTAL % (MB / 10)) budgetErr.push(`TOTAL ${bytes(TOTAL)} is not a tenth of an MB`);
   {
     const src = readFileSync(join(ROOT, 'scripts/check.mjs'), 'utf8');
     const block = src.slice(src.indexOf('/* 17 — asset' + ' budgets */'), src.indexOf('/* 17c — first-load' + ' weight per page */'));
@@ -1574,9 +1574,9 @@ runtimeDeps.length
   const kB = 1000;
   const WEIGHT = [
     [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
-    [/^(classique\/)?(en\/|ar\/)?tarifs\//, 211 * kB, 'price guide'],          // 210.5 kB (ar) on 2026-11-30 (navbar round two: the phone tabs and door pictures); 187 kB (ar) on 2026-11-27
-    [/^404\.html$/, 123500, '404'],                               // 2026-11-30: 123,1xx B with the phone tabs' rules in styles.css (navbar round two); 2026-11-29: raised to the measured 122,500 B after the bump (PR #54 shop window, PR #58 command bar, the review's 320px Menu rule, all in styles.css); before: 120,000 B
-    [/^((en|ar)\/)?hub\/(index|monde|fabrique)\.html$|^((en|ar)\/)?hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 354 kB (ar web3-modules)
+    [/^(classique\/)?(en\/|ar\/)?tarifs\//, 210 * kB, 'price guide'],          // 187 kB (ar)
+    [/^404\.html$/, 122834, '404'],                               // 2026-11-30: 122,834 B measured after the arcade and Kūro's voice merged (owner: yes); earlier the same day 122,800 B, the kit button made hook-driven so the Studio's .st-btn can wear it (+0.2 kB in styles.css); 2026-11-29: raised to the measured 122,500 B after the bump (PR #54 shop window, PR #58 command bar, the review's 320px Menu rule, all in styles.css); before: 120,000 B
+    [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire)\.html$|^((en|ar)\/)?hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 354 kB (ar web3-modules)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];
   const cache = new Map();
@@ -1640,6 +1640,7 @@ for (const spec of [
   ...LANTERNE_PAGES.map((page) => ({ page, sheet: 'hub/style.css', base: 'hub/lanterne', DIRS: [], extra: ['hub/css/lanterne.css', ...(page === 'hub/lanterne/enquetes.html' ? ['hub/css/enquetes.css'] : [])], name: page === 'hub/lanterne/index.html' ? 'the Librairie (shelf)' : `the Librairie (${page.slice(13, -5)})` })),
   { page: 'hub/monde.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], name: 'the world' },
   { page: 'hub/fabrique.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], name: 'the making page' },
+  { page: 'hub/histoire.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: ['hub/css/histoire.css'], name: 'the story (La dernière page)' },
   { page: 'hub/bible/index.html', sheet: 'hub/bible/style.css', base: 'hub/bible', DIRS: ['hub/bible/art'], name: 'the bible' },
   // the three brand books (R09): one sheet, each page's own img folder
   { page: 'hub/brand/almaflow/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/almaflow', DIRS: ['hub/brand/almaflow/img'], extra: ['hub/brand/almaflow/social.css'], name: 'the AlmaFlow brand book' },
