@@ -67,32 +67,34 @@ html.arc-laser-on .cast-dock .cast-kb{visibility:hidden}   /* Kūro has jumped o
 .arc-door--404{left:61%;top:39%;width:15%;height:30%;border-radius:40% 40% 10% 10%}
 html[dir="rtl"] .arc-door--404{left:61%;right:auto}
 .arc-door-k{position:absolute;right:-18%;top:-8%;display:grid;place-items:center;width:26px;height:26px;border:2px solid #ff5a3c;border-radius:50%;color:#ff5a3c;font:700 14px/1 "Hiragino Mincho ProN","Yu Mincho",serif;background:rgba(13,10,8,.55);transform:rotate(-8deg) scale(.9);opacity:.85}
-.arc-door--404:hover .arc-door-k,.arc-door--404:focus-visible .arc-door-k{opacity:1;transform:rotate(-8deg) scale(1.08)}
+.arc-door--404:focus-visible .arc-door-k{opacity:1;transform:rotate(-8deg) scale(1.08)}
+@media (hover:hover){.arc-door--404:hover .arc-door-k{opacity:1;transform:rotate(-8deg) scale(1.08)}}
 /* the Scène: a bug on the first screenshot */
 .arc-has-bug{position:relative}
 .arc-door--bug{right:6%;top:14%;width:44px;height:44px;display:grid;place-items:center;z-index:2}
 .arc-bug{display:block;width:18px;height:22px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 22'%3E%3Cg stroke='%231d1712' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3 8 0.8 6.5M15 8l2.2-1.5M2.5 12.5H0.5M15.5 12.5h2M3 16.5 1 18.5M15 16.5l2 2M7 4.5 5.5 1.5M11 4.5l1.5-3'/%3E%3C/g%3E%3Cellipse cx='9' cy='13' rx='6' ry='7.5' fill='%23c0392b' stroke='%231d1712' stroke-width='1.6'/%3E%3Ccircle cx='9' cy='6' r='3' fill='%231d1712'/%3E%3Cpath d='M9 6.5v13.5' stroke='%231d1712' stroke-width='1.2'/%3E%3Ccircle cx='6.5' cy='11' r='1.1' fill='%231d1712'/%3E%3Ccircle cx='11.5' cy='15' r='1.1' fill='%231d1712'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:no-preference){
-  html:not(.motion-off) .arc-door--bug .arc-bug{animation:arc-crawl 9s steps(1,end) infinite}
+  html:not(.motion-off) .arc-door--bug .arc-bug{animation:arc-crawl 4.5s steps(1,end) 1 both}
   @keyframes arc-crawl{0%,62%{transform:translate(0,0) rotate(0)}64%{transform:translate(-3px,-2px) rotate(-14deg)}67%{transform:translate(-7px,-3px) rotate(-14deg)}70%{transform:translate(-9px,-3px) rotate(8deg)}73%,96%{transform:translate(-11px,-1px) rotate(90deg)}98%{transform:translate(-5px,0) rotate(40deg)}}
 }
 .arc-door--bug .arc-bug{filter:drop-shadow(0 0 1.5px #f3e8d2) drop-shadow(0 0 1px #f3e8d2)}
-.arc-door--bug:hover .arc-bug{transform:scale(1.25) rotate(20deg)}
+@media (hover:hover){.arc-door--bug:hover .arc-bug{transform:scale(1.25) rotate(20deg)}}
 /* the Studio: the rack, standing at the foot of the hosting card, its LEDs blinking */
 .arc-has-rack{position:relative}
 .arc-door--rack{position:relative;flex:none;align-self:flex-end;margin-inline-start:auto;width:44px;height:60px;padding:0 11px;transform:rotate(4deg)}
 
 .arc-door--rack img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35))}
 .arc-leds{position:absolute;left:41%;top:22%;width:18%;height:3px;background:repeating-linear-gradient(90deg,#4cff8a 0 2px,transparent 2px 5px);opacity:.9}
-@media (prefers-reduced-motion:no-preference){html:not(.motion-off) .arc-leds{animation:arc-led 1.33s steps(2,jump-none) infinite}@keyframes arc-led{50%{opacity:.25}}}
-.arc-door--rack:hover{transform:rotate(-4deg)}
+@media (prefers-reduced-motion:no-preference){html:not(.motion-off) .arc-leds{animation:arc-led 1.33s steps(2,jump-none) 3}@keyframes arc-led{50%{opacity:.25}}}
+@media (hover:hover){.arc-door--rack:hover{transform:rotate(-4deg)}}
 /* the dock: a laser pen at Kūro's side */
 .arc-door--laser{position:absolute;width:44px;height:44px;display:grid;place-items:center;top:-10px;inset-inline-start:-80px;z-index:3;pointer-events:auto}
 .arc-pen{display:block;width:20px;height:6px;border-radius:3px;background:linear-gradient(90deg,#2a2420 0 75%,#888 75% 85%,#ff2a1a 85%);transform:rotate(-35deg);box-shadow:0 0 0 1.5px #f3e8d2}
-.arc-door--laser:hover .arc-pen,.arc-door--laser[aria-pressed="true"] .arc-pen{box-shadow:0 0 0 1.5px #f3e8d2,0 0 8px #ff2a1a}
-/* a door not opened yet breathes once in a while (not under reduced motion) */
+@media (hover:hover){.arc-door--laser:hover .arc-pen{box-shadow:0 0 0 1.5px #f3e8d2,0 0 8px #ff2a1a}}
+.arc-door--laser[aria-pressed="true"] .arc-pen{box-shadow:0 0 0 1.5px #f3e8d2,0 0 8px #ff2a1a}
+/* a door not opened yet breathes once on arrival (not under reduced motion); every motion here ends within 5 s, the site's rule (2026-11-30) */
 @media (prefers-reduced-motion:no-preference){
-  html:not(.motion-off) .arc-door.is-new .arc-door-k,html:not(.motion-off) .arc-door--rack.is-new,html:not(.motion-off) .arc-door--laser.is-new .arc-pen{animation:arc-nudge 6s ease-in-out infinite}
+  html:not(.motion-off) .arc-door.is-new .arc-door-k,html:not(.motion-off) .arc-door--rack.is-new,html:not(.motion-off) .arc-door--laser.is-new .arc-pen{animation:arc-nudge 5s ease-in-out 1}
   @keyframes arc-nudge{0%,88%,100%{translate:0 0}91%{translate:0 -3px}94%{translate:0 0}96%{translate:0 -2px}}
 }
 

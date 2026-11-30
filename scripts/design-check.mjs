@@ -79,7 +79,7 @@ const CEIL = {
 // most the fixed + sticky chrome may cover on a phone
 const CEIL_DATE = '2026-11-07';
 // glyphs the Arabic pages may still draw in a system face (typed arrows and marks no loaded face has; the home's markup, the 404's French line)
-const RTL_SYS = { '/ar/': 52, '/ar/tarifs/': 18, '/404.html?lang=ar': 4 };   // Liberation Sans (typed arrows, ↗ ← →) and DejaVu Sans on /ar/ (12)
+const RTL_SYS = { '/ar/': 52, '/ar/tarifs/': 18, '/404.html?lang=ar': 5 };   // 404: +1 on 2026-11-30, the arcade door's kana stamp (owner: yes to Kūro's voice) has no loaded Japanese face, drawn in a system one on purpose;   // Liberation Sans (typed arrows, ↗ ← →) and DejaVu Sans on /ar/ (12)
 // bible art with more than one alpha component today, held at its count (the figure plus a speck or a prop that
 // came away in the cut: the assets owner's to clean; the Kūro motion marks are several parts by design)
 // (2026-11-15: all twelve pose-* files were retouched to one component; the rest are not poses and stay held)

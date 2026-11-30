@@ -371,7 +371,9 @@ const nested404Now=async(label,{site,path,js=true,theme,lang,emulate=false})=>{
   const root=site;   // each run's site is its root
   const folder=new URL('.',doc).href;
   const issues=[],act=[];
-  if(m.sheets.length!==3||m.sheets.some(h=>!h.startsWith(root+'assets/')))act.push('stylesheets '+JSON.stringify(m.sheets.map(h=>h.replace(/\?.*/,''))));
+  /* the three shared sheets, plus the arcade's own sheet, which its script adds after load (2026-11-30, the arcade, owner: yes) */
+  const shared=m.sheets.filter(h=>!/assets\/arcade\/arcade\.css/.test(h));
+  if(shared.length!==3||m.sheets.some(h=>!h.startsWith(root+'assets/')))act.push('stylesheets '+JSON.stringify(m.sheets.map(h=>h.replace(/\?.*/,''))));
   const under=reqs.filter(u=>u.startsWith(folder)&&u.split(/[?#]/)[0]!==doc.split(/[?#]/)[0]);
   if(under.length)act.push('requested under the missing folder: '+[...new Set(under.map(u=>u.replace(folder,'')))].join(', '));
   // every link leads to the site root: the home page, or a block of it (the
