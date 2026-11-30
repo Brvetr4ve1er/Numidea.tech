@@ -375,15 +375,15 @@ for (const [sheet, ceil] of Object.entries(SCALE_CEIL)) {
 }
 
 /* ---- the style system's ratchet (2026-11-28): colours come from assets/tokens.css, and
-   @media uses only its six widths (360 420 600 720 960 1100, or 359 419 599 719 959 1099 in
+   @media uses only its seven widths (360 420 600 720 960 1100 1500, or 359 419 599 719 959 1099 1499 in
    max-width form, or the gap-free x.98 form of those; 420 added 2026-11-30). Only widths
    count; a height query (phones held sideways) is another axis. Each sheet on the system is held at its count of hex literals written
    outside the @tokens block and of other breakpoint widths. A count can only go down:
    lower the ceiling when you clear some, never raise it. ---- */
-const SYS_WIDTHS = new Set([360, 420, 600, 720, 960, 1100, 359, 419, 599, 719, 959, 1099]);
+const SYS_WIDTHS = new Set([360, 420, 600, 720, 960, 1100, 1500, 359, 419, 599, 719, 959, 1099, 1499]);   // 1500 added 2026-11-30: the wide-screen step (navbar round two's bar pictures and kana)
 const sysWidth = (w) => SYS_WIDTHS.has(w) || (Math.abs((w % 1) - 0.98) < 1e-6 && SYS_WIDTHS.has(Math.floor(w)));
 const SYS_CEIL = {   // [hex, breakpoints], measured 2026-11-28; 2026-11-30: breakpoints re-measured once the gate read x.98 as its width, skipped heights and took 420, and the Studio's phone tweaks snapped (93 -> 7) when the tokens landed; 2026-11-29: the Studio sheet's colours all moved onto the palette (0), mask and print hex stopped counting, and the rest re-measured on the merged trunk (the Lanterne gained one in the trunk's own work); 2026-11-29 (PR #59 merged on #60): Le comptoir 2 -> 3, the WhatsApp seal's brand green #25D366 (no palette token; its three #fff now --nl-white)
-  'hub/style.css': [0, 7], 'assets/styles.css': [3, 15],   /* 13 -> 15 (2026-11-30): navbar round two's min-width:1500 (the bar's slab pictures) and max-width:374 (phone tab labels); the system has no wide tier yet, an open choice for the owner */
+  'hub/style.css': [0, 7], 'assets/styles.css': [3, 12],   /* 2026-11-30: 1500 joined the system (the wide-screen step), so 1500 and 1499 stop counting: 15 -> 12 (374, navbar round two's phone tab labels, still counts) */
   'comptoir/comptoir.css': [3, 0],
   'assets/menu/menu.css': [2, 0], 'hub/css/lanterne.css': [45, 2], 'hub/css/carte.css': [6, 4], 'hub/css/episode.css': [12, 0],
 };
