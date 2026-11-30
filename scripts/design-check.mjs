@@ -383,7 +383,7 @@ for (const [sheet, ceil] of Object.entries(SCALE_CEIL)) {
 const SYS_WIDTHS = new Set([360, 420, 600, 720, 960, 1100, 359, 419, 599, 719, 959, 1099]);
 const sysWidth = (w) => SYS_WIDTHS.has(w) || (Math.abs((w % 1) - 0.98) < 1e-6 && SYS_WIDTHS.has(Math.floor(w)));
 const SYS_CEIL = {   // [hex, breakpoints], measured 2026-11-28; 2026-11-30: breakpoints re-measured once the gate read x.98 as its width, skipped heights and took 420, and the Studio's phone tweaks snapped (93 -> 7) when the tokens landed; 2026-11-29: the Studio sheet's colours all moved onto the palette (0), mask and print hex stopped counting, and the rest re-measured on the merged trunk (the Lanterne gained one in the trunk's own work); 2026-11-29 (PR #59 merged on #60): Le comptoir 2 -> 3, the WhatsApp seal's brand green #25D366 (no palette token; its three #fff now --nl-white)
-  'hub/style.css': [0, 7], 'assets/styles.css': [36, 13], 'comptoir/comptoir.css': [3, 0],
+  'hub/style.css': [0, 7], 'assets/styles.css': [3, 13], 'comptoir/comptoir.css': [3, 0],
   'assets/menu/menu.css': [2, 0], 'hub/css/lanterne.css': [45, 2], 'hub/css/carte.css': [6, 4], 'hub/css/episode.css': [12, 0],
 };
 for (const [sheet, [hexCeil, bpCeil]] of Object.entries(SYS_CEIL)) {
