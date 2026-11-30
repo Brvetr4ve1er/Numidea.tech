@@ -284,7 +284,7 @@ var I18N = {
   'menu.tarifs.say': 'Le prix est écrit avant qu’on commence. Pas de surprise.',
   'menu.tarifs.kuro': 'juge',
   'menu.contact.label': 'Contact',
-  'menu.contact.sub': 'WhatsApp, directement avec moi',
+  'menu.contact.sub': 'WhatsApp, en direct',
   'menu.contact.say': 'Pas d’intermédiaire. Tu écris, c’est moi qui réponds.',
   'menu.contact.kuro': 'est d’accord',
   'menu.travaux.label': 'Travaux',

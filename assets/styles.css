@@ -4214,7 +4214,7 @@ html.m-swap *,html.m-swap *::before,html.m-swap *::after{transition:none!importa
   html[dir="rtl"] .ct-door{box-shadow:calc(var(--drop-6) * -1) var(--drop-6) 0 var(--nsp-red)}
   .ct-door img{display:block;width:100%;height:100%;object-fit:cover}
   .ct-door__sign{position:absolute;left:50.4%;top:27%;translate:-50% -50%;rotate:-2deg;font-family:var(--font-display);font-weight:800;font-size:6.2cqi;
-    line-height:1;letter-spacing:.02em;white-space:nowrap;color:var(--nl-red-deep);text-transform:uppercase}
+    line-height:1;letter-spacing:.02em;white-space:nowrap;color:color-mix(in srgb,var(--nl-red-deep) 90%,var(--nl-ink));text-transform:uppercase}   /* 4.5:1 on the door (sweep, 2026-11-30), as the Studio board sign */
   html[dir="rtl"] .ct-door__sign{font-family:var(--font-ar-display);text-transform:none;letter-spacing:0}
 }
 
