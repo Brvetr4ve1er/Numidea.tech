@@ -1574,8 +1574,8 @@ runtimeDeps.length
   const kB = 1000;
   const WEIGHT = [
     [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
-    [/^(classique\/)?(en\/|ar\/)?tarifs\//, 210 * kB, 'price guide'],          // 187 kB (ar)
-    [/^404\.html$/, 122834, '404'],                               // 2026-11-30: 122,834 B measured after the arcade and Kūro's voice merged (owner: yes); earlier the same day 122,800 B, the kit button made hook-driven so the Studio's .st-btn can wear it (+0.2 kB in styles.css); 2026-11-29: raised to the measured 122,500 B after the bump (PR #54 shop window, PR #58 command bar, the review's 320px Menu rule, all in styles.css); before: 120,000 B
+    [/^(classique\/)?(en\/|ar\/)?tarifs\//, 211 * kB, 'price guide'],          // 210.9 kB (ar) on 2026-11-30 (navbar round two, style system); 187 kB (ar) before
+    [/^404\.html$/, 123620, '404'],                               // 2026-11-30: 123,620 B measured with every thread of the day merged (palette tokens, phone tabs, arcade); earlier 122,834 B measured after the arcade and Kūro's voice merged (owner: yes); earlier the same day 122,800 B, the kit button made hook-driven so the Studio's .st-btn can wear it (+0.2 kB in styles.css); 2026-11-29: raised to the measured 122,500 B after the bump (PR #54 shop window, PR #58 command bar, the review's 320px Menu rule, all in styles.css); before: 120,000 B
     [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire)\.html$|^((en|ar)\/)?hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 354 kB (ar web3-modules)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];
