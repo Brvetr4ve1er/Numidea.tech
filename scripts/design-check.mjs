@@ -400,6 +400,31 @@ for (const [sheet, [hexCeil, bpCeil]] of Object.entries(SYS_CEIL)) {
   else console.log(`  ✓ system: ${sheet} ${hex} hex, ${bps.length} off-list breakpoints (held)`);
 }
 
+/* ---- corners and drops (2026-11-30): a hard drop shadow's offsets come from --drop-2..10 and a
+   corner from --rad-0..3/pill in assets/tokens.css. Each sheet is held at its count of px written by
+   hand in a hard drop's two offsets (inset rings and soft blurs don't count) and in border radii (50%
+   circles and 0 don't count). A count can only go down, like the colours above. ---- */
+const SHAPE_CEIL = {   // [drop px, radius px], measured 2026-11-30 when the drops and corners moved onto tokens
+  'hub/style.css': [2, 17], 'assets/styles.css': [1, 9], 'comptoir/comptoir.css': [0, 1],
+  'assets/menu/menu.css': [10, 2], 'hub/css/lanterne.css': [39, 6], 'hub/css/carte.css': [14, 7], 'hub/css/episode.css': [0, 16],
+};
+for (const [sheet, [dropCeil, radCeil]] of Object.entries(SHAPE_CEIL)) {
+  const css = readFileSync(join(ROOT, sheet), 'utf8').replace(/\/\* @tokens begin[\s\S]*?\/\* @tokens end \*\//, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  let drops = 0;
+  for (const [, v] of css.matchAll(/(?<![-\w])box-shadow\s*:\s*([^;}]+)/g)) {
+    for (const part of v.split(/,(?![^(]*\))/)) {
+      if (part.includes('inset')) continue;
+      const m = part.match(/^\s*(\S+|calc\([^)]*\)\))\s+(\S+)\s+0\s/);
+      if (m) drops += ((m[1] + ' ' + m[2]).match(/(?<![\w.-])-?\d+(?:\.\d+)?px/g) || []).length;
+    }
+  }
+  const rad = [...css.matchAll(/(?<![-\w])border(?:-[a-z]+)*-radius\s*:\s*([^;}]+)/g)].reduce((n, [, v]) => n + (v.match(/(?<![\w.])\d+(?:\.\d+)?px/g) || []).length, 0);
+  if (drops > dropCeil) fails.push(`shape: ${sheet} writes ${drops} drop-shadow offsets by hand (ceiling ${dropCeil}); use var(--drop-N) from assets/tokens.css`);
+  if (rad > radCeil) fails.push(`shape: ${sheet} writes ${rad} corner radii in px (ceiling ${radCeil}); use var(--rad-N)`);
+  if (drops < dropCeil || rad < radCeil) above.push(`ratchet: ${sheet} is at ${drops} drop px / ${rad} radius px; lower SHAPE_CEIL to that`);
+  else console.log(`  ✓ shape: ${sheet} ${drops} drop px, ${rad} radius px (held)`);
+}
+
 /* ---- type, space, button, cards, gutter, paint, labels, hover ---- */
 const hoverSeen = new Set();
 let paintBoxes = 0, paintBad = [];
