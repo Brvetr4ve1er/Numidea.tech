@@ -73,7 +73,7 @@
  *                        ceiling, every share card (og.jpg, og-en.jpg, og-ar.jpg…) ≤ 300 kB,
  *                        the whole published set under its total, and no two published
  *                        files alike (licence texts aside)
- *                        ceilings in whole kB (TOTAL whole MB), each note one line
+ *                        ceilings in whole kB (TOTAL tenths of an MB), each note one line
  *  17c. first-load weight — per page: the page, its sheets, scripts and preloads (gzip)
  *                        under its kind's budget (home, price guide, 404, Studio and
  *                        Librairie, other pages)
@@ -1505,7 +1505,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 83 * MB; // declared cap; 2026-11-29: 80 -> 83 MB, the measured 82.24 MB rounded up to whole MB, for PR #61's en/hub/ and ar/hub/ pages (owner: "we gotta get the SEO done"); before: 80 MB. A merge never raises it unasked
+  const TOTAL = 832 * MB / 10; // declared cap; 2026-11-30: 83 -> 83.2 MB for PR #75's story page (owner chose it on a card); 2026-11-29: 80 -> 83 MB for PR #61's en/ar hub pages. A merge never raises it unasked
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
@@ -1548,11 +1548,11 @@ runtimeDeps.length
     const top = [...files].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([f, n]) => `${f} ${fmt(n)}`).join(', ');
     budgetErr.push(`the published set is ${bytes(total)} in ${files.length} files, over its ceiling of ${bytes(TOTAL)} (largest: ${top})`);
   }
-  // A budget is a number someone chose, not a measurement copied in: every ceiling is whole kB (TOTAL whole MB), and its
+  // A budget is a number someone chose, not a measurement copied in: every ceiling is whole kB (TOTAL tenths of an MB), and its
   // note is one line. Byte-exact ceilings (zero headroom, so every edit raised them) and notes that merges concatenated
   // (TOTAL's had grown to 7 MB, two thirds of this file) made block 17 a ledger instead of a budget.
   for (const [k, v] of [...Object.entries(BUDGET), ...Object.entries(FILES)]) if (v % kB) budgetErr.push(`${k}: the ceiling ${bytes(v)} is not whole kB (set a budget, not a measurement)`);
-  if (TOTAL % MB) budgetErr.push(`TOTAL ${bytes(TOTAL)} is not whole MB`);
+  if (TOTAL % (MB / 10)) budgetErr.push(`TOTAL ${bytes(TOTAL)} is not a tenth of an MB`);
   {
     const src = readFileSync(join(ROOT, 'scripts/check.mjs'), 'utf8');
     const block = src.slice(src.indexOf('/* 17 — asset' + ' budgets */'), src.indexOf('/* 17c — first-load' + ' weight per page */'));
