@@ -19,8 +19,9 @@
  * and 60 output tokens: roughly $0.0001, so about ten thousand turns a dollar.
  *
  * Abuse limits (per server instance, in memory, so a floor, not a wall: the
- * real ceiling is the spend limit set on the key in the provider's console,
- * $5 a month by the owner's choice of 2026-11-28): 6 turns a minute and 20 a
+ * real ceiling is the spend limit on the "Numidea" workspace in the provider's
+ * console, $20 a month by the owner's choice of 2026-11-30; it was $5 on
+ * 2026-11-28): 6 turns a minute and 20 a
  * day per address, 1,500 turns a day per instance, then the written fallback.
  *
  * Guardrails (2026-11-28, the dock cast in assets/cast/ also calls this):
