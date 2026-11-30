@@ -12,8 +12,8 @@
    Hazards are announced at the panel's edge before they enter it, at their own height, so a phone reads them early.
    Rules: three lanterns (relaxed mode keeps them, the falls and the bites only cost pages); one Encre reward per
    game (the shell); the three seals are the hidden challenge (an extra sticker, never Encre).
-   Drawn here in canvas 2D, provisional flats in ink: the owner's painted layers (Magnific) replace the
-   procedural Casbah later through LAYERS. Kūro is the map's walk sheet (one copy). */
+   Canvas 2D over painted art from the owner's board: the bay of Algiers at dusk (runner-far.webp, night falls over
+   the run), Kūro's action poses and the street rat (runner-cast.webp). Kūro's run is the map's walk sheet (one copy). */
 (function () {
   'use strict';
   var A = window.NumideaArcade; if (!A) return;
@@ -24,7 +24,7 @@
     keys: { fr: 'Espace, ↑ ou W : sauter · Échap : quitter', en: 'Space, ↑ or W: jump · Esc: quit', ar: 'Space أو ↑ أو W: قفز · Esc: خروج' },
     pages: { fr: 'Pages', en: 'Pages', ar: 'صفحات' },
     fork1: { fr: 'L’auvent te propulse sur les toits. Pages dorées là-haut, mais un trou = une lanterne.', en: 'The awning throws you onto the roofs. Golden pages up there, but a gap costs a lantern.', ar: 'المظلّة ترفعك إلى السطوح. فوق صفحات ذهبية، لكن كل فجوة بفانوس.' },
-    fork2: { fr: 'Un chien rôde dans la rue. Lui, il ne monte pas sur les toits.', en: 'A dog prowls the street. He doesn’t climb roofs.', ar: 'كلب يتجوّل في الشارع. هو ما يطلعش للسطوح.' },
+    fork2: { fr: 'Un gros rat rôde dans la rue. Sur les toits, il ne te suit pas.', en: 'A big rat prowls the street. It won’t follow you onto the roofs.', ar: 'جرذ كبير يتجوّل في الشارع. فوق السطوح ما يتبعكش.' },
     fork3: { fr: 'Dernière montée. Le dernier sceau est tout en haut.', en: 'Last climb. The last seal is right at the top.', ar: 'آخر صعود. الختم الأخير في الأعلى.' },
     eater: { fr: 'Tu as vu, dans la ruelle ? Quelque chose mange les pages.', en: 'Did you see that, in the alley? Something is eating pages.', ar: 'شفت في الزنقة؟ حاجة راهي تاكل الصفحات.' },
     chase: { fr: 'Il nous suit ! Cours jusqu’à l’atelier !', en: 'It’s after us! Run to the workshop!', ar: 'راهو يتبعنا! اجرِ حتى الورشة!' },
@@ -54,7 +54,10 @@
     start: function (api) {
       var T = api.words, R = api.relaxed, M = api.motion, au = api.audio;
       var C = api.canvas(LW, LH), x = C.x;
-      var spr = api.img('/carte/img/kuro-walk.webp');
+      var spr = api.img('/carte/img/kuro-walk.webp'), far = api.img('runner-far.webp'), cast = api.img('runner-cast.webp');
+      // painted cuts (owner's art board): Kūro's action poses and the street rat, one sheet; [x, y, w, h] at 2× the game's units
+      var CA = { jump: [0, 30, 220, 120], crouch: [222, 30, 187, 120], hiss: [411, 0, 133, 150], ko: [546, 50, 198, 100], ratrun: [746, 80, 142, 70], ratup: [890, 70, 166, 80], pipe: [1058, 40, 105, 110] };
+      function art(k, px, by, fl) { var c = CA[k]; if (!cast.complete || !cast.naturalWidth) return false; var w = c[2] / 2, h = c[3] / 2; x.save(); x.translate(px, by); if (fl) x.scale(-1, 1); x.drawImage(cast, c[0], c[1], c[2], c[3], -w / 2, -h, w, h); x.restore(); return true; }
       var K = api.kit({ label: T(L.pages), count: '0' });
       var rnd = function (a, b) { return a + Math.random() * (b - a); };
 
@@ -173,35 +176,6 @@
       /* ---------- drawing: ink flats ---------- */
       var ol = function (w) { x.lineWidth = w || 2.5; x.strokeStyle = INK; x.stroke(); };
       function rr(px, py, w, h, r) { x.beginPath(); x.moveTo(px + r, py); x.arcTo(px + w, py, px + w, py + h, r); x.arcTo(px + w, py + h, px, py + h, r); x.arcTo(px, py + h, px, py, r); x.arcTo(px, py, px + w, py, r); x.closePath(); }
-      function house(px, base, w, h, seed, tone) {   // a Casbah house: a white cube, a dark door arch, a window or two
-        x.fillStyle = tone; x.fillRect(px, base - h, w, h);
-        x.fillStyle = 'rgba(13,10,8,.55)'; var dx = px + w * (0.25 + (seed % 3) * 0.18);
-        x.beginPath(); x.moveTo(dx, base); x.lineTo(dx, base - h * 0.32); x.arc(dx + 7, base - h * 0.32, 7, Math.PI, 0); x.lineTo(dx + 14, base); x.fill();
-        if (seed % 2) { x.fillStyle = seed % 5 ? '#ffcf7a' : 'rgba(13,10,8,.6)'; x.fillRect(px + w * 0.62, base - h * 0.72, 7, 9); }
-      }
-      function farCity(off) {
-        var tile = 360, o = -(off % tile);
-        for (var t0 = o - tile; t0 < LW + tile; t0 += tile) {
-          var id = Math.floor((off + t0 - o) / tile);
-          for (var r = 0; r < 4; r++) for (var c = 0; c < 6; c++) {
-            var sd = (id * 31 + r * 7 + c * 13) & 255;
-            house(t0 + c * 60 + (r % 2) * 22, 286 - r * 26 + (sd % 9), 44 + sd % 16, 30 + sd % 14, sd, r % 2 ? '#8b8fae' : '#9ea1bd');
-          }
-          if (id % 2 === 0) { var mx = t0 + 210; x.fillStyle = '#7d809f'; x.fillRect(mx, 150, 26, 120); x.fillRect(mx - 4, 146, 34, 8); x.fillRect(mx + 6, 124, 14, 24); x.fillStyle = '#ffcf7a'; x.fillRect(mx + 10, 172, 6, 10); }
-        }
-      }
-      function midRow(off) {   // facades behind the street: shutters, laundry, dishes
-        var tile = 240, o = -(off % tile);
-        for (var t0 = o - tile; t0 < LW + tile; t0 += tile) {
-          var id = Math.floor((off + t0 - o) / tile), sd = (id * 53) & 255;
-          x.fillStyle = sd % 2 ? '#d9d2c6' : '#cfc6b8'; x.fillRect(t0, 228, tile - 8, GY - 228);
-          x.fillStyle = '#2f5d8a'; x.fillRect(t0 + 30, 252, 18, 24); x.fillRect(t0 + 150, 252, 18, 24);
-          x.fillStyle = '#ffcf7a'; if (sd % 3) x.fillRect(t0 + 34, 256, 10, 16);
-          x.strokeStyle = 'rgba(13,10,8,.6)'; x.lineWidth = 1; x.beginPath(); x.moveTo(t0 + 50, 244); x.quadraticCurveTo(t0 + 100, 256, t0 + 150, 244); x.stroke();
-          ['#c0392b', '#f3e8d2', '#2f5d8a'].forEach(function (cl, k) { x.fillStyle = cl; x.fillRect(t0 + 66 + k * 24, 248 + k, 12, 14); });
-          x.fillStyle = 'rgba(13,10,8,.35)'; x.fillRect(t0, 228, tile - 8, 4);
-        }
-      }
       function lamp(px) { x.fillStyle = INK; x.fillRect(px, GY - 120, 5, 120); x.fillRect(px - 10, GY - 124, 24, 6);
         var g = x.createRadialGradient(px + 2, GY - 112, 2, px + 2, GY - 112, 70); g.addColorStop(0, 'rgba(255,207,122,.55)'); g.addColorStop(1, 'rgba(255,207,122,0)'); x.fillStyle = g; x.fillRect(px - 70, GY - 182, 144, 140); }
       function page(px, py, v, k) {
@@ -213,7 +187,7 @@
       }
       function drawObs(o, px) {
         var y = o.y || GY;
-        if (o.k === 'borne') { rr(px - 13, y - 46, 26, 46, 3); x.fillStyle = '#ece4d4'; x.fill(); ol(); x.beginPath(); x.moveTo(px - 15, y - 40); x.quadraticCurveTo(px, y - 60, px + 15, y - 40); x.closePath(); x.fillStyle = '#c0392b'; x.fill(); ol(2); }
+        if (o.k === 'borne') { if (art('pipe', px, y + 2)) return; rr(px - 13, y - 46, 26, 46, 3); x.fillStyle = '#ece4d4'; x.fill(); ol(); x.beginPath(); x.moveTo(px - 15, y - 40); x.quadraticCurveTo(px, y - 60, px + 15, y - 40); x.closePath(); x.fillStyle = '#c0392b'; x.fill(); ol(2); }
         else if (o.k === 'cart') { rr(px - 30, y - 58, 60, 40, 3); x.fillStyle = '#8a5a34'; x.fill(); ol(); x.fillStyle = '#e67e22'; for (var k = 0; k < 4; k++) { x.beginPath(); x.arc(px - 20 + k * 13, y - 62, 7, 0, 7); x.fill(); ol(1.5); }
           x.beginPath(); x.arc(px - 16, y - 10, 10, 0, 7); x.arc(px + 16, y - 10, 10, 0, 7); x.fillStyle = '#3a3029'; x.fill(); ol(2); }
         else if (o.k === 'dish') { x.beginPath(); x.ellipse(px, y - 22, 9, 20, -0.5, 0, 7); x.fillStyle = '#e8e8ee'; x.fill(); ol(2); x.fillStyle = INK; x.fillRect(px - 2, y - 14, 4, 14); }
@@ -233,14 +207,10 @@
         x.fillStyle = INK; x.beginPath(); x.arc(-1, -14, 3.5, 0, 7); x.arc(26, -12, 3, 0, 7); x.fill();
         x.restore();
       }
-      function dogDraw(px, py, t, lunge) {
-        x.save(); x.translate(px, py); var l = Math.sin(t * 20) * 5;
-        x.beginPath(); x.ellipse(0, -26, 30, 13, lunge ? -0.25 : 0, 0, 7); x.fillStyle = '#b08a5a'; x.fill(); ol(2.5);
-        x.beginPath(); x.ellipse(30, -38, 12, 10, 0, 0, 7); x.fill(); ol(2.5); x.beginPath(); x.moveTo(26, -46); x.lineTo(30, -58); x.lineTo(35, -46); x.fill(); ol(2);
-        x.fillStyle = INK; x.fillRect(36, -40, 3, 3); x.fillRect(40, -34, 6, 3);
-        x.strokeStyle = INK; x.lineWidth = 5; x.beginPath(); x.moveTo(-18, -18); x.lineTo(-22 + l, 0); x.moveTo(-6, -18); x.lineTo(-2 - l, 0); x.moveTo(12, -18); x.lineTo(10 + l, 0); x.moveTo(22, -18); x.lineTo(26 - l, 0); x.stroke();
-        x.beginPath(); x.moveTo(-28, -30); x.quadraticCurveTo(-42, -40 + l, -44, -50); x.stroke();
-        x.restore();
+      function dogDraw(px, py, t, lunge, warn) {   // the street rat, painted; scurries, rears up, then lunges at Kūro's heels
+        if (art(warn ? 'ratup' : 'ratrun', px + 20, py + (warn ? 0 : -Math.abs(Math.sin(t * 22)) * 3), !warn) && !lunge) return;
+        if (lunge) { x.save(); x.translate(px + 30, py - 18); x.rotate(-0.25); art('ratrun', 0, 18, 1); x.restore(); return; }
+        x.fillStyle = '#6b5b4b'; x.beginPath(); x.ellipse(px, py - 12, 26, 12, 0, 0, 7); x.fill(); ol(2);
       }
       function chip(py, col) { x.save(); x.translate(LW - 18, py); x.beginPath(); x.arc(0, 0, 13, 0, 7); x.fillStyle = col || '#ff5a3c'; x.fill(); ol(2.5); x.fillStyle = '#fff7ec'; x.font = '900 18px "Archivo Condensed",sans-serif'; x.textAlign = 'center'; x.fillText('!', 0, 7); x.restore(); }
 
@@ -299,7 +269,7 @@
             if (o.done || o.k === 'hole') return;
             if (!!o.lvl !== !!onRoof) { if (o.x + 40 < kx0) o.done = 1; return; }
             if (o.k === 'pig') { o.t = (o.t || 0) + dt; o.x -= 70 * dt; }
-            var w2 = o.k === 'cart' ? 28 : o.k === 'pig' ? 15 : 12, top = o.k === 'cart' ? GY - 66 : o.k === 'borne' ? GY - 50 : o.k === 'dish' ? RY - 40 : o.y - 10, bot = o.k === 'pig' ? o.y + 10 : (o.y || GY);
+            var w2 = o.k === 'cart' ? 28 : o.k === 'pig' ? 15 : o.k === 'borne' ? 18 : 12, top = o.k === 'cart' ? GY - 66 : o.k === 'borne' ? GY - 50 : o.k === 'dish' ? RY - 40 : o.y - 10, bot = o.k === 'pig' ? o.y + 10 : (o.y || GY);
             if (o.x + w2 > kx0 + 8 && o.x - w2 < kx1 - 8 && ky1 > top + 4 && ky0 < bot) { o.done = 1; if (power === 'turbo') { burst(o.x - s, top, '#d8d1c4', 10); au.noise(0.15, 0.25, 0, 600); } else hurt(o.k); }
             else if (o.x + w2 < kx0 - 40) o.done = 1;
           });
@@ -346,20 +316,18 @@
         /* ---------- draw ---------- */
         x.save();
         if (shake && M) x.translate(rnd(-1, 1) * 8 * shake / 0.35, rnd(-1, 1) * 5 * shake / 0.35);
-        var g = x.createLinearGradient(0, 0, 0, GY); g.addColorStop(0, '#0a1024'); g.addColorStop(0.55, '#1f2a52'); g.addColorStop(0.85, '#4b4468'); g.addColorStop(1, '#8a5a6a');
-        x.fillStyle = g; x.fillRect(-10, -10, LW + 20, GY + 10);
-        stars.forEach(function (st) { x.globalAlpha = 0.4 + 0.4 * Math.sin(t * 1.5 + st[3]); x.fillStyle = '#f3e8d2'; x.fillRect((st[0] - s * 0.02 + LW * 9) % LW, st[1], st[2], st[2]); });
-        x.globalAlpha = 1;
-        x.fillStyle = '#f3e8d2'; x.beginPath(); x.arc(470, 96, 18, 0, 7); x.fill(); x.fillStyle = '#16204a'; x.beginPath(); x.arc(478, 90, 16, 0, 7); x.fill();
-        farCity(s * 0.12);
-        x.fillStyle = 'rgba(10,16,36,.35)'; x.fillRect(-10, 180, LW + 20, GY - 180);
-        midRow(s * 0.5);
+        var nt = Math.min(1, s / END);   // dusk at the start, night by the chase
+        x.fillStyle = '#3a2a3a'; x.fillRect(-10, -10, LW + 20, GY + 10);
+        if (far.complete && far.naturalWidth) x.drawImage(far, -nt * (far.naturalWidth * 1.2 - LW), -14, far.naturalWidth * 1.2, 360);
+        x.fillStyle = 'rgba(14,16,48,' + (0.18 + 0.52 * nt) + ')'; x.fillRect(-10, -10, LW + 20, GY + 10);
+        if (nt > 0.35) { x.globalAlpha = Math.min(1, (nt - 0.35) * 3); stars.forEach(function (st) { x.fillStyle = '#f3e8d2'; x.globalAlpha *= 1; x.fillRect((st[0] - s * 0.02 + LW * 9) % LW, st[1] * 0.7, st[2], st[2]); });
+          x.fillStyle = '#f3e8d2'; x.beginPath(); x.arc(470, 70, 16, 0, 7); x.fill(); x.fillStyle = 'rgba(30,30,70,.95)'; x.beginPath(); x.arc(477, 65, 14, 0, 7); x.fill(); x.globalAlpha = 1; }
         // the eater, glimpsed between two facades (it's in the mid layer, it moves with it)
         eaters.forEach(function (e) { var ex = e.x - s; if (ex > -80 && ex < LW + 80) { x.fillStyle = '#05050a'; x.fillRect(ex - 34, 236, 68, GY - 236); inkBlob(ex, GY - 50, 0.55, t, t); } });
         for (var lp = -((s) % 420); lp < LW + 20; lp += 420) lamp(lp + 300);
         // the street
-        x.fillStyle = '#2b2830'; x.fillRect(-10, GY, LW + 20, LH - GY + 10);
-        x.fillStyle = '#3e3a46'; for (var cb = -((s) % 36); cb < LW; cb += 36) { x.fillRect(cb, GY + 8, 30, 10); x.fillRect(cb + 18, GY + 24, 30, 10); }
+        x.fillStyle = '#4a3f38'; x.fillRect(-10, GY, LW + 20, LH - GY + 10);
+        x.fillStyle = '#6a5b4e'; for (var cb = -((s) % 36); cb < LW; cb += 36) { x.fillRect(cb, GY + 8, 30, 10); x.fillRect(cb + 18, GY + 24, 30, 10); }
         x.fillStyle = INK; x.fillRect(-10, GY, LW + 20, 3);
         // platforms: the awnings and the roofs
         plats.forEach(function (p) {
@@ -368,7 +336,8 @@
             x.beginPath(); x.moveTo(a, p.y + 10); x.lineTo(a + 8, p.y - 4); x.lineTo(z - 8, p.y - 4); x.lineTo(z, p.y + 10); x.closePath(); x.fillStyle = '#c0392b'; x.fill(); ol();
             x.fillStyle = '#f3e8d2'; for (var st2 = a + 14; st2 < z - 14; st2 += 22) x.fillRect(st2, p.y - 2, 10, 10);
             x.save(); x.translate((a + z) / 2, p.y - 26 + Math.sin(t * 6) * 3); x.beginPath(); x.moveTo(-10, 6); x.lineTo(0, -8); x.lineTo(10, 6); x.closePath(); x.fillStyle = '#ffd36b'; x.fill(); ol(2); x.restore(); }
-          else { x.fillStyle = '#e2dccf'; x.fillRect(a, p.y, z - a, GY - p.y); x.fillStyle = '#b9b1a2'; x.fillRect(a, p.y, z - a, 9);
+          else { var rg = x.createLinearGradient(0, p.y, 0, GY); rg.addColorStop(0, '#efe5cf'); rg.addColorStop(1, '#bfae93'); x.fillStyle = rg; x.fillRect(a, p.y, z - a, GY - p.y); x.fillStyle = '#9c8c74'; x.fillRect(a, p.y, z - a, 9);
+            x.strokeStyle = 'rgba(13,10,8,.35)'; x.lineWidth = 1; x.beginPath(); for (var cr = a + 40; cr < z - 20; cr += 97) { x.moveTo(cr, p.y + 14); x.lineTo(cr + 6, p.y + 30); x.lineTo(cr + 2, p.y + 44); } x.stroke();
             x.fillStyle = 'rgba(13,10,8,.5)'; for (var wx = a + 30; wx < z - 30; wx += 70) { x.beginPath(); x.moveTo(wx, GY); x.lineTo(wx, GY - 40); x.arc(wx + 9, GY - 40, 9, Math.PI, 0); x.lineTo(wx + 18, GY); x.fill(); x.fillStyle = '#ffcf7a'; x.fillRect(wx + 4, p.y + 30, 10, 12); x.fillStyle = 'rgba(13,10,8,.5)'; }
             x.strokeStyle = INK; x.lineWidth = 2.5; x.strokeRect(a, p.y, z - a, GY - p.y + 4); }
         });
@@ -378,12 +347,14 @@
         pows.forEach(function (q) { if (q.got) return; var px = q.x - s; if (px < -30 || px > LW + 30) return; x.save(); x.translate(px, q.y + Math.sin(t * 5) * 3); rr(-13, -13, 26, 26, 6); x.fillStyle = '#7fb3ff'; x.fill(); ol(2.5); x.fillStyle = INK; x.font = '900 15px "Archivo Condensed",sans-serif'; x.textAlign = 'center'; x.fillText(q.k === 'magnet' ? 'U' : q.k === 'shield' ? '◆' : '»', 0, 5); x.restore(); });
         obs.forEach(function (o) { var px = o.x - s; if (px > -120 && px < LW + 60 && !o.done) drawObs(o, px); else if (o.k === 'hole' && px > -120 && px < LW + 60) drawObs(o, px);
           if (!o.done && o.k !== 'hole' && !!o.lvl === !!onRoof && px > LW && px < LW + 300 && !over) chip(o.k === 'pig' ? o.y : (o.y || GY) - 30, o.k === 'pig' ? '#7d8398' : null); });
-        if (dog) { dogDraw(dog.x, GY, t, dog.st === 'lunge'); if (dog.st === 'warn') { x.fillStyle = '#ff5a3c'; x.font = '900 28px "Archivo Condensed",sans-serif'; x.textAlign = 'center'; x.fillText('!', dog.x + 30, GY - 66); } }
+        if (dog) { dogDraw(dog.x, GY, t, dog.st === 'lunge', dog.st === 'warn'); if (dog.st === 'warn') { x.fillStyle = '#ff5a3c'; x.font = '900 28px "Archivo Condensed",sans-serif'; x.textAlign = 'center'; x.fillText('!', dog.x + 30, GY - 66); } }
         // Kūro
         var fr = over && arrived ? 5 : air ? 2 : Math.floor(t * (spd / 34)) % 5;
         if (shield) { x.beginPath(); x.arc(KX + 26, ky - 34, 42, 0, 7); x.fillStyle = 'rgba(127,179,255,.18)'; x.fill(); x.strokeStyle = 'rgba(127,179,255,.8)'; x.lineWidth = 2; x.stroke(); }
         if (power === 'turbo' && M) { x.strokeStyle = 'rgba(255,211,107,.6)'; x.lineWidth = 3; for (var k2 = 0; k2 < 5; k2++) { var yy = ky - 60 + k2 * 12; x.beginPath(); x.moveTo(KX - 10, yy); x.lineTo(KX - 60 - k2 * 8, yy); x.stroke(); } }
-        if (spr.complete && spr.naturalWidth) { if (!(inv > 0 && Math.floor(t * 16) % 2)) x.drawImage(spr, fr * 135, 0, 135, 114, KX - 22, ky - 84, 101, 85); }
+        var pose = over && !arrived ? 'ko' : inv > 0.75 ? 'hiss' : air && vy < -150 ? 'jump' : air && vy > 250 ? 'crouch' : null, blink = inv > 0 && inv <= 0.75 && Math.floor(t * 16) % 2;
+        if (pose && !blink && art(pose, KX + 28, ky + 2)) {}
+        else if (spr.complete && spr.naturalWidth) { if (!blink) x.drawImage(spr, fr * 135, 0, 135, 114, KX - 22, ky - 84, 101, 85); }
         else { x.fillStyle = INK; x.fillRect(KX, ky - 50, 50, 50); }
         if (eat) { var ex2 = eat.x + 30; inkBlob(ex2, GY - 60, 1, eat.eatT ? eat.t : 0, t); if (eat.st === 'warn') { x.fillStyle = '#ff5a3c'; x.font = '900 30px "Archivo Condensed",sans-serif'; x.textAlign = 'center'; x.fillText('!', ex2 + 30, GY - 130); } }
         // the workshop at the end: its door shuts on the eater
@@ -391,6 +362,7 @@
         if (bx < LW + 220) { x.fillStyle = '#1a1510'; x.fillRect(bx, GY - 160, 200, 160); x.beginPath(); x.moveTo(bx - 10, GY - 160); x.lineTo(bx + 100, GY - 206); x.lineTo(bx + 210, GY - 160); x.fill();
           x.fillStyle = '#ffcf7a'; x.fillRect(bx + 24, GY - 118, 40, 34); x.fillRect(bx + 130, GY - 118, 40, 34); x.fillStyle = '#ffe2a6'; x.fillRect(bx + 80, GY - 80, 40, 80);
           x.fillStyle = '#c0392b'; x.font = '900 18px "Archivo Condensed",sans-serif'; x.textAlign = 'center'; x.fillText('NUMIDEA', bx + 100, GY - 134); }
+        x.fillStyle = 'rgba(14,16,48,' + (0.05 + 0.25 * nt) + ')'; x.fillRect(-10, -10, LW + 20, LH + 20);
         // particles, then the impact words
         parts = parts.filter(function (q) { q.life -= dt; q.vy += 900 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.r += dt * 8;
           x.save(); x.translate(q.x, q.y); x.rotate(q.r); x.fillStyle = q.c; x.globalAlpha = Math.max(0, Math.min(1, q.life * 2)); x.fillRect(-q.s / 2, -q.s / 2, q.s, q.s); x.restore(); return q.life > 0; });
