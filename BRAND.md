@@ -2090,6 +2090,34 @@ indigo coat, yellow scarf) was pulled back to canon at the owner's word (2026-11
 files' own sizes (the file names are kept so no page changes). The MERCURY red-coat traveller of the
 posters is a separate film world and is not changed.
 
+## The motifs: one meaning each (2026-11-30)
+
+Yasser and Kūro's world reuses a few objects and marks. Each one means **one thing**, everywhere it appears, so a
+visitor who has met it once can read it the next time without being told. A motif is never decoration: if it is on
+a page, it is doing its job there, or it comes off.
+
+| Motif | Means | First met | Where it comes back |
+|---|---|---|---|
+| **The lamp** (the lantern mark, `assets/cast/marks.js` `lamp`) | *A light is missing here: look closer.* | the home's dawn scene (its own thread) | the card in « La dernière page »; any object or panel worth inspecting |
+| **The card** (the glowing tarot-sized card) | *The key you carry.* It opens what is closed. | « La dernière page », panel 2 (beside Kūro) and 4 (the touch) | the vault (« nobody comes down here without a card »), the dashboard of the last panel |
+| **The staircase** | *A path drawn before it exists.* | the sketch, panel 3 | the Casbah at dawn (the same stairs, real) |
+| **The paw** (marks.js `paw`) | *Kūro passed here.* A joke to find, never a clue. | anywhere marks.js runs | — |
+| **The stamp** (marks.js `stamp`, the red seal) | *Settled. Delivered.* It closes a thread. | the last insert of « La dernière page » | a finished episode, a delivered order |
+| **The compass rose** | *The next direction.* Held for the next story; not used as a clue yet. | the Casbah's paving, the cockpit's pendant | — |
+
+Rules:
+1. **One meaning.** A motif never takes a second meaning on a new page. A new meaning needs a new motif.
+2. **Seen before it matters.** A motif works as a clue only once the visitor could have met it (the home, or earlier in
+   the same story). The first time, it is shown plainly, in a panel or a scene of its own.
+3. **Never decorative.** A lamp, a card or a stamp placed only to fill a corner is removed. The paw is the one
+   motif that is allowed to be just play.
+4. **The card's state is the visitor's.** « La dernière page » saves `numidea-card` ({v:1, lit:<time>}) when the
+   visitor lights the card. A later page may read it (show the card lit, or ask for it) and must still work when it is
+   absent.
+5. **Each panel has a job.** In a story sequence every panel establishes a place, plants something, reveals it, directs
+   the eye, makes a choice matter or closes a thread. Its job is written beside it in the source
+   (`hub/src/histoire.html`). A caption says what the picture cannot; the alt text describes the picture.
+
 ## The calculator: a receipt that adds up, and the console (2026-11-16)
 
 **The rule.** A quote is a list of lines and its total is their exact sum. It is never rounded after it is summed: the owner found the old calculator "broken", and one cause was a total that its parts did not add up to. `ESTIMATE.quote()` in `assets/app.js` returns `lines` (`base`, `extra`, `opt`, `studio`, `rush`); every display of a quote (the home, the price guide, the Studio) prints those lines. Lines are in dinars, the currency the prices are set in; a converted total keeps its "≈". `scripts/check.mjs` 8c holds the rule on every type, size, option set and pace.

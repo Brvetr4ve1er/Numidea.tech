@@ -1576,7 +1576,7 @@ runtimeDeps.length
     [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
     [/^(classique\/)?(en\/|ar\/)?tarifs\//, 210 * kB, 'price guide'],          // 187 kB (ar)
     [/^404\.html$/, 122834, '404'],                               // 2026-11-30: 122,834 B measured after the arcade and Kūro's voice merged (owner: yes); earlier the same day 122,800 B, the kit button made hook-driven so the Studio's .st-btn can wear it (+0.2 kB in styles.css); 2026-11-29: raised to the measured 122,500 B after the bump (PR #54 shop window, PR #58 command bar, the review's 320px Menu rule, all in styles.css); before: 120,000 B
-    [/^((en|ar)\/)?hub\/(index|monde|fabrique)\.html$|^((en|ar)\/)?hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 354 kB (ar web3-modules)
+    [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire)\.html$|^((en|ar)\/)?hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 354 kB (ar web3-modules)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];
   const cache = new Map();
@@ -1640,6 +1640,7 @@ for (const spec of [
   ...LANTERNE_PAGES.map((page) => ({ page, sheet: 'hub/style.css', base: 'hub/lanterne', DIRS: [], extra: ['hub/css/lanterne.css', ...(page === 'hub/lanterne/enquetes.html' ? ['hub/css/enquetes.css'] : [])], name: page === 'hub/lanterne/index.html' ? 'the Librairie (shelf)' : `the Librairie (${page.slice(13, -5)})` })),
   { page: 'hub/monde.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], name: 'the world' },
   { page: 'hub/fabrique.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], name: 'the making page' },
+  { page: 'hub/histoire.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: ['hub/css/histoire.css'], name: 'the story (La dernière page)' },
   { page: 'hub/bible/index.html', sheet: 'hub/bible/style.css', base: 'hub/bible', DIRS: ['hub/bible/art'], name: 'the bible' },
   // the three brand books (R09): one sheet, each page's own img folder
   { page: 'hub/brand/almaflow/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/almaflow', DIRS: ['hub/brand/almaflow/img'], extra: ['hub/brand/almaflow/social.css'], name: 'the AlmaFlow brand book' },

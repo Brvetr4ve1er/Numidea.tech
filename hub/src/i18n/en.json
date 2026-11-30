@@ -1736,61 +1736,68 @@
     "name": "The Last Page",
     "tag": "9 pictures · 3 acts",
     "lead": "Nine pictures, three acts, not a line of dialogue. Yasser, Kūro and a card that lights up.",
-    "acts": [
-      {
-        "k": "ACT I",
-        "t": "The workshop, at night",
-        "m": "Quiet, curious."
-      },
-      {
-        "k": "ACT II",
-        "t": "The Casbah, at dawn",
-        "m": "Motion, discovery."
-      },
-      {
-        "k": "ACT III",
-        "t": "The vault, the ship, the cockpit",
-        "m": "Tension, then tenderness."
-      }
-    ],
     "p": [
       {
-        "c": "Late at night. One page left to finish.",
         "a": "The workshop from above at night: Yasser, seen from behind, draws under the lamp; Kūro sleeps on the boxes."
       },
       {
-        "c": "The last line: a staircase.",
         "a": "A hand inks the last line of a staircase sketch."
       },
       {
-        "c": "Kūro pushes a card off the box.",
         "a": "Kūro, on a box, paws a glowing card over the edge; Yasser sits out of focus behind."
       },
       {
-        "c": "The route is already in his glasses.",
         "a": "Extreme close-up: the staircase and a dotted route are reflected in Yasser’s round glasses."
       },
       {
-        "c": "At dawn, the staircase from the sketch is real.",
         "a": "The Casbah at dawn from high above: tiny Yasser with the card and Kūro on a broad stair; the sea beyond."
       },
       {
-        "c": "By scooter. Kūro in the satchel, the card glowing beside him.",
         "a": "Yasser speeds down an alley on the red scooter, coat flying; Kūro peers out of the satchel."
       },
       {
-        "c": "Under the city: a vault full of servers.",
         "a": "An aisle of servers under horseshoe arches; Yasser from behind, Kūro on his shoulder, walks toward a lit screen."
       },
       {
-        "c": "The vault opens onto a sea of clouds. The ship was waiting.",
         "a": "On a ship’s bow Yasser holds up the card; through the brick arch, a sea of sunset clouds; Kūro on the rail."
       },
       {
-        "c": "Heading for the horizon. Kūro is already asleep.",
         "a": "In the cockpit Yasser smiles at the controls, Kūro asleep on his lap; a drawing of the ship is pinned to the dashboard."
       }
-    ]
+    ],
+    "ui": {
+      "title": "The last page, a story in panels | Numidea Labs",
+      "desc": "Yasser, Kūro and a card that lights up: a silent story in three acts, read by scrolling. Touch the card and the ending changes."
+    },
+    "pg": {
+      "kicker": "A story in panels · 3 acts",
+      "how": "Scroll. Only one thing in this story can be touched, and you will know it when you see it.",
+      "back": "Back to the world",
+      "a1": "The workshop, two in the morning",
+      "a2": "The Casbah, at dawn",
+      "a3": "Under the city",
+      "c1": "Two in the morning. One page left.",
+      "c2a": "On the boxes, someone is pretending to sleep.",
+      "c3": "The last stroke: a staircase that leads nowhere yet.",
+      "touch": "Touch the card",
+      "c4lit": "Kūro was not asleep.",
+      "c5lit": "The way is already in his glasses.",
+      "c5off": "Nothing in his lenses but the night. The card is still waiting, further up.",
+      "up": "Back up to the card",
+      "later": "Four hours later.",
+      "c6": "The staircase from the sketch is real.",
+      "c8": "Nobody comes down here without a card.",
+      "c10": "Heading for the horizon. Kūro is asleep, for real this time.",
+      "c11": "The page is finished.",
+      "endLit": "You lit the card. If you see this lamp again somewhere on the site, look closer.",
+      "endOff": "The card stayed dark. Go back up and touch it: what follows only shows to those who light it.",
+      "again": "Read it again from the start",
+      "i2": "Close-up: on the boxes, Kūro curled up, and lying next to him, a card.",
+      "i6": "Callback: the sketch of the staircase, on the night desk.",
+      "i11": "Close-up of the dashboard: the card, and pinned under it, the finished drawing.",
+      "teaser": "Read the story",
+      "teaserLead": "A silent story in three acts, panel by panel. Only one thing in it can be touched."
+    }
   },
   "fiche": {
     "act": {
