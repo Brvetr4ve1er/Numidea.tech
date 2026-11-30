@@ -7,6 +7,8 @@
   var d = document, root = d.documentElement, body = d.body;
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
+  // Kūro's voice (BRAND.md): stamps and kaomoji stay out of the live region
+  var plainOf = function (s) { return String(s).replace(/[々぀-ヿ㐀-鿿ｦ-ﾟ]+|\(¬_¬\)/g, '').replace(/\s{2,}/g, ' ').replace(/\s+([.,:])/g, '$1').trim(); };
   var el = function (tag, cls, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   var DATA = {}, FR = {};
   try { DATA = JSON.parse($('#lant-data').textContent); } catch (e) { return; }
@@ -375,7 +377,7 @@
         var keep = $('.keep', sec(id));
         keep.hidden = false; once(keep, 'is-stamped');
         once($('.list__btn[data-lt-go="' + id + '"]'), 'is-stamped');
-        live.textContent = t('lant.ui.done', { s: t(K(id).keep) });
+        live.textContent = plainOf(t('lant.ui.done', { s: t(K(id).keep) }));
         renderHud(true); renderJournal(); renderSac();
       }
     }

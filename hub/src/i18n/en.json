@@ -6306,7 +6306,7 @@
         "done": "done"
       },
       "live": "District {i} of {N}: {q}",
-      "done": "District done. {s} goes into your kit.",
+      "done": "District clear 完了. {s} goes into your kit.",
       "stamp": "Done",
       "zoom": "See the poster full size",
       "close": "Close",
@@ -6415,9 +6415,9 @@
         "upK": "New rank",
         "rank": "Rank {n} · {name}",
         "barLabel": "Towards the next rank",
-        "next": "{n} more Encre to “{name}”",
-        "max": "Top rank reached. The Lantern is yours.",
-        "up": "Rank reached: {name}. A drawing joins your notebook.",
+        "next": "{n} more Encre 墨 to “{name}”",
+        "max": "Max rank 最高. The Lantern is yours, senpai.",
+        "up": "Level up レベルアップ: {name}. A drawing joins your notebook.",
         "close": "Close",
         "code": "Code {code}: −5% off your bag at the counter, once per client.",
         "comK": "Commission",
@@ -6453,12 +6453,12 @@
           "9": "Yasser naps on his desk.",
           "10": "Yasser throws his arms up: you’ve won."
         },
-        "tape": "District done",
+        "tape": "完了 District clear",
         "tapeBook": "Book done",
         "unit": "Encre",
         "rankOf": "Rank {n} / {N}",
         "comH": "The studio does it for you.",
-        "tapeCase": "Case solved",
+        "tapeCase": "解決 Case closed",
         "tapeSeal": "Seal found",
         "tapeEp": "Episode done",
         "badge": "Rank {n} · {name} · carry on",
@@ -9219,7 +9219,7 @@
         "kuro": {
           "btn": "THE CARD",
           "label": "Kūro, the black cat, asleep on the counter. Button: the card.",
-          "line": "Kūro sleeps on the counter and judges every answer. Tap him for the card: title, flames, tools. He explains nothing.",
+          "line": "Kūro, black cat 黒猫, sleeps on the counter and judges every answer. Tap him for the card: title, flames, tools. He explains nothing.",
           "name": "Kūro",
           "word": "Kūro"
         },
@@ -9512,7 +9512,7 @@
       "v": {
         "kuro": {
           "hit": {
-            "0": "Stamped.",
+            "0": "Stamped 印.",
             "1": "Correct.",
             "2": "Kūro approves.",
             "3": "Exact.",
@@ -9520,7 +9520,7 @@
           },
           "miss": {
             "0": "No.",
-            "1": "Close. No.",
+            "1": "Close. No. (¬_¬)",
             "2": "Read it again.",
             "3": "Not that.",
             "4": "Try another."

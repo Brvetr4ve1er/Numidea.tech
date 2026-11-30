@@ -58,7 +58,7 @@
   function rankAt(D, encre) { var r = 1; D.ranks.forEach(function (R, i) { if (encre >= R.at) r = i + 1; }); return r; }
   /* the whole profile: Encre and where it comes from, each book's count, the rank (earned now, and shown: never lower than the highest reached) */
   function compute(D, get, s) {
-    var P = { encre: 0, parts: { district: 0, side: 0, act: 0, book: 0, enq: 0, seal: 0, episode: 0 }, books: {} }, pts = D.pts;
+    var P = { encre: 0, parts: { district: 0, side: 0, act: 0, book: 0, enq: 0, seal: 0, episode: 0, arcade: 0 }, books: {} }, pts = D.pts;
     D.books.forEach(function (b) {
       var got = bookDone(get, b), all = 0;
       b.acts.forEach(function (a) {
@@ -76,7 +76,10 @@
     P.parts.enq = Math.floor(xp / pts.enqDiv);
     P.parts.seal = Math.min(ns, D.seals.n);
     P.parts.episode = s ? Object.keys(s.ep).length : 0;
-    P.encre = P.parts.district * pts.district + P.parts.side * pts.side + P.parts.act * pts.act + P.parts.book * pts.book + P.parts.enq + P.parts.seal * pts.seal + P.parts.episode * pts.episode;
+    /* the arcade (assets/arcade/, 2026-11-29): a game pays once, when first cleared; a best score never pays again */
+    var ar = D.arcade ? get(D.arcade.key) : null;
+    if (ar && typeof ar === 'object' && ar.g && typeof ar.g === 'object') D.arcade.ids.forEach(function (id) { var x = ar.g[id]; if (x && typeof x === 'object' && x.clear) P.parts.arcade++; });
+    P.encre = P.parts.district * pts.district + P.parts.side * pts.side + P.parts.act * pts.act + P.parts.book * pts.book + P.parts.enq + P.parts.seal * pts.seal + P.parts.episode * pts.episode + P.parts.arcade * (pts.arcade || 0);
     P.earned = rankAt(D, P.encre);
     P.rank = Math.max(P.earned, s ? s.rank : 1);
     var nx = D.ranks[P.rank];          // the next rank (index = rank, since ranks are 1-based)
@@ -92,7 +95,19 @@
   /* ======================= the view ======================= */
   var d = document, root = d.documentElement;
   var $ = function (s, r) { return (r || d).querySelector(s); };
-  var el = function (tag, cls, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  /* Kūro's voice (BRAND.md, 2026-11-30): a kana or kanji stamp, or one of the five kaomoji, is set in its own
+     <span class="kana" aria-hidden="true"> so a screen reader hears only the plain word; plainOf() strips them where
+     the text goes to a live region or an alt */
+  var STAMP = /([々぀-ヿ㐀-鿿ｦ-ﾟ]+|\(=\^･ω･\^=\)|\( ˘ω˘ \)zZ|\(๑•̀ㅂ•́\)و ✧|\(¬_¬\)|\( •̀ω•́ \)✧)/;
+  var plainOf = function (s) { return String(s).split(STAMP).filter(function (x, i) { return !(i % 2); }).join('').replace(/\s{2,}/g, ' ').replace(/\s+([.,،])/g, '$1').trim(); };
+  var stampIn = function (n, s, plainFn) {
+    String(s).split(STAMP).forEach(function (x, i) {
+      if (!x) return;
+      if (!(i % 2)) { if (plainFn) plainFn(n, x); else n.appendChild(d.createTextNode(x)); return; }
+      var k = d.createElement('span'); k.className = 'kana'; k.setAttribute('aria-hidden', 'true'); if (/^[々぀-ヿ㐀-鿿ｦ-ﾟ]+$/.test(x)) k.lang = 'ja'; k.textContent = x; n.appendChild(k);
+    });
+  };
+  var el = function (tag, cls, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text != null) { if (STAMP.test(text)) stampIn(n, text); else n.textContent = text; } return n; };
   var D = null, FR = {};
   try { D = JSON.parse($('#game-data').textContent); } catch (e) { return; }
   try { FR = JSON.parse($('#hub-fr').textContent); } catch (e) {}
@@ -277,7 +292,7 @@
     if (FO) { card.setAttribute('data-gm-up', String(r)); summary.push(t('lant.ui.game.up', { name: rankName(r) })); box.appendChild(el('p', 'gm-card__stamp', t('lant.ui.game.upK'))); }
     else if (o.up.length) {
       box.appendChild(el('p', 'gm-card__stamp', t('lant.ui.game.upK')));
-      im.alt = t('lant.ui.game.u.' + r);
+      im.alt = plainOf(t('lant.ui.game.u.' + r));
       fig.appendChild(im); fig.appendChild(el('figcaption', o.book ? 'sr' : 'gm-card__echo', t('lant.ui.game.up', { name: rankName(r) })));
       summary.push(t('lant.ui.game.up', { name: rankName(r) }));
       card.setAttribute('data-gm-up', String(r));
@@ -321,7 +336,7 @@
         gn.textContent = '+' + num(0); requestAnimationFrame(step);
       }
     }
-    live.textContent = summary.map(function (x) { return String(x).replace(/[.。]\s*$/, ''); }).join('. ') + '.';
+    live.textContent = summary.map(function (x) { return plainOf(x).replace(/[.。]\s*$/, ''); }).join('. ') + '.';
   }
 
   /* ---- a finish: count again, and say what changed ---- */
