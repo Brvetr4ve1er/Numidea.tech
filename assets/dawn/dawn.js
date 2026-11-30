@@ -59,10 +59,10 @@
       open: 'Ouvrir le tiroir', kuroPet: 'Kūro cligne lentement des yeux. Chez un chat, ça veut dire « je t’aime bien ». Ne le répétez pas.',
       paperSay: 'Une page d’accueil, à moitié dessinée. Le haut est encré, le reste attend.',
       phoneSay: 'Le téléphone s’allume : « Une question ? Écrivez-nous, on répond le jour ouvré suivant. »', phoneGo: 'Poser une question',
-      opened: 'Une carte, posée face cachée. Au dos, une petite lanterne.', look: 'Retourner la carte',
-      card: 'La lanterne de Kūro. Vous l’avez peut-être déjà croisée sur le site, dans une marge.', why: 'Pourquoi ce symbole ?', later: 'Plus tard',
+      opened: 'Une carte, face cachée, nouée à un fil d’or. Au dos, une petite lanterne.', look: 'Retourner la carte',
+      card: 'La lanterne de Kūro. Le fil d’or, lui, traverse l’atelier et sort par la fenêtre.', why: 'Pourquoi ce symbole ?', later: 'Plus tard',
       panelCap: 'Pendant ce temps, à 4 h 58',
-      panel: 'Cette lanterne, c’est la marque de Kūro. Chaque fois que Yasser laisse un travail inachevé, Kūro la pose sur ce qui manque : une page sans lumière, un bouton qui n’ouvre rien, un dessin pas fini. Cette nuit, il en a semé partout dans l’atelier. Une seule est la vraie, celle de la carte. Les autres sont des leurres, et le soleil n’attend pas. Trouvez-la avant l’aube, et le dessin se terminera tout seul.',
+      panel: 'Yasser fait tout seul : il dessine, il code, il livre, et ne demande jamais d’aide. Chaque nuit, Kūro marque d’une lanterne ce qu’il a laissé en plan. Mais cette carte n’est pas de Kūro. Elle pend au bout d’un fil d’or qui sort par la fenêtre, vers la ville, vers bien plus grand qu’un dessin pas fini. Pour le suivre, trouvez la seule vraie lanterne de l’atelier avant l’aube. Les autres sont des leurres.',
       play: 'Jouer : avant l’aube', gameSay: 'Cinq lanternes dans l’atelier. Une seule est celle de la carte. Touchez un objet pour l’examiner.',
       cardTitle: 'La carte', sun: 'Soleil', sunLeft: ['Plus aucune erreur permise', 'Encore 1 erreur avant l’aube', 'Encore {n} erreurs avant l’aube'],
       obj: { win: 'La vitre', book: 'Le livre rouge', cup: 'La tasse', coat: 'Le manteau', sketch: 'Le croquis au mur' },
@@ -81,10 +81,10 @@
       open: 'Open the drawer', kuroPet: 'Kūro blinks slowly. In cat, that means “I like you.” Don’t tell anyone.',
       paperSay: 'A homepage, half drawn. The top is inked, the rest is waiting.',
       phoneSay: 'The phone lights up: “A question? Write to us, we reply the next working day.”', phoneGo: 'Ask a question',
-      opened: 'A card, face down. On the back, a small lantern.', look: 'Turn the card over',
-      card: 'Kūro’s lantern. You may have seen it before, in a margin somewhere on this site.', why: 'Why this symbol?', later: 'Later',
+      opened: 'A card, face down, tied to a golden thread. On the back, a small lantern.', look: 'Turn the card over',
+      card: 'Kūro’s lantern. The golden thread runs across the studio and out of the window.', why: 'Why this symbol?', later: 'Later',
       panelCap: 'Meanwhile, at 4:58',
-      panel: 'This lantern is Kūro’s mark. Every time Yasser leaves a job unfinished, Kūro puts it on what is missing: a page with no light, a button that opens nothing, a drawing left halfway. Tonight he scattered them all over the studio. Only one is real, the one on the card. The others are decoys, and the sun won’t wait. Find it before dawn and the drawing will finish itself.',
+      panel: 'Yasser does everything alone: he draws, he codes, he ships, and never asks for help. Every night, Kūro marks with a lantern whatever he left unfinished. But this card isn’t Kūro’s. It hangs from a golden thread that runs out of the window, toward the city, toward something far bigger than an unfinished drawing. To follow it, find the one real lantern in the studio before dawn. The others are decoys.',
       play: 'Play: before dawn', gameSay: 'Five lanterns in the studio. Only one matches the card. Tap an object to inspect it.',
       cardTitle: 'The card', sun: 'Sun', sunLeft: ['No mistakes left', '1 mistake left before dawn', '{n} mistakes left before dawn'],
       obj: { win: 'The window', book: 'The red book', cup: 'The cup', coat: 'The coat', sketch: 'The sketch on the wall' },
@@ -103,10 +103,10 @@
       open: 'افتح الدرج', kuroPet: 'يرمش كورو ببطء. عند القطط، هذا يعني «أنا أحبك». لا تخبر أحدًا.',
       paperSay: 'صفحة رئيسية مرسومة إلى النصف. الأعلى بالحبر، والباقي ينتظر.',
       phoneSay: 'يضيء الهاتف: «عندك سؤال؟ راسلنا، نرد في يوم العمل التالي.»', phoneGo: 'اطرح سؤالًا',
-      opened: 'بطاقة مقلوبة على وجهها. على ظهرها فانوس صغير.', look: 'اقلب البطاقة',
-      card: 'فانوس كورو. ربما رأيته من قبل في هامش ما على هذا الموقع.', why: 'لماذا هذا الرمز؟', later: 'لاحقًا',
+      opened: 'بطاقة مقلوبة على وجهها، مربوطة بخيط ذهبي. على ظهرها فانوس صغير.', look: 'اقلب البطاقة',
+      card: 'فانوس كورو. أما الخيط الذهبي فيعبر الورشة ويخرج من النافذة.', why: 'لماذا هذا الرمز؟', later: 'لاحقًا',
       panelCap: 'في هذه الأثناء، الساعة 4:58',
-      panel: 'هذا الفانوس هو علامة كورو. كلما ترك ياسر عملًا لم يكتمل، يضعه كورو على ما ينقص: صفحة بلا ضوء، زر لا يفتح شيئًا، رسم توقف في منتصفه. هذه الليلة نثر منه الكثير في أرجاء الورشة. واحد فقط هو الحقيقي، الذي على البطاقة. الباقي خدع، والشمس لا تنتظر. جده قبل الفجر، وسيكتمل الرسم وحده.',
+      panel: 'ياسر يفعل كل شيء وحده: يرسم، يبرمج، يسلّم، ولا يطلب المساعدة أبدًا. كل ليلة يضع كورو فانوسًا على ما تركه ناقصًا. لكن هذه البطاقة ليست من كورو. إنها معلّقة بخيط ذهبي يخرج من النافذة نحو المدينة، نحو شيء أكبر بكثير من رسم لم يكتمل. لتتبعه، جد الفانوس الحقيقي الوحيد في الورشة قبل الفجر. الباقي خدع.',
       play: 'العب: قبل الفجر', gameSay: 'خمسة فوانيس في الورشة. واحد فقط يطابق البطاقة. المس شيئًا لتفحصه.',
       cardTitle: 'البطاقة', sun: 'الشمس', sunLeft: ['لم يبق أي خطأ مسموح', 'بقي خطأ واحد قبل الفجر', 'بقي خطآن قبل الفجر', 'بقيت {n} أخطاء قبل الفجر'],
       obj: { win: 'زجاج النافذة', book: 'الكتاب الأحمر', cup: 'الفنجان', coat: 'المعطف', sketch: 'الرسم على الحائط' },
@@ -264,6 +264,8 @@
       paper: { x: 800, y: 590, z: narrow ? 1.2 : 1.3 }
     };
     S.camTo = map[name] || map.wide;
+    // a tall, thin stage (a 1024 laptop's half column): slide the first shot right so the drawer stays whole
+    if (name === 'kuro' && cw && ch) { var hw = cw / 2 / (Math.max(cw / WW, ch / WH) * S.camTo.z); S.camTo = { x: Math.max(S.camTo.x, DRAWER.x + DRAWER.w + 18 - hw), y: S.camTo.y, z: S.camTo.z }; }
     if (still()) S.cam = { x: S.camTo.x, y: S.camTo.y, z: S.camTo.z };
   }
 
@@ -364,6 +366,8 @@
     kuro(t);
     // the lanterns of the game
     if (S.marks) ORDER.forEach(function (k) { var sp = SPOTS[k], ms = Math.max(sp.s, 24 / (34 * sc)); ctx.save(); ctx.translate(sp.x - 16 * ms, sp.y - 16 * ms); ctx.scale(ms, ms); ctx.globalAlpha = S.found && S.found !== k ? .35 : 1; ctx.fillStyle = 'rgba(243,236,225,.9)'; ctx.beginPath(); ctx.arc(16, 17, 17, 0, 7); ctx.fill(); ctx.strokeStyle = C.red; ctx.lineWidth = 2; ctx.stroke(); paintMark(ctx, S.marks[k], S.found === k); ctx.restore(); });
+    // the golden thread: tied to the card, out of the drawer, across the desk, out through the window
+    if (S.drawer > .05) goldThread(t);
     // the card, out of the drawer
     if (S.card > 0) cardInAir(t);
 
@@ -510,6 +514,23 @@
     ctx.fillStyle = cg; ctx.beginPath(); ctx.moveTo(L.sx + 10, L.sy + 50); ctx.lineTo(L.sx + 95, L.sy + 10); ctx.lineTo(900, 690); ctx.lineTo(500, 700); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
+  function goldThread(t) {
+    var r = Math.min(1, ease(S.drawer) * 1.4), x0 = DRAWER.x + 46, y0 = DRAWER.y + 16;
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    function path() { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo(760, 900, 470, 770, 392, 664); ctx.bezierCurveTo(340, 600, 300, 560, 292, 510); ctx.lineTo(282, 462); }
+    // the run to the window draws itself out as the drawer opens
+    ctx.setLineDash([1300 * r, 2000]);
+    ctx.strokeStyle = 'rgba(255,214,120,' + (.2 + .3 * S.lit) + ')'; ctx.lineWidth = 10; path(); ctx.stroke();
+    ctx.strokeStyle = '#E9B949'; ctx.lineWidth = 3.2; path(); ctx.stroke();
+    if (r > .99 && !still()) { ctx.setLineDash([26, 240]); ctx.lineDashOffset = -t * 140; ctx.strokeStyle = 'rgba(255,246,205,.95)'; ctx.lineWidth = 3.2; path(); ctx.stroke(); }
+    // the knot to the card while it is out
+    if (S.card > 0) {
+      var a = ease(S.card), cx = mix(DRAWER.x + DRAWER.w / 2, 1010, a) - 50 * mix(.4, 1, a), cy = mix(DRAWER.y, 590, a) + 80 * mix(.4, 1, a);
+      ctx.setLineDash([]); ctx.strokeStyle = '#E9B949'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + cx) / 2, Math.max(y0, cy) + 40, cx, cy); ctx.stroke();
+    }
+    ctx.restore();
+  }
   function cardInAir(t) {
     var a = ease(S.card), f = ease(S.cardFlip);
     var x = mix(DRAWER.x + DRAWER.w / 2, 1010, a), y = mix(DRAWER.y, 590, a), s = mix(.4, 1, a);
@@ -589,8 +610,14 @@
   function placeSpots() {
     spots.forEach(function (s) {
       var r = typeof s.r === 'function' ? s.r() : s.r, p = toScreen(r[0] + r[2] / 2, r[1] + r[3] / 2);
-      s.b.style.left = p[0] + 'px'; s.b.style.top = p[1] + 'px'; s.b.style.width = Math.max(44, r[2] * sc) + 'px'; s.b.style.height = Math.max(44, r[3] * sc) + 'px';
-      s.b.hidden = p[0] < -10 || p[0] > cw + 10 || p[1] < -10 || p[1] > ch + 10;
+      // keep the button inside the stage: cut it to what shows, drop it when too little of the object is left
+      var w = Math.max(44, r[2] * sc), h = Math.max(44, r[3] * sc);
+      var x0 = Math.max(0, p[0] - w / 2), x1 = Math.min(cw, p[0] + w / 2), y0 = Math.max(0, p[1] - h / 2), y1 = Math.min(ch, p[1] + h / 2);
+      s.b.hidden = x1 - x0 < 30 || y1 - y0 < 30;
+      w = Math.max(44, x1 - x0); h = Math.max(44, y1 - y0);
+      var cx = Math.min(cw - w / 2, Math.max(w / 2, (x0 + x1) / 2)), cy = Math.min(ch - h / 2, Math.max(h / 2, (y0 + y1) / 2));
+      s.b.style.left = cx + 'px'; s.b.style.top = cy + 'px'; s.b.style.width = w + 'px'; s.b.style.height = h + 'px';
+      s.b.dataset.al = cx < cw / 3 ? 's' : cx > cw * 2 / 3 ? 'e' : '';
     });
   }
   var KURO_RECT = [950, 330, 190, 330], DRAWER_RECT = [DRAWER.x, DRAWER.y - 10, DRAWER.w, DRAWER.h + 20], PAPER_RECT = [530, 570, 330, 125], PHONE_RECT = [455, 672, 90, 40];
