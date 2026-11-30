@@ -12434,3 +12434,7 @@ No new copy in any language came from the integration pass; the Arabic to review
   for « Aperçu gratuit » and « Services » in the home's sheet; ?lang= on /tarifs/ (it follows the stored choice, as
   it always has); narrowing the /hub/ ?lang= redirects to pages that have twins (item 8 above).
 No new copy in any language.
+
+
+### Copy pass, 2026-11-30 (owner: "less cringe, serious modern")
+Light audit of the home and Studio copy in French and Arabic: 83 lines tightened (no fact, price or promise changed). Kept: the premise line, the footer tag, « Offre signature ». Arabic lines to review natively: svc.lead, f5.brief, c3.promise, prev.tag, faq2.a, tarifs.faq2a, price.t2b, price.t2c, price.oDs, price.lnKit, price.oSetup, identity.legacyAria, faq.lead, prev.outcome, proof.kicker, md.fW, c3.brief, price.t1for, work.own, services.title, services.items.2.line, preview.kicker, preview.title, wedge.title, process.steps.1.d, process.steps.3.m, pricing.bag, money.svc.bag, money.kit.bag, pricing.mk.why, proof.vs.desc, proof.vs.facts.0, lab.lead, faq.title, doors.premise, doors.c.d, money.lead, manual.ui.desc, start.codex.e.atelier.d, start.codex.e.sceau.d, start.codex.e.traveler.d, life.y.all, money.ls.items.1.ok, tech.items.2.aside, services.items.0.aside, story.p.8.c.
