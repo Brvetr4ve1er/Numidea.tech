@@ -27,8 +27,8 @@
   var me = d.currentScript || d.querySelector('script[src*="arcade/arcade.js"]');
   var src = me ? me.src : '/assets/arcade/arcade.js';
   var BASE = src.replace(/arcade\.js(\?.*)?$/, ''), Q = src.split('?')[1] ? '?' + src.split('?')[1] : '';
-  var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var motionOn = function () { return !RM && !html.classList.contains('motion-off'); };
+  var RMQ = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)');   // read live: the setting can change while a page is open
+  var motionOn = function () { return !(RMQ && RMQ.matches) && !html.classList.contains('motion-off'); };
   var lang = function () { var l = (html.getAttribute('lang') || 'fr').slice(0, 2).toLowerCase(); return l === 'en' || l === 'ar' ? l : 'fr'; };
   var PATH = location.pathname.replace(/^\/(en|ar)\//, '/');
   var is404 = !!d.querySelector('.e404');
@@ -46,15 +46,15 @@
     fr: { play: 'Jouer', again: 'Rejouer', quit: 'Quitter', close: 'Fermer', relaxed: 'Mode tranquille', relaxedD: 'Rien ne se perd, on joue pour le plaisir.',
       sound: 'Son', on: 'activé', off: 'coupé', best: 'Record', newBest: 'Nouveau record', win: 'Réussi', lose: 'Perdu… on remet ça ?',
       encre: '+50 Encre, une seule fois', encreGot: 'Encre déjà gagnée pour ce jeu', sticker: 'Sticker collé dans ton passeport', loading: 'Chargement…',
-      score: 'Score', keys: 'Clavier', fail: 'Ce jeu n’a pas pu se charger.', door: 'Un jeu se cache ici', arcade: 'Salle d’arcade', arcadeD: 'Les jeux trouvés sur le site. Chacun paie une fois.', unknown: '???', where: 'Où le trouver' },
+      score: 'Score', keys: 'Clavier', ready: 'Prêt ?', go: 'Go !', rank: 'Note', secret: 'Défi caché réussi : un sticker de plus', home: 'Retour à l’accueil', talk: 'Parler à Yasser', fail: 'Ce jeu n’a pas pu se charger.', door: 'Un jeu se cache ici', arcade: 'Salle d’arcade', arcadeD: 'Les jeux trouvés sur le site. Chacun paie une fois.', unknown: '???', where: 'Où le trouver' },
     en: { play: 'Play', again: 'Play again', quit: 'Quit', close: 'Close', relaxed: 'Relaxed mode', relaxedD: 'Nothing is lost, play just for fun.',
       sound: 'Sound', on: 'on', off: 'off', best: 'Best', newBest: 'New best', win: 'Cleared', lose: 'Lost… one more go?',
       encre: '+50 Encre, once only', encreGot: 'Encre already earned for this game', sticker: 'Sticker added to your passport', loading: 'Loading…',
-      score: 'Score', keys: 'Keys', fail: 'This game could not load.', door: 'A game hides here', arcade: 'Arcade room', arcadeD: 'The games found on the site. Each pays once.', unknown: '???', where: 'Where to find it' },
+      score: 'Score', keys: 'Keys', ready: 'Ready?', go: 'Go!', rank: 'Rank', secret: 'Hidden challenge cleared: one more sticker', home: 'Back to the home page', talk: 'Talk to Yasser', fail: 'This game could not load.', door: 'A game hides here', arcade: 'Arcade room', arcadeD: 'The games found on the site. Each pays once.', unknown: '???', where: 'Where to find it' },
     ar: { play: 'العب', again: 'العب مجددًا', quit: 'خروج', close: 'إغلاق', relaxed: 'الوضع الهادئ', relaxedD: 'لا شيء يضيع، العب للمتعة فقط.',
       sound: 'الصوت', on: 'مفعّل', off: 'مكتوم', best: 'الرقم القياسي', newBest: 'رقم قياسي جديد', win: 'نجحت', lose: 'خسرت… مرة أخرى؟',
       encre: '+50 حبر، مرة واحدة فقط', encreGot: 'الحبر مكسوب سابقًا في هذه اللعبة', sticker: 'أُلصق ملصق في جوازك', loading: 'جارٍ التحميل…',
-      score: 'النقاط', keys: 'لوحة المفاتيح', fail: 'تعذّر تحميل هذه اللعبة.', door: 'لعبة مخبّأة هنا', arcade: 'قاعة الألعاب', arcadeD: 'الألعاب التي وجدتها في الموقع. كل لعبة تكافئ مرة واحدة.', unknown: '؟؟؟', where: 'أين تجدها' }
+      score: 'النقاط', keys: 'لوحة المفاتيح', ready: 'جاهز؟', go: 'انطلق!', rank: 'التقدير', secret: 'تحدٍّ خفيّ: ملصق إضافي', home: 'العودة إلى الصفحة الرئيسية', talk: 'تحدّث مع ياسر', fail: 'تعذّر تحميل هذه اللعبة.', door: 'لعبة مخبّأة هنا', arcade: 'قاعة الألعاب', arcadeD: 'الألعاب التي وجدتها في الموقع. كل لعبة تكافئ مرة واحدة.', unknown: '؟؟؟', where: 'أين تجدها' }
   };
   var w = function (k) { return (WORDS[lang()] || WORDS.fr)[k] || WORDS.fr[k]; };
   var pick = function (o) { return o ? (o[lang()] || o.fr) : ''; };
@@ -166,6 +166,18 @@
     var paint = function () { sb.textContent = w('sound') + ' : ' + (S.m ? w('off') : w('on')); sb.setAttribute('aria-pressed', String(!S.m)); };
     paint();
   }
+  /* the 404's visitor may only want the home page: the way back stays on every card there */
+  function homeLink(row) { var a = mk('a', 'arc-btn arc-ghost arc-home', row, '← ' + w('home')); a.href = lang() === 'fr' ? '/' : '/' + lang() + '/'; }
+  /* the chat stays one tap away and never sits on the play area: a button in the bar or on the card closes the game
+     (the run is short) and opens Yasser's talk box in the dock, where the page has one (the 404 has none: its home link) */
+  function talkBtn(row) {
+    var cb = d.querySelector('.cast-dock .cast-btn'); if (!cb) return;
+    btn(row, 'arc-ghost arc-talk', w('talk'), function () {
+      close(true);
+      var dk = cb.closest('.cast-dock'); if (dk && getComputedStyle(dk).position !== 'fixed') try { dk.scrollIntoView({ block: 'end' }); } catch (e) {}
+      if (cb.getAttribute('aria-expanded') !== 'true') cb.click(); else cb.focus();
+    });
+  }
   function stamp(parent, G) { var s = mk('span', 'arc-stamp', parent); mk('b', '', s, G.kana).setAttribute('aria-hidden', 'true'); mk('small', '', s, pick(G.gloss)); return s; }
 
   function startCard(id) {
@@ -182,6 +194,7 @@
     var row = mk('div', 'arc-row', card);
     var go = btn(row, 'arc-go', w('play'), function () { play(id); });
     btn(row, 'arc-ghost', w('close'), function () { close(); });
+    if (is404) homeLink(row); else talkBtn(row);
     if (!def) { go.disabled = true; load(id, function (ok) { if (cur !== c) return; if (ok) startCard(id); else { card.querySelector('.arc-how').textContent = w('fail'); } }); }
     else try { go.focus({ preventScroll: true }); } catch (e) {}
   }
@@ -204,13 +217,14 @@
     cancelAnimationFrame(c.raf); if (c.seq) { c.seq.stop(); c.seq = null; }
     var hud = mk('div', 'arc-hud', c.bar);
     btn(c.bar, 'arc-ghost arc-quit', w('quit'), function () { close(); });
-    var sb = btn(c.bar, 'arc-ghost arc-mute', S.m ? '🔇' : '🔊', function () { audio.mute(!S.m); sb.textContent = S.m ? '🔇' : '🔊'; });
+    var sb = btn(c.bar, 'arc-ghost arc-mute', S.m ? '🔇' : '🔊', function () { audio.mute(!S.m); sb.textContent = S.m ? '🔇' : '🔊'; }); talkBtn(c.bar);
     sb.setAttribute('aria-label', w('sound'));
     var ended = false;
     var api = {
       lang: lang(), relaxed: !!S.r, motion: motionOn(), stage: c.stage, audio: audio, NOTE: NOTE, words: function (o) { return pick(o); },
       hud: function (t) { hud.textContent = t; },
       say: function (t) { c.live.textContent = t; },
+      kit: function (o) { return kit(c, o || {}); },
       seq: function (bpm, step) { if (c.seq) c.seq.stop(); c.seq = Seq(bpm, step).start(); return c.seq; },
       /* a canvas at a logical size (lw x lh), drawn sharp at any screen size; returns { cv, x, pt(e) -> {x,y} } */
       canvas: function (lw, lh) {
@@ -236,6 +250,46 @@
     count(id + '-play');
   }
 
+  /* ---------- the fight HUD (2026-11-30, owner: « jeu de combat » hierarchy, manga-panel drawing) ----------
+     Two portraits in slanted ink frames (Yasser on the start side, Kūro on the far side), a lantern meter under Yasser,
+     the big count and the combo under Kūro, the run's progress between them, a speech line that also goes to the live
+     region, and the « Prêt ? Go ! » card. Faces come from the dock's own sheets (already cached on every page). */
+  var YF = { base: 0, smug: 1, wide: 2, sour: 3, laugh: 4, tired: 5, grin: 6, side: 7, shock: 8, shy: 9, focus: 10, soft: 11 };
+  var KF = { base: 0, shut: 1, ear: 2, squint: 3, wink: 4, wide: 5, hiss: 6 };
+  function kit(c, o) {
+    var k = mk('div', 'arc-k', c.stage); k.setAttribute('aria-hidden', 'true');
+    var side = function (who, name) {
+      var s = mk('div', 'arc-k-side arc-k-' + who, k), f = mk('span', 'arc-k-face', s); f.setAttribute('data-who', who);
+      f.style.backgroundImage = 'url(' + BASE + '../cast/' + (who === 'y' ? 'yasser-faces' : 'kuro-face') + '.webp' + Q + ')';
+      var m = mk('span', 'arc-k-meta', s); mk('b', 'arc-k-name', m, name); return { s: s, f: f, m: m };
+    };
+    var Y = side('y', 'YASSER'), K = side('k', 'KŪRO');
+    var meter = mk('span', 'arc-k-meter', Y.m), cnt = mk('b', 'arc-k-count', K.m, o.count || '0'), lbl = mk('small', 'arc-k-lbl', K.m, o.label || ''), cmb = mk('span', 'arc-k-combo', K.m);
+    var mid = mk('div', 'arc-k-mid', k), bar = mk('span', 'arc-k-prog', mid), fill = mk('i', '', bar), pin = mk('em', '', bar);
+    var say = mk('p', 'arc-k-say', k), sayT = 0; say.dir = lang() === 'ar' ? 'rtl' : 'ltr'; var sayD = 0, faceT = { y: 0, k: 0 }, rest = { y: 'base', k: 'base' };
+    var setF = function (who, n) { var P = who === 'y' ? Y : K, i = (who === 'y' ? YF : KF)[n] || 0, nn = who === 'y' ? 12 : 7;
+      P.f.style.backgroundPosition = (i / (nn - 1) * 100) + '% 0'; P.f.classList.remove('is-hit'); if (motionOn() && n !== rest[who]) { void P.f.offsetWidth; P.f.classList.add('is-hit'); } };
+    setF('y', 'base'); setF('k', 'base');
+    var api = {
+      el: k,
+      meter: function (n, max, inf) { meter.textContent = ''; if (inf) { mk('i', 'is-inf', meter, '∞'); return; } for (var i = 0; i < max; i++) mk('i', i < n ? 'is-on' : '', meter); k.classList.toggle('is-low', n === 1 && max > 1); },
+      count: function (t) { cnt.textContent = t; if (motionOn()) { cnt.classList.remove('is-pop'); void cnt.offsetWidth; cnt.classList.add('is-pop'); } },
+      label: function (t) { lbl.textContent = t; },
+      combo: function (n, t) { cmb.textContent = n > 1 ? (t || '×') + n : ''; cmb.classList.toggle('is-hot', n >= 10); },
+      prog: function (p, mark) { fill.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%'; pin.style.insetInlineStart = mark == null ? '-99px' : Math.round(mark * 100) + '%'; },
+      /* face(who, name, ms): a reaction held for ms, then back to the resting face; face(who, name) sets the resting face */
+      face: function (who, n, ms) { clearTimeout(faceT[who]); if (!ms) { rest[who] = n; setF(who, n); return; } setF(who, n); faceT[who] = setTimeout(function () { setF(who, rest[who]); }, ms); },
+      /* line(text, who, ms): a short speech line under a portrait, also read by the live region */
+      line: function (t, who, ms) { clearTimeout(sayT); say.textContent = t; say.className = 'arc-k-say is-on is-' + (who || 'y'); c.live.textContent = t;
+        sayT = setTimeout(function () { say.className = 'arc-k-say'; }, ms || 2600); },
+      /* ready(cb): « Prêt ? » then « Go ! », then cb; under reduced motion the card shows once, briefly */
+      ready: function (cb) { var r = mk('div', 'arc-k-ready', k), m = motionOn(); r.textContent = w('ready'); c.live.textContent = w('ready');
+        setTimeout(function () { r.textContent = w('go'); r.classList.add('is-go'); }, m ? 800 : 300);
+        setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); cb && cb(); }, m ? 1300 : 650); }
+    };
+    return api;
+  }
+
   function result(id, res) {
     var c = cur, G = GAMES[id], r = rec(id), first = false, best = false;
     try { if (c.inst && c.inst.stop) c.inst.stop(); } catch (e) {}
@@ -249,17 +303,22 @@
     c.stage.textContent = ''; c.bar.textContent = '';
     var card = mk('div', 'arc-card arc-card--end' + (res.win ? ' is-win' : ' is-lose'), c.stage);
     stamp(card, G);
+    if (res.rank) { var rk = mk('div', 'arc-rank arc-rank--' + res.rank.toLowerCase(), card); mk('small', '', rk, w('rank')); mk('b', '', rk, res.rank); }
+    if (res.face) { var rf = mk('span', 'arc-k-face arc-end-face', card); rf.style.backgroundImage = 'url(' + BASE + '../cast/yasser-faces.webp' + Q + ')'; rf.style.backgroundPosition = ((YF[res.face] || 0) / 11 * 100) + '% 0'; rf.setAttribute('aria-hidden', 'true'); }
     mk('h2', 'arc-title', card, res.win ? (res.title || w('win')) : (res.title || w('lose')));
     if (res.line) mk('p', 'arc-how', card, res.line);
+    if (res.stats && res.stats.length) { var dl = mk('dl', 'arc-stats', card); res.stats.forEach(function (st) { var row = mk('div', '', dl); mk('dt', '', row, st[0]); mk('dd', '', row, String(st[1])); }); }
     var sl = mk('p', 'arc-score', card); mk('span', '', sl, (res.label || w('score')) + ' '); mk('b', '', sl, String(sc));
     if (best && r.n > 1) mk('span', 'arc-new', sl, w('newBest'));
     else if (r.best) mk('span', 'arc-old', sl, w('best') + ' ' + r.best);
     if (first) { var p = mk('div', 'arc-prize', card); mk('b', '', p, w('encre')); mk('span', '', p, w('sticker')); }
     else if (res.win && r.clear) mk('p', 'arc-keys', card, w('encreGot'));
+    if (res.secret && !r.secret) { r.secret = Date.now(); save(); count(id + '-secret'); var sp = mk('div', 'arc-prize arc-prize--secret', card); mk('b', '', sp, w('secret')); }
     toggles(card);
     var row = mk('div', 'arc-row', card);
     var again = btn(row, 'arc-go', w('again'), function () { play(id); });
     btn(row, 'arc-ghost', w('close'), function () { close(); });
+    if (is404) homeLink(row); else talkBtn(row);
     c.live.textContent = card.querySelector('.arc-title').textContent + '. ' + sl.textContent;
     try { again.focus({ preventScroll: true }); } catch (e) {}
   }
