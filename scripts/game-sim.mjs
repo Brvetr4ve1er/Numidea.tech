@@ -67,6 +67,17 @@ keys[D.seals.key] = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'];
 s.ep['le-dernier-depart'] = { done: true, t: 1 };
 p = P(); console.log(`  + all 13 night cases at full XP (2,340), the 7 seals, one episode: ${p.encre} Encre (cases ${p.parts.enq}, seals ${p.parts.seal * D.pts.seal}, episode ${p.parts.episode * D.pts.episode})`);
 
+// the arcade (assets/arcade/, 2026-11-29): a cleared game pays once, a score never pays
+const beforeArcade = P().encre;
+keys[D.arcade.key] = { v: 1, g: { runner: { clear: 1, best: 9999 }, debug: { clear: 0, best: 800 }, deploy: { clear: 2 }, laser: { clear: 3 }, nope: { clear: 1 } } };
+const arcadeGain = P().encre - beforeArcade;
+keys[D.arcade.key].g.runner.best = 999999; keys[D.arcade.key].g.runner.n = 500;
+const arcadeAgain = P().encre - beforeArcade;
+keys[D.arcade.key] = 'broken';
+const arcadeBroken = P().encre - beforeArcade;
+delete keys[D.arcade.key];
+console.log(`  + three arcade games cleared: +${arcadeGain} Encre`);
+
 console.log('\nminutes to each rank');
 let prev = 0, worst = 0;
 for (let r = 2; r <= N; r++) {
@@ -76,6 +87,9 @@ for (let r = 2; r <= N; r++) {
 }
 
 console.log('\nthe tuning rules');
+ok(arcadeGain === 3 * D.pts.arcade, `an arcade game pays ${D.pts.arcade} Encre once, only the known games count (3 cleared: +${arcadeGain})`);
+ok(arcadeAgain === arcadeGain, 'a best score or a replay never pays more Encre');
+ok(arcadeBroken === 0, 'a broken arcade save pays nothing and breaks nothing');
 ok(reached[2] === MIN_PER_DISTRICT, 'rank 2 on the first lesson');
 ok(firstBookRank >= 3, `rank 3 or more by the end of the first book (rank ${firstBookRank} at ${firstBookMin} min)`);
 ok(atlasOnly >= D.ranks[N - 1].at, `the top rank on the atlases alone (${atlasOnly} ≥ ${D.ranks[N - 1].at})`);

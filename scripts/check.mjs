@@ -1421,6 +1421,7 @@ runtimeDeps.length
     'classique': 376 * kB,              // 341,186 on 2026-11-28 (assets/styles.css as live at 9c3f0d6, frozen for the legacy theme)
     'classique/assets/illus': 203 * kB, // 183,670 on 2026-11-28 (vista-near.webp, the 9c3f0d6 engraving restored for the legacy theme)
     'assets/cast': 95 * kB,       // 90,954 on 2026-11-28 (yasser.webp, the dock's 13 faces in one strip: scripts/cast-art.py)
+    'assets/arcade': 41 * kB,     // 37,252 on 2026-11-29 (rack-boom.webp, the Studio game's blown rack; the arcade's scripts are each under it)
     'hub/bible/art': 98 * kB,           // 89,038 on 2026-11-27 (every-world-720.webp, section 08 from the owner's story book; the animation it replaced is gone)
     'hub/fonts': 46 * kB,         // 45,936 on 2026-11-07 (aref-ruqaa-700-arabic.woff2; the Studio's subsets joined the bible's)
     'hub/img': 741 * kB,          // 672,831 on 2026-11-09 (mercury/mercury-act2.mp4, the 10 s Act 2 clip, +10%); before: 297 kB at 270,032 on 2026-11-07 (alliance/heroes/hero__bali--bg--mobile.webp)
@@ -1574,7 +1575,7 @@ runtimeDeps.length
   const WEIGHT = [
     [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
     [/^(classique\/)?(en\/|ar\/)?tarifs\//, 210 * kB, 'price guide'],          // 187 kB (ar)
-    [/^404\.html$/, 123200, '404'],                               // 2026-11-30 (corners and drops): 123,200 B, every hard drop offset and 34 corners now name a token, var(--drop-6) instead of 5px (+0.1 kB gzip in styles.css); 2026-11-30: 122,800 B, the kit button made hook-driven so the Studio's .st-btn can wear it (+0.2 kB in styles.css); 2026-11-29: raised to the measured 122,500 B after the bump (PR #54 shop window, PR #58 command bar, the review's 320px Menu rule, all in styles.css); before: 120,000 B
+    [/^404\.html$/, 122834, '404'],                               // 2026-11-30: 122,834 B measured after the arcade and Kūro's voice merged (owner: yes); earlier the same day 122,800 B, the kit button made hook-driven so the Studio's .st-btn can wear it (+0.2 kB in styles.css); 2026-11-29: raised to the measured 122,500 B after the bump (PR #54 shop window, PR #58 command bar, the review's 320px Menu rule, all in styles.css); before: 120,000 B
     [/^((en|ar)\/)?hub\/(index|monde|fabrique)\.html$|^((en|ar)\/)?hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 354 kB (ar web3-modules)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];
@@ -2045,6 +2046,27 @@ for (const spec of [
   }
   seoErr.length ? bad('SEO: ' + seoErr.join('; '))
     : ok(`SEO: ${indexable.length} indexable pages${LEGAL_PUBLISHED ? '' : ' (legal/ from its template, until it is published)'} with title, 50-160 character descriptions, og/twitter tags, image sizes and one h1 (per language block on legal/); 404 noindex; robots.txt, hreflang and JSON-LD hold (${ldUrls} JSON-LD site URLs, all under BASE)`);
+}
+
+// Kūro's voice (BRAND.md "The world's voice", amended 2026-11-30): a kana or kanji stamp, or a kaomoji, may stand
+// only in the game and world keys below. Everything a buyer or a search engine reads (the home, prices, titles,
+// descriptions, buttons, the privacy lines) stays in the plain register, so this fails on a stamp anywhere else.
+{
+  const STAMP = /[々぀-ヿ㐀-鿿ｦ-ﾟ]|\(¬_¬\)|ω/;
+  const VOICE = [/^lant\.ui\.game\./, /^lant\.ui\.done$/, /^lant\.enq\.v\.kuro\./, /^lant\.enq\.ring\.kuro\./, /^lant\.cast\./, /^start\.codex\.e\./];
+  const flatOf = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o)) (v && typeof v === 'object' && !Array.isArray(v)) ? flatOf(v, p + k + '.', out) : (out[p + k] = v); return out; };
+  const off = [];
+  for (const l of ['fr', 'en', 'ar']) {
+    for (const [k, v] of Object.entries(flatOf(JSON.parse(read(`hub/src/i18n/${l}.json`)))))
+      if (STAMP.test(JSON.stringify(v)) && !VOICE.some((r) => r.test(k))) off.push(`hub ${l} ${k}`);
+    for (const [k, v] of Object.entries(DICT[l] || {})) if (STAMP.test(JSON.stringify(v))) off.push(`home ${l} ${k}`);
+  }
+  for (const f of PAGES) {
+    const h = read(f), head = [/<title>([^<]*)<\/title>/.exec(h)?.[1], /<meta name="description" content="([^"]*)"/.exec(h)?.[1]].join(' ');
+    if (STAMP.test(head)) off.push(`${f} title or description`);
+  }
+  off.length ? bad(`Kūro's voice: a stamp or kaomoji outside the game and world keys: ${off.slice(0, 8).join('; ')}${off.length > 8 ? ` and ${off.length - 8} more` : ''}`)
+    : ok("Kūro's voice: stamps and kaomoji only in the game and world keys; home, prices, titles and descriptions plain");
 }
 
 process.exit(fail);

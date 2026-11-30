@@ -434,8 +434,21 @@
   /* ---- small builders ---- */
   /* in Arabic each Latin run split() marks goes in its own <bdi dir="ltr"> (same text) that does not break (.enq-tok__s):
      an address of more than 30 characters may wrap after a dot or a slash (a <wbr> there), and a space still breaks */
+  /* Kūro's voice (BRAND.md, 2026-11-30): a kana or kanji stamp, or one of the five kaomoji, is set in its own
+     <span class="kana" aria-hidden="true"> so a screen reader hears only the plain word; plainOf() strips them where
+     the text goes to a live region or an alt */
+  var STAMP = /([々぀-ヿ㐀-鿿ｦ-ﾟ]+|\(=\^･ω･\^=\)|\( ˘ω˘ \)zZ|\(๑•̀ㅂ•́\)و ✧|\(¬_¬\)|\( •̀ω•́ \)✧)/;
+  var plainOf = function (s) { return String(s).split(STAMP).filter(function (x, i) { return !(i % 2); }).join('').replace(/\s{2,}/g, ' ').replace(/\s+([.,،])/g, '$1').trim(); };
+  var stampIn = function (n, s, plainFn) {
+    String(s).split(STAMP).forEach(function (x, i) {
+      if (!x) return;
+      if (!(i % 2)) { plainFn(n, x); return; }
+      var k = d.createElement('span'); k.className = 'kana'; k.setAttribute('aria-hidden', 'true'); if (/^[々぀-ヿ㐀-鿿ｦ-ﾟ]+$/.test(x)) k.lang = 'ja'; k.textContent = x; n.appendChild(k);
+    });
+  };
   function setText(n, text) {
     text = String(text);
+    if (STAMP.test(text)) { n.textContent = ''; stampIn(n, text, function (m, x) { var f = d.createDocumentFragment(); setText(f, x); m.appendChild(f); }); return; }
     var parts = root.getAttribute('dir') === 'rtl' ? split(text) : null;
     if (!parts || !parts.some(function (p) { return p.iso; })) { n.textContent = text; return; }
     n.textContent = '';
@@ -466,7 +479,7 @@
     p.setAttribute('d', path); s.appendChild(p); return s;
   }
   function law(cls) { var p = el('p', 'enq-law' + (cls ? ' ' + cls : ''), raw(DATA.law)); return p; }
-  function say(text) { if (!liveBox) return; liveBox.textContent = ''; setTimeout(function () { liveBox.textContent = text; }, 60); }
+  function say(text) { if (!liveBox) return; text = plainOf(text); liveBox.textContent = ''; setTimeout(function () { liveBox.textContent = text; }, 60); }
   function face(who, cls) {
     var f = el('span', 'enq-face enq-face--' + who + (cls ? ' ' + cls : '')); f.setAttribute('aria-hidden', 'true');
     if (DATA.art.faces[who]) f.appendChild(img(DATA.art.faces[who], ''));

@@ -2136,7 +2136,7 @@ The site speaks in two registers, and the rule is where each one goes.
 
 **Rules.**
 1. One fact per sentence, and every fact is true of the site today: an entry may be wry, never invented. If a sentence cannot be checked against the site, it is cut.
-2. Only our own words: the night workshop, the seal, the Aperçu, the receipt, the console, the manual, the radio, Kūro as the gate. No slang, name or term borrowed from another world; no profanity.
+2. Only our own words: the night workshop, the seal, the Aperçu, the receipt, the console, the manual, the radio, Kūro as the gate. No slang, name or term borrowed from another world; no profanity. *Amended 2026-11-30 (owner, track 3 of the SEO and voice thread):* on the world and game pages only, the borrowed words of the glossary in "Kūro's voice" below are allowed, under its rules. Every page a buyer or a search engine reads keeps this rule as written.
 3. The search words stay in the sentence. A service card still says "sites vitrines, e-commerce et applications web sur mesure" before it says anything else.
 4. A link says where it leads ("Chiffrer un projet avec la console"), never "ici" or an arrow alone.
 5. The last line is short. If it explains itself, it is not a last line.
@@ -2147,6 +2147,64 @@ The site speaks in two registers, and the rule is where each one goes.
 **Section labels** carry both registers in one line: the number and the plain name first, then one tag of two or three words in the signal register ("/ 05 · LA MÉTHODE · CINQ TEMPS"). The tag states a fact about the section, never a mood.
 
 **The codex** (the Studio, in the world's plate) is the register's reference: eleven entries, each a number, a name and a type tag, opening on three or four sentences and one link. A new recurring name on the site gets an entry there, or it is not a name yet.
+
+## Kūro's voice (2026-11-30)
+
+Kūro and the game UI speak a light Japanese and gamer voice; Yasser keeps the dry signal voice; everything a buyer or a search engine reads stays plain. The working guide, with its reasons, is the Claude Doc "Kūro's voice guide" (https://claude.ai/artifact/RGCU8F9o8mVD5qKu3ZQBxV).
+
+| Surface | Voice |
+| --- | --- |
+| Kūro's lines, game toasts, rank-ups, tape banners (`lant.enq.v.kuro.*`, `lant.ui.game.*`, `lant.ui.done`) | World voice plus the glossary |
+| Codex, Lantern shelves, la carte, game layer | World voice, glossary allowed, sparingly |
+| Yasser's lines (`lant.ui.game.u.3`, `.u.4`, …) | Dry signal voice, no borrowed words |
+| Home, prices, price guide, titles, descriptions, buttons, privacy lines | Plain register, unchanged |
+
+**Rules.**
+1. One borrowed word per line, at most.
+2. A kana or kanji stamp always sits beside its word, never alone (« Quartier fait 完了 »). The stamp is decoration; the French, English or Arabic word carries the meaning.
+3. The glossary below is the whole vocabulary. A word not in it is not used until it is added here.
+4. Kaomoji only in Kūro's lines and game toasts, one per line, from five: (=^･ω･^=) ( ˘ω˘ )zZ (๑•̀ㅂ•́)و ✧ (¬_¬) ( •̀ω•́ )✧.
+5. Rule 1 above still holds: a borrowed word dresses a fact, it never invents one.
+6. Arabic: the stamp plus the Arabic word, never Japanese in Latin letters.
+7. The scripts (hub/game.js, hub/lanterne.js, hub/enquetes.js) set each stamp and kaomoji in `<span class="kana" aria-hidden="true">` and strip them from live regions and alt text, so a screen reader hears only the plain word. An alt text never carries one.
+8. `npm run check` fails on a stamp or kaomoji outside the game and world keys, or in any page's title or description.
+
+**Glossary** (the romaji is for us, never printed).
+
+| FR | EN | AR | Stamp |
+| --- | --- | --- | --- |
+| Quartier fait | District clear | أُنجز الحيّ | 完了 (kanryō) |
+| Rang | Rank | رتبة | 段 (dan) |
+| Niveau supérieur | Level up | ارتقاء | レベルアップ (reberu appu) |
+| Quête | Quest | مهمّة | クエスト (kuesuto) |
+| Enquête résolue | Case closed | حُلّت القضية | 解決 (kaiketsu) |
+| Sceau | Seal | ختم | 印 (in) |
+| Tampon | Stamp | ختم الموافقة | 判子 (hanko) |
+| Encre | Encre | حبر | 墨 (sumi) |
+| Sac | Kit | حقيبة | 道具 (dōgu) |
+| Carnet | Notebook | دفتر | 手帳 (techō) |
+| Souvenir | Keepsake | تذكار | お土産 (omiyage) |
+| Épisode | Episode | حلقة | 話 (wa) |
+| Livre terminé | Book done | اكتمل الكتاب | 読了 (dokuryō) |
+| Dernier rang | Max rank | آخر رتبة | 最高 (saikō) |
+| Le billet du soir | Tonight's slip | بطاقة الليلة | 今夜 (kon'ya) |
+| Lanterne | Lantern | الفانوس | 提灯 (chōchin) |
+| Atelier de nuit | Night workshop | ورشة الليل | 夜の工房 (yoru no kōbō) |
+| Chat noir | Black cat | قطّ أسود | 黒猫 (kuroneko) |
+| L'équipe | Crew | الرفاق | 仲間 (nakama) |
+| Combo | Combo | سلسلة | コンボ (konbo) |
+| Coup critique | Crit | ضربة حاسمة | 会心 (kaishin) |
+| Boss | Boss | الزعيم | ボス (bosu) |
+| Sauvegardé | Saved | حُفظ | セーブ (sēbu) |
+| Secret trouvé | Secret found | سرّ مكتشف | 秘密 (himitsu) |
+| Rare | Rare | نادر | レア (rea) |
+| Légendaire | Legendary | أسطوري | 伝説 (densetsu) |
+| Senpai | Senpai | المعلّم | 先輩 (senpai) |
+| Bien joué | GG | أحسنت | お見事 (o-migoto) |
+| Encore une | One more run | جولة أخرى | もう一回 (mō ikkai) |
+| Bonne nuit | Good night | تصبح على خير | おやすみ (oyasumi) |
+
+In French and English the fan words (L'équipe to Encore une) may print as the fan word itself (« nakama », « GG », « senpai »); in Arabic only the Arabic word prints, with its stamp. Combo, crit, boss, saved and secret describe mechanics: they are used only once the game has that mechanic (rule 1).
 
 ## The road book (2026-11-16)
 
