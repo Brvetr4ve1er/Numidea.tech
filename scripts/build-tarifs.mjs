@@ -139,7 +139,7 @@ const ids = (html) => new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m
    in index.html: bakeLang moves them for each page. */
 function chrome(s, { logo = 0, pricing = 0, guide = 0, lang = 0 } = {}) {
   s = swap(s, /(\sclass="logo") href="#top"/g, '$1 href="./"', logo, 'the logo link');
-  s = swap(s, /href="#pricing"( data-i18n="nav\.pricing")/g, 'href="tarifs/"$1 aria-current="page"', pricing, 'the Tarifs link');
+  s = swap(s, /href="#pricing"( data-i18n="nav\.pricing"| data-tab="pricing")/g, 'href="tarifs/"$1 aria-current="page"', pricing, 'the Tarifs link');   // data-tab: the bar's slab and the phone tab (2026-11-30)
   s = swap(s, /[ \t]*<a href="tarifs\/" data-i18n="tarifs\.navLink">[^<]*<\/a>\r?\n/g, '', guide, 'the link to the price guide');
   for (const l of LANGS) s = swap(s, new RegExp(`href="${l === 'fr' ? '\\./' : l + '/'}" hreflang="${l}"`, 'g'), `href="${versions('index.html')[l].replace(/index\.html$/, '')}tarifs/" hreflang="${l}"`, lang, `the ${l} switch link`);
   return s;
@@ -585,7 +585,7 @@ ${chrome(element(home, '<footer class="footer wrap">', 'footer'), { logo: 1, pri
 
 <!-- phones: the two ways to start, kept in reach past the first screen (the
      home page's bar; both lead to the home page's #contact and WhatsApp) -->
-${chrome(element(home, '<nav class="m-contact"', 'nav'))}
+${chrome(element(home, '<nav class="m-contact', 'nav'), { pricing: 1 })}
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->

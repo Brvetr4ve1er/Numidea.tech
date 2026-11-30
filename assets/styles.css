@@ -5497,3 +5497,34 @@ html[dir="rtl"] .mobile-menu .ts-label{font-family:var(--font-ar-body)}
    ("Envoyer ma demande", "Voir le parcours") does not run past a 600px screen at 125% (measured 641px, 2026-11-29) */
 html[data-text] main .btn{white-space:normal}
 html[data-text] .form-acts{flex-wrap:wrap}
+
+/* ---- Navbar round two, step 1 (2026-11-30): the doors' pictures and the phone tabs ----
+   .di is one drawn picture per door (the #di-* symbols in the header), stroke 2 in the text's colour.
+   The bar's slabs carry theirs from 1500px, where five pictures fit beside the words; the Menu's doors
+   always; the phone tabs over a short word. The tabs replace the phone contact bar's two buttons
+   (.m-contact keeps its place, its estimator swap and the room the footer keeps for it, 73px). */
+.di-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.di{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cmd-bar .cmd-slab .di{display:none}
+@media (min-width:1500px){.cmd-bar .cmd-slab{gap:var(--s-2)}.cmd-bar .cmd-slab .di{display:block}}
+.mobile-menu nav a.menu-door{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s-3);align-content:center}
+.mobile-menu nav a.menu-door .di{grid-row:1 / span 2;align-self:center;width:24px;height:24px;color:var(--ice)}
+.m-tabs .m-tab{display:none}
+@media (max-width:599px){
+  .m-contact.m-tabs{gap:0;padding:var(--s-1) max(var(--s-1),env(safe-area-inset-right)) calc(var(--s-1) + env(safe-area-inset-bottom)) max(var(--s-1),env(safe-area-inset-left));
+    background:var(--void);border-top:2px solid var(--edge)}
+  .m-tabs .m-tab{flex:1 1 0;min-width:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s-1);
+    padding:var(--s-1) 2px;color:var(--body-strong);text-decoration:none;text-align:center;
+    font-family:var(--font-body);font-weight:600;font-size:var(--fs-small);line-height:1.15;hyphens:auto}
+  html[dir="rtl"] .m-tabs .m-tab{font-family:var(--font-ar-body)}
+  .m-tabs .m-tab .di{width:24px;height:24px}
+  .m-tabs .m-tab[aria-current]{color:var(--ice);box-shadow:inset 0 3px 0 var(--crimson)}
+  .m-tabs .m-tab--go{color:var(--on-crimson);background:var(--crimson)}
+  .m-tabs .m-tab:focus-visible{outline:3px solid var(--crimson);outline-offset:-3px}
+  .m-tabs .m-tab--go:focus-visible{outline-color:var(--ice)}
+  .m-contact.m-tabs.est .m-tab{display:none}
+  .m-contact.m-tabs.est{padding:var(--s-2) var(--gutter) calc(var(--s-2) + env(safe-area-inset-bottom))}
+  /* with scripts off the tabs are there from the start (app.js marks html.mbar and drives .on) */
+  html:not(.mbar) .m-contact.m-tabs{transform:none;visibility:visible}
+}
+@media (max-width:374px){.m-tabs .m-tab{font-size:var(--fs-label)}html[dir="rtl"] .m-tabs .m-tab{font-size:var(--fs-small)}}   /* "Workshop" in a 70px tab at 360 */
