@@ -375,15 +375,16 @@ for (const [sheet, ceil] of Object.entries(SCALE_CEIL)) {
 }
 
 /* ---- the style system's ratchet (2026-11-28): colours come from assets/tokens.css, and
-   @media uses only its six widths (360 420 600 720 960 1100, or 359 419 599 719 959 1099 in
+   @media uses only its seven widths (360 420 600 720 960 1100 1500, or 359 419 599 719 959 1099 1499 in
    max-width form, or the gap-free x.98 form of those; 420 added 2026-11-30). Only widths
    count; a height query (phones held sideways) is another axis. Each sheet on the system is held at its count of hex literals written
    outside the @tokens block and of other breakpoint widths. A count can only go down:
    lower the ceiling when you clear some, never raise it. ---- */
-const SYS_WIDTHS = new Set([360, 420, 600, 720, 960, 1100, 359, 419, 599, 719, 959, 1099]);
+const SYS_WIDTHS = new Set([360, 420, 600, 720, 960, 1100, 1500, 359, 419, 599, 719, 959, 1099, 1499]);   // 1500 added 2026-11-30: the wide-screen step (navbar round two's bar pictures and kana)
 const sysWidth = (w) => SYS_WIDTHS.has(w) || (Math.abs((w % 1) - 0.98) < 1e-6 && SYS_WIDTHS.has(Math.floor(w)));
 const SYS_CEIL = {   // [hex, breakpoints], measured 2026-11-28; 2026-11-30: breakpoints re-measured once the gate read x.98 as its width, skipped heights and took 420, and the Studio's phone tweaks snapped (93 -> 7) when the tokens landed; 2026-11-29: the Studio sheet's colours all moved onto the palette (0), mask and print hex stopped counting, and the rest re-measured on the merged trunk (the Lanterne gained one in the trunk's own work); 2026-11-29 (PR #59 merged on #60): Le comptoir 2 -> 3, the WhatsApp seal's brand green #25D366 (no palette token; its three #fff now --nl-white)
-  'hub/style.css': [0, 7], 'assets/styles.css': [36, 13], 'comptoir/comptoir.css': [3, 0],
+  'hub/style.css': [0, 7], 'assets/styles.css': [3, 12],   /* 2026-11-30: 1500 joined the system (the wide-screen step), so 1500 and 1499 stop counting: 15 -> 12 (374, navbar round two's phone tab labels, still counts) */
+  'comptoir/comptoir.css': [3, 0],
   'assets/menu/menu.css': [2, 0], 'hub/css/lanterne.css': [45, 2], 'hub/css/carte.css': [6, 4], 'hub/css/episode.css': [12, 0],
 };
 for (const [sheet, [hexCeil, bpCeil]] of Object.entries(SYS_CEIL)) {
@@ -398,6 +399,31 @@ for (const [sheet, [hexCeil, bpCeil]] of Object.entries(SYS_CEIL)) {
   if (bps.length > bpCeil) fails.push(`breakpoints: ${sheet} uses ${bps.length} widths off the five (ceiling ${bpCeil}): ${[...new Set(bps)].slice(0, 8).join(', ')}`);
   if (hex < hexCeil || bps.length < bpCeil) above.push(`ratchet: ${sheet} is at ${hex} hex / ${bps.length} breakpoints; lower SYS_CEIL to that`);
   else console.log(`  ✓ system: ${sheet} ${hex} hex, ${bps.length} off-list breakpoints (held)`);
+}
+
+/* ---- corners and drops (2026-11-30): a hard drop shadow's offsets come from --drop-2..10 and a
+   corner from --rad-0..3/pill in assets/tokens.css. Each sheet is held at its count of px written by
+   hand in a hard drop's two offsets (inset rings and soft blurs don't count) and in border radii (50%
+   circles and 0 don't count). A count can only go down, like the colours above. ---- */
+const SHAPE_CEIL = {   // [drop px, radius px], measured 2026-11-30 when the drops and corners moved onto tokens
+  'hub/style.css': [2, 17], 'assets/styles.css': [1, 9], 'comptoir/comptoir.css': [0, 1],
+  'assets/menu/menu.css': [10, 2], 'hub/css/lanterne.css': [39, 6], 'hub/css/carte.css': [14, 7], 'hub/css/episode.css': [0, 16],
+};
+for (const [sheet, [dropCeil, radCeil]] of Object.entries(SHAPE_CEIL)) {
+  const css = readFileSync(join(ROOT, sheet), 'utf8').replace(/\/\* @tokens begin[\s\S]*?\/\* @tokens end \*\//, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  let drops = 0;
+  for (const [, v] of css.matchAll(/(?<![-\w])box-shadow\s*:\s*([^;}]+)/g)) {
+    for (const part of v.split(/,(?![^(]*\))/)) {
+      if (part.includes('inset')) continue;
+      const m = part.match(/^\s*(\S+|calc\([^)]*\)\))\s+(\S+)\s+0\s/);
+      if (m) drops += ((m[1] + ' ' + m[2]).match(/(?<![\w.-])-?\d+(?:\.\d+)?px/g) || []).length;
+    }
+  }
+  const rad = [...css.matchAll(/(?<![-\w])border(?:-[a-z]+)*-radius\s*:\s*([^;}]+)/g)].reduce((n, [, v]) => n + (v.match(/(?<![\w.])\d+(?:\.\d+)?px/g) || []).length, 0);
+  if (drops > dropCeil) fails.push(`shape: ${sheet} writes ${drops} drop-shadow offsets by hand (ceiling ${dropCeil}); use var(--drop-N) from assets/tokens.css`);
+  if (rad > radCeil) fails.push(`shape: ${sheet} writes ${rad} corner radii in px (ceiling ${radCeil}); use var(--rad-N)`);
+  if (drops < dropCeil || rad < radCeil) above.push(`ratchet: ${sheet} is at ${drops} drop px / ${rad} radius px; lower SHAPE_CEIL to that`);
+  else console.log(`  ✓ shape: ${sheet} ${drops} drop px, ${rad} radius px (held)`);
 }
 
 /* ---- type, space, button, cards, gutter, paint, labels, hover ---- */
@@ -558,7 +584,7 @@ console.log('offer: the h1 and its two buttons inside the screen, fr/en/ar at 32
    to 1250 on an iPad in landscape; the hero and the plate left the home); (b) the home's height, fr, fonts loaded, held at what was
    measured plus 5%: phone 390 and tablet 768 (a ceiling to lower, never to raise); (c) no sideways scroll at
    the tablet widths; (d) the fixed + sticky chrome at most 25% of a 390x664 phone with the estimator open */
-const HOME_H = { 390: 14146, 768: 11682 };   // 2026-11-29: + the Tr4velerz shop window under the portals (owner pick, store survey round 2; stacked on phones like the gates): measured 14,106 and 11,642, + 40px. Before: 13,600 / 11,290
+const HOME_H = { 390: 14146, 768: 11689 };   // 2026-11-30: 768 + 7px, the rewritten premise copy (owner's voice) and navbar round two; 2026-11-29: + the Tr4velerz shop window under the portals (owner pick, store survey round 2; stacked on phones like the gates): measured 14,106 and 11,642, + 40px. Before: 13,600 / 11,290
 // (was:) 2026-11-29: measured 13,556 and 11,246 (+44px) with the dock cast in the page flow under 960 (review) and the tablet hero; before: 13,370 / 11,221
 // (was 10,899 / 10,193: measured 10,859 and 10,153 once the game menu left for the Studio and the offer became the hero, + 40px)
 // (was 11,102 / 10,609: 11,062 and 10,569 after the restyle merged with the portals follow-up #44, + 40px; the height reads ±16px between runs)

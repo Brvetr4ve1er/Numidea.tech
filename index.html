@@ -309,12 +309,12 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="assets/fonts.css?v=202611301129">
+<link rel="stylesheet" href="assets/fonts.css?v=202611301529">
 <!-- themes first: theme blocks are :root[data-theme] (0,2,0); styles.css only reads them -->
-<link rel="stylesheet" href="assets/themes.css?v=202611301129">
+<link rel="stylesheet" href="assets/themes.css?v=202611301529">
 <!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
      the full sheet loads right before <main>, below -->
-<link rel="stylesheet" href="assets/home-first.css?v=202611301129">
+<link rel="stylesheet" href="assets/home-first.css?v=202611301529">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -328,7 +328,7 @@
      navbar. The label is the owner's name for it, in English on every page;
      its accessible name says what it does in the page's language. A plain
      link: classique/ stores the choice (see the head script). -->
-<nav class="idbar" aria-label="Thème du site" data-i18n-aria="identity.nav"><a class="idbar-a" href="classique/?identity=classique" aria-label="LEGACY THEME : voir le site dans son ancien thème, sobre et professionnel" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></nav>
+<nav class="idbar" aria-label="Thème du site" data-i18n-aria="identity.nav"><a class="idbar-a" href="classique/?identity=classique" aria-label="Ancien thème : voir le site dans sa version sobre et professionnelle" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></nav>
 <!-- The language row (owner's decision 6, 2026-11-28): one line at the very
      top of the page, in the flow, at every width, under the LEGACY THEME
      band and above the navbar: the page's other languages, each named in
@@ -368,12 +368,15 @@
       <!-- the command bar: five doors, named as the home menu names them
            (menu.*.label in every language), so a section has one name
            everywhere. Slanted slabs from the menu card, 16px words, 44px tall. -->
+      <!-- the doors' pictures (2026-11-30, navbar round two): one drawn set, 24-grid, stroke 2 in the
+           slab's ink, used by the bar, the Menu and the phone tabs (<use href="#di-…">) -->
+      <svg class="di-sprite" aria-hidden="true" focusable="false"><symbol id="di-work" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01"/></symbol><symbol id="di-price" viewBox="0 0 24 24"><path d="M3.5 12.5 12 4h7.5v7.5L11 20Z"/><circle cx="15.5" cy="8" r="1.4"/></symbol><symbol id="di-lamp" viewBox="0 0 24 24"><path d="M9.5 2.5h5M12 2.5V5M7.5 5h9l-1.2 13H8.7Z"/><path d="M12 9.5c1.3 1.2 1.3 2.8 0 4-1.3-1.2-1.3-2.8 0-4Z"/><path d="M8 21h8"/></symbol><symbol id="di-pen" viewBox="0 0 24 24"><path d="M15 4.5 19.5 9 9 19.5H4.5V15Z"/><path d="m12.5 7 4.5 4.5"/></symbol><symbol id="di-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1.3 5.7-1 8 1 2.3-2 5-2.3 8-1v13c-3-1.3-5.7-1-8 1-2.3-2-5-2.3-8-1Z"/><path d="M12 6.5v13"/></symbol><symbol id="di-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4Z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></symbol></svg>
       <nav class="nav-links cmd-bar" aria-label="Navigation principale" data-i18n-aria="ui.navPrimary">
-        <a class="cmd-slab" href="#work" data-i18n="menu.travaux.label">Travaux</a>
-        <a class="cmd-slab" href="#pricing" data-i18n="nav.pricing">Tarifs</a>
-        <a class="cmd-slab" href="hub/lanterne/" data-i18n="menu.lanterne.label">La Lanterne</a>
-        <a class="cmd-slab" href="hub/" data-i18n="menu.atelier.label">L’Atelier</a>
-        <a class="cmd-slab" href="#contact" data-i18n="nav.contact">Contact</a>
+        <a class="cmd-slab" href="#work"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">Travaux</span></a>
+        <a class="cmd-slab" href="#pricing" data-tab="pricing"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="nav.pricing">Tarifs</span></a>
+        <a class="cmd-slab" href="hub/lanterne/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="menu.lanterne.label">La Lanterne</span></a>
+        <a class="cmd-slab" href="hub/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="menu.atelier.label">L’Atelier</span></a>
+        <a class="cmd-slab" href="#contact"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="nav.contact">Contact</span></a>
       </nav>
       <div class="nav-right">
         <div class="theme-switch js-only">
@@ -437,7 +440,7 @@
   <a href="hub/lanterne/" class="menu-door"><span data-i18n="menu.lanterne.label">La Lanterne</span><small data-i18n="menu.lanterne.sub">Les cours</small></a>
   <a href="hub/" class="menu-door"><span data-i18n="menu.atelier.label">L’Atelier</span><small data-i18n="menu.atelier.sub">Outils, démos, coulisses</small></a>
   <a href="hub/bible/" class="menu-door"><span data-i18n="menu.bible.label">La Bible</span><small data-i18n="menu.bible.sub">Qui je suis, et le chat</small></a>
-  <a href="#contact" class="menu-door"><span data-i18n="nav.contact">Contact</span><small data-i18n="menu.contact.sub">WhatsApp, directement moi</small></a>
+  <a href="#contact" class="menu-door"><span data-i18n="nav.contact">Contact</span><small data-i18n="menu.contact.sub">WhatsApp, en direct</small></a>
   <!-- the rest of the home, under a rule: plain links -->
   <span class="menu-sep" aria-hidden="true"></span>
   <div class="menu-more">
@@ -483,7 +486,8 @@
      (the empty script makes Firefox wait too). scripts/build-first.mjs says
      more. (menu.css came again after it until 2026-11-28, when the menu
      moved to the Studio.) -->
-<link rel="stylesheet" href="assets/styles.css?v=202611301129">
+<link rel="stylesheet" href="assets/styles.css?v=202611301529">
+<link rel="stylesheet" href="assets/dawn/dawn.css?v=202611301529">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -498,7 +502,7 @@
        classes stay the offer's (.offer, .offer-h, .offer-body, .offer-cta,
        .offer-terms): scripts/design-check.mjs, build-tarifs.mjs and
        build-lang.mjs read them. -->
-  <section class="offer hero-pro" aria-labelledby="offer-h">
+  <section class="offer hero-pro has-dawn" aria-labelledby="offer-h">
     <h1 class="offer-h" id="offer-h"><span class="kicker" data-i18n="offer.kicker">Création de sites web · Bordj Bou Arréridj, Algérie</span><span data-i18n="offer.title">Voyez votre page d’accueil <em>avant de payer.</em></span></h1>
     <div class="offer-body">
       <p class="offer-lede" data-i18n="offer.lede">Avant tout paiement, nous construisons la page d’accueil de votre nouveau site, avec votre contenu, en 5 jours ouvrés.<span class="offer-who"> Yasser Hamisse, fondateur, la conçoit, la code et la livre lui-même.</span></p>
@@ -520,14 +524,12 @@
       <p class="offer-terms" data-i18n="offer.terms">Aperçu gratuit · réservé aux entreprises immatriculées · 4 par mois au plus</p>
       <p class="proof-line hp-proof" data-i18n="proof.line"><span class="pc">4 sites livrés</span> · <span class="pc">réponse le jour ouvré suivant</span> · <span class="pc nb">FR · EN · AR</span></p>
     </div>
-    <!-- one delivered client site, as it is online (the same capture the
-         price guide and the case sheet use); its sheet is one link away -->
-    <figure class="hp-shot">
-      <div class="hp-frame" data-host="bordjsteelb2b.netlify.app">
-        <img src="assets/previews/bordjsteel.webp" srcset="assets/previews/bordjsteel-720.webp 720w, assets/previews/bordjsteel.webp 1280w" sizes="(min-width:1440px) 620px, (min-width:960px) 42vw, 92vw" alt="Capture du site Bordj Steel" data-i18n-alt="proj4.alt" width="1280" height="800" decoding="async">
-      </div>
-      <figcaption class="hp-cap"><b>Bordj Steel</b> · <span data-i18n="offer.shot.cap">industrie, site B2B livré et en ligne</span> <a href="scene/#bordjsteel" data-i18n="offer.shot.link">Voir le projet <span aria-hidden="true">→</span></a></figcaption>
-    </figure>
+    <!-- the dawn studio (assets/dawn/dawn.js): one Canvas 2D scene in a comic-panel frame. The poster is what shows
+         before the script, without it, or if the scene fails; the offer and both contact buttons above never depend on it.
+         Bordj Steel, the case this slot showed until 2026-11-30, leads the work section just below. -->
+    <div class="dawn">
+      <img class="dawn__poster" src="assets/dawn/poster-720.webp" srcset="assets/dawn/poster-720.webp 720w, assets/dawn/poster-1200.webp 1200w" sizes="(min-width:960px) 46vw, 92vw" alt="L’atelier de Yasser avant l’aube : une lampe de bureau éclaire un dessin inachevé, Kūro le chat noir est assis à côté d’un tiroir entrouvert." data-i18n-alt="dawn.alt" width="1200" height="1000" decoding="async" fetchpriority="low">
+    </div>
   </section>
 
 
@@ -674,7 +676,7 @@
       <span class="kseal" lang="ja" aria-hidden="true">夜</span>
       <p class="nsp-kick" data-i18n="atelier.kicker">Bordj Bou Arréridj · 36°04′N 4°46′E</p>
       <h2 class="nsp-h" id="nsp-h" data-i18n="atelier.title">L’atelier de nuit.</h2>
-      <p class="nsp-line" data-i18n="atelier.line">Numidea est un atelier de nuit à Bordj Bou Arréridj où un bâtisseur et son chat noir construisent votre page d’accueil avant que vous ne payiez, et où chaque projet livré ouvre une porte vers un autre monde.</p>
+      <p class="nsp-line" data-i18n="atelier.line">Atelier de nuit, Bordj Bou Arréridj. Un ingénieur, un chat noir, une règle : votre page d’accueil existe avant que vous ayez payé quoi que ce soit. Chaque projet livré ajoute une porte au monde. Personne n’a encore trouvé la dernière.</p>
       <a class="nsp-go" href="hub/" data-i18n="atelier.cta">Entrer dans l’atelier <span aria-hidden="true">→</span></a>
       <p class="nsp-sub" data-i18n="atelier.sub">Services, travaux et prix du Studio</p>
     </div>
@@ -688,7 +690,7 @@
          (wave 3, drafted, reversible: OWNER-CONTENT, wave 3, the founder and
          the services); the stack tags left the cards then (they stay on the
          project sheets, /scene/) -->
-    <p class="svc-lead" data-i18n="svc.lead">Ce que vous en retirez : un site qui donne envie de vous écrire, une image qui inspire confiance, des heures rendues à votre métier. Un seul interlocuteur, du premier message à la mise en ligne.</p>
+    <p class="svc-lead" data-i18n="svc.lead">Ce que vous obtenez : un site qui donne envie de vous écrire, une image qui rassure, du temps rendu à votre métier. Un seul interlocuteur, du premier message à la mise en ligne.</p>
 
     <!-- SIGNATURE OFFER — pinned -->
     <article class="preview reveal" id="apercu" aria-labelledby="prev-h">
@@ -699,7 +701,7 @@
           <span class="tag" data-i18n="prev.tag">Offre signature</span>
           <span class="kseal" lang="ja" aria-hidden="true">技</span>
           <h3 id="prev-h" data-i18n="prev.name">L’Aperçu</h3>
-          <p class="promise" data-i18n="prev.promise">Zéro risque : vous voyez avant de payer.</p>
+          <p class="promise" data-i18n="prev.promise">Vous voyez le résultat avant de payer.</p>
           <p class="prev-terms" data-i18n="prev.terms">Gratuit et sans engagement · réservé aux entreprises immatriculées · 4 Aperçus par mois au maximum, tous clients confondus.</p>
         </div>
         <!-- The path, from the first message to the decision, told once: the
@@ -721,7 +723,7 @@
         </div>
         <!-- the one figure of the path, set beside the promise: what has been paid when the visitor decides (app.js writes it in the visitor's currency) -->
         <div class="prev-stub">
-        <p class="prev-paid"><span class="ptl-d" data-i18n="prev.tl5d">Payé jusqu’ici :</span><b class="ptl-zero">0&nbsp;<span class="cur" data-i18n="price.cur">DA</span></b><span class="prev-out"><b data-i18n="svc.outcomeLabel">Résultat</b><span data-i18n="prev.outcome">Vous dites oui en connaissance de cause : vous avez déjà vu le résultat.</span></span></p>
+        <p class="prev-paid"><span class="ptl-d" data-i18n="prev.tl5d">Payé jusqu’ici :</span><b class="ptl-zero">0&nbsp;<span class="cur" data-i18n="price.cur">DA</span></b><span class="prev-out"><b data-i18n="svc.outcomeLabel">Résultat</b><span data-i18n="prev.outcome">Vous décidez en ayant déjà vu le résultat.</span></span></p>
         <p class="prev-actions">
           <a class="btn btn-primary" id="prev-cta" href="#contact" data-apercu data-i18n="prev.cta">Demander mon Aperçu gratuit <span aria-hidden="true">→</span></a>
           <!-- WhatsApp as the offer band wears it (a button with the mark, not an
@@ -761,7 +763,7 @@
           <h3 data-i18n="f3.name">Automatisation &amp; pipelines</h3>
           <img class="svc-spot" src="assets/illus/svc-auto-400.webp" width="400" height="300" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <p class="promise" data-i18n="f3.promise">Supprimez la corvée.</p>
-          <p class="brief" data-i18n="f3.brief">Collecte de données sur le web, pipelines de données, génération de leads, automatisations, outils internes. Le travail répétitif et fragile qui dévore vos heures — on le fait tourner seul à 3 h du matin.</p>
+          <p class="brief" data-i18n="f3.brief">Collecte de données sur le web, pipelines de données, génération de leads, automatisations, outils internes. Le travail répétitif et fragile qui vous prend des heures tourne seul, même à 3 h du matin.</p>
           <span class="fam" data-i18n="svc.famEngine">Données &amp; automatisation</span>
         </div>
       </article>
@@ -770,8 +772,8 @@
         <div>
           <h3 data-i18n="f4.name">Intelligence marché &amp; produit</h3>
           <img class="svc-spot" src="assets/illus/svc-market-400.webp" width="400" height="300" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          <p class="promise" data-i18n="f4.promise">Voir le marché clairement.</p>
-          <p class="brief" data-i18n="f4.brief">Transformez les données publiques du web en base exploitable : veille concurrentielle, suivi des prix et des catalogues — collectées dans le respect des conditions de chaque site et du RGPD, structurées, interrogeables.</p>
+          <p class="promise" data-i18n="f4.promise">Le marché, en clair.</p>
+          <p class="brief" data-i18n="f4.brief">Les données publiques du web, transformées en base exploitable : veille concurrentielle, suivi des prix et des catalogues. Collecte dans le respect des conditions de chaque site et du RGPD ; données structurées, interrogeables.</p>
           <span class="fam" data-i18n="svc.famEngine">Données &amp; automatisation</span>
         </div>
       </article>
@@ -781,7 +783,7 @@
           <h3 data-i18n="f5.name">Stratégie &amp; conseil croissance</h3>
           <img class="svc-spot" src="assets/illus/svc-strategy-400.webp" width="400" height="300" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <p class="promise" data-i18n="f5.promise">De la donnée, pas des impressions.</p>
-          <p class="brief" data-i18n="f5.brief">Audits marketing complets, analyse des tunnels de vente, positionnement concurrentiel, feuilles de route — honnêtes, ROI d’abord, par phases. On étudie votre secteur avant le premier appel.</p>
+          <p class="brief" data-i18n="f5.brief">Audits marketing complets, analyse des tunnels de vente, positionnement concurrentiel, feuilles de route : par phases, centrées sur le retour sur investissement. On étudie votre secteur avant le premier appel.</p>
           <span class="fam" data-i18n="svc.famMind">Conseil &amp; IA</span>
         </div>
       </article>
@@ -803,25 +805,25 @@
         </div>
         <div class="cap">
           <h4 data-i18n="c2.name">Design graphique &amp; réseaux sociaux</h4>
-          <p class="promise" data-i18n="c2.promise">Des visuels qui arrêtent le regard.</p>
-          <p class="brief" data-i18n="c2.brief">Packs réseaux sociaux, carrousels, infographies, print — depuis un système visuel verrouillé, pour que tout vous ressemble.</p>
+          <p class="promise" data-i18n="c2.promise">Des visuels qu’on remarque.</p>
+          <p class="brief" data-i18n="c2.brief">Packs réseaux sociaux, carrousels, infographies, print, à partir d’un système visuel fixe, pour que tout vous ressemble.</p>
           <span class="fam" data-i18n="c2.fam">Sites &amp; design</span>
         </div>
         <div class="cap">
           <h4 data-i18n="c3.name">Data science &amp; analytics</h4>
           <p class="promise" data-i18n="c3.promise">Du signal dans le bruit.</p>
-          <p class="brief" data-i18n="c3.brief">Un travail statistique rigoureux — modélisation économétrique, séries temporelles, prévision, tableaux de bord. Analyse testée et défendable.</p>
+          <p class="brief" data-i18n="c3.brief">Modélisation économétrique, séries temporelles, prévision, tableaux de bord. Des analyses testées, dont les résultats se défendent.</p>
           <span class="fam" data-i18n="c3.fam">Données &amp; automatisation</span>
         </div>
         <div class="cap">
           <h4 data-i18n="c4.name">Systèmes de connaissance</h4>
           <p class="promise" data-i18n="c4.promise">Une entreprise qui se souvient.</p>
-          <p class="brief" data-i18n="c4.brief">Architecture de connaissance interne — Obsidian/PARA + Zettelkasten, documentation, bases prêtes à être interrogées par un assistant IA. Des structures qui s’entretiennent seules.</p>
+          <p class="brief" data-i18n="c4.brief">Architecture de connaissance interne : notes structurées, documentation, bases prêtes à être interrogées par un assistant IA. Des structures qui s’entretiennent seules.</p>
           <span class="fam" data-i18n="c4.fam">Conseil &amp; IA</span>
         </div>
         <div class="cap">
           <h4 data-i18n="c5.name">Outils &amp; assistants IA sur mesure</h4>
-          <p class="promise" data-i18n="c5.promise">Le logiciel qui construit votre logiciel.</p>
+          <p class="promise" data-i18n="c5.promise">Vos tâches répétitives, automatisées.</p>
           <p class="brief" data-i18n="c5.brief">Outils internes, générateurs et assistants sur mesure : une tâche répétitive se lance en un clic.</p>
           <span class="fam" data-i18n="c5.fam">Conseil &amp; IA</span>
         </div>
@@ -900,7 +902,7 @@
             <summary data-i18n="price.tIncl">Ce qui est inclus</summary>
             <ul class="t-list">
               <li data-i18n="price.t2a">Site sur mesure, 6 à 15 pages</li>
-              <li data-i18n="price.t2b">Trilingue FR / EN / AR, avec un arabe RTL pensé nativement</li>
+              <li data-i18n="price.t2b">Trilingue FR / EN / AR, avec un arabe RTL conçu nativement</li>
               <li data-i18n="price.t2c">Kit graphique documenté — couleurs, styles, composants, prêt à réutiliser</li>
               <li data-i18n="price.t2d">CMS ou back-office pour gérer le contenu vous-même</li>
               <li data-i18n="price.t2e">SEO technique, vitesse mesurée par Google, accessibilité</li>
@@ -1092,7 +1094,7 @@
       <li class="portal" data-city="oran"><a class="portal-a" href="https://tr4velerz.studio/vetements/?from=numidea" target="_blank" rel="noopener">
         <span class="portal-city" data-i18n="portals.wear.city">Oran</span>
         <span class="portal-lab" data-i18n="portals.wear.label">Le Vestiaire</span>
-        <span class="portal-sub" data-i18n="portals.wear.sub">Vêtements, mangas, stickers : tout le merch, sur <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (nouvel onglet)</span></span>
+        <span class="portal-sub" data-i18n="portals.wear.sub">Vêtements, mangas, stickers : toute la boutique, sur <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (nouvel onglet)</span></span>
         <span class="portal-stamp" data-game-stamp hidden></span>
       </a></li>
       <li class="portal" data-city="tamanrasset"><a class="portal-a" href="https://tr4velerz.studio/jeux/?from=numidea" target="_blank" rel="noopener">
@@ -1168,7 +1170,7 @@
           <div><dt data-i18n="founder.basedL">Basé à</dt><dd data-i18n="founder.city">Bordj Bou Arréridj</dd></div>
         </dl>
       </div>
-      <p class="fd-bio" data-i18n="founder.bio">Six ans à concevoir des identités, coder des interfaces et livrer des produits, de la marque jusqu’à la mise en ligne. Je transforme votre brief en produit fini, et je reste à vos côtés après le lancement.</p>
+      <p class="fd-bio" data-i18n="founder.bio">Six ans à concevoir des identités, coder des interfaces et livrer des produits, de la marque jusqu’à la mise en ligne. Je transforme votre brief en produit fini, et je reste joignable après le lancement.</p>
 
       <!-- One row, no initial: the three D/S/T "members" went on 2026-11-02
            (there is one founder, and freelancers when a project needs one).
@@ -1271,7 +1273,7 @@
   <section id="faq" aria-labelledby="faq-h">
     <span class="kicker" data-i18n="faq.kicker">FAQ</span>
     <h2 class="sec font-swap-display" id="faq-h" data-i18n="faq.title">Les questions <em>qui comptent.</em></h2>
-    <p class="sec-lead" data-i18n="faq.lead">Ce qu’on nous demande avant de se lancer, et nos réponses sans détour.</p>
+    <p class="sec-lead" data-i18n="faq.lead">Ce qu’on nous demande avant de démarrer, avec des réponses directes.</p>
     <div class="faq-list">
       <!-- two independent columns (1-4, 5-8): opening a question never
            stretches the one beside it; DOM and reading order stay 1 to 8.
@@ -1288,7 +1290,7 @@
 
         <details class="faq-item reveal">
           <summary><span class="q" data-i18n="faq2.q">C’est combien ?</span><span class="faq-mark" aria-hidden="true"></span></summary>
-          <div class="faq-a"><p data-i18n="faq2.a">Nos fourchettes de prix sont publiées dans la section Tarifs : nos formules commencent à 90 000 DA pour un site vitrine (en euros et en dollars dans la même section). Le prix ferme est fixé une fois le périmètre clair : un forfait, sans frais cachés. Voir aussi <a href="#apercu">l’Aperçu</a>.</p></div>
+          <div class="faq-a"><p data-i18n="faq2.a">Nos prix sont publiés dans la section Tarifs : les formules commencent à 90 000 DA pour un site vitrine, aussi en euros et en dollars. Le prix ferme est fixé une fois le périmètre clair : un forfait, sans frais cachés. Voir aussi <a href="#apercu">l’Aperçu</a>.</p></div>
         </details>
 
         <details class="faq-item reveal">
@@ -1365,7 +1367,7 @@
              1100px and wider (display:none below, so nothing is fetched there). -->
         <figure class="ct-door">
           <img src="assets/illus/porte-wide-720.webp" srcset="assets/illus/porte-wide-720.webp 720w, assets/illus/porte-wide-1280.webp 1280w" sizes="(min-width:1100px) 520px, 1px" width="1280" height="720" alt="La porte de l’atelier ouverte la nuit : Yasser, dans l’encadrement, lève une pancarte ; Kūro attend sur le seuil." data-i18n-alt="contact.sceneAlt" loading="lazy" decoding="async">
-          <span class="ct-door__sign" aria-hidden="true" data-i18n="contact.sign">salut.</span>
+          <span class="ct-door__sign" aria-hidden="true" data-i18n="contact.sign">à bientôt.</span>
         </figure>
       </div>
       <div class="contact-main">
@@ -1475,15 +1477,16 @@
   </div>
 </footer>
 
-<!-- phones: the two ways to start, kept in reach once the visitor is past the
-     menu and the offer band; it steps aside while #contact, or the footer just below it, is on
-     screen, where #contact already offers both -->
-<nav class="m-contact" aria-label="Contact rapide" data-i18n-aria="mbar.aria">
-  <a class="btn btn-primary m-main" href="#contact" data-apercu data-i18n="mbar.cta">Aperçu gratuit</a>
-  <a class="btn wa-link btn-teal" href="https://wa.me/213672412578?text=Bonjour%20Numidea%20Labs%20%E2%80%94%20j'aimerais%20parler%20d'un%20projet." target="_blank" rel="noopener">
-    <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
-    <span data-i18n="footer.wa">WhatsApp</span>
-  </a>
+<!-- phones: the site's five doors at the thumb (2026-11-30, navbar round two), in place of the
+     two-button contact bar it was: each door its picture over a short word, always there (the
+     Menu closes over it); Contact, in red, leads to #contact, where the Aperçu and WhatsApp are,
+     and the Menu's foot keeps both a tap away -->
+<nav class="m-contact m-tabs" aria-label="Accès rapide" data-i18n-aria="tab.aria">
+  <a class="m-tab" href="#work"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">Travaux</span></a>
+  <a class="m-tab" href="#pricing" data-tab="pricing"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="nav.pricing">Tarifs</span></a>
+  <a class="m-tab" href="hub/lanterne/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="tab.lanterne">Lanterne</span></a>
+  <a class="m-tab" href="hub/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="tab.atelier">Atelier</span></a>
+  <a class="m-tab m-tab--go" href="#contact"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="nav.contact">Contact</span></a>
   <!-- while the estimator is on screen the bar carries its figure and its one
        action (app.js fills .m-price from #est-range and sends the button to
        #est-cta): the estimate is in view whichever option the thumb is on,
@@ -1494,16 +1497,16 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="assets/i18n/fr.js?v=202611301129" defer></script>
+<script src="assets/i18n/fr.js?v=202611301529" defer></script>
 
-<script src="assets/app.js?v=202611301129" defer></script>
-<script src="assets/carry.js?v=202611301129" defer></script>
+<script src="assets/app.js?v=202611301529" defer></script>
+<script src="assets/carry.js?v=202611301529" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Combien de temps pour livrer ?","acceptedAnswer":{"@type":"Answer","text":"Cela dépend du périmètre : comptez 2 à 4 semaines pour un site vitrine, 3 à 7 pour un site sur mesure, 8 à 16 pour une application web. Le délai ferme est fixé dès que le projet est cadré ensemble."}},
-{"@type":"Question","name":"C’est combien ?","acceptedAnswer":{"@type":"Answer","text":"Nos fourchettes de prix sont publiées dans la section Tarifs : nos formules commencent à 90 000 DA pour un site vitrine (en euros et en dollars dans la même section). Le prix ferme est fixé une fois le périmètre clair : un forfait, sans frais cachés. Voir aussi l’Aperçu."}},
+{"@type":"Question","name":"C’est combien ?","acceptedAnswer":{"@type":"Answer","text":"Nos prix sont publiés dans la section Tarifs : les formules commencent à 90 000 DA pour un site vitrine, aussi en euros et en dollars. Le prix ferme est fixé une fois le périmètre clair : un forfait, sans frais cachés. Voir aussi l’Aperçu."}},
 {"@type":"Question","name":"Comment se passe le paiement ?","acceptedAnswer":{"@type":"Answer","text":"Un devis écrit et un bon de commande signé avant tout travail, en droit algérien. Puis 40 % à la commande, sur devis signé, et 60 % à la livraison, avant la mise en ligne. Par virement ou CCP en Algérie ; par virement en euros ou en dollars depuis l’étranger. Le prix est ferme une fois le projet cadré et il ne bouge plus : si le travail déborde, l’écart est pour nous. Deux séries de retouches par étape, le design puis le développement, sont comprises ; les suivantes sont chiffrées à part."}},
 {"@type":"Question","name":"Et après le lancement ?","acceptedAnswer":{"@type":"Answer","text":"Nous restons. Trente jours de corrections après la livraison, puis 1, 3 ou 6 mois de support selon la formule, et nous vous répondons le jour ouvré suivant (dimanche–jeudi, 9h–⁠18h). Ensuite, la maintenance est en option : 18 000 –⁠ 60 000 DA par mois, sans engagement de durée, pour les mises à jour, les sauvegardes et les petites modifications. Pas de « bonne chance » le jour de la mise en ligne."}},
 {"@type":"Question","name":"Travaillez-vous à distance ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le studio est à Bordj Bou Arréridj, et nous livrons partout — y compris pour des clients en France. La distance ne change rien : vous parlez directement à celui qui construit votre site."}},

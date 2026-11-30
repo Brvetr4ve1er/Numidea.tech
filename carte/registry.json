@@ -316,6 +316,17 @@
     {
       "city": "tamanrasset",
       "kind": "story",
+      "page": "hub/histoire.html",
+      "href": "../hub/histoire.html",
+      "t": {
+        "fr": "La dernière page",
+        "en": "The last page",
+        "ar": "الصفحة الأخيرة"
+      }
+    },
+    {
+      "city": "tamanrasset",
+      "kind": "story",
       "page": "hub/bible/index.html",
       "href": "../hub/bible/",
       "t": {

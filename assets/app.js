@@ -1471,6 +1471,7 @@
       // least 480px wide), where the bar would cover a third of the screen
       var mq = window.matchMedia('(max-width: 599px)');
       var guide = !!document.querySelector('main.tarifs');
+      var tabs = bar.classList.contains('m-tabs');
       var inView = { contact: false, footer: false, offer: false, est: false }, menuOpen = false;
       var lastY = scrollPos, run = 0, up = 0, away = false, restT = 0, jumpT = 0, jumping = false;
       var price = bar.querySelector('.m-price'), go = bar.querySelector('.m-estgo');
@@ -1482,8 +1483,10 @@
         price.querySelector('.mp-w').textContent = wks && wks.parentNode ? clean(wks.parentNode.textContent) : '';
       }
       function update() {
-        var on = mq.matches && !menuOpen && !inView.contact && !inView.footer && !inView.offer
-          && (guide ? scrollPos > 0 : scrollPos > viewH) && (!away || bar.contains(document.activeElement));
+        /* the phone tabs (.m-tabs, 2026-11-30) are the site's doors, not an offer: always there
+           on a phone, under the Menu alone; the old contact bar's comings and goings below */
+        var on = mq.matches && !menuOpen && (tabs || (!inView.contact && !inView.footer && !inView.offer
+          && (guide ? scrollPos > 0 : scrollPos > viewH) && (!away || bar.contains(document.activeElement))));
         bar.classList.toggle('on', on);
         document.documentElement.classList.toggle('mbar-on', on);   // what the toast above the bar reads (styles.css)
         bar.classList.toggle('est', on && inView.est && !!price);
@@ -2325,6 +2328,7 @@
     // phones — where the links are folded into the menu — a breadcrumb names it.
     (function () {
       var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+      var tabs = [].slice.call(document.querySelectorAll('.m-tabs a[href^="#"]'));
       var crumb = document.getElementById('crumb'), now = document.getElementById('crumbNow');
       var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
       /* On the price guide the nav's links lead to the home page, so the
@@ -2384,6 +2388,8 @@
         langAt(i >= 0 && secs[i] ? secs[i].id : '');
         if (!own) return;
         links.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        // the phone tabs mark the same door (2026-11-30)
+        tabs.forEach(function (a) { if (i >= 0 && a.getAttribute('href') === links[i].getAttribute('href')) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
         if (crumb && now) {
           var said = i >= 0 ? links[i].textContent : '';
           crumb.classList.toggle('on', i >= 0);

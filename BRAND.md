@@ -1970,7 +1970,9 @@ lines; handles and links are placeholders.
 
 Source: the creative audit of 2026-11-15 and the owner's approval of its moves.
 
-**The premise** (FR first; EN and AR are translations, AR to review). EN: "Numidea is a night workshop in Bordj Bou Arréridj where a builder and his black cat make your homepage before you pay, and every finished job opens a door to another world." FR: "Numidea est un atelier de nuit à Bordj Bou Arréridj où un bâtisseur et son chat noir construisent votre page d'accueil avant que vous ne payiez, et où chaque projet livré ouvre une porte vers un autre monde." It sits in the home's night band (`atelier.line`), under the Studio's hero (`doors.premise`) and on the bible's cover (English only). The hero and its calls to action keep selling the site; the world is the second layer.
+**The premise** (rewritten 2026-11-30 on the owner's word: "professional, clever and unhinged"; the 2026-11-15 sentence is retired). FR: "Atelier de nuit, Bordj Bou Arréridj. Un ingénieur, un chat noir, une règle : votre page d’accueil existe avant que vous ayez payé quoi que ce soit. Chaque projet livré ajoute une porte au monde. Personne n’a encore trouvé la dernière." EN: "Night workshop, Bordj Bou Arréridj. One engineer, one black cat, one rule: your homepage exists before you’ve paid a thing. Every shipped project adds a door to the world. Nobody has found the last one yet." AR (to review natively): "ورشة ليلية في برج بوعريريج. مهندس واحد، وقطّ أسود، وقاعدة واحدة: صفحتك الرئيسية موجودة قبل أن تدفع أي شيء. كل مشروع يُسلَّم يضيف بابًا إلى العالم، ولم يعثر أحد بعد على الباب الأخير."
+
+**The voice behind it** (owner, 2026-11-30): "I'm not a salesman, I'm a confident, passionate engineer who does it for the lore and the love of the game." Write as the engineer, never as the sales desk: exact facts, dry confidence, one strange true detail over three adjectives. No pitch words (offre exclusive, solutions, partenaire), no self-praise; the lore is stated as plain fact, never winked at.
 
 **Modes.** The home's navy (Arcanum) is night, the Studio's cream is day. The night band and the 404 panel are fixed night navy in both themes (a first-time light-mode visitor sees a night panel on a cream page: deliberate).
 
@@ -2089,6 +2091,34 @@ indigo coat, yellow scarf) was pulled back to canon at the owner's word (2026-11
 `pose-laptop`, the Fabrique's `atelier/yasser-traveller{,-300}` the standing `actor-pointup-a`, at the
 files' own sizes (the file names are kept so no page changes). The MERCURY red-coat traveller of the
 posters is a separate film world and is not changed.
+
+## The motifs: one meaning each (2026-11-30)
+
+Yasser and Kūro's world reuses a few objects and marks. Each one means **one thing**, everywhere it appears, so a
+visitor who has met it once can read it the next time without being told. A motif is never decoration: if it is on
+a page, it is doing its job there, or it comes off.
+
+| Motif | Means | First met | Where it comes back |
+|---|---|---|---|
+| **The lamp** (the lantern mark, `assets/cast/marks.js` `lamp`) | *A light is missing here: look closer.* | the home's dawn scene (its own thread) | the card in « La dernière page »; any object or panel worth inspecting |
+| **The card** (the glowing tarot-sized card) | *The key you carry.* It opens what is closed. | « La dernière page », panel 2 (beside Kūro) and 4 (the touch) | the vault (« nobody comes down here without a card »), the dashboard of the last panel |
+| **The staircase** | *A path drawn before it exists.* | the sketch, panel 3 | the Casbah at dawn (the same stairs, real) |
+| **The paw** (marks.js `paw`) | *Kūro passed here.* A joke to find, never a clue. | anywhere marks.js runs | — |
+| **The stamp** (marks.js `stamp`, the red seal) | *Settled. Delivered.* It closes a thread. | the last insert of « La dernière page » | a finished episode, a delivered order |
+| **The compass rose** | *The next direction.* Held for the next story; not used as a clue yet. | the Casbah's paving, the cockpit's pendant | — |
+
+Rules:
+1. **One meaning.** A motif never takes a second meaning on a new page. A new meaning needs a new motif.
+2. **Seen before it matters.** A motif works as a clue only once the visitor could have met it (the home, or earlier in
+   the same story). The first time, it is shown plainly, in a panel or a scene of its own.
+3. **Never decorative.** A lamp, a card or a stamp placed only to fill a corner is removed. The paw is the one
+   motif that is allowed to be just play.
+4. **The card's state is the visitor's.** « La dernière page » saves `numidea-card` ({v:1, lit:<time>}) when the
+   visitor lights the card. A later page may read it (show the card lit, or ask for it) and must still work when it is
+   absent.
+5. **Each panel has a job.** In a story sequence every panel establishes a place, plants something, reveals it, directs
+   the eye, makes a choice matter or closes a thread. Its job is written beside it in the source
+   (`hub/src/histoire.html`). A caption says what the picture cannot; the alt text describes the picture.
 
 ## The calculator: a receipt that adds up, and the console (2026-11-16)
 

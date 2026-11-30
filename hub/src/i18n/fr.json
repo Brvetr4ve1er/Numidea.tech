@@ -41,7 +41,7 @@
     "sub": "Sites, applications, automatisations et identités, conçus et codés par les mêmes mains. L’Aperçu : votre page d’accueil, avant de payer.",
     "cta1": "Demander mon Aperçu gratuit",
     "cta2": "Estimer mon projet",
-    "aside": "yeux fatigués. grandes idées.",
+    "aside": "nuit courte. travail net.",
     "mood": "/ HUMEUR DU JOUR",
     "live": "● EN DIRECT",
     "still": "● AU REPOS",
@@ -119,7 +119,7 @@
       "talk": "IL TE PARLE",
       "drowsy": "IL DÉCROCHE",
       "yawn": "BÂILLEMENT",
-      "laugh": "MDR",
+      "laugh": "IL RIT",
       "glasses": "OK, REGARDE"
     },
     "bag": "Il ne sort plus de cette sacoche. Merci pour l’autre soir."
@@ -140,14 +140,14 @@
     "oursL": "NUMIDEA",
     "ours": [
       "Vous",
-      "Le builder"
+      "Le bâtisseur"
     ],
     "oursR": "DÉLAI : QUELQUES SEMAINES · RÉPONSE LE JOUR OUVRÉ SUIVANT",
     "aside": "Kūro a coupé les câbles.",
     "kuro": "Kūro, sceptique",
     "close": {
       "a": "Pas d’intermédiaires.",
-      "b": "Juste le builder."
+      "b": "Juste le bâtisseur."
     }
   },
   "services": {
@@ -161,12 +161,12 @@
         "name": "Sites & applications",
         "line": "Sites vitrines, e-commerce et applications web sur mesure, du front-end au cloud. Écrits à la main, ligne après ligne. Ce qui est lent ne sort pas de l’atelier.",
         "gets": [
-          "Design sur mesure, jamais de template",
+          "Design sur mesure, jamais de modèle tout fait",
           "Rapide, trilingue, arabe en RTL natif",
           "Code et accès qui vous appartiennent"
         ],
         "weeks": "2–16 SEMAINES",
-        "aside": "ça charge vite. promis.",
+        "aside": "ça charge vite.",
         "alt": "Yasser à son bureau, dans un loft baigné de lumière, Kūro au fond"
       },
       {
@@ -232,7 +232,7 @@
     ],
     "terms": "@home:prev.terms",
     "seal": "GRATUIT",
-    "aside": "zéro risque. zéro blabla.",
+    "aside": "zéro risque. zéro détour.",
     "cta": "Demander mon Aperçu gratuit",
     "alt": "Yasser construit une maquette avant tout paiement, Kūro à côté"
   },
@@ -262,7 +262,7 @@
       {
         "t": "Lancer",
         "d": "Mise en ligne, tests de vitesse, et tous les accès remis à votre nom. Les clés changent de main.",
-        "m": "c’est en ligne !",
+        "m": "en ligne.",
         "alt": "Yasser à son bureau dans une pièce lumineuse, Kūro au fond"
       },
       {
@@ -361,7 +361,7 @@
       "total": "@home:price.lnTotal",
       "kit": "@home:price.lnKit",
       "call": "Appel 1:1, 60 min",
-      "mid": "Prix ferme entre {r} : un appel de coaching offert, paiement possible en trois fois (40 / 30 / 30)."
+      "mid": "Prix ferme entre {r} : un appel d’accompagnement offert, paiement possible en trois fois (40 / 30 / 30)."
     },
     "pad": {
       "up": "Type de projet précédent",
@@ -422,7 +422,7 @@
         "k": "VITESSE",
         "t": "Charger vite",
         "d": "Un site lent fait fuir vos clients avant qu’ils lisent une ligne.",
-        "statL": "Chaque seconde d’attente fait partir des clients : on mesure, on allège, on livre rapide.",
+        "statL": "On mesure, on allège, on livre rapide.",
         "aside": "Kūro n’attend pas."
       },
       {
@@ -628,7 +628,7 @@
   },
   "founder": {
     "kicker": "/ 09 · LE STUDIO · UNE SEULE MAIN",
-    "title": "Assez petits pour s’en soucier. Assez seniors pour livrer.",
+    "title": "Assez petits pour s’en soucier. Assez rodés pour livrer.",
     "name": "Yasser Hamisse",
     "role": "FONDATEUR · CEO / DIRECTEUR CRÉATIF",
     "bio": "Développeur et designer. Code, image et systèmes, et un chat noir qui juge chaque commit.",
@@ -669,7 +669,7 @@
     "plateAlt": "Yasser en long manteau couleur os, un café à la main, et Kūro, le chat noir, assis à côté.",
     "make": {
       "title": "CE QUE JE FAIS",
-      "aside": "design meets code.",
+      "aside": "même main, deux métiers.",
       "design": "Le travail de design",
       "diary": "Le journal d’atelier",
       "items": [
@@ -680,7 +680,7 @@
         },
         {
           "role": "DÉVELOPPEUR",
-          "line": "Du web immersif, et les systèmes qui ronronnent dessous.",
+          "line": "Du web immersif, et les systèmes qui le portent.",
           "alt": "Yasser devant un portable plein de code."
         },
         {
@@ -744,7 +744,7 @@
   "doors": {
     "aria": "Trois chemins dans le studio",
     "kicker": "/ PAR OÙ ENTRER",
-    "premise": "Numidea est un atelier de nuit à Bordj Bou Arréridj où un bâtisseur et son chat noir construisent votre page d’accueil avant que vous ne payiez, et où chaque projet livré ouvre une porte vers un autre monde.",
+    "premise": "Atelier de nuit, Bordj Bou Arréridj. Un ingénieur, un chat noir, une règle : votre page d’accueil existe avant que vous ayez payé quoi que ce soit. Chaque projet livré ajoute une porte au monde. Personne n’a encore trouvé la dernière.",
     "a": {
       "k": "01 · LE JOUR",
       "t": "Je veux un site",
@@ -871,7 +871,7 @@
     }
   },
   "footer": {
-    "line": "Construit à Bordj Bou Arréridj, avec du café noir et du JavaScript.",
+    "line": "Construit à Bordj Bou Arréridj. Café noir, JavaScript.",
     "rights": "© 2026 NUMIDEA LABS",
     "site": "Accueil",
     "bible": "Bible · VOIDSPLUNKER.std",
@@ -893,7 +893,7 @@
   },
   "money": {
     "title": "Gagner sa vie de loin.",
-    "lead": "Se faire payer depuis l’étranger, fixer son tarif, comprendre la crypto : cinq leçons d’argent. Puis deux cours pour mieux acheter (la marque, le web3), un carnet de route pour travailler de partout, un maître-cours sur la gamification, et quatre services pour aller plus loin.",
+    "lead": "Se faire payer depuis l’étranger, fixer son tarif, comprendre la crypto : cinq leçons d’argent. Puis deux cours pour mieux acheter (la marque, le web3), un carnet de route pour travailler de partout, un maître-cours sur la gamification, quatre services.",
     "sceneAlt": "Yasser compte quelques pièces à son bureau de nuit pendant que la petite calculatrice imprime un reçu ; Kūro pose une patte sur une pièce",
     "svc": {
       "aria": "Les quatre services",
@@ -1197,7 +1197,7 @@
     "y": {
       "none": "Pas encore de souvenir ? Les atlas sont plus haut.",
       "some": "{n} souvenirs. Continue…",
-      "all": "Tous les souvenirs. Respect."
+      "all": "Tous les souvenirs. Bien joué."
     }
   },
   "jeu": {
@@ -1736,61 +1736,67 @@
     "name": "La dernière page",
     "tag": "9 images · 3 actes",
     "lead": "Neuf images, trois actes, pas un dialogue. Yasser, Kūro et une carte qui s’allume.",
-    "acts": [
-      {
-        "k": "ACTE I",
-        "t": "L’atelier, la nuit",
-        "m": "Calme, curiosité."
-      },
-      {
-        "k": "ACTE II",
-        "t": "La Casbah, à l’aube",
-        "m": "Mouvement, découverte."
-      },
-      {
-        "k": "ACTE III",
-        "t": "La voûte, le navire, le cockpit",
-        "m": "Tension, puis tendresse."
-      }
-    ],
     "p": [
       {
-        "c": "Tard dans la nuit. Il reste une page à finir.",
         "a": "L’atelier vu d’en haut, la nuit : Yasser de dos dessine sous la lampe, Kūro dort sur les cartons."
       },
       {
-        "c": "Le dernier trait : un escalier.",
         "a": "Une main termine à l’encre le croquis d’un escalier."
       },
       {
-        "c": "Kūro pousse une carte hors du carton.",
         "a": "Kūro, sur un carton, pousse de la patte une carte qui luit ; Yasser, flou, derrière."
       },
       {
-        "c": "Le chemin est déjà dans ses lunettes.",
         "a": "Très gros plan : dans les verres ronds de Yasser se reflètent l’escalier et un tracé en pointillé."
       },
       {
-        "c": "À l’aube, l’escalier du croquis existe.",
         "a": "La Casbah à l’aube, vue de très haut : Yasser, minuscule, la carte en main, et Kūro sur un large escalier ; la mer au fond."
       },
       {
-        "c": "En scooter. Kūro dans la sacoche, la carte qui brille à côté de lui.",
         "a": "Yasser file sur le scooter rouge dans une ruelle, manteau au vent ; Kūro dépasse de la sacoche."
       },
       {
-        "c": "Sous la ville : une voûte pleine de serveurs.",
         "a": "Une allée de serveurs sous des arcs en fer à cheval ; Yasser de dos, Kūro sur l’épaule, marche vers un écran allumé."
       },
       {
-        "c": "La voûte s’ouvre sur une mer de nuages. Le navire attendait.",
         "a": "À la proue d’un navire, Yasser lève la carte ; par l’arche de brique, une mer de nuages au couchant ; Kūro sur le bastingage."
       },
       {
-        "c": "Cap sur l’horizon. Kūro dort déjà.",
         "a": "Dans le cockpit, Yasser sourit aux commandes, Kūro endormi sur ses genoux ; un dessin du navire est épinglé au tableau de bord."
       }
-    ]
+    ],
+    "ui": {
+      "title": "La dernière page, une histoire en cases | Numidea Labs",
+      "desc": "Yasser, Kūro et une carte qui s’allume : une histoire muette en trois actes, à lire en défilant. Touchez la carte, la fin change."
+    },
+    "pg": {
+      "kicker": "Une histoire en cases · 3 actes",
+      "how": "Défilez. Une seule chose se touche dans cette histoire, et vous la reconnaîtrez.",
+      "back": "Retour au monde",
+      "a1": "L’atelier, deux heures du matin",
+      "a2": "La Casbah, à l’aube",
+      "a3": "Sous la ville",
+      "c1": "Deux heures du matin. Il reste une page.",
+      "c2a": "Sur les cartons, quelqu’un fait semblant de dormir.",
+      "c3": "Le dernier trait : un escalier qui ne mène encore nulle part.",
+      "touch": "Toucher la carte",
+      "c4lit": "Kūro ne dormait pas.",
+      "c5lit": "Le chemin est déjà dans ses lunettes.",
+      "c5off": "Dans ses verres, rien que la nuit. La carte attend toujours, plus haut.",
+      "up": "Remonter à la carte",
+      "later": "Quatre heures plus tard.",
+      "c6": "L’escalier du croquis existe.",
+      "c8": "Ici, personne ne descend sans carte.",
+      "c10": "Cap sur l’horizon. Kūro dort, pour de vrai cette fois.",
+      "c11": "La page est finie.",
+      "endLit": "Vous avez allumé la carte. Si vous revoyez cette lampe ailleurs sur le site, regardez de plus près.",
+      "endOff": "La carte est restée éteinte. Remontez la toucher : la suite ne se montre qu’à ceux qui l’allument.",
+      "again": "Relire depuis le début",
+      "i2": "Gros plan : sur les cartons, Kūro roulé en boule, et posée à côté de lui, une carte.",
+      "i11": "Gros plan sur le tableau de bord : la carte, et épinglé dessous, le dessin fini.",
+      "teaser": "Lire l’histoire",
+      "teaserLead": "Une histoire muette en trois actes, case par case. Une seule chose s’y touche."
+    }
   },
   "fiche": {
     "act": {

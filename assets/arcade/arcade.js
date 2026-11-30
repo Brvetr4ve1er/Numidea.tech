@@ -381,21 +381,27 @@
       door(rk, 'deploy');
     }
     /* the dock: a laser pen beside Kūro (not on the price list or the counter: no game where a client is deciding) */
+    /* it goes in with the dock itself (cast.js says numidea:cast-ready once its stage is built), or at once if the dock
+       is already there: a pen polled in every 500ms could land after the page had settled, a DOM write the reduced-motion
+       watch counts (keys.mjs « hub/ en 390 rm », 2026-11-30) */
     if (!/^\/(tarifs|comptoir)\//.test(PATH)) {
-      var tries = 0, iv = setInterval(function () {
-        var st = d.querySelector('.cast-dock .cast-stage');
-        if (st || ++tries > 40) clearInterval(iv);
-        if (!st || st.querySelector('.arc-door--laser')) return;
-        var lp = mk('button', 'arc-door arc-door--laser', st); lp.type = 'button';
-        mk('i', 'arc-pen', lp).setAttribute('aria-hidden', 'true');
-        lp.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); laser(lp); });
-        lp.setAttribute('aria-label', pick(GAMES.laser.title)); lp.setAttribute('title', pick(GAMES.laser.title));
-        if (!rec('laser').seen) lp.classList.add('is-new');
-      }, 500);
+      pen();
+      if (!arm.pen) { arm.pen = 1; d.addEventListener('numidea:cast-ready', pen); }
     }
     /* the Librairie's passport: the arcade room, once a first game has been found */
     var pass = d.getElementById('passeport');
     if (pass && !pass.__arc && Object.keys(S.g).some(function (k) { return GAMES[k] && S.g[k].seen; })) { pass.__arc = 1; room(pass); }
+  }
+
+  function pen() {
+    var st = d.querySelector('.cast-dock .cast-stage');
+    if (!st || st.querySelector('.arc-door--laser')) return;
+    var lp = d.createElement('button'); lp.type = 'button'; lp.className = 'arc-door arc-door--laser';
+    mk('i', 'arc-pen', lp).setAttribute('aria-hidden', 'true');
+    lp.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); laser(lp); });
+    lp.setAttribute('aria-label', pick(GAMES.laser.title)); lp.setAttribute('title', pick(GAMES.laser.title));
+    if (!rec('laser').seen) lp.classList.add('is-new');
+    st.appendChild(lp);   /* built whole, then put in: one write */
   }
 
   /* the laser is a toy over the whole page, not a card: it opens straight away (laser.js), the card shows at its end */
@@ -424,7 +430,10 @@
   }
 
   W.NumideaArcade = { def: function (id, g) { if (GAMES[id]) GAMES[id].def = g; }, url: function (n) { return BASE + n + Q; }, open: open, close: close, audio: audio, rec: rec, arm: arm };
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', arm); else arm();
+  /* the doors go in only once arcade.css has arrived: before it, a door is an unstyled button in the flow and
+     pushes the picture down (the 404 read a 0.12 layout shift, 2026-11-30); if the sheet fails, no doors */
+  function start() { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', arm); else arm(); }
+  css.addEventListener('load', start, { once: true });
   /* the 404 draws its picture after DOMContentLoaded, the Studio's cards are static: one more look once the page has settled */
   W.addEventListener('load', arm);
 })();

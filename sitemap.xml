@@ -64,6 +64,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/fabrique.html"/>
   </url>
   <url>
+    <loc>https://www.numedialab.dev/en/hub/histoire.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/histoire.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/histoire.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/histoire.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/histoire.html"/>
+  </url>
+  <url>
     <loc>https://www.numedialab.dev/en/hub/lanterne/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/"/>
@@ -167,6 +174,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/fabrique.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/fabrique.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/fabrique.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/histoire.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/histoire.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/histoire.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/histoire.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/histoire.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/ar/hub/lanterne/</loc>
@@ -356,6 +370,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/fabrique.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/fabrique.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/fabrique.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/hub/histoire.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/histoire.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/histoire.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/histoire.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/histoire.html"/>
   </url>
   <url><loc>https://www.numedialab.dev/hub/bible/</loc></url>
   <url><loc>https://www.numedialab.dev/hub/brand/almaflow/</loc></url>

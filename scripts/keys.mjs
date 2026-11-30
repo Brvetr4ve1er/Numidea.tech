@@ -189,6 +189,7 @@ const SPEC = {
   ...Object.fromEntries(LANTERNE_PAGES.map((p) => [p, { langs: ['fr', 'en', 'ar'], base: 'fr', tests: ['hits'] }])),
   'hub/monde.html': { langs: ['fr', 'en', 'ar'], base: 'fr', tests: ['hits'] },
   'hub/fabrique.html': { langs: ['fr', 'en', 'ar'], base: 'fr', tests: ['hits'] },
+  'hub/histoire.html': { langs: ['fr', 'en', 'ar'], base: 'fr', tests: ['hits'] },
   'hub/bible/index.html': { langs: ['en'], tests: ['rig', 'hits'], only: "English only (the character bible, a project of the studio)" },
   'hub/brand/almaflow/index.html': { langs: ['fr'], tests: [], only: 'French only (a client brand book, a plate set of the Studio)' },
   'hub/brand/alliance/index.html': { langs: ['fr'], tests: [], only: 'French only (a client brand book, a plate set of the Studio)' },

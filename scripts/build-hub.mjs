@@ -277,7 +277,7 @@ const FONT_FILES = [
   ['hub/fonts/lazy-console.css', FONT_HEAD('the screen face of the price console') + '@font-face { font-family: "VT323"; font-style: normal; font-weight: 400; font-display: swap;\n  src: url("../../workspacehq/fonts/VT323.woff2") format("woff2"); }\n'],
 ];
 
-const GENERATED = new Set([...FONT_FILES.map(([f]) => f.replace(/^hub\//, '')), 'manuel.html', 'monde.html', 'fabrique.html']);
+const GENERATED = new Set([...FONT_FILES.map(([f]) => f.replace(/^hub\//, '')), 'manuel.html', 'monde.html', 'fabrique.html', 'histoire.html']);
 
 /* ---------------- the page ---------------- */
 /* the client courses (manual, 2026-11-19): the templates and lines hub/app.js 13b writes itself (a row's verdict, a
@@ -339,6 +339,9 @@ let monde = headFor('monde.html', 'world.ui', 'Le monde') + readFileSync(join(SR
    "Outside the Artboard" as four scenes (what you get, at the published price), then the application's six lessons and
    the web3 engineering track's six, published as education (OWNER-ANSWERS.md, 2026-11-18). */
 let fab = headFor('fabrique.html', 'fab.ui', 'La fabrique') + readFileSync(join(SRC, 'fabrique.html'), 'utf8');
+/* La dernière page (hub/histoire.html, 2026-11-30): the owner's nine-picture story read as a webtoon, out of the world's
+   dossier 09 (which keeps a cover that leads here). The same head again, plus its own sheet, and hub/src/histoire.html. */
+let story = headFor('histoire.html', 'story.ui', 'La dernière page').replace('</head>', '<link rel="stylesheet" href="css/histoire.css?v={{stamp}}">\n</head>') + readFileSync(join(SRC, 'histoire.html'), 'utf8');
 /* Markup in a dictionary value is allowed only where the page applies it as
    markup (data-i18n-html). The home's Arabic wraps Latin names in <bdi>; a
    text key gets the same isolation as Unicode (FSI ... PDI), so no tag is ever
@@ -346,7 +349,7 @@ let fab = headFor('fabrique.html', 'fab.ui', 'La fabrique') + readFileSync(join(
 const LANT = lanterne({ HUB, SRC, DICT, LANGS, fail, notes, esc, pageSrc, headEnd, swap, RADIO, RUNTIME_OLD, RUNTIME });
 if (LANT) { manual = LANT.out.find((o) => o.name === 'manuel.html').html; for (const g of LANT.generated) GENERATED.add(g); }
 const LPAGES = LANT ? LANT.out.filter((o) => o.page) : [];
-const htmlKeys = new Set([...(html + manual + monde + fab + LPAGES.map((o) => o.html).join('')).matchAll(/\sdata-i18n-html="([^"]+)"/g)].map((m) => m[1]));
+const htmlKeys = new Set([...(html + manual + monde + fab + story + LPAGES.map((o) => o.html).join('')).matchAll(/\sdata-i18n-html="([^"]+)"/g)].map((m) => m[1]));
 for (const l of LANGS)
   for (const [k, v] of Object.entries(DICT[l])) {
     if (htmlKeys.has(k) || !v.includes('<')) continue;
@@ -440,11 +443,12 @@ function fill(html, name, lang = 'fr') {
 /* one page per language (2026-11-28): the Studio, the world, la fabrique and every page of the Librairie are written again
    under en/ and ar/ (en/hub/, ar/hub/lanterne/…) with the text baked in that language, so a search engine or an answer
    engine that runs no script reads each language at its own address. The templates are kept before the French fill. */
-const PRE = [['hub/index.html', 'page.html', html], ['hub/monde.html', 'monde.html', monde], ['hub/fabrique.html', 'fabrique.html', fab], ...LPAGES.map((o) => [o.file, o.name, o.html])];
+const PRE = [['hub/index.html', 'page.html', html], ['hub/monde.html', 'monde.html', monde], ['hub/fabrique.html', 'fabrique.html', fab], ['hub/histoire.html', 'histoire.html', story], ...LPAGES.map((o) => [o.file, o.name, o.html])];
 html = fill(html, 'page.html');
 manual = fill(manual, 'manuel.html');
 monde = fill(monde, 'monde.html');
 fab = fill(fab, 'fabrique.html');
+story = fill(story, 'histoire.html');
 for (const o of LPAGES) o.html = fill(o.html, o.name);
 const L10N = ['en', 'ar'];
 const LOCALIZED = new Set(['index.html', 'tarifs/index.html', ...PRE.map(([f]) => f)]);   // the pages that exist in the three languages
@@ -599,6 +603,7 @@ html = rules(html);
 manual = rules(manual);
 monde = rules(monde);
 fab = rules(fab);
+story = rules(story);
 for (const o of LPAGES) o.html = rules(o.html, join(HUB, 'lanterne'));
 // the stylesheets' own pictures count as referenced
 for (const css of ['style.css', ...(existsSync(join(HUB, 'css')) ? readdirSync(join(HUB, 'css')) : []).filter((f) => f.endsWith('.css')).map((f) => `css/${f}`)]) {
@@ -634,6 +639,7 @@ const page = withCsp(withGtag(tidy(html)), cspKind('hub/index.html'));
 const manualPage = withCsp(withGtag(tidy(manual)), cspKind('hub/manuel.html'));
 const mondePage = withCsp(withGtag(tidy(monde)), cspKind('hub/monde.html'));
 const fabPage = withCsp(withGtag(tidy(fab)), cspKind('hub/fabrique.html'));
+const storyPage = withCsp(withGtag(tidy(story)), cspKind('hub/histoire.html'));
 const lantPages = LPAGES.map((o) => [o.file, withCsp(withGtag(tidy(o.html)), cspKind(o.file))]);
 const l10nPages = LPRE.map(([f, h]) => [f, withCsp(withGtag(tidy(h)), cspKind(f))]);
 /* each page of the Librairie gets its own English and Arabic dictionary (hub/lanterne/i18n/<page>.<lang>.js): the keys its
@@ -672,7 +678,7 @@ for (const n of notes) console.log(`  · ${n}`);
 // its own dictionaries), stay out of the Studio's: hub/i18n.js keeps all of them for the gates)
 const STUDIO_OUT = /^(lant\.(?!ui\.game\.(r\.\d+|badge)$)|web3c\.(mods|x|chap|carnet)\.)/;   // the rank's name and badge stay: hub/app.js shows the game's rank on the Studio pages (2026-11-27)
 const perLang = LANGS.map((l) => [`hub/i18n.${l}.js`, `/* GENERATED by scripts/build-hub.mjs: the Studio's ${l} dictionary alone (hub/i18n.js holds the three). */\nwindow.HUB_I18N = window.HUB_I18N || {};\nwindow.HUB_I18N.${l} = ${JSON.stringify(sorted(Object.fromEntries(Object.entries(DICT[l]).filter(([k]) => !STUDIO_OUT.test(k)))))};\n`]);
-const OUT = [['hub/index.html', page], ['hub/manuel.html', manualPage], ['hub/monde.html', mondePage], ['hub/fabrique.html', fabPage], ['hub/i18n.js', i18n], ...perLang, ...FONT_FILES, ...lantPages, ...lantDicts, ...l10nPages, ...(LANT ? LANT.files : [])];
+const OUT = [['hub/index.html', page], ['hub/manuel.html', manualPage], ['hub/monde.html', mondePage], ['hub/fabrique.html', fabPage], ['hub/histoire.html', storyPage], ['hub/i18n.js', i18n], ...perLang, ...FONT_FILES, ...lantPages, ...lantDicts, ...l10nPages, ...(LANT ? LANT.files : [])];
 if (process.argv.includes('--check')) {
   const stale = OUT.filter(([f, s]) => !existsSync(join(ROOT, f)) || readFileSync(join(ROOT, f), 'utf8') !== s).map(([f]) => f);
   console.log(stale.length ? `✗ ${stale.join(', ')} differ from hub/src (run: node scripts/build-hub.mjs)` : `✓ hub/index.html, hub/manuel.html (the stub), hub/monde.html, hub/fabrique.html, the Librairie (${lantPages.length} pages and their dictionaries), their ${l10nPages.length} English and Arabic pages and hub/i18n.js match hub/src`);

@@ -140,10 +140,10 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="../../assets/fonts.css?v=202611301129">
-<link rel="stylesheet" href="../../assets/themes.css?v=202611301129">
-<link rel="stylesheet" href="../../assets/styles.css?v=202611301129">
-<link rel="stylesheet" href="../../tarifs/style.css?v=202611301129">
+<link rel="stylesheet" href="../../assets/fonts.css?v=202611301529">
+<link rel="stylesheet" href="../../assets/themes.css?v=202611301529">
+<link rel="stylesheet" href="../../assets/styles.css?v=202611301529">
+<link rel="stylesheet" href="../../tarifs/style.css?v=202611301529">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -184,12 +184,15 @@
       <!-- the command bar: five doors, named as the home menu names them
            (menu.*.label in every language), so a section has one name
            everywhere. Slanted slabs from the menu card, 16px words, 44px tall. -->
+      <!-- the doors' pictures (2026-11-30, navbar round two): one drawn set, 24-grid, stroke 2 in the
+           slab's ink, used by the bar, the Menu and the phone tabs (<use href="#di-…">) -->
+      <svg class="di-sprite" aria-hidden="true" focusable="false"><symbol id="di-work" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01"/></symbol><symbol id="di-price" viewBox="0 0 24 24"><path d="M3.5 12.5 12 4h7.5v7.5L11 20Z"/><circle cx="15.5" cy="8" r="1.4"/></symbol><symbol id="di-lamp" viewBox="0 0 24 24"><path d="M9.5 2.5h5M12 2.5V5M7.5 5h9l-1.2 13H8.7Z"/><path d="M12 9.5c1.3 1.2 1.3 2.8 0 4-1.3-1.2-1.3-2.8 0-4Z"/><path d="M8 21h8"/></symbol><symbol id="di-pen" viewBox="0 0 24 24"><path d="M15 4.5 19.5 9 9 19.5H4.5V15Z"/><path d="m12.5 7 4.5 4.5"/></symbol><symbol id="di-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1.3 5.7-1 8 1 2.3-2 5-2.3 8-1v13c-3-1.3-5.7-1-8 1-2.3-2-5-2.3-8-1Z"/><path d="M12 6.5v13"/></symbol><symbol id="di-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4Z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></symbol></svg>
       <nav class="nav-links cmd-bar" aria-label="Main navigation" data-i18n-aria="ui.navPrimary">
-        <a class="cmd-slab" href="../#work" data-i18n="menu.travaux.label">Work</a>
-        <a class="cmd-slab" href="../tarifs/" data-i18n="nav.pricing" aria-current="page">Pricing</a>
-        <a class="cmd-slab" href="../hub/lanterne/" data-i18n="menu.lanterne.label">The Lantern</a>
-        <a class="cmd-slab" href="../hub/" data-i18n="menu.atelier.label">Workshop</a>
-        <a class="cmd-slab" href="../#contact" data-i18n="nav.contact">Contact</a>
+        <a class="cmd-slab" href="../#work"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">Work</span></a>
+        <a class="cmd-slab" href="../tarifs/" data-tab="pricing" aria-current="page"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="nav.pricing">Pricing</span></a>
+        <a class="cmd-slab" href="../hub/lanterne/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="menu.lanterne.label">The Lantern</span></a>
+        <a class="cmd-slab" href="../hub/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="menu.atelier.label">Workshop</span></a>
+        <a class="cmd-slab" href="../#contact"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="nav.contact">Contact</span></a>
       </nav>
       <div class="nav-right">
         <div class="theme-switch js-only">
@@ -728,12 +731,12 @@
 
 <!-- phones: the two ways to start, kept in reach past the first screen (the
      home page's bar; both lead to the home page's #contact and WhatsApp) -->
-<nav class="m-contact" aria-label="Quick contact" data-i18n-aria="mbar.aria">
-  <a class="btn btn-primary m-main" href="../#contact" data-apercu data-i18n="mbar.cta">Free Preview</a>
-  <a class="btn wa-link btn-teal" href="https://wa.me/213672412578?text=Hello%20Numidea%20Labs%20%E2%80%94%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">
-    <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
-    <span data-i18n="footer.wa">WhatsApp</span>
-  </a>
+<nav class="m-contact m-tabs" aria-label="Quick access" data-i18n-aria="tab.aria">
+  <a class="m-tab" href="../#work"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">Work</span></a>
+  <a class="m-tab" href="../tarifs/" data-tab="pricing" aria-current="page"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="nav.pricing">Pricing</span></a>
+  <a class="m-tab" href="../hub/lanterne/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="tab.lanterne">Lantern</span></a>
+  <a class="m-tab" href="../hub/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="tab.atelier">Workshop</span></a>
+  <a class="m-tab m-tab--go" href="../#contact"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="nav.contact">Contact</span></a>
   <!-- while the estimator is on screen the bar carries its figure and its one
        action (app.js fills .m-price from #est-range and sends the button to
        #est-cta): the estimate is in view whichever option the thumb is on,
@@ -744,8 +747,8 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="../../assets/i18n/en.js?v=202611301129" defer></script>
-<script src="../../assets/app.js?v=202611301129" defer></script>
-<script src="../../assets/carry.js?v=202611301129" defer></script>
+<script src="../../assets/i18n/en.js?v=202611301529" defer></script>
+<script src="../../assets/app.js?v=202611301529" defer></script>
+<script src="../../assets/carry.js?v=202611301529" defer></script>
 </body>
 </html>
