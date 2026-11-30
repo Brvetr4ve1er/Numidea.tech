@@ -190,3 +190,15 @@
   var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(go, { timeout: 4000 }); };
   if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
 })();
+
+/* The home's dawn studio (assets/dawn/dawn.js, 2026-11-30): only on a page that has the stage (.dawn), fetched once
+   the page has loaded so the scene never competes with the first paint; until it runs, the stage shows its poster. */
+(function () {
+  var me = document.currentScript;
+  if (!me || !me.src || !document.querySelector || window.__numideaDawn) return;
+  var go = function () {
+    if (!document.querySelector('.dawn')) return;
+    var s = document.createElement('script'); s.src = me.src.replace(/carry\.js(\?|$)/, 'dawn/dawn.js$1'); s.async = true; document.head.appendChild(s);
+  };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();

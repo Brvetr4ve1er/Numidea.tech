@@ -457,6 +457,7 @@
      more. (menu.css came again after it until 2026-11-28, when the menu
      moved to the Studio.) -->
 <link rel="stylesheet" href="../assets/styles.css?v=202611301129">
+<link rel="stylesheet" href="../assets/dawn/dawn.css?v=202611301129">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -471,7 +472,7 @@
        classes stay the offer's (.offer, .offer-h, .offer-body, .offer-cta,
        .offer-terms): scripts/design-check.mjs, build-tarifs.mjs and
        build-lang.mjs read them. -->
-  <section class="offer hero-pro" aria-labelledby="offer-h">
+  <section class="offer hero-pro has-dawn" aria-labelledby="offer-h">
     <h1 class="offer-h" id="offer-h"><span class="kicker" data-i18n="offer.kicker">Website design · Bordj Bou Arréridj, Algeria</span><span data-i18n="offer.title">See your homepage <em>before you pay.</em></span></h1>
     <div class="offer-body">
       <p class="offer-lede" data-i18n="offer.lede">Before you pay anything, we build your new site’s homepage with your own content in 5 working days.<span class="offer-who"> Yasser Hamisse, founder, designs, codes and delivers it himself.</span></p>
@@ -493,14 +494,12 @@
       <p class="offer-terms" data-i18n="offer.terms">Free Preview · registered businesses only · at most 4 a month</p>
       <p class="proof-line hp-proof" data-i18n="proof.line"><span class="pc">4 sites delivered</span> · <span class="pc">reply the next working day</span> · <span class="pc nb">FR · EN · AR</span></p>
     </div>
-    <!-- one delivered client site, as it is online (the same capture the
-         price guide and the case sheet use); its sheet is one link away -->
-    <figure class="hp-shot">
-      <div class="hp-frame" data-host="bordjsteelb2b.netlify.app">
-        <img src="../assets/previews/bordjsteel.webp" srcset="../assets/previews/bordjsteel-720.webp 720w, ../assets/previews/bordjsteel.webp 1280w" sizes="(min-width:1440px) 620px, (min-width:960px) 42vw, 92vw" alt="Screenshot of the Bordj Steel website" data-i18n-alt="proj4.alt" width="1280" height="800" decoding="async">
-      </div>
-      <figcaption class="hp-cap"><b>Bordj Steel</b> · <span data-i18n="offer.shot.cap">industry, B2B site delivered and online</span> <a href="../scene/?lang=en#bordjsteel" data-i18n="offer.shot.link">See the project <span aria-hidden="true">→</span></a></figcaption>
-    </figure>
+    <!-- the dawn studio (assets/dawn/dawn.js): one Canvas 2D scene in a comic-panel frame. The poster is what shows
+         before the script, without it, or if the scene fails; the offer and both contact buttons above never depend on it.
+         Bordj Steel, the case this slot showed until 2026-11-30, leads the work section just below. -->
+    <div class="dawn">
+      <img class="dawn__poster" src="../assets/dawn/poster-720.webp" srcset="../assets/dawn/poster-720.webp 720w, ../assets/dawn/poster-1200.webp 1200w" sizes="(min-width:960px) 46vw, 92vw" alt="Yasser’s studio before dawn: a desk lamp lights an unfinished drawing, Kūro the black cat sits beside a half-open drawer." data-i18n-alt="dawn.alt" width="1200" height="1000" decoding="async" fetchpriority="low">
+    </div>
   </section>
 
 
