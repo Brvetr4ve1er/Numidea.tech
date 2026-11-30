@@ -41,7 +41,7 @@
     "sub": "Sites, applications, automatisations et identités, conçus et codés par les mêmes mains. L’Aperçu : votre page d’accueil, avant de payer.",
     "cta1": "Demander mon Aperçu gratuit",
     "cta2": "Estimer mon projet",
-    "aside": "yeux fatigués. grandes idées.",
+    "aside": "nuit courte. travail net.",
     "mood": "/ HUMEUR DU JOUR",
     "live": "● EN DIRECT",
     "still": "● AU REPOS",
@@ -119,7 +119,7 @@
       "talk": "IL TE PARLE",
       "drowsy": "IL DÉCROCHE",
       "yawn": "BÂILLEMENT",
-      "laugh": "MDR",
+      "laugh": "IL RIT",
       "glasses": "OK, REGARDE"
     },
     "bag": "Il ne sort plus de cette sacoche. Merci pour l’autre soir."
@@ -140,14 +140,14 @@
     "oursL": "NUMIDEA",
     "ours": [
       "Vous",
-      "Le builder"
+      "Le bâtisseur"
     ],
     "oursR": "DÉLAI : QUELQUES SEMAINES · RÉPONSE LE JOUR OUVRÉ SUIVANT",
     "aside": "Kūro a coupé les câbles.",
     "kuro": "Kūro, sceptique",
     "close": {
       "a": "Pas d’intermédiaires.",
-      "b": "Juste le builder."
+      "b": "Juste le bâtisseur."
     }
   },
   "services": {
@@ -161,12 +161,12 @@
         "name": "Sites & applications",
         "line": "Sites vitrines, e-commerce et applications web sur mesure, du front-end au cloud. Écrits à la main, ligne après ligne. Ce qui est lent ne sort pas de l’atelier.",
         "gets": [
-          "Design sur mesure, jamais de template",
+          "Design sur mesure, jamais de modèle tout fait",
           "Rapide, trilingue, arabe en RTL natif",
           "Code et accès qui vous appartiennent"
         ],
         "weeks": "2–16 SEMAINES",
-        "aside": "ça charge vite. promis.",
+        "aside": "ça charge vite.",
         "alt": "Yasser à son bureau, dans un loft baigné de lumière, Kūro au fond"
       },
       {
@@ -232,7 +232,7 @@
     ],
     "terms": "@home:prev.terms",
     "seal": "GRATUIT",
-    "aside": "zéro risque. zéro blabla.",
+    "aside": "zéro risque. zéro détour.",
     "cta": "Demander mon Aperçu gratuit",
     "alt": "Yasser construit une maquette avant tout paiement, Kūro à côté"
   },
@@ -262,7 +262,7 @@
       {
         "t": "Lancer",
         "d": "Mise en ligne, tests de vitesse, et tous les accès remis à votre nom. Les clés changent de main.",
-        "m": "c’est en ligne !",
+        "m": "en ligne.",
         "alt": "Yasser à son bureau dans une pièce lumineuse, Kūro au fond"
       },
       {
@@ -361,7 +361,7 @@
       "total": "@home:price.lnTotal",
       "kit": "@home:price.lnKit",
       "call": "Appel 1:1, 60 min",
-      "mid": "Prix ferme entre {r} : un appel de coaching offert, paiement possible en trois fois (40 / 30 / 30)."
+      "mid": "Prix ferme entre {r} : un appel d’accompagnement offert, paiement possible en trois fois (40 / 30 / 30)."
     },
     "pad": {
       "up": "Type de projet précédent",
@@ -422,7 +422,7 @@
         "k": "VITESSE",
         "t": "Charger vite",
         "d": "Un site lent fait fuir vos clients avant qu’ils lisent une ligne.",
-        "statL": "Chaque seconde d’attente fait partir des clients : on mesure, on allège, on livre rapide.",
+        "statL": "On mesure, on allège, on livre rapide.",
         "aside": "Kūro n’attend pas."
       },
       {
@@ -628,7 +628,7 @@
   },
   "founder": {
     "kicker": "/ 09 · LE STUDIO · UNE SEULE MAIN",
-    "title": "Assez petits pour s’en soucier. Assez seniors pour livrer.",
+    "title": "Assez petits pour s’en soucier. Assez rodés pour livrer.",
     "name": "Yasser Hamisse",
     "role": "FONDATEUR · CEO / DIRECTEUR CRÉATIF",
     "bio": "Développeur et designer. Code, image et systèmes, et un chat noir qui juge chaque commit.",
@@ -669,7 +669,7 @@
     "plateAlt": "Yasser en long manteau couleur os, un café à la main, et Kūro, le chat noir, assis à côté.",
     "make": {
       "title": "CE QUE JE FAIS",
-      "aside": "design meets code.",
+      "aside": "même main, deux métiers.",
       "design": "Le travail de design",
       "diary": "Le journal d’atelier",
       "items": [
@@ -680,7 +680,7 @@
         },
         {
           "role": "DÉVELOPPEUR",
-          "line": "Du web immersif, et les systèmes qui ronronnent dessous.",
+          "line": "Du web immersif, et les systèmes qui le portent.",
           "alt": "Yasser devant un portable plein de code."
         },
         {
@@ -744,7 +744,7 @@
   "doors": {
     "aria": "Trois chemins dans le studio",
     "kicker": "/ PAR OÙ ENTRER",
-    "premise": "Numidea est un atelier de nuit à Bordj Bou Arréridj où un bâtisseur et son chat noir construisent votre page d’accueil avant que vous ne payiez, et où chaque projet livré ouvre une porte vers un autre monde.",
+    "premise": "Atelier de nuit, Bordj Bou Arréridj. Un ingénieur, un chat noir, une règle : votre page d’accueil existe avant que vous ayez payé quoi que ce soit. Chaque projet livré ajoute une porte au monde. Personne n’a encore trouvé la dernière.",
     "a": {
       "k": "01 · LE JOUR",
       "t": "Je veux un site",
@@ -871,7 +871,7 @@
     }
   },
   "footer": {
-    "line": "Construit à Bordj Bou Arréridj, avec du café noir et du JavaScript.",
+    "line": "Construit à Bordj Bou Arréridj. Café noir, JavaScript.",
     "rights": "© 2026 NUMIDEA LABS",
     "site": "Accueil",
     "bible": "Bible · VOIDSPLUNKER.std",
@@ -893,7 +893,7 @@
   },
   "money": {
     "title": "Gagner sa vie de loin.",
-    "lead": "Se faire payer depuis l’étranger, fixer son tarif, comprendre la crypto : cinq leçons d’argent. Puis deux cours pour mieux acheter (la marque, le web3), un carnet de route pour travailler de partout, un maître-cours sur la gamification, et quatre services pour aller plus loin.",
+    "lead": "Se faire payer depuis l’étranger, fixer son tarif, comprendre la crypto : cinq leçons d’argent. Puis deux cours pour mieux acheter (la marque, le web3), un carnet de route pour travailler de partout, un maître-cours sur la gamification, quatre services.",
     "sceneAlt": "Yasser compte quelques pièces à son bureau de nuit pendant que la petite calculatrice imprime un reçu ; Kūro pose une patte sur une pièce",
     "svc": {
       "aria": "Les quatre services",
@@ -1197,7 +1197,7 @@
     "y": {
       "none": "Pas encore de souvenir ? Les atlas sont plus haut.",
       "some": "{n} souvenirs. Continue…",
-      "all": "Tous les souvenirs. Respect."
+      "all": "Tous les souvenirs. Bien joué."
     }
   },
   "jeu": {
