@@ -744,7 +744,7 @@
   "doors": {
     "aria": "Trois chemins dans le studio",
     "kicker": "/ PAR OÙ ENTRER",
-    "premise": "Numidea est un atelier de nuit à Bordj Bou Arréridj où un bâtisseur et son chat noir construisent votre page d’accueil avant que vous ne payiez, et où chaque projet livré ouvre une porte vers un autre monde.",
+    "premise": "Atelier de nuit, Bordj Bou Arréridj. Un ingénieur, un chat noir, une règle : votre page d’accueil existe avant que vous ayez payé quoi que ce soit. Chaque projet livré ajoute une porte au monde. Personne n’a encore trouvé la dernière.",
     "a": {
       "k": "01 · LE JOUR",
       "t": "Je veux un site",

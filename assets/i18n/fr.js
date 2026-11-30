@@ -255,7 +255,7 @@ var I18N = {
   /* the night band (index.html #atelier) and the founder's drawn portrait; premise approved 2026-11-15 */
   'atelier.kicker': 'Bordj Bou Arréridj\u00a0· 36°04′N 4°46′E',
   'atelier.title': 'L’atelier de nuit.',
-  'atelier.line': 'Numidea est un atelier de nuit à Bordj Bou Arréridj où un bâtisseur et son chat noir construisent votre page d’accueil avant que vous ne payiez, et où chaque projet livré ouvre une porte vers un autre monde.',
+  'atelier.line': 'Atelier de nuit, Bordj Bou Arréridj. Un ingénieur, un chat noir, une règle : votre page d’accueil existe avant que vous ayez payé quoi que ce soit. Chaque projet livré ajoute une porte au monde. Personne n’a encore trouvé la dernière.',
   'atelier.cta': 'Entrer dans l’atelier <span aria-hidden="true">→</span>',
   'atelier.alt': 'Yasser, à sa table d’atelier la nuit, tient une planche dessinée ; Kūro, le chat noir, est assis sur un plan à côté de lui, près d’un gobelet de café.',
   'founder.sceneAlt': 'Yasser à la fenêtre de l’atelier, la nuit, un café à la main ; Kūro sur le rebord.',
