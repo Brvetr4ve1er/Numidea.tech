@@ -360,3 +360,8 @@ font-family:var(--font-body);font-weight:700;cursor:pointer}
 .menu-toggle{display:grid;place-items:center}
 @media (min-width:600px) and (max-width:959px){.menu-toggle{width:44px;padding-inline:0}.menu-toggle .menu-word{display:none}}
 @media (min-width:960px){.nav-right .theme-switch{display:none}}
+.di-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.di{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cmd-bar .cmd-slab .di{display:none}
+@media (min-width:1500px){.cmd-bar .cmd-slab{gap:var(--s-2)}.cmd-bar .cmd-slab .di{display:block}}
+.mobile-menu nav a.menu-door{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s-3);align-content:center}

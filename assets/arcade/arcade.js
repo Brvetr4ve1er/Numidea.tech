@@ -365,7 +365,10 @@
   }
 
   W.NumideaArcade = { def: function (id, g) { if (GAMES[id]) GAMES[id].def = g; }, url: function (n) { return BASE + n + Q; }, open: open, close: close, audio: audio, rec: rec, arm: arm };
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', arm); else arm();
+  /* the doors go in only once arcade.css has arrived: before it, a door is an unstyled button in the flow and
+     pushes the picture down (the 404 read a 0.12 layout shift, 2026-11-30); if the sheet fails, no doors */
+  function start() { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', arm); else arm(); }
+  css.addEventListener('load', start, { once: true });
   /* the 404 draws its picture after DOMContentLoaded, the Studio's cards are static: one more look once the page has settled */
   W.addEventListener('load', arm);
 })();

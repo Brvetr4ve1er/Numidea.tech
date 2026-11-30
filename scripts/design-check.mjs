@@ -383,7 +383,8 @@ for (const [sheet, ceil] of Object.entries(SCALE_CEIL)) {
 const SYS_WIDTHS = new Set([360, 420, 600, 720, 960, 1100, 359, 419, 599, 719, 959, 1099]);
 const sysWidth = (w) => SYS_WIDTHS.has(w) || (Math.abs((w % 1) - 0.98) < 1e-6 && SYS_WIDTHS.has(Math.floor(w)));
 const SYS_CEIL = {   // [hex, breakpoints], measured 2026-11-28; 2026-11-30: breakpoints re-measured once the gate read x.98 as its width, skipped heights and took 420, and the Studio's phone tweaks snapped (93 -> 7) when the tokens landed; 2026-11-29: the Studio sheet's colours all moved onto the palette (0), mask and print hex stopped counting, and the rest re-measured on the merged trunk (the Lanterne gained one in the trunk's own work); 2026-11-29 (PR #59 merged on #60): Le comptoir 2 -> 3, the WhatsApp seal's brand green #25D366 (no palette token; its three #fff now --nl-white)
-  'hub/style.css': [0, 7], 'assets/styles.css': [3, 13], 'comptoir/comptoir.css': [3, 0],
+  'hub/style.css': [0, 7], 'assets/styles.css': [3, 15],   /* 13 -> 15 (2026-11-30): navbar round two's min-width:1500 (the bar's slab pictures) and max-width:374 (phone tab labels); the system has no wide tier yet, an open choice for the owner */
+  'comptoir/comptoir.css': [3, 0],
   'assets/menu/menu.css': [2, 0], 'hub/css/lanterne.css': [45, 2], 'hub/css/carte.css': [6, 4], 'hub/css/episode.css': [12, 0],
 };
 for (const [sheet, [hexCeil, bpCeil]] of Object.entries(SYS_CEIL)) {
@@ -583,7 +584,7 @@ console.log('offer: the h1 and its two buttons inside the screen, fr/en/ar at 32
    to 1250 on an iPad in landscape; the hero and the plate left the home); (b) the home's height, fr, fonts loaded, held at what was
    measured plus 5%: phone 390 and tablet 768 (a ceiling to lower, never to raise); (c) no sideways scroll at
    the tablet widths; (d) the fixed + sticky chrome at most 25% of a 390x664 phone with the estimator open */
-const HOME_H = { 390: 14146, 768: 11682 };   // 2026-11-29: + the Tr4velerz shop window under the portals (owner pick, store survey round 2; stacked on phones like the gates): measured 14,106 and 11,642, + 40px. Before: 13,600 / 11,290
+const HOME_H = { 390: 14146, 768: 11689 };   // 2026-11-30: 768 + 7px, the rewritten premise copy (owner's voice) and navbar round two; 2026-11-29: + the Tr4velerz shop window under the portals (owner pick, store survey round 2; stacked on phones like the gates): measured 14,106 and 11,642, + 40px. Before: 13,600 / 11,290
 // (was:) 2026-11-29: measured 13,556 and 11,246 (+44px) with the dock cast in the page flow under 960 (review) and the tablet hero; before: 13,370 / 11,221
 // (was 10,899 / 10,193: measured 10,859 and 10,153 once the game menu left for the Studio and the offer became the hero, + 40px)
 // (was 11,102 / 10,609: 11,062 and 10,569 after the restyle merged with the portals follow-up #44, + 40px; the height reads ±16px between runs)
