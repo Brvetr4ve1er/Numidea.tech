@@ -38,3 +38,16 @@
     document.querySelectorAll('.shop').forEach((s) => { s.addEventListener('pointerenter', () => go(s)); s.addEventListener('focus', () => go(s)); });
   }
 }
+
+/* Webtoon strip: panels pan with scroll (--p 0..1) and pop their bubbles once they are in view. */
+{
+  const panels = [...document.querySelectorAll('.pnl')];
+  if (panels.length) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.45 });
+    panels.forEach((p) => io.observe(p));
+    const pan = panels.filter((p) => p.matches('.pan,.panv'));
+    let raf = 0;
+    const tick = () => { raf = 0; const vh = innerHeight; pan.forEach((p) => { const r = p.getBoundingClientRect(); const t = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))); p.style.setProperty('--p', t.toFixed(3)); }); };
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true }); tick(); }
+  }
+}
