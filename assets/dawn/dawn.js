@@ -61,7 +61,7 @@
       phoneSay: 'Le téléphone s’allume : « Une question ? Écrivez-nous, on répond le jour ouvré suivant. »', phoneGo: 'Poser une question',
       opened: 'Une carte, face cachée, nouée à un fil d’or. Au dos, une petite lanterne.', look: 'Retourner la carte',
       card: 'La lanterne de Kūro. Le fil d’or, lui, traverse l’atelier et sort par la fenêtre.', why: 'Pourquoi ce symbole ?', later: 'Plus tard',
-      panelCap: 'Pendant ce temps, à 4 h 58',
+      panelCap: 'Pendant ce temps, à 4 h 58', mast: 'Avant l’aube', mastSub: 'Ch. 01 · Bordj Bou Arréridj · 4 h 58',
       panel: 'Yasser fait tout seul : il dessine, il code, il livre, et ne demande jamais d’aide. Chaque nuit, Kūro marque d’une lanterne ce qu’il a laissé en plan. Mais cette carte n’est pas de Kūro. Elle pend au bout d’un fil d’or qui sort par la fenêtre, vers la ville, vers bien plus grand qu’un dessin pas fini. Pour le suivre, trouvez la seule vraie lanterne de l’atelier avant l’aube. Les autres sont des leurres.',
       play: 'Jouer : avant l’aube', gameSay: 'Cinq lanternes dans l’atelier. Une seule est celle de la carte. Touchez un objet pour l’examiner.',
       cardTitle: 'La carte', sun: 'Soleil', sunLeft: ['Plus aucune erreur permise', 'Encore 1 erreur avant l’aube', 'Encore {n} erreurs avant l’aube'],
@@ -83,7 +83,7 @@
       phoneSay: 'The phone lights up: “A question? Write to us, we reply the next working day.”', phoneGo: 'Ask a question',
       opened: 'A card, face down, tied to a golden thread. On the back, a small lantern.', look: 'Turn the card over',
       card: 'Kūro’s lantern. The golden thread runs across the studio and out of the window.', why: 'Why this symbol?', later: 'Later',
-      panelCap: 'Meanwhile, at 4:58',
+      panelCap: 'Meanwhile, at 4:58', mast: 'Before dawn', mastSub: 'Ch. 01 · Bordj Bou Arréridj · 4:58',
       panel: 'Yasser does everything alone: he draws, he codes, he ships, and never asks for help. Every night, Kūro marks with a lantern whatever he left unfinished. But this card isn’t Kūro’s. It hangs from a golden thread that runs out of the window, toward the city, toward something far bigger than an unfinished drawing. To follow it, find the one real lantern in the studio before dawn. The others are decoys.',
       play: 'Play: before dawn', gameSay: 'Five lanterns in the studio. Only one matches the card. Tap an object to inspect it.',
       cardTitle: 'The card', sun: 'Sun', sunLeft: ['No mistakes left', '1 mistake left before dawn', '{n} mistakes left before dawn'],
@@ -105,7 +105,7 @@
       phoneSay: 'يضيء الهاتف: «عندك سؤال؟ راسلنا، نرد في يوم العمل التالي.»', phoneGo: 'اطرح سؤالًا',
       opened: 'بطاقة مقلوبة على وجهها، مربوطة بخيط ذهبي. على ظهرها فانوس صغير.', look: 'اقلب البطاقة',
       card: 'فانوس كورو. أما الخيط الذهبي فيعبر الورشة ويخرج من النافذة.', why: 'لماذا هذا الرمز؟', later: 'لاحقًا',
-      panelCap: 'في هذه الأثناء، الساعة 4:58',
+      panelCap: 'في هذه الأثناء، الساعة 4:58', mast: 'قبل الفجر', mastSub: 'الفصل 01 · برج بوعريريج · 4:58',
       panel: 'ياسر يفعل كل شيء وحده: يرسم، يبرمج، يسلّم، ولا يطلب المساعدة أبدًا. كل ليلة يضع كورو فانوسًا على ما تركه ناقصًا. لكن هذه البطاقة ليست من كورو. إنها معلّقة بخيط ذهبي يخرج من النافذة نحو المدينة، نحو شيء أكبر بكثير من رسم لم يكتمل. لتتبعه، جد الفانوس الحقيقي الوحيد في الورشة قبل الفجر. الباقي خدع.',
       play: 'العب: قبل الفجر', gameSay: 'خمسة فوانيس في الورشة. واحد فقط يطابق البطاقة. المس شيئًا لتفحصه.',
       cardTitle: 'البطاقة', sun: 'الشمس', sunLeft: ['لم يبق أي خطأ مسموح', 'بقي خطأ واحد قبل الفجر', 'بقي خطآن قبل الفجر', 'بقيت {n} أخطاء قبل الفجر'],
@@ -125,7 +125,7 @@
 
   /* ---------- the world: 1400 x 1000 units, painted back to front ---------- */
   var WW = 1400, WH = 1000;
-  var C = { night: '#0F1E30', night2: '#1A2D45', wall: '#1d1b22', wall2: '#26222a', wood: '#6E4B33', wood2: '#4E3524', wood3: '#3a281c', cream: '#F3ECE1', kraft: '#D8CBB8', ink: '#211E1B', red: '#A34135', redDeep: '#7E2F26', amber: '#F0B05A', brass: '#D2B26A', teal: '#236660', pencil: '#8f8578' };
+  var C = { paper: '#F3ECE1', paper2: '#E6DBC8', hot: '#BA3128', gold: '#E9B949', night: '#0F1E30', night2: '#1A2D45', wall: '#F3ECE1', wall2: '#E6DBC8', wood: '#211E1B', wood2: '#211E1B', wood3: '#211E1B', cream: '#F3ECE1', kraft: '#D8CBB8', ink: '#211E1B', red: '#A34135', redDeep: '#7E2F26', amber: '#F0B05A', brass: '#D2B26A', teal: '#236660', pencil: '#8f8578' };
   var K = { body: [4, 4, 315, 406, 53, 157], head: [323, 4, 153, 143, 217, 85], earR: [480, 4, 59, 67, 301, 53], earL: [543, 4, 72, 88, 220, 57] };
   var KS = 0.68, KX = 1040, KY = 668;               // Kūro's scale and where his source (0,0) sits: feet on the desk
   var DESK = 668, FRONT = 700;                     // desk top's front edge, the front face starts below it
@@ -184,6 +184,9 @@
   var say = el('div', 'dawn__say'); say.setAttribute('role', 'status'); say.setAttribute('aria-live', 'polite'); root.appendChild(say);
   var ctl = el('div', 'dawn__ctl'); root.appendChild(ctl);
   var hud = el('div', 'dawn__hud'); hud.hidden = true; root.appendChild(hud);
+  // the masthead, poster-style, along the start edge: the chapter's name in red, its credit line in mono (hidden during play)
+  var mast = el('div', 'dawn__mast'); mast.setAttribute('aria-hidden', 'true');
+  var mastB = el('b', 'dawn__mast-b', T.mast), mastS = el('span', 'dawn__mast-s', T.mastSub); mast.append(mastB, mastS); root.appendChild(mast);
   var loupe = el('div', 'dawn__loupe'); loupe.hidden = true; loupe.setAttribute('role', 'dialog'); loupe.setAttribute('aria-modal', 'false'); root.appendChild(loupe);
   var panel = el('div', 'dawn__panel'); panel.hidden = true; panel.setAttribute('role', 'dialog'); root.appendChild(panel);
   var end = el('div', 'dawn__end'); end.hidden = true; end.setAttribute('role', 'dialog'); root.appendChild(end);
@@ -283,16 +286,12 @@
   var grain = null, wallTex = null, woodTex = null;
   function makeTextures() {
     var n = d.createElement('canvas'); n.width = n.height = 128; var g = n.getContext('2d'); var id = g.createImageData(128, 128);
-    for (var i = 0; i < id.data.length; i += 4) { var v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 14; }
+    for (var i = 0; i < id.data.length; i += 4) { var v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 10; }
     g.putImageData(id, 0, 0); grain = ctx.createPattern(n, 'repeat');
-    var w = d.createElement('canvas'); w.width = 256; w.height = 256; g = w.getContext('2d');
-    g.fillStyle = C.wall; g.fillRect(0, 0, 256, 256);
-    for (i = 0; i < 900; i++) { g.fillStyle = 'rgba(255,240,220,' + (Math.random() * 0.025) + ')'; g.fillRect(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 6, 1 + Math.random() * 3); }
-    wallTex = ctx.createPattern(w, 'repeat');
-    var o = d.createElement('canvas'); o.width = 512; o.height = 64; g = o.getContext('2d');
-    g.fillStyle = C.wood; g.fillRect(0, 0, 512, 64);
-    for (i = 0; i < 60; i++) { g.strokeStyle = 'rgba(40,24,14,' + (0.12 + Math.random() * 0.18) + ')'; g.lineWidth = 1 + Math.random() * 1.5; g.beginPath(); var y = Math.random() * 64; g.moveTo(0, y); for (var x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x / 60 + i) * 3); g.stroke(); }
-    woodTex = ctx.createPattern(o, 'repeat');
+    // screentone: ink dots on a 45° grid, for shadows only
+    var w = d.createElement('canvas'); w.width = w.height = 12; g = w.getContext('2d');
+    g.fillStyle = C.ink; g.beginPath(); g.arc(3, 3, 1.5, 0, 7); g.arc(9, 9, 1.5, 0, 7); g.fill();
+    wallTex = ctx.createPattern(w, 'repeat'); woodTex = null;
   }
   var mix = function (a, b, t) { return a + (b - a) * t; };
   function hexRGB(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
@@ -305,67 +304,76 @@
     return [top, mid, low];
   }
 
+  function tone(x, y, w, h, a) { if (!wallTex) return; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = wallTex; ctx.fillRect(x, y, w, h); ctx.restore(); }
+  function inkLine(w) { ctx.strokeStyle = C.ink; ctx.lineWidth = w || 4; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; }
+  // the town through the window, in flat ink: cubic houses, a minaret, dishes, a line of washing
+  function town(x0, base, w) {
+    ctx.fillStyle = C.ink;
+    var H = [[0, 70, 60], [52, 104, 48], [96, 58, 70], [160, 122, 46], [202, 82, 64], [262, 64, 84]];
+    H.forEach(function (h) { ctx.fillRect(x0 + h[0], base - h[1], h[2], h[1]); });
+    // the minaret, its gallery and its cap
+    ctx.fillRect(x0 + 232, base - 196, 22, 196); ctx.fillRect(x0 + 226, base - 160, 34, 8); ctx.beginPath(); ctx.moveTo(x0 + 230, base - 196); ctx.lineTo(x0 + 243, base - 222); ctx.lineTo(x0 + 256, base - 196); ctx.fill();
+    // windows punched in paper, a dish, a washing line
+    ctx.fillStyle = '#F8F3EA'; [[14, 50], [66, 84], [112, 40], [176, 100], [220, 60], [284, 44], [312, 44]].forEach(function (q) { ctx.fillRect(x0 + q[0], base - q[1], 9, 11); });
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x0 + 128, base - 66, 11, Math.PI * .9, Math.PI * 1.9); ctx.stroke();
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0 + 48, base - 96); ctx.quadraticCurveTo(x0 + 74, base - 84, x0 + 100, base - 64); ctx.stroke();
+    ctx.fillStyle = C.hot; ctx.fillRect(x0 + 62, base - 90, 8, 12); ctx.fillStyle = '#F8F3EA'; ctx.fillRect(x0 + 78, base - 84, 8, 12);
+  }
   function paint(now) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     sc = fitScale(S.cam.z);
     var p = clampCam(S.cam, sc);
-    ctx.fillStyle = C.wall; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = C.paper; ctx.fillRect(0, 0, cw, ch);
     ctx.save();
     ctx.translate(cw / 2, ch / 2); ctx.scale(sc, sc); ctx.translate(-p.x, -p.y);
     var t = now / 1000, dawn = S.dawn;
 
-    // wall (extends past the world so a wide camera never shows an edge)
-    ctx.fillStyle = wallTex || C.wall; ctx.fillRect(-600, -400, WW + 1200, DESK + 400);
-    // the window and the sky
+    // the wall: bare paper, a band of screentone where the desk throws its shadow
+    ctx.fillStyle = C.paper; ctx.fillRect(-600, -400, WW + 1200, DESK + 400);
+    tone(-600, 470, WW + 1200, 90, .22);
+    // the window: paper sky, the town in ink, and a flat red sun that climbs as the night runs out (the timer)
     var wx = 110, wy = 100, ww = 340, wh = 400;
-    var sky = skyAt(dawn), g = ctx.createLinearGradient(0, wy, 0, wy + wh);
-    g.addColorStop(0, sky[0]); g.addColorStop(.6, sky[1]); g.addColorStop(1, sky[2]);
-    ctx.fillStyle = g; ctx.fillRect(wx, wy, ww, wh);
-    if (dawn < .7) { ctx.fillStyle = 'rgba(255,248,230,' + (0.8 * (1 - dawn / .7)) + ')'; for (var i = 0; i < 26; i++) { var sx = wx + ((i * 97) % ww), sy = wy + ((i * 53) % (wh * .55)); var tw = .5 + .5 * Math.sin(t * 1.3 + i); ctx.fillRect(sx, sy, 2, 2 * tw + .5); } }
-    if (IMG.sky) { ctx.save(); ctx.globalAlpha = 1; ctx.beginPath(); ctx.rect(wx, wy, ww, wh); ctx.clip(); var sw = ww * 2.6, shh = sw * IMG.sky.height / IMG.sky.width; ctx.filter = 'brightness(' + mix(.55, .9, dawn) + ')'; ctx.drawImage(IMG.sky, wx - 260, wy + wh - shh + 6, sw, shh); ctx.filter = 'none'; ctx.restore(); }
-    if (dawn > .55) { var sun = ctx.createRadialGradient(wx + ww * .7, wy + wh, 0, wx + ww * .7, wy + wh, 260); sun.addColorStop(0, 'rgba(255,226,184,' + ((dawn - .55) * 1.6) + ')'); sun.addColorStop(1, 'rgba(255,226,184,0)'); ctx.fillStyle = sun; ctx.fillRect(wx, wy, ww, wh); }
-    // frame + mullions
-    ctx.strokeStyle = C.wood3; ctx.lineWidth = 18; ctx.strokeRect(wx, wy, ww, wh);
-    ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh); ctx.moveTo(wx, wy + wh * .42); ctx.lineTo(wx + ww, wy + wh * .42); ctx.stroke();
-    ctx.fillStyle = C.wood2; ctx.fillRect(wx - 26, wy + wh + 6, ww + 52, 18);
+    ctx.save(); ctx.beginPath(); ctx.rect(wx, wy, ww, wh); ctx.clip();
+    ctx.fillStyle = '#F8F3EA'; ctx.fillRect(wx, wy, ww, wh);
+    var sunY = mix(wy + wh + 30, wy + wh * .38, dawn), sunR = 54;
+    ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(wx + ww * .66, sunY, sunR, 0, 7); ctx.fill();
+    town(wx, wy + wh, ww);
+    tone(wx, wy, ww, wh * .3, .12 * (1 - dawn));
+    ctx.restore();
+    inkLine(16); ctx.strokeRect(wx, wy, ww, wh);
+    inkLine(8); ctx.beginPath(); ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh); ctx.moveTo(wx, wy + wh * .42); ctx.lineTo(wx + ww, wy + wh * .42); ctx.stroke();
+    ctx.fillStyle = C.ink; ctx.fillRect(wx - 26, wy + wh + 6, ww + 52, 16);
 
     // pinned sketches between the window and the shelf
     pinned(520, 150, 150, 190, -0.05, 'site');
     pinned(690, 185, 120, 150, 0.06, 'kuro');
     pinned(830, 150, 120, 104, -0.03, 'grid');
-    // the shelf and its books
-    ctx.fillStyle = C.wood2; ctx.fillRect(960, 292, 360, 16); ctx.fillStyle = C.wood3; ctx.fillRect(960, 308, 360, 6);
-    var books = [[972, 34, 110, C.teal], [1008, 26, 96, C.kraft], [1036, 40, 120, '#3b332c'], [1078, 50, 124, C.red], [1130, 30, 100, C.brass], [1162, 24, 88, C.night2], [1190, 36, 116, C.redDeep], [1230, 28, 96, C.kraft]];
-    books.forEach(function (b) { ctx.fillStyle = b[3]; ctx.fillRect(b[0], 292 - b[2], b[1] - 3, b[2]); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(b[0] + b[1] - 9, 292 - b[2], 6, b[2]); });
-    ctx.save(); ctx.translate(1262, 292); ctx.rotate(.32); ctx.fillStyle = C.teal; ctx.fillRect(0, -92, 26, 92); ctx.restore();
+    // the shelf and its books: ink, paper, one red
+    ctx.fillStyle = C.ink; ctx.fillRect(960, 292, 360, 14);
+    var books = [[972, 34, 110, 'i'], [1008, 26, 96, 'p'], [1036, 40, 120, 'i'], [1078, 50, 124, 'r'], [1130, 30, 100, 'p'], [1162, 24, 88, 'i'], [1190, 36, 116, 'p'], [1230, 28, 96, 'r']];
+    books.forEach(function (b) { ctx.fillStyle = b[3] === 'i' ? C.ink : b[3] === 'r' ? C.hot : C.paper; ctx.fillRect(b[0], 292 - b[2], b[1] - 4, b[2]); inkLine(3); ctx.strokeRect(b[0], 292 - b[2], b[1] - 4, b[2]); if (b[3] !== 'i') { ctx.fillStyle = C.ink; ctx.fillRect(b[0] + 6, 292 - b[2] + 14, b[1] - 16, 3); } });
+    ctx.save(); ctx.translate(1262, 292); ctx.rotate(.32); ctx.fillStyle = C.ink; ctx.fillRect(0, -92, 26, 92); ctx.restore();
 
-    // ambient: the room warms as day comes
     // Yasser comes back at sunrise: he steps in behind the desk, by the window
     if (S.yasser > 0 && IMG.yasser) { ctx.save(); var yx = mix(-260, 150, ease(S.yasser)); ctx.globalAlpha = Math.min(1, S.yasser * 2); ctx.drawImage(IMG.yasser, yx, 250, 400, 400 * IMG.yasser.height / IMG.yasser.width); ctx.restore(); }
-    // the desk: top, front, drawer
-    var dg = ctx.createLinearGradient(0, 520, 0, FRONT);
-    dg.addColorStop(0, C.wood2); dg.addColorStop(1, C.wood);
-    ctx.fillStyle = dg; ctx.beginPath(); ctx.moveTo(-600, 560); ctx.lineTo(WW + 600, 560); ctx.lineTo(WW + 600, FRONT); ctx.lineTo(-600, FRONT); ctx.fill();
-    if (woodTex) { ctx.save(); ctx.globalAlpha = .55; ctx.fillStyle = woodTex; ctx.fillRect(-600, 560, WW + 1200, FRONT - 560); ctx.restore(); }
-    ctx.fillStyle = C.wood3; ctx.fillRect(-600, FRONT - 6, WW + 1200, 10);
-    ctx.fillStyle = C.wood2; ctx.fillRect(-600, FRONT + 4, WW + 1200, WH - FRONT + 400);
-    if (woodTex) { ctx.save(); ctx.globalAlpha = .35; ctx.fillStyle = woodTex; ctx.fillRect(-600, FRONT + 4, WW + 1200, WH - FRONT + 400); ctx.restore(); }
+    // the desk: a paper-light top with a tone shadow, a solid ink front
+    ctx.fillStyle = C.paper2; ctx.fillRect(-600, 560, WW + 1200, FRONT - 560);
+    tone(-600, 640, WW + 1200, FRONT - 640, .35);
+    inkLine(5); ctx.beginPath(); ctx.moveTo(-600, 560); ctx.lineTo(WW + 600, 560); ctx.stroke();
+    ctx.fillStyle = C.ink; ctx.fillRect(-600, FRONT - 4, WW + 1200, WH - FRONT + 404);
+    // a cream rim along the top of the front, and a few dry-brush streaks
+    ctx.fillStyle = C.paper; ctx.fillRect(-600, FRONT + 8, WW + 1200, 3);
+    ctx.strokeStyle = 'rgba(243,236,225,.14)'; ctx.lineWidth = 3; [[40, 780, 380], [620, 900, 260], [1180, 820, 200]].forEach(function (q) { ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(q[0] + q[2], q[1] - 6); ctx.stroke(); });
     drawer(t);
 
-    // the chair and the coat (bottom-start, foreground left)
     coat();
-    // the paper and its drawing
     paperDrawing(t);
-    // coffee
     cup(t);
-    // the phone, face down; lights up on a tap
     phone(t);
-    // the lamp and its light
     lamp(t);
-    // Kūro
     kuro(t);
     // the lanterns of the game
-    if (S.marks) ORDER.forEach(function (k) { var sp = SPOTS[k], ms = Math.max(sp.s, 24 / (34 * sc)); ctx.save(); ctx.translate(sp.x - 16 * ms, sp.y - 16 * ms); ctx.scale(ms, ms); ctx.globalAlpha = S.found && S.found !== k ? .35 : 1; ctx.fillStyle = 'rgba(243,236,225,.9)'; ctx.beginPath(); ctx.arc(16, 17, 17, 0, 7); ctx.fill(); ctx.strokeStyle = C.red; ctx.lineWidth = 2; ctx.stroke(); paintMark(ctx, S.marks[k], S.found === k); ctx.restore(); });
+    if (S.marks) ORDER.forEach(function (k) { var sp = SPOTS[k], ms = Math.max(sp.s, 24 / (34 * sc)); ctx.save(); ctx.translate(sp.x - 16 * ms, sp.y - 16 * ms); ctx.scale(ms, ms); ctx.globalAlpha = S.found && S.found !== k ? .35 : 1; ctx.fillStyle = C.paper; ctx.beginPath(); ctx.arc(16, 17, 17, 0, 7); ctx.fill(); ctx.strokeStyle = C.hot; ctx.lineWidth = 2.5; ctx.stroke(); paintMark(ctx, S.marks[k], S.found === k); ctx.restore(); });
     // the golden thread: tied to the card, out of the drawer, across the desk, out through the window
     if (S.drawer > .05) goldThread(t);
     // the card, out of the drawer
@@ -373,73 +381,59 @@
 
     ctx.restore();
 
-    // light and air over everything: night tint, lamp bloom, dust, grain, vignette
-    var night = (1 - S.dawn) * (S.lit ? .25 : .42);
-    ctx.fillStyle = 'rgba(10,20,40,' + night + ')'; ctx.fillRect(0, 0, cw, ch);
-    var L = toScreen(LAMP.sx + 40, LAMP.sy + 60), lr = (380 + 160 * S.lit) * sc;
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    var flick = still() ? 1 : .94 + .06 * Math.sin(t * 7.3) * Math.sin(t * 2.1);
-    var lg = ctx.createRadialGradient(L[0], L[1] + 120 * sc, 10 * sc, L[0], L[1] + 120 * sc, lr);
-    lg.addColorStop(0, 'rgba(240,176,90,' + (.32 * flick + .2 * S.lit) + ')'); lg.addColorStop(.5, 'rgba(240,150,70,' + (.1 * flick) + ')'); lg.addColorStop(1, 'rgba(240,150,70,0)');
-    ctx.fillStyle = lg; ctx.fillRect(0, 0, cw, ch);
-    if (S.drawer > .05 && !S.lit) { var D = toScreen(DRAWER.x + DRAWER.w / 2, DRAWER.y + 10); var pulse = still() ? .5 : .5 + .5 * Math.sin(t * 2.4); var dg2 = ctx.createRadialGradient(D[0], D[1], 0, D[0], D[1], 160 * sc); dg2.addColorStop(0, 'rgba(240,176,90,' + (.25 + .2 * pulse) * Math.min(1, S.drawer * 3) * (1 - S.card) + ')'); dg2.addColorStop(1, 'rgba(240,176,90,0)'); ctx.fillStyle = dg2; ctx.fillRect(0, 0, cw, ch); }
-    else if (S.drawer <= .05) { var D2 = toScreen(DRAWER.x + DRAWER.w / 2, DRAWER.y + 2); var p2 = still() ? .6 : .5 + .5 * Math.sin(t * 2.4); ctx.fillStyle = 'rgba(240,176,90,' + (.35 + .35 * p2) + ')'; ctx.fillRect(D2[0] - DRAWER.w * .42 * sc, D2[1] - 2 * sc, DRAWER.w * .84 * sc, Math.max(1.5, 3 * sc)); }
-    if (S.dawn > .4) { var sunL = toScreen(330, 300); var sg = ctx.createRadialGradient(sunL[0], sunL[1], 0, sunL[0], sunL[1], 900 * sc); sg.addColorStop(0, 'rgba(255,214,170,' + (S.dawn - .4) * .5 + ')'); sg.addColorStop(1, 'rgba(255,214,170,0)'); ctx.fillStyle = sg; ctx.fillRect(0, 0, cw, ch); }
-    ctx.restore();
-    if (!still()) dust(t);
+    // the closed drawer's slit: a thin gold line that breathes (the only light that moves)
+    if (S.drawer <= .05) { var D2 = toScreen(DRAWER.x + DRAWER.w / 2, DRAWER.y + 2); var p2 = still() ? .8 : .55 + .45 * Math.sin(t * 2.4); ctx.fillStyle = 'rgba(233,185,73,' + p2 + ')'; ctx.fillRect(D2[0] - DRAWER.w * .42 * sc, D2[1] - 2 * sc, DRAWER.w * .84 * sc, Math.max(2, 4 * sc)); }
     if (grain) { ctx.fillStyle = grain; ctx.fillRect(0, 0, cw, ch); }
-    var vg = ctx.createRadialGradient(cw * .55, ch * .5, Math.min(cw, ch) * .3, cw * .55, ch * .5, Math.max(cw, ch) * .8);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(5,8,14,.55)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, cw, ch);
   }
   function ease(x) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function back(x) { x = Math.max(0, Math.min(1, x)); var c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
 
   function pinned(x, y, w, h, r, kind) {
     ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(r);
-    ctx.fillStyle = C.kraft; ctx.fillRect(-w / 2, -h / 2, w, h);
-    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(-w / 2 + 4, h / 2, w - 4, 4);
-    ctx.strokeStyle = C.ink; ctx.globalAlpha = .55; ctx.lineWidth = 2.2; ctx.beginPath();
+    ctx.fillStyle = C.ink; ctx.fillRect(-w / 2 + 6, -h / 2 + 6, w, h);
+    ctx.fillStyle = '#FBF7EF'; ctx.fillRect(-w / 2, -h / 2, w, h);
+    inkLine(3); ctx.strokeRect(-w / 2, -h / 2, w, h);
+    inkLine(2.4); ctx.beginPath();
     if (kind === 'site') { ctx.rect(-w / 2 + 12, -h / 2 + 14, w - 24, 14); ctx.moveTo(-w / 2 + 12, -h / 2 + 46); ctx.lineTo(w / 2 - 30, -h / 2 + 46); ctx.moveTo(-w / 2 + 12, -h / 2 + 60); ctx.lineTo(w / 2 - 50, -h / 2 + 60); ctx.rect(-w / 2 + 12, -h / 2 + 78, w - 24, 60); ctx.moveTo(-w / 2 + 12, -h / 2 + 78); ctx.lineTo(w / 2 - 12, -h / 2 + 138); ctx.moveTo(w / 2 - 12, -h / 2 + 78); ctx.lineTo(-w / 2 + 12, -h / 2 + 138); }
     else if (kind === 'kuro') { ctx.moveTo(-30, 30); ctx.quadraticCurveTo(-34, -20, -18, -34); ctx.lineTo(-10, -50); ctx.lineTo(-2, -34); ctx.lineTo(10, -34); ctx.lineTo(18, -50); ctx.lineTo(24, -30); ctx.quadraticCurveTo(38, 0, 30, 30); ctx.closePath(); ctx.moveTo(30, 30); ctx.quadraticCurveTo(50, 40, 44, 10); }
     else { for (var i = -2; i <= 2; i++) { ctx.moveTo(i * 22, -h / 2 + 10); ctx.lineTo(i * 22, h / 2 - 10); ctx.moveTo(-w / 2 + 10, i * 18); ctx.lineTo(w / 2 - 10, i * 18); } }
-    ctx.stroke(); ctx.globalAlpha = 1;
-    ctx.fillStyle = 'rgba(243,236,225,.55)'; ctx.save(); ctx.rotate(-.2); ctx.fillRect(-18, -h / 2 - 8, 36, 14); ctx.restore();
+    ctx.stroke();
+    if (kind === 'site') { ctx.fillStyle = C.hot; ctx.fillRect(-w / 2 + 12, -h / 2 + 14, 30, 14); }
+    ctx.fillStyle = C.hot; ctx.save(); ctx.rotate(-.2); ctx.fillRect(-16, -h / 2 - 8, 32, 12); ctx.restore();
     ctx.restore();
   }
 
   function drawer(t) {
     var o = ease(S.drawer), x = DRAWER.x, y = DRAWER.y, w = DRAWER.w, h = DRAWER.h;
-    // the inside, visible as the front comes toward us
-    if (o > 0) {
-      ctx.fillStyle = '#1a120c'; ctx.fillRect(x + 8, y - 4, w - 16, 26 * o + 4);
-      ctx.fillStyle = C.wood3; ctx.fillRect(x - 6 * o, y + 22 * o, w + 12 * o, 8);
-    }
+    // the inside: a gold glow as the front slides out
+    if (o > 0) { ctx.fillStyle = C.gold; ctx.fillRect(x + 8, y - 4, w - 16, 26 * o + 4); tone(x + 8, y - 4, w - 16, 10 * o + 2, .5); }
     var fy = y + 30 * o, grow = 1 + .06 * o;
     ctx.save(); ctx.translate(x + w / 2, fy + h / 2); ctx.scale(grow, grow);
-    ctx.fillStyle = C.wood; ctx.fillRect(-w / 2, -h / 2, w, h);
-    if (woodTex) { ctx.save(); ctx.globalAlpha = .5; ctx.fillStyle = woodTex; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.restore(); }
-    ctx.strokeStyle = C.wood3; ctx.lineWidth = 6; ctx.strokeRect(-w / 2 + 3, -h / 2 + 3, w - 6, h - 6);
-    ctx.fillStyle = C.brass; ctx.fillRect(-36, -6, 72, 12); ctx.fillStyle = 'rgba(255,240,200,.5)'; ctx.fillRect(-36, -6, 72, 3);
+    ctx.fillStyle = C.ink; ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.strokeStyle = C.paper; ctx.lineWidth = 3; ctx.strokeRect(-w / 2 + 6, -h / 2 + 6, w - 12, h - 12);
+    ctx.fillStyle = C.paper; ctx.fillRect(-36, -6, 72, 12);
     ctx.restore();
     // a second drawer, closed, for scale
-    ctx.fillStyle = C.wood; ctx.fillRect(x, y + h + 34, w, h); ctx.strokeStyle = C.wood3; ctx.lineWidth = 6; ctx.strokeRect(x + 3, y + h + 37, w - 6, h - 6);
-    ctx.fillStyle = C.brass; ctx.fillRect(x + w / 2 - 36, y + h + 34 + h / 2 - 6, 72, 12);
+    ctx.strokeStyle = C.paper; ctx.lineWidth = 3; ctx.strokeRect(x + 6, y + h + 40, w - 12, h - 12);
+    ctx.fillStyle = C.paper; ctx.fillRect(x + w / 2 - 36, y + h + 34 + h / 2 - 6, 72, 12);
   }
 
   function coat() {
     ctx.save(); ctx.translate(140, 30);
-    // the chair: two posts and a curved top rail, in front of the desk
-    ctx.fillStyle = '#2a1d14'; ctx.fillRect(30, 610, 20, 420); ctx.fillRect(250, 610, 20, 420);
+    // the chair: ink posts and rail, in front of the desk
+    ctx.fillStyle = C.ink; ctx.fillRect(30, 610, 22, 420); ctx.fillRect(248, 610, 22, 420);
     ctx.beginPath(); ctx.moveTo(18, 600); ctx.quadraticCurveTo(160, 570, 282, 600); ctx.lineTo(282, 628); ctx.quadraticCurveTo(160, 600, 18, 628); ctx.closePath(); ctx.fill();
-    // the cream coat thrown over the rail: the back panel, the collar, one sleeve hanging with its red patch (canon)
-    ctx.fillStyle = C.cream;
-    ctx.beginPath(); ctx.moveTo(40, 596); ctx.quadraticCurveTo(150, 562, 262, 598); ctx.quadraticCurveTo(268, 700, 246, 820); ctx.quadraticCurveTo(170, 846, 96, 826); ctx.quadraticCurveTo(52, 720, 40, 596); ctx.fill();
-    ctx.fillStyle = '#e4dacb'; ctx.beginPath(); ctx.moveTo(70, 590); ctx.quadraticCurveTo(150, 566, 232, 592); ctx.lineTo(214, 626); ctx.quadraticCurveTo(150, 606, 88, 626); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = C.cream; ctx.beginPath(); ctx.moveTo(214, 610); ctx.quadraticCurveTo(262, 660, 258, 760); ctx.lineTo(300, 904); ctx.lineTo(252, 916); ctx.quadraticCurveTo(220, 800, 196, 700); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = C.red; ctx.save(); ctx.translate(268, 850); ctx.rotate(-.3); ctx.fillRect(-30, -36, 56, 64); ctx.restore();
-    ctx.strokeStyle = 'rgba(33,30,27,.5)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    // the cream coat over the rail, inked, its red sleeve patch (canon)
+    inkLine(5);
+    ctx.fillStyle = C.paper;
+    ctx.beginPath(); ctx.moveTo(40, 596); ctx.quadraticCurveTo(150, 562, 262, 598); ctx.quadraticCurveTo(268, 700, 246, 820); ctx.quadraticCurveTo(170, 846, 96, 826); ctx.quadraticCurveTo(52, 720, 40, 596); ctx.fill(); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.moveTo(40, 596); ctx.quadraticCurveTo(150, 562, 262, 598); ctx.quadraticCurveTo(268, 700, 246, 820); ctx.quadraticCurveTo(170, 846, 96, 826); ctx.closePath(); ctx.clip(); tone(160, 600, 120, 240, .35); ctx.restore();
+    ctx.fillStyle = C.paper2; ctx.beginPath(); ctx.moveTo(70, 590); ctx.quadraticCurveTo(150, 566, 232, 592); ctx.lineTo(214, 626); ctx.quadraticCurveTo(150, 606, 88, 626); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = C.paper; ctx.beginPath(); ctx.moveTo(214, 610); ctx.quadraticCurveTo(262, 660, 258, 760); ctx.lineTo(300, 904); ctx.lineTo(252, 916); ctx.quadraticCurveTo(220, 800, 196, 700); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = C.hot; ctx.save(); ctx.translate(268, 850); ctx.rotate(-.3); ctx.fillRect(-30, -36, 56, 64); ctx.restore();
+    inkLine(3);
     ctx.beginPath(); ctx.moveTo(150, 600); ctx.quadraticCurveTo(140, 720, 160, 836); ctx.moveTo(100, 650); ctx.quadraticCurveTo(110, 740, 104, 820); ctx.moveTo(226, 640); ctx.quadraticCurveTo(250, 720, 268, 800); ctx.stroke();
-    ctx.fillStyle = C.ink; [[150, 660], [150, 720], [150, 780]].forEach(function (q) { ctx.beginPath(); ctx.arc(q[0], q[1], 4, 0, 7); ctx.fill(); });
+    ctx.fillStyle = C.ink; [[150, 660], [150, 720], [150, 780]].forEach(function (q) { ctx.beginPath(); ctx.arc(q[0], q[1], 5, 0, 7); ctx.fill(); });
     ctx.restore();
   }
 
@@ -457,8 +451,9 @@
   function paperDrawing(t) {
     var a = PAPER[0], b = PAPER[1], c4 = PAPER[3];
     ctx.save();
-    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); PAPER.forEach(function (q, i) { ctx[i ? 'lineTo' : 'moveTo'](q[0] + 6, q[1] + 6); }); ctx.fill();
-    ctx.fillStyle = '#f4ead8'; ctx.beginPath(); PAPER.forEach(function (q, i) { ctx[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = C.ink; ctx.beginPath(); PAPER.forEach(function (q, i) { ctx[i ? 'lineTo' : 'moveTo'](q[0] + 7, q[1] + 7); }); ctx.fill();
+    ctx.fillStyle = '#FFFBF3'; ctx.beginPath(); PAPER.forEach(function (q, i) { ctx[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); ctx.closePath(); ctx.fill();
+    inkLine(3); ctx.stroke();
     // paper space: unit square to the sheet (affine from three corners; close enough at this tilt)
     ctx.transform(b[0] - a[0], b[1] - a[1], c4[0] - a[0], c4[1] - a[1], a[0], a[1]);
     var todo = SKETCH.filter(function (s) { return !s.ink; }).length, k = 0;
@@ -469,7 +464,7 @@
       path(s.p, 1); ctx.stroke(); ctx.setLineDash([]);
       if (inked > 0) { ctx.strokeStyle = C.ink; ctx.lineWidth = .011; path(s.p, inked); ctx.stroke(); }
     });
-    if (S.ink >= 1) { ctx.fillStyle = C.red; ctx.fillRect(.1, .42, .26, .08); }
+    if (S.ink >= 1) { ctx.fillStyle = C.hot; ctx.fillRect(.1, .42, .26, .08); }
     ctx.restore();
     // the pen, resting
     ctx.save(); ctx.translate(800, 655); ctx.rotate(-.5); ctx.fillStyle = C.ink; ctx.fillRect(-60, -4, 110, 8); ctx.fillStyle = C.red; ctx.fillRect(40, -4, 10, 8); ctx.restore();
@@ -480,38 +475,38 @@
   }
   function cup(t) {
     ctx.save(); ctx.translate(872, 666);
-    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(4, 8, 44, 10, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = C.cream; ctx.beginPath(); ctx.moveTo(-32, -70); ctx.lineTo(32, -70); ctx.lineTo(26, 0); ctx.lineTo(-26, 0); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = C.cream; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(34, -42, 14, -1.3, 1.3); ctx.stroke();
-    ctx.fillStyle = '#3b2618'; ctx.beginPath(); ctx.ellipse(0, -70, 32, 7, 0, 0, 7); ctx.fill();
-    if (!S.yasser && !still()) {   // steam: he has not been gone long
-      ctx.strokeStyle = 'rgba(243,236,225,.22)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-      for (var i = 0; i < 3; i++) { ctx.beginPath(); for (var y = 0; y < 90; y += 6) { var x = Math.sin(y / 14 + t * 1.6 + i * 2) * (4 + y / 10) + (i - 1) * 12; y ? ctx.lineTo(x, -78 - y) : ctx.moveTo(x, -78); } ctx.stroke(); }
+    inkLine(4);
+    ctx.fillStyle = C.paper; ctx.beginPath(); ctx.moveTo(-32, -70); ctx.lineTo(32, -70); ctx.lineTo(26, 0); ctx.lineTo(-26, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(34, -42, 14, -1.3, 1.3); ctx.stroke();
+    ctx.fillStyle = C.hot; ctx.fillRect(-29, -44, 57, 10);
+    ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(0, -70, 32, 7, 0, 0, 7); ctx.fill();
+    if (!S.yasser && !still()) {   // steam: two ink strokes, he has not been gone long
+      inkLine(3);
+      for (var i = 0; i < 2; i++) { ctx.beginPath(); for (var y = 0; y < 80; y += 6) { var x = Math.sin(y / 14 + t * 1.6 + i * 2) * (4 + y / 12) + (i - .5) * 16; y ? ctx.lineTo(x, -80 - y) : ctx.moveTo(x, -80); } ctx.stroke(); }
     }
     ctx.restore();
   }
   function phone(t) {
     ctx.save(); ctx.translate(500, 692); ctx.rotate(.12);
-    ctx.fillStyle = '#121418'; ctx.fillRect(-40, -12, 80, 18);
-    if (S.phone > 0) { ctx.fillStyle = 'rgba(240,176,90,' + (.6 * S.phone) + ')'; ctx.fillRect(-36, -10, 72, 3); }
+    ctx.fillStyle = C.ink; ctx.fillRect(-40, -12, 80, 18);
+    if (S.phone > 0) { ctx.fillStyle = 'rgba(233,185,73,' + S.phone + ')'; ctx.fillRect(-36, -10, 72, 4); }
     ctx.restore();
   }
   function lamp(t) {
     var L = LAMP;
+    // the cone first, under the lamp: a flat, hard-edged wedge of gold with a tone edge
+    ctx.save();
+    ctx.fillStyle = 'rgba(233,185,73,' + (.26 + .2 * S.lit) + ')';
+    ctx.beginPath(); ctx.moveTo(L.sx + 10, L.sy + 50); ctx.lineTo(L.sx + 95, L.sy + 10); ctx.lineTo(900, 690); ctx.lineTo(500, 700); ctx.closePath(); ctx.fill();
+    ctx.restore();
     ctx.save(); ctx.lineCap = 'round';
-    ctx.fillStyle = '#16181c'; ctx.beginPath(); ctx.ellipse(L.bx, L.by, 70, 16, 0, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#2a2d33'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(L.bx, L.by - 6); ctx.lineTo(L.jx, L.jy); ctx.lineTo(L.sx, L.sy); ctx.stroke();
-    ctx.fillStyle = C.brass; ctx.beginPath(); ctx.arc(L.jx, L.jy, 10, 0, 7); ctx.fill();
+    ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(L.bx, L.by, 70, 16, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(L.bx, L.by - 6); ctx.lineTo(L.jx, L.jy); ctx.lineTo(L.sx, L.sy); ctx.stroke();
+    ctx.fillStyle = C.hot; ctx.beginPath(); ctx.arc(L.jx, L.jy, 11, 0, 7); ctx.fill();
     // the shade, tilted toward the paper
     ctx.translate(L.sx, L.sy); ctx.rotate(.55);
-    ctx.fillStyle = '#2a2d33'; ctx.beginPath(); ctx.moveTo(-16, -6); ctx.lineTo(16, -6); ctx.lineTo(56, 56); ctx.lineTo(-56, 56); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = S.lit ? '#fff3d6' : '#ffd58a'; ctx.beginPath(); ctx.ellipse(0, 56, 56, 10, 0, 0, 7); ctx.fill();
-    ctx.restore();
-    // the cone onto the paper
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    var cg = ctx.createLinearGradient(L.sx, L.sy, 700, 650);
-    cg.addColorStop(0, 'rgba(255,213,138,' + (.22 + .15 * S.lit) + ')'); cg.addColorStop(1, 'rgba(255,213,138,0.03)');
-    ctx.fillStyle = cg; ctx.beginPath(); ctx.moveTo(L.sx + 10, L.sy + 50); ctx.lineTo(L.sx + 95, L.sy + 10); ctx.lineTo(900, 690); ctx.lineTo(500, 700); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = C.ink; ctx.beginPath(); ctx.moveTo(-16, -6); ctx.lineTo(16, -6); ctx.lineTo(56, 56); ctx.lineTo(-56, 56); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = S.lit ? '#FFF6DA' : C.gold; ctx.beginPath(); ctx.ellipse(0, 56, 56, 10, 0, 0, 7); ctx.fill();
     ctx.restore();
   }
   function goldThread(t) {
@@ -520,14 +515,15 @@
     function path() { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo(760, 900, 470, 770, 392, 664); ctx.bezierCurveTo(340, 600, 300, 560, 292, 510); ctx.lineTo(282, 462); }
     // the run to the window draws itself out as the drawer opens
     ctx.setLineDash([1300 * r, 2000]);
-    ctx.strokeStyle = 'rgba(255,214,120,' + (.2 + .3 * S.lit) + ')'; ctx.lineWidth = 10; path(); ctx.stroke();
-    ctx.strokeStyle = '#E9B949'; ctx.lineWidth = 3.2; path(); ctx.stroke();
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 7; path(); ctx.stroke();
+    ctx.strokeStyle = C.gold; ctx.lineWidth = 3.4; path(); ctx.stroke();
     if (r > .99 && !still()) { ctx.setLineDash([26, 240]); ctx.lineDashOffset = -t * 140; ctx.strokeStyle = 'rgba(255,246,205,.95)'; ctx.lineWidth = 3.2; path(); ctx.stroke(); }
     // the knot to the card while it is out
     if (S.card > 0) {
       var a = ease(S.card), cx = mix(DRAWER.x + DRAWER.w / 2, 1010, a) - 50 * mix(.4, 1, a), cy = mix(DRAWER.y, 590, a) + 80 * mix(.4, 1, a);
-      ctx.setLineDash([]); ctx.strokeStyle = '#E9B949'; ctx.lineWidth = 2.4;
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + cx) / 2, Math.max(y0, cy) + 40, cx, cy); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + cx) / 2, Math.max(y0, cy) + 40, cx, cy);
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = C.gold; ctx.lineWidth = 3; ctx.stroke();
     }
     ctx.restore();
   }
@@ -536,10 +532,11 @@
     var x = mix(DRAWER.x + DRAWER.w / 2, 1010, a), y = mix(DRAWER.y, 590, a), s = mix(.4, 1, a);
     var bob = still() ? 0 : Math.sin(t * 2) * 4 * a;
     ctx.save(); ctx.translate(x, y + bob); ctx.rotate(mix(-.3, -.06, a)); ctx.scale(s * Math.abs(Math.cos(f * Math.PI)) || .001, s);
-    ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(-56, -82, 120, 172);
+    ctx.fillStyle = C.ink; ctx.fillRect(-52, -78, 120, 172);
     var front = f > .5;
-    ctx.fillStyle = front ? C.cream : C.redDeep; ctx.fillRect(-60, -86, 120, 172);
-    ctx.strokeStyle = front ? C.red : C.brass; ctx.lineWidth = 5; ctx.strokeRect(-52, -78, 104, 156);
+    ctx.fillStyle = front ? C.paper : C.hot; ctx.fillRect(-60, -86, 120, 172);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.strokeRect(-60, -86, 120, 172);
+    ctx.strokeStyle = front ? C.hot : C.paper; ctx.lineWidth = 4; ctx.strokeRect(-50, -76, 100, 152);
     if (front) { ctx.save(); ctx.translate(-40, -48); ctx.scale(2.5, 2.5); paintMark(ctx, TRUE_MARK, false); ctx.restore(); }
     else { ctx.save(); ctx.translate(-16, -16); paintMark(ctx, { lean: 0, dot: 0, base: 1 }, true); ctx.restore(); }
     ctx.restore();
@@ -873,7 +870,7 @@
 
   /* ---------- start ---------- */
   syncCtl();
-  Promise.all([load('kuro', BASE + 'kuro.webp'), load('sky', SITE + 'hub/img/studio/night/skyline-1320.webp'), load('yasser', SITE + 'hub/bible/art/rig-y-glance.webp')]).then(function () {
+  Promise.all([load('kuro', BASE + 'kuro.webp'), load('yasser', SITE + 'hub/bible/art/rig-y-glance.webp')]).then(function () {
     if (!IMG.kuro) return;   // without Kūro there is no scene: the poster stays
     makeTextures();
     if ('ResizeObserver' in W) new ResizeObserver(resize).observe(root); else W.addEventListener('resize', resize);

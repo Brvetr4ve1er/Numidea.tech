@@ -6,10 +6,10 @@
    The canvas paints; every action is a real <button> laid over it
    (assets/dawn/dawn.js). Without the script the poster stays.
    ============================================================ */
-.dawn,.dawn__panel{--d-ink:var(--nl-ink);--d-cream:var(--nl-cream);--d-red:var(--nl-red);--d-amber:var(--nl-amber);--d-navy:var(--nl-navy)}
+.dawn,.dawn__panel{--d-ink:var(--nl-ink);--d-cream:var(--nl-cream);--d-red:var(--nl-red);--d-amber:var(--nl-amber);--d-navy:var(--nl-navy);--d-hot:#BA3128;--d-gold:#E9B949}
 .dawn{position:relative;margin:0;min-width:0;isolation:isolate;
   aspect-ratio:1/1;max-height:56svh;width:100%;justify-self:center;
-  border:3px solid var(--d-cream);box-shadow:var(--drop-8,8px 8px) 0 var(--d-red);background:var(--d-navy);overflow:hidden;overflow:clip;
+  border:3px solid var(--d-ink);box-shadow:var(--drop-8,8px 8px) 0 var(--d-hot);background:var(--d-cream);outline:2px solid var(--d-cream);outline-offset:0;overflow:hidden;overflow:clip;
   -webkit-tap-highlight-color:transparent;color:var(--d-cream)}
 @media (min-width:600px){.dawn{aspect-ratio:5/4;max-height:64svh}}
 @media (min-width:960px){
@@ -43,55 +43,54 @@ html[dir="rtl"] .dawn__spot .dawn__tip{font-family:var(--font-ar-body);font-size
 
 /* the caption: what the scene says, at the bottom-start (the bottom-end corner stays free for the chat launcher) */
 .dawn__say{position:absolute;z-index:3;inset-inline-start:10px;bottom:10px;max-width:min(78%,440px);margin:0;
-  background:var(--d-ink);color:var(--d-cream);border:2px solid var(--d-cream);box-shadow:4px 4px 0 var(--d-red);
+  background:var(--d-cream);color:var(--d-ink);border:3px solid var(--d-ink);box-shadow:4px 4px 0 var(--d-hot);
   font:500 16px/1.4 var(--font-body);padding:10px 14px}
 .dawn__say:empty{display:none}
-.dawn__say b{color:var(--d-amber);font-weight:700}
-html[dir="rtl"] .dawn__say{box-shadow:-4px 4px 0 var(--d-red);font-size:16px;line-height:1.6}
+.dawn__say b{color:var(--d-hot);font-weight:800}
+html[dir="rtl"] .dawn__say{box-shadow:-4px 4px 0 var(--d-hot);font-size:16px;line-height:1.6}
 .dawn__act{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .dawn__btn{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:10px 14px;display:inline-flex;align-items:center;gap:6px;
-  font:700 14px/1.1 var(--f-cond);letter-spacing:.03em;text-transform:uppercase;background:var(--d-amber);color:var(--d-ink);border:2px solid var(--d-ink);box-shadow:3px 3px 0 var(--d-cream)}
-.dawn__btn--ghost{background:transparent;color:var(--d-cream);border-color:var(--d-cream);box-shadow:none}
+  font:700 14px/1.1 var(--f-cond);letter-spacing:.03em;text-transform:uppercase;background:var(--d-hot);color:var(--d-cream);border:2px solid var(--d-ink);box-shadow:3px 3px 0 var(--d-ink)}
+.dawn__btn--ghost{background:transparent;color:var(--d-ink);border-color:var(--d-ink);box-shadow:none}
 .dawn__btn:focus-visible{outline:3px solid var(--d-cream);outline-offset:2px}
-.dawn__btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--d-cream)}
+.dawn__btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--d-ink)}
 html[dir="rtl"] .dawn__btn{font-family:var(--font-ar-body);text-transform:none;letter-spacing:0;font-size:16px}
 
 /* the top-end controls: motion, sound */
 .dawn__ctl{position:absolute;z-index:3;top:8px;inset-inline-end:8px;display:flex;gap:6px}
-.dawn__ctl button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;background:rgb(33 30 27 / .72);color:var(--d-cream);border:2px solid rgb(243 236 225 / .5)}
+.dawn__ctl button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;background:var(--d-cream);color:var(--d-ink);border:2px solid var(--d-ink)}
 .dawn__ctl button:focus-visible{outline:3px solid var(--d-amber);outline-offset:1px}
-.dawn__ctl button[aria-pressed="true"]{border-color:var(--d-amber);color:var(--d-amber)}
+.dawn__ctl button[aria-pressed="true"]{background:var(--d-ink);color:var(--d-cream)}
 .dawn__ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* the game's head-up display: the card to compare with, and the sun */
 .dawn__hud{position:absolute;z-index:3;top:8px;inset-inline-start:8px;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
-.dawn__card{width:58px;height:88px;background:var(--d-cream);border:3px solid var(--d-red);box-shadow:3px 3px 0 var(--d-ink);display:grid;place-items:center;transform:rotate(-4deg)}
+.dawn__card{width:58px;height:88px;background:var(--d-cream);border:3px solid var(--d-hot);outline:2px solid var(--d-ink);box-shadow:3px 3px 0 var(--d-ink);display:grid;place-items:center;transform:rotate(-4deg)}
 .dawn__card svg{width:40px;height:40px;fill:var(--d-ink)}
-.dawn__sun{display:flex;gap:4px;background:rgb(33 30 27 / .8);border:2px solid var(--d-cream);padding:6px 8px;font:700 12px/1 var(--font-mono);color:var(--d-cream);align-items:center}
-.dawn__sun i{width:12px;height:12px;border-radius:50%;border:2px solid var(--d-amber)}
-.dawn__sun i.on{background:var(--d-amber)}
+.dawn__sun{display:flex;gap:4px;background:var(--d-cream);border:2px solid var(--d-ink);padding:6px 8px;font:700 12px/1 var(--font-mono);color:var(--d-ink);align-items:center;letter-spacing:.08em;text-transform:uppercase}
+.dawn__sun i{width:12px;height:12px;border-radius:50%;border:2px solid var(--d-hot)}
+.dawn__sun i.on{background:var(--d-hot)}
 html[dir="rtl"] .dawn__sun{font-family:var(--font-ar-body);font-size:14px}
 
 /* the loupe: one marked object, large, to compare with the card */
-.dawn__loupe{position:absolute;z-index:4;inset:0;display:grid;place-items:center;background:rgb(15 30 48 / .72);padding:12px}
+.dawn__loupe{position:absolute;z-index:4;inset:0;display:grid;place-items:center;background:rgb(33 30 27 / .55);padding:12px}
 .dawn__loupe[hidden]{display:none}
-.dawn__lens{background:var(--d-cream);color:var(--d-ink);border:3px solid var(--d-ink);box-shadow:6px 6px 0 var(--d-red);padding:14px;max-width:min(92%,380px);text-align:center}
+.dawn__lens{background:var(--d-cream);color:var(--d-ink);border:3px solid var(--d-ink);box-shadow:6px 6px 0 var(--d-hot);padding:14px;max-width:min(92%,380px);text-align:center}
 .dawn__lens h3{margin:0 0 6px;font:800 18px/1.1 var(--f-cond);text-transform:uppercase}
 html[dir="rtl"] .dawn__lens h3{font-family:var(--font-ar-body);text-transform:none}
 .dawn__pair{display:flex;justify-content:center;gap:16px;margin:8px 0 10px}
 .dawn__pair figure{margin:0;display:grid;gap:4px;justify-items:center;font:600 12px/1.2 var(--font-mono)}
 .dawn__pair svg{width:88px;height:88px;fill:var(--d-ink);background:var(--nl-kraft);border:2px solid var(--d-ink)}
 .dawn__lens .dawn__act{justify-content:center}
-.dawn__lens .dawn__btn--ghost{color:var(--d-ink);border-color:var(--d-ink)}
 
 /* the comic panel (Pretext lays its lines around Kūro) */
-.dawn__panel{position:absolute;z-index:4;inset:0;display:grid;place-items:center;padding:10px;background:rgb(15 30 48 / .6)}
+.dawn__panel{position:absolute;z-index:4;inset:0;display:grid;place-items:center;padding:10px;background:rgb(33 30 27 / .5)}
 .dawn__panel[hidden]{display:none}
-.dawn__sheet{position:relative;background:var(--d-cream);color:var(--d-ink);border:4px solid var(--d-ink);box-shadow:7px 7px 0 var(--d-red);
+.dawn__sheet{position:relative;background:var(--d-cream);color:var(--d-ink);border:4px solid var(--d-ink);box-shadow:7px 7px 0 var(--d-hot);
   width:100%;height:100%;max-width:560px;max-height:520px;overflow:hidden;display:flex;flex-direction:column;
   background-image:radial-gradient(rgb(33 30 27 / .09) 1px,transparent 1.4px);background-size:7px 7px}
-html[dir="rtl"] .dawn__sheet{box-shadow:-7px 7px 0 var(--d-red)}
-.dawn__cap{margin:0;padding:8px 12px;background:var(--d-ink);color:var(--d-amber);font:800 14px/1.1 var(--f-cond);letter-spacing:.06em;text-transform:uppercase}
+html[dir="rtl"] .dawn__sheet{box-shadow:-7px 7px 0 var(--d-hot)}
+.dawn__cap{margin:0;padding:8px 12px;background:var(--d-ink);color:var(--d-cream);border-inline-start:10px solid var(--d-hot);font:800 14px/1.1 var(--f-cond);letter-spacing:.06em;text-transform:uppercase}
 html[dir="rtl"] .dawn__cap{font-family:var(--font-ar-body);letter-spacing:0;text-transform:none;font-size:16px}
 .dawn__flow{position:relative;flex:1;min-height:0;margin:10px 12px 0}
 .dawn__flow img{position:absolute;bottom:0;inset-inline-end:-6px;height:94%;width:auto;pointer-events:none}
@@ -102,15 +101,13 @@ html[dir="rtl"] .dawn__flow img{transform:scaleX(-1)}
 html[dir="rtl"] .dawn__line{font-family:var(--font-ar-body);font-size:17px}
 .dawn__plain{font:500 16px/1.45 var(--font-body);margin:0}
 .dawn__sheet .dawn__act{padding:10px 12px 12px}
-.dawn__sheet .dawn__btn--ghost{color:var(--d-ink);border-color:var(--d-ink)}
 
 /* the outcome */
-.dawn__end{position:absolute;z-index:4;inset-inline:10px;bottom:10px;max-width:460px;background:var(--d-cream);color:var(--d-ink);border:3px solid var(--d-ink);box-shadow:6px 6px 0 var(--d-red);padding:12px 14px}
+.dawn__end{position:absolute;z-index:4;inset-inline:10px;bottom:10px;max-width:460px;background:var(--d-cream);color:var(--d-ink);border:3px solid var(--d-ink);box-shadow:6px 6px 0 var(--d-hot);padding:12px 14px}
 .dawn__end[hidden]{display:none}
-.dawn__end h3{margin:0 0 4px;font:900 20px/1.05 var(--f-cond);text-transform:uppercase}
+.dawn__end h3{margin:0 0 6px;font:900 clamp(1.5rem,3vw,2.375rem)/.95 var(--f-cond);text-transform:uppercase;color:var(--d-hot);letter-spacing:-.01em}
 .dawn__end p{margin:0;font:500 16px/1.45 var(--font-body)}
 html[dir="rtl"] .dawn__end h3{font-family:var(--font-ar-body);text-transform:none}
-.dawn__end .dawn__btn--ghost{color:var(--d-ink);border-color:var(--d-ink)}
 .dawn .sr-only,.dawn__panel .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.dawn canvas,.dawn__spot .dawn__tip{transition:none}}
 @media (max-width:959.98px){.dawn__panel{position:fixed;z-index:1000;padding:max(12px,env(safe-area-inset-top)) 12px 12px}.dawn__sheet{max-height:min(680px,100%)}.dawn__flow img{height:56%}}
@@ -143,3 +140,18 @@ html[dir="rtl"] .dawn__end h3{font-family:var(--font-ar-body);text-transform:non
    holds three lines, and the Arabic one holds two from 600px (one line in the face, two in the fallback). */
 @media (min-width:960px) and (max-width:1279.98px){html:not([dir="rtl"]) .dawn__say{min-height:calc(3em * 1.4 + 24px)}}
 @media (min-width:600px){html[dir="rtl"] .dawn__say{min-height:calc(2em * 1.6 + 24px)}}
+
+/* inked poster pass (2026-11-30): a masthead spine on the start edge */
+.dawn__mast{position:absolute;z-index:2;inset-inline-start:0;top:0;bottom:0;width:30px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;
+  padding:12px 0;background:var(--d-ink);color:var(--d-cream);pointer-events:none}
+.dawn__mast-b,.dawn__mast-s{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.dawn__mast-b{font:900 20px/1 var(--f-cond);letter-spacing:.04em;text-transform:uppercase;color:var(--d-hot)}
+.dawn__mast-s{font:600 12px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.dawn__mast::after{content:"";order:-1;width:14px;height:44px;margin-bottom:auto;background:repeating-linear-gradient(180deg,var(--d-cream) 0 2px,transparent 2px 4px,var(--d-cream) 4px 5px,transparent 5px 8px)}
+html[dir="rtl"] .dawn__mast-b,html[dir="rtl"] .dawn__mast-s{writing-mode:vertical-rl;transform:none;font-family:var(--font-ar-body);letter-spacing:0;text-transform:none}
+html[dir="rtl"] .dawn__mast-b{font-size:20px;font-weight:800}
+.dawn canvas,.dawn__hot{inset-inline-start:30px;width:calc(100% - 30px)}
+.dawn__say{inset-inline-start:40px}
+@media (max-width:599.98px){.dawn__mast{width:24px;bottom:var(--cap,0px)}.dawn__mast-b{font-size:14px}.dawn__mast-s{display:none}.dawn canvas,.dawn__hot{inset-inline-start:24px;width:calc(100% - 24px)}.dawn__say{inset-inline-start:0}}
+.dawn__hud{inset-inline-start:38px}
+@media (max-width:599.98px){.dawn__hud{inset-inline-start:30px}}
