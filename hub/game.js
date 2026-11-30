@@ -58,7 +58,7 @@
   function rankAt(D, encre) { var r = 1; D.ranks.forEach(function (R, i) { if (encre >= R.at) r = i + 1; }); return r; }
   /* the whole profile: Encre and where it comes from, each book's count, the rank (earned now, and shown: never lower than the highest reached) */
   function compute(D, get, s) {
-    var P = { encre: 0, parts: { district: 0, side: 0, act: 0, book: 0, enq: 0, seal: 0, episode: 0 }, books: {} }, pts = D.pts;
+    var P = { encre: 0, parts: { district: 0, side: 0, act: 0, book: 0, enq: 0, seal: 0, episode: 0, arcade: 0 }, books: {} }, pts = D.pts;
     D.books.forEach(function (b) {
       var got = bookDone(get, b), all = 0;
       b.acts.forEach(function (a) {
@@ -76,7 +76,10 @@
     P.parts.enq = Math.floor(xp / pts.enqDiv);
     P.parts.seal = Math.min(ns, D.seals.n);
     P.parts.episode = s ? Object.keys(s.ep).length : 0;
-    P.encre = P.parts.district * pts.district + P.parts.side * pts.side + P.parts.act * pts.act + P.parts.book * pts.book + P.parts.enq + P.parts.seal * pts.seal + P.parts.episode * pts.episode;
+    /* the arcade (assets/arcade/, 2026-11-29): a game pays once, when first cleared; a best score never pays again */
+    var ar = D.arcade ? get(D.arcade.key) : null;
+    if (ar && typeof ar === 'object' && ar.g && typeof ar.g === 'object') D.arcade.ids.forEach(function (id) { var x = ar.g[id]; if (x && typeof x === 'object' && x.clear) P.parts.arcade++; });
+    P.encre = P.parts.district * pts.district + P.parts.side * pts.side + P.parts.act * pts.act + P.parts.book * pts.book + P.parts.enq + P.parts.seal * pts.seal + P.parts.episode * pts.episode + P.parts.arcade * (pts.arcade || 0);
     P.earned = rankAt(D, P.encre);
     P.rank = Math.max(P.earned, s ? s.rank : 1);
     var nx = D.ranks[P.rank];          // the next rank (index = rank, since ranks are 1-based)

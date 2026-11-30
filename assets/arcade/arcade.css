@@ -1,0 +1,113 @@
+/* Numidea Labs — the arcade's shell (assets/arcade/arcade.js): the doors, the start and result cards, the dialog.
+   The cards wear the game-UI kit (paper, ink, red stamp) on every game so the arcade reads as one place; each
+   game's own screen has its own look (owner's pick, 2026-11-29). Own tokens, so it sits on any page's sheet. */
+.arc-modal,.arc-inline{--a-paper:#f3e8d2;--a-card:#fbf4e4;--a-ink:#1d1712;--a-mute:#5e4f40;--a-red:#c0392b;--a-red-ink:#fff7ec;--a-line:#d4c09e;--a-ok:#2f6b3a;
+  --a-head:var(--font-head,var(--f-cond,"Archivo Condensed","Arial Narrow",sans-serif));--a-mono:var(--font-mono,"Geist Mono",ui-monospace,monospace);
+  font-family:var(--font-body,"Geist",system-ui,sans-serif);color:var(--a-ink);line-height:1.45;text-align:start}
+.arc-modal{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:rgba(12,9,7,.72);backdrop-filter:blur(3px)}
+.arc-modal .arc-box{width:min(100%,880px);max-height:100%;display:flex;flex-direction:column;background:#0d0a08;border:2px solid var(--a-ink);box-shadow:6px 6px 0 var(--a-red);overflow:auto}
+html[dir="rtl"] .arc-modal .arc-box{box-shadow:-6px 6px 0 var(--a-red)}
+.arc-inline{position:absolute;inset:0;z-index:5;display:flex}
+.arc-inline .arc-box{flex:1;display:flex;flex-direction:column;background:#0d0a08;min-height:0}
+.arc-host{position:relative}
+.arc-modal[data-game="runner"] .arc-stage,.arc-inline[data-game="runner"] .arc-stage{background:#0d0a08 url(../illus/road-404-1200.webp) 50% 100%/cover}
+.arc-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.arc-cv{display:block;width:100%;height:auto;max-height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.arc-inline .arc-cv{width:auto;height:100%;max-width:100%}
+.arc-bar{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#15110d;color:#f3e8d2;font:600 12px/1 var(--a-mono);letter-spacing:.04em}
+.arc-bar:empty{display:none}
+.arc-hud{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arc-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+
+/* the cards */
+.arc-card{color-scheme:light;position:relative;margin:auto;width:min(100% - 24px,520px);max-height:calc(100% - 16px);overflow:auto;background:var(--a-card);border:2px solid var(--a-ink);box-shadow:4px 4px 0 var(--a-ink);padding:16px 16px 14px;margin-block:12px}
+.arc-inline .arc-card{padding:10px 12px;font-size:13px;margin-block:8px}
+.arc-title{font:var(--head-weight,900) clamp(22px,4vw,34px)/1 var(--a-head);text-transform:uppercase;letter-spacing:.01em;margin:4px 0 8px;color:var(--a-ink)}
+.arc-inline .arc-title{font-size:20px;margin:2px 0 4px}
+.arc-how{margin:0 0 8px;color:var(--a-ink)}
+.arc-keys,.arc-best{margin:0 0 8px;font:500 12px/1.4 var(--a-mono);color:var(--a-mute)}
+.arc-stamp{float:inline-end;display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 6px 10px;transform:rotate(-6deg)}
+.arc-stamp b{display:grid;place-items:center;width:46px;height:46px;border:2.5px solid var(--a-red);border-radius:50%;color:var(--a-red);font:700 24px/1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.arc-stamp small{font:600 9.5px/1.1 var(--a-mono);color:var(--a-red);letter-spacing:.03em;text-align:center;max-width:90px}
+.arc-inline .arc-stamp b{width:34px;height:34px;font-size:18px}
+.arc-toggles{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0 12px;clear:both}
+.arc-tg{display:flex;align-items:flex-start;gap:8px;cursor:pointer;flex:1 1 220px}
+.arc-tg input{accent-color:var(--a-red);width:18px;height:18px;margin:2px 0 0;flex:none}
+.arc-tg b{display:block;font-size:14px}.arc-tg small{display:block;color:var(--a-mute);font-size:12px}
+.arc-inline .arc-tg small{display:none}
+.arc-row{display:flex;flex-wrap:wrap;gap:10px}
+.arc-btn{all:unset;box-sizing:border-box;cursor:pointer;font:700 14px/1 var(--a-mono);letter-spacing:.06em;text-transform:uppercase;padding:12px 18px;border:2px solid var(--a-ink);min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.arc-btn:focus-visible{outline:3px solid var(--a-red);outline-offset:3px}
+.arc-go{background:var(--a-red);color:var(--a-red-ink);box-shadow:3px 3px 0 var(--a-ink)}
+.arc-go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--a-ink)}
+.arc-go[disabled]{opacity:.5;cursor:default}
+.arc-ghost{background:transparent;color:inherit}
+.arc-snd{padding:8px 12px;min-height:36px;font-size:12px}
+.arc-bar .arc-btn{border-color:#f3e8d2;color:#f3e8d2;padding:6px 10px;min-height:32px;font-size:11px}
+.arc-inline .arc-btn{padding:9px 12px;min-height:40px;font-size:12px}
+.arc-score{margin:0 0 8px;font:600 14px/1.3 var(--a-mono)}
+.arc-score b{font:900 28px/1 var(--a-head);margin-inline-end:8px;vertical-align:-3px}
+.arc-new{display:inline-block;background:var(--a-red);color:var(--a-red-ink);padding:3px 7px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-3deg)}
+.arc-old{color:var(--a-mute);font-size:12px}
+.arc-prize{display:flex;flex-direction:column;gap:2px;margin:4px 0 8px;padding:8px 10px;border:2px dashed var(--a-red);background:#fff2e2;transform:rotate(-1deg)}
+.arc-prize b{color:var(--a-red);font:800 16px/1.2 var(--a-mono)}.arc-prize span{font-size:13px}
+.arc-card--end.is-win .arc-title{color:var(--a-red)}
+@media (prefers-reduced-motion:no-preference){
+  .arc-card{animation:arc-in .25s cubic-bezier(.2,.9,.3,1.2) both}
+  @keyframes arc-in{from{transform:translateY(10px) scale(.96);opacity:0}}
+}
+html.motion-off .arc-card{animation:none}
+html.arc-on .cast-dock{visibility:hidden}
+html.arc-laser-on .cast-dock .cast-kb{visibility:hidden}   /* Kūro has jumped out of the dock after the dot */
+
+/* the doors: small, in the page's own picture, never a banner */
+.arc-door{all:unset;box-sizing:border-box;position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.arc-door:focus-visible{outline:3px solid #ff5a3c;outline-offset:3px;border-radius:6px}
+/* 404: over Kūro on the marker (the picture is a 3:2 cover, bottom-anchored); a kana stamp sits at his paws */
+.arc-door--404{left:61%;top:39%;width:15%;height:30%;border-radius:40% 40% 10% 10%}
+html[dir="rtl"] .arc-door--404{left:61%;right:auto}
+.arc-door-k{position:absolute;right:-18%;top:-8%;display:grid;place-items:center;width:26px;height:26px;border:2px solid #ff5a3c;border-radius:50%;color:#ff5a3c;font:700 14px/1 "Hiragino Mincho ProN","Yu Mincho",serif;background:rgba(13,10,8,.55);transform:rotate(-8deg) scale(.9);opacity:.85}
+.arc-door--404:hover .arc-door-k,.arc-door--404:focus-visible .arc-door-k{opacity:1;transform:rotate(-8deg) scale(1.08)}
+/* the Scène: a bug on the first screenshot */
+.arc-has-bug{position:relative}
+.arc-door--bug{right:6%;top:14%;width:44px;height:44px;display:grid;place-items:center;z-index:2}
+.arc-bug{display:block;width:18px;height:22px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 22'%3E%3Cg stroke='%231d1712' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3 8 0.8 6.5M15 8l2.2-1.5M2.5 12.5H0.5M15.5 12.5h2M3 16.5 1 18.5M15 16.5l2 2M7 4.5 5.5 1.5M11 4.5l1.5-3'/%3E%3C/g%3E%3Cellipse cx='9' cy='13' rx='6' ry='7.5' fill='%23c0392b' stroke='%231d1712' stroke-width='1.6'/%3E%3Ccircle cx='9' cy='6' r='3' fill='%231d1712'/%3E%3Cpath d='M9 6.5v13.5' stroke='%231d1712' stroke-width='1.2'/%3E%3Ccircle cx='6.5' cy='11' r='1.1' fill='%231d1712'/%3E%3Ccircle cx='11.5' cy='15' r='1.1' fill='%231d1712'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.motion-off) .arc-door--bug .arc-bug{animation:arc-crawl 9s steps(1,end) infinite}
+  @keyframes arc-crawl{0%,62%{transform:translate(0,0) rotate(0)}64%{transform:translate(-3px,-2px) rotate(-14deg)}67%{transform:translate(-7px,-3px) rotate(-14deg)}70%{transform:translate(-9px,-3px) rotate(8deg)}73%,96%{transform:translate(-11px,-1px) rotate(90deg)}98%{transform:translate(-5px,0) rotate(40deg)}}
+}
+.arc-door--bug .arc-bug{filter:drop-shadow(0 0 1.5px #f3e8d2) drop-shadow(0 0 1px #f3e8d2)}
+.arc-door--bug:hover .arc-bug{transform:scale(1.25) rotate(20deg)}
+/* the Studio: the rack, standing at the foot of the hosting card, its LEDs blinking */
+.arc-has-rack{position:relative}
+.arc-door--rack{position:relative;flex:none;align-self:flex-end;margin-inline-start:auto;width:44px;height:60px;padding:0 11px;transform:rotate(4deg)}
+
+.arc-door--rack img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35))}
+.arc-leds{position:absolute;left:41%;top:22%;width:18%;height:3px;background:repeating-linear-gradient(90deg,#4cff8a 0 2px,transparent 2px 5px);opacity:.9}
+@media (prefers-reduced-motion:no-preference){html:not(.motion-off) .arc-leds{animation:arc-led 1.33s steps(2,jump-none) infinite}@keyframes arc-led{50%{opacity:.25}}}
+.arc-door--rack:hover{transform:rotate(-4deg)}
+/* the dock: a laser pen at Kūro's side */
+.arc-door--laser{position:absolute;width:44px;height:44px;display:grid;place-items:center;top:-10px;inset-inline-start:-80px;z-index:3;pointer-events:auto}
+.arc-pen{display:block;width:20px;height:6px;border-radius:3px;background:linear-gradient(90deg,#2a2420 0 75%,#888 75% 85%,#ff2a1a 85%);transform:rotate(-35deg);box-shadow:0 0 0 1.5px #f3e8d2}
+.arc-door--laser:hover .arc-pen,.arc-door--laser[aria-pressed="true"] .arc-pen{box-shadow:0 0 0 1.5px #f3e8d2,0 0 8px #ff2a1a}
+/* a door not opened yet breathes once in a while (not under reduced motion) */
+@media (prefers-reduced-motion:no-preference){
+  html:not(.motion-off) .arc-door.is-new .arc-door-k,html:not(.motion-off) .arc-door--rack.is-new,html:not(.motion-off) .arc-door--laser.is-new .arc-pen{animation:arc-nudge 6s ease-in-out infinite}
+  @keyframes arc-nudge{0%,88%,100%{translate:0 0}91%{translate:0 -3px}94%{translate:0 0}96%{translate:0 -2px}}
+}
+
+/* the arcade room, in the Librairie's passport */
+.arc-room{margin:24px 0 0;padding:14px 14px 10px;border:2px solid currentColor;position:relative}
+.arc-room-h{margin:0 0 2px;font:900 20px/1.1 var(--font-head,var(--f-cond,sans-serif));text-transform:uppercase}
+.arc-room-d{margin:0 0 10px;font-size:13px;opacity:.8}
+.arc-room-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.arc-tile{display:flex;gap:10px;align-items:center;padding:6px 8px;border:1.5px dashed currentColor;opacity:.55}
+.arc-tile.is-seen,.arc-tile.is-clear{opacity:1;border-style:solid}
+.arc-tile-k{display:grid;place-items:center;flex:none;width:36px;height:36px;border:2px solid currentColor;border-radius:50%;font:700 18px/1 "Hiragino Mincho ProN","Yu Mincho",serif}
+.arc-tile.is-clear .arc-tile-k{border-color:#c0392b;color:#c0392b;transform:rotate(-8deg)}
+.arc-tile-t{display:flex;flex-direction:column;min-width:0}.arc-tile-t a{font-weight:700;color:inherit}.arc-tile-t small{font-size:11.5px;opacity:.8}
+
+/* the laser toy (laser.js): a layer over the page while it plays */
+.arc-laser{position:fixed;inset:0;z-index:2147482000;cursor:none;touch-action:none}
+.arc-laser canvas{display:block;width:100%;height:100%}
+.arc-laser-tip{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(13,10,8,.85);color:#f3e8d2;font:600 12px/1.3 var(--font-mono,ui-monospace,monospace);padding:8px 12px;border:1.5px solid #f3e8d2;pointer-events:auto;cursor:pointer;max-width:calc(100% - 32px);text-align:center}
