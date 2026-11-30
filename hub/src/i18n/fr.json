@@ -6306,7 +6306,7 @@
         "done": "fait"
       },
       "live": "Quartier {i} sur {N} : {q}",
-      "done": "Quartier fait. {s} rejoint votre sac.",
+      "done": "Quartier fait 完了. {s} rejoint votre sac.",
       "stamp": "Fait",
       "zoom": "Voir l’affiche en grand",
       "close": "Fermer",
@@ -6415,9 +6415,9 @@
         "upK": "Nouveau rang",
         "rank": "Rang {n} · {name}",
         "barLabel": "Vers le rang suivant",
-        "next": "Encore {n} Encre avant « {name} »",
-        "max": "Dernier rang atteint. La Lanterne est à vous.",
-        "up": "Rang atteint : {name}. Un dessin rejoint votre carnet.",
+        "next": "Encore {n} Encre 墨 avant « {name} »",
+        "max": "Rang max 最高. La Lanterne est à vous, senpai.",
+        "up": "Niveau supérieur レベルアップ : {name}. Un dessin rejoint votre carnet.",
         "close": "Fermer",
         "code": "Code {code} : −5 % sur ton sac au comptoir, une fois par client.",
         "comK": "Commission",
@@ -6453,12 +6453,12 @@
           "9": "Yasser fait une sieste sur son bureau.",
           "10": "Yasser lève les bras : c’est gagné."
         },
-        "tape": "Quartier terminé",
+        "tape": "完了 Quartier fait",
         "tapeBook": "Livre terminé",
         "unit": "Encre",
         "rankOf": "Rang {n} / {N}",
         "comH": "Le studio le fait pour vous.",
-        "tapeCase": "Enquête résolue",
+        "tapeCase": "解決 Enquête résolue",
         "tapeSeal": "Sceau trouvé",
         "tapeEp": "Épisode terminé",
         "badge": "Rang {n} · {name} · reprendre",
@@ -9220,7 +9220,7 @@
         "kuro": {
           "btn": "LE LIVRET",
           "label": "Kūro, le chat noir, endormi sur le comptoir. Bouton : le livret.",
-          "line": "Kūro dort sur le comptoir et juge chaque réponse. Touchez-le pour le livret : titre, flammes, outils. Il n’explique rien.",
+          "line": "Kūro, chat noir 黒猫, dort sur le comptoir et juge chaque réponse. Touchez-le pour le livret : titre, flammes, outils. Il n’explique rien.",
           "name": "Kūro",
           "word": "Kūro"
         },
@@ -9513,7 +9513,7 @@
       "v": {
         "kuro": {
           "hit": {
-            "0": "Tamponné.",
+            "0": "Tamponné 印.",
             "1": "Exact.",
             "2": "Kūro valide.",
             "3": "Juste.",
@@ -9521,7 +9521,7 @@
           },
           "miss": {
             "0": "Non.",
-            "1": "Presque. Non.",
+            "1": "Presque. Non. (¬_¬)",
             "2": "Relis.",
             "3": "Pas ça.",
             "4": "Un autre."

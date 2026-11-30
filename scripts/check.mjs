@@ -2047,4 +2047,25 @@ for (const spec of [
     : ok(`SEO: ${indexable.length} indexable pages${LEGAL_PUBLISHED ? '' : ' (legal/ from its template, until it is published)'} with title, 50-160 character descriptions, og/twitter tags, image sizes and one h1 (per language block on legal/); 404 noindex; robots.txt, hreflang and JSON-LD hold (${ldUrls} JSON-LD site URLs, all under BASE)`);
 }
 
+// Kūro's voice (BRAND.md "The world's voice", amended 2026-11-30): a kana or kanji stamp, or a kaomoji, may stand
+// only in the game and world keys below. Everything a buyer or a search engine reads (the home, prices, titles,
+// descriptions, buttons, the privacy lines) stays in the plain register, so this fails on a stamp anywhere else.
+{
+  const STAMP = /[々぀-ヿ㐀-鿿ｦ-ﾟ]|\(¬_¬\)|ω/;
+  const VOICE = [/^lant\.ui\.game\./, /^lant\.ui\.done$/, /^lant\.enq\.v\.kuro\./, /^lant\.enq\.ring\.kuro\./, /^lant\.cast\./, /^start\.codex\.e\./];
+  const flatOf = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o)) (v && typeof v === 'object' && !Array.isArray(v)) ? flatOf(v, p + k + '.', out) : (out[p + k] = v); return out; };
+  const off = [];
+  for (const l of ['fr', 'en', 'ar']) {
+    for (const [k, v] of Object.entries(flatOf(JSON.parse(read(`hub/src/i18n/${l}.json`)))))
+      if (STAMP.test(JSON.stringify(v)) && !VOICE.some((r) => r.test(k))) off.push(`hub ${l} ${k}`);
+    for (const [k, v] of Object.entries(DICT[l] || {})) if (STAMP.test(JSON.stringify(v))) off.push(`home ${l} ${k}`);
+  }
+  for (const f of PAGES) {
+    const h = read(f), head = [/<title>([^<]*)<\/title>/.exec(h)?.[1], /<meta name="description" content="([^"]*)"/.exec(h)?.[1]].join(' ');
+    if (STAMP.test(head)) off.push(`${f} title or description`);
+  }
+  off.length ? bad(`Kūro's voice: a stamp or kaomoji outside the game and world keys: ${off.slice(0, 8).join('; ')}${off.length > 8 ? ` and ${off.length - 8} more` : ''}`)
+    : ok("Kūro's voice: stamps and kaomoji only in the game and world keys; home, prices, titles and descriptions plain");
+}
+
 process.exit(fail);
