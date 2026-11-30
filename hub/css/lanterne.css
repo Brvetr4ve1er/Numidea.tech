@@ -1092,3 +1092,6 @@ html:not(.motion-off) .gm-chip--ping{animation:gm-ping 900ms ease-out 1}
 .lt-size .ts-btn{min-width:48px;min-height:44px;padding:0 8px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);font-weight:800;cursor:pointer}
 .lt-size .ts-btn[data-ts="1"]{font-size:var(--fs-body)}.lt-size .ts-btn[data-ts="2"]{font-size:var(--fs-lead)}
 .lt-size .ts-btn[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+
+/* Kūro's voice (BRAND.md, 2026-11-30): a kana or kanji stamp beside its word, or a kaomoji; hidden from screen readers in the markup */
+.kana{font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;font-weight:700;font-size:.9em;letter-spacing:0;text-transform:none;opacity:.86;unicode-bidi:isolate;white-space:nowrap}
