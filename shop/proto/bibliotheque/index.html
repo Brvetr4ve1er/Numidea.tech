@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Bac à sable · La Bibliothèque · Tr4velerz</title>
+<link rel="stylesheet" href="/proto/proto.css">
+</head>
+<body>
+<div class="pr-note"><span><a href="/proto/">← Le Quartier</a> · BAC À SABLE, round 1</span><button class="pr-crk" type="button" data-cracks>Voir les fissures</button></div>
+
+<section class="room">
+  <div class="room-in">
+    <h1>La Bibliothèque</h1>
+    <div class="say"><img src="/assets/kuro/loaf.webp" alt="" width="70"><span><b style="font:700 .6875rem/1 var(--f-mono);letter-spacing:.14em;color:var(--hot-deep);display:block">KŪRO</b>Trois étagères. Les mangas en haut, les carnets de la Lanterne au milieu, les cours en bas. Les livres de la Lanterne se lisent gratuitement chez Numidea : ici tu achètes l'objet.</span></div>
+
+    <div class="lshelf">
+      <h2>Mangas <small>Les histoires de Yasser et Kūro, sur papier</small></h2>
+      <div class="plank">
+        <div class="book"><div class="cover manga"><span class="lbl">Vol. 1 · ?</span></div><div class="slip">Titre ?<div class="price q">Prix ?</div></div></div>
+        <div class="book"><div class="cover manga" style="filter:hue-rotate(160deg)"><span class="lbl">Vol. 2 · ?</span></div><div class="slip">Existe-t-il ?<div class="price q">Prix ?</div></div></div>
+        <div class="book"><div class="cover manga" style="filter:grayscale(1)"><span class="lbl">Artbook ?</span></div><div class="slip">Idée, pas un produit</div></div>
+      </div>
+      <div class="crack"><b>FISSURE 6</b>Je n'ai aucun manga réel dans le catalogue : titres, nombre de pages, prix, imprimé ou PDF ?</div>
+    </div>
+
+    <div class="lshelf">
+      <h2>Lire en cases <small>Aperçu du manga, à faire défiler</small></h2>
+      <div class="toon" style="background:transparent;padding:0"><div class="toon-col" style="max-width:520px">
+        <div class="pnl tall panv" style="background-image:url(/proto/img/bank-desk.webp)"><span class="cap">Chapitre 1 · Le message</span><span class="bub" style="right:6%;bottom:14%">« Votre carte est bloquée. Cliquez ici. »</span></div>
+        <div class="pnl sq" style="background:#efe6d8"><img class="fig" src="/assets/kuro/shook.webp" alt="" style="left:18%"><span class="sfx" style="right:6%;top:10%">NON.</span></div>
+        <div class="pnl wide pan" style="background-image:url(/proto/img/argent-a1.webp)"><span class="cap">Le lendemain, au bureau de poste.</span></div>
+      </div></div>
+      <div class="crack"><b>FISSURE 6</b>Ces cases sont fausses, montées avec des illustrations existantes. Il faut les vraies planches du manga (ou un chapitre 1 écrit) pour que ce lecteur vende quelque chose.</div>
+    </div>
+
+    <div class="lshelf">
+      <h2>Carnets de la Lanterne <small>Le livre gratuit en ligne, le carnet imprimé ici</small></h2>
+      <div class="plank" id="carnets"></div>
+      <div class="crack"><b>FISSURE 1</b>Si on met le texte complet ici ET sur numedialab, Google voit une copie. Ici : seulement l'objet + un lien « lire gratuit ».</div>
+    </div>
+
+    <div class="lshelf">
+      <h2>Cours <small>Ce qu'une page web ne peut pas être</small></h2>
+      <div class="plank">
+        <a class="book" href="/proto/cours/banque/"><div class="cover" style="background-image:url(/proto/img/bank-desk.webp);background-position:30% 50%"><span class="lbl">Banque · le cours</span></div><div class="slip">Carnet + cahier + 1 appel<div class="price q">Prix ?</div></div></a>
+        <div class="book"><div class="cover" style="background-image:url(/proto/img/argent-a1.webp)"><span class="lbl">Argent · le cours</span></div><div class="slip">Déjà vendu sur numedialab (Appel 60 min)</div></div>
+      </div>
+      <div class="crack"><b>FISSURE 3 + 4</b>« Argent » est déjà au comptoir numedialab. Et sans compte client, un cours payant = un code envoyé sur WhatsApp.</div>
+    </div>
+  </div>
+</section>
+
+<script src="/proto/proto.js"></script>
+<script>
+{
+const NUM='https://www.numedialab.dev/hub/lanterne/';
+const B=[['banque','Banque','bank-desk','30% 50%'],['argent','Argent','argent-a1','50% 30%'],['web3','Web3','web3-a1','50% 40%'],['route','La route','route-a1','50% 40%'],['marque','Marque','marque-a1','50% 40%'],['jeu','Le jeu','jeu-a1','50% 40%']];
+document.getElementById('carnets').innerHTML=B.map(([s,n,img,pos],i)=>`<div class="book"><div class="cover" style="background-image:url(/proto/img/${img}.webp);background-position:${pos}"><span class="lbl">Carnet ${n}</span></div><div class="slip"><a href="${NUM}${s}.html">Lire gratuit ↗</a><div class="price q">${i?'Plus tard':'Prix ?'}</div></div></div>`).join('');
+}
+</script>
+</body>
+</html>
