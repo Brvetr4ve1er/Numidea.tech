@@ -51,6 +51,8 @@ jobs:
           package-manager-cache: false
       - name: Invariants (check + theme contract)
         run: node scripts/check.mjs && node scripts/themes-check.mjs
+      - name: Money code (signed quotes, cart, capture, webhook; PayPal mocked)
+        run: node scripts/pay-test.mjs
       - name: Install (no browser download)
         id: install
         if: ${{ !cancelled() }}

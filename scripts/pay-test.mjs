@@ -142,3 +142,53 @@ t('an empty environment offers no PayPal at all (production today)', () => {
   const e = await run({ ...ENV, PAYPAL_ENV: 'live' }, H, approved);
   t('live and not proven: the hook stays off too', () => { assert.equal(e.code, 503); assert.equal(e.calls.length, 0); });
 }
+
+/* The checkout route itself (api/pay.js handler), end to end with fetch mocked: no PayPal call. A signed quote, a
+   tampered quote, the counter's cart, a capture and a foreign origin. Added 2026-12-01 after the quote branch shipped
+   calling an identifier that no longer existed: every quote payment answered 502 and no gate ran this handler. */
+{
+  const { default: pay } = await import('../api/pay.js');
+  const ENV = { PAYPAL_CLIENT_ID: 'id', PAYPAL_CLIENT_SECRET: 'x', PAY_LINK_SECRET: S };
+  const call = async (body, origin = 'https://www.numedialab.dev') => {
+    const calls = [], saved = { ...process.env }, f = globalThis.fetch, log = console.log;
+    Object.assign(process.env, ENV);
+    globalThis.fetch = async (url, o = {}) => {
+      calls.push({ url: String(url), body: o.body });
+      const j = /oauth2/.test(url) ? { access_token: 'T' }
+        : /\/capture$/.test(url) ? { status: 'COMPLETED', purchase_units: [{ reference_id: 'Q-2026-014', payments: { captures: [{ id: 'CAP', amount: { value: '600.00' } }] } }] }
+        : { id: 'ORDER1', links: [{ rel: 'payer-action', href: 'https://www.sandbox.paypal.com/checkoutnow?token=ORDER1' }] };
+      return { ok: true, status: 200, json: async () => j };
+    };
+    console.log = () => {};
+    let code, out; const res = { setHeader() {}, status(c) { code = c; return { json: (o) => { out = o; return code; } }; } };
+    try { await pay({ method: 'POST', headers: { origin, 'x-real-ip': `10.0.0.${calls.length}` }, body }, res); } finally {
+      globalThis.fetch = f; console.log = log;
+      for (const k of Object.keys(process.env)) if (!(k in saved)) delete process.env[k];
+      Object.assign(process.env, saved);
+    }
+    return { code, out, calls };
+  };
+  const q = await call({ op: 'create', lang: 'fr', ...ok, sig });
+  t('a signed quote opens a PayPal order for exactly the signed amount', () => {
+    assert.equal(q.code, 200, JSON.stringify(q.out));
+    assert.ok(q.out.approve);
+    const order = JSON.parse(q.calls.find((c) => /\/v2\/checkout\/orders$/.test(c.url)).body);
+    assert.deepEqual(order.purchase_units[0].amount, { currency_code: 'EUR', value: '600.00' });
+  });
+  const bad = await call({ op: 'create', lang: 'fr', ...ok, amt: '6.00', sig });
+  t('a quote whose amount was changed is refused before any order', () => {
+    assert.equal(bad.code, 400); assert.equal(bad.out.error, 'link');
+    assert.ok(!bad.calls.some((c) => /\/v2\/checkout\/orders$/.test(c.url)));
+  });
+  const id = ITEMS[0].id;
+  const cart = await call({ op: 'create', mode: 'cart', lang: 'en', bag: [{ id, qty: 1 }], cur: 'EUR', part: 'full' });
+  t('the counter cart opens an order priced by the server', () => {
+    assert.equal(cart.code, 200, JSON.stringify(cart.out)); assert.ok(cart.out.approve);
+    const order = JSON.parse(cart.calls.find((c) => /\/v2\/checkout\/orders$/.test(c.url)).body);
+    assert.equal(order.purchase_units[0].amount.value, price([{ id, qty: 1 }], 'EUR', 'full').amount);
+  });
+  const cap = await call({ op: 'capture', token: 'ORDER1ABCDEF' });
+  t('a capture of an approved order answers paid', () => { assert.equal(cap.code, 200); assert.equal(cap.out.paid, true); });
+  const foreign = await call({ op: 'create', ...ok, sig }, 'https://evil.example');
+  t('a foreign origin is refused before any PayPal call', () => { assert.equal(foreign.code, 403); assert.equal(foreign.calls.length, 0); });
+}
