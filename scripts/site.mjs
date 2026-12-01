@@ -84,6 +84,16 @@ export const DEPLOY = ['index.html', 'en', 'ar', 'tarifs', 'comptoir', 'carte', 
 // which ignores case: the embed's export spells its notes readme.md
 export const DEPLOY_SKIP = ['README.md', '_ds_manifest.json', '.DS_Store'];
 export const isDeploySkipped = (name) => DEPLOY_SKIP.some((s) => s.toLowerCase() === String(name).toLowerCase());
+/* Repository paths inside a deployed folder that are never published (2026-12-01, health review): hub/src holds the
+   Studio's sources (templates, dictionaries, course data and the owner's decision notes; 6.1 MB that no page loads,
+   the build bakes them into hub/ and en|ar/hub/), and hub/i18n.js is the three-language dictionary kept for the gates
+   only (pages load hub/i18n.<lang>.js). Every walker that asks isDeploySkipped() also asks this with the path
+   relative to the repository root. */
+export const DEPLOY_SKIP_PATHS = ['hub/src', 'hub/i18n.js'];
+export const isDeployPathSkipped = (rel) => {
+  const r = String(rel).replace(/\\/g, '/').replace(/^\.\//, '');
+  return DEPLOY_SKIP_PATHS.some((p) => r === p || r.startsWith(p + '/'));
+};
 export const NOT_DEPLOYED = ['.git', '.github', '.claude', '.tmp', '.netlify', '.vercel', 'node_modules', '_site', 'audit',
   // what is left of the second volume's holding folder (« Le web3, sans fumée », the nine modules): published since 2026-11-22 as
   // hub/lanterne/web3-modules.html, its labs (hub/web3x.js), art and strings moved back; only the verbatim cut (chapters.html) and its README stay

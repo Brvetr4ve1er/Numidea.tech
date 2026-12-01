@@ -6,10 +6,10 @@
  */
 import { readdirSync, statSync } from 'node:fs';
 import { join, basename } from 'node:path';
-import { ROOT, DEPLOY, isDeploySkipped } from '../site.mjs';
+import { ROOT, DEPLOY, isDeploySkipped, isDeployPathSkipped } from '../site.mjs';
 
 export function deployFiles() {
-  const walk = (p) => (isDeploySkipped(basename(p)) ? []
+  const walk = (p) => (isDeploySkipped(basename(p)) || isDeployPathSkipped(p) ? []
     : statSync(join(ROOT, p)).isDirectory() ? readdirSync(join(ROOT, p)).sort().flatMap((e) => walk(p + '/' + e)) : [p]);
   return DEPLOY.flatMap(walk);
 }
