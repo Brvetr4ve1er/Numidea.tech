@@ -2213,7 +2213,7 @@ Kūro and the game UI speak a light Japanese and gamer voice; Yasser keeps the d
 | Encre | Encre | حبر | 墨 (sumi) |
 | Sac | Kit | حقيبة | 道具 (dōgu) |
 | Carnet | Notebook | دفتر | 手帳 (techō) |
-| Souvenir | Keepsake | تذكار | お土産 (omiyage) |
+| Souvenir | Keepsake | تذكار | 記念品 (kinenhin) |
 | Épisode | Episode | حلقة | 話 (wa) |
 | Livre terminé | Book done | اكتمل الكتاب | 読了 (dokuryō) |
 | Dernier rang | Max rank | آخر رتبة | 最高 (saikō) |
@@ -2229,7 +2229,7 @@ Kūro and the game UI speak a light Japanese and gamer voice; Yasser keeps the d
 | Secret trouvé | Secret found | سرّ مكتشف | 秘密 (himitsu) |
 | Rare | Rare | نادر | レア (rea) |
 | Légendaire | Legendary | أسطوري | 伝説 (densetsu) |
-| Senpai | Senpai | المعلّم | 先輩 (senpai) |
+| Senpai | Senpai | الزميل الأقدم | 先輩 (senpai) |
 | Bien joué | GG | أحسنت | お見事 (o-migoto) |
 | Encore une | One more run | جولة أخرى | もう一回 (mō ikkai) |
 | Bonne nuit | Good night | تصبح على خير | おやすみ (oyasumi) |

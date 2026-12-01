@@ -261,7 +261,7 @@ function sheet(p, i) {
         <span class="sh-no"><span ${T('ui.sheet')}>${esc(ui('sheet'))}</span> ${n}</span>
         ${heading(p, k)}
         <span class="chip is-${p.status}" ${T(`${k}.status`)}>${esc(statusTxt)}</span>${p.status === 'live' ? `
-        <span class="sh-done"><span class="sh-done__k" aria-hidden="true">済</span><span ${T('ui.delivered')}>${esc(put('ui.delivered', DELIVERED))}</span></span>` : ''}
+        <span class="sh-done"><span class="sh-done__k" aria-hidden="true" lang="ja">済</span><span ${T('ui.delivered')}>${esc(put('ui.delivered', DELIVERED))}</span></span>` : ''}
         <a class="visit" href="${esc(p.url)}" title="${esc(fullHref(p.url))}"${ext ? ' target="_blank" rel="noopener"' : ''}><span ${T('ui.visit')}>${esc(visit)}</span> ${ext ? ARROW.ne : ARROW.e}</a>
       </header>
 
