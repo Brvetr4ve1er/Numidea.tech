@@ -457,22 +457,17 @@
      more. (menu.css came again after it until 2026-11-28, when the menu
      moved to the Studio.) -->
 <link rel="stylesheet" href="../assets/styles.css?v=202612020942">
-<link rel="stylesheet" href="../assets/dawn/dawn.css?v=202612020942">
+<link rel="stylesheet" href="../assets/molten-hero.css?v=202612020942">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
-  <!-- ================= THE HERO (TEMPORARY HERO, 2026-11-28) =================
-       TEMPORARY HERO (2026-11-28): replaced when the owner sends his hero idea.
-       The home's first screen since the game menu moved to the Studio (owner:
-       "the first page should be realistic and professional"). It is the offer
-       band of 2026-11-27, promoted: the page's h1 (the offer's sentence), what
-       it covers, the two ways in and the terms, then the proof in one line
-       and one real client site, delivered and online (Bordj Steel's home
-       page, a still capture: no carousel, no character on this screen). Its
-       classes stay the offer's (.offer, .offer-h, .offer-body, .offer-cta,
-       .offer-terms): scripts/design-check.mjs, build-tarifs.mjs and
-       build-lang.mjs read them. -->
-  <section class="offer hero-pro has-dawn" aria-labelledby="offer-h">
+  <!-- Homepage offer with the Molten Ink treatment. The copy and controls stay in the HTML. -->
+  <section class="offer hero-pro molten-hero" aria-labelledby="offer-h">
+    <div class="molten-wordmark" aria-hidden="true" dir="ltr">
+      <span class="molten-wordmark__name">NUMIDEA</span>
+      <span class="molten-wordmark__script">Labs</span>
+      <canvas class="molten-wordmark__ink"></canvas>
+    </div>
     <h1 class="offer-h" id="offer-h"><span class="kicker" data-i18n="offer.kicker">Website design · Bordj Bou Arréridj, Algeria</span><span data-i18n="offer.title">See your homepage <em>before you pay.</em></span></h1>
     <div class="offer-body">
       <p class="offer-lede" data-i18n="offer.lede">Before you pay anything, we build your new site’s homepage with your own content in 5 working days.<span class="offer-who"> Yasser Hamisse, founder, designs, codes and delivers it himself.</span></p>
@@ -494,12 +489,13 @@
       <p class="offer-terms" data-i18n="offer.terms">Free Preview · registered businesses only · at most 4 a month</p>
       <p class="proof-line hp-proof" data-i18n="proof.line"><span class="pc">4 sites delivered</span> · <span class="pc">reply the next working day</span> · <span class="pc nb">FR · EN · AR</span></p>
     </div>
-    <!-- the dawn studio (assets/dawn/dawn.js): one Canvas 2D scene in a comic-panel frame. The poster is what shows
-         before the script, without it, or if the scene fails; the offer and both contact buttons above never depend on it.
-         Bordj Steel, the case this slot showed until 2026-11-30, leads the work section just below. -->
-    <div class="dawn">
-      <img class="dawn__poster" src="../assets/dawn/poster-720.webp" srcset="../assets/dawn/poster-720.webp 720w, ../assets/dawn/poster-1200.webp 1200w" sizes="(min-width:960px) 46vw, 92vw" alt="Yasser’s studio before dawn: a desk lamp lights an unfinished drawing, Kūro the black cat sits beside a half-open drawer." data-i18n-alt="dawn.alt" width="1200" height="1000" decoding="async" fetchpriority="low">
-    </div>
+    <a class="molten-project" href="#w-bordjsteel">
+      <span class="molten-project__orbit" aria-hidden="true"></span>
+      <span class="molten-project__device" aria-hidden="true">
+        <img src="../assets/work/bordjsteel/m1-416.webp" alt="" width="416" height="900" decoding="async">
+      </span>
+      <span class="molten-project__label">Bordj Steel <span aria-hidden="true">→</span></span>
+    </a>
   </section>
 
 
@@ -1471,6 +1467,7 @@
 
 <script src="../assets/app.js?v=202612020942" defer></script>
 <script src="../assets/carry.js?v=202612020942" defer></script>
+<script src="../assets/molten-hero.js?v=202612020942" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">

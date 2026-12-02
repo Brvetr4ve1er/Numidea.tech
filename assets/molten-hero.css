@@ -1,0 +1,193 @@
+/* A separate art direction for the contemporary homepage offer. */
+main.wrap > section.molten-hero {
+  --molten-paper: #f5d51f;
+  --molten-ink: #17150f;
+  --molten-wash: #3b2c11;
+  --molten-line: rgb(23 21 15 / 35%);
+  background: var(--molten-paper);
+  color: var(--molten-ink);
+  box-shadow: 0 0 0 100vmax var(--molten-paper);
+  isolation: isolate;
+  gap: var(--s-4);
+  padding-block: calc(var(--nav-h) + var(--s-4)) var(--s-7);
+}
+
+.molten-hero .molten-wordmark {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  gap: .12em;
+  padding-block: .16em .24em;
+  border-bottom: 1px solid var(--molten-line);
+  color: var(--molten-ink);
+  font-size: clamp(2.875rem, 13.1vw, 12rem);
+  line-height: .79;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.molten-wordmark__name {
+  font-family: 'Archivo Condensed', 'Archivo Condensed Fallback', sans-serif;
+  font-weight: 900;
+  letter-spacing: -.045em;
+}
+
+.molten-wordmark__script {
+  padding-inline: .07em .12em;
+  font-family: 'Brush Script MT', 'Segoe Script', Georgia, serif;
+  font-size: .91em;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -.065em;
+}
+
+.molten-wordmark__ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.molten-hero .offer-h,
+html[dir="ltr"] .molten-hero .offer-h,
+html[dir="rtl"] .molten-hero .offer-h {
+  align-self: start;
+  color: var(--molten-ink);
+}
+
+html .molten-hero .offer-h em {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: .055em;
+  text-underline-offset: .12em;
+}
+
+.molten-hero .offer-h .kicker {
+  color: var(--molten-wash);
+}
+
+.molten-hero .offer-lede,
+.molten-hero .offer-who,
+.molten-hero .offer-terms {
+  color: var(--molten-wash);
+}
+
+html .molten-hero .hp-proof {
+  margin-top: var(--s-3);
+}
+
+.molten-hero .hp-proof .pc {
+  background: transparent;
+  color: var(--molten-ink);
+  border-color: var(--molten-line);
+}
+
+.molten-hero .offer-cta > .btn-primary {
+  color: var(--molten-paper);
+  background: var(--molten-ink);
+  border-color: var(--molten-ink);
+  box-shadow: none;
+}
+
+.molten-hero .offer-cta > .btn-teal {
+  color: var(--molten-ink);
+  background: transparent;
+  border-color: var(--molten-ink);
+  box-shadow: none;
+}
+
+.molten-hero :is(.offer-cta > a, .molten-project):focus-visible {
+  outline: 2px solid var(--molten-ink);
+  outline-offset: 4px;
+}
+
+.molten-hero .molten-project {
+  display: grid;
+  grid-column: 1 / -1;
+  justify-items: center;
+  justify-self: center;
+  width: min(100%, 23rem);
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--s-3);
+  color: var(--molten-ink);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.molten-project__orbit {
+  position: absolute;
+  z-index: -1;
+  top: 48%;
+  left: 50%;
+  width: 90%;
+  aspect-ratio: 2.8;
+  transform: translate(-50%, -50%) rotate(-19deg);
+  border: 1px solid var(--molten-line);
+  border-radius: 50%;
+  box-shadow: 0 0 0 10px rgb(23 21 15 / 6%);
+}
+
+.molten-project__device {
+  display: block;
+  width: clamp(6.8rem, 13vw, 12rem);
+  aspect-ratio: 416 / 900;
+  padding: .34rem;
+  transform: rotate(-11deg);
+  border: 2px solid #100e0b;
+  border-radius: 14% / 7%;
+  background: linear-gradient(132deg, #fff5ba, #756b4b 33%, #181713 65%, #d5bf79);
+  overflow: hidden;
+  box-shadow: .45rem .75rem 0 #251b0f, 1rem 1.4rem 2rem rgb(47 34 10 / 35%);
+}
+
+.molten-project__device img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: inherit;
+}
+
+.molten-project__label {
+  display: block;
+  margin-block-start: var(--s-6);
+  color: var(--molten-ink);
+  font-family: var(--font-body);
+  font-size: var(--t-small);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .molten-project__device { transition: transform .26s ease-out; }
+  .molten-project:hover .molten-project__device { transform: rotate(-6deg) translateY(-5px); }
+}
+
+@media (min-width: 960px) {
+  main.wrap > section.molten-hero { min-height: 0; align-content: start; }
+  .molten-hero > .molten-wordmark { grid-row: 1; }
+  .molten-hero > .offer-h { grid-column: 1 / span 8; grid-row: 2; align-self: end; }
+  .molten-hero > .offer-body { grid-column: 1 / span 8; grid-row: 3; }
+  .molten-hero > .molten-project { grid-column: 9 / -1; grid-row: 2 / span 2; }
+  .molten-hero .offer-cta { flex-flow: row wrap; }
+}
+
+@media (max-width: 599px) {
+  main.wrap > section.molten-hero {
+    padding-block-start: calc(var(--nav-h) + var(--s-2));
+    row-gap: var(--s-3);
+  }
+  .molten-hero .molten-wordmark { font-size: clamp(2.35rem, 13vw, 4.6rem); }
+  .molten-hero .offer-lede { font-size: var(--t-body); }
+  .molten-hero .offer-cta { margin-block-start: var(--s-4); }
+  .molten-project__label { margin-block-start: var(--s-4); }
+}
