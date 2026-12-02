@@ -262,7 +262,7 @@ export function lanterne(ctx) {
   const DOORS = [['../#work', 'travaux'], ['../#pricing', 'tarifs'], ['./', 'lanterne'], ['../', 'atelier'], ['../#contact', 'contact']];
   const doorBar = `<nav class="cmd-bar lt-doors" data-i18n-aria="door.aria">${DOORS.map(([href, k]) => `<a class="cmd-slab" href="${href}"${k === 'lanterne' ? ' aria-current="true"' : ''} data-i18n="door.${k}.label"></a>`).join('')}</nav>`;
   const doorList = `<ul class="menu__doors">${[...DOORS.slice(0, 4), ['../bible/', 'bible'], DOORS[4]].map(([href, k]) => `<li><a class="menu__door" href="${href}"${k === 'lanterne' ? ' aria-current="true"' : ''}><span data-i18n="door.${k}.label"></span><small data-i18n="door.${k}.sub"></small></a></li>`).join('')}</ul>`;
-  const WM = `<a class="st-wm mast__word" href="../../" data-i18n-aria="nav.home" dir="ltr"><span class="st-wm__t"><span>NUMIDEA</span> <span class="st-wm__l">LABS</span></span><span class="st-wm__kana" aria-hidden="true">ヌミディア・ラボ</span></a>
+  const WM = `<a class="st-wm mast__word" href="../../" data-i18n-aria="nav.home" dir="ltr"><span class="st-wm__t"><span>NUMIDEA</span> <span class="st-wm__l">LABS</span></span><span class="st-wm__kana" aria-hidden="true" lang="ja">ヌミディア・ラボ</span></a>
   ${doorBar}`;
   /* an atlas's and the toolbox's foot: the shelf's colophon (hub/src/lanterne/shelf.html) without its skyline; the way
      home, the Librairie, the Studio, the world, the prices and WhatsApp (L-16) */
@@ -277,11 +277,11 @@ export function lanterne(ctx) {
   const stFoot = (before) => `<footer class="st-foot lt-sfoot">
   <div class="st-wrap">${before || ''}
   <div class="st-foot__in">
-    <span class="st-label st-foot__ok" aria-hidden="true">奥付</span>
-    <a class="st-wm st-wm--foot" href="../../" data-i18n-aria="nav.home" dir="ltr"><span class="st-wm__t"><span>NUMIDEA</span> <span class="st-wm__l">LABS</span></span><span class="st-wm__kana" aria-hidden="true">ヌミディア・ラボ</span></a>
+    <span class="st-label st-foot__ok" aria-hidden="true" lang="ja">奥付</span>
+    <a class="st-wm st-wm--foot" href="../../" data-i18n-aria="nav.home" dir="ltr"><span class="st-wm__t"><span>NUMIDEA</span> <span class="st-wm__l">LABS</span></span><span class="st-wm__kana" aria-hidden="true" lang="ja">ヌミディア・ラボ</span></a>
     <p class="st-foot__line"><span data-i18n="footer.line"></span></p>
     ${footLinks(false)}
-    <span class="st-seal st-seal--fill st-foot__seal" aria-hidden="true">印</span>
+    <span class="st-seal st-seal--fill st-foot__seal" aria-hidden="true" lang="ja">印</span>
     <p class="st-label st-foot__rights" data-i18n="footer.rights"></p>
   </div></div>
 </footer>`;

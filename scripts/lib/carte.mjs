@@ -315,8 +315,8 @@ export function carte({ ESTIMATE, PRICES, DICT, LANGS, fail, esc, attr, HUB }) {
         // a slide charting the studio's own start prices, read from PRICE_MODEL
         const ks = ['vitrine', 'surmesure', 'ecommerce', 'app'], max = Math.max(...ks.map((k) => PM[k].base[0]));
         return `
-        <div class="o sh slide slide--cover t-a" style="${P(4, 4, 34)}"><span class="cover__bar"></span><span class="cover__t" dir="ltr">NUMIDEA<br>LABS</span><span class="cover__seal">印</span></div>
-        ${lap(P(22, 12, 73), `<div class="sld"><span class="sld__k" data-i18n="carte.mock.sldK"></span><span class="sld__h" ${hook(BASE('vitrine'))} data-i18n="carte.mock.sldH"></span><span class="sld__c" dir="ltr">${ks.map((k, i) => `<span class="sld__b"><b ${hook(BASE(k))}>${Math.round(PM[k].base[0] / 1000)}k</b><i style="--h:${(PM[k].base[0] / max * 100).toFixed(1)}%"${i === 0 ? ' class="on"' : ''}></i><em data-i18n="carte.mock.bars.${i}"></em></span>`).join('')}</span><span class="sld__s" data-i18n="carte.mock.sldS"></span><span class="sld__seal">印</span></div>`)}`;
+        <div class="o sh slide slide--cover t-a" style="${P(4, 4, 34)}"><span class="cover__bar"></span><span class="cover__t" dir="ltr">NUMIDEA<br>LABS</span><span class="cover__seal" lang="ja">印</span></div>
+        ${lap(P(22, 12, 73), `<div class="sld"><span class="sld__k" data-i18n="carte.mock.sldK"></span><span class="sld__h" ${hook(BASE('vitrine'))} data-i18n="carte.mock.sldH"></span><span class="sld__c" dir="ltr">${ks.map((k, i) => `<span class="sld__b"><b ${hook(BASE(k))}>${Math.round(PM[k].base[0] / 1000)}k</b><i style="--h:${(PM[k].base[0] / max * 100).toFixed(1)}%"${i === 0 ? ' class="on"' : ''}></i><em data-i18n="carte.mock.bars.${i}"></em></span>`).join('')}</span><span class="sld__s" data-i18n="carte.mock.sldS"></span><span class="sld__seal" lang="ja">印</span></div>`)}`;
       }
       case 'info': {
         // the price guide's market row for a visual identity (assets/app.js MARKET.identite), on the console's log scale
@@ -364,7 +364,7 @@ export function carte({ ESTIMATE, PRICES, DICT, LANGS, fail, esc, attr, HUB }) {
           ${t(`${k}.lead`, 'span', 'class="tag__d"')}
         </span></span>
         <span class="tag__eye"></span>
-        <span class="tag__stamp">印</span>
+        <span class="tag__stamp" lang="ja">印</span>
       </div>`;
   /* on a phone (under 700 px) a card is its picture, its tag, its name and what you get; the tiers, the lines under
      them and the market line fold into « Détails et formules » (2026-11-23: a card was 1 000 px, more than a screen).
@@ -386,7 +386,7 @@ export function carte({ ESTIMATE, PRICES, DICT, LANGS, fail, esc, attr, HUB }) {
       <div class="cc__foot">${waBtn('carte.blanche.wa')}</div>
     </article>`;
     if (c.build) return `<article class="cc cc--build" style="${st};--tag-drop:${tagDrop('carte.build')}px" aria-labelledby="cc-build-h">
-      <div class="cc__bar"><span>/ <span class="cc__arw" aria-hidden="true">→</span> · <span data-i18n="carte.build.bar"></span></span><span class="cc__k" aria-hidden="true" data-decorative>築</span></div>
+      <div class="cc__bar"><span>/ <span class="cc__arw" aria-hidden="true">→</span> · <span data-i18n="carte.build.bar"></span></span><span class="cc__k" aria-hidden="true" data-decorative lang="ja">築</span></div>
       <div class="cc__mock"><div class="stage stage--build" role="img" data-decorative data-i18n-aria="carte.build.alt">
         <div class="o rcpt" style="${P(8, 7, 60)}"><span class="rcpt__h" data-i18n="carte.build.rcH"></span>${BUILD.tiers.map((x, j) => `<span class="rcpt__r"><em data-i18n="carte.build.t.${j}"></em><b dir="ltr" ${hook(x)}>${Math.round(x.lo / 1000)}k</b></span>`).join('')}<span class="rcpt__f" data-i18n="carte.build.rcF"></span></div>
       </div>
@@ -454,7 +454,7 @@ export function carte({ ESTIMATE, PRICES, DICT, LANGS, fail, esc, attr, HUB }) {
   const formule = (f) => {
     const k = `carte.form.${f.id}`;
     return `<article class="fm" aria-labelledby="fm-${f.id}-h">
-      <span class="fm__stamp" aria-hidden="true">印</span>
+      <span class="fm__stamp" aria-hidden="true" lang="ja">印</span>
       <h5 class="fm__n" id="fm-${f.id}-h" data-i18n="${k}.name"></h5>
       <div class="fm__strip" aria-hidden="true">${f.strip.map(strip).join('')}</div>
       <div class="fm__p"><span data-i18n="carte.form.price"></span><b><span class="fm__from" data-i18n="carte.from"></span> <bdi dir="ltr" ${hook(f.price)} data-i18n="${k}.from"></bdi> <small data-i18n="pricing.cur"></small></b></div>

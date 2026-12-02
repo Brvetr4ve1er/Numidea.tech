@@ -262,7 +262,7 @@ export const count = (c) => REG.pins.filter((p) => p.city === c).length + (c ===
 const log = '<ol class="ct-log">\n' + ORDER.map((c) => {
   const items = REG.pins.filter((p) => p.city === c).map((p) => `<li><a href="${esc(p.href)}">${tr(REG.kinds[p.kind], 'ct-k')} ${tr(p.t)}</a></li>`);
   if (c !== 'hq') items.push(`<li><a href="https://tr4velerz.studio/?from=numidea&amp;city=${c}" target="_blank" rel="noopener"><span class="ct-k" data-t="kStore">Boutique</span> <span data-t="${c}What">${FR[c + 'What']}</span><span class="sr-only" data-t="newTab"> (nouvel onglet)</span></a></li>`);
-  return `<li data-city="${c}"><span class="ct-seal" aria-hidden="true">${SEAL[c]}</span><span class="ct-log__t"><b data-t="${c}Name">${FR[c + 'Name']}</b> <span class="ct-lab" data-t="${c}City">${FR[c + 'City']}</span> <span class="ct-log__n">${count(c)} <span data-t="places">lieux</span></span></span><ul class="ct-log__l">\n${items.join('\n')}\n</ul></li>`;
+  return `<li data-city="${c}"><span class="ct-seal" aria-hidden="true" lang="ja">${SEAL[c]}</span><span class="ct-log__t"><b data-t="${c}Name">${FR[c + 'Name']}</b> <span class="ct-lab" data-t="${c}City">${FR[c + 'City']}</span> <span class="ct-log__n">${count(c)} <span data-t="places">lieux</span></span></span><ul class="ct-log__l">\n${items.join('\n')}\n</ul></li>`;
 }).join('\n') + '\n</ol>';
 const LSTART = '<!-- LOG:start (scripts/build-carte.mjs, from carte/registry.json) -->', LEND = '<!-- LOG:end -->';
 export function withLog(html) {
