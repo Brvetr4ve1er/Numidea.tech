@@ -1,0 +1,31 @@
+.workspace-arcade {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  width: min(32rem, calc(100% - 2 * var(--gutter)));
+  max-height: calc(100vh - var(--nav-h) - 2rem);
+  overflow: auto;
+  border: 1px solid var(--hq-frame-hi);
+  border-radius: 0 0 var(--hq-radius) var(--hq-radius);
+  background: var(--hq-panel);
+  color: var(--hq-text);
+  box-shadow: 0 10px 30px #0005;
+  font: 500 var(--t-small)/1.4 var(--hq-mono);
+}
+.workspace-home[dir="rtl"] .workspace-arcade { font-family: var(--font-ar-body); }
+.workspace-arcade canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; cursor: pointer; }
+.workspace-arcade-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 12px; }
+.workspace-arcade-bar p { margin: 0; }
+.workspace-arcade-bar p[role="status"] { color: var(--hq-accent); }
+.workspace-arcade-bar button {
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--hq-frame-hi);
+  border-radius: var(--hq-control);
+  background: var(--hq-bg);
+  color: var(--hq-text);
+  font: inherit;
+  cursor: pointer;
+}
+.workspace-arcade-bar button[data-action] { background: var(--hq-accent); color: var(--hq-on-accent); }
+

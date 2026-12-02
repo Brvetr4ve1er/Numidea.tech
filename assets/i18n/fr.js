@@ -20,7 +20,7 @@ var I18N = {
   'nav.about': 'Aperçu gratuit', 'nav.services': 'Services', 'nav.work': 'Réalisations',
   'nav.team': 'Fondateur', 'nav.faq': 'FAQ', 'nav.contact': 'Contact',
   'offer.kicker': 'Création de sites web\u00a0· Bordj\u00a0Bou\u00a0Arréridj, Algérie',
-  'offer.title': 'Voyez votre page d’accueil <em>avant de payer.</em>',
+  'offer.title': 'Voyez <em>avant de payer.</em>',
   'offer.lede': 'Avant tout paiement, nous construisons la page d’accueil de votre nouveau site, avec votre contenu, en 5 jours ouvrés.<span class="offer-who"> Yasser Hamisse, fondateur, la conçoit, la code et la livre lui-même.</span>',
   'offer.terms': 'Aperçu gratuit\u00a0· réservé aux entreprises immatriculées\u00a0· 4 par mois au plus',
   'offer.shot.cap': 'industrie, site B2B livré et en ligne',

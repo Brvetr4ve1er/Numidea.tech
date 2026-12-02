@@ -112,3 +112,68 @@
   desktopMotion.addEventListener('change', configure);
   configure();
 })();
+
+const workspaceAsset = file => workspaceEntry.replace('workspace-home.js', file);
+const workspaceEntry = document.currentScript.src;
+function workspaceStyle(file) {
+  return new Promise((resolve, reject) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = workspaceAsset(file);
+    link.onload = resolve;
+    link.onerror = () => { link.remove(); reject(new Error('Stylesheet unavailable')); };
+    document.head.append(link);
+  });
+}
+
+(() => {
+  const nav = document.querySelector('.workspace-home .navbar');
+  if (!nav) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'workspace-arcade-toggle';
+  button.setAttribute('aria-label', { fr: 'Mini-jeu de Kūro', ar: 'لعبة كورو الصغيرة' }[document.documentElement.lang] ?? 'Kūro’s mini-game');
+  button.setAttribute('aria-expanded', 'false');
+  nav.append(button);
+
+  let toggle;
+  let style;
+  button.addEventListener('click', async () => {
+    if (toggle) return toggle();
+    if (button.hasAttribute('aria-busy')) return;
+    button.setAttribute('aria-busy', 'true');
+    try {
+      style ??= workspaceStyle('workspace-arcade.css').catch(error => { style = null; throw error; });
+      const [{ mount }] = await Promise.all([import(workspaceAsset('workspace-arcade.mjs')), style]);
+      toggle = mount(nav, button);
+      if (!nav.inert) toggle();
+    } catch {
+      button.title = { fr: 'Le jeu n’a pas pu se charger.', ar: 'تعذّر تحميل اللعبة.' }[document.documentElement.lang] ?? 'The game could not load.';
+    } finally {
+      button.removeAttribute('aria-busy');
+    }
+  });
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduced.matches && Math.random() < .55) {
+    setTimeout(() => {
+      if (document.hidden || reduced.matches || document.documentElement.classList.contains('motion-off') || nav.inert || nav.contains(document.activeElement) || button.getAttribute('aria-expanded') === 'true') return;
+      nav.classList.add('workspace-arcade-signal');
+      setTimeout(() => nav.classList.remove('workspace-arcade-signal'), 2800);
+    }, 12000 + Math.random() * 14000);
+  }
+})();
+
+(() => {
+  const hero = document.querySelector('.workspace-hero');
+  const grid = document.querySelector('#work .work-grid');
+  if (!hero || !grid || !('IntersectionObserver' in window)) return;
+  import(workspaceAsset('workspace-visuals.mjs')).then(({ mountHero }) => mountHero(hero)).catch(() => {});
+  function loadMap() {
+    observer.disconnect();
+    Promise.all([import(workspaceAsset('workspace-map.mjs')), workspaceStyle('workspace-map.css')])
+      .then(([{ mountMap }]) => mountMap(grid)).catch(() => {});
+  }
+  const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) loadMap(); }, { rootMargin: '260px' });
+  observer.observe(grid);
+})();

@@ -20,7 +20,7 @@ var I18N = {
   'nav.about': 'Free Preview', 'nav.services': 'Services', 'nav.work': 'Work',
   'nav.team': 'Founder', 'nav.faq': 'FAQ', 'nav.contact': 'Contact',
   'offer.kicker': 'Website design\u00a0· Bordj\u00a0Bou\u00a0Arréridj, Algeria',
-  'offer.title': 'See your homepage <em>before you pay.</em>',
+  'offer.title': 'See it <em>before you pay.</em>',
   'offer.lede': 'Before you pay anything, we build your new site’s homepage with your own content in 5 working days.<span class="offer-who"> Yasser Hamisse, founder, designs, codes and delivers it himself.</span>',
   'offer.terms': 'Free Preview\u00a0· registered businesses only\u00a0· at most 4 a month',
   'offer.shot.cap': 'industry, B2B site delivered and online',

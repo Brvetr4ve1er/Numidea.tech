@@ -155,7 +155,7 @@
 
 .workspace-home[dir="ltr"] .workspace-hero .offer-h {
   font-family: var(--font-body);
-  font-weight: 650;
+  font-weight: 850;
   font-size: clamp(2rem, 1.2rem + 2.9vw, 4.5rem);
   letter-spacing: -.05em;
   line-height: 1.02;
@@ -417,21 +417,6 @@
   background: linear-gradient(90deg, var(--hq-frame-hi), transparent);
 }
 
-.workspace-hero > .workspace-ascii {
-  position: absolute;
-  inset-block-start: calc(var(--nav-h) + var(--s-2));
-  inset-inline-end: -1.7em;
-  z-index: 0;
-  width: auto;
-  margin: 0;
-  color: var(--hq-accent);
-  opacity: .24;
-  font: 400 clamp(.55rem, 1.12vw, 1rem)/1.04 var(--hq-mono);
-  direction: ltr;
-  pointer-events: none;
-  user-select: none;
-}
-
 .workspace-home #apercu.preview {
   border: 1px solid var(--hq-frame-hi);
   border-radius: var(--hq-radius);
@@ -537,21 +522,8 @@
   }
 }
 
-@media (max-width: 959px) {
-  .workspace-hero > .workspace-ascii {
-    top: calc(var(--nav-h) + var(--s-2));
-    inset-inline-end: -1em;
-    opacity: .13;
-  }
-}
-
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .workspace-home .workspace-hero .workspace-ascii {
-      animation: workspace-ascii-drift linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
     .workspace-home #work .proj--lead .shot,
     .workspace-home #work .proj:not(.proj--lead) .shot {
       animation: workspace-surface-open linear both;
@@ -565,10 +537,6 @@
     }
   }
 }
-@keyframes workspace-ascii-drift {
-  from { translate: 0 0; }
-  to { translate: 0 -1.5rem; }
-}
 @keyframes workspace-surface-open {
   from { scale: 1.035; clip-path: inset(12% 0 0 round 6px); }
   to { scale: 1; clip-path: inset(0 round 0); }
@@ -577,3 +545,125 @@
   from { translate: 0 1.25rem; opacity: .72; }
   to { translate: 0 0; opacity: 1; }
 }
+
+.workspace-arcade-toggle {
+  position: absolute;
+  inset-block-start: calc(100% - 2px);
+  inset-inline-end: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: start center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hq-muted);
+  cursor: pointer;
+}
+.workspace-arcade-toggle::before {
+  content: "";
+  width: 38px;
+  height: 23px;
+  grid-area: 1 / 1;
+  background: var(--hq-panel);
+  border: 1px solid var(--hq-frame-hi);
+  border-radius: 0 0 5px 5px;
+}
+.workspace-arcade-toggle::after,
+.workspace-arcade-signal::after {
+  content: "";
+  width: 16px;
+  height: 13px;
+  background: currentColor;
+  clip-path: polygon(0 0, 25% 0, 25% 23%, 75% 23%, 75% 0, 100% 0, 100% 85%, 82% 85%, 82% 100%, 18% 100%, 18% 85%, 0 85%, 0 46%, 19% 46%, 19% 69%, 37% 69%, 37% 46%, 63% 46%, 63% 69%, 81% 69%, 81% 46%, 0 46%);
+}
+.workspace-arcade-toggle::after { grid-area: 1 / 1; margin-block-start: 5px; }
+.workspace-arcade-toggle:hover,
+.workspace-arcade-toggle[aria-expanded="true"],
+.workspace-arcade-signal .workspace-arcade-toggle { color: var(--hq-accent); }
+.workspace-arcade-toggle[aria-expanded="true"] { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-arcade-signal::before {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 5px;
+    background: repeating-linear-gradient(90deg, var(--hq-frame) 0 8px, var(--hq-rail) 8px 16px);
+    pointer-events: none;
+  }
+  .workspace-arcade-signal::after {
+    position: absolute;
+    top: calc(100% - 13px);
+    left: 0;
+    color: var(--hq-accent);
+    pointer-events: none;
+    animation: workspace-pixel-cross 2.8s steps(34) both;
+  }
+}
+@keyframes workspace-pixel-cross {
+  from { translate: 0 0; }
+  28% { translate: 26vw -7px; }
+  48% { translate: 46vw 0; }
+  68% { translate: 66vw -7px; }
+  to { translate: calc(100vw - 18px) 0; }
+}
+
+.workspace-home #atelier .nsp-scene { transform: none; }
+.workspace-home #atelier .nsp-img { aspect-ratio: 3 / 2; object-position: 50% 10%; }
+.workspace-home.js-ready #atelier.reveal.in .nsp-img { animation: none; }
+
+.workspace-home .navbar .logo :is(.cursor, .wm-kana) { display: none; }
+.workspace-home .navbar .logo::before {
+  content: "";
+  flex: none;
+  width: clamp(21px, 2.55vw, 35px);
+  aspect-ratio: 727 / 792;
+  margin-inline-end: .5rem;
+  background: var(--hq-accent);
+  mask: url(illus/numidea-magnific-mark.svg) center / contain no-repeat;
+  forced-color-adjust: none;
+}
+.workspace-headline { display: block; position: relative; }
+.workspace-headline > span { display: block; }
+.workspace-headline > [aria-hidden] { position: absolute; inset: 0; }
+.workspace-headline.is-shifting > :first-child { opacity: 0; }
+.workspace-headline :lang(ar) { font-family: var(--font-ar-display); letter-spacing: 0; line-height: 1.25; }
+.workspace-headline [data-scramble] { font: 700 .86em/1.15 var(--hq-mono); color: var(--hq-accent); }
+.workspace-hero > .workspace-contours { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+
+.workspace-work__shot {
+  position: relative;
+  padding: clamp(12px, 2.4vw, 30px) clamp(14px, 3vw, 34px) 22px;
+  overflow: clip;
+  background: radial-gradient(ellipse at 72% 62%, var(--hq-frame), transparent 75%), var(--hq-ink);
+}
+.workspace-device {
+  width: 91%;
+  border: 1px solid var(--hq-frame-hi);
+  border-radius: 7px;
+  background: var(--hq-panel);
+  box-shadow: 0 12px 26px #0006;
+  overflow: hidden;
+}
+.workspace-device:only-child { width: 100%; }
+.workspace-device > i {
+  display: block;
+  height: 15px;
+  background: radial-gradient(circle, var(--hq-muted) 1.15px, transparent 1.8px) 5px 0 / 7px 100% no-repeat, var(--hq-card);
+  border-bottom: 1px solid var(--hq-frame);
+}
+.workspace-work__shot .workspace-device > img { border: 0; border-radius: 0; }
+.workspace-phone {
+  position: absolute;
+  inset-inline-end: 5%;
+  inset-block-end: 9%;
+  width: 21%;
+  padding: 3px;
+  border: 1px solid var(--hq-frame-hi);
+  border-radius: 8px;
+  background: var(--hq-ink);
+  box-shadow: 0 7px 16px #000a;
+}
+.workspace-work__shot .workspace-phone img { aspect-ratio: 416 / 900; border: 0; border-radius: 5px; }
+@media (forced-colors: active) { .workspace-home .navbar .logo::before { background: LinkText; } }

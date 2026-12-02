@@ -285,7 +285,7 @@
 <!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
      the full sheet loads right before <main>, below -->
 <link rel="stylesheet" href="../assets/home-first.css?v=202612020942">
-<link rel="stylesheet" href="../assets/workspace-home.css?v=202612020942">
+<link rel="stylesheet" href="../assets/workspace-home.css?v=202612020942&amp;rev=night-run">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -300,18 +300,7 @@
      its accessible name says what it does in the page's language. A plain
      link: classique/ stores the choice (see the head script). -->
 <nav class="idbar" aria-label="تصميم الموقع" data-i18n-aria="identity.nav"><a class="idbar-a" href="../classique/ar/?identity=classique" aria-label="المظهر القديم: عرض الموقع بتصميمه السابق، البسيط والاحترافي" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></nav>
-<!-- The language row (owner's decision 6, 2026-11-28): one line at the very
-     top of the page, in the flow, at every width, under the LEGACY THEME
-     band and above the navbar: the page's other languages, each named in
-     its own, and a close button. Never floating, never over the content, no
-     extra fixed bar. The links carry hreflang, so build-lang.mjs points them
-     from each language's page and marks the current one, which the sheet
-     hides. The browser's first language, when it is one of them, comes
-     first. The script runs right after the row, before the rest of the page
-     is parsed, so showing it moves nothing; closing it (or following a link)
-     is remembered (numidea-lang-offer); with storage blocked it simply shows.
-     The Arabic name is set in the system's face on the French and English
-     pages: the Arabic web font stays the Arabic page's. -->
+<!-- Offer the other languages in a dismissible row above the navbar. -->
 <nav class="lang-offer" aria-label="هذه الصفحة بلغة أخرى" data-i18n-aria="langOffer.aria" hidden><span class="lang-offer-k" data-i18n="langOffer.k">لغات أخرى</span><a class="lang-offer-go" href="../" hreflang="fr" lang="fr">Français</a><a class="lang-offer-go" href="../en/" hreflang="en" lang="en">English</a><a class="lang-offer-go" href="../ar/" hreflang="ar" lang="ar" aria-current="page">العربية</a><button type="button" class="lang-offer-x" aria-label="إغلاق" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></nav>
 <script>
   (function () {
@@ -458,29 +447,13 @@
 <main id="main" class="wrap" tabindex="-1">
 
   <section class="offer hero-pro workspace-hero" aria-labelledby="offer-h">
-    <pre class="workspace-ascii" aria-hidden="true">:::::::::::::::::::::::::::::::::::::::::
-::        .--------------------.       ::
-::        |  _      _           |       ::
-::        | / \____/ \     _   |       ::
-::        |(  o    o  )   | |  |       ::
-::        | \   ^   /  ___|_|  |       ::
-::        |  '-----'  /_____ /  |       ::
-::        '--------------------'       ::
-::             /__________\            ::
-:::::::::::::::::::::::::::::::::::::::::</pre>
-    <h1 class="offer-h" id="offer-h"><span class="kicker" data-i18n="offer.kicker">تصميم مواقع الويب · برج بوعريريج، الجزائر</span><span data-i18n="offer.title">شاهد صفحتك الرئيسية <em>قبل أن تدفع.</em></span></h1>
+    <canvas class="workspace-contours" aria-hidden="true" hidden></canvas>
+    <h1 class="offer-h" id="offer-h"><span class="kicker" data-i18n="offer.kicker">تصميم مواقع الويب · برج بوعريريج، الجزائر</span><span class="workspace-headline"><span data-i18n="offer.title">شاهد موقعك <em>قبل أن تدفع.</em></span></span></h1>
     <div class="offer-body">
       <p class="offer-lede" data-i18n="offer.lede">قبل أيّ دفع، نبني الصفحة الرئيسية لموقعك الجديد بمحتواك أنت خلال 5 أيام عمل.<span class="offer-who"> ياسر حميس، المؤسّس، يصمّمها ويبرمجها ويسلّمها بنفسه.</span></p>
       <div class="actions-row offer-cta">
         <a class="btn btn-primary" href="#contact" data-apercu data-i18n="prev.cta">اطلب معاينتك المجانية <span aria-hidden="true">←</span></a>
-        <!-- WhatsApp with the Aperçu's own message, so a phone can write from
-             the band (owner decision, 2026-10-26). Its link is baked in, in
-             the page's language (scripts/build-lang.mjs), so it works before
-             the deferred app.js arrives and with scripts off; app.js 13
-             rewrites it with the ad's [ref]. scripts/build-tarifs.mjs copies
-             this button to the price guide by this exact class string, once:
-             the page's other WhatsApp buttons order their classes
-             differently (btn wa-link btn-teal). -->
+        <!-- Keep the localized Preview message available without JavaScript. -->
         <a class="btn btn-teal wa-link" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Numidea%20Labs%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D9%84%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.%0A%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9%3A%20%0A%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%20%0A%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%20(%D8%A5%D9%86%20%D9%88%D9%8F%D8%AC%D8%AF)%3A%20" target="_blank" rel="noopener">
           <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
           <span data-i18n="prev.wa">راسلنا عبر واتساب</span>
@@ -500,7 +473,8 @@
       </div>
       <div class="workspace-work__project" id="hq-project-alliance" data-project>
         <div class="workspace-work__shot">
-          <img src="../assets/work/alliance/d1-720.webp" alt="لقطة من موقع Alliance Travel" data-i18n-alt="proj2.alt" width="720" height="450" decoding="async">
+          <div class="workspace-device"><i aria-hidden="true"></i><img src="../assets/work/alliance/d1-720.webp" alt="لقطة من موقع Alliance Travel" data-i18n-alt="proj2.alt" width="720" height="450" decoding="async"></div>
+          <div class="workspace-phone" aria-hidden="true"><img src="../assets/work/alliance/m1-416.webp" alt="" width="416" height="900" loading="lazy" decoding="async"></div>
         </div>
         <div class="workspace-work__caption">
           <strong dir="ltr">Alliance Travel</strong>
@@ -509,7 +483,8 @@
       </div>
       <div class="workspace-work__project" id="hq-project-bordj" data-project hidden>
         <div class="workspace-work__shot">
-          <img src="../assets/work/bordjsteel/d1-720.webp" alt="لقطة من موقع Bordj Steel" data-i18n-alt="proj4.alt" width="720" height="450" loading="lazy" decoding="async">
+          <div class="workspace-device"><i aria-hidden="true"></i><img src="../assets/work/bordjsteel/d1-720.webp" alt="لقطة من موقع Bordj Steel" data-i18n-alt="proj4.alt" width="720" height="450" loading="lazy" decoding="async"></div>
+          <div class="workspace-phone" aria-hidden="true"><img src="../assets/work/bordjsteel/m1-416.webp" alt="" width="416" height="900" loading="lazy" decoding="async"></div>
         </div>
         <div class="workspace-work__caption">
           <strong dir="ltr">Bordj Steel</strong>
@@ -518,7 +493,7 @@
       </div>
       <div class="workspace-work__project" id="hq-project-product" data-project hidden>
         <div class="workspace-work__shot">
-          <img src="../workspacehq/console-still-720.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+          <div class="workspace-device"><i aria-hidden="true"></i><img src="../workspacehq/console-still-720.webp" alt="" width="720" height="450" loading="lazy" decoding="async"></div>
         </div>
         <div class="workspace-work__caption">
           <strong dir="ltr">WorkspaceHQ</strong>
@@ -537,10 +512,7 @@
   <section class="proof reveal" aria-labelledby="proof-h">
     <span class="kicker" id="proof-h" data-i18n="proof.kicker">الدلائل</span>
     <!-- 2026-11-28: the proof chips moved up into the hero (.hp-proof); this band keeps the client logos only. -->
-    <!-- The four delivered client sites, each logo the client's own file
-         (scripts/client-logos.mjs), painted in one theme colour by styles.css
-         ("r3/b: client logos") and linked to its work card below. Never the
-         Glaive demo or WorkspaceHQ: they are not clients. -->
+    <!-- Client marks link to their work entries. -->
     <div class="clients">
       <h2 class="cl-h sr-only" data-i18n="clients.h">وثقوا بنا في إنجاز مواقعهم</h2>
       <ul class="cl-row">
@@ -559,7 +531,7 @@
     <p class="sec-lead" data-i18n="work.lead">مواقع عملائنا، تصفّحها بنفسك.</p>
     <div class="work-grid">
 
-      <!-- Bordj Steel leads the portfolio, followed by three client projects. -->
+      <!-- Keep the project list as the fallback for the interactive map. -->
       <article id="w-nomara" class="proj proj--lead proj--brand reveal" style="--brand:34,180,104">
         <div class="thumb" data-host="nomaravoyages.netlify.app"><img class="shot" src="../assets/previews/nomara.webp" srcset="../assets/previews/nomara-720.webp 720w, ../assets/previews/nomara.webp 1280w" sizes="(min-width:1920px) 820px, (min-width:860px) 49vw, (min-width:720px) 86vw, 91vw" alt="لقطة من موقع Nomara Voyages" data-i18n-alt="proj6.alt" loading="lazy" decoding="async" width="1280" height="800"></div>
         <div class="body">
@@ -641,10 +613,7 @@
   <section id="services" class="band" aria-labelledby="svc-h">
     <span class="kicker" data-i18n="svc.kicker">الخدمات</span>
     <h2 class="sec font-swap-display" id="svc-h" data-i18n="svc.title">ما <em>نبنيه لك.</em></h2>
-    <!-- the lead and f1's line say what the visitor gets, with no figure
-         (wave 3, drafted, reversible: OWNER-CONTENT, wave 3, the founder and
-         the services); the stack tags left the cards then (they stay on the
-         project sheets, /scene/) -->
+    <!-- The lead and first service describe the deliverables. -->
     <p class="svc-lead" data-i18n="svc.lead">ما تحصل عليه: موقع يجعل الزائر يراسلك، وصورة تكسب الثقة، وساعات تعود إلى عملك. محاور واحد، من أول رسالة حتى الإطلاق.</p>
 
     <!-- SIGNATURE OFFER — pinned -->
@@ -1083,11 +1052,7 @@
         <li><a href="mailto:hamissemohamedyasser@gmail.com"><span class="fl-b" aria-hidden="true">@</span><span data-i18n="form.email">البريد</span></a></li>
       </ul>
 
-      <!-- the Studio (hub/) is linked from here (owner, 2026-11-11); it
-           switches language with the page (?lang=, build-lang.mjs). The CV
-           download and the character bible's link left the home in wave 3
-           (2026-11-24, Q-13): both stay on the Studio. With scripts off the
-           panel below is open (styles.css, html:not(.js)) -->
+      <!-- Link to the Studio in the selected language. -->
       <div class="fd-actions">
         <a class="btn btn-teal fd-studio" href="hub/" data-i18n="founder.studio">الاستوديو بالتفصيل <span aria-hidden="true">←</span></a>
         <button type="button" class="btn btn-teal js-only" id="cv-toggle" aria-expanded="false" aria-controls="cv-panel" data-i18n="founder.cvBtn">عرض المسار <span aria-hidden="true">↓</span></button>
@@ -1193,10 +1158,7 @@
         <span data-i18n="prev.wa">راسلنا عبر واتساب</span>
       </a>
     </p>
-    <!-- Kūro's window (the Studio's FAQ shows the same drawing): the empty
-         left column under the two ways in, at 1100 and wider only (lazy and
-         display:none below, so nothing is fetched there). It stays in view
-         while open answers lengthen the list. -->
+    <!-- Kūro’s window separates the questions from Contact. -->
     <figure class="faq-win">
       <img src="../hub/img/studio/night/kuro-window-600.webp" srcset="../hub/img/studio/night/kuro-window-600.webp 600w, ../hub/img/studio/night/kuro-window-900.webp 900w" sizes="(min-width:1100px) 260px, 1px" width="900" height="1125" alt="كورو جالس على كومة أوراق مطويّة قرب نافذة ليلية، بجانب ختم أحمر وفنجان قهوة." data-i18n-alt="faq.winAlt" loading="lazy" decoding="async">
     </figure>
@@ -1215,9 +1177,7 @@
           <div class="ch"><dt data-i18n="contact.chStudio">الاستوديو</dt><dd data-i18n="contact.vStudio">برج بوعريريج · الجزائر</dd></div>
           <div class="ch"><dt data-i18n="contact.chReply">الردّ</dt><dd><span data-i18n="contact.vReply">في يوم العمل التالي، من الأحد إلى الخميس، من 9 إلى 18 بتوقيت الجزائر</span></dd></div>
         </dl>
-        <!-- the workshop door open at night under the details (W07, 2026-11-19), the Studio's contact painting cut
-             16:9 (assets/illus/porte-wide-*); its board is blank, the word on it is this page's text.
-             1100px and wider (display:none below, so nothing is fetched there). -->
+        <!-- Use the wide detail from the workshop painting. -->
         <figure class="ct-door">
           <img src="../assets/illus/porte-wide-720.webp" srcset="../assets/illus/porte-wide-720.webp 720w, ../assets/illus/porte-wide-1280.webp 1280w" sizes="(min-width:1100px) 520px, 1px" width="1280" height="720" alt="باب الورشة مفتوح ليلاً: ياسر عند العتبة يرفع لافتة، وكورو ينتظر على الدرجة." data-i18n-alt="contact.sceneAlt" loading="lazy" decoding="async">
           <span class="ct-door__sign" aria-hidden="true" data-i18n="contact.sign">أهلًا.</span>
@@ -1242,10 +1202,7 @@
             <textarea id="f-message" name="message" rows="5" enterkeyhint="enter" required aria-describedby="f-message-err" data-i18n-ph="form.messagePh" placeholder="ماذا سنبني؟"></textarea>
             <span class="err" id="f-message-err" aria-live="polite"></span>
           </div>
-          <!-- The same message on WhatsApp, before the submit and the gold one
-               (WhatsApp first, home-09): the one way that needs no mail app. Baked with the Aperçu's opening line
-               (scripts off); on a click app.js puts the name, the address
-               and the message as typed in its place, through waUrl(). -->
+          <!-- Offer the same contact draft in WhatsApp. -->
           <div class="form-acts">
             <a class="btn wa-link btn-primary" id="form-wa-send" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Numidea%20Labs%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D9%84%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.%0A%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9%3A%20%0A%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%20%0A%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%20(%D8%A5%D9%86%20%D9%88%D9%8F%D8%AC%D8%AF)%3A%20" target="_blank" rel="noopener">
               <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
@@ -1259,23 +1216,12 @@
                the sentence once legal/ is published (scripts/build-legal.mjs). -->
           <p class="form-note"><span data-i18n="form.note">يفتح الإرسال تطبيق البريد لديك والرسالة جاهزة. لا يحتفظ هذا الموقع برسالتك.</span><!-- LEGAL:form --><!-- /LEGAL:form --></p>
         </form>
-        <!-- The handoff is a mailto:, and a visitor with no mail client configured
-             gets nothing — yet this panel used to show a tick and claim success
-             regardless, on the studio's only conversion path. The copy no longer
-             asserts that anything was sent, its mark is the channels' envelope
-             (mail, not done), and the address is here in plain sight so a
-             failed handoff still leaves the visitor a way through. "Copier mon
-             message" puts the subject and body on the clipboard for a webmail;
-             #form-copied, inside this role=status, says so (app.js). -->
+        <!-- The email handoff needs a configured mail client. -->
         <div class="form-success" role="status" aria-live="polite" tabindex="-1">
           <span class="seal seal--sent" aria-hidden="true" data-i18n="seal.sent">جاهز</span>
           <svg class="ai ai-mail" viewBox="0 0 24 24" aria-hidden="true"><rect class="p" pathLength="1" x="3" y="5.5" width="18" height="13" rx="1.5"/><path class="p a-flap" pathLength="1" d="m3.6 6.6 8.4 6.4 8.4-6.4"/></svg>
           <p data-i18n="form.success">يفتح تطبيق البريد لديك ورسالتك جاهزة: أرسلها، ونردّ عليك في يوم العمل التالي بأسئلتنا.</p>
-          <!-- The ways on, WhatsApp first: the one that needs no mail app,
-               with the message just typed (app.js sets it on submit; baked
-               with the Aperçu's opening line, as the other WhatsApp links
-               are); then the copy for a webmail, then the way back. The
-               address under them is the plain-text fallback. -->
+          <!-- WhatsApp carries the draft contact message. -->
           <p class="fallback acts">
             <a class="btn wa-link btn-primary" id="form-wa" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Numidea%20Labs%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D9%84%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.%0A%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9%3A%20%0A%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%20%0A%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%20(%D8%A5%D9%86%20%D9%88%D9%8F%D8%AC%D8%AF)%3A%20" target="_blank" rel="noopener">
               <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
@@ -1295,7 +1241,7 @@
        The night workshop keeps its dark art in either theme. -->
   <section class="nsp reveal" id="atelier" aria-labelledby="nsp-h">
     <figure class="nsp-scene">
-      <img class="nsp-img" src="../assets/illus/workbench-night.webp" srcset="../assets/illus/workbench-night-560.webp 560w, ../assets/illus/workbench-night.webp 1000w" sizes="(min-width:1000px) min(46vw, 650px), calc(100vw - 32px)" width="1000" height="671" alt="ياسر على طاولة الورشة ليلاً يرفع لوحة مرسومة، وكورو، القط الأسود، جالس على مخطط بجانبه قرب كوب قهوة." data-i18n-alt="atelier.alt" loading="lazy" decoding="async">
+      <img class="nsp-img" src="../assets/illus/workbench-night-reink-960.avif" srcset="../assets/illus/workbench-night-reink-576.avif 576w, ../assets/illus/workbench-night-reink-960.avif 960w, ../assets/illus/workbench-night-reink-1536.avif 1536w" sizes="(min-width:960px) min(50vw, 590px), calc(100vw - 32px)" width="1536" height="1024" alt="ياسر على طاولة الورشة ليلاً يرفع لوحة مرسومة، وكورو، القط الأسود، جالس على مخطط بجانبه قرب كوب قهوة." data-i18n-alt="atelier.alt" loading="lazy" decoding="async">
     </figure>
     <div class="nsp-copy">
       <span class="kseal" lang="ja" aria-hidden="true">夜</span>
@@ -1440,7 +1386,7 @@
 
 <script src="../assets/app.js?v=202612020942" defer></script>
 <script src="../assets/carry.js?v=202612020942" defer></script>
-<script src="../assets/workspace-home.js?v=202612020942" defer></script>
+<script src="../assets/workspace-home.js?v=202612020942&amp;rev=night-run" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">
