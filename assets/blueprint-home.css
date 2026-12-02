@@ -1,0 +1,337 @@
+/* The homepage uses the Blueprint palette in both of its existing themes. */
+:root.blueprint-home[data-theme] {
+  --bp-blue: #1d36a2;
+  --bp-deep: #101c48;
+  --bp-cloud: #f8faff;
+  --bp-rule: #a6b5de;
+  --bp-active: #364ed1;
+  --bp-sheet: #e9eefb;
+  --bp-paper: #f4f6fd;
+  --bp-panel: #fff;
+  --bp-fg: var(--bp-deep);
+  --bp-secondary: #43547d;
+  --bp-link: var(--bp-blue);
+  --bp-cta: var(--bp-blue);
+  --bp-on-cta: var(--bp-panel);
+  --bp-line: color-mix(in srgb, var(--bp-link) 11%, transparent);
+
+  --void: var(--bp-paper);
+  --navy: var(--bp-panel);
+  --plum: var(--bp-sheet);
+  --ice: var(--bp-fg);
+  --body-strong: var(--bp-fg);
+  --muted: var(--bp-secondary);
+  --faint: var(--bp-secondary);
+  --crimson: var(--bp-cta);
+  --crimson-hi: var(--bp-active);
+  --crimson-text: var(--bp-link);
+  --on-crimson: var(--bp-on-cta);
+  --teal: var(--bp-sheet);
+  --teal-text: var(--bp-link);
+  --on-teal: var(--bp-fg);
+  --hairline: var(--bp-rule);
+  --hairline-2: var(--bp-rule);
+  --edge: var(--bp-rule);
+  --drop: color-mix(in srgb, var(--bp-blue) 23%, transparent);
+  --trace: var(--bp-rule);
+  --console: var(--bp-deep);
+  --nav-glass: var(--bp-paper);
+  --glass: var(--bp-panel);
+  --field-bg: var(--bp-panel);
+  --field-border: var(--bp-secondary);
+  --grad-noir: linear-gradient(var(--bp-panel), var(--bp-panel));
+  --grad-blood: linear-gradient(var(--bp-cta), var(--bp-cta));
+  --grid-opacity: 0;
+
+  /* Keep text light on the fixed dark surfaces shared with the rest of the site. */
+  --nl-red: var(--bp-active);
+  --nl-red-on-ink: #becbff;
+  --nl-floor: #c4cfeb;
+  --nl-cream: var(--bp-cloud);
+  --nl-ink-2: #263b78;
+  --mr-ink: var(--bp-deep);
+  --mr-paper: var(--bp-cloud);
+  --mr-paper-2: #d2ddfc;
+  --mr-red: var(--bp-active);
+  --mr-red-text: #becbff;
+  --mr-dim: #aebfe7;
+  --mr-btn-drop: color-mix(in srgb, var(--bp-blue) 25%, transparent);
+}
+
+:root.blueprint-home[data-theme="arcanum"] {
+  --bp-paper: #111b3e;
+  --bp-panel: #182549;
+  --bp-sheet: #1c2b58;
+  --bp-fg: #f0f3ff;
+  --bp-secondary: #c0ccee;
+  --bp-rule: #586c9c;
+  --bp-link: #b9c8ff;
+  --bp-cta: #b9c8ff;
+  --bp-on-cta: #101c48;
+  --bp-active: #d3ddff;
+  --mr-red: #425cc9;
+  --nl-red: #425cc9;
+}
+
+.blueprint-home .idbar,
+.blueprint-home .lang-offer {
+  background: var(--bp-sheet);
+  border-color: var(--bp-rule);
+}
+
+.blueprint-home .idbar-a::after { content: none; }
+.blueprint-home .navbar { border-bottom: 1px solid var(--bp-rule); }
+
+.blueprint-home .navbar .cmd-bar .cmd-slab {
+  font-family: var(--font-body);
+  font-size: var(--t-small);
+  font-weight: 600;
+  letter-spacing: 0;
+  background: none;
+}
+
+.blueprint-home[dir="rtl"] .navbar .cmd-bar .cmd-slab { font-family: var(--font-ar-body); }
+.blueprint-home .navbar .cmd-bar .cmd-slab::before { content: none; }
+.blueprint-home .navbar .cmd-bar .cmd-slab[aria-current] {
+  color: var(--bp-link);
+  box-shadow: inset 0 -2px var(--bp-link);
+}
+
+.blueprint-home .navbar :is(.lang, .theme-btn, .menu-toggle) { border-width: 1px; }
+.blueprint-home .navbar .lang a + a { border-inline-start-width: 1px; }
+.blueprint-home :is(.btn-primary, .btn-teal) { border-width: 1px; }
+.blueprint-home .btn-primary { border-color: var(--bp-cta); }
+.blueprint-home .btn-teal { border-color: var(--bp-rule); }
+
+.blueprint-home main.wrap > section.blueprint-hero {
+  position: relative;
+  padding-block: calc(var(--nav-h) + var(--s-7)) var(--s-8);
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
+  isolation: isolate;
+}
+
+.blueprint-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline: calc(50% - 50vw);
+  content: "";
+  background:
+    radial-gradient(ellipse at 50% 20%, transparent 30%, var(--bp-paper) 82%),
+    linear-gradient(var(--bp-line) 1px, transparent 1px) 50% 0 / 36px 36px,
+    linear-gradient(90deg, var(--bp-line) 1px, transparent 1px) 50% 0 / 36px 36px;
+  pointer-events: none;
+}
+
+.blueprint-home[dir="ltr"] .blueprint-hero .offer-h {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-transform: none;
+}
+
+.blueprint-home .blueprint-hero .offer-h { text-wrap: balance; }
+
+.blueprint-home .blueprint-hero .offer-h em {
+  background: none;
+  color: var(--bp-link);
+  -webkit-text-fill-color: currentColor;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--bp-rule);
+  text-underline-offset: .16em;
+  white-space: nowrap;
+}
+
+.blueprint-home[dir="ltr"] .blueprint-hero .offer-h em { font-style: italic; }
+.blueprint-home .blueprint-hero .offer-h .kicker {
+  margin-bottom: var(--s-5);
+  color: var(--bp-link);
+  font-weight: 600;
+}
+
+.blueprint-home .blueprint-hero .offer-lede { max-width: 34em; font-size: var(--t-body); }
+.blueprint-home .blueprint-hero .offer-cta { margin-block-start: var(--s-5); }
+.blueprint-home .blueprint-hero .offer-cta .btn {
+  padding-inline: var(--s-4);
+  font-family: var(--font-body);
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: var(--drop-3) var(--drop-3) 0 var(--drop);
+}
+.blueprint-home[dir="rtl"] .blueprint-hero .offer-cta .btn { font-family: var(--font-ar-body); }
+.blueprint-home .blueprint-hero .hp-proof { margin-top: var(--s-4); }
+.blueprint-home .blueprint-hero .hp-proof .pc {
+  border: 1px solid var(--bp-rule);
+  background: var(--bp-panel);
+  color: var(--bp-fg);
+  box-shadow: none;
+}
+
+.blueprint-hero > .blueprint-case {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 40rem);
+  min-width: 0;
+  margin: 0;
+  background: var(--bp-panel);
+  border: 1px solid var(--bp-rule);
+  box-shadow: calc(var(--drop-6) * var(--dx)) var(--drop-6) 0 var(--bp-sheet);
+}
+
+.blueprint-case__stage {
+  position: relative;
+  aspect-ratio: 1.55;
+  isolation: isolate;
+  direction: ltr;
+  overflow: hidden;
+  background:
+    radial-gradient(var(--bp-rule) 1px, transparent 1px) 0 0 / 14px 14px,
+    var(--bp-sheet);
+}
+
+.blueprint-case__desktop,
+.blueprint-case__mobile {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid var(--bp-blue);
+  background: var(--bp-cloud);
+  box-shadow: 0 .5rem 1.3rem rgb(16 28 72 / 21%);
+}
+
+.blueprint-case__desktop { top: 17%; left: 6%; width: 75%; z-index: 1; }
+.blueprint-case__mobile { top: 31%; right: 6%; width: 22%; max-height: 62%; z-index: 2; }
+.blueprint-case__desktop img,
+.blueprint-case__mobile img { display: block; width: 100%; height: auto; }
+.blueprint-case__measure {
+  position: absolute;
+  display: inline-flex;
+  top: 4%;
+  left: 6%;
+  color: var(--bp-link);
+  background: var(--bp-sheet);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: .04em;
+}
+.blueprint-case__line {
+  position: absolute;
+  top: 13%;
+  right: 8%;
+  width: 32%;
+  height: 19%;
+  border-top: 1px dashed var(--bp-link);
+  border-right: 1px dashed var(--bp-link);
+  transform-origin: top left;
+}
+.blueprint-case__kuro {
+  position: absolute;
+  z-index: 3;
+  left: 2%;
+  bottom: 4%;
+  width: 23%;
+  height: auto;
+  filter: drop-shadow(0 .2rem .15rem rgb(16 28 72 / 25%));
+}
+
+.blueprint-case__caption,
+.blueprint-case__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 var(--s-3);
+}
+
+.blueprint-case__caption {
+  justify-content: space-between;
+  padding: var(--s-2) var(--s-4);
+  border-top: 1px solid var(--bp-rule);
+}
+
+.blueprint-case__client { font-weight: 700; font-size: var(--t-body); }
+.blueprint-case__actions a {
+  align-content: center;
+  min-height: 44px;
+  color: var(--bp-link);
+  font-size: var(--t-small);
+  text-underline-offset: .2em;
+}
+.blueprint-case__replay {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--bp-rule);
+  color: var(--bp-link);
+  background: var(--bp-panel);
+  font-family: system-ui, sans-serif;
+  font-size: var(--t-lead);
+  cursor: pointer;
+}
+
+.blueprint-home main.wrap > section.proof {
+  border-block: 1px solid var(--bp-rule);
+  background: var(--bp-sheet);
+  box-shadow: none;
+}
+.blueprint-home main.wrap > section.proof::after { content: none; }
+.blueprint-home main.wrap .proof .cl {
+  border-width: 1px;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .blueprint-home main.wrap .proof .cl:hover { box-shadow: var(--drop-3) var(--drop-3) 0 var(--drop); }
+}
+.blueprint-home main.wrap > section.proof > .kicker { color: var(--bp-link); }
+
+.blueprint-home[dir="ltr"] main.wrap :is(h2.sec, .contact h2) {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.045em;
+  text-transform: none;
+}
+.blueprint-home[dir="ltr"] main.wrap :is(h2.sec, .contact h2) em { font-style: italic; }
+.blueprint-home[dir="ltr"] main.wrap .proj h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: none;
+}
+
+.blueprint-home main.wrap > section#work { padding-block-start: var(--s-7); }
+.blueprint-home main.wrap .proj { box-shadow: var(--drop-4) var(--drop-4) 0 var(--bp-sheet); }
+.blueprint-home main.wrap .proj .actions,
+.blueprint-home main.wrap .proj .body { border-color: var(--bp-rule); }
+.blueprint-home main.wrap .tier { box-shadow: var(--drop-4) var(--drop-4) 0 var(--bp-sheet) !important; }
+.blueprint-home .footer::before {
+  height: 14px;
+  background: repeating-linear-gradient(90deg, var(--mr-paper-2) 0 1px, transparent 1px 12px) 0 0 / 100% 6px no-repeat;
+  border-top: 1px solid var(--bp-rule);
+}
+
+@media (min-width: 960px) {
+  .blueprint-home main.wrap > section.blueprint-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    column-gap: clamp(24px, 4vw, 64px);
+    row-gap: var(--s-4);
+    min-height: 0;
+  }
+  .blueprint-home .blueprint-hero > .offer-h { grid-column: 1; grid-row: 1; }
+  .blueprint-home .blueprint-hero > .offer-body { grid-column: 1; grid-row: 2; }
+  .blueprint-hero > .blueprint-case { grid-column: 2; grid-row: 1 / span 2; }
+  .blueprint-home .blueprint-hero .offer-cta { flex-flow: row wrap; }
+}
+
+@media (max-width: 959px) {
+  .blueprint-home main.wrap > section.blueprint-hero {
+    padding-block: calc(var(--nav-h) + var(--s-5)) var(--s-6);
+    row-gap: var(--s-5);
+  }
+}
+
+@media (max-width: 599px) {
+  .blueprint-home .blueprint-hero .offer-h .kicker { margin-bottom: var(--s-3); }
+  .blueprint-home .blueprint-hero .offer-cta { margin-block-start: var(--s-4); }
+  .blueprint-home .blueprint-hero .hp-proof .pc { margin-inline-end: var(--s-1); }
+}
