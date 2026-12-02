@@ -1,0 +1,389 @@
+/* WorkspaceHQ v5's neutral shells and terracotta action color, mapped to
+   the public homepage's existing light and dark theme controls. */
+@font-face {
+  font-family: "Workspace Plex Mono";
+  src: url("../workspacehq/embed/fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Workspace Plex Mono";
+  src: url("../workspacehq/embed/fonts/ibm-plex-mono-600.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+:root.workspace-home[data-theme] {
+  --hq-mono: "Workspace Plex Mono", "Geist Mono", monospace;
+  --hq-bg: #e6e1d1;
+  --hq-rail: #ddd7c5;
+  --hq-panel: #f1ede2;
+  --hq-card: #f5f2e8;
+  --hq-ink: #dcd6c3;
+  --hq-frame: #bbb39e;
+  --hq-frame-hi: #7d7563;
+  --hq-text: #38342c;
+  --hq-muted: #5d584c;
+  --hq-accent: #9c4a30;
+  --hq-on-accent: #fff;
+  --hq-green: #4f7a52;
+  --hq-blue: #3d5f8f;
+  --hq-grid: color-mix(in srgb, var(--hq-frame), transparent 55%);
+  --hq-night: #121214;
+  --hq-milk: #e8e4dc;
+  --hq-radius: 12px;
+  --hq-control: 8px;
+
+  --void: var(--hq-bg);
+  --navy: var(--hq-panel);
+  --plum: var(--hq-rail);
+  --ice: var(--hq-text);
+  --body-strong: var(--hq-text);
+  --muted: var(--hq-muted);
+  --faint: var(--hq-muted);
+  --crimson: var(--hq-accent);
+  --crimson-hi: color-mix(in srgb, var(--hq-accent), var(--hq-text) 12%);
+  --crimson-text: var(--hq-accent);
+  --on-crimson: var(--hq-on-accent);
+  --teal: var(--hq-panel);
+  --teal-text: var(--hq-blue);
+  --on-teal: var(--hq-text);
+  --hairline: var(--hq-frame);
+  --hairline-2: var(--hq-frame-hi);
+  --edge: var(--hq-frame-hi);
+  --trace: var(--hq-frame);
+  --drop: color-mix(in srgb, var(--hq-text), transparent 86%);
+  --console: var(--hq-night);
+  --nav-glass: var(--hq-panel);
+  --glass: var(--hq-panel);
+  --field-bg: var(--hq-card);
+  --field-border: var(--hq-frame-hi);
+  --grad-noir: linear-gradient(var(--hq-panel), var(--hq-panel));
+  --grad-blood: linear-gradient(var(--hq-accent), var(--hq-accent));
+  --grid-opacity: 0;
+
+  --nl-red: #b76449;
+  --nl-red-on-ink: #e8916f;
+  --nl-floor: #c4bcb0;
+  --nl-cream: var(--hq-milk);
+  --nl-ink-2: #292723;
+  --mr-ink: var(--hq-night);
+  --mr-paper: var(--hq-milk);
+  --mr-paper-2: #cbc2b5;
+  --mr-red: #b76449;
+  --mr-red-text: #e8916f;
+  --mr-dim: #b7ae9f;
+  --mr-btn-drop: var(--drop);
+}
+
+:root.workspace-home[data-theme="arcanum"] {
+  --hq-bg: #0d0d0f;
+  --hq-rail: #121214;
+  --hq-panel: #161618;
+  --hq-card: #1f1e21;
+  --hq-ink: #0a0a0b;
+  --hq-frame: #37342f;
+  --hq-frame-hi: #746e63;
+  --hq-text: #e8e4dc;
+  --hq-muted: #b0a99e;
+  --hq-accent: #e8916f;
+  --hq-on-accent: #1a0f0a;
+  --hq-green: #86b98a;
+  --hq-blue: #7aa2d6;
+}
+
+.workspace-home .idbar,
+.workspace-home .lang-offer {
+  background: var(--hq-rail);
+  border-color: var(--hq-frame);
+}
+.workspace-home .idbar-a::after { content: none; }
+.workspace-home .navbar {
+  background: var(--hq-panel);
+  border-bottom: 1px solid var(--hq-frame);
+}
+.workspace-home .navbar .cmd-bar .cmd-slab {
+  font: 500 var(--t-small)/1.2 var(--hq-mono);
+  letter-spacing: 0;
+  background: none;
+}
+.workspace-home[dir="rtl"] .navbar .cmd-bar .cmd-slab { font-family: var(--font-ar-body); }
+.workspace-home .navbar .cmd-bar .cmd-slab::before { content: none; }
+.workspace-home .navbar .cmd-bar .cmd-slab[aria-current] {
+  color: var(--hq-accent);
+  background: var(--hq-ink);
+  border-radius: var(--hq-control);
+}
+.workspace-home .navbar :is(.lang, .theme-btn, .menu-toggle) {
+  background: var(--hq-bg);
+  border: 1px solid var(--hq-frame-hi);
+  border-radius: var(--hq-control);
+}
+.workspace-home .navbar .lang a + a { border-inline-start-width: 1px; }
+.workspace-home .navbar .lang { overflow: hidden; }
+.workspace-home :is(.btn-primary, .btn-teal) {
+  border-width: 1px;
+  border-radius: var(--hq-control);
+  box-shadow: none;
+}
+.workspace-home .btn-primary { border-color: var(--hq-accent); }
+.workspace-home .btn-teal { border-color: var(--hq-frame-hi); }
+.workspace-home .btn-primary:focus-visible { color: var(--hq-on-accent); }
+.workspace-home .estimator .est-out .btn-primary,
+.workspace-home .estimator .est-out .btn-primary * { color: var(--hq-on-accent); }
+.workspace-home[dir="ltr"] .m-contact a { font-family: var(--hq-mono); }
+.workspace-home :focus-visible { outline-color: var(--hq-accent); }
+
+.workspace-home main.wrap > section.workspace-hero {
+  padding-block: calc(var(--nav-h) + var(--s-7)) var(--s-8);
+  clip-path: none;
+  box-shadow: none;
+  background: transparent;
+  isolation: isolate;
+}
+.workspace-hero::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(50% - 50vw);
+  z-index: -1;
+  content: "";
+  background:
+    linear-gradient(180deg, transparent, var(--hq-bg) 96%),
+    radial-gradient(var(--hq-grid) 1px, transparent 1px) 0 0 / 18px 18px;
+  pointer-events: none;
+}
+
+.workspace-home[dir="ltr"] .workspace-hero .offer-h {
+  font-family: var(--font-body);
+  font-weight: 650;
+  font-size: clamp(2rem, 1.2rem + 2.9vw, 4.5rem);
+  letter-spacing: -.05em;
+  line-height: 1.02;
+  text-transform: none;
+}
+.workspace-home .workspace-hero .offer-h em {
+  display: block;
+  background: none;
+  color: var(--hq-accent);
+  -webkit-text-fill-color: currentColor;
+  text-decoration: none;
+  white-space: normal;
+}
+.workspace-home .workspace-hero .offer-h .kicker {
+  margin-bottom: var(--s-5);
+  color: var(--hq-muted);
+  font-family: var(--hq-mono);
+  letter-spacing: .03em;
+  text-transform: none;
+}
+.workspace-home[dir="rtl"] .workspace-hero .offer-h .kicker {
+  font-family: var(--font-ar-body);
+  letter-spacing: 0;
+}
+.workspace-home .workspace-hero .offer-lede { font-size: var(--t-body); }
+.workspace-home .workspace-hero .offer-cta { margin-block-start: var(--s-5); }
+.workspace-home .workspace-hero .offer-cta .btn {
+  padding-inline: var(--s-4);
+  font-family: var(--hq-mono);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.workspace-home[dir="rtl"] .workspace-hero .offer-cta .btn { font-family: var(--font-ar-body); }
+.workspace-home .workspace-hero .hp-proof { grid-column: 1 / -1; margin-top: 0; }
+.workspace-home .workspace-hero .hp-proof .pc {
+  background: var(--hq-panel);
+  color: var(--hq-text);
+  border: 1px solid var(--hq-frame);
+  border-radius: var(--hq-control);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.workspace-home[dir="ltr"] .workspace-hero .hp-proof .pc { font-family: var(--hq-mono); }
+.workspace-home .workspace-hero .hp-proof .pc::before {
+  background: var(--hq-green);
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.workspace-hero > .workspace-work {
+  grid-column: 1 / -1;
+  justify-self: center;
+  align-self: center;
+  width: min(100%, 40rem);
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--hq-frame-hi);
+  border-radius: var(--hq-radius);
+  background: var(--hq-panel);
+  overflow: hidden;
+  box-shadow: 0 14px 0 -8px var(--hq-ink), 0 24px 50px -30px var(--hq-night);
+}
+.workspace-work__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  background: var(--hq-rail);
+  border-bottom: 1px solid var(--hq-frame);
+}
+.workspace-home .workspace-work__bar h2 {
+  margin: 0;
+  font: 600 var(--t-small)/1.3 var(--hq-mono);
+  color: var(--hq-text);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.workspace-home[dir="rtl"] .workspace-work__bar h2 { font-family: var(--font-ar-body); }
+.workspace-work__dots { display: flex; gap: 5px; }
+.workspace-work__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hq-frame-hi);
+}
+.workspace-work__dots i:first-child { background: var(--hq-accent); }
+.workspace-work__dots i:last-child { background: var(--hq-green); }
+
+.workspace-work__tabs:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-1);
+  padding: var(--s-2);
+  border-bottom: 1px solid var(--hq-frame);
+}
+.workspace-work__tabs button {
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--s-2);
+  border: 1px solid transparent;
+  border-radius: var(--hq-control);
+  background: none;
+  color: var(--hq-muted);
+  font: 500 var(--t-label)/1.2 var(--hq-mono);
+  cursor: pointer;
+}
+.workspace-work__tabs button[aria-selected="true"] {
+  background: var(--hq-card);
+  border-color: var(--hq-frame-hi);
+  color: var(--hq-text);
+}
+.workspace-work__tabs button[aria-selected="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  vertical-align: .12em;
+  background: var(--hq-accent);
+}
+.workspace-work__tabs button:focus-visible { outline-offset: -2px; }
+
+.workspace-work__shot {
+  padding: var(--s-3) var(--s-3) 0;
+  contain: layout;
+}
+.workspace-work__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  border: 1px solid var(--hq-frame);
+  border-radius: var(--hq-control);
+  background: var(--hq-ink);
+}
+.workspace-work__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s-3);
+  min-height: 58px;
+  padding: var(--s-2) var(--s-4);
+}
+.workspace-work__caption strong {
+  font: 600 var(--t-small)/1.2 var(--hq-mono);
+  color: var(--hq-text);
+}
+.workspace-work__caption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--t-small);
+  color: var(--hq-accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+@media (hover: hover) {
+  .workspace-work__tabs button:hover { background: var(--hq-card); }
+  .workspace-work__caption a:hover { color: var(--hq-text); }
+}
+
+.workspace-home main.wrap > section.proof {
+  background: var(--hq-rail);
+  border-block: 1px solid var(--hq-frame);
+  box-shadow: none;
+}
+.workspace-home main.wrap > section.proof::after { content: none; }
+.workspace-home main.wrap > section.proof > .kicker { color: var(--hq-muted); }
+.workspace-home main.wrap .proof .cl {
+  border: 1px solid var(--hq-frame-hi);
+  border-radius: var(--hq-control);
+  box-shadow: none;
+}
+.workspace-home[dir="ltr"] main.wrap :is(h2.sec, .contact h2) {
+  font-family: var(--font-body);
+  font-weight: 650;
+  letter-spacing: -.045em;
+  text-transform: none;
+}
+.workspace-home[dir="ltr"] main.wrap :is(h2.sec, .contact h2) em { font-style: normal; }
+.workspace-home[dir="ltr"] main.wrap :is(.proj h3, .tier h3) {
+  font-family: var(--font-body) !important;
+  font-weight: 650;
+  text-transform: none;
+}
+.workspace-home main.wrap .proj .thumb {
+  border-radius: var(--hq-control);
+  box-shadow: none;
+}
+.workspace-home main.wrap .tier {
+  border: 1px solid var(--hq-frame-hi) !important;
+  border-radius: var(--hq-radius) !important;
+  box-shadow: 0 10px 0 -6px var(--hq-ink) !important;
+}
+.workspace-home main.wrap .tier-pop { border-top: 1px solid var(--hq-accent) !important; }
+.workspace-home .footer::before {
+  height: 12px;
+  background: none;
+  border-top: 1px solid var(--hq-frame-hi);
+}
+
+@media (min-width: 960px) {
+  .workspace-home main.wrap > section.workspace-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    column-gap: clamp(24px, 4vw, 64px);
+    row-gap: var(--s-4);
+    min-height: 0;
+  }
+  .workspace-home .workspace-hero > .offer-h { grid-column: 1; grid-row: 1; }
+  .workspace-home .workspace-hero > .offer-body { grid-column: 1; grid-row: 2; }
+  .workspace-home .workspace-hero > .workspace-work { grid-column: 2; grid-row: 1 / span 3; }
+  .workspace-home .workspace-hero > .hp-proof { grid-column: 1; grid-row: 3; }
+  .workspace-home .workspace-hero .offer-cta { flex-flow: row wrap; }
+}
+
+@media (max-width: 959px) {
+  .workspace-home main.wrap > section.workspace-hero {
+    padding-block: calc(var(--nav-h) + var(--s-5)) var(--s-6);
+    row-gap: var(--s-5);
+  }
+}
+
+@media (max-width: 599px) {
+  .workspace-home .workspace-hero .offer-h .kicker { margin-bottom: var(--s-3); }
+  .workspace-home .workspace-hero .offer-cta { margin-block-start: var(--s-4); }
+  .workspace-work__tabs button[aria-selected="true"]::before { content: none; }
+}

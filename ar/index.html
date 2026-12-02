@@ -2,7 +2,7 @@
 <!-- Generated: the Arabic page, written from index.html (the French page, the
      template) and assets/i18n/ar.js by scripts/build-lang.mjs. Do not edit it here:
      change index.html or the dictionary, then npm run build. -->
-<html lang="ar" dir="rtl" data-theme="arcanum" class="blueprint-home">
+<html lang="ar" dir="rtl" data-theme="arcanum" class="workspace-home">
 <head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var nc;try{nc=localStorage.getItem('numidea.consent')}catch(e){}gtag('consent','default',{ad_storage:'denied',analytics_storage:nc==='granted'?'granted':'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted'});gtag('js',new Date());</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"></script>
@@ -285,7 +285,7 @@
 <!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
      the full sheet loads right before <main>, below -->
 <link rel="stylesheet" href="../assets/home-first.css?v=202612020942">
-<link rel="stylesheet" href="../assets/blueprint-home.css?v=202612020942">
+<link rel="stylesheet" href="../assets/workspace-home.css?v=202612020942">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -461,7 +461,7 @@
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
-  <section class="offer hero-pro blueprint-hero" aria-labelledby="offer-h">
+  <section class="offer hero-pro workspace-hero" aria-labelledby="offer-h">
     <h1 class="offer-h" id="offer-h"><span class="kicker" data-i18n="offer.kicker">تصميم مواقع الويب · برج بوعريريج، الجزائر</span><span data-i18n="offer.title">شاهد صفحتك الرئيسية <em>قبل أن تدفع.</em></span></h1>
     <div class="offer-body">
       <p class="offer-lede" data-i18n="offer.lede">قبل أيّ دفع، نبني الصفحة الرئيسية لموقعك الجديد بمحتواك أنت خلال 5 أيام عمل.<span class="offer-who"> ياسر حميس، المؤسّس، يصمّمها ويبرمجها ويسلّمها بنفسه.</span></p>
@@ -481,30 +481,46 @@
         </a>
       </div>
       <p class="offer-terms" data-i18n="offer.terms">معاينة مجّانية · للشركات المسجّلة فقط · 4 في الشهر كحدّ أقصى</p>
-      <p class="proof-line hp-proof" data-i18n="proof.line"><span class="pc">4 مواقع مُسلَّمة</span> · <span class="pc">الردّ في يوم العمل التالي</span> · <span class="pc">بالفرنسية والإنجليزية والعربية</span></p>
     </div>
-    <figure class="blueprint-case" aria-labelledby="blueprint-client">
-      <div class="blueprint-case__stage" aria-hidden="true">
-        <span class="blueprint-case__measure" dir="ltr">1440 × 900</span>
-        <div class="blueprint-case__desktop">
-          <img src="../assets/work/alliance/d1-720.webp" srcset="../assets/work/alliance/d1-720.webp 720w, ../assets/work/alliance/d1.webp 1440w" sizes="(min-width:960px) min(38vw, 580px), 73vw" alt="" width="1440" height="900" decoding="async">
-        </div>
-        <div class="blueprint-case__mobile">
-          <img src="../assets/work/alliance/m1-416.webp" alt="" width="416" height="900" decoding="async">
-        </div>
-        <img class="blueprint-case__kuro" src="../assets/kit/art/kuro/react/stamp.webp" alt="" width="240" height="185" decoding="async">
-        <span class="blueprint-case__line"></span>
+    <section class="workspace-work" aria-labelledby="workspace-work-title">
+      <div class="workspace-work__bar">
+        <span class="workspace-work__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2 id="workspace-work-title" data-i18n="work.kicker">الأعمال</h2>
       </div>
-      <figcaption class="blueprint-case__caption">
-        <span id="blueprint-client" class="blueprint-case__client" dir="ltr">Alliance Travel</span>
-        <div class="blueprint-case__actions">
-          <a href="../scene/?lang=ar#alliance" data-i18n="work.sheet">تفاصيل المشروع</a>
-          <button class="blueprint-case__replay" type="button" hidden data-i18n-aria="menu.replay" aria-label="أعد المقدّمة">
-            <span aria-hidden="true">↻</span>
-          </button>
+      <div class="workspace-work__tabs" role="tablist" aria-labelledby="workspace-work-title" hidden>
+        <button type="button" id="hq-tab-alliance" role="tab" aria-selected="true" aria-controls="hq-project-alliance">Alliance Travel</button>
+        <button type="button" id="hq-tab-bordj" role="tab" aria-selected="false" aria-controls="hq-project-bordj" tabindex="-1">Bordj Steel</button>
+        <button type="button" id="hq-tab-product" role="tab" aria-selected="false" aria-controls="hq-project-product" tabindex="-1">WorkspaceHQ</button>
+      </div>
+      <div class="workspace-work__project" id="hq-project-alliance" data-project>
+        <div class="workspace-work__shot">
+          <img src="../assets/work/alliance/d1-720.webp" alt="لقطة من موقع Alliance Travel" data-i18n-alt="proj2.alt" width="720" height="450" decoding="async">
         </div>
-      </figcaption>
-    </figure>
+        <div class="workspace-work__caption">
+          <strong dir="ltr">Alliance Travel</strong>
+          <a href="../scene/?lang=ar#alliance" data-i18n="work.sheet">تفاصيل المشروع</a>
+        </div>
+      </div>
+      <div class="workspace-work__project" id="hq-project-bordj" data-project hidden>
+        <div class="workspace-work__shot">
+          <img src="../assets/work/bordjsteel/d1-720.webp" alt="لقطة من موقع Bordj Steel" data-i18n-alt="proj4.alt" width="720" height="450" loading="lazy" decoding="async">
+        </div>
+        <div class="workspace-work__caption">
+          <strong dir="ltr">Bordj Steel</strong>
+          <a href="../scene/?lang=ar#bordjsteel" data-i18n="work.sheet">تفاصيل المشروع</a>
+        </div>
+      </div>
+      <div class="workspace-work__project" id="hq-project-product" data-project hidden>
+        <div class="workspace-work__shot">
+          <img src="../workspacehq/console-still-720.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+        </div>
+        <div class="workspace-work__caption">
+          <strong dir="ltr">WorkspaceHQ</strong>
+          <a href="../workspacehq/" data-i18n="footer.whq">أداتنا WorkspaceHQ بالإنجليزية</a>
+        </div>
+      </div>
+    </section>
+    <p class="proof-line hp-proof" data-i18n="proof.line"><span class="pc">4 مواقع مُسلَّمة</span> · <span class="pc">الردّ في يوم العمل التالي</span> · <span class="pc">بالفرنسية والإنجليزية والعربية</span></p>
   </section>
 
 
@@ -1476,7 +1492,7 @@
 
 <script src="../assets/app.js?v=202612020942" defer></script>
 <script src="../assets/carry.js?v=202612020942" defer></script>
-<script src="../assets/blueprint-home.js?v=202612020942" defer></script>
+<script src="../assets/workspace-home.js?v=202612020942" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">
