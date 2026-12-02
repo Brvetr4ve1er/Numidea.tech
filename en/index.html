@@ -447,11 +447,7 @@
 
 
 <span id="top"></span>
-<!-- The game menu (the intro and navigation menu, 2026-11-27) stood here as the
-     home's first screen. On 2026-11-28 it moved to the Studio, whose first
-     screen it is now (hub/src/page.html, owner: "it should be on the workshop
-     /studio intro, not on the first page"); its files stay in assets/menu and
-     assets/kit. The home opens on the hero at the head of <main>. -->
+<!-- The game menu lives in the Studio. -->
 <!-- The full stylesheet, here and not in the head: the navbar above paints
      with assets/home-first.css alone, and what follows waits for this sheet
      (the empty script makes Firefox wait too). scripts/build-first.mjs says
@@ -462,6 +458,16 @@
 <main id="main" class="wrap" tabindex="-1">
 
   <section class="offer hero-pro workspace-hero" aria-labelledby="offer-h">
+    <pre class="workspace-ascii" aria-hidden="true">:::::::::::::::::::::::::::::::::::::::::
+::        .--------------------.       ::
+::        |  _      _           |       ::
+::        | / \____/ \     _   |       ::
+::        |(  o    o  )   | |  |       ::
+::        | \   ^   /  ___|_|  |       ::
+::        |  '-----'  /_____ /  |       ::
+::        '--------------------'       ::
+::             /__________\            ::
+:::::::::::::::::::::::::::::::::::::::::</pre>
     <h1 class="offer-h" id="offer-h"><span class="kicker" data-i18n="offer.kicker">Website design · Bordj Bou Arréridj, Algeria</span><span data-i18n="offer.title">See your homepage <em>before you pay.</em></span></h1>
     <div class="offer-body">
       <p class="offer-lede" data-i18n="offer.lede">Before you pay anything, we build your new site’s homepage with your own content in 5 working days.<span class="offer-who"> Yasser Hamisse, founder, designs, codes and delivers it himself.</span></p>
@@ -553,30 +559,12 @@
     <p class="sec-lead" data-i18n="work.lead">Our clients’ sites, to open yourself.</p>
     <div class="work-grid">
 
-      <!-- A lead row and three (Fleet 7, round 2): from 860px the first card
-           is the lead, its capture at 7/12 and the text at 5/12, the
-           visitor's line shown under its label; from 960px the other three
-           stand in one row, their visitor's line folded under the sentence
-           (no label: four labelled quotes read as one form filled four
-           times). One column on a phone. Live sites first; the
-           first card shows the Bordj Steel references page (a steel frame
-           under a crane, four totals), not the site's home and not the
-           white catalogue. Projects in progress get a card only once their
-           site is live.
-           The shots are scripts/shots.mjs's captures, 720 and 1280 wide; sizes is each
-           thumb's measured width: the lead's 49vw from 860px (820px from
-           1920), the others' 28vw from 960px (457px from 1920), 44vw from 720
-           to 959, 91vw below. -->
+      <!-- Bordj Steel leads the portfolio, followed by three client projects. -->
       <article id="w-bordjsteel" class="proj proj--brand proj--lead reveal" style="--brand:214,55,48">
         <div class="thumb" data-host="bordjsteelb2b.netlify.app"><img class="shot" src="../assets/previews/bordjsteel-references.webp" srcset="../assets/previews/bordjsteel-references-720.webp 720w, ../assets/previews/bordjsteel-references.webp 1280w" sizes="(min-width:1920px) 820px, (min-width:860px) 49vw, (min-width:720px) 86vw, 91vw" alt="Screenshot of the Bordj Steel website" data-i18n-alt="proj4.alt" loading="lazy" decoding="async" width="1280" height="800"><span class="dev-ph" aria-hidden="true"><img class="ph-shot" src="../assets/work/bordjsteel/m1-416.webp" alt="" width="416" height="900" loading="lazy" decoding="async"></span></div>
         <div class="body">
           <span class="cat" data-i18n="proj4.cat">Industrial · B2B</span>
-          <!-- the title is the way to the sheet (styles.css stretches it over
-               the card: .proj h3 a::after); the benefit line leads to the
-               sheet's own account of it (check.mjs 5c); the live site is the
-               one visible secondary link. The host line and a second "En
-               ligne" pill left on 2026-11-07: an address in netlify type under
-               every title, and a state the live link already says. -->
+          <!-- The project title links to its case study. -->
           <h3><a href="../scene/?lang=en#bordjsteel">Bordj Steel <span class="arr" aria-hidden="true">→</span><span class="sr-only" data-i18n="work.sheet">See the project in detail</span></a></h3>
           <p data-i18n="proj4.desc">B2B corporate site for a structural-steel maker in Bordj Bou Arréridj: catalogue, references, careers.</p>
           <span class="gain-k" data-i18n="work.outcome">For the visitor</span>
@@ -633,12 +621,7 @@
     <!-- Client voices: filled by scripts/build-voices.mjs from scripts/voices-data.mjs
          (real, consented quotes only, in the language they were given). Empty = nothing shown. -->
     <!-- SLOT:voices --><!-- /SLOT:voices -->
-    <!-- the other finished work, one muted line each under the four clients
-         (the grid is a lead row and three: client sites only). Glaive is a
-         brand the studio made up to show its work, not a client's order; the
-         industrial directory (wave 3, 2026-11-24) is a finished project under
-         its own name, not counted among the delivered sites; the last line is
-         this site, labelled as the studio's own. -->
+    <!-- Other projects link to their case studies. -->
     <div class="work-foot reveal">
       <p class="work-demo"><span data-i18n="work.demo">Also: Glaive Store, a made-up brand designed from scratch as a portfolio demo.</span>
         <span class="work-links"><a data-client="glaive" href="https://glaivestore.netlify.app" target="_blank" rel="noopener" data-i18n="work.demoLive">Visit Glaive Store <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
@@ -654,25 +637,6 @@
 
   </section>
 
-  <!-- ================= THE NIGHT WORKSHOP (Night Shift Poster) =================
-       The home's one character scene: the Studio's workbench art (hub/img/studio/m/diorama.webp,
-       copied at web size) in a night panel, whatever the page's theme (the night mode is
-       fixed here). Red = voice and the way in (the link); brass = place (the kicker).
-       The sentence is the studio's premise, FR first (assets/i18n atelier.*). -->
-  <section class="nsp reveal" id="atelier" aria-labelledby="nsp-h">
-    <figure class="nsp-scene">
-      <img class="nsp-img" src="../assets/illus/workbench-night.webp" srcset="../assets/illus/workbench-night-560.webp 560w, ../assets/illus/workbench-night.webp 1000w" sizes="(min-width:1000px) min(46vw, 650px), calc(100vw - 32px)" width="1000" height="671" alt="Yasser at his workshop table at night, holding up a drawn panel; Kūro, the black cat, sits on a blueprint beside him, next to a coffee cup." data-i18n-alt="atelier.alt" loading="lazy" decoding="async">
-    </figure>
-    <div class="nsp-copy">
-      <span class="kseal" lang="ja" aria-hidden="true">夜</span>
-      <p class="nsp-kick" data-i18n="atelier.kicker">Bordj Bou Arréridj · 36°04′N 4°46′E</p>
-      <h2 class="nsp-h" id="nsp-h" data-i18n="atelier.title">The night workshop.</h2>
-      <p class="nsp-line" data-i18n="atelier.line">Night workshop, Bordj Bou Arréridj. One engineer, one black cat, one rule: your homepage exists before you’ve paid a thing. Every shipped project adds a door to the world. Nobody has found the last one yet.</p>
-      <a class="nsp-go" href="hub/" data-i18n="atelier.cta">Enter the workshop <span aria-hidden="true">→</span></a>
-      <p class="nsp-sub" data-i18n="atelier.sub">The Studio’s services, work and prices</p>
-    </div>
-  </section>
-
   <!-- ================= SERVICES ================= -->
   <section id="services" class="band" aria-labelledby="svc-h">
     <span class="kicker" data-i18n="svc.kicker">Services</span>
@@ -686,8 +650,7 @@
     <!-- SIGNATURE OFFER — pinned -->
     <article class="preview reveal" id="apercu" aria-labelledby="prev-h">
       <div class="body">
-        <!-- the offer's words in one group (2026-11-19): from 1100 it is centred against the stub beside it;
-             narrower it is display:contents, so its lines flow as before -->
+        <!-- Keep the Preview title, promise, and terms together. -->
         <div class="prev-head">
           <span class="tag" data-i18n="prev.tag">Signature offer</span>
           <span class="kseal" lang="ja" aria-hidden="true">技</span>
@@ -695,11 +658,7 @@
           <p class="promise" data-i18n="prev.promise">Zero risk: you see it before you pay.</p>
           <p class="prev-terms" data-i18n="prev.terms">Free, no obligation · registered businesses only · at most 4 Previews a month, across all clients.</p>
         </div>
-        <!-- The path, from the first message to the decision, told once: the
-             method's steps (its section left the page on 2026-10-26, an owner
-             decision) and the Aperçu's own moments. It is the text, so it is
-             not aria-hidden; the markers are empty. app.js 13b writes the
-             amount in the visitor's currency and draws the marks in. -->
+        <!-- Keep the five Preview steps in reading order. JavaScript adds the markers. -->
         <div class="ptl-w">
           <ol class="ptl">
             <li class="ptl-s"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl1">You describe the project</span><span class="ptl-p" data-i18n="prev.tl1p">Two minutes, in writing or out loud. In French, English or Arabic.</span></li>
@@ -708,12 +667,21 @@
             <li class="ptl-s ptl-call"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl4">We walk you through it</span><span class="ptl-p" data-i18n="prev.tl4p">We go through the homepage together and you ask your questions.</span><span class="ptl-d" data-i18n="prev.tl4d">30-minute video call</span></li>
             <li class="ptl-s ptl-dec"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl5">You decide</span><span class="ptl-p" data-i18n="prev.tl5p">If it’s yes, the homepage is already done: we move straight on to the rest.</span></li>
           </ol>
-          <!-- on a phone the path is three lines (describe, send the content, decide);
-               this opens the other two and the sentences (app.js, styles.css) -->
+          <!-- Open the full Preview details on narrow screens. -->
           <button type="button" class="ptl-more js-only" aria-expanded="false"><span data-i18n="prev.more">Every step, in detail</span></button>
         </div>
-        <!-- the one figure of the path, set beside the promise: what has been paid when the visitor decides (app.js writes it in the visitor's currency) -->
+        <!-- Show the total paid so far beside the steps. -->
         <div class="prev-stub">
+          <div class="workspace-checkpoint" aria-hidden="true" hidden>
+            <div class="workspace-checkpoint__header">
+              <div class="workspace-checkpoint__count" dir="ltr"></div>
+              <pre class="workspace-checkpoint__kuro" dir="ltr"> /\_/\
+( o.o )
+ &gt; ^ &lt;</pre>
+            </div>
+            <strong class="workspace-checkpoint__title"></strong>
+            <div class="workspace-checkpoint__meter"></div>
+          </div>
         <p class="prev-paid"><span class="ptl-d" data-i18n="prev.tl5d">Paid so far:</span><b class="ptl-zero">0&nbsp;<span class="cur" data-i18n="price.cur">DZD</span></b><span class="prev-out"><b data-i18n="svc.outcomeLabel">Outcome</b><span data-i18n="prev.outcome">You say yes knowing what you get: you have already seen the result.</span></span></p>
         <p class="prev-actions">
           <a class="btn btn-primary" id="prev-cta" href="#contact" data-apercu data-i18n="prev.cta">Request my free Preview <span aria-hidden="true">→</span></a>
@@ -1046,90 +1014,6 @@
 
 
 
-  <!-- ================= PORTALS (world map thread, 2026-11-27) =================
-       The four ways into the Numidea world (under the hero and the proof since
-       2026-11-28, when the menu above them moved to the Studio): one wide
-       primary (La Carte, the HQ: the map the stores sit on) and three store
-       gates. The three store gates open the owner's store, tr4velerz.studio
-       (shop/ in this repo); they link, so they carry no « Bientôt » label
-       (owner's audit, 28 Nov): only La Carte, still sealed, does. Below the
-       offer and the prices since 2026-11-28 (the same audit: a buyer met four
-       "not yet" doors before the offer); they were under the hero and the proof.
-       La Carte stays sealed (no link) until the map page exists.
-       Game hooks (game loop spec, slice 4): data-city, the empty
-       data-game-stamp spans, data-game-badge on the HQ chip, ?from=numidea on
-       the store links (not on "Toutes les boutiques": check.mjs pairs it with
-       the showcase's plain URL). Rank never gates a store link. Plan: the doc "La carte du monde Numidea". The map
-       is a hand-drawn silhouette of Algeria, not survey-accurate. -->
-  <nav class="portals" aria-label="The Numidea world: the map and the stores" data-i18n-aria="portals.aria">
-    <p class="portals-k kicker" data-i18n="portals.k">The Numidea world · the map</p>
-    <div class="portal portal-hq" data-city="hq">
-        <div class="portal-tx">
-          <span class="portal-city" data-i18n="portals.hq.city">HQ · Bordj Bou Arréridj</span>
-          <a class="portal-lab portal-hq-a" href="../carte/?lang=en" data-i18n="portals.hq.label">The Map</a>
-          <span class="portal-sub" data-i18n="portals.hq.sub">All of Algeria, one store per city. The studio sits at the centre.</span>
-          <span class="portal-stamp" data-game-stamp hidden></span>
-          <span class="portal-chip is-open" data-i18n="portals.hq.open" data-game-badge>Open the map</span>
-        </div>
-        <span class="kseal" aria-hidden="true" lang="ja">技</span>
-        <svg class="portal-map" viewBox="0 0 430 420" aria-hidden="true" focusable="false">
-          <path class="pm-land" d="M136 53 180 35 240 15 280 15 352 13 348 51 344 77 332 95 370 161 376 209 378 242 386 288 418 308 330 365 296 398 264 405 244 407 242 389 204 370 84 275 6 224 6 194 40 176 80 167 108 145 156 119 152 103 146 70Z"/>
-          <path class="pm-route" d="M275 32 167 40M275 32 253 110 291 324"/>
-          <circle class="pm-pin pm-hq" cx="275" cy="32" r="9"/>
-          <circle class="pm-pin" cx="167" cy="40" r="6"/>
-          <circle class="pm-pin" cx="253" cy="110" r="6"/>
-          <circle class="pm-pin" cx="291" cy="324" r="6"/>
-        </svg>
-    </div>
-    <ul class="portals-grid">
-      <li class="portal" data-city="oran"><a class="portal-a" href="https://tr4velerz.studio/vetements/?from=numidea" target="_blank" rel="noopener">
-        <span class="portal-city" data-i18n="portals.wear.city">Oran</span>
-        <span class="portal-lab" data-i18n="portals.wear.label">The Wardrobe</span>
-        <span class="portal-sub" data-i18n="portals.wear.sub">Clothing, mangas, stickers: all the merch, on <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (opens in a new tab)</span></span>
-        <span class="portal-stamp" data-game-stamp hidden></span>
-      </a></li>
-      <li class="portal" data-city="tamanrasset"><a class="portal-a" href="https://tr4velerz.studio/jeux/?from=numidea" target="_blank" rel="noopener">
-        <span class="portal-city" data-i18n="portals.arcade.city">Tamanrasset</span>
-        <span class="portal-lab" data-i18n="portals.arcade.label">The Arcade</span>
-        <span class="portal-sub" data-i18n="portals.arcade.sub">Our games, to download, on <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (opens in a new tab)</span></span>
-        <span class="portal-stamp" data-game-stamp hidden></span>
-      </a></li>
-      <li class="portal" data-city="ghardaia"><a class="portal-a" href="https://tr4velerz.studio/apps/?from=numidea" target="_blank" rel="noopener">
-        <span class="portal-city" data-i18n="portals.apps.city">Ghardaïa</span>
-        <span class="portal-lab" data-i18n="portals.apps.label">The App Shelf</span>
-        <span class="portal-sub" data-i18n="portals.apps.sub">Our apps, on <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (opens in a new tab)</span></span>
-        <span class="portal-stamp" data-game-stamp hidden></span>
-      </a></li>
-    </ul>
-    <!-- tr4-window:start (generated by scripts/build-shop.mjs from scripts/shop-data.mjs: edit there) -->
-    <section class="tr4win" aria-labelledby="tr4win-h">
-      <h2 class="tr4win-h" id="tr4win-h" data-i18n="tr4win.h">In the Tr4velerz window</h2>
-      <ul class="tr4win-row">
-      <li class="tr4c"><a class="tr4c-a" href="https://tr4velerz.studio/p/stickers-kuro/?from=numidea" target="_blank" rel="noopener">
-        <span class="tr4c-pic" aria-hidden="true"><span class="tr4c-sheet"><img src="../assets/tr4/smug.webp" alt="" loading="lazy" width="240" height="172"><img src="../assets/tr4/love.webp" alt="" loading="lazy" width="240" height="242"><img src="../assets/tr4/peek.webp" alt="" loading="lazy" width="240" height="165"><img src="../assets/tr4/loaf.webp" alt="" loading="lazy" width="240" height="111"><img src="../assets/tr4/shook.webp" alt="" loading="lazy" width="240" height="175"><img src="../assets/tr4/mug.webp" alt="" loading="lazy" width="240" height="192"></span></span>
-        <span class="tr4c-k" data-i18n="tr4win.1.k">The Wardrobe · Preview</span>
-        <span class="tr4c-name" data-i18n="tr4win.1.name">Sheet of 6 Kūro stickers<span class="sr-only"> (opens in a new tab)</span></span>
-        <span class="tr4c-chip" data-i18n="tr4win.1.chip">Soon</span>
-      </a></li>
-      <li class="tr4c"><a class="tr4c-a" href="https://tr4velerz.studio/bibliotheque/?from=numidea" target="_blank" rel="noopener">
-        <span class="tr4c-pic" aria-hidden="true"><img class="tr4c-cat" src="../assets/tr4/loaf.webp" alt="" loading="lazy" width="240" height="111"></span>
-        <span class="tr4c-k" data-i18n="tr4win.2.k">Constantine · Manga and books</span>
-        <span class="tr4c-name" data-i18n="tr4win.2.name">The Library<span class="sr-only"> (opens in a new tab)</span></span>
-        <span class="tr4c-chip" data-i18n="tr4win.2.chip">Soon</span>
-      </a></li>
-      <li class="tr4c"><a class="tr4c-a" href="https://tr4velerz.studio/jeux/?from=numidea" target="_blank" rel="noopener">
-        <span class="tr4c-pic" aria-hidden="true"><img class="tr4c-cat" src="../assets/tr4/peek.webp" alt="" loading="lazy" width="240" height="165"></span>
-        <span class="tr4c-k" data-i18n="tr4win.3.k">Tamanrasset · Our games</span>
-        <span class="tr4c-name" data-i18n="tr4win.3.name">The Arcade<span class="sr-only"> (opens in a new tab)</span></span>
-        <span class="tr4c-chip" data-i18n="tr4win.3.chip">Soon</span>
-      </a></li>
-      </ul>
-    </section>
-    <!-- tr4-window:end -->
-    <p class="portals-all"><a href="https://tr4velerz.studio/" data-client="tr4velerz" target="_blank" rel="noopener" data-i18n="portals.all">All the stores: <bdi>tr4velerz.studio</bdi> <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
-  </nav>
-
-
   <!-- ================= FOUNDER ================= -->
 
   <section id="founder" class="band" aria-labelledby="founder-h">
@@ -1137,12 +1021,7 @@
     <h2 class="sec font-swap-display" id="founder-h" data-i18n="founder.title">Who builds <em>your site.</em></h2>
     <p class="sec-lead" data-i18n="founder.lead">Behind Numidea, one pair of hands: a founder who designs, codes and delivers himself. Freelancers join him when a project calls for it.</p>
 
-    <!-- The career panel is taken from the CV (assets/cv_yasser_hamisse_2026.pdf,
-         still linked from the Studio, no longer from here: wave 3), the source
-         of truth for its dates, titles and one-liners. Order follows the CV:
-         current roles first, then past work newest first. The studio is one
-         founder, with freelancers when a project needs one (owner, 2026-10-30):
-         the team block under the card says so, and names nobody. -->
+    <!-- The founder’s project credits come from the CV linked in the Studio. -->
     <div class="founder-card reveal">
       <span class="kseal" lang="ja" aria-hidden="true">夜</span>
       <!-- the dossier's bar readout, as La Carte's and the night band's: the atelier's coordinates (the same words as #atelier's kicker, so hidden from readers); a phone, too narrow for them, reads the section's own kicker -->
@@ -1173,14 +1052,7 @@
         </div>
       </div>
 
-      <!-- what was delivered, not job titles (wave 3, drafted, 2026-11-24):
-           each site live today, what it is in its sheet's own words (scope,
-           scripts/scene-data.mjs), and a date only where the site already
-           gives one (the CV periods, the same keys as the panel below). The
-           four client sites, dated ones first, then the directory, labelled
-           as a finished project like its sheet; each leads to its sheet. In
-           the left column, under the freelance line, so the right column is
-           the drawn plate alone (Fleet 7 round 4) -->
+      <!-- Show completed work and link each entry to its case study. -->
       <div class="fd-recent">
         <h4 data-i18n="founder.recent">Live today</h4>
         <ul>
@@ -1192,12 +1064,7 @@
         </ul>
       </div>
 
-      <!-- the right column: a painted night plate (assets/illus/founder-night,
-           4:5), Yasser at the workshop window with his coffee and Kūro on the
-           sill, inside a frame with a hard offset shadow (Night Shift Poster).
-           It is the founder's face on the home: no photograph (wave 3). It
-           holds still: the animated Yasser (the rig) is another drawing and
-           lives on the Studio. -->
+      <!-- The founder portrait uses the painted night plate. -->
       <div class="fd-aside">
         <figure class="fd-plate fd-scene">
           <div class="fds-art"><img src="../assets/illus/founder-night-960.webp" srcset="../assets/illus/founder-night-480.webp 480w, ../assets/illus/founder-night-960.webp 960w" sizes="(min-width:1100px) 36vw, (min-width:721px) 38vw, min(100vw, 560px)" width="960" height="1200" alt="Yasser at the workshop window at night, coffee in hand; Kūro on the sill." data-i18n-alt="founder.sceneAlt" loading="lazy" decoding="async"></div>
@@ -1266,12 +1133,7 @@
     <h2 class="sec font-swap-display" id="faq-h" data-i18n="faq.title">The questions <em>that matter.</em></h2>
     <p class="sec-lead" data-i18n="faq.lead">What people ask before they start — answered straight.</p>
     <div class="faq-list">
-      <!-- two independent columns (1-4, 5-8): opening a question never
-           stretches the one beside it; DOM and reading order stay 1 to 8.
-           The icons are the page's own, drawn once (.ai). The engraved
-           figures beside five answers left on 2026-11-07 (with their masks,
-           assets/illus/faq*.webp): hidden on phones, they framed some answers
-           and not others. -->
+      <!-- Two FAQ stacks retain reading order and expand independently. -->
       <div class="faq-col">
 
         <details class="faq-item reveal">
@@ -1428,6 +1290,92 @@
       </div>
     </div>
   </section>
+
+<!-- ================= THE NIGHT WORKSHOP (Night Shift Poster) =================
+       The night workshop keeps its dark art in either theme. -->
+  <section class="nsp reveal" id="atelier" aria-labelledby="nsp-h">
+    <figure class="nsp-scene">
+      <img class="nsp-img" src="../assets/illus/workbench-night.webp" srcset="../assets/illus/workbench-night-560.webp 560w, ../assets/illus/workbench-night.webp 1000w" sizes="(min-width:1000px) min(46vw, 650px), calc(100vw - 32px)" width="1000" height="671" alt="Yasser at his workshop table at night, holding up a drawn panel; Kūro, the black cat, sits on a blueprint beside him, next to a coffee cup." data-i18n-alt="atelier.alt" loading="lazy" decoding="async">
+    </figure>
+    <div class="nsp-copy">
+      <span class="kseal" lang="ja" aria-hidden="true">夜</span>
+      <p class="nsp-kick" data-i18n="atelier.kicker">Bordj Bou Arréridj · 36°04′N 4°46′E</p>
+      <h2 class="nsp-h" id="nsp-h" data-i18n="atelier.title">The night workshop.</h2>
+      <p class="nsp-line" data-i18n="atelier.line">Night workshop, Bordj Bou Arréridj. One engineer, one black cat, one rule: your homepage exists before you’ve paid a thing. Every shipped project adds a door to the world. Nobody has found the last one yet.</p>
+      <a class="nsp-go" href="hub/" data-i18n="atelier.cta">Enter the workshop <span aria-hidden="true">→</span></a>
+      <p class="nsp-sub" data-i18n="atelier.sub">The Studio’s services, work and prices</p>
+    </div>
+  </section>
+
+  <!-- ================= PORTALS (world map thread, 2026-11-27) =================
+       The World follows Contact. Game hooks preserve city stamps and the store referral URLs. -->
+  <nav class="portals" aria-label="The Numidea world: the map and the stores" data-i18n-aria="portals.aria">
+    <p class="portals-k kicker" data-i18n="portals.k">The Numidea world · the map</p>
+    <div class="portal portal-hq" data-city="hq">
+        <div class="portal-tx">
+          <span class="portal-city" data-i18n="portals.hq.city">HQ · Bordj Bou Arréridj</span>
+          <a class="portal-lab portal-hq-a" href="../carte/?lang=en" data-i18n="portals.hq.label">The Map</a>
+          <span class="portal-sub" data-i18n="portals.hq.sub">All of Algeria, one store per city. The studio sits at the centre.</span>
+          <span class="portal-stamp" data-game-stamp hidden></span>
+          <span class="portal-chip is-open" data-i18n="portals.hq.open" data-game-badge>Open the map</span>
+        </div>
+        <span class="kseal" aria-hidden="true" lang="ja">技</span>
+        <svg class="portal-map" viewBox="0 0 430 420" aria-hidden="true" focusable="false">
+          <path class="pm-land" d="M136 53 180 35 240 15 280 15 352 13 348 51 344 77 332 95 370 161 376 209 378 242 386 288 418 308 330 365 296 398 264 405 244 407 242 389 204 370 84 275 6 224 6 194 40 176 80 167 108 145 156 119 152 103 146 70Z"/>
+          <path class="pm-route" d="M275 32 167 40M275 32 253 110 291 324"/>
+          <circle class="pm-pin pm-hq" cx="275" cy="32" r="9"/>
+          <circle class="pm-pin" cx="167" cy="40" r="6"/>
+          <circle class="pm-pin" cx="253" cy="110" r="6"/>
+          <circle class="pm-pin" cx="291" cy="324" r="6"/>
+        </svg>
+    </div>
+    <ul class="portals-grid">
+      <li class="portal" data-city="oran"><a class="portal-a" href="https://tr4velerz.studio/vetements/?from=numidea" target="_blank" rel="noopener">
+        <span class="portal-city" data-i18n="portals.wear.city">Oran</span>
+        <span class="portal-lab" data-i18n="portals.wear.label">The Wardrobe</span>
+        <span class="portal-sub" data-i18n="portals.wear.sub">Clothing, mangas, stickers: all the merch, on <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (opens in a new tab)</span></span>
+        <span class="portal-stamp" data-game-stamp hidden></span>
+      </a></li>
+      <li class="portal" data-city="tamanrasset"><a class="portal-a" href="https://tr4velerz.studio/jeux/?from=numidea" target="_blank" rel="noopener">
+        <span class="portal-city" data-i18n="portals.arcade.city">Tamanrasset</span>
+        <span class="portal-lab" data-i18n="portals.arcade.label">The Arcade</span>
+        <span class="portal-sub" data-i18n="portals.arcade.sub">Our games, to download, on <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (opens in a new tab)</span></span>
+        <span class="portal-stamp" data-game-stamp hidden></span>
+      </a></li>
+      <li class="portal" data-city="ghardaia"><a class="portal-a" href="https://tr4velerz.studio/apps/?from=numidea" target="_blank" rel="noopener">
+        <span class="portal-city" data-i18n="portals.apps.city">Ghardaïa</span>
+        <span class="portal-lab" data-i18n="portals.apps.label">The App Shelf</span>
+        <span class="portal-sub" data-i18n="portals.apps.sub">Our apps, on <bdi>tr4velerz.studio</bdi>.<span class="sr-only"> (opens in a new tab)</span></span>
+        <span class="portal-stamp" data-game-stamp hidden></span>
+      </a></li>
+    </ul>
+    <!-- tr4-window:start (generated by scripts/build-shop.mjs from scripts/shop-data.mjs: edit there) -->
+    <section class="tr4win" aria-labelledby="tr4win-h">
+      <h2 class="tr4win-h" id="tr4win-h" data-i18n="tr4win.h">In the Tr4velerz window</h2>
+      <ul class="tr4win-row">
+      <li class="tr4c"><a class="tr4c-a" href="https://tr4velerz.studio/p/stickers-kuro/?from=numidea" target="_blank" rel="noopener">
+        <span class="tr4c-pic" aria-hidden="true"><span class="tr4c-sheet"><img src="../assets/tr4/smug.webp" alt="" loading="lazy" width="240" height="172"><img src="../assets/tr4/love.webp" alt="" loading="lazy" width="240" height="242"><img src="../assets/tr4/peek.webp" alt="" loading="lazy" width="240" height="165"><img src="../assets/tr4/loaf.webp" alt="" loading="lazy" width="240" height="111"><img src="../assets/tr4/shook.webp" alt="" loading="lazy" width="240" height="175"><img src="../assets/tr4/mug.webp" alt="" loading="lazy" width="240" height="192"></span></span>
+        <span class="tr4c-k" data-i18n="tr4win.1.k">The Wardrobe · Preview</span>
+        <span class="tr4c-name" data-i18n="tr4win.1.name">Sheet of 6 Kūro stickers<span class="sr-only"> (opens in a new tab)</span></span>
+        <span class="tr4c-chip" data-i18n="tr4win.1.chip">Soon</span>
+      </a></li>
+      <li class="tr4c"><a class="tr4c-a" href="https://tr4velerz.studio/bibliotheque/?from=numidea" target="_blank" rel="noopener">
+        <span class="tr4c-pic" aria-hidden="true"><img class="tr4c-cat" src="../assets/tr4/loaf.webp" alt="" loading="lazy" width="240" height="111"></span>
+        <span class="tr4c-k" data-i18n="tr4win.2.k">Constantine · Manga and books</span>
+        <span class="tr4c-name" data-i18n="tr4win.2.name">The Library<span class="sr-only"> (opens in a new tab)</span></span>
+        <span class="tr4c-chip" data-i18n="tr4win.2.chip">Soon</span>
+      </a></li>
+      <li class="tr4c"><a class="tr4c-a" href="https://tr4velerz.studio/jeux/?from=numidea" target="_blank" rel="noopener">
+        <span class="tr4c-pic" aria-hidden="true"><img class="tr4c-cat" src="../assets/tr4/peek.webp" alt="" loading="lazy" width="240" height="165"></span>
+        <span class="tr4c-k" data-i18n="tr4win.3.k">Tamanrasset · Our games</span>
+        <span class="tr4c-name" data-i18n="tr4win.3.name">The Arcade<span class="sr-only"> (opens in a new tab)</span></span>
+        <span class="tr4c-chip" data-i18n="tr4win.3.chip">Soon</span>
+      </a></li>
+      </ul>
+    </section>
+    <!-- tr4-window:end -->
+    <p class="portals-all"><a href="https://tr4velerz.studio/" data-client="tr4velerz" target="_blank" rel="noopener" data-i18n="portals.all">All the stores: <bdi>tr4velerz.studio</bdi> <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+  </nav>
 
 </main>
 

@@ -387,3 +387,193 @@
   .workspace-home .workspace-hero .offer-cta { margin-block-start: var(--s-4); }
   .workspace-work__tabs button[aria-selected="true"]::before { content: none; }
 }
+
+/* Alternate section surfaces connect the existing studio content in one scroll. */
+.workspace-home main.wrap > :is(#work, #services, #pricing, #contact) {
+  position: relative;
+  isolation: isolate;
+}
+.workspace-home main.wrap > :is(#work, #services, #pricing, #contact)::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(50% - 50vw);
+  z-index: -1;
+  border-block-start: 1px solid var(--hq-frame);
+  background: linear-gradient(180deg, var(--hq-rail), var(--hq-bg) 15rem);
+  pointer-events: none;
+}
+.workspace-home main.wrap > :is(#services, #contact)::after {
+  background: linear-gradient(180deg, var(--hq-panel), var(--hq-bg) 26rem);
+}
+.workspace-home main.wrap > :is(#work, #services, #pricing, #contact) > .kicker::before {
+  color: var(--hq-accent);
+  background: var(--hq-card);
+  box-shadow: inset 0 0 0 1px var(--hq-frame);
+  border-radius: var(--hq-control);
+}
+.workspace-home main.wrap > :is(#work, #services, #pricing, #contact) > .kicker::after {
+  height: 1px;
+  background: linear-gradient(90deg, var(--hq-frame-hi), transparent);
+}
+
+.workspace-hero > .workspace-ascii {
+  position: absolute;
+  inset-block-start: calc(var(--nav-h) + var(--s-2));
+  inset-inline-end: -1.7em;
+  z-index: 0;
+  width: auto;
+  margin: 0;
+  color: var(--hq-accent);
+  opacity: .24;
+  font: 400 clamp(.55rem, 1.12vw, 1rem)/1.04 var(--hq-mono);
+  direction: ltr;
+  pointer-events: none;
+  user-select: none;
+}
+
+.workspace-home #apercu.preview {
+  border: 1px solid var(--hq-frame-hi);
+  border-radius: var(--hq-radius);
+  box-shadow: inset 0 36px 0 var(--hq-night), 0 14px 0 -8px var(--hq-ink);
+}
+.workspace-home #apercu .ptl-m {
+  border-radius: var(--hq-control);
+}
+
+.workspace-checkpoint:not([hidden]) {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border: 1px solid var(--hq-frame-hi);
+  border-radius: var(--hq-control);
+  background: var(--hq-card);
+  color: var(--hq-text);
+}
+.workspace-checkpoint__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+.workspace-checkpoint__kuro {
+  margin: 0;
+  color: var(--hq-muted);
+  font: 500 var(--t-label)/1 var(--hq-mono);
+}
+.workspace-checkpoint__count {
+  color: var(--hq-accent);
+  font: 500 var(--t-small)/1.2 var(--hq-mono);
+}
+.workspace-checkpoint__title {
+  min-height: 3em;
+  font-size: var(--t-lead);
+  line-height: 1.35;
+}
+.workspace-checkpoint__meter {
+  display: flex;
+  gap: 5px;
+}
+.workspace-checkpoint__meter > i {
+  height: 6px;
+  flex: 1;
+  border-radius: 2px;
+  background: var(--hq-frame);
+}
+.workspace-checkpoint__meter > i.is-reached { background: var(--hq-accent); }
+
+@media (min-width: 960px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .workspace-home #apercu[data-flow-live] .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: var(--s-4) var(--s-7);
+  }
+  .workspace-home #apercu[data-flow-live] .prev-head {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .workspace-home #apercu[data-flow-live] .ptl-w {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 0;
+  }
+  .workspace-home #apercu[data-flow-live] .prev-stub {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--s-4));
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    gap: var(--s-4);
+    border-inline-start: 0 !important;
+    padding-inline-start: 0;
+    margin: 0;
+  }
+  .workspace-home #apercu[data-flow-live] .ptl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+  }
+  .workspace-home #apercu[data-flow-live] .ptl-s {
+    min-height: 100px;
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: start;
+    padding: var(--s-3);
+    border: 1px solid transparent;
+    border-radius: var(--hq-control);
+    transition: background-color var(--m-quick), border-color var(--m-quick);
+  }
+  html.js.workspace-home #apercu[data-flow-live] .ptl-more { display: none; }
+  html.js.workspace-home #apercu[data-flow-live] .ptl-w .ptl-s { display: grid; }
+  html.js.workspace-home #apercu[data-flow-live] .ptl-w .ptl-p { display: block; }
+  .workspace-home #apercu[data-flow-live] .ptl-s::after { display: none; }
+  .workspace-home #apercu[data-flow-live] .ptl-t { margin-top: 0; }
+  .workspace-home #apercu[data-flow-live] .ptl-s.is-current {
+    border-color: var(--hq-frame);
+    background: var(--hq-card);
+  }
+  .workspace-home #apercu[data-flow-live] .ptl-s.is-current .ptl-m {
+    border-color: var(--hq-accent);
+  }
+}
+
+@media (max-width: 959px) {
+  .workspace-hero > .workspace-ascii {
+    top: calc(var(--nav-h) + var(--s-2));
+    inset-inline-end: -1em;
+    opacity: .13;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .workspace-home .workspace-hero .workspace-ascii {
+      animation: workspace-ascii-drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .workspace-home #work .proj--lead .shot,
+    .workspace-home #work .proj:not(.proj--lead) .shot {
+      animation: workspace-surface-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    .workspace-home #work .proj--lead .dev-ph {
+      animation: workspace-mobile-land linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+@keyframes workspace-ascii-drift {
+  from { translate: 0 0; }
+  to { translate: 0 -1.5rem; }
+}
+@keyframes workspace-surface-open {
+  from { scale: 1.035; clip-path: inset(12% 0 0 round 6px); }
+  to { scale: 1; clip-path: inset(0 round 0); }
+}
+@keyframes workspace-mobile-land {
+  from { translate: 0 1.25rem; opacity: .72; }
+  to { translate: 0 0; opacity: 1; }
+}
