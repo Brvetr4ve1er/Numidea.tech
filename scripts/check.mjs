@@ -1462,8 +1462,8 @@ runtimeDeps.length
   const FILES = {
     'assets/cv_yasser_hamisse_2026.pdf': 378 * kB,   // 343,053 on 2026-10-31
     // the Librairie's shell and kit, its sheet and the radio moved out of hub/app.js (2026-11-21, measured + 10%)
-    'hub/lanterne.js': 61 * kB,        // 2026-11-29: raised to the measured 60,302 (whole kB), PR #58's text size in the Menu (owner: merge the doors); before: 60 kB at 57,791
-    'hub/css/lanterne.css': 97 * kB,   // 2026-11-29: raised to the measured 96,269 (whole kB), PR #58's doors row and text size in the Menu (owner: merge the doors); before: 95 kB at 94,286
+    'hub/lanterne.js': 63 * kB,        // 2026-12-04: 62,260, the Menu's comfort switches (navbar round two, step 2); 2026-11-29: 60,302, PR #58's text size
+    'hub/css/lanterne.css': 98 * kB,   // 2026-12-04: 97,069, the comfort switches' rules; 2026-11-29: raised to the measured 96,269 (whole kB), PR #58's doors row and text size in the Menu (owner: merge the doors); before: 95 kB at 94,286
     // « Le web3, sans fumée » vol. 2, the nine modules (2026-11-22, measured + 10%): 33 districts in 9 acts, each with its lab's
     // markup in its resting state (SPEC 3.13 had guessed 420 kB); its two dictionaries and the labs' French lines, fetched with
     // the labs; the labs' script, loaded when an exercise comes near
@@ -1500,7 +1500,7 @@ runtimeDeps.length
     // had 4,500 bytes; measured with its comments and the language and Mouvement watches), and web3.html, which carries two
     // objects and two panels (246,015 measured, over the hub/lanterne row's 245 kB; that row stays for the other pages)
     'hub/lanterne-objects.js': 7 * kB, // 6,549 on 2026-11-24 (lb2 fix round 1: a toggle's caption per state)
-    'hub/lanterne/web3.html': 260 * kB, // 252,630 on 2026-11-26 (two objects, two panels, the game card's words); was a byte-exact ceiling
+    'hub/lanterne/web3.html': 264 * kB, // 262,253 on 2026-12-04 (the doors' pictures and the phone tabs, scripts/lib/doors.mjs); 252,630 on 2026-11-26 (two objects, two panels, the game card's words); was a byte-exact ceiling
     'hub/radio.js': 9 * kB,          // 8,014
     // la carte's sheet, the Studio's services catalogue (2026-11-21, measured + 10%)
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
@@ -1574,9 +1574,9 @@ runtimeDeps.length
   const { gzipSync } = await import('node:zlib');
   const kB = 1000;
   const WEIGHT = [
-    [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
-    [/^(classique\/)?(en\/|ar\/)?tarifs\//, 212 * kB, 'price guide'],          // 211.2 kB (ar) on 2026-11-30 with the dawn studio's home strings; 210.9 kB before it (navbar round two, style system); 187 kB (ar) before
-    [/^404\.html$/, 123800, '404'],                               // 2026-11-30 (404 jump fix): 123,800 B, the arcade's script added after DOMContentLoaded instead of a deferred write (+0.1 kB inline); 2026-11-30: 123,620 B measured with every thread of the day merged (palette tokens, phone tabs, arcade); earlier 122,834 B measured after the arcade and Kūro's voice merged (owner: yes); earlier the same day 122,800 B, the kit button made hook-driven so the Studio's .st-btn can wear it (+0.2 kB in styles.css); 2026-11-29: raised to the measured 122,500 B after the bump (PR #54 shop window, PR #58 command bar, the review's 320px Menu rule, all in styles.css); before: 120,000 B
+    [/^(classique\/)?(en\/|ar\/)?index\.html$/, 231 * kB, 'home'],            // 230.6 kB (ar) on 2026-12-04 (navbar round two, step 2: comfort, door pictures); 209 kB (ar) on 2026-11-27
+    [/^(classique\/)?(en\/|ar\/)?tarifs\//, 213 * kB, 'price guide'],          // 212.1 kB (ar) on 2026-12-04 (comfort switches); 211.2 kB (ar) on 2026-11-30 with the dawn studio's home strings; 210.9 kB before it (navbar round two, style system); 187 kB (ar) before
+    [/^404\.html$/, 124500, '404'],                               // 2026-12-04: 124,1xx B, the comfort rules in styles.css; 2026-11-30 (404 jump fix): 123,800 B, the arcade's script added after DOMContentLoaded instead of a deferred write (+0.1 kB inline); 2026-11-30: 123,620 B measured with every thread of the day merged (palette tokens, phone tabs, arcade); earlier 122,834 B measured after the arcade and Kūro's voice merged (owner: yes); earlier the same day 122,800 B, the kit button made hook-driven so the Studio's .st-btn can wear it (+0.2 kB in styles.css); 2026-11-29: raised to the measured 122,500 B after the bump (PR #54 shop window, PR #58 command bar, the review's 320px Menu rule, all in styles.css); before: 120,000 B
     [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire)\.html$|^((en|ar)\/)?hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 354 kB (ar web3-modules)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];

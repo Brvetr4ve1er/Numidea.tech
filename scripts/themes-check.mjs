@@ -61,6 +61,14 @@ const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? 
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
 for (const { sel, body } of blocks) {
+  /* the strong-contrast switch (2026-12-04, navbar round two): one block that only points contract tokens at other
+     tokens (var(--x), no colour of its own), so every theme keeps its own pairs, each pushed to its strongest */
+  if (sel === ':root[data-contrast]') {
+    for (const d of body.split(';')) { const i = d.indexOf(':'); if (i < 0 || !d.trim()) continue;
+      const k = d.slice(0, i).trim(), v = d.slice(i + 1).trim();
+      if (!k.startsWith('--') || !/^var\(--[a-z0-9-]+\)$/.test(v)) bad(`themes.css :root[data-contrast]: "${k}: ${v}" must point a token at another token (var(--x))`); }
+    continue;
+  }
   const m = /^:root\[data-theme="([a-z]+)"\]$/.exec(sel);
   if (!m) { bad(`themes.css: "${sel}" is not a theme block — only :root[data-theme="name"] is allowed`); continue; }
   const name = m[1];

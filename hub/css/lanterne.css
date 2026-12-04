@@ -1095,3 +1095,6 @@ html:not(.motion-off) .gm-chip--ping{animation:gm-ping 900ms ease-out 1}
 
 /* Kūro's voice (BRAND.md, 2026-11-30): a kana or kanji stamp beside its word, or a kaomoji; hidden from screen readers in the markup */
 .kana{font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;font-weight:700;font-size:1em;letter-spacing:0;text-transform:none;opacity:.86;unicode-bidi:isolate;white-space:nowrap}
+/* comfort (2026-12-04): the Menu's two switches under the text size */
+.lt-comfort .cmf-btn{min-height:44px;padding:0 12px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);font-size:var(--fs-body);font-weight:800;cursor:pointer}
+.lt-comfort .cmf-btn[aria-pressed="true"]{background:var(--ink);color:var(--cream)}

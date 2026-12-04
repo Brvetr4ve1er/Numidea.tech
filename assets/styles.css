@@ -5528,3 +5528,16 @@ html[data-text] .form-acts{flex-wrap:wrap}
   html:not(.mbar) .m-contact.m-tabs{transform:none;visibility:visible}
 }
 @media (max-width:374px){.m-tabs .m-tab{font-size:var(--fs-label)}html[dir="rtl"] .m-tabs .m-tab{font-size:var(--fs-small)}}   /* "Workshop" in a 70px tab at 360 */
+
+/* ---- Comfort (2026-12-04, navbar round two, step 2): the Menu's "less motion" and "strong contrast" ----
+   html[data-calm]: motion ends at once (1ms, so the scripts that wait for an end still hear it), as the system's
+   reduce setting does; app.js reads it as reduceMotion. html[data-contrast]: the quiet greys take the strong ink
+   and every hairline the edge's, in each theme (tokens only). */
+:root[data-calm] *,:root[data-calm] *::before,:root[data-calm] *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+:root[data-contrast] body{color:var(--body-strong)}
+.mobile-menu .comfort{flex:none;display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.mobile-menu .cmf-btn{min-height:44px;padding:0 var(--s-3);background:transparent;color:var(--ice);border:1px solid var(--hairline-2);border-radius:var(--r-sm);
+  font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);cursor:pointer}
+html[dir="rtl"] .mobile-menu .cmf-btn{font-family:var(--font-ar-body)}
+.mobile-menu .cmf-btn[aria-pressed="true"]{background:var(--crimson);border-color:var(--crimson);color:var(--on-crimson)}
+.mobile-menu .cmf-btn:focus-visible{outline:3px solid var(--crimson);outline-offset:2px}

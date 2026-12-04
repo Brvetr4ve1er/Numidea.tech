@@ -4732,3 +4732,48 @@ html[data-text="2"]{font-size:125%}
 /* the bar from 1160 (measured 2026-11-28 and again 2026-11-29 with the Menu kept and the action in the bar): the
    kana waits for 1440 and the doors close up under it (the max-width:1439px rule by the manual's), the bar's gap and
    the action step down from 1160 (the min-width:1160px rule at the bar's top); no new width (design-check ratchet) */
+
+/* comfort (2026-12-04, navbar round two, step 2): the sheet's "less motion" and "strong contrast" (html[data-calm],
+   html[data-contrast], kept as the home's; the Lanterne reads this sheet too) */
+:root[data-calm] *,:root[data-calm] *::before,:root[data-calm] *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+:root[data-contrast]{--muted:var(--ink);--line:var(--ink)}
+.st-comfort{padding-top:8px;border-top:0}
+.st-comfort .cmf-btn{min-height:44px;padding:0 12px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--f-body);font-size:var(--fs-body);font-weight:700;cursor:pointer}
+.st-comfort .cmf-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--cream)}
+.st-comfort .cmf-btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* you are here (2026-12-04): « L'Atelier › Le monde » under the bar, at every width (the chapter strip goes under 680px) */
+.st-here{background:var(--paper);border-bottom:1px solid var(--line)}
+.st-here__in{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin-block:0;padding-block:6px;list-style:none;font-family:var(--f-body);font-size:var(--fs-small);color:var(--ink)}
+.st-here__in li{display:flex;align-items:center;gap:6px}
+.st-here__in li+li::before{content:"›";color:var(--muted)}
+html[dir="rtl"] .st-here__in li+li::before{content:"‹"}
+.st-here__in a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);font-weight:700;text-underline-offset:3px}
+.st-here__in [aria-current]{font-weight:600}
+/* the doors' pictures and the phone tabs (2026-12-04, navbar round two, step 2; markup: scripts/lib/doors.mjs, the
+   same five doors and pictures as the home's). The bar's slabs show theirs from 1500px, the Menu's doors always. Under
+   600px the tabs sit at the thumb on every Studio and Lanterne page, always there; the Studio's dock (Aperçu,
+   WhatsApp) gives way to them, the Contact tab leading to both. */
+.di-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.di{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cmd-bar .cmd-slab .di{display:none}
+@media (min-width:1500px){.cmd-bar .cmd-slab{gap:8px}.cmd-bar .cmd-slab .di{display:block}}
+.st-menu__nav a.st-menu__door:has(.di){display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-content:center}
+.st-menu__door .di,.menu__doors a .di{grid-row:1 / span 2;align-self:center;width:24px;height:24px}
+.menu__doors a:has(.di){display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-content:center}
+.m-tabs{display:none}
+@media (max-width:599.98px){
+  .m-tabs{position:fixed;inset-inline:0;bottom:0;z-index:46;display:flex;padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
+    background:var(--paper);border-top:2px solid var(--ink)}
+  .m-tab{flex:1 1 0;min-width:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px;
+    color:var(--ink);text-decoration:none;text-align:center;font-family:var(--f-body);font-weight:700;font-size:var(--fs-small);line-height:1.15;hyphens:auto}
+  .m-tab .di{width:24px;height:24px}
+  .m-tab[aria-current]{box-shadow:inset 0 3px 0 var(--red)}
+  .m-tab--go{background:var(--red);color:var(--cream)}
+  .m-tab:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+  .m-tab--go:focus-visible{outline-color:var(--ink)}
+  body:has(>.m-tabs){padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  html:has(body>.m-tabs){scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  body:has(>.m-tabs) .st-dock{display:none}
+  body:has(>.m-tabs) .st-foot{padding-bottom:36px}
+}
+@media (max-width:374px){.m-tab{font-size:var(--fs-label)}:lang(ar) .m-tab{font-size:var(--fs-small)}}

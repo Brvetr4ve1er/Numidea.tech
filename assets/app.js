@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-calm');   // the Menu's "less motion" counts as the system's (2026-12-04)
   // the site's tempo (the stylesheets' --m-* tokens): 90 BPM, a beat of 667 ms;
   // M(n) is n eighths of a beat, Q() rounds a drawn time to the nearest sixteenth
   var BEAT = 2000 / 3;
@@ -699,6 +699,26 @@
     // five doors do not (Services, Aperçu gratuit, Fondateur, FAQ, Le monde),
     // so a viewport grown past 960 no longer closes the menu (it used to,
     // when the menu was hidden there and stayed open invisible)
+
+    /* Comfort (the Menu's two switches, 2026-12-04, navbar round two): less motion (html[data-calm]) and strong
+       contrast (html[data-contrast]), each kept (numidea-calm, numidea-contrast) so the choice follows the visitor
+       across the site, the Studio and the Lanterne included; every head script restores them before paint */
+    (function () {
+      var btns = [].slice.call(document.querySelectorAll('.cmf-btn'));
+      if (!btns.length) return;
+      var d = document.documentElement, KEY = { calm: 'numidea-calm', contrast: 'numidea-contrast' };
+      var show = function () { btns.forEach(function (b) { b.setAttribute('aria-pressed', String(d.hasAttribute('data-' + b.getAttribute('data-cf')))); }); };
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-cf'), on = !d.hasAttribute('data-' + k);
+          if (on) d.setAttribute('data-' + k, ''); else d.removeAttribute('data-' + k);
+          try { if (on) localStorage.setItem(KEY[k], '1'); else localStorage.removeItem(KEY[k]); } catch (e) {}
+          if (k === 'calm') reduceMotion = on || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          show();
+        });
+      });
+      show();
+    })();
 
     /* Text size (the menu's A / A+ / A++): html[data-text] scales the root
        size (styles.css), so every rem on the page grows with it. The step is

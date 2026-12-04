@@ -9874,6 +9874,13 @@
     "textSize": "@home:ui.textSize",
     "textSize0": "@home:ui.textSize0",
     "textSize1": "@home:ui.textSize1",
-    "textSize2": "@home:ui.textSize2"
+    "textSize2": "@home:ui.textSize2",
+    "comfort": "@home:ui.comfort",
+    "calm": "@home:ui.calm",
+    "contrast": "@home:ui.contrast",
+    "here": "أنت هنا",
+    "tabAria": "@home:tab.aria",
+    "tabLanterne": "@home:tab.lanterne",
+    "tabAtelier": "@home:tab.atelier"
   }
 }

@@ -1763,6 +1763,24 @@
      carries the Aperçu and WhatsApp along the screen's foot once the hero is
      behind, and steps aside over the three blocks that carry their own: the
      Aperçu band, the estimator and the contact card (and the footer). */
+  /* Comfort (the Menu's two switches, 2026-12-04, navbar round two): less motion (html[data-calm]) and strong
+     contrast (html[data-contrast]), each kept (numidea-calm, numidea-contrast) so the choice follows the visitor
+     across the site, the Studio and the Lanterne included; every head script restores them before paint */
+  (function () {
+    var btns = [].slice.call(document.querySelectorAll('.cmf-btn'));
+    if (!btns.length) return;
+    var d = document.documentElement, KEY = { calm: 'numidea-calm', contrast: 'numidea-contrast' };
+    var show = function () { btns.forEach(function (b) { b.setAttribute('aria-pressed', String(d.hasAttribute('data-' + b.getAttribute('data-cf')))); }); };
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-cf'), on = !d.hasAttribute('data-' + k);
+        if (on) d.setAttribute('data-' + k, ''); else d.removeAttribute('data-' + k);
+        try { if (on) localStorage.setItem(KEY[k], '1'); else localStorage.removeItem(KEY[k]); } catch (e) {}
+                  show();
+      });
+    });
+    show();
+  })();
   /* text size (the sheet's A / A+ / A++, 2026-11-28): html[data-text] scales the root, kept in
      numidea-text, the home's key, so the choice follows the visitor across the site */
   (function () {

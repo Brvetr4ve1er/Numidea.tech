@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-6kKPjoW0Nz/AS0N87RRhO9catImV0a5gPIBPqpHWT/I=' 'sha256-o3G8PYtC821qn4/uYA2DYsKtTQvoDF38y6EFov+w7GI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-qRo82AD4aiXo/T2EX0lb5/EgNGvogQ7Dxd5Lo+aBG6w=' 'sha256-o3G8PYtC821qn4/uYA2DYsKtTQvoDF38y6EFov+w7GI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title data-i18n="tarifs.title">Prix d'un site web en Algérie (2026) — Numidea Labs</title>
 <meta name="description" content="Combien coûte un site web en Algérie en 2026 ? Nos formules dès 90 000 DA, un estimateur, et les tarifs courants en Algérie, en France et aux États-Unis." data-i18n-content="tarifs.desc">
 <meta name="theme-color" content="#211E1B">
@@ -119,6 +119,8 @@
     /* Text size (the menu's A / A+ / A++): the stored step, 1 or 2, before
        paint, so a visitor who chose it never sees the page jump */
     try { var tx = localStorage.getItem('numidea-text'); if (tx === '1' || tx === '2') d.setAttribute('data-text', tx); } catch (e) {}
+    /* comfort (the Menu's switches): less motion and strong contrast, before paint as the text size */
+    try { if (localStorage.getItem('numidea-calm') === '1') d.setAttribute('data-calm', ''); if (localStorage.getItem('numidea-contrast') === '1') d.setAttribute('data-contrast', ''); } catch (e) {}
     var bar = document.querySelector('meta[name="theme-color"]');
     if (bar) bar.setAttribute('content', VOID[th]);
     /* illustration masks load lazily (app.js adds .lz-on near the viewport);
@@ -266,12 +268,12 @@
   <!-- the same five doors as the bar, then La Bible, each with its plain
        line under the name (menu.*.sub, the home menu card's), so a name
        like "La Lanterne" says what it is to someone who has never been -->
-  <a href="../#work" class="menu-door"><span data-i18n="menu.travaux.label">Travaux</span><small data-i18n="menu.travaux.sub">Les sites livrés</small></a>
-  <a href="../#pricing" class="menu-door"><span data-i18n="nav.pricing">Tarifs</span><small data-i18n="menu.tarifs.sub">Prix fixe, écrit avant</small></a>
-  <a href="../hub/lanterne/" class="menu-door"><span data-i18n="menu.lanterne.label">La Lanterne</span><small data-i18n="menu.lanterne.sub">Les cours</small></a>
-  <a href="../hub/" class="menu-door"><span data-i18n="menu.atelier.label">L’Atelier</span><small data-i18n="menu.atelier.sub">Outils, démos, coulisses</small></a>
-  <a href="../hub/bible/" class="menu-door"><span data-i18n="menu.bible.label">La Bible</span><small data-i18n="menu.bible.sub">Qui je suis, et le chat</small></a>
-  <a href="../#contact" class="menu-door"><span data-i18n="nav.contact">Contact</span><small data-i18n="menu.contact.sub">WhatsApp, en direct</small></a>
+  <a href="../#work" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">Travaux</span><small data-i18n="menu.travaux.sub">Les sites livrés</small></a>
+  <a href="../#pricing" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="nav.pricing">Tarifs</span><small data-i18n="menu.tarifs.sub">Prix fixe, écrit avant</small></a>
+  <a href="../hub/lanterne/" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="menu.lanterne.label">La Lanterne</span><small data-i18n="menu.lanterne.sub">Les cours</small></a>
+  <a href="../hub/" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="menu.atelier.label">L’Atelier</span><small data-i18n="menu.atelier.sub">Outils, démos, coulisses</small></a>
+  <a href="../hub/bible/" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-book"/></svg><span data-i18n="menu.bible.label">La Bible</span><small data-i18n="menu.bible.sub">Qui je suis, et le chat</small></a>
+  <a href="../#contact" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="nav.contact">Contact</span><small data-i18n="menu.contact.sub">WhatsApp, en direct</small></a>
   <!-- the rest of the home, under a rule: plain links -->
   <span class="menu-sep" aria-hidden="true"></span>
   <div class="menu-more">
@@ -289,6 +291,11 @@
     <button type="button" class="ts-btn" data-ts="0" aria-pressed="true" aria-label="Normale" data-i18n-aria="ui.textSize0">A</button>
     <button type="button" class="ts-btn" data-ts="1" aria-pressed="false" aria-label="Grande" data-i18n-aria="ui.textSize1">A+</button>
     <button type="button" class="ts-btn" data-ts="2" aria-pressed="false" aria-label="Très grande" data-i18n-aria="ui.textSize2">A++</button>
+  </div>
+  <!-- comfort (2026-12-04, navbar round two): less motion, strong contrast; kept and restored as the text size -->
+  <div class="comfort js-only" role="group" aria-label="Confort de lecture" data-i18n-aria="ui.comfort">
+    <button type="button" class="cmf-btn" data-cf="calm" aria-pressed="false" data-i18n="ui.calm">Moins d’animation</button>
+    <button type="button" class="cmf-btn" data-cf="contrast" aria-pressed="false" data-i18n="ui.contrast">Contraste fort</button>
   </div>
   <img class="menu-kuro" src="../assets/kit/art/kuro/react/loaf.webp" alt="" width="240" height="240" loading="lazy">
   <!-- the two ways to start, pinned at the foot of the menu (styles.css
