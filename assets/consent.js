@@ -32,9 +32,9 @@
   var keep = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
 
   var WORDS = {
-    fr: { k: 'Registre', t: 'Kūro tient le registre.', b: 'Avec ton accord, Google Analytics mesure tes visites (cookies d’audience, aucune publicité). Sans, on compte quand même : anonyme, sans cookie.', y: 'D’accord', n: 'Non merci', a: 'Mesure d’audience' },
-    en: { k: 'Register', t: 'Kūro keeps the register.', b: 'With your OK, Google Analytics measures your visits (audience cookies, no ads). Without it we still count: anonymous, no cookie.', y: 'OK', n: 'No thanks', a: 'Audience measurement' },
-    ar: { k: 'السجل', t: 'كورو يمسك السجل.', b: 'بموافقتك، يقيس Google Analytics زياراتك (ملفات تعريف ارتباط للقياس فقط، بلا إعلانات). وبدونها نعدّ أيضاً: دون هوية ودون ملفات تعريف.', y: 'موافق', n: 'لا، شكراً', a: 'قياس الجمهور' }
+    fr: { k: 'Mesure d’audience', t: 'Aidez-nous à améliorer le site', b: 'Nous utilisons des cookies essentiels pour que le site fonctionne. Les statistiques facultatives nous aident à comprendre les visites de façon agrégée. Vous pouvez refuser et continuer à utiliser le site.', y: 'Autoriser les statistiques', n: 'Non merci', a: 'Choix des statistiques' },
+    en: { k: 'Analytics', t: 'Help us improve the site', b: 'We use essential cookies to keep the site working. Optional analytics help us understand visits in aggregate. You can say no and still use the site.', y: 'Allow analytics', n: 'No thanks', a: 'Analytics choices' },
+    ar: { k: 'قياس الزيارات', t: 'ساعدنا على تحسين الموقع', b: 'نستخدم ملفات تعريف الارتباط الضرورية ليعمل الموقع. تساعدنا الإحصاءات الاختيارية على فهم الزيارات بشكل إجمالي. يمكنك الرفض والاستمرار في استخدام الموقع.', y: 'السماح بالإحصاءات', n: 'لا، شكرًا', a: 'خيارات الإحصاءات' }
   };
   var lang = function () { var l = (window.NUMIDEA_LANG || root.getAttribute('lang') || 'fr').slice(0, 2); return WORDS[l] ? l : 'fr'; };
 
@@ -51,7 +51,7 @@
     '.nc-b{margin:0 0 12px}' +
     '.nc-r{display:flex;gap:10px;flex-wrap:wrap}' +
     '.nc-r button{min-height:44px;padding:0 18px;border:2px solid #211E1B;font:800 15px/1 inherit;font-family:inherit;cursor:pointer;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);transition:transform .12s ease-out}' +
-    '.nc-y{background:#211E1B;color:#F3ECE1}.nc-n{background:#D8CBB8;color:#211E1B}' +
+    '.nc-y,.nc-n{background:#D8CBB8;color:#211E1B}' +
     '.nc-r button:hover{transform:translateY(-2px)}.nc-r button:focus-visible{outline:3px solid #A34135;outline-offset:3px}' +
     '@media (prefers-reduced-motion:no-preference){.nc{animation:nc-in .28s cubic-bezier(.2,.9,.3,1.2) both}@keyframes nc-in{from{opacity:0;transform:translateY(24px)}}}' +
     '@media (max-width:480px){.nc{inset-inline:12px;width:auto;bottom:12px}.nc-in{padding-inline-start:76px}.nc[dir=rtl] .nc-in{padding:18px 76px 16px 18px}.nc-cat{width:52px;height:52px}}' +
