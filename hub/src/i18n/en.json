@@ -8242,7 +8242,24 @@
                 "v": "Everything in your pocket: balance, transfers, alerts, card lock. The weak spot: a lost phone with no screen lock, or a fake app. Install it only from the official store, through the link on your bank’s site."
               }
             ],
-            "where": "In Algeria, Algérie Poste offers the counter, a web space and the BaridiMob app, and each bank has its own app. Elsewhere, some banks exist only online, with no counter at all."
+            "where": "In Algeria, Algérie Poste offers the counter, a web space and the BaridiMob app, and each bank has its own app. Elsewhere, some banks exist only online, with no counter at all.",
+            "check": {
+              "ask": "Your turn: your ATM withdrawal doesn’t show on the account, and the app offers no way to sort it out. Which door do you take?",
+              "o": [
+                {
+                  "t": "The app, and I wait",
+                  "fb": "The app shows the problem, but here it offers nothing. The counter handles what the app can’t."
+                },
+                {
+                  "t": "The counter, with my ID",
+                  "fb": "Yes. A person in front of you, a paper receipt: that’s the door for what the app can’t fix."
+                },
+                {
+                  "t": "The “sort out my withdrawal” link I got by text",
+                  "fb": "A link you receive is never a door: it chooses for you, and often leads to a copy of the site."
+                }
+              ]
+            }
           },
           "acces": {
             "traps": [
@@ -8299,7 +8316,24 @@
               "due": "What you owe is what you have already spent on credit, to be paid back.",
               "cavail": "Available credit is the limit minus what you owe: what you can still borrow. It isn’t your money."
             },
-            "where": "Credit cards are rare in Algeria: Edahabia and CIB cards take money straight from your account. Elsewhere credit cards are common; the “Credit card” tab shows how to read one."
+            "where": "Credit cards are rare in Algeria: Edahabia and CIB cards take money straight from your account. Elsewhere credit cards are common; the “Credit card” tab shows how to read one.",
+            "check": {
+              "ask": "Your turn: Lina has to pay 45,000 DA of rent today. With this screen, what happens?",
+              "o": [
+                {
+                  "t": "She pays: the balance shows 48,500 DA",
+                  "fb": "The balance still counts 7,300 DA already set aside. Available: 41,200 DA, which isn’t enough."
+                },
+                {
+                  "t": "She can’t pay it all: 41,200 DA is available",
+                  "fb": "Yes. She’s 3,800 DA short: she waits for the pending purchases to clear or be cancelled, or pays in two goes."
+                },
+                {
+                  "t": "She pays: the 12,000 DA transfer covers the difference",
+                  "fb": "That transfer has already arrived: it’s counted in the balance. It isn’t added a second time."
+                }
+              ]
+            }
           },
           "alerte": {
             "alerts": [
@@ -8968,7 +9002,8 @@
               "mail": "Email",
               "chat": "Messenger"
             }
-          }
+          },
+          "gateLeft": "Last step: answer the question."
         },
         "toBag": "Or right now: one hour with Yasser to sort out your bank, at a fixed price.",
         "toBagGo": "Put the call in the bag →",

@@ -67,6 +67,12 @@
       });
     });
   };
+  /* the closing decision (2026-12-04): hidden until the exploration is over, then a pick that must be right to finish */
+  var gate = function (root, x) {
+    var c = $('[data-check]', root), open = false; if (!c) return function () { x.done(); };
+    c.hidden = true; pick(c, function () { x.done(); });
+    return function () { if (open) return; open = true; c.hidden = false; x.say(t('gateLeft')); var a = $('.bq-ask', c); if (a) { a.setAttribute('tabindex', '-1'); a.focus({ preventScroll: false }); } };
+  };
   /* genuine or scam: a vote marks the card and says why */
   var vote = function (card, cb) {
     var v = card.getAttribute('data-v'), out = $('[data-verdict]', card), said = false;
@@ -84,10 +90,10 @@
   };
 
   var LABS = {
-    /* porte: the three doors; done once each is opened */
+    /* porte: the three doors; once each is opened, a choice of door for a new case ends it */
     doors: function (root, x) {
-      var bs = $$('[data-door]', root), ps = $$('[data-door-p]', root), seen = {};
-      var paint = function () { var n = Object.keys(seen).length; x.say(t('seenLeft', { n: n, N: 3 })); if (n === 3) x.done(); };
+      var bs = $$('[data-door]', root), ps = $$('[data-door-p]', root), seen = {}, end = gate(root, x);
+      var paint = function () { var n = Object.keys(seen).length; if (n === 3) end(); else x.say(t('seenLeft', { n: n, N: 3 })); };
       ps.forEach(function (p) { p.hidden = true; });
       bs.forEach(function (b, i) {
         b.addEventListener('click', function () {
@@ -111,9 +117,9 @@
         });
       });
     },
-    /* solde: the phone's zones and their reading; done once the four zones of the account are read */
+    /* solde: the phone's zones and their reading; once the four zones of the account are read, the rent question ends it */
     dash: function (root, x) {
-      var tips = $$('[data-tip-p]', root), seen = {}, NEED = ['bal', 'avail', 'pend', 'inT'], hint = $('.bq-hint', root);
+      var tips = $$('[data-tip-p]', root), seen = {}, NEED = ['bal', 'avail', 'pend', 'inT'], hint = $('.bq-hint', root), end = gate(root, x);
       var view = function (v) {
         $$('[data-view]', root).forEach(function (b) { press(b, b.getAttribute('data-view') === v); });
         $$('[data-view-p]', root).forEach(function (p) { p.hidden = p.getAttribute('data-view-p') !== v; });
@@ -128,8 +134,7 @@
           show(hint, false);
           seen[k] = 1;
           var n = NEED.filter(function (z) { return seen[z]; }).length;
-          x.say(t('seenLeft', { n: n, N: NEED.length }));
-          if (n === NEED.length) x.done();
+          if (n === NEED.length) end(); else x.say(t('seenLeft', { n: n, N: NEED.length }));
         });
       });
       view('acc');

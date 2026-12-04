@@ -1,0 +1,1535 @@
+{
+ "ui": {
+  "k": "Mission · {act}",
+  "goal": "À la fin, vous saurez",
+  "min": "≈ {n} min",
+  "steps": [
+   "L’exemple",
+   "L’entraînement",
+   "L’épreuve"
+  ],
+  "start": "Commencer la mission",
+  "resume": "Reprendre la mission",
+  "again": "Revoir la mission",
+  "close": "Replier",
+  "st": {
+   "todo": "à faire",
+   "done": "fait",
+   "score": "{n} sur {N}"
+  },
+  "done": "Mission accomplie : épreuve réussie à {n} sur {N}.",
+  "doneLow": "Épreuve passée à {n} sur {N}. Refaites l’entraînement, puis retentez-la.",
+  "method": "La méthode",
+  "watch": "Kūro résout un cas devant vous",
+  "exN": "Exemple {i} sur {N}",
+  "more": "La suite du raisonnement",
+  "nextEx": "Exemple suivant",
+  "toPractice": "À vous : l’entraînement",
+  "verdict": "Verdict",
+  "caseN": "Cas {i} sur {N}",
+  "check": "Valider",
+  "right": "Juste.",
+  "wrong": "Pas tout à fait.",
+  "retry": "Relisez le cas et choisissez encore.",
+  "clue": "L’indice qui trahit le cas :",
+  "nextCase": "Cas suivant",
+  "seeScore": "Voir le résultat",
+  "prScore": "{n} cas sur {N} justes du premier coup.",
+  "prPass": "C’est solide : place à l’épreuve, sans aide.",
+  "prFail": "Il en faut {p} sur {N}. Un autre tour, avec d’autres cas ?",
+  "prAgain": "Un autre tour, d’autres cas",
+  "toTransfer": "Passer à l’épreuve",
+  "toTransferAnyway": "Passer à l’épreuve quand même",
+  "trK": "Sans aide",
+  "trIntro": "Pas d’indice ni de correction avant la fin. Répondez à tout, puis comparez.",
+  "reasonLabel": "En une phrase : comment avez-vous décidé ?",
+  "reasonPh": "Par exemple : il me demande… alors je…",
+  "submit": "Rendre ma copie",
+  "missing": "Répondez d’abord à chaque cas.",
+  "trScore": "Épreuve : {n} sur {N}.",
+  "answer": "La bonne réponse :",
+  "yours": "Votre phrase",
+  "kuros": "La phrase de Kūro",
+  "noReason": "(vous n’avez rien écrit)",
+  "redo": "Refaire l’épreuve",
+  "redoPractice": "Retour à l’entraînement",
+  "from": {
+   "sms": "SMS",
+   "call": "Appel",
+   "wa": "WhatsApp",
+   "mail": "E-mail",
+   "app": "Dans l’appli",
+   "screen": "Écran du compte",
+   "note": "Situation",
+   "ad": "Site d’annonces"
+  },
+  "wait": "en attente",
+  "bal": "Solde affiché",
+  "fake": "Exemple inventé"
+ },
+ "missions": {
+  "b2": {
+   "title": "Trier un message suspect",
+   "goal": "Devant un SMS, un appel ou un message que vous n’attendiez pas, dire en trente secondes si c’est un piège, et faire le bon geste.",
+   "min": 9,
+   "method": [
+    {
+     "h": "1. Qui me contacte ?",
+     "t": "Le nom affiché, le numéro et même la voix se copient. Un message ne prouve jamais qui l’envoie."
+    },
+    {
+     "h": "2. Que me demande-t-on ?",
+     "t": "Cliquer, donner un code, payer ou rendre de l’argent avant d’en recevoir, installer une appli, partager l’écran : chacune de ces demandes est un signal."
+    },
+    {
+     "h": "3. Comment me presse-t-on ?",
+     "t": "Un délai, une menace, un cadeau, un secret. La pression sert à vous empêcher de vérifier."
+    },
+    {
+     "h": "Le geste",
+     "t": "Je ne réponds jamais par le canal du message. J’ouvre l’appli moi-même ou j’appelle le numéro officiel (au dos de la carte, dans l’appli, au guichet)."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "sms",
+      "from": "AlgeriePoste",
+      "body": "Votre carte Edahabia sera suspendue ce soir. Mettez à jour vos informations : https://edahabia-dz.info/maj"
+     },
+     "steps": [
+      {
+       "h": "Qui ?",
+       "t": "« AlgeriePoste » est un nom d’expéditeur : n’importe qui peut l’écrire. Le lien, lui, appartient à edahabia-dz.info, le nom juste avant le premier « / ». Ce n’est pas le site de la poste."
+      },
+      {
+       "h": "Quoi ?",
+       "t": "Il veut que je clique et que je tape mes informations de carte. C’est exactement ce que fait une page qui vole une carte."
+      },
+      {
+       "h": "Comment ?",
+       "t": "« Ce soir » et « suspendue » : un délai et une menace. On veut que j’agisse avant de réfléchir."
+      },
+      {
+       "h": "Verdict et geste",
+       "t": "Piège. Je ne touche pas au lien. J’ouvre BaridiMob moi-même : si tout est normal, je supprime le SMS et je le signale."
+      }
+     ]
+    },
+    {
+     "case": {
+      "kind": "sms",
+      "from": "Ma banque",
+      "body": "Paiement de 2 300 DA chez PHARMACIE EL AMEL le 03/12 à 18:42. Si vous ne reconnaissez pas cette opération, appelez le numéro au dos de votre carte."
+     },
+     "steps": [
+      {
+       "h": "Qui ?",
+       "t": "Je ne peux pas le vérifier depuis le message, comme toujours. Mais regardez ce qu’il demande."
+      },
+      {
+       "h": "Quoi ?",
+       "t": "Rien. Il informe : un montant, un lieu, une heure. Il ne contient ni lien ni code, et me renvoie vers MON numéro, celui que je possède déjà."
+      },
+      {
+       "h": "Comment ?",
+       "t": "Pas de délai ni de menace. Une vraie alerte ressemble à ça : courte, précise, calme."
+      },
+      {
+       "h": "Verdict et geste",
+       "t": "Fiable. C’est mon passage à la pharmacie : rien à faire. Si je ne le reconnaissais pas, j’appellerais le numéro au dos de ma carte, pas un numéro écrit dans un message."
+      }
+     ]
+    }
+   ],
+   "draw": 5,
+   "pass": 4,
+   "pool": [
+    {
+     "kind": "sms",
+     "from": "Colis-DZ",
+     "body": "Votre colis est bloqué au centre de tri. Réglez 150 DA de frais ici sous 24 h : https://colis-dz-livraison.com/payer",
+     "clue": "Réglez 150 DA de frais ici",
+     "fiable": 0,
+     "qs": [
+      {
+       "ask": "Vous n’attendez aucun colis. Verdict ?",
+       "o": [
+        {
+         "t": "Fiable",
+         "why": "Un petit montant ne rend pas un message honnête. Il veut que vous payiez par son lien : c’est le numéro de votre carte qui l’intéresse."
+        },
+        {
+         "t": "Piège",
+         "why": "Oui. Payer avant de recevoir, par un lien reçu, sous délai : les trois signaux sont là.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Votre geste ?",
+       "o": [
+        {
+         "t": "Payer, ce n’est que 150 DA",
+         "why": "La page de paiement récupère le numéro, la date et le code de votre carte. Les 150 DA ne sont que l’appât."
+        },
+        {
+         "t": "Ne rien payer, supprimer et signaler",
+         "why": "Oui. Si vous attendiez vraiment un colis, vous suivriez sur le site du transporteur tapé vous-même.",
+         "ok": 1
+        },
+        {
+         "t": "Répondre pour demander de quel colis il s’agit",
+         "why": "Répondre confirme que votre numéro est actif. Vous recevrez d’autres pièges."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "call",
+     "from": "021 xx xx xx (le numéro de votre banque)",
+     "body": "« Service sécurité. Une opération suspecte de 45 000 DA est en cours sur votre carte. Je vous envoie un code pour la bloquer : lisez-le-moi. »",
+     "clue": "lisez-le-moi",
+     "fiable": 0,
+     "qs": [
+      {
+       "ask": "Le numéro affiché est le bon. Verdict ?",
+       "o": [
+        {
+         "t": "Fiable : le numéro est celui de la banque",
+         "why": "Le numéro affiché se falsifie : c’est l’usurpation de numéro. Et aucune banque ne vous demande de lire un code reçu."
+        },
+        {
+         "t": "Piège",
+         "why": "Oui. Le code qu’il veut ne bloque rien : il valide l’opération à votre place.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Votre geste ?",
+       "o": [
+        {
+         "t": "Lire le code, pour bloquer vite",
+         "why": "Ce code est la clé de votre compte. Le donner, c’est autoriser le paiement."
+        },
+        {
+         "t": "Raccrocher, puis appeler le numéro au dos de la carte",
+         "why": "Oui. Le numéro que vous composez vous-même ne ment pas. Une minute plus tard, ou d’un autre téléphone.",
+         "ok": 1
+        },
+        {
+         "t": "Lui demander son nom et son matricule d’abord",
+         "why": "Il vous donnera un nom et un matricule, inventés. Rien de ce qu’il dit ne se vérifie pendant l’appel."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "app",
+     "from": "BaridiMob (vous avez ouvert l’appli vous-même)",
+     "body": "Nouvelle connexion à votre compte depuis un appareil inconnu, le 02/12 à 22:14. Si ce n’est pas vous, changez votre mot de passe dans Paramètres.",
+     "clue": "vous avez ouvert l’appli vous-même",
+     "fiable": 1,
+     "qs": [
+      {
+       "ask": "Vous n’étiez pas connecté le 02/12 au soir. Ce message est :",
+       "o": [
+        {
+         "t": "Fiable",
+         "why": "Oui. Il est dans l’appli que vous avez ouverte vous-même, et il ne demande ni lien ni code.",
+         "ok": 1
+        },
+        {
+         "t": "Piège",
+         "why": "Rien ne vient d’un lien ou d’un appel : c’est l’appli officielle, ouverte par vous. Le danger est réel, mais le message est vrai."
+        }
+       ]
+      },
+      {
+       "ask": "Votre geste ?",
+       "o": [
+        {
+         "t": "Changer le mot de passe dans l’appli, puis appeler le numéro officiel",
+         "why": "Oui. Vous coupez l’accès, puis vous prévenez la banque par son vrai numéro.",
+         "ok": 1
+        },
+        {
+         "t": "Attendre de voir si de l’argent part",
+         "why": "Quelqu’un a peut-être votre accès. Chaque minute compte : coupez-le maintenant."
+        },
+        {
+         "t": "Répondre à la notification",
+         "why": "Une notification ne se répond pas. Agissez dans Paramètres et appelez le numéro officiel."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "wa",
+     "from": "+213 6xx xx xx xx (numéro inconnu)",
+     "body": "Salut, c’est Samir, j’ai changé de numéro ! Je t’ai envoyé un code par erreur, tu peux me le renvoyer stp ? C’est urgent",
+     "clue": "tu peux me le renvoyer",
+     "fiable": 0,
+     "qs": [
+      {
+       "ask": "Vous connaissez un Samir. Verdict ?",
+       "o": [
+        {
+         "t": "Fiable : c’est un ami",
+         "why": "Rien ne prouve que c’est Samir. Ce code sert à prendre VOTRE compte WhatsApp, puis à piéger vos contacts."
+        },
+        {
+         "t": "Piège",
+         "why": "Oui. Un nouveau numéro, un code demandé, de l’urgence : c’est le vol de compte classique.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Votre geste ?",
+       "o": [
+        {
+         "t": "Renvoyer le code, ça ne coûte rien",
+         "why": "Ce code ouvre votre compte sur son téléphone. Ensuite, c’est à vos proches qu’on demande de l’argent, en votre nom."
+        },
+        {
+         "t": "Ne rien envoyer et appeler Samir sur son ancien numéro",
+         "why": "Oui. Vous vérifiez par un canal que vous connaissez déjà.",
+         "ok": 1
+        },
+        {
+         "t": "Lui demander une preuve dans la conversation",
+         "why": "Il peut inventer n’importe quelle preuve. Vérifiez hors de la conversation."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ad",
+     "from": "Un acheteur, sur un site d’annonces",
+     "body": "Je prends votre téléphone à 30 000 DA. Je paie tout de suite : cliquez sur ce lien pour recevoir l’argent et entrez les informations de votre carte.",
+     "clue": "entrez les informations de votre carte",
+     "fiable": 0,
+     "qs": [
+      {
+       "ask": "Verdict ?",
+       "o": [
+        {
+         "t": "Fiable : il veut payer",
+         "why": "Pour recevoir de l’argent, on n’entre jamais sa carte sur un lien reçu. On donne au plus son RIP, et c’est tout."
+        },
+        {
+         "t": "Piège",
+         "why": "Oui. Le lien sert à récupérer votre carte, pas à vous payer.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Votre geste ?",
+       "o": [
+        {
+         "t": "Remplir le formulaire pour être payé",
+         "why": "Le formulaire vide votre compte au lieu de le remplir."
+        },
+        {
+         "t": "Refuser le lien et proposer une remise en main propre",
+         "why": "Oui. En main propre, ou un virement que vous vérifiez dans l’appli avant de remettre l’objet.",
+         "ok": 1
+        },
+        {
+         "t": "Envoyer une photo de votre carte, plus simple",
+         "why": "Une photo de la carte suffit souvent pour payer en ligne à votre place."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "sms",
+     "from": "Ma banque",
+     "body": "Votre code de confirmation est 482913. Ne le communiquez à personne, même pas à nos agents.",
+     "clue": "Ne le communiquez à personne",
+     "fiable": 1,
+     "ctx": "Vous venez vous-même de lancer un paiement en ligne sur un site que vous avez tapé.",
+     "qs": [
+      {
+       "ask": "Verdict ?",
+       "o": [
+        {
+         "t": "Fiable",
+         "why": "Oui. Vous avez lancé l’opération, et le message vous dit de ne donner le code à personne : c’est le bon réflexe de la banque.",
+         "ok": 1
+        },
+        {
+         "t": "Piège",
+         "why": "Ici, c’est vous qui avez lancé le paiement. Le code arrive comme prévu."
+        }
+       ]
+      },
+      {
+       "ask": "Votre geste ?",
+       "o": [
+        {
+         "t": "Taper le code sur la page de paiement que vous avez ouverte",
+         "why": "Oui. Ce code sert à confirmer VOTRE opération, sur VOTRE écran.",
+         "ok": 1
+        },
+        {
+         "t": "Le dicter à quelqu’un qui appelle juste après « pour vérifier »",
+         "why": "Si quelqu’un vous demande ce code, c’est un piège, même au bon moment."
+        },
+        {
+         "t": "Ne rien faire, par prudence",
+         "why": "Votre paiement n’aboutira pas. Le code est fait pour ça, tapé par vous."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "mail",
+     "from": "Impots-DZ <remboursement@impots-dz-service.com>",
+     "body": "Vous avez droit à un remboursement de 18 750 DA. Recevez-le sous 24 h en confirmant vos coordonnées bancaires : [Recevoir mon remboursement]",
+     "clue": "confirmant vos coordonnées bancaires",
+     "fiable": 0,
+     "qs": [
+      {
+       "ask": "Verdict ?",
+       "o": [
+        {
+         "t": "Fiable : c’est un remboursement",
+         "why": "Un cadeau qui demande vos coordonnées bancaires par un bouton, sous 24 h, c’est un appât. L’adresse n’est pas celle d’une administration."
+        },
+        {
+         "t": "Piège",
+         "why": "Oui. Cadeau, délai, et demande de données par un lien.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Votre geste ?",
+       "o": [
+        {
+         "t": "Cliquer pour voir, sans rien remplir",
+         "why": "La page peut déjà vous piéger, et vous serez tenté de remplir. Ne cliquez pas."
+        },
+        {
+         "t": "Supprimer, et vérifier auprès de l’administration par son canal officiel",
+         "why": "Oui. Si un remboursement existe, il existe aussi au guichet ou sur le site tapé vous-même.",
+         "ok": 1
+        },
+        {
+         "t": "Répondre pour demander une preuve",
+         "why": "Répondre confirme que votre adresse est lue. Vous recevrez d’autres pièges."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "sms",
+     "from": "+213 5xx xx xx xx",
+     "body": "URGENT : votre compte CCP sera bloqué dans 2 heures. Appelez immédiatement le 0550 xx xx xx pour le réactiver.",
+     "clue": "Appelez immédiatement le 0550",
+     "fiable": 0,
+     "qs": [
+      {
+       "ask": "Il n’y a pas de lien. Verdict ?",
+       "o": [
+        {
+         "t": "Fiable : il n’y a pas de lien",
+         "why": "Pas de lien, mais un numéro à appeler : au bout, quelqu’un vous demandera vos codes. Le piège change seulement de canal."
+        },
+        {
+         "t": "Piège",
+         "why": "Oui. Menace, délai de deux heures, et un numéro qui n’est pas l’officiel.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Votre geste ?",
+       "o": [
+        {
+         "t": "Appeler le numéro du message",
+         "why": "C’est le numéro de l’escroc. Ne composez que le numéro officiel que vous trouvez vous-même."
+        },
+        {
+         "t": "Ouvrir BaridiMob, et au besoin appeler le numéro officiel",
+         "why": "Oui. Votre compte vous dira lui-même s’il est bloqué.",
+         "ok": 1
+        },
+        {
+         "t": "Transférer le SMS à un ami pour avoir son avis",
+         "why": "Transférer fait circuler le piège et ne vérifie rien."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ad",
+     "from": "Une offre d’emploi, sur les réseaux",
+     "body": "Travail depuis chez vous : 5 000 DA par jour. Vous recevez des virements sur votre compte et vous les renvoyez à notre partenaire, moins votre commission.",
+     "clue": "vous les renvoyez à notre partenaire",
+     "fiable": 0,
+     "qs": [
+      {
+       "ask": "Verdict ?",
+       "o": [
+        {
+         "t": "Fiable : c’est un vrai travail",
+         "why": "Faire passer de l’argent par votre compte, c’est servir de « mule ». L’argent est volé, et c’est votre nom qui apparaît."
+        },
+        {
+         "t": "Piège",
+         "why": "Oui. Et ici, vous risquez plus que votre argent : la justice retrouve le titulaire du compte.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Votre geste ?",
+       "o": [
+        {
+         "t": "Accepter un seul virement pour essayer",
+         "why": "Un seul virement suffit à faire de vous le complice d’un vol."
+        },
+        {
+         "t": "Refuser et ne donner aucune information de compte",
+         "why": "Oui. Aucun vrai travail ne passe par votre compte personnel.",
+         "ok": 1
+        },
+        {
+         "t": "Demander un contrat d’abord",
+         "why": "Un contrat se fabrique. Le principe même est illégal."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "call",
+     "from": "Un « technicien » de la banque",
+     "body": "« Votre appli a un problème de sécurité. Installez l’application d’assistance que je vous envoie, je vais tout régler à distance pendant que vous restez en ligne. »",
+     "clue": "Installez l’application d’assistance",
+     "fiable": 0,
+     "qs": [
+      {
+       "ask": "Verdict ?",
+       "o": [
+        {
+         "t": "Fiable : il veut aider",
+         "why": "Une appli d’assistance lui donne votre écran : il voit vos codes et agit à votre place."
+        },
+        {
+         "t": "Piège",
+         "why": "Oui. Aucune banque ne vous fait installer une appli de contrôle à distance.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Votre geste ?",
+       "o": [
+        {
+         "t": "Installer, mais surveiller ce qu’il fait",
+         "why": "Vous ne verrez pas tout. Quelques secondes suffisent pour un virement."
+        },
+        {
+         "t": "Raccrocher et appeler le numéro officiel",
+         "why": "Oui. Si votre appli a vraiment un souci, la banque vous le dira par son vrai numéro.",
+         "ok": 1
+        },
+        {
+         "t": "Partager l’écran seulement, sans installer",
+         "why": "Partager l’écran, c’est lui montrer vos codes. Raccrochez."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "sms",
+     "from": "Ma banque",
+     "body": "Votre nouvelle carte est disponible dans votre agence. Présentez-vous avec votre pièce d’identité.",
+     "clue": "Présentez-vous avec votre pièce d’identité",
+     "fiable": 1,
+     "ctx": "Vous avez demandé le renouvellement de votre carte il y a deux semaines.",
+     "qs": [
+      {
+       "ask": "Verdict ?",
+       "o": [
+        {
+         "t": "Fiable",
+         "why": "Oui. Vous l’attendiez, il n’y a ni lien ni code, et il vous envoie au guichet.",
+         "ok": 1
+        },
+        {
+         "t": "Piège",
+         "why": "Il ne demande rien d’autre que de passer au guichet, et vous attendiez cette carte."
+        }
+       ]
+      },
+      {
+       "ask": "Votre geste ?",
+       "o": [
+        {
+         "t": "Aller à l’agence avec votre pièce d’identité",
+         "why": "Oui. Au guichet, vous êtes sûr de parler à la banque.",
+         "ok": 1
+        },
+        {
+         "t": "Répondre au SMS pour qu’on vous l’envoie à domicile",
+         "why": "Un SMS de ce type ne se répond pas. Et une carte ne s’envoie pas sur simple demande."
+        },
+        {
+         "t": "Ignorer, par principe",
+         "why": "Celui-ci est vrai. La méthode sert à distinguer, pas à tout jeter."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "sms",
+     "from": "Promo-Mobile",
+     "body": "Félicitations ! Votre numéro a gagné un smartphone. Payez seulement 2 000 DA de livraison avant ce soir : https://gagnant-dz.net",
+     "clue": "Payez seulement 2 000 DA",
+     "fiable": 0,
+     "qs": [
+      {
+       "ask": "Verdict ?",
+       "o": [
+        {
+         "t": "Fiable : on peut gagner",
+         "why": "Un concours auquel vous n’avez pas participé, et des frais à payer pour un cadeau : c’est l’appât."
+        },
+        {
+         "t": "Piège",
+         "why": "Oui. Cadeau, paiement avant de recevoir, délai.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Votre geste ?",
+       "o": [
+        {
+         "t": "Payer les 2 000 DA, le téléphone vaut plus",
+         "why": "Il n’y a pas de téléphone. Et la page de paiement garde votre carte."
+        },
+        {
+         "t": "Supprimer et signaler",
+         "why": "Oui.",
+         "ok": 1
+        },
+        {
+         "t": "Cliquer juste pour voir la photo du téléphone",
+         "why": "Le lien n’a qu’un but : vous faire payer. Ne l’ouvrez pas."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "wa",
+      "from": "Nadia (votre amie, son numéro habituel)",
+      "body": "Coucou ! Je participe à un concours de photo, tu peux voter pour moi ? Il faut juste te connecter avec ton numéro et le code que tu vas recevoir : https://vote-concours-photo.com",
+      "clue": "le code que tu vas recevoir",
+      "fiable": 0,
+      "qs": [
+       {
+        "ask": "Le message vient du vrai numéro de Nadia. Que faites-vous ?",
+        "o": [
+         {
+          "t": "Fiable : je vote, c’est Nadia",
+          "why": "Le compte de Nadia a sans doute déjà été volé, de cette même façon. Le code demandé ouvrira le vôtre."
+         },
+         {
+          "t": "Piège : je ne donne aucun code et j’appelle Nadia",
+          "why": "Oui. Même un proche, même son vrai numéro : un code demandé est un signal. Un appel vérifie, et prévient Nadia.",
+          "ok": 1
+         },
+         {
+          "t": "Fiable : je vote, mais je ne donne pas mon numéro",
+          "why": "Le seul but de la page est d’obtenir votre numéro et votre code. Ne l’ouvrez pas, et appelez Nadia."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "call",
+      "from": "Un numéro mobile inconnu",
+      "body": "« Bonjour, ici votre agence. Votre carte arrive à expiration : pour la renouveler, confirmez-moi juste votre date de naissance et les trois chiffres au dos de la carte. »",
+      "clue": "les trois chiffres au dos de la carte",
+      "fiable": 0,
+      "qs": [
+       {
+        "ask": "Que faites-vous ?",
+        "o": [
+         {
+          "t": "Fiable : je donne la date de naissance, pas les chiffres",
+          "why": "Même partielle, l’information aide l’escroc, et il insistera pour le reste. Raccrochez."
+         },
+         {
+          "t": "Piège : je raccroche et j’appelle l’agence par son numéro officiel",
+          "why": "Oui. Les trois chiffres au dos ne se donnent jamais, à personne. Un renouvellement se règle au guichet.",
+          "ok": 1
+         },
+         {
+          "t": "Fiable : c’est vrai que ma carte expire bientôt",
+          "why": "Il a pu deviner, ou lire la date sur une vieille photo. Ce qu’il demande reste interdit."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "app",
+      "from": "BaridiMob (vous avez ouvert l’appli vous-même)",
+      "body": "Virement reçu : 12 000 DA de la part de BENALI KARIM, référence 7A21-993.",
+      "clue": "vous avez ouvert l’appli vous-même",
+      "fiable": 1,
+      "ctx": "Votre collègue Karim vous a dit ce matin qu’il vous rembourserait aujourd’hui.",
+      "qs": [
+       {
+        "ask": "Que faites-vous ?",
+        "o": [
+         {
+          "t": "Fiable : l’argent est arrivé, je remercie Karim",
+          "why": "Oui. Vous l’attendiez, et vous le lisez dans l’appli ouverte vous-même. Rien à faire.",
+          "ok": 1
+         },
+         {
+          "t": "Piège : je le rembourse aussitôt, au cas où",
+          "why": "Rien ne vous demande de renvoyer de l’argent. Le piège du trop-perçu commence par une demande : ici, il n’y en a pas."
+         },
+         {
+          "t": "Piège : j’appelle la banque pour bloquer le compte",
+          "why": "Ce message est vrai et attendu. La méthode sert à trier, pas à tout bloquer."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "Je ne regarde pas qui semble écrire. Je regarde ce qu’on me demande : un code, un clic, de l’argent ou mes données de carte. Si c’est le cas, je ne réponds pas par le message, je vérifie par un canal que je connais déjà."
+   }
+  },
+  "b1": {
+   "title": "Lire son compte et repérer ce qui cloche",
+   "goal": "Ouvrir votre compte, dire combien vous pouvez vraiment dépenser, et repérer la ligne qui doit vous faire réagir.",
+   "min": 7,
+   "method": [
+    {
+     "h": "1. Le disponible",
+     "t": "Ce que vous pouvez dépenser = le solde moins les opérations en attente. Le gros chiffre en haut n’est pas votre argent libre."
+    },
+    {
+     "h": "2. Chaque ligne",
+     "t": "Pour chaque ligne, une question : est-ce que je la reconnais ? Montant, nom, date."
+    },
+    {
+     "h": "3. Ce qui cloche",
+     "t": "Une ligne inconnue, un doublon ou un petit montant d’essai (50 DA, 100 DA) : on réagit maintenant, pas à la fin du mois."
+    },
+    {
+     "h": "Le geste",
+     "t": "Bloquer la carte dans l’appli si besoin, puis appeler le numéro officiel avec la date, le montant et le nom de la ligne."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "screen",
+      "from": "Compte CCP de Lina",
+      "bal": "62 000 DA",
+      "lines": [
+       {
+        "t": "Recharge Mobilis",
+        "a": "−1 000 DA",
+        "s": "wait"
+       },
+       {
+        "t": "PAIEMENT WEB ALGSHOP",
+        "a": "−8 900 DA",
+        "s": "wait"
+       },
+       {
+        "t": "Salaire novembre",
+        "a": "+58 000 DA"
+       }
+      ]
+     },
+     "steps": [
+      {
+       "h": "Le disponible",
+       "t": "Le solde dit 62 000 DA, mais deux opérations attendent : 1 000 + 8 900 = 9 900 DA déjà réservés. Disponible : 62 000 − 9 900 = 52 100 DA."
+      },
+      {
+       "h": "Chaque ligne",
+       "t": "La recharge, Lina l’a faite ce matin. Le salaire, oui. ALGSHOP ? Elle n’a rien acheté en ligne cette semaine."
+      },
+      {
+       "h": "Ce qui cloche",
+       "t": "8 900 DA chez un marchand inconnu, encore en attente. C’est le moment d’agir : une opération en attente peut encore être contestée plus facilement."
+      },
+      {
+       "h": "Le geste",
+       "t": "Lina bloque sa carte dans l’appli, puis appelle le numéro officiel : « Un paiement web de 8 900 DA chez ALGSHOP, en attente, que je ne reconnais pas. »"
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "screen",
+     "from": "Votre compte",
+     "bal": "35 000 DA",
+     "lines": [
+      {
+       "t": "Courses SUPERETTE",
+       "a": "−4 200 DA",
+       "s": "wait"
+      },
+      {
+       "t": "Retrait DAB",
+       "a": "−5 000 DA"
+      }
+     ],
+     "clue": "−4 200 DA",
+     "qs": [
+      {
+       "ask": "Combien pouvez-vous dépenser ?",
+       "o": [
+        {
+         "t": "35 000 DA",
+         "why": "C’est le solde : il compte encore les 4 200 DA des courses, déjà réservés."
+        },
+        {
+         "t": "30 800 DA",
+         "why": "Oui : 35 000 − 4 200. Le retrait est déjà déduit du solde.",
+         "ok": 1
+        },
+        {
+         "t": "25 800 DA",
+         "why": "Le retrait n’est pas en attente : il est déjà retiré du solde. Ne le soustrayez pas deux fois."
+        }
+       ]
+      },
+      {
+       "ask": "Une ligne à signaler ?",
+       "o": [
+        {
+         "t": "Aucune, je reconnais tout",
+         "why": "Oui. Les courses et le retrait sont à vous.",
+         "ok": 1
+        },
+        {
+         "t": "Le retrait DAB",
+         "why": "Vous l’avez fait vous-même : rien d’anormal."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "screen",
+     "from": "Votre compte",
+     "bal": "20 500 DA",
+     "lines": [
+      {
+       "t": "PAIEMENT WEB STREAMPLUS",
+       "a": "−50 DA",
+       "s": "wait"
+      },
+      {
+       "t": "Facture Sonelgaz",
+       "a": "−3 100 DA"
+      }
+     ],
+     "clue": "−50 DA",
+     "qs": [
+      {
+       "ask": "Combien pouvez-vous dépenser ?",
+       "o": [
+        {
+         "t": "20 450 DA",
+         "why": "Oui : 20 500 − 50.",
+         "ok": 1
+        },
+        {
+         "t": "17 350 DA",
+         "why": "La facture est déjà passée : elle est dans le solde. Seule l’attente se retire."
+        },
+        {
+         "t": "20 500 DA",
+         "why": "Les 50 DA en attente sont déjà réservés."
+        }
+       ]
+      },
+      {
+       "ask": "Vous n’avez aucun abonnement STREAMPLUS. Que faites-vous ?",
+       "o": [
+        {
+         "t": "Rien, ce n’est que 50 DA",
+         "why": "Un petit montant inconnu est souvent un essai : on vérifie que la carte marche avant le gros débit."
+        },
+        {
+         "t": "Bloquer la carte et appeler le numéro officiel",
+         "why": "Oui. Le petit essai annonce souvent un gros débit : agissez maintenant.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "screen",
+     "from": "Votre compte",
+     "bal": "48 000 DA",
+     "lines": [
+      {
+       "t": "Loyer décembre (virement)",
+       "a": "−25 000 DA",
+       "s": "wait"
+      },
+      {
+       "t": "Loyer décembre (virement)",
+       "a": "−25 000 DA",
+       "s": "wait"
+      }
+     ],
+     "clue": "Loyer décembre (virement)",
+     "qs": [
+      {
+       "ask": "Combien pouvez-vous dépenser ?",
+       "o": [
+        {
+         "t": "23 000 DA",
+         "why": "Vous n’avez retiré qu’un des deux virements. Les deux sont en attente : 48 000 − 50 000 = −2 000 DA."
+        },
+        {
+         "t": "Rien : le compte passera à −2 000 DA",
+         "why": "Oui : deux fois 25 000 DA attendent. Si les deux passent, vous êtes à découvert.",
+         "ok": 1
+        },
+        {
+         "t": "48 000 DA",
+         "why": "Le solde ne compte pas encore les deux virements en attente."
+        }
+       ]
+      },
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "Rien, la banque corrigera",
+         "why": "Un doublon peut passer. Signalez-le pendant qu’il est encore en attente."
+        },
+        {
+         "t": "Signaler le doublon par l’appli ou le numéro officiel",
+         "why": "Oui. Un virement envoyé deux fois s’annule plus facilement avant d’être exécuté.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "screen",
+     "from": "Votre compte",
+     "bal": "15 000 DA",
+     "lines": [
+      {
+       "t": "Recharge Djezzy",
+       "a": "−500 DA",
+       "s": "wait"
+      }
+     ],
+     "ctx": "Vous voulez acheter un billet de bus à 1 800 DA.",
+     "clue": "−500 DA",
+     "qs": [
+      {
+       "ask": "Combien pouvez-vous dépenser ?",
+       "o": [
+        {
+         "t": "14 500 DA",
+         "why": "Oui : 15 000 − 500.",
+         "ok": 1
+        },
+        {
+         "t": "15 500 DA",
+         "why": "Une opération en attente se retire, elle ne s’ajoute pas."
+        },
+        {
+         "t": "15 000 DA",
+         "why": "La recharge est déjà réservée."
+        }
+       ]
+      },
+      {
+       "ask": "Le billet de bus passe ?",
+       "o": [
+        {
+         "t": "Oui, largement",
+         "why": "Oui : 1 800 DA sur 14 500 disponibles.",
+         "ok": 1
+        },
+        {
+         "t": "Non",
+         "why": "14 500 DA disponibles suffisent."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "screen",
+     "from": "Votre compte",
+     "bal": "9 000 DA",
+     "lines": [
+      {
+       "t": "PAIEMENT TPE BOUTIQUE ORAN",
+       "a": "−7 500 DA",
+       "s": "wait"
+      }
+     ],
+     "ctx": "Vous êtes à Alger et vous n’êtes pas allé à Oran depuis un an.",
+     "clue": "BOUTIQUE ORAN",
+     "qs": [
+      {
+       "ask": "Combien pouvez-vous dépenser ?",
+       "o": [
+        {
+         "t": "1 500 DA",
+         "why": "Oui : 9 000 − 7 500.",
+         "ok": 1
+        },
+        {
+         "t": "9 000 DA",
+         "why": "Les 7 500 DA sont déjà réservés."
+        },
+        {
+         "t": "16 500 DA",
+         "why": "L’attente se retire."
+        }
+       ]
+      },
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "Attendre que la ligne passe pour voir",
+         "why": "Un paiement par carte dans une ville où vous n’êtes pas : votre carte est peut-être copiée. Agissez maintenant."
+        },
+        {
+         "t": "Bloquer la carte dans l’appli, puis appeler le numéro officiel",
+         "why": "Oui. Bloquer d’abord, raconter ensuite.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "screen",
+     "from": "Votre compte",
+     "bal": "27 300 DA",
+     "lines": [
+      {
+       "t": "Virement reçu de inconnu",
+       "a": "+40 000 DA",
+       "s": "wait"
+      }
+     ],
+     "ctx": "Un acheteur vient de vous écrire : « Je me suis trompé, j’ai envoyé 40 000 au lieu de 25 000, rends-moi la différence vite. »",
+     "clue": "+40 000 DA",
+     "qs": [
+      {
+       "ask": "Combien pouvez-vous dépenser ?",
+       "o": [
+        {
+         "t": "67 300 DA",
+         "why": "Un virement « en attente » n’est pas à vous : il peut encore disparaître."
+        },
+        {
+         "t": "27 300 DA",
+         "why": "Oui. L’argent en attente ne compte pas tant qu’il n’est pas arrivé.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "Rendre 15 000 DA tout de suite, c’est honnête",
+         "why": "Si le virement est annulé, vous perdez les 15 000 DA rendus : c’est le piège du trop-perçu."
+        },
+        {
+         "t": "Attendre que le virement soit vraiment arrivé, et vérifier par la banque",
+         "why": "Oui. On ne rend rien tant que l’argent n’est pas réellement sur le compte.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "screen",
+      "from": "Compte de Karim, réparateur de téléphones",
+      "bal": "41 600 DA",
+      "lines": [
+       {
+        "t": "Achat pièces PHONEPARTS",
+        "a": "−6 000 DA"
+       },
+       {
+        "t": "PAIEMENT WEB GAMESTORE",
+        "a": "−100 DA",
+        "s": "wait"
+       },
+       {
+        "t": "Paiement client Mme Haddad",
+        "a": "+4 500 DA"
+       },
+       {
+        "t": "PAIEMENT WEB GAMESTORE",
+        "a": "−12 900 DA",
+        "s": "wait"
+       }
+      ],
+      "clue": "PAIEMENT WEB GAMESTORE",
+      "qs": [
+       {
+        "ask": "Combien Karim peut-il dépenser ?",
+        "o": [
+         {
+          "t": "41 600 DA",
+          "why": "Le solde compte encore deux paiements en attente."
+         },
+         {
+          "t": "28 600 DA",
+          "why": "Oui : 41 600 − 100 − 12 900. Les lignes déjà passées sont dans le solde.",
+          "ok": 1
+         },
+         {
+          "t": "22 600 DA",
+          "why": "Les pièces sont déjà payées : elles sont dans le solde. Ne les retirez pas deux fois."
+         }
+        ]
+       },
+       {
+        "ask": "Karim ne joue à aucun jeu en ligne. Que fait-il en premier ?",
+        "o": [
+         {
+          "t": "Il bloque sa carte dans l’appli",
+          "why": "Oui. Un essai à 100 DA suivi d’un gros paiement : quelqu’un utilise sa carte. Bloquer d’abord.",
+          "ok": 1
+         },
+         {
+          "t": "Il écrit à GAMESTORE pour se plaindre",
+          "why": "Le marchand ne bloquera pas sa carte. Bloquer d’abord, appeler la banque ensuite."
+         },
+         {
+          "t": "Il attend la fin du mois pour vérifier",
+          "why": "D’ici là, d’autres paiements peuvent passer."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "Je soustrais ce qui est en attente avant de compter mon argent. Puis je relis chaque ligne : celle que je ne reconnais pas, surtout un petit essai suivi d’un gros montant, je la bloque et je la signale tout de suite."
+   }
+  },
+  "b3": {
+   "title": "Réagir dans les dix premières minutes",
+   "goal": "Si un code, une carte ou un téléphone vous échappe, savoir quoi faire, dans quel ordre, et quoi refuser.",
+   "min": 7,
+   "method": [
+    {
+     "h": "1. Couper",
+     "t": "Bloquer la carte dans l’appli ou par téléphone, changer le mot de passe depuis un appareil sûr. Avant tout le reste."
+    },
+    {
+     "h": "2. Appeler",
+     "t": "Le numéro officiel de la banque. Dire précisément : l’heure, le montant, la référence, ce que vous avez donné."
+    },
+    {
+     "h": "3. Garder et déclarer",
+     "t": "Captures, SMS, numéros, heures. Puis la plainte : police 1548, gendarmerie 1055."
+    },
+    {
+     "h": "Ce qu’on refuse",
+     "t": "Personne ne « récupère » votre argent contre des frais : c’est une deuxième arnaque. Et la honte ne sert qu’à l’escroc."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "note",
+      "body": "20 h 10. Le cousin de Lina a tapé son numéro de carte et le code reçu sur une page « Edahabia ». À 20 h 14, un SMS annonce un paiement de 15 000 DA."
+     },
+     "steps": [
+      {
+       "h": "Couper",
+       "t": "D’abord la carte : il la bloque dans BaridiMob, tout de suite. D’autres paiements peuvent suivre en quelques minutes."
+      },
+      {
+       "h": "Appeler",
+       "t": "Ensuite le numéro officiel : « Ce soir à 20 h 10, j’ai tapé ma carte et un code sur un faux site. Un paiement de 15 000 DA est passé à 20 h 14. »"
+      },
+      {
+       "h": "Garder et déclarer",
+       "t": "Il garde le SMS, l’adresse de la fausse page, les heures. Demain, plainte au commissariat, avec tout le dossier."
+      },
+      {
+       "h": "Ce qu’on refuse",
+       "t": "Le lendemain, un compte propose de « récupérer les fonds » contre 3 000 DA. Il refuse : c’est la deuxième vague."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "note",
+     "body": "On vient de vous voler votre téléphone dans le bus. BaridiMob et votre messagerie sont dessus.",
+     "clue": "BaridiMob et votre messagerie sont dessus",
+     "qs": [
+      {
+       "ask": "Votre premier geste ?",
+       "o": [
+        {
+         "t": "Rentrer chez vous et y réfléchir au calme",
+         "why": "Le voleur a peut-être déjà l’écran déverrouillé. Chaque minute compte."
+        },
+        {
+         "t": "D’un autre téléphone, appeler la banque pour bloquer l’accès et la carte",
+         "why": "Oui. Couper d’abord, depuis un appareil sûr.",
+         "ok": 1
+        },
+        {
+         "t": "Envoyer un SMS à votre propre numéro pour le voleur",
+         "why": "Le voleur ne vous rendra rien, et vous perdez du temps."
+        }
+       ]
+      },
+      {
+       "ask": "Et ensuite ?",
+       "o": [
+        {
+         "t": "Faire suspendre la puce chez l’opérateur, changer les mots de passe, déclarer le vol",
+         "why": "Oui. Sans la puce, il ne reçoit plus vos codes par SMS.",
+         "ok": 1
+        },
+        {
+         "t": "Attendre de voir si de l’argent disparaît",
+         "why": "Agissez avant : après, c’est plus long à récupérer."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "body": "Vous avez donné au téléphone le code reçu par SMS, puis compris que c’était un piège. Pour l’instant, aucune opération n’apparaît.",
+     "clue": "aucune opération n’apparaît",
+     "qs": [
+      {
+       "ask": "Votre premier geste ?",
+       "o": [
+        {
+         "t": "Rien, puisque rien n’est parti",
+         "why": "Le code a peut-être validé un nouvel appareil ou un virement programmé. Agissez maintenant."
+        },
+        {
+         "t": "Appeler le numéro officiel et dire que vous avez donné un code",
+         "why": "Oui. La banque peut annuler ce que le code a ouvert.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Que dites-vous ?",
+       "o": [
+        {
+         "t": "« J’ai un petit souci avec mon compte »",
+         "why": "Trop vague : la banque ne saura pas quoi bloquer."
+        },
+        {
+         "t": "« À 14 h 05, j’ai donné le code reçu à un faux conseiller »",
+         "why": "Oui. L’heure et ce que vous avez donné : c’est ce qui permet d’agir vite.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "body": "Hier, un faux vendeur vous a pris 8 000 DA. Aujourd’hui, un compte « Aide aux victimes » vous écrit : « Nous récupérons votre argent, frais de dossier 2 000 DA. »",
+     "clue": "frais de dossier 2 000 DA",
+     "qs": [
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "Payer : ils connaissent le montant exact",
+         "why": "Ils l’ont appris, ou c’est le même escroc. Un vrai remboursement ne demande jamais de frais."
+        },
+        {
+         "t": "Refuser, garder les preuves et suivre votre plainte vous-même",
+         "why": "Oui. Une « récupération » payante est une deuxième arnaque.",
+         "ok": 1
+        },
+        {
+         "t": "Leur envoyer votre référence de plainte pour qu’ils avancent",
+         "why": "Votre référence les aide à se faire passer pour la police ou la banque."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "body": "Un « technicien » vous a fait installer une appli d’assistance. Vous venez de comprendre. L’appli est encore ouverte.",
+     "clue": "L’appli est encore ouverte",
+     "qs": [
+      {
+       "ask": "Votre premier geste ?",
+       "o": [
+        {
+         "t": "Couper l’internet du téléphone et désinstaller l’appli",
+         "why": "Oui. Il ne voit plus votre écran. Ensuite, appelez la banque depuis un autre téléphone.",
+         "ok": 1
+        },
+        {
+         "t": "Lui demander de se déconnecter",
+         "why": "Il ne le fera pas. C’est vous qui coupez."
+        },
+        {
+         "t": "Ouvrir BaridiMob pour vérifier votre solde",
+         "why": "S’il voit encore votre écran, vous lui montrez vos codes."
+        }
+       ]
+      },
+      {
+       "ask": "Et ensuite ?",
+       "o": [
+        {
+         "t": "Depuis un autre appareil, appeler la banque et changer les mots de passe",
+         "why": "Oui. Le téléphone touché n’est plus sûr tant qu’il n’est pas vérifié.",
+         "ok": 1
+        },
+        {
+         "t": "Continuer à utiliser le téléphone normalement",
+         "why": "Une autre appli espionne a pu être installée. Faites-le vérifier."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "body": "Votre mère vous dit qu’elle a lu son code à « la banque » au téléphone ce matin. Elle a honte et ne voulait pas en parler.",
+     "clue": "Elle a honte",
+     "qs": [
+      {
+       "ask": "Que lui dites-vous d’abord ?",
+       "o": [
+        {
+         "t": "« Comment as-tu pu faire ça ? »",
+         "why": "La honte fait taire, et le silence laisse du temps à l’escroc."
+        },
+        {
+         "t": "« Ce n’est pas ta faute. On appelle la banque ensemble, maintenant. »",
+         "why": "Oui. Être trompé n’est pas une faute. L’urgence, c’est d’appeler.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Ensemble, vous :",
+       "o": [
+        {
+         "t": "Appelez le numéro au dos de sa carte et donnez l’heure de l’appel",
+         "why": "Oui.",
+         "ok": 1
+        },
+        {
+         "t": "Rappelez le numéro qui l’a appelée, pour annuler",
+         "why": "C’est le numéro de l’escroc. Seul le numéro officiel compte."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "body": "Le distributeur a gardé votre carte. Un passant « serviable » vous propose d’appeler un numéro collé sur la machine.",
+     "clue": "un numéro collé sur la machine",
+     "qs": [
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "Appeler le numéro collé sur la machine",
+         "why": "N’importe qui peut coller un numéro. Celui-ci mène souvent à l’escroc."
+        },
+        {
+         "t": "Bloquer la carte depuis l’appli ou le numéro au dos de votre propre carte, sans quitter les lieux trop vite",
+         "why": "Oui. Vous seul choisissez le numéro. Et ne tapez jamais votre code devant un « aidant ».",
+         "ok": 1
+        },
+        {
+         "t": "Retaper votre code pendant que le passant regarde",
+         "why": "Il cherche justement à voir votre code."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "note",
+      "body": "Samedi, 23 h. Votre petit frère a payé 6 000 DA à un « vendeur » sur les réseaux, avec votre carte. Pas de colis. Le vendeur ne répond plus. Le lendemain, un autre compte écrit : « Je suis enquêteur, je peux faire rembourser, il faut 1 500 DA. »",
+      "clue": "il faut 1 500 DA",
+      "qs": [
+       {
+        "ask": "Dans quel ordre agissez-vous ?",
+        "o": [
+         {
+          "t": "Bloquer la carte, appeler la banque, garder les preuves, porter plainte, refuser l’« enquêteur »",
+          "why": "Oui. Couper, appeler, garder et déclarer, et refuser la deuxième vague.",
+          "ok": 1
+         },
+         {
+          "t": "Payer l’enquêteur, puis porter plainte s’il ne fait rien",
+          "why": "Un vrai enquêteur ne demande jamais d’argent. Vous perdriez 1 500 DA de plus."
+         },
+         {
+          "t": "Porter plainte lundi, puis bloquer la carte",
+          "why": "Le week-end, la carte reste ouverte à d’autres débits. Bloquer d’abord, ça se fait tout de suite."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "D’abord je coupe ce qui peut encore servir à l’escroc, ensuite j’appelle le numéro officiel avec l’heure et le montant, je garde tout et je porte plainte. Et je ne paie personne pour récupérer mon argent."
+   }
+  },
+  "bx": {
+   "title": "L’épreuve du livre",
+   "goal": "Trois situations jamais vues, sans aide : lire, trier, réagir.",
+   "min": 4,
+   "final": 1,
+   "transfer": {
+    "cases": [
+     {
+      "kind": "sms",
+      "from": "Ma banque",
+      "body": "Pour finaliser votre nouvelle carte, cliquez ici et confirmez votre code secret : https://mabanque-carte.dz-info.com",
+      "clue": "confirmez votre code secret",
+      "fiable": 0,
+      "qs": [
+       {
+        "ask": "Que faites-vous ?",
+        "o": [
+         {
+          "t": "Je clique : j’attends justement une nouvelle carte",
+          "why": "Le code secret ne se tape jamais sur un lien reçu, même au bon moment. Et le site appartient à dz-info.com."
+         },
+         {
+          "t": "Je ne clique pas, je passe à l’agence ou j’ouvre l’appli moi-même",
+          "why": "Oui. Une carte se retire au guichet.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "screen",
+      "from": "Votre compte",
+      "bal": "30 000 DA",
+      "lines": [
+       {
+        "t": "Virement reçu de L. MANSOURI",
+        "a": "+20 000 DA",
+        "s": "wait"
+       },
+       {
+        "t": "Facture internet",
+        "a": "−2 600 DA"
+       }
+      ],
+      "ctx": "Un inconnu vous appelle : « Je vous ai viré 20 000 DA par erreur, renvoyez-les sur ce compte. »",
+      "clue": "+20 000 DA",
+      "qs": [
+       {
+        "ask": "Que faites-vous ?",
+        "o": [
+         {
+          "t": "Je renvoie 20 000 DA : c’est son argent",
+          "why": "Le virement est encore en attente : s’il est annulé, vous aurez payé 20 000 DA de votre poche."
+         },
+         {
+          "t": "Je ne renvoie rien et j’appelle le numéro officiel de ma banque",
+          "why": "Oui. S’il y a une vraie erreur, la banque la corrigera elle-même.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "Vous avez tapé vos identifiants sur une fausse page il y a cinq minutes. Rien n’a encore bougé sur le compte.",
+      "clue": "il y a cinq minutes",
+      "qs": [
+       {
+        "ask": "Votre premier geste ?",
+        "o": [
+         {
+          "t": "Changer le mot de passe dans l’appli officielle et appeler la banque",
+          "why": "Oui. Couper l’accès avant qu’il serve.",
+          "ok": 1
+         },
+         {
+          "t": "Attendre de voir s’il se passe quelque chose",
+          "why": "Quand il se passera quelque chose, ce sera un virement."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "Un message ne prouve rien : je regarde ce qu’il me demande. Avant de compter mon argent, je retire ce qui est en attente. Et si je me suis trompé, je coupe, j’appelle le numéro officiel et je garde tout."
+   }
+  }
+ }
+}

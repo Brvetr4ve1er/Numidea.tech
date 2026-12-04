@@ -332,7 +332,7 @@
       if (rm) { rl.textContent = ' ' + rv.slice(rm[0].length).trim(); rl.prepend(el('b', 'rule__lead', rm[0])); }
       $$('[data-lt-with]', s).forEach(function (n) { n.textContent = t('lant.ui.with', { g: t('lant.cast.' + n.getAttribute('data-lt-with')) }); });
       /* the book's first case teaches by doing (Zelda-feel Z3, idea 8): the rule waits folded until the first answer */
-      s.classList.toggle('is-try', id === ids[0] && !!$('.rule__show', s) && chosen[id] == null && !(S.d[id] && S.d[id].a) && !told[id]);
+      s.classList.toggle('is-try', id === ids[0] && !A.ms && !!$('.rule__show', s) && chosen[id] == null && !(S.d[id] && S.d[id].a) && !told[id]);
       var fb = $('.sit__fb', s), pick = chosen[id];
       if (pick != null) { var lk = !!(S.d[id] && S.d[id].a) && pick !== dd.right; markAnswer(s, pick, dd.right, lk); fb.textContent = (lk ? peekL() : '') + t(K(id).fs[pick]); fb.setAttribute('data-lt-v', lk ? 'peek' : pick === dd.right ? 'right' : 'wrong'); }
       else if (S.d[id] && S.d[id].a) { markAnswer(s, dd.right, dd.right); fb.textContent = t(K(id).fs[dd.right]); fb.setAttribute('data-lt-v', 'right'); }
