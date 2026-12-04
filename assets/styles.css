@@ -4062,7 +4062,7 @@ main.wrap>.nsp{position:relative;margin:var(--s-8) 0;padding:0;display:grid;grid
 main.wrap>.nsp::before{display:none}
 main.wrap>.nsp>*{grid-column:auto}
 .nsp-scene{margin:0;position:relative;border-bottom:4px solid var(--nsp-paper);background:var(--nsp-ink)}   /* the ground line */
-.nsp-img{display:block;width:100%;height:auto;aspect-ratio:1000/671;object-fit:cover}
+.nsp-img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .nsp-copy{padding:var(--s-5) var(--s-5) var(--s-6);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-3)}
 .nsp-kick{margin:0;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--nsp-brass);line-height:1.5}
 .nsp-h{margin:0;font-family:"Archivo","Arial Black",sans-serif;font-weight:900;font-size:var(--t-h2-xl);line-height:1;letter-spacing:-.01em;color:var(--nsp-paper)}
@@ -4079,7 +4079,7 @@ html[dir="rtl"] main.wrap>.nsp{box-shadow:calc(var(--drop-8) * -1) var(--drop-8)
 @media (min-width:960px){
   main.wrap>.nsp{grid-template-columns:minmax(0,11fr) minmax(0,10fr);align-items:stretch;margin:var(--s-6) 0}
   .nsp-scene{border-bottom:0;border-inline-end:4px solid var(--nsp-paper);order:0}
-  .nsp-img{height:100%;aspect-ratio:1000/671}   /* the file's own ratio, so the row has its height before the lazy picture arrives (aspect-ratio:auto dropped the width/height ratio: the band grew 95 px under a reader at 1440) */
+  .nsp-img{height:100%;aspect-ratio:3/2}   /* the file's ratio: the row has its height before the lazy picture lands */
   .nsp-copy{justify-content:center;padding:var(--s-6) var(--s-6) var(--s-6) var(--s-5);gap:var(--s-3)}
   html[dir="rtl"] .nsp-copy{padding:var(--s-6) var(--s-5) var(--s-6) var(--s-6)}
   .nsp-img{min-height:300px}
