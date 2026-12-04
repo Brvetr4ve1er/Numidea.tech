@@ -103,8 +103,9 @@
   html.nc-lock,html.nc-lock body{overflow:hidden}
 }
 @keyframes ncUp{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
-/* the dock figure sits just above the launcher on wide screens (they share the corner) */
-@media (min-width:960px){html.nc-on .cast-dock{bottom:calc(14px + 66px + env(safe-area-inset-bottom))}
+/* wide screens: when the dock figure is in the corner, the launcher sits beside it (chat.js sets is-beside and the
+   offset from the dock's own box); when the dock steps out, the launcher takes the corner */
+@media (min-width:960px){.nc.is-beside{inset-inline-end:var(--nc-beside,16px)}
   html.nc-open .cast-dock{opacity:0;visibility:hidden}}   /* while the panel is open it is the one Yasser in the corner */
 @media (prefers-reduced-motion:reduce){.nc,.nc *{transition:none!important;animation:none!important}}
 @media print{.nc{display:none}}

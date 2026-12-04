@@ -335,15 +335,20 @@
 
   /* ---------- out of the way: games, bottom bars, scrolling on a phone ---------- */
   function watch() {
-    W.addEventListener('scroll', lift, { passive: true });
-    W.addEventListener('resize', lift, { passive: true });
+    // and once more 100 ms after the scroll: a bar that a scroll turns on (the Studio's dock, by its observer) arrives a
+    // frame or two later, and the launcher follows it with the scroll rather than on the next second's tick
+    var settle = 0;
+    W.addEventListener('scroll', function () { lift(); clearTimeout(settle); settle = setTimeout(lift, 100); }, { passive: true });
+    W.addEventListener('resize', function () { beside(); lift(); }, { passive: true });
     var tick = function () {
       var q = playing();
       if (q !== el.root.classList.contains('is-quiet')) el.root.classList.toggle('is-quiet', q);
-      lift();
+      beside(); lift();
     };
     tick(); setInterval(tick, 1000);
     if (W.MutationObserver) new MutationObserver(tick).observe(html, { attributes: true, attributeFilter: ['class'] });
+    // the dock (cast.js) arrives a moment after load: seat the launcher beside it as it appears, not on the next tick
+    if (W.MutationObserver) new MutationObserver(function () { if (!dockSeen && d.querySelector('.cast-dock')) beside(); }).observe(d.body, { childList: true });
   }
   // above any bar fixed to the bottom of the screen under the launcher's corner (the phone's « Accès rapide » tabs, the
   // Studio's bar, a cookie card, the arcade's controls): the corner is probed, so a bar added later is found too; pages
@@ -356,12 +361,29 @@
   function fixedOf(e) {
     for (var i = 0; e && e !== d.body && e !== html && i < 10; i++, e = e.parentElement) {
       if (el.root.contains(e)) return null;
-      var ps = getComputedStyle(e).position; if (ps === 'fixed' || ps === 'sticky') return e;
+      if (e.classList && e.classList.contains('cast-dock')) return null;   // the dock sits beside the launcher, not under it
+      var cs = getComputedStyle(e); if (cs.position === 'fixed' || (cs.position === 'sticky' && cs.bottom !== 'auto')) return e;   // a bottom-sticky bar, not a top-sticky block passing the corner
     }
     return null;
   }
+  // beside the dock figure (cast.js, from 960 px): its buttons' box, read whenever the dock steps in or out
+  var dockSeen = null;
+  function beside() {
+    var dk = d.querySelector('.cast-dock');
+    if (dk && dk !== dockSeen && W.MutationObserver) { dockSeen = dk; new MutationObserver(beside).observe(dk, { attributes: true, attributeFilter: ['class', 'hidden'] }); new MutationObserver(beside).observe(dk, { childList: true, subtree: true }); }
+    var on = false, off = 0;
+    if (dk && innerWidth >= 960 && !dk.hidden && !dk.classList.contains('is-away')) {
+      var lo = Infinity, hi = -Infinity;
+      [].forEach.call(dk.querySelectorAll('button,a[href]'), function (b) { var r = b.getBoundingClientRect(); if (r.width && r.height) { lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); } });
+      if (hi > lo) { on = true; off = Math.round(rtl() ? hi + 10 : innerWidth - lo + 10); }
+    }
+    var v = off + 'px';
+    if (on !== el.root.classList.contains('is-beside')) el.root.classList.toggle('is-beside', on);
+    if (on && el.root.style.getPropertyValue('--nc-beside') !== v) el.root.style.setProperty('--nc-beside', v);
+  }
   function measure() {
     var up = 0, vw = innerWidth, vh = innerHeight, w = Math.min(230, vw - 32), x0 = rtl() ? 16 : vw - 16 - w, x1 = x0 + w;
+    if (el.root.classList.contains('is-beside')) { var pr = el.pill.getBoundingClientRect(); if (pr.width) { x0 = pr.left; x1 = pr.right; } }
     var seen = [];
     var take = function (b) {
       if (!b || seen.indexOf(b) >= 0) return; seen.push(b);
