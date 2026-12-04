@@ -54,7 +54,7 @@
   /* ---------- words (FR first; EN; AR in clear Modern Standard, Kūro never speaks) ---------- */
   var T = {
     fr: {
-      intro: 'Il est 5 h. Yasser vient de sortir. <b>Kūro</b> a entendu quelque chose dans le tiroir.',
+      intro: 'Il est 5 h. Yasser vient de sortir. <b>Kūro</b> a entendu quelque chose dans le tiroir. <strong>Touche le tiroir →</strong>',
       drawer: 'Le tiroir entrouvert', kuro: 'Kūro', phone: 'Le téléphone de Yasser', paper: 'Le dessin pas fini',
       open: 'Ouvrir le tiroir', kuroPet: 'Kūro cligne lentement des yeux. Chez un chat, ça veut dire « je t’aime bien ». Ne le répétez pas.',
       paperSay: 'Une page d’accueil, à moitié dessinée. Le haut est encré, le reste attend.',
@@ -76,7 +76,7 @@
       motion: 'Mouvement', sound: 'Son', scene: 'L’atelier de Yasser avant l’aube : une lampe de bureau éclaire un dessin inachevé, Kūro le chat noir est assis à côté d’un tiroir entrouvert.'
     },
     en: {
-      intro: 'It is 5 a.m. Yasser just stepped out. <b>Kūro</b> heard something in the drawer.',
+      intro: 'It is 5 a.m. Yasser just stepped out. <b>Kūro</b> heard something in the drawer. <strong>Tap the drawer →</strong>',
       drawer: 'The half-open drawer', kuro: 'Kūro', phone: 'Yasser’s phone', paper: 'The unfinished drawing',
       open: 'Open the drawer', kuroPet: 'Kūro blinks slowly. In cat, that means “I like you.” Don’t tell anyone.',
       paperSay: 'A homepage, half drawn. The top is inked, the rest is waiting.',
@@ -98,7 +98,7 @@
       motion: 'Motion', sound: 'Sound', scene: 'Yasser’s studio before dawn: a desk lamp lights an unfinished drawing, Kūro the black cat sits beside a half-open drawer.'
     },
     ar: {
-      intro: 'الساعة الخامسة فجرًا. خرج ياسر للتو. سمع <b>كورو</b> شيئًا في الدرج.',
+      intro: 'الساعة الخامسة فجرًا. خرج ياسر للتو. سمع <b>كورو</b> شيئًا في الدرج. <strong>المس الدرج ←</strong>',
       drawer: 'الدرج المفتوح قليلًا', kuro: 'كورو', phone: 'هاتف ياسر', paper: 'الرسم غير المكتمل',
       open: 'افتح الدرج', kuroPet: 'يرمش كورو ببطء. عند القطط، هذا يعني «أنا أحبك». لا تخبر أحدًا.',
       paperSay: 'صفحة رئيسية مرسومة إلى النصف. الأعلى بالحبر، والباقي ينتظر.',
