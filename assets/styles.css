@@ -5528,3 +5528,32 @@ html[data-text] .form-acts{flex-wrap:wrap}
   html:not(.mbar) .m-contact.m-tabs{transform:none;visibility:visible}
 }
 @media (max-width:374px){.m-tabs .m-tab{font-size:var(--fs-label)}html[dir="rtl"] .m-tabs .m-tab{font-size:var(--fs-small)}}   /* "Workshop" in a 70px tab at 360 */
+
+
+/* ============================================================
+   AMBIENT EFFECTS — WorkspaceHQ-inspired, Numidea palette
+   Calm contour field, pointer lens and restrained surface response.
+   The effect is atmospheric, not a second identity: it uses the existing
+   Numidea theme tokens and keeps the WorkspaceHQ motion discipline.
+   ============================================================ */
+body{position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.20;
+  background-image:linear-gradient(to right,color-mix(in srgb,var(--teal) 18%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--teal) 18%,transparent) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+body::after{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;opacity:.34;
+  background:radial-gradient(circle at 18% 22%,color-mix(in srgb,var(--teal) 18%,transparent),transparent 28%),radial-gradient(circle at 82% 14%,color-mix(in srgb,var(--crimson) 16%,transparent),transparent 30%),radial-gradient(circle at 50% 92%,color-mix(in srgb,var(--plum) 28%,transparent),transparent 36%);
+  filter:blur(28px);animation:nl-ambient-drift 24s ease-in-out infinite alternate}
+@keyframes nl-ambient-drift{from{transform:translate3d(-1.5%,1%,0) scale(1)}to{transform:translate3d(1.5%,-1%,0) scale(1.05)}}
+main.wrap,.navbar,.footer{position:relative;z-index:0}
+main :is(.dawn,.proj,.tier,.card,article,figure){transition:transform var(--t-hover),box-shadow var(--t-hover),filter var(--t-hover)}
+@media (hover:hover){
+  main :is(.proj,.tier,.card,article,figure):hover{transform:translateY(-3px);filter:saturate(1.04)}
+  main :is(.proj,.tier,.card,article,figure):hover img{transform:scale(1.015)}
+}
+main :is(.proj,.tier,.card,article,figure) img{transition:transform var(--t-hover),filter var(--t-hover)}
+main :is(a,button):focus-visible{outline:2px solid var(--teal);outline-offset:4px;box-shadow:0 0 0 5px color-mix(in srgb,var(--teal) 18%,transparent)}
+@media (prefers-reduced-motion:reduce){
+  body::after{animation:none}
+  main :is(.dawn,.proj,.tier,.card,article,figure),main :is(.proj,.tier,.card,article,figure) img{transition:none}
+  main :is(.proj,.tier,.card,article,figure):hover{transform:none;filter:none}
+}
