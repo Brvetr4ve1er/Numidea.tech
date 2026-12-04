@@ -8,9 +8,9 @@
   "start": {
     "pose": "coffee", "face": "smirk", "mark": "?",
     "line": {
-      "fr": "Bonjour. Le colis d'hier soir est revenu à l'atelier. Pas d'erreur de livraison : regarde l'étiquette. C'est *ton* nom dessus.",
+      "fr": "Salut. Le colis d’hier soir est revenu à l’atelier. Pas d’erreur de livraison : regarde l’étiquette. C’est *ton* nom dessus.",
       "en": "Morning. Last night's parcel came back to the studio. Not a delivery mistake: look at the label. That's *your* name on it.",
-      "ar": "صباح الخير. عاد طرد البارحة إلى الورشة. ليس خطأ في التوصيل: انظر إلى الملصق. إنه *اسمك* عليه."
+      "ar": "صباح الخير. الكولي تاع البارح رجع للورشة. ماشي غلطة في التوصيل، شوف الإتيكيت: *اسمك* أنت اللي مكتوب عليه."
     }
   },
   "hotspots": [
@@ -21,29 +21,29 @@
       "actions": [
         {
           "id": "label", "unless": ["opened"], "set": ["read"], "face": "focus", "mark": "!", "lesson": "read-brief",
-          "label": { "fr": "Lire l'étiquette", "en": "Read the label", "ar": "اقرأ الملصق" },
+          "label": { "fr": "Lire l’étiquette", "en": "Read the label", "ar": "اقرأ الملصق" },
           "line": {
-            "fr": "« Pour la personne qui a fermé l'atelier hier soir. Ouvrir côté flèche. Ne rien couper à l'intérieur. » Trois phrases, et on sait déjà comment s'y prendre.",
+            "fr": "« Pour la personne qui a fermé l’atelier hier soir. Ouvrir côté flèche. Ne rien couper à l’intérieur. » Trois phrases, et on sait déjà comment s’y prendre.",
             "en": "“For whoever closed the studio last night. Open on the arrow side. Cut nothing inside.” Three sentences, and you already know how to go about it.",
-            "ar": "«إلى من أغلق الورشة البارحة. افتحه من جهة السهم. لا تقطع شيئاً في الداخل.» ثلاث جمل، وصرنا نعرف كيف نتصرّف."
+            "ar": "«إلى من أغلق الورشة البارحة مساءً. يُفتح من جهة السهم. لا تقطع شيئًا في الداخل.» ثلاث جمل، وولّينا نعرفو كيفاش نديرو."
           }
         },
         {
           "id": "rip", "unless": ["opened"], "face": "angry", "mark": "✱✱", "wrong": true,
-          "label": { "fr": "L'arracher à la main", "en": "Tear it open by hand", "ar": "مزّقه باليد" },
+          "label": { "fr": "L’arracher à la main", "en": "Tear it open by hand", "ar": "مزّقه باليد" },
           "line": {
-            "fr": "Holà ! Scotch en H, dessus et dessous : il ne cédera pas, et tu vas écraser ce qu'il y a dedans. Lis d'abord ce qu'on te demande.",
+            "fr": "Holà ! Scotch en H, dessus et dessous : il ne cédera pas, et tu vas écraser ce qu’il y a dedans. Lis d’abord ce qu’on te demande.",
             "en": "Whoa! H-taped, top and bottom: it won't give, and you'll crush what's inside. Read what it asks of you first.",
-            "ar": "مهلاً! شريط لاصق على شكل H من الأعلى والأسفل: لن ينفتح، وستسحق ما في داخله. اقرأ أولاً ما يُطلب منك."
+            "ar": "حبس! سكوتش على شكل H من فوق ومن تحت: ما يتحلّش، وراك تفطّس واش كاين داخل. اقرا الأول واش راهم يطلبو منك."
           }
         },
         {
           "id": "no-cutter", "when": ["read"], "unless": ["cutter", "opened"], "face": "think", "mark": "…",
           "label": { "fr": "Couper côté flèche", "en": "Cut on the arrow side", "ar": "اقطع من جهة السهم" },
           "line": {
-            "fr": "Avec quoi ? Le cutter n'est plus sur l'établi. Ce matin, quelqu'un de noir et de très poilu dormait dessus.",
+            "fr": "Avec quoi ? Le cutter n’est plus sur l’établi. Ce matin, quelqu’un de noir et de très poilu dormait dessus.",
             "en": "With what? The cutter isn't on the bench any more. This morning someone black and very furry was asleep on it.",
-            "ar": "بماذا؟ لم يعد القاطع على طاولة العمل. هذا الصباح كان أحدهم، أسود وكثير الوبر، نائماً عليه."
+            "ar": "بواش؟ الكاتور ماراهش فوق الطاولة. هذا الصباح، واحد كحل وكلّو شعر كان راقد فوقو."
           }
         },
         {
@@ -51,9 +51,9 @@
           "face": "laugh", "kuro": "love", "mark": "✦", "lesson": "blank-page",
           "label": { "fr": "Couper côté flèche", "en": "Cut on the arrow side", "ar": "اقطع من جهة السهم" },
           "line": {
-            "fr": "Un carnet neuf. Première page : « Ta commission. Pour qui ? Pour quoi ? » Le reste est blanc. Et un autocollant de Kūro, collé de travers.",
+            "fr": "Un carnet neuf. Première page : « Ta commission. Pour qui ? Pour quoi ? » Le reste est blanc. Et un autocollant de Kūro, collé de travers.",
             "en": "A new notebook. First page: “Your commission. For whom? For what?” The rest is blank. And a Kūro sticker, stuck on crooked.",
-            "ar": "دفتر جديد. الصفحة الأولى: «مهمّتك. لمن؟ ولماذا؟» والباقي فارغ. وملصق لكورو، ملصوق بشكل مائل."
+            "ar": "كرّاس جديد. الصفحة الأولى: «طلبيّتك. لمن؟ وعلاش؟» والباقي أبيض. وستيكر تاع كورو، ملصوق معوّج."
           }
         }
       ]
@@ -67,18 +67,18 @@
           "id": "look", "unless": ["cutter"], "set": ["saw"], "face": "smirk", "kuro": "judge", "mark": "?",
           "label": { "fr": "Regarder dedans", "en": "Look inside", "ar": "انظر في الداخل" },
           "line": {
-            "fr": "Kūro dort dans la sacoche, comme promis. Et sous sa patte, bien au chaud : le cutter.",
+            "fr": "Kūro dort dans la sacoche, comme promis. Et sous sa patte, bien au chaud : le cutter.",
             "en": "Kūro is asleep in the bag, as promised. And under his paw, nice and warm: the cutter.",
-            "ar": "كورو نائم في الحقيبة كما وعد. وتحت مخلبه، في الدفء: القاطع."
+            "ar": "كورو راقد في الساكوش كيما وعد. وتحت يدّو، في السخانة: الكاتور."
           }
         },
         {
           "id": "grab", "when": ["saw"], "unless": ["cutter"], "face": "shocked", "kuro": "hiss", "mark": "✱✱", "wrong": true,
           "label": { "fr": "Prendre le cutter", "en": "Take the cutter", "ar": "خذ القاطع" },
           "line": {
-            "fr": "Il ouvre un œil. Puis l'autre. Puis les griffes. On ne prend pas à Kūro : on lui propose mieux.",
+            "fr": "Il ouvre un œil. Puis l’autre. Puis les griffes. On ne prend pas à Kūro : on lui propose mieux.",
             "en": "One eye opens. Then the other. Then the claws. You don't take from Kūro: you offer him something better.",
-            "ar": "يفتح عيناً. ثم الأخرى. ثم المخالب. لا نأخذ من كورو، بل نعرض عليه ما هو أفضل."
+            "ar": "يحلّ عين. من بعد الأخرى. من بعد المخالب. كورو ما تدّيلوش: تعرضلو حاجة خير."
           }
         },
         {
@@ -86,18 +86,18 @@
           "face": "laugh", "kuro": "love", "mark": "♪", "lesson": "trade",
           "label": { "fr": "Lui offrir le casque tiède", "en": "Offer him the warm headphones", "ar": "قدّم له السمّاعات الدافئة" },
           "line": {
-            "fr": "Le casque posé à côté, encore chaud. Kūro s'y installe en trois pas, sans un regard pour le cutter. Échange accepté.",
+            "fr": "Le casque posé à côté, encore chaud. Kūro s’y installe en trois pas, sans un regard pour le cutter. Échange accepté.",
             "en": "The headphones set down beside him, still warm. Kūro moves in three steps, without a glance at the cutter. Trade accepted.",
-            "ar": "وُضعت السمّاعات بجانبه، ما زالت دافئة. ينتقل كورو إليها في ثلاث خطوات، دون أن يلتفت إلى القاطع. قُبلت المقايضة."
+            "ar": "حطّيت السماعات حداه، مازالت سخونة. كورو يتنقّل ليها في ثلاث خطوات، وما يشوفش حتى للكاتور. البيعة تمّت."
           }
         },
         {
           "id": "pet", "when": ["cutter"], "face": "smirk", "mark": "♪",
           "label": { "fr": "Remercier Kūro", "en": "Thank Kūro", "ar": "اشكر كورو" },
           "line": {
-            "fr": "Il ne répond pas. Il ronronne dans le casque. C'est sa façon de répondre.",
+            "fr": "Il ne répond pas. Il ronronne dans le casque. C’est sa façon de répondre.",
             "en": "He doesn't answer. He purrs into the headphones. That's his way of answering.",
-            "ar": "لا يجيب. يخرخر في السمّاعات. هذه طريقته في الإجابة."
+            "ar": "ما يجاوبش. يخرخر في السماعات. هذي طريقتو باش يجاوب."
           }
         }
       ]
@@ -111,9 +111,9 @@
           "id": "take", "unless": ["phones"], "set": ["phones"], "face": "think", "mark": "…",
           "label": { "fr": "Le prendre", "en": "Pick them up", "ar": "خذها" },
           "line": {
-            "fr": "Mon casque, encore chaud de la musique de ce matin. Exactement la température préférée d'un chat.",
+            "fr": "Mon casque, encore chaud de la musique de ce matin. Exactement la température préférée d’un chat.",
             "en": "My headphones, still warm from this morning's music. Exactly a cat's favourite temperature.",
-            "ar": "سمّاعاتي، ما زالت دافئة من موسيقى هذا الصباح. تماماً درجة الحرارة التي يحبّها القطّ."
+            "ar": "السماعات تاعي، مازالت سخونة من موسيقى الصباح. بالضبط السخانة اللي يحبّها القط."
           }
         },
         {
@@ -122,32 +122,32 @@
           "line": {
             "fr": "Du piano, très doux. Kūro relève une oreille dans la sacoche. Intéressant.",
             "en": "Piano, very soft. In the bag, Kūro lifts one ear. Interesting.",
-            "ar": "بيانو، هادئ جداً. في الحقيبة، يرفع كورو أذناً. مثير للاهتمام."
+            "ar": "بيانو، هادي بزاف. في الساكوش، كورو يرفد وذنو. باينة عجبتو."
           }
         }
       ]
     },
     {
       "id": "laptop", "art": "kuro/laptop-closed",
-      "name": { "fr": "Le laptop", "en": "The laptop", "ar": "الحاسوب" },
+      "name": { "fr": "Le portable", "en": "The laptop", "ar": "الحاسوب" },
       "at": { "x": 4, "y": 60, "w": 20 }, "atNarrow": { "x": 3, "y": 38, "w": 40 },
       "actions": [
         {
           "id": "open", "unless": ["screen"], "set": ["screen"], "swap": "kuro/laptop-open", "face": "sideeye", "mark": "…",
-          "label": { "fr": "L'ouvrir", "en": "Open it", "ar": "افتحه" },
+          "label": { "fr": "L’ouvrir", "en": "Open it", "ar": "افتحه" },
           "line": {
-            "fr": "Sur le bureau, un fichier : « commission-v7-FINAL-final2.pdf ». Je jure que ce n'est pas le mien.",
+            "fr": "Sur le bureau, un fichier : « commission-v7-FINAL-final2.pdf ». Je jure que ce n’est pas le mien.",
             "en": "On the desktop, one file: “commission-v7-FINAL-final2.pdf”. I swear it isn't mine.",
-            "ar": "على سطح المكتب ملف واحد: «commission-v7-FINAL-final2.pdf». أُقسم أنه ليس ملفّي."
+            "ar": "على الشاشة، فيشي واحد: «commission-v7-FINAL-final2.pdf». والله ماشي تاعي."
           }
         },
         {
           "id": "rename", "when": ["screen"], "unless": ["renamed"], "set": ["renamed"], "face": "laugh", "mark": "✦", "lesson": "versions",
           "label": { "fr": "Le renommer proprement", "en": "Rename it properly", "ar": "أعد تسميته كما يجب" },
           "line": {
-            "fr": "« commission-v8-2026-11-30.pdf ». Un numéro, une date. Le mot « final » ne l'a jamais été.",
+            "fr": "« commission-v8-2026-11-30.pdf ». Un numéro, une date. Le mot « final » ne l’a jamais été.",
             "en": "“commission-v8-2026-11-30.pdf”. A number, a date. The word “final” never was.",
-            "ar": "«commission-v8-2026-11-30.pdf». رقم وتاريخ. وكلمة «نهائي» لم تكن نهائية يوماً."
+            "ar": "«commission-v8-2026-11-30.pdf». نيمرو وتاريخ. وكلمة «final» عمرها ما كانت فينال."
           }
         }
       ]
@@ -161,9 +161,9 @@
           "id": "look", "face": "smirk", "mark": "✦",
           "label": { "fr": "La regarder", "en": "Look at it", "ar": "انظر إليها" },
           "line": {
-            "fr": "La planche d'autocollants Tr4velerz, punaisée au mur. Kūro y figure six fois. Il n'a signé aucune autorisation.",
+            "fr": "La planche d’autocollants Tr4velerz, punaisée au mur. Kūro y figure six fois. Il n’a signé aucune autorisation.",
             "en": "The Tr4velerz sticker sheet, pinned to the wall. Kūro is on it six times. He signed no release.",
-            "ar": "لوحة ملصقات Tr4velerz مثبّتة على الحائط. يظهر عليها كورو ستّ مرّات. ولم يوقّع أيّ إذن."
+            "ar": "لوحة ستيكرز Tr4velerz، مشبّكة في الحيط. كورو كاين فيها ستّ مرات. وما مضى حتى ترخيص."
           },
           "link": { "to": "store", "label": { "fr": "Voir la boutique Tr4velerz", "en": "See the Tr4velerz shop", "ar": "زر متجر Tr4velerz" } }
         }
@@ -175,20 +175,20 @@
       "actions": [
         {
           "id": "ask", "unless": ["opened"], "pose": "coffee", "face": "deadpan", "mark": "…",
-          "label": { "fr": "Lui demander ce qu'il y a dedans", "en": "Ask him what's inside", "ar": "اسأله عمّا في داخله" },
+          "label": { "fr": "Lui demander ce qu’il y a dedans", "en": "Ask him what's inside", "ar": "اسأله عمّا في داخله" },
           "line": {
-            "fr": "Aucune idée. Bon, une petite idée. Mais c'est ton colis, pas le mien.",
+            "fr": "Aucune idée. Bon, une petite idée. Mais c’est ton colis, pas le mien.",
             "en": "No idea. Well, a small idea. But it's your parcel, not mine.",
-            "ar": "لا فكرة لديّ. حسناً، فكرة صغيرة. لكنه طردك، لا طردي."
+            "ar": "ما عنديش فكرة. طيّب، فكرة صغيرة. بصح هذا الكولي تاعك، ماشي تاعي."
           }
         },
         {
           "id": "give-back", "unless": ["opened"], "pose": "facepalm", "face": "deadpan", "mark": "…", "wrong": true,
           "label": { "fr": "Lui rendre le colis", "en": "Hand him the parcel", "ar": "أعد إليه الطرد" },
           "line": {
-            "fr": "Retour à l'expéditeur ? L'expéditeur, c'est moi. Allez, ouvre-le.",
+            "fr": "Retour à l’expéditeur ? L’expéditeur, c’est moi. Allez, ouvre-le.",
             "en": "Return to sender? I'm the sender. Go on, open it.",
-            "ar": "إعادة إلى المرسِل؟ المرسِل هو أنا. هيّا، افتحه."
+            "ar": "ترجّعو للمرسِل؟ المرسِل هو أنا. يا الله، حلّو."
           }
         },
         {
@@ -197,7 +197,7 @@
           "line": {
             "fr": "Une page blanche et deux questions. Ta commission commence le jour où tu y réponds. Je garde un crayon pour toi.",
             "en": "A blank page and two questions. Your commission starts the day you answer them. I'll keep a pencil for you.",
-            "ar": "صفحة فارغة وسؤالان. تبدأ مهمّتك يوم تجيب عنهما. سأحتفظ لك بقلم رصاص."
+            "ar": "صفحة بيضاء وزوج أسئلة. الطلبية تاعك تبدا النهار اللي تجاوب فيه. نخبّيلك قلم رصاص."
           }
         }
       ]
@@ -217,7 +217,7 @@
       "id": "trade",
       "tag": { "fr": "Collaboration", "en": "Teamwork", "ar": "العمل المشترك" },
       "text": {
-        "fr": "Quand quelqu'un tient ce dont tu as besoin, ne l'arrache pas : propose-lui mieux. Un bon échange vaut mieux qu'un bras de fer.",
+        "fr": "Quand quelqu’un tient ce dont tu as besoin, ne l’arrache pas : propose-lui mieux. Un bon échange vaut mieux qu’un bras de fer.",
         "en": "When someone holds what you need, don't grab it: offer them something better. A good trade beats a tug of war.",
         "ar": "حين يمسك أحدهم بما تحتاجه، لا تنتزعه منه: اعرض عليه ما هو أفضل. المقايضة الجيّدة خير من شدّ الحبل."
       }
@@ -226,7 +226,7 @@
       "id": "versions",
       "tag": { "fr": "Livraison", "en": "Delivery", "ar": "التسليم" },
       "text": {
-        "fr": "Un fichier, un numéro, une date. « final-final2 » n'est pas une version, c'est un aveu.",
+        "fr": "Un fichier, un numéro, une date. « final-final2 » n’est pas une version, c’est un aveu.",
         "en": "One file, one number, one date. “final-final2” isn't a version, it's a confession.",
         "ar": "ملف واحد، رقم واحد، تاريخ واحد. «final-final2» ليست نسخة، بل اعتراف."
       }
@@ -235,7 +235,7 @@
       "id": "blank-page",
       "tag": { "fr": "Design", "en": "Design", "ar": "التصميم" },
       "text": {
-        "fr": "Un projet commence par une page blanche et deux questions : pour qui, et pour quoi. Le reste vient après.",
+        "fr": "Un projet commence par une page blanche et deux questions : pour qui, et pour quoi. Le reste vient après.",
         "en": "A project starts with a blank page and two questions: for whom, and for what. Everything else comes after.",
         "ar": "يبدأ المشروع بصفحة فارغة وسؤالين: لمن، ولماذا. وكلّ ما عدا ذلك يأتي بعدها."
       }
@@ -250,7 +250,7 @@
       "ar": "الدفتر لك. كورو نائم على السمّاعات، وياسر يبحث عن قلم، والصفحة الأولى تنتظر."
     },
     "hub": {
-      "fr": "À l'atelier, un carnet neuf porte désormais ton nom.",
+      "fr": "À l’atelier, un carnet neuf porte désormais ton nom.",
       "en": "At the studio, a new notebook now bears your name.",
       "ar": "في الورشة، صار دفتر جديد يحمل اسمك."
     }
