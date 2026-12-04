@@ -16,7 +16,7 @@
      written fact card for that kind of page (api/yasser.js).
    · Honest failure: a failed answer keeps the question, says so, and offers « Réessayer »; after two failures in a row,
      or when the route is off (no key: 503), WhatsApp with the question already written.
-   · The dock cast (cast.js) hears it: 'numidea:chat' events ({state: think | reply | fail, emotion, act, kuro}) drive his
+   · The dock cast (cast.js) hears it: 'numidea:chat' events ({state: think | reply | fail, emotion, act, kuro}; also listen / idle while typing, talk {text} / done as a line shows) drive his
      face, a pose and Kūro's reaction. Its own card opens this panel.
    API for other parts of the site: NumideaChat.open(prompt?), .close(), .toggle(), .context(fn), .isOpen().
    Not on the legacy theme (classique/, frozen) nor WorkspaceHQ (a product page with its own console and policy).
@@ -247,6 +247,7 @@
   }
 
   /* ---------- talking ---------- */
+  var talkT = 0, listenT = 0, listening = false;
   var emit = function (detail) { try { W.dispatchEvent(new CustomEvent('numidea:chat', { detail: detail })); } catch (e) {} };
   function ask(q) {
     q = String(q || '').replace(/\s+/g, ' ').trim().slice(0, 280);
@@ -271,6 +272,9 @@
         if (!line) throw { k: 'err' };
         fails = 0; mem.m.push({ r: 'y', c: line }); save();
         emit({ state: 'reply', emotion: res.emotion, act: res.act, kuro: res.kuro });
+        // the line as it appears (replies arrive whole, not streamed): talk for about its reading time, then done
+        clearTimeout(talkT); emit({ state: 'talk', text: line });
+        talkT = setTimeout(function () { emit({ state: 'done' }); }, Math.min(9000, 400 + line.length * 45));
       })
       .catch(function (e) {
         fails++; lastErr = (e && e.k) || 'err';
@@ -309,8 +313,14 @@
     el.close.addEventListener('click', function () { hide(true); });
     el.scrim.addEventListener('click', function () { hide(true); });
     el.fresh.addEventListener('click', function () { mem.m = []; fails = 0; lastErr = ''; save(); render(); el.input.focus({ preventScroll: true }); });
-    el.form.addEventListener('submit', function (e) { e.preventDefault(); var q = el.input.value; if (!q.trim() || busy) return; el.input.value = ''; grow(); ask(q); });
-    el.input.addEventListener('input', grow);
+    el.form.addEventListener('submit', function (e) { e.preventDefault(); var q = el.input.value; if (!q.trim() || busy) return; el.input.value = ''; grow(); clearTimeout(listenT); listening = false; ask(q); });
+    el.input.addEventListener('input', function () {
+      grow();
+      // 'listen' while the visitor types (debounced), 'idle' once the box is empty
+      clearTimeout(listenT);
+      listenT = setTimeout(function () { var on = !!el.input.value.trim(); if (on !== listening) { listening = on; emit({ state: on ? 'listen' : 'idle' }); } }, 250);
+    });
+    el.input.addEventListener('blur', function () { clearTimeout(listenT); if (listening) { listening = false; emit({ state: 'idle' }); } });
     el.input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); el.form.requestSubmit ? el.form.requestSubmit() : el.form.dispatchEvent(new Event('submit', { cancelable: true })); } });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { e.stopPropagation(); hide(true); } }, true);
     // the sheet: a swipe down on its head closes it

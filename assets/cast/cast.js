@@ -413,7 +413,9 @@
     el.btn.addEventListener('click', function () { lastAct = now(); hideSay(); if (W.NumideaChat) return W.NumideaChat.toggle(); isOpen() ? close(false) : open(); });
     // what the chat says, the dock plays: thinking, then the reply's face, gesture and Kūro's reaction; a failure shrugs
     W.addEventListener('numidea:chat', function (e) {
-      var x = e.detail || {}; lastAct = now(); hideSay();
+      var x = e.detail || {};
+      if (x.state !== 'think' && x.state !== 'fail' && x.state !== 'reply') return;   // listen / idle / talk / done are for the animation layer
+      lastAct = now(); hideSay();
       if (x.state === 'think') { setMood('glasses'); face('glasses'); pose('think', 0); return; }
       setMood('base');
       if (x.state === 'fail') { pose('shrug', M(30)); return; }
