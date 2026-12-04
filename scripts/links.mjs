@@ -102,7 +102,6 @@ const BLOCKS = {
   'www.envato.com/': 'answers 403 to this script (seen 2026-11-23, three attempts): a wall. The tools page links it; a person must open it to confirm',
   'www.namecheap.com/': 'answers 403 to this script (seen 2026-11-23, three attempts): a wall. The tools page links it; a person must open it to confirm',
   'www.paypal.com/': 'answers 403 to this script (seen 2026-11-23, three attempts): a wall. The tools page links it; a person must open it to confirm',
-  'www.redotpay.com/': 'answers 403 to this script (seen 2026-11-23, three attempts): a wall. The tools page links it; a person must open it to confirm',
   'www.revolut.com/': 'answers 403 to this script (seen 2026-11-23, three attempts): a wall. The tools page links it; a person must open it to confirm',
   'www.legifrance.gouv.fr/': 'answers 403 to scripts (seen 2026-11-21 and 2026-11-22, from two runs): a wall, not a missing page',
   'www.sec.gov/': 'answers 403 to a client that does not declare a contact in its user agent (the SEC’s fair-access rule)',

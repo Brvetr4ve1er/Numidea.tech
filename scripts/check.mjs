@@ -97,7 +97,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
 import { join, dirname, normalize, basename, extname, posix } from 'node:path';
-import { ROOT, PAGES, EXTRA_PAGES, LEGACY_PAGES, DEPLOY, isDeploySkipped, NOT_DEPLOYED, BASE, PAGES_BASE, LANGS, LEGAL_PUBLISHED, LANTERNE_PAGES } from './site.mjs';
+import { ROOT, PAGES, EXTRA_PAGES, LEGACY_PAGES, DEPLOY, isDeploySkipped, isDeployPathSkipped, NOT_DEPLOYED, BASE, PAGES_BASE, LANGS, LEGAL_PUBLISHED, LANTERNE_PAGES } from './site.mjs';
 import { SCENE_HTML } from './build-scene.mjs';
 import { renderSitemap, STATIC_LANG, TARIFS_LANG, HUB_LANG, NOINDEX_PAGES } from './build-sitemap.mjs';
 import { renderTarifs } from './build-tarifs.mjs';
@@ -376,7 +376,7 @@ for (const f of [...PAGES, ...LEGACY_PAGES]) {
     const rel = normalize(join(dirname(f), u)).replace(/\\/g, '/').replace(/\/$/, '');
     if (rel === '.' || rel === '') continue;               // the site root is index.html
     const top = rel.split('/')[0];
-    if (rel.startsWith('..') || !DEPLOY.includes(top) || isDeploySkipped(basename(rel))) leaks.push(`${f} → ${m[1]}`);
+    if (rel.startsWith('..') || !DEPLOY.includes(top) || isDeploySkipped(basename(rel)) || isDeployPathSkipped(rel)) leaks.push(`${f} → ${m[1]}`);
   }
 }
 const sitemapLeaks = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => {
@@ -1506,7 +1506,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 84 * MB; // declared cap; 2026-11-30: 83 -> 84 MB for the home dawn studio (assets/dawn, 0.25 MB) and the story page (83.2), owner: "everything live"; before: 83 MB (PR #61). A merge never raises it unasked
+  const TOTAL = 76 * MB; // declared cap; 2026-12-01: 84 -> 76 MB, hub/src and hub/i18n.js left the published set (site.mjs DEPLOY_SKIP_PATHS; 75.7 MB measured); before: 84 MB (2026-11-30). A merge never raises it unasked
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';

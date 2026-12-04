@@ -29,4 +29,4 @@ export const WORDMARK_REF = "<svg class=\"wm\" viewBox=\"0 0 7699 734\" width=\"
    alone (owner); WORDMARK stays for the Studio's own pages and the image
    builders until they move. The link around it carries the name as its
    aria-label. */
-export const LOCKUP = '<span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" aria-hidden="true">ヌミディア・ラボ</span>';
+export const LOCKUP = '<span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" aria-hidden="true" lang="ja">ヌミディア・ラボ</span>';

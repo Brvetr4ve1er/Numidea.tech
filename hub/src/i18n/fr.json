@@ -210,7 +210,11 @@
         "alt": "Yasser lit un plan de labyrinthe, Kūro intrigué à ses pieds"
       }
     ],
-    "how": "Voir comment on fabrique une marque, un système, une campagne et un mouvement →"
+    "how": "Voir comment on fabrique une marque, un système, une campagne et un mouvement →",
+    "prism": {
+      "in": "VOTRE PROJET",
+      "core": "UN ATELIER · QUATRE MÉTIERS"
+    }
   },
   "preview": {
     "kicker": "/ 03 · L’OFFRE SIGNATURE · AVANT DE PAYER",

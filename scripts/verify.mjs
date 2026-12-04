@@ -5,6 +5,8 @@
  * exits non-zero if any failed.
  *
  *   check      repository invariants (check.mjs + themes-check.mjs)
+ *   pay        the money code: signing, the brake, the webhook and the checkout
+ *              route itself with PayPal mocked (scripts/pay-test.mjs)
  *   validate   html-validate on every page
  *   first      assets/home-first.css is current with styles.css, and the home
  *              above <main> computes the same without styles.css as with it
@@ -37,6 +39,7 @@ import { ROOT } from './site.mjs';
 const STEPS = [
   ['check', ['scripts/check.mjs']],
   ['themes', ['scripts/themes-check.mjs']],
+  ['pay', ['scripts/pay-test.mjs']],
   ['hub', ['scripts/build-hub.mjs', '--check']],
   ['validate', ['scripts/validate.mjs']],
   ['first', ['scripts/build-first.mjs', '--check']],

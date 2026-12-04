@@ -19,8 +19,8 @@
  * and compile as their sources do.
  */
 import { rmSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
-import { join, basename } from 'node:path';
-import { ROOT, DEPLOY, isDeploySkipped, PAGES_BASE } from './site.mjs';
+import { join, basename, relative } from 'node:path';
+import { ROOT, DEPLOY, isDeploySkipped, isDeployPathSkipped, PAGES_BASE } from './site.mjs';
 import { stage404 } from './lib/stage-404.mjs';
 import { stripComments } from './lib/strip-comments.mjs';
 
@@ -31,7 +31,7 @@ mkdirSync(OUT);
 const missing = DEPLOY.filter((p) => !existsSync(join(ROOT, p)));
 if (missing.length) { console.error('✗ deploy list names missing paths: ' + missing.join(', ')); process.exit(1); }
 for (const p of DEPLOY) {
-  cpSync(join(ROOT, p), join(OUT, p), { recursive: true, filter: (src) => !isDeploySkipped(basename(src)) });
+  cpSync(join(ROOT, p), join(OUT, p), { recursive: true, filter: (src) => !isDeploySkipped(basename(src)) && !isDeployPathSkipped(relative(ROOT, src)) });
 }
 const e404 = join(OUT, '404.html');
 writeFileSync(e404, stage404(readFileSync(e404, 'utf8'), SITE_ROOT));

@@ -169,7 +169,7 @@ export default async function handler(req, res) {
         back = new URLSearchParams({ lang, ref });
       } else {
         // a quote: the amount is in the owner's signed link
-        const f = verify(body, PAY_LINK_SECRET);
+        const f = verify(body, process.env.PAY_LINK_SECRET);
         if (!f) return res.status(400).json({ error: 'link' });
         unit = {
           reference_id: f.ref,

@@ -21,7 +21,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT, BASE, THEMES, LANGS, DEPLOY, isDeploySkipped } from './site.mjs';
+import { ROOT, BASE, THEMES, LANGS, DEPLOY, isDeploySkipped, isDeployPathSkipped } from './site.mjs';
 import { LEGAL, missing } from './legal-data.mjs';
 import { loadDicts, toMarkup, esc } from './lib/i18n.mjs';
 import { withCsp } from './lib/csp.mjs';
@@ -112,7 +112,7 @@ export function servedFonts() {
     const abs = join(ROOT, rel);
     if (!existsSync(abs)) return;
     if (statSync(abs).isDirectory()) {
-      for (const n of readdirSync(abs)) if (!isDeploySkipped(n)) visit(join(rel, n));
+      for (const n of readdirSync(abs)) if (!isDeploySkipped(n) && !isDeployPathSkipped(join(rel, n))) visit(join(rel, n));
       return;
     }
     if (!/\.(css|html|js|mjs)$/.test(rel)) return;
