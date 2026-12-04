@@ -277,6 +277,8 @@
 
   /* ---------- ask your own: the one part that reaches the model ---------- */
   function askMode() {
+    // one conversation across the site (chat.js, 2026-12): his own question opens the chat panel, which keeps it
+    if (W.NumideaChat) { W.NumideaChat.open(); choices(N().hub); return; }
     el.opts.textContent = ''; el.form.hidden = false; el.text.textContent = N().ui.ask; face('glasses');
     el.input.focus({ preventScroll: true });
   }

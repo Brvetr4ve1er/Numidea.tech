@@ -408,7 +408,19 @@
   /* ---------- wiring ---------- */
   var pets = [];
   function wire() {
-    el.btn.addEventListener('click', function () { lastAct = now(); isOpen() ? close(false) : open(); });
+    // the chat on every page (chat.js) owns the conversation: the dock's card opens it; the dock's own panel stays only
+    // as the fallback for a page where chat.js did not load
+    el.btn.addEventListener('click', function () { lastAct = now(); hideSay(); if (W.NumideaChat) return W.NumideaChat.toggle(); isOpen() ? close(false) : open(); });
+    // what the chat says, the dock plays: thinking, then the reply's face, gesture and Kūro's reaction; a failure shrugs
+    W.addEventListener('numidea:chat', function (e) {
+      var x = e.detail || {}; lastAct = now(); hideSay();
+      if (x.state === 'think') { setMood('glasses'); face('glasses'); pose('think', 0); return; }
+      setMood('base');
+      if (x.state === 'fail') { pose('shrug', M(30)); return; }
+      unpose('think');
+      hold(ACT[x.act] || EMO[x.emotion] || 'base', M(22));
+      if (x.kuro && x.kuro !== 'none' && KR.indexOf(x.kuro) >= 0) setTimeout(function () { kreact(x.kuro); }, M(2));
+    });
     el.close.addEventListener('click', function () { close(true); });
     el.sayX.addEventListener('click', function () { clearTimeout(sayT); hideSay(); });
     el.min.addEventListener('click', function () {
@@ -552,7 +564,7 @@
     // from 960 the dock is fixed in the corner: while its place would cover words (a price, a list, a caption), it
     // steps out, and comes back over a quiet part of the page (2026-11-29 review: it sat over the third tier's list at
     // 1024). Below 960 it is in the page flow and covers nothing (cast.css).
-    var c = innerWidth >= 960 && !isOpen() && !el.root.contains(d.activeElement) && words(rtl ? 14 : vw - 118, innerHeight - 14 - up - 100, 104, 100);
+    var c = innerWidth >= 960 && !isOpen() && !el.root.contains(d.activeElement) && words(rtl ? 14 : vw - 118, innerHeight - 14 - up - 100 - (html.classList.contains('nc-on') ? 66 : 0), 104, 100);
     if (c !== !!away.cover) { away.cover = c; apply(); }
   }
   // is there text under this box (the dock's own place, whether it shows or not)?

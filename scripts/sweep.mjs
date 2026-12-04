@@ -147,7 +147,7 @@ for(const {theme,pname,path,lang,w,h,init={}} of RUNS){ if(ONLY&&theme!==ONLY)co
    // the dock cast (assets/cast/cast.js, a fixed layer) changes on its own clock: the bubble hides after a few seconds
    // and the dock steps out while a staging of the same characters is on screen, so between this measure and the
    // capture it could be gone and its text was sampled against the page (1:1). Measured in the state it has now
-   await p.evaluate(()=>{for(const e of document.querySelectorAll('.cast-dock,.cast-say,.cast-kr')){const c=e.className,h=e.hidden;
+   await p.evaluate(()=>{for(const e of document.querySelectorAll('.cast-dock,.cast-say,.cast-kr,.nc')){const c=e.className,h=e.hidden;
      new MutationObserver(()=>{if(e.className!==c)e.className=c;if(e.hidden!==h)e.hidden=h}).observe(e,{attributes:true,attributeFilter:['class','hidden']})}});
    // a bottom-sticky layer (the Studio's one-line price under its estimator on
    // phones) pins to the foot of the viewport as the page moves; the full-page
