@@ -172,3 +172,7 @@ html[dir="rtl"] .arc-rank{margin:0 0 6px 12px}
 .arc-stats dd{margin:2px 0 0;font:900 20px/1 var(--a-head)}
 .arc-prize--secret{border-color:var(--a-ink);background:#f3e8d2}
 .arc-home{text-decoration:none;color:inherit}
+/* a painted plate behind the start and end cards (runner: the Casbah stairs) */
+.arc-stage--art{background:#1a1510 center/cover no-repeat}
+.arc-stage--art::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,8,.15),rgba(13,10,8,.55))}
+.arc-stage--art>.arc-card{position:relative}

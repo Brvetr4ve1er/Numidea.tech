@@ -62,7 +62,7 @@
   /* the games: their door, title, stamp (kana always glossed, world-voice rule) and where they live */
   var GAMES = {
     runner: { file: 'runner.js', kana: '走', gloss: { fr: 'hashiru · courir', en: 'hashiru · to run', ar: 'هاشيرو · الجري' },
-      title: { fr: 'La route de Kūro', en: 'Kūro’s road', ar: 'طريق كورو' }, where: { fr: 'La page perdue (404)', en: 'The lost page (404)', ar: 'الصفحة الضائعة (404)' }, href: '/404.html' },
+      title: { fr: 'La route de Kūro', en: 'Kūro’s road', ar: 'طريق كورو' }, where: { fr: 'La page perdue (404)', en: 'The lost page (404)', ar: 'الصفحة الضائعة (404)' }, href: '/404.html', art: { start: 'runner-start.webp', end: 'runner-end.webp' } },
     debug: { file: 'debug.js', kana: '検', gloss: { fr: 'ken · inspecter', en: 'ken · to inspect', ar: 'كِن · الفحص' },
       title: { fr: 'Débug express', en: 'Debug rush', ar: 'تصحيح سريع' }, where: { fr: 'La Scène, sur un projet client', en: 'The Scène, on a client project', ar: 'المشهد، على مشروع عميل' }, href: '/scene/' },
     deploy: { file: 'deploy.js', kana: '送', gloss: { fr: 'okuru · envoyer', en: 'okuru · to send', ar: 'أوكورو · الإرسال' },
@@ -178,11 +178,14 @@
       if (cb.getAttribute('aria-expanded') !== 'true') cb.click(); else cb.focus();
     });
   }
+  /* a painted plate behind a game's start and end cards, where the game has one (the runner: the top of the Casbah stairs, then the bottom) */
+  function cardArt(c, G, k) { var a = G.art && G.art[k]; c.stage.classList.toggle('arc-stage--art', !!a); c.stage.style.backgroundImage = a ? 'url(' + BASE + a + Q + ')' : ''; }
   function stamp(parent, G) { var s = mk('span', 'arc-stamp', parent); mk('b', '', s, G.kana).setAttribute('aria-hidden', 'true'); mk('small', '', s, pick(G.gloss)); return s; }
 
   function startCard(id) {
     var G = GAMES[id], c = cur, r = rec(id);
     c.stage.textContent = ''; c.bar.textContent = '';
+    cardArt(c, G, 'start');
     var card = mk('div', 'arc-card arc-card--start', c.stage);
     stamp(card, G);
     var h = mk('h2', 'arc-title', card, pick(G.title)); h.id = 'arc-t-' + id; c.root.setAttribute('aria-labelledby', h.id);
@@ -213,7 +216,7 @@
   function play(id) {
     var c = cur, G = GAMES[id], def = G.def; if (!c || !def) return;
     audio.ctx(); if (AC && AC.state === 'suspended') AC.resume();
-    c.stage.textContent = ''; c.bar.textContent = '';
+    c.stage.textContent = ''; c.bar.textContent = ''; cardArt(c, G, '');
     cancelAnimationFrame(c.raf); if (c.seq) { c.seq.stop(); c.seq = null; }
     var hud = mk('div', 'arc-hud', c.bar);
     btn(c.bar, 'arc-ghost arc-quit', w('quit'), function () { close(); });
@@ -301,6 +304,7 @@
     save();
     if (res.win) { count(id + '-clear'); try { d.dispatchEvent(new CustomEvent('numidea:arcade', { detail: { id: id, first: first } })); } catch (e) {} }
     c.stage.textContent = ''; c.bar.textContent = '';
+    cardArt(c, G, 'end');
     var card = mk('div', 'arc-card arc-card--end' + (res.win ? ' is-win' : ' is-lose'), c.stage);
     stamp(card, G);
     if (res.rank) { var rk = mk('div', 'arc-rank arc-rank--' + res.rank.toLowerCase(), card); mk('small', '', rk, w('rank')); mk('b', '', rk, res.rank); }
