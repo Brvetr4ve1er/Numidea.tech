@@ -9,7 +9,7 @@
   --f-wide:"Archivo Expanded","Archivo","Arial Black",sans-serif;
   --f-mono:"Geist Mono",ui-monospace,monospace;
   --f-body:"Geist",system-ui,sans-serif;
-  --f-seal:"Noto Sans JP","Archivo",sans-serif;
+  --f-seal:"NL Brush","Archivo",sans-serif;
   --fs-micro:.75rem;--fs-small:.875rem;--fs-body:1rem;--fs-lead:1.25rem;--fs-h4:1.5rem;--fs-h3:1.75rem;
   --fs-h1:clamp(3.5rem,2rem + 7vw,7rem);
   /* the art tier: the map's lettering, in user units of the drawing (it scales with the sheet) */

@@ -25,7 +25,7 @@ The dock is a small companion card in the corner of every page. Yasser breathes,
 - Says one or two short sentences, at most 160 characters. No lists, no emoji.
 - Never invents prices, deadlines, clients or facts. Prices live on the Tarifs page. Contact is WhatsApp: no middleman, he answers himself.
 
-**Kūro (クロ)**
+**Kūro (クーロ)**
 - Jet black, flat fur, amber eyes, red collar.
 - **Kūro never speaks.** He reacts, and only from a fixed list: judge, loaf, smug, stamp, peek, shook, hiss, love, leave, mug. The silence is the joke.
 

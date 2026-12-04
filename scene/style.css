@@ -247,7 +247,7 @@ html[dir="rtl"] .intro h1{font-family:var(--ar);font-weight:700;line-height:1.25
 :root{--seal:#FF5A4D}
 :root[data-theme="daylight"]{--seal:#C8372D}
 .sh-done{display:inline-flex;align-items:center;gap:8px;font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--seal)}
-.sh-done__k{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--seal);border-radius:50%;font:900 15px/1 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:0;transform:rotate(-8deg)}
+.sh-done__k{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--seal);border-radius:50%;font:900 15px/1 "NL Brush","Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:0;transform:rotate(-8deg)}
 html[dir="rtl"] .sh-done{font-family:var(--ar);letter-spacing:0;text-transform:none;font-size:13px}
 
 /* framed captures */
@@ -732,7 +732,7 @@ html[dir="rtl"] :is(.intro h1,.sh-head h2,.group,.outro-q){text-transform:none;l
 .hud-logo .wm-t{font-family:"Archivo","Archivo Fallback","Arial Black",sans-serif;font-weight:900;font-size:18px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .hud-logo .wm-l{color:var(--crimson-text)}
 .hud-logo .cursor{background:var(--crimson);height:16px}
-.hud-logo .wm-kana{display:none;margin-inline-start:10px;font-family:"NL Seal",sans-serif;font-weight:900;font-size:12px;line-height:1;color:var(--crimson-text);white-space:nowrap}
+.hud-logo .wm-kana{display:none;margin-inline-start:10px;font-family:"NL Brush",sans-serif;font-weight:900;font-size:12px;line-height:1;color:var(--crimson-text);white-space:nowrap}
 /* the kana from 1600px (2026-11-28): the bar carries the home's seven sections from 1360, and between 1200 and 1600 the kana ran into the first one ('ラボRéalisations'); the crumb keeps its own width, so the wordmark is never squeezed under the nav */
 @media (min-width:1600px){.hud-logo .wm-kana{display:inline}}
 :root:lang(ar) .hud-logo .wm-kana{display:none}   /* as the home's Arabic bar: the Latin lockup alone */

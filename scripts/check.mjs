@@ -2071,4 +2071,33 @@ for (const spec of [
     : ok("Kūro's voice: stamps and kaomoji only in the game and world keys; home, prices, titles and descriptions plain");
 }
 
+// NL Brush coverage (2026-12-04, Japanese audit): the "wrong kanji" were glyphs no shipped subset held, so the
+// browser drew them from a system font, often in its Chinese form. Every kana or kanji a page can draw must sit in
+// the unicode-range of an NL Brush rule: the Studio's sheet (core + world cuts) for the hub, the world, the games and
+// their sources; the main sheet (core cut only) for the pages that load assets/fonts.css. The Traveler volume keeps
+// its own Noto Serif JP cut. To add a glyph: recut the subset (pyftsubset, see hub/fonts/fonts.css) and its range.
+{
+  const JA = /[ぁ-ヾ一-鿾]/gu;
+  const rangeOf = (css) => {
+    const set = new Set();
+    for (const m of css.matchAll(/@font-face\s*\{[^}]*font-family:\s*["']NL Brush["'][^}]*\}/g))
+      for (const part of (/unicode-range:\s*([^;}]+)/.exec(m[0])?.[1] || '').split(',')) {
+        const [a, b] = part.trim().replace(/^U\+/i, '').split('-').map((h) => parseInt(h, 16));
+        for (let c = a; c <= (b || a); c++) set.add(c);
+      }
+    return set;
+  };
+  const studio = rangeOf(read('hub/fonts/fonts.css')), main = rangeOf(read('assets/fonts.css'));
+  const files = (d) => readdirSync(join(ROOT, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === 'traveler' ? [] : files(d + '/' + e.name)) : [d + '/' + e.name]));
+  const SRC = [...files('hub'), ...files('assets/arcade'), ...files('carte'), ...files('scene'), ...files('comptoir')]
+    .filter((f) => /\.(html|js|json)$/.test(f));
+  const MAIN = ['index.html', 'en/index.html', 'ar/index.html', '404.html', 'scene/index.html', 'tarifs/index.html', 'en/tarifs/index.html', 'ar/tarifs/index.html'];
+  const miss = [];
+  const scan = (f, set) => { const out = [...new Set(read(f).match(JA) || [])].filter((c) => !set.has(c.codePointAt(0))); if (out.length) miss.push(`${f}: ${out.join(' ')}`); };
+  SRC.forEach((f) => scan(f, studio));
+  MAIN.filter((f) => existsSync(join(ROOT, f))).forEach((f) => scan(f, main));
+  miss.length ? bad(`NL Brush coverage: kana or kanji no subset holds (they would fall back to a system font): ${miss.slice(0, 8).join('; ')}`)
+    : ok(`NL Brush coverage: every kana and kanji in ${SRC.length} sources sits in the Studio cuts (${studio.size} glyphs), and the ${MAIN.length} main pages use only the core cut (${main.size})`);
+}
+
 process.exit(fail);

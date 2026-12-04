@@ -9,7 +9,7 @@
  * Sans Arabic are the main site's own files, named from ../../assets/fonts
  * rather than copied. Archivo Condensed (wdth 62, wght 900) and Expanded
  * (wdth 125, wght 800-900) are instances cut from the variable Archivo with
- * fontTools; Noto Sans JP and Noto Serif JP are cut to the glyphs the page
+ * fontTools; NL Brush (Yuji Syuku) and Noto Serif JP are cut to the glyphs the page
  * sets (the seals, the kana of the wordmark, the Traveler volume); the two
  * Arabic display faces are the arabic subsets alone, their digits fall back
  * to the latin face of the same stack. The families and their licences:
@@ -54,15 +54,17 @@
   src: url("permanent-marker-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-/* Noto Sans JP 700-900: the seals and the wordmark's kana, glyphs of the Studio only */
-@font-face { font-family: "Noto Sans JP"; font-style: normal; font-weight: 700 900; font-display: swap;
-  src: url("noto-sans-jp-700-900-studio.woff2") format("woff2");
-  unicode-range: U+30A1-30A3, U+30C7, U+30CC, U+30DC, U+30DF, U+30E9, U+30FB, U+30AF, U+30BB, U+30E4, U+30EB, U+30ED, U+4E0D, U+4EBA, U+4FA1, U+52D5, U+5370, U+54C1, U+554F, U+58F2, U+591C, U+5FC3, U+6280, U+6599, U+65C5, U+66F8, U+6A5F, U+7121, U+76F4, U+77E5, U+7BC9, U+898B, U+8A3C, U+8A71, U+8DF3, U+901F, U+904A, U+9053, U+975E, U+306E; }
-/* the nine module seals of « Le web3, sans fumée » vol. 2 (網 塊 鍵 札 契 節 市 議 盾; web3x X10, 2026-11-22): the same
-   face and version (2.004, the Studio's 47 glyphs re-cut alongside gave identical outlines), fetched only where a seal shows */
-@font-face { font-family: "Noto Sans JP"; font-style: normal; font-weight: 700 900; font-display: swap;
-  src: url("noto-sans-jp-700-900-seals.woff2") format("woff2");
-  unicode-range: U+584A, U+5951, U+5E02, U+672D, U+76FE, U+7BC0, U+7DB2, U+8B70, U+9375; }
+/* NL Brush: Yuji Syuku (brush calligraphy, OFL, OFL-yuji-syuku.txt), the one Japanese face of every seal,
+   kana and kanji outside the Traveler volume (2026-12-04, owner pick). Two cuts with disjoint ranges: "core" carries
+   the main site's few glyphs (ヌミディア・ラボ 夜 技 済, 4 kB), "world" the rest (40 kB), fetched only where one shows.
+   weight 100-900 so a 900 seal never gets a synthetic bold. Every Japanese glyph the site sets must be in one of the two:
+   check.mjs fails otherwise. */
+@font-face { font-family: "NL Brush"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("yuji-syuku-core.woff2") format("woff2");
+  unicode-range: U+30A2, U+30A3, U+30C7, U+30CC, U+30DC, U+30DF, U+30E9, U+30FB, U+591C, U+6280, U+6E08; }
+@font-face { font-family: "NL Brush"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("yuji-syuku-world.woff2") format("woff2");
+  unicode-range: U+306E, U+3078, U+308B, U+30AD, U+30AF, U+30B9, U+30BB, U+30C3, U+30D7, U+30D9, U+30E4, U+30EB, U+30EC, U+30ED, U+30FC, U+4E09, U+4E0D, U+4E16, U+4E86, U+4E8C, U+4E94, U+4EBA, U+4ED8, U+4FA1, U+5149, U+5165, U+52D5, U+5370, U+540D, U+54C1, U+554F, U+56DB, U+584A, U+58A8, U+58F2, U+5951, U+5965, U+59CB, U+5B8C, U+5E02, U+5FC3, U+610F, U+6599, U+65C5, U+66F8, U+6700, U+6708, U+672D, U+67FB, U+6848, U+691C, U+6A19, U+6A5F, U+6B21, U+6C34, U+6C7A, U+6CE8, U+706F, U+7121, U+732B, U+753B, U+754C, U+76F4, U+76FE, U+77E5, U+79D8, U+7AE0, U+7B2C, U+7BC0, U+7BC9, U+7DB2, U+8981, U+898B, U+89E3, U+8A2D, U+8A3C, U+8A71, U+8B70, U+8D70, U+9001, U+901F, U+904A, U+9053, U+91D1, U+9375, U+9396, U+975E, U+9AD8, U+9ED2; }
 
 /* Noto Serif JP 700-900: the Traveler volume */
 @font-face { font-family: "Noto Serif JP"; font-style: normal; font-weight: 700 900; font-display: swap;

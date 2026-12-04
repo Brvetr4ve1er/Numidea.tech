@@ -21,7 +21,7 @@ html[lang="ar"]{--fs-micro:.8125rem}
   /* 2026-11-27: UI is Archivo 900, the menu's slab face (assets/fonts.css), the hub's --f-disp value; --f-wide falls to it (no Expanded file on the home, for budget) */
   --f-disp:"Archivo","Archivo Fallback","Arial Black",sans-serif;
   --f-wide:var(--f-disp);
-  --f-seal:"NL Seal","NL Mark",sans-serif;
+  --f-seal:"NL Brush",sans-serif;
   --fs-micro:.75rem;--fs-label:.75rem;--fs-small:.875rem;--fs-body:1rem;--fs-lead:1.25rem;--fs-h4:1.5rem;
   --fs-h3:clamp(1.75rem,1.45rem + .9vw,2.375rem);--fs-h2:clamp(2.5rem,1.7rem + 2.8vw,4.25rem);--fs-h1:clamp(3.5rem,2.2rem + 5vw,7rem);
   --fs-index:clamp(3.5rem,2rem + 6vw,8rem);

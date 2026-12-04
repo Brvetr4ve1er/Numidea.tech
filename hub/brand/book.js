@@ -55,7 +55,7 @@
     var items = [].slice.call(d.querySelectorAll('.plate[id], .sec[id]')).map(function (s) {
       var n = s.querySelector('.plate__n, .sh .num'), t = s.querySelector('.plate__t, .sh h2');
       if (!n || !t) return null;
-      var title = txt(t).replace(/\s*クロ\s*$/, '');
+      var title = txt(t).replace(/\s*クーロ\s*$/, '');
       return { s: s, id: s.id, n: txt(n).replace(/\s*\/\s*$/, ''), t: title };
     }).filter(Boolean);
     if (items.length < 3) return;

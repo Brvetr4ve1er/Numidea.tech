@@ -35,7 +35,7 @@
      Archivo 900 (UI: buttons, tapes), moved here from assets/menu/menu.css
        so the price guide, the cases, the 404 and the legal pages have it;
        not preloaded (the menu figure keeps the bandwidth, #45)
-     NL Seal, the Studio's Japanese subset (夜 技 and ヌミディア・ラボ), on
+     NL Brush, the Studio's Japanese face (Yuji Syuku core cut: 夜 技 済 ヌミディア・ラボ), on
        aria-hidden seals and the footer's watermark only: fetched only where
        one is drawn, never preloaded
    Cinzel and Cinzel Decorative stay declared below for the image builders
@@ -52,7 +52,7 @@
    sans, scaled up: no download (2026-11-27). */
 @font-face{font-family:'Archivo Condensed';font-weight:900;src:local("Arial"), local("Liberation Sans"), local("Arimo"), local("DejaVu Sans");unicode-range:U+202F;size-adjust:125%}
 @font-face{font-family:'Archivo';font-weight:900;src:local("Arial"), local("Liberation Sans"), local("Arimo"), local("DejaVu Sans");unicode-range:U+202F;size-adjust:110%}
-@font-face{font-family:'NL Seal';font-style:normal;font-weight:900;font-display:swap;src:url("../hub/fonts/noto-sans-jp-700-900-studio.woff2") format('woff2');unicode-range:U+30A1-30A3,U+30C7,U+30CC,U+30DC,U+30DF,U+30E9,U+30FB,U+591C,U+6280}
+@font-face{font-family:"NL Brush";font-style:normal;font-weight:100 900;font-display:swap;src:url("../hub/fonts/yuji-syuku-core.woff2") format("woff2");unicode-range:U+30A2,U+30A3,U+30C7,U+30CC,U+30DC,U+30DF,U+30E9,U+30FB,U+591C,U+6280,U+6E08}
 /* (2026-11-27: Reem Kufi 700, the Studio's Arabic DISPLAY face, is NOT declared here: it would add 9 KB to the Arabic page, which audit.mjs holds at 232.5 kB of fonts; the Arabic headings stay on Plex Arabic, as the menu's threads shipped them) */
 
 /* Cinzel 700 — latin-ext */

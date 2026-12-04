@@ -65,7 +65,7 @@
   --f-body:"Geist",system-ui,sans-serif;
   --f-mono:"Geist Mono",ui-monospace,monospace;
   --f-hand:"Permanent Marker","Comic Sans MS",cursive;
-  --f-jp:"Noto Sans JP",sans-serif;
+  --f-jp:"NL Brush",sans-serif;
   --wrap:1240px;
   --gx:max(clamp(16px,4vw,48px),env(safe-area-inset-left),env(safe-area-inset-right));
 }

@@ -62,7 +62,7 @@
   --f-body:"Geist",system-ui,sans-serif;
   --f-mono:"Geist Mono",ui-monospace,monospace;
   --f-hand:"Permanent Marker","Comic Sans MS",cursive;
-  --f-jp:"Noto Sans JP",sans-serif;
+  --f-jp:"NL Brush",sans-serif;
 
   --t-hero:clamp(2.5rem,7.2vw,7rem);
   --t-mega:clamp(2.5rem,7.4vw,7rem);
@@ -1698,12 +1698,12 @@ html:active-view-transition .st-sting,html:active-view-transition .st-sting *{an
 .st-sting__eyes{position:absolute;inset:0;z-index:1;display:grid;place-items:center;overflow:hidden;background:var(--nl-navy);opacity:0;animation:st-eyes var(--m-enter) var(--m-ease-snap) 1333ms forwards}
 /* Kuro at his file's own size in a cream panel: stretched across the screen his 360px frame went soft and its paper-matte edge showed as a pale line on the navy */
 .st-sting__eyes img{display:block;width:min(400px,68vw);max-width:none;height:auto;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--drop-10) var(--drop-10) 0 var(--red)}
-.st-sting__stamp{position:absolute;left:clamp(20px,8vw,150px);bottom:20%;z-index:1;width:clamp(84px,11vw,168px);aspect-ratio:1;display:grid;place-items:center;background:var(--red);border:4px solid var(--ink);box-shadow:var(--shadow);font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(2.5rem,6.4vw,7rem);line-height:1;color:var(--cream);opacity:0;transform:scale(1.6) rotate(-8deg);animation:st-seal var(--m-hover) var(--m-ease-enter) 1667ms forwards}
+.st-sting__stamp{position:absolute;left:clamp(20px,8vw,150px);bottom:20%;z-index:1;width:clamp(84px,11vw,168px);aspect-ratio:1;display:grid;place-items:center;background:var(--red);border:4px solid var(--ink);box-shadow:var(--shadow);font-family:var(--f-jp);font-weight:900;font-size:clamp(2.5rem,6.4vw,7rem);line-height:1;color:var(--cream);opacity:0;transform:scale(1.6) rotate(-8deg);animation:st-seal var(--m-hover) var(--m-ease-enter) 1667ms forwards}
 .st-sting__wipe{position:absolute;inset:0;z-index:3;transform:translateY(100%);background:var(--paper);border-top:6px solid var(--ink);animation:st-wipe var(--m-beat) var(--m-ease-move) 2000ms forwards}
 .st-sting.is-skip .st-sting__wipe{animation:st-wipe-now var(--m-reveal) var(--m-ease-move) 0s forwards}
 .st-sting__skip{position:absolute;z-index:4;top:calc(7vh + 14px);inset-inline-end:var(--gx);width:56px;height:56px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--red);border:2px solid var(--ink);color:var(--cream);box-shadow:var(--shadow-s);transform:rotate(-6deg);cursor:pointer}
 .st-sting__skip:focus-visible{outline-color:var(--cream)}
-.st-sting__skip b{font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:var(--fs-lead);line-height:1}
+.st-sting__skip b{font-family:var(--f-jp);font-weight:900;font-size:var(--fs-label);line-height:1;white-space:nowrap}
 .st-sting__skip span{font-family:"Geist Mono",ui-monospace,monospace;font-size:var(--fs-label);letter-spacing:.02em;line-height:1}
 :lang(ar) .st-sting__skip span{font-family:"IBM Plex Sans Arabic",sans-serif}
 @media (max-width:959.98px){   /* (was orientation:portrait; width only since 2026-11-28) */
