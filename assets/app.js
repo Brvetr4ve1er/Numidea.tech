@@ -668,6 +668,7 @@
     // A modal dialog: while open, everything behind it is inert (aria-modal is
     // not honoured everywhere; inert is), Tab stays inside, and closing returns
     // focus to the toggle unless a link click is taking the reader elsewhere.
+    var menuWatch = null;
     function setMenu(open, keepFocus) {
       if (!menu || open === menu.classList.contains('open')) return;
       menu.classList.toggle('open', open);
@@ -678,6 +679,12 @@
       Array.prototype.forEach.call(document.body.children, function (el) {
         if (el !== menu && !el.contains(menu) && el.tagName !== 'SCRIPT') el.inert = open;
       });
+      // what lands in <body> while the menu is open (Kūro's paw marks, the cast dock: loaded on idle, later on a slow
+      // first visit) is inert too, or it joins the Tab order behind the dialog (2026-12-04, full verify, ar/ 1280)
+      if (open && window.MutationObserver) {
+        menuWatch = menuWatch || new MutationObserver(function (rs) { rs.forEach(function (r) { [].forEach.call(r.addedNodes, function (el) { if (el.nodeType === 1 && el !== menu && el.tagName !== 'SCRIPT') el.inert = true; }); }); });
+        menuWatch.observe(document.body, { childList: true });
+      } else if (menuWatch) menuWatch.disconnect();
       // the menu itself leaves the Tab order the moment it starts to close:
       // it stays painted for its slide-out (styles.css), and a Tab pressed
       // then landed inside it, on a link about to vanish under the focus
