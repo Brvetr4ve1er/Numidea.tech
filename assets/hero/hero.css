@@ -59,7 +59,7 @@ html main.wrap>section.nh .hp-proof{margin-top:var(--s-2);gap:4px 12px}
 main.wrap>section.nh .hp-proof .pc{min-height:0;padding:0;border:0;background:none;color:var(--nl-muted);font-size:12px;letter-spacing:.02em}
 main.wrap>section.nh .hp-proof .pc::before{background:var(--nl-red);box-shadow:none}
 
-/* the project terminal: ink chassis, amber phosphor on navy, four memory cartridges in the side slot */
+/* the project terminal: ink chassis, amber phosphor on navy around a screen print of each project (crt/), four labelled memory cartridges in the side slot (lab/) */
 .nt{position:absolute;z-index:5;right:0;top:calc(var(--nav-h) + 4*var(--u));width:max(calc(300*var(--u)),264px);direction:ltr}
 .nt-ch{position:relative;display:flex;gap:8px;padding:12px 10px 12px 12px;border:2px solid var(--nl-ink);border-radius:14px;
   background:radial-gradient(color-mix(in srgb,var(--nl-cream) 7%,transparent) 1px,transparent 1px) 0 0/3px 3px,linear-gradient(135deg,var(--nl-tile-dark),var(--nl-ink) 55%,var(--nl-tile-dark));
@@ -77,7 +77,7 @@ main.wrap>section.nh .hp-proof .pc::before{background:var(--nl-red);box-shadow:n
 .nt-tab{position:absolute;inset:0;display:none;color:inherit}
 .nt[data-tab=projet] .nt-projet,.nt[data-tab=fiche] .nt-fiche,.nt[data-tab=lien] .nt-lien{display:flex}
 .nt-projet{border:1px solid var(--ph);box-shadow:0 0 8px var(--phg)}
-.nt-projet img{width:100%;height:100%;object-fit:cover;object-position:top;filter:url(#nh-phos)}
+.nt-projet img{width:100%;height:100%;object-fit:cover;object-position:top;background:var(--nl-cream)}
 .nt-open,.nt-go{background:var(--ph);color:var(--crt);text-shadow:none;padding:3px 6px 2px}
 .nt-open{position:absolute;right:5px;bottom:5px}
 .nt-bot button{all:unset;cursor:pointer;padding:2px 5px}
@@ -90,6 +90,9 @@ main.wrap>section.nh .hp-proof .pc::before{background:var(--nl-red);box-shadow:n
   background:var(--nl-cream);color:var(--nl-ink);border:2px solid #000;text-decoration:none;font:900 12px/1 var(--nh-cond);text-transform:uppercase;
   clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%);transform:translateX(7px);transition:transform .25s var(--ease-out,ease-out)}
 .nt-cart span{font:400 12px/1 var(--font-mono);color:var(--nl-muted)}
+/* the cartridge label: the project's emblem as a round sticker beside its number (Magnific, 2026-12-05) */
+.nt-cart span{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.nt-cart span img{order:1;width:18px;height:18px;border-radius:50%;object-fit:cover;border:1px solid var(--nl-ink);background:var(--nl-kraft)}
 .nt-cart::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--nl-brass) 0 3px,transparent 3px 5px)}
 .nt-cart:hover{transform:translateX(3px)}
 .nt-cart[aria-current=true]{transform:none;background:var(--nl-red);color:var(--nl-cream)}
@@ -144,6 +147,7 @@ main.wrap>section.prologue{padding-block:var(--s-8) var(--s-6)}
   main.wrap>section.nh .offer-who{display:inline}
   .nt-ch{flex-direction:column}
   .nt-slots{flex-direction:row;width:auto;height:56px}
+  .nt-cart span img{width:24px;height:24px}
   .nt-cart{transform:translateY(7px)}.nt-cart:hover{transform:translateY(3px)}.nt-cart[aria-current=true]{transform:none}
   .nh-letter{transform:none;padding:16px 18px}
   .nt-cap span{display:inline}

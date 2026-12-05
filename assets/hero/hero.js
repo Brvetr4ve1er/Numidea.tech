@@ -62,7 +62,7 @@
     fig.addEventListener('pointerenter', breath);
   }
 
-  /* 3. the project terminal: a cartridge picks the project, the tab bar picks the view; one round, then it rests */
+  /* 3. the project terminal: a cartridge picks the project (its screen print in crt/; its label from lab/ sits on the cartridge), the tab bar picks the view; one round, then it rests */
   var nt = hero.querySelector('.nt');
   if (nt) {
     var carts = [].slice.call(nt.querySelectorAll('.nt-cart'));
@@ -97,7 +97,7 @@
     var insert = function (i) {
       ci = i;
       var d = data[i], im = new Image();
-      im.src = img.getAttribute('src').replace(/work\/[a-z]+\//, 'work/' + d.k + '/');
+      im.src = img.getAttribute('src').replace(/crt\/[a-z]+\./, 'crt/' + d.k + '.');
       (im.decode ? im.decode() : Promise.resolve()).catch(function () {}).then(function () {
         img.src = im.src; if (d.alt) img.alt = d.alt; fill(); replay('on');
       });
@@ -112,7 +112,7 @@
     carts.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); auto = false; insert(i); }); });
     tabs.forEach(function (b) { b.addEventListener('click', function () { auto = false; tab(b.getAttribute('data-t')); }); });
     fill();
-    data.slice(1).forEach(function (d) { var p = new Image(); p.src = img.getAttribute('src').replace(/work\/[a-z]+\//, 'work/' + d.k + '/'); });
+    data.slice(1).forEach(function (d) { var p = new Image(); p.src = img.getAttribute('src').replace(/crt\/[a-z]+\./, 'crt/' + d.k + '.'); });
     setTimeout(function () { replay('on'); }, 900);
     var cycle = function () {
       if (RM) return;
