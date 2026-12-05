@@ -50,6 +50,37 @@
   var EMO = { neutral: 'base', joy: 'laugh', smug: 'smirk', thinking: 'glasses', focus: 'up', surprised: 'up', annoyed: 'glance', angry: 'glance-r', tired: 'half', sleepy: 'yawn', embarrassed: 'glasses', decisive: 'smirk' };
   var ACT = { coffee: 'sip', nap: 'yawn', celebrate: 'laugh', inspect: 'glasses', shrug: 'glance' };
 
+  /* ---------- limited animation (owner survey 2026-12-04: anime timing, a variable 5 to 14 fps) ----------
+     Every state holds its drawings for a fixed number of 24 fps film frames, like anime on twos and threes:
+     idle 5 fps (on fives), listen 6, think 5, talk 8 (on threes), react 12 (on twos), a big hit 14. */
+  var FPS = { idle: 5, listen: 6, think: 5, talk: 8, react: 12, hit: 14 };
+  var TICK = function (st) { return Math.round(1000 / FPS[st]); };
+  /* the mouth follows the words, three drawings only (closed = base, half = talk-a, open = talk-b): each talk tick looks
+     at the letters typed during it. A vowel opens, a consonant half-opens, a space closes, a full stop closes and holds
+     one more tick. Two opens in a row become open, half, and a third half in a row closes, so the mouth never freezes. Works for FR/EN and for
+     Arabic (long vowels ا و ي ى and the alif forms open). */
+  var VOW = /[aeiouyàâäéèêëîïôöùûüœæاآأإويى]/i, VOWG = /[aeiouyàâäéèêëîïôöùûüœæاآأإويى]/gi, LET = /[a-zÀ-ɏ؀-ۿ]/i, STOP = /[.!?…؟]/;
+  function mouthTrack(text, msPerChar) {
+    var ch = Array.from ? Array.from(String(text || '')) : String(text || '').split(''), out = [], t = TICK('talk'), i = 0, prev = 'base';
+    var per = Math.max(1, Math.round(t / Math.max(1, msPerChar)));   // letters typed in one tick
+    while (i < ch.length) {
+      var w = ch.slice(i, i + per).join(''), f, v;
+      i += per;
+      if (STOP.test(w)) { out.push('base', 'base'); prev = 'base'; continue; }
+      // how much the mouth opens = how many vowels this tick says: two or more open, one half-opens, none closes
+      // (one letter a tick: a vowel opens, a consonant half-opens). A tick that ends a word with no vowel closes.
+      v = (w.match(VOWG) || []).length;
+      f = per === 1 ? (v ? 'talk-b' : LET.test(w) ? 'talk-a' : 'base') : v >= 2 ? 'talk-b' : v === 1 ? 'talk-a' : 'base';
+      if (f === 'talk-b' && prev === 'talk-b') f = 'talk-a';
+      // a third tick on the same half-open drawing reads as a frozen mouth: close it for that tick
+      else if (f === 'talk-a' && prev === 'talk-a' && out[out.length - 2] === 'talk-a') f = 'base';
+      out.push(f); prev = f;
+    }
+    out.push('base');
+    return out;
+  }
+  W.__castMouth = mouthTrack;   // read by scripts/cast-anim-test.mjs
+
   // this device's memory: muted bubbles, visits; this visit's: minimized, the talk so far
   var store = function (k, v, sess) { try { var s = sess ? W.sessionStorage : W.localStorage; if (v === undefined) return JSON.parse(s.getItem(k) || 'null'); s.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
   var mem = store('numidea-cast') || { m: 0, v: 0, t: 0 };
@@ -178,7 +209,7 @@
   }
 
   /* ---------- faces ---------- */
-  var cur = 'base', mood = 'base', holdTo = 0, talking = false;
+  var cur = 'base', mood = 'base', holdTo = 0, talking = false, replyFace = 'base';
   function face(n) { var i = Y.indexOf(n); if (i < 0) i = 0; cur = Y[i]; el.y.style.backgroundPosition = (-i * 84) + 'px 0'; }
   function hold(n, ms) { holdTo = now() + ms; face(n); setTimeout(function () { if (now() >= holdTo && !talking) face(mood); }, ms + 20); }
   function setMood(n) { mood = n; if (!talking && now() >= holdTo) face(n); }
@@ -331,6 +362,22 @@
   }
   function once(key) { if (RM || onceKeys[key]) return; if (!canAsk()) return; onceKeys[key] = 1; speak(key); }
   function hideSay() { if (el.say && !el.say.hidden) el.say.hidden = true; }
+  // the mouth track at talk fps; stopMouth() leaves the face to whoever holds it next
+  var mouthT = 0;
+  function playMouth(track) {
+    clearInterval(mouthT); var k = 0;
+    if (RM || !track.length) return;
+    face(track[0]);
+    mouthT = setInterval(function () { k += 1; if (k >= track.length) return stopMouth(); face(track[k]); }, TICK('talk'));
+  }
+  function stopMouth() { clearInterval(mouthT); mouthT = 0; }
+  // an expression change from the chat cuts through one blink drawing at react fps (12 fps = 2 film frames), the
+  // anime cheat that hides the jump between two drawings (named cutTo: wire() has its own local `react` for page hovers)
+  function cutTo(n, ms) {
+    if (RM || n === cur || n === 'blink') return hold(n, ms);
+    holdTo = now() + ms; face('blink');
+    setTimeout(function () { hold(n, ms); }, TICK('react'));
+  }
   // types a line into `into`, the mouth flapping, then holds the face; Kūro reacts at the start
   function perform(text, fc, kr, into, before) {
     clearInterval(typeT); before && before();
@@ -340,11 +387,11 @@
     talking = true; into.textContent = '';
     var shown = d.createTextNode(''), rest = d.createElement('span'); rest.className = 'cast-ghost'; rest.textContent = text;
     into.appendChild(shown); into.appendChild(rest);
-    var chars = Array.from ? Array.from(text) : text.split(''), i = 0, flap = 0, step = lang() === 'ar' ? 34 : 26;
+    var chars = Array.from ? Array.from(text) : text.split(''), i = 0, step = lang() === 'ar' ? 34 : 26;
+    playMouth(mouthTrack(text, step));
     typeT = setInterval(function () {
       i += 1; shown.nodeValue = chars.slice(0, i).join(''); rest.textContent = chars.slice(i).join('');
-      if (i % 4 === 0) { flap ^= 1; face(flap ? 'talk-a' : 'talk-b'); }
-      if (i >= chars.length) { clearInterval(typeT); talking = false; hold(fc || 'base', M(22)); }
+      if (i >= chars.length) { clearInterval(typeT); stopMouth(); talking = false; hold(fc || 'base', M(22)); }
     }, step);
   }
 
@@ -414,13 +461,27 @@
     // what the chat says, the dock plays: thinking, then the reply's face, gesture and Kūro's reaction; a failure shrugs
     W.addEventListener('numidea:chat', function (e) {
       var x = e.detail || {};
-      if (x.state !== 'think' && x.state !== 'fail' && x.state !== 'reply') return;   // listen / idle / talk / done are for the animation layer
-      lastAct = now(); hideSay();
+      lastAct = now();
+      // listen: the visitor is typing. He looks at the box and nods along, two drawings stepped at listen fps (CSS)
+      if (x.state === 'listen') { if (!talking) { el.root.classList.add('is-listen'); hold('glance', M(16)); } return; }
+      if (x.state === 'idle') { el.root.classList.remove('is-listen'); return; }
+      // talk: the reply is on screen; the mouth runs over the line in the time the chat gives it (400 ms + 45 ms a letter)
+      if (x.state === 'talk') {
+        var n = Array.from ? Array.from(x.text || '').length : String(x.text || '').length;
+        talking = true; el.root.classList.remove('is-listen');
+        playMouth(mouthTrack(x.text, Math.max(20, (Math.min(9000, 400 + 45 * n) - 400) / Math.max(1, n))));
+        return;
+      }
+      if (x.state === 'done') { stopMouth(); talking = false; face(replyFace); holdTo = now() + M(16); return; }
+      if (x.state !== 'think' && x.state !== 'fail' && x.state !== 'reply') return;
+      el.root.classList.remove('is-listen');
+      hideSay();
       if (x.state === 'think') { setMood('glasses'); face('glasses'); pose('think', 0); return; }
       setMood('base');
       if (x.state === 'fail') { pose('shrug', M(30)); return; }
       unpose('think');
-      hold(ACT[x.act] || EMO[x.emotion] || 'base', M(22));
+      replyFace = ACT[x.act] || EMO[x.emotion] || 'base';
+      cutTo(replyFace, M(22));
       if (x.kuro && x.kuro !== 'none' && KR.indexOf(x.kuro) >= 0) setTimeout(function () { kreact(x.kuro); }, M(2));
     });
     el.close.addEventListener('click', function () { close(true); });
