@@ -1,5 +1,5 @@
 {
-  "_note": "« Ma banque, sans piège » (2026-11-27): PR #14's online-banking course rebuilt as the eighth book (game/slice3/PR14-ASSESSMENT.md), three acts and a side act, twelve districts (« Après l’erreur » added 2026-11-29 from the owner’s anti-scam training guide, game/banque/sources/). Copy under lant.at.banque.* (the exercises' words under lant.at.banque.x.*, moved from PR #14's bank.*). Exercises: hub/banque-x.js (the labs, loaded like web3x.js, kinds bank:*), markup in ex/banque/. Case: Lina, an invented example. Art: the owner's banking panels and plates already on the site (0 credits): the plates where they are whole scenes (no cut-out on them), act plates of other books with the cast where a scene is missing; keepsakes are PR #14's own lesson drawings (apres, l9-1: Kūro with a sealed case file, 2026-11-30, same folder and style) (hub/img/studio/bank/, 480 px and 240 px: the same drawings as the panels, which stay one place each), the card the existing bank-card panel's. Storage: numidea-lanterne-banque only; the emergency card writes numidea-bank-card only when the reader ticks « Garder ». Transfers from abroad and fees are Argent's: linked in _end, not repeated.",
+  "_note": "« Ma banque, sans piège » (2026-11-27): PR #14's online-banking course rebuilt as the eighth book (game/slice3/PR14-ASSESSMENT.md), three acts and a side act, twelve districts (« Après l’erreur » added 2026-11-29 from the owner’s anti-scam training guide, game/banque/sources/). Copy under lant.at.banque.* (the exercises' words under lant.at.banque.x.*, moved from PR #14's bank.*). Exercises: hub/banque-x.js (the labs, loaded like web3x.js, kinds bank:*), markup in ex/banque/. Case: Lina, an invented example. Art: the owner's banking panels and plates already on the site (0 credits): the plates where they are whole scenes (no cut-out on them), act plates of other books with the cast where a scene is missing; keepsakes are PR #14's own lesson drawings (apres, l9-1: Kūro with a sealed case file, 2026-11-30, same folder and style) (hub/img/studio/bank/, 480 px and 240 px: the same drawings as the panels, which stay one place each), the card the existing bank-card panel's. Storage: numidea-lanterne-banque only; the emergency card writes numidea-bank-card only when the reader ticks « Garder ». Transfers from abroad and fees are Argent's: linked in _end, not repeated. Scene slots (2026-12-05): apres has its own scene, bank-block (Yasser on the phone blocking the card, Kūro on the red button; the owner's own art, 2026-11-30). Still borrowed, waiting on the owner's 6 scene nodes: act plates b1 (argent-a1), b3 (route-a3), bx (jeu-a3) and the solde, urgence and familles district plates: swap each by its art.json key here.",
   "slug": "banque",
   "key": "banque",
   "store": "numidea-lanterne-banque",
@@ -166,14 +166,12 @@
     },
     "apres": {
       "guide": "kuro",
-      "lead": "raven",
-      "companion": "kuro",
-      "prop": "paper",
+      "plate": "bank-block",
       "right": 1,
       "ex": "bank:after",
       "keep": "img/studio/bank/l9-1.webp",
       "keys": {
-        "alt": "lant.at.route.plate.r3"
+        "alt": "lant.at.banque.plate.block"
       }
     },
     "carte": {
