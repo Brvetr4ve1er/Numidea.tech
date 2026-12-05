@@ -5313,50 +5313,7 @@ html[dir="rtl"] #founder .fd-bar{letter-spacing:0;text-transform:none;font-famil
 .idbar{position:relative}
 @media print{.idbar{display:none}}
 
-/* ============================================================
-   THE HOME'S HERO · TEMPORARY HERO (2026-11-28): replaced when the owner
-   sends his hero idea. The game menu that opened the home moved to the
-   Studio (hub/), and the offer band became the first screen, in this
-   sheet's machine-room language: the offer's sentence in the display face,
-   its lede, the two buttons and the terms, the proof as chips, and one real
-   client site in a framed capture with a hard drop (the work cards' frame).
-   No loop, no glow, no character here. One column on a phone; from 960px
-   the words on seven tracks and the capture on five.
-   ============================================================ */
-main.wrap>section.hero-pro{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5);align-items:center;
-  padding-block:calc(var(--nav-h) + var(--s-6)) var(--s-8)}
-.hero-pro>.offer-h,.hero-pro>.offer-body,.hero-pro>.hp-shot{grid-column:1/-1}
-/* 2026-11-28 integration: a phone held sideways has the 45px band (a touch tap target), so the hero starts closer to the navbar to keep its buttons in the first screen */
-@media (max-height:480px){main.wrap>section.hero-pro{padding-top:calc(var(--nav-h) + var(--s-3))}}
-.hero-pro .offer-lede{margin-top:0}
-/* the chips alone: the dots between them are text (the Arabic sheet sizes them, and on Daylight's paper they read --mr-dim, 2.6:1) */
-html .hero-pro .hp-proof{margin-top:var(--s-5);font-size:0;color:var(--muted)}
-.hp-shot{margin:0;min-width:0}
-.hp-frame{--bar:28px;position:relative;border:2px solid var(--edge);border-top:var(--bar) solid var(--mr-ink);
-  box-shadow:calc(var(--drop-10) * var(--dx)) var(--drop-10) 0 var(--drop);background:var(--plum)}
-.hp-frame img{display:block;width:100%;height:auto}
-/* the bar's three keys and the host, drawn as on the work cards (the host is data: the same in every language) */
-.hp-frame::before{content:attr(data-host);content:attr(data-host) / "";position:absolute;z-index:1;top:calc(-1 * var(--bar));left:-2px;right:-2px;height:var(--bar);
-  display:block;padding:0 56px;text-align:center;line-height:var(--bar);font-family:var(--font-mono);font-size:var(--fs-micro);letter-spacing:.08em;
-  color:var(--mr-paper);direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  background:
-    linear-gradient(var(--mr-paper),var(--mr-paper)) 10px 50%/8px 8px no-repeat,
-    linear-gradient(var(--mr-red),var(--mr-red)) 24px 50%/8px 8px no-repeat,
-    linear-gradient(var(--mr-paper-2),var(--mr-paper-2)) 38px 50%/8px 8px no-repeat}
-html[dir="rtl"] .hp-frame::before{background-position:calc(100% - 10px) 50%,calc(100% - 24px) 50%,calc(100% - 38px) 50%}
-.hp-cap{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-2);margin-top:var(--s-5);
-  font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;line-height:1.5;color:var(--muted)}
-.hp-cap b{color:var(--ice);font-weight:600}
-.hp-cap a{flex-basis:100%;display:inline-flex;align-items:center;gap:var(--s-1);min-height:44px;color:var(--crimson-text);text-decoration:underline;text-underline-offset:4px}
-html[dir="rtl"] .hp-cap{font-family:var(--font-ar-body);font-size:var(--t-small);letter-spacing:0;text-transform:none}
-@media (min-width:960px){
-  main.wrap>section.hero-pro{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-7);row-gap:var(--s-6);
-    min-height:min(calc(100svh - var(--idbar-h) - 120px),760px);align-content:center}   /* 2026-11-28 review: a full screen left ~150px over the kicker and ~180px under the proof at 1440×900; the next band now starts on the first screen */
-  .hero-pro>.offer-h{grid-column:1/span 7;grid-row:1;align-self:end}
-  .hero-pro>.offer-body{grid-column:1/span 7;grid-row:2;align-self:start}
-  .hero-pro>.offer-body>.offer-lede{margin-top:0}
-  .hero-pro>.hp-shot{grid-column:8/-1;grid-row:1/span 2;align-self:center}
-}
+/* The home's hero: assets/hero/hero.css (2026-12-05; the temporary offer band of 2026-11-28 it replaced lived here). */
 
 /* =====================================================   MOBILE PASS (owner's survey, 2026-11-28): one breakpoint scale, phone
    under 600px, tablet 600-959px, desktop from 960px (BRAND.md's single
@@ -5385,18 +5342,6 @@ html[dir="rtl"] .hp-cap{font-family:var(--font-ar-body);font-size:var(--t-small)
   .navbar .bar{column-gap:var(--s-3)}
   .navbar .nav-right{gap:var(--s-2)}
 }
-/* the hero on a tablet: the client site's capture at 60% of the column, at the start, so the first screen of an
-   upright tablet is the offer, not the picture (REPORT P2: it filled half of it) */
-/* (2026-11-29 review: the 60% capture under a left column read as the phone layout stretched, the right half empty at
-   768 and 820.) The tablet band has its own hero: one centred measure of 640px at most, the two buttons side by side,
-   then the client site's capture at the measure's full width. Width only, so it is the same held either way. */
-@media (min-width:600px) and (max-width:959px){
-  main.wrap>section.hero-pro{justify-items:center;text-align:center}
-  main.wrap>section.hero-pro>.offer-h,main.wrap>section.hero-pro>.offer-body,main.wrap>section.hero-pro>.hp-shot{width:100%;max-width:640px;justify-self:center}
-  .hero-pro .offer-cta{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center}
-  .hero-pro .hp-proof,.hero-pro .hp-cap,.hero-pro .hp-cap a{justify-content:center}
-  .hero-pro .offer-lede{margin-inline:auto}
-}
 /* the three tiers from 960 to 1279 (2026-11-29 review: at 1024 a tier is 277px; « 450 000 – 1 200 000 » ran into the
    card's border and « DA » fell alone onto a line in two of the three): the figure is sized to its card (so the longest
    range fits its inner width), the unit sits under it in all three on purpose, and the
@@ -5406,13 +5351,6 @@ html[dir="rtl"] .hp-cap{font-family:var(--font-ar-body);font-size:var(--t-small)
   .tier .t-range b{font-size:min(var(--t-display),3.3vw - 5px)}   /* a tier's inner width is about 26.25vw - 38px here (measured 960-1279); the range is 7.3em wide */
   html[dir="rtl"] .tier .t-range b{font-size:min(var(--t-title),2.75vw - 4.5px)}   /* the Arabic range is 9.5em wide */
   .tier .t-range .cur{display:block;margin-top:var(--s-1)}
-}
-/* a screen 480px tall or less (a phone on its side): the band, the language row and the navbar take 149px, so the
-   hero's title and lede step down a size and sit closer, and the lede ends inside the first screen (a type step only) */
-@media (max-height:480px){
-  main.wrap>section.hero-pro{row-gap:var(--s-3)}
-  main.wrap>section.hero-pro>.offer-h{font-size:clamp(1.75rem,4.2vw,2.5rem)}
-  main.wrap>section.hero-pro .offer-lede{font-size:var(--t-body)}
 }
 =======
 /* ---- Command bar (thread "navbar for all ages", 2026-11-28) ----

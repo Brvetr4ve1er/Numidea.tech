@@ -197,14 +197,29 @@
   if (document.readyState === 'complete') { chat(); idle(); } else window.addEventListener('load', function () { chat(); idle(); });
 })();
 
-/* The home's dawn studio (assets/dawn/dawn.js, 2026-11-30): only on a page that has the stage (.dawn), fetched once
-   the page has loaded so the scene never competes with the first paint; until it runs, the stage shows its poster. */
+/* The home's hero motion (assets/hero/hero.js, 2026-12-05): the hero paints whole from hero.css; its script comes
+   right after this one, so the first paint never waits for it. The dawn studio (assets/dawn/dawn.js, 2026-11-30)
+   is the prologue under the hero since 2026-12-05: its sheet and script come when the stage is within a screen of
+   the viewport, and until then the stage shows its poster (framed by hero.css). */
 (function () {
   var me = document.currentScript;
-  if (!me || !me.src || !document.querySelector || window.__numideaDawn) return;
+  if (!me || !me.src || !document.querySelector) return;
+  var url = function (p) { return me.src.replace(/carry\.js(\?|$)/, p + '$1'); };
+  if (document.querySelector('.nh') && !window.__numideaHero) {
+    window.__numideaHero = 1;
+    var h = document.createElement('script'); h.src = url('hero/hero.js'); h.async = true; document.head.appendChild(h);
+  }
+  var stage = document.querySelector('.dawn');
+  if (!stage || window.__numideaDawn) return;
   var go = function () {
-    if (!document.querySelector('.dawn')) return;
-    var s = document.createElement('script'); s.src = me.src.replace(/carry\.js(\?|$)/, 'dawn/dawn.js$1'); s.async = true; document.head.appendChild(s);
+    if (go.done) return; go.done = 1;
+    var run = function () { var s = document.createElement('script'); s.src = url('dawn/dawn.js'); s.async = true; document.head.appendChild(s); };
+    if (document.querySelector('link[href*="dawn/dawn.css"]')) return run();
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = url('dawn/dawn.css');
+    l.onload = l.onerror = run; document.head.appendChild(l);   // the scene's buttons are placed by its sheet: script after sheet
   };
-  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: '100% 0px' });
+    io.observe(stage);
+  } else if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
