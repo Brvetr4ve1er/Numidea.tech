@@ -416,8 +416,8 @@
     },
     "bank-block": {
       "src": "img/lanterne/plates/bank-block.webp",
-      "w": 1024,
-      "h": 558,
+      "w": 1200,
+      "h": 654,
       "paints": [
         "yasser",
         "kuro"
