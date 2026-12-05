@@ -439,7 +439,11 @@ html:not(.js) .ks img,html:not(.js) .ks__d,html:not(.js) .ks__n{display:none}
 .book__go{align-self:flex-start;margin-top:auto}
 .book__moving+.book__go{margin-top:0}
 .plank{height:18px;margin:-4px -6px 0;background:linear-gradient(var(--wood) 0 60%,var(--wood-2) 60%);border:2px solid var(--ink);box-shadow:0 6px 0 rgba(33,30,27,.25);position:relative;z-index:-1}
-.legal{margin-top:16px;display:grid;gap:6px;max-width:80ch;font-size:var(--fs-small);color:var(--muted);border-inline-start:3px solid var(--line);padding-inline-start:12px}
+/* the measure is in em, not ch (2026-12-05): ch is the width of a "0" in the face in use, so the box was 623px in the
+   fallback face and 672px in Plex Arabic, and the swap moved the districts under it (CLS 0.0214, Arabic banque);
+   53em and 48em are the widths 80ch gave in the loaded faces */
+.legal{margin-top:16px;display:grid;gap:6px;max-width:53em;font-size:var(--fs-small);color:var(--muted);border-inline-start:3px solid var(--line);padding-inline-start:12px}
+:lang(ar) .legal{max-width:48em}
 .pass{display:grid;gap:12px}
 .pass__row{background:var(--cream);border:1px solid var(--ink);padding:14px 16px;display:grid;gap:10px}
 .pass__head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
