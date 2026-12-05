@@ -338,7 +338,24 @@
     // and once more 100 ms after the scroll: a bar that a scroll turns on (the Studio's dock, by its observer) arrives a
     // frame or two later, and the launcher follows it with the scroll rather than on the next second's tick
     var settle = 0;
-    W.addEventListener('scroll', function () { lift(); clearTimeout(settle); settle = setTimeout(lift, 100); }, { passive: true });
+    // on a comic (the story page, Kūro's episode) the art is the page: his face alone, out of the way while the reader
+    // reads down, back on the way up and at the end block; with reduced motion it stays, still
+    var comic = !!(d.body && d.body.classList.contains('st-story-page')) || /\/hub\/lanterne\/kuro(\.html)?$/.test(location.pathname);
+    if (comic) el.root.classList.add('is-comic');
+    var y0 = W.scrollY || 0;
+    var fold = function () {
+      if (!comic || RM) return;
+      var y = W.scrollY || 0, end = d.querySelector('.ht-end'), atEnd = false;
+      if (end) { var r = end.getBoundingClientRect(); atEnd = r.top < innerHeight && r.bottom > 0; }
+      if (innerHeight + y >= d.documentElement.scrollHeight - 4) atEnd = true;
+      var hide = !open && !atEnd && y > y0 + 2 && y > 80 && !el.root.contains(d.activeElement);
+      var show = atEnd || y < y0 - 2 || y <= 80;
+      if (hide && !el.root.classList.contains('is-tucked')) el.root.classList.add('is-tucked');
+      else if (show && el.root.classList.contains('is-tucked')) el.root.classList.remove('is-tucked');
+      y0 = y;
+    };
+    el.root.addEventListener('focusin', function () { el.root.classList.remove('is-tucked'); });
+    W.addEventListener('scroll', function () { fold(); lift(); clearTimeout(settle); settle = setTimeout(lift, 100); }, { passive: true });
     W.addEventListener('resize', function () { beside(); lift(); }, { passive: true });
     var tick = function () {
       var q = playing();
@@ -393,6 +410,15 @@
     [].forEach.call(d.querySelectorAll('.st-dock.is-on,.st-pad,.st-rchip,.cookie-card,.consent,.arc-bar,.m-tabs.on,[data-chat-avoid]'), take);
     if (d.elementsFromPoint) [x0 + 12, (x0 + x1) / 2, x1 - 12].forEach(function (x) {
       [vh - 12, vh - 40].forEach(function (y) { d.elementsFromPoint(x, y).forEach(function (e) { take(fixedOf(e)); }); });
+    });
+    // and never over a page's main call to action (the home's « Demander mon Aperçu gratuit » reaches the phone's corner
+    // at 390 px): where one crosses the launcher's resting place, the launcher stands just above it
+    var pr = el.pill.getBoundingClientRect(), ph = pr.height || 56, px0 = pr.width ? pr.left : x0, px1 = pr.width ? pr.right : x1;
+    [].forEach.call(d.querySelectorAll('.btn-primary,[data-chat-clear]'), function (b) {
+      if (el.root.contains(b)) return;
+      var r = b.getBoundingClientRect(); if (!r.width || !r.height) return;
+      var bot = vh - 16 - up, top = bot - ph;
+      if (r.right > px0 && r.left < px1 && r.bottom > top && r.top < bot && r.top > vh * .5) up = Math.max(up, vh - r.top + 8);
     });
     var v = Math.round(up) + 'px';
     if (el.root.style.getPropertyValue('--nc-lift') !== v) el.root.style.setProperty('--nc-lift', v);

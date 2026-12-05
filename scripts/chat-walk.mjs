@@ -15,7 +15,7 @@ const { base, close } = await serve(undefined, { fallback404: true });
 const b = await launch();
 const fails = [];
 const ok = (c, w) => { if (!c) fails.push(w); console.log((c ? '✓ ' : '✗ ') + w); };
-const PAGES = ['/', '/tarifs/', '/hub/', '/hub/lanterne/', '/hub/lanterne/marque.html', '/hub/lanterne/jeu.html', '/hub/lanterne/enquetes.html', '/hub/lanterne/kuro.html', '/hub/bible/', '/scene/', '/carte/', '/comptoir/', '/ar/', '/en/tarifs/', '/nope-404/'];
+const PAGES = ['/', '/tarifs/', '/hub/', '/hub/lanterne/', '/hub/lanterne/marque.html', '/hub/lanterne/jeu.html', '/hub/lanterne/enquetes.html', '/hub/lanterne/kuro.html', '/hub/bible/', '/scene/', '/carte/', '/comptoir/', '/ar/', '/en/tarifs/'];   // not the 404: the chat stays off it (owner, 2026-12-05, round 33)
 
 async function visitor(name, viewport) {
   const ctx = await b.newContext({ viewport, hasTouch: viewport.width < 640, isMobile: viewport.width < 640 });
