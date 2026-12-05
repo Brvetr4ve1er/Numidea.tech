@@ -564,6 +564,10 @@ export function lanterne(ctx) {
       cover = `<figure class="hero__art hero__art--scene" role="img" data-i18n-aria="${ak(A, 'coverAlt')}"><img class="hero__back" src="${up(c.src)}"${c.srcset ? ` srcset="${c.srcset.split(',').map((x) => up(x.trim())).join(', ')}" sizes="(max-width:1010px) 94vw, 60vw"` : ''} alt="" fetchpriority="high" decoding="async"></figure>`;
     }
     const caseArt = A.caseArt && ART.cut[A.caseArt] ? `<div class="case__art" aria-hidden="true"><img src="${up(ART.cut[A.caseArt].src)}" alt="" width="${ART.cut[A.caseArt].w}" height="${ART.cut[A.caseArt].h}" loading="lazy"></div>` : (A.caseArt && existsSync(join(HUB, A.caseArt)) ? `<div class="case__art" aria-hidden="true"><img src="${up(A.caseArt)}"${existsSync(join(HUB, A.caseArt.replace(/\.webp$/, '-320.webp'))) ? ` srcset="${up(A.caseArt.replace(/\.webp$/, '-320.webp'))} 320w, ${up(A.caseArt)} 640w" sizes="120px"` : ''} alt="" loading="lazy"></div>` : '');
+    /* a counter's text is baked in French here and again in English and Arabic by build-hub's localize(): these marks
+       name its key, the count its plural turns on and its numbers (2026-12-05: the EN/AR pages shipped the French
+       counter until lanterne.js ran, and its swap after first paint moved the heading row: CLS 0.02 on the Arabic banque) */
+    const bake = (k, count, v) => ` data-lt-bk="${k}"${count == null ? '' : ` data-lt-bp="${count}"`} data-lt-bv="${Object.entries(v).map(([a, b]) => a + '=' + b).join(';')}"`;
     const plural = (base, n, v) => { const f = fr(`${base}.${new Intl.PluralRules('fr').select(n)}`) ?? fr(`${base}.other`) ?? ''; return f.replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m)); };
     const client = {
       slug: P, key: A.key, store: A.store || `numidea-lanterne-${P}`, migrate: b.migrate || null, carnet: !!A.carnet, ...(MS ? { ms: true } : {}),
@@ -620,7 +624,7 @@ export function lanterne(ctx) {
   <section class="world" id="quartiers" aria-labelledby="world-h" tabindex="-1">
     <div class="heading">
       <div><p class="k" data-i18n="lant.ui.pickK"></p><h2 id="world-h" tabindex="-1" data-i18n="lant.ui.districtsH"></h2></div>
-      <p class="hud" aria-live="polite"><span class="hud__main" data-lt-hud>${esc(plural('lant.ui.hud', 0, { n: 0, N }))}</span>${sideIds.length ? `<span class="hud__side" data-lt-hud-side>${esc(fr('lant.ui.hudSide').replace('{m}', 0).replace('{M}', sideIds.length))}</span>` : ''}</p>
+      <p class="hud" aria-live="polite"><span class="hud__main" data-lt-hud${bake('lant.ui.hud', 0, { n: 0, N })}>${esc(plural('lant.ui.hud', 0, { n: 0, N }))}</span>${sideIds.length ? `<span class="hud__side" data-lt-hud-side${bake('lant.ui.hudSide', null, { m: 0, M: sideIds.length })}>${esc(fr('lant.ui.hudSide').replace('{m}', 0).replace('{M}', sideIds.length))}</span>` : ''}</p>
     </div>
     <div class="mini js-only" data-lt-mini>
       <button type="button" class="mini__b" data-lt-step="-1"><span class="sr" data-i18n="lant.ui.prev"></span><span aria-hidden="true" class="mini__arrow mini__arrow--prev"></span></button>
@@ -658,7 +662,7 @@ export function lanterne(ctx) {
   <section class="sec" id="journal" aria-labelledby="journal-h">
     <div class="heading">
       <div><p class="k" data-i18n="lant.ui.journalK"></p><h2 id="journal-h" data-i18n="lant.ui.journalH"></h2></div>
-      <p class="hud" data-lt-journal-count>${esc(plural(sideIds.length ? 'lant.ui.journalCount' : 'lant.ui.journalCountMain', 0, { n: 0, N, m: 0, M: sideIds.length }))}</p>
+      <p class="hud" data-lt-journal-count${bake(sideIds.length ? 'lant.ui.journalCount' : 'lant.ui.journalCountMain', 0, { n: 0, N, m: 0, M: sideIds.length })}>${esc(plural(sideIds.length ? 'lant.ui.journalCount' : 'lant.ui.journalCountMain', 0, { n: 0, N, m: 0, M: sideIds.length }))}</p>
     </div>
     <p class="conclusion" data-lt-conclusion data-i18n="lant.ui.journalIdle"></p>
     ${journal}
@@ -668,7 +672,7 @@ export function lanterne(ctx) {
   <section class="sec" id="sac" aria-labelledby="sac-h">
     <div class="heading">
       <div><p class="k" data-i18n="lant.ui.sacK"></p><h2 id="sac-h" data-i18n="lant.ui.sacH"></h2></div>
-      <p class="hud" data-lt-sac-count>${esc(plural('lant.ui.sacCount', 0, { n: 0, N: ids.length }))}</p>
+      <p class="hud" data-lt-sac-count${bake('lant.ui.sacCount', 0, { n: 0, N: ids.length })}>${esc(plural('lant.ui.sacCount', 0, { n: 0, N: ids.length }))}</p>
     </div>
     <p class="sec__lead" data-i18n="lant.ui.sacLead"></p>
     ${sac}
