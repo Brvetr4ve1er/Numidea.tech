@@ -1391,7 +1391,7 @@
         "pick": [
           {
             "k": "Starbucks",
-            "v": "The Starbucks Rewards programme has 35.8 million active members in the United States, and 59% of the money taken in the chain’s own U.S. stores comes from its members. Figures published by Starbucks for the quarter ended in late June 2026."
+            "v": "The Starbucks Rewards programme has 35.8 million active members in the United States. Figure published by Starbucks for the quarter ended in late June 2026."
           },
           {
             "k": "Deloitte",
@@ -7593,7 +7593,7 @@
               ],
               "rows": [
                 {
-                  "k": "Starbucks Rewards: 59% of the money taken comes from members",
+                  "k": "Starbucks Rewards: 35.8 million active U.S. members",
                   "why": "Figures published by Starbucks itself, for the quarter ended in late June 2026."
                 },
                 {

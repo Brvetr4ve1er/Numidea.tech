@@ -1391,7 +1391,7 @@
         "pick": [
           {
             "k": "Starbucks",
-            "v": "Le programme Starbucks Rewards compte 35,8 millions de membres actifs aux États-Unis, et 59 % des montants encaissés dans les cafés que l’enseigne exploite elle-même aux États-Unis viennent de ses membres. Chiffres publiés par Starbucks pour le trimestre clos fin juin 2026."
+            "v": "Le programme Starbucks Rewards compte 35,8 millions de membres actifs aux États-Unis. Chiffre publié par Starbucks pour le trimestre clos fin juin 2026."
           },
           {
             "k": "Deloitte",
@@ -7593,7 +7593,7 @@
               ],
               "rows": [
                 {
-                  "k": "Starbucks Rewards : 59 % des montants encaissés viennent des membres",
+                  "k": "Starbucks Rewards : 35,8 millions de membres actifs aux États-Unis",
                   "why": "Des chiffres publiés par Starbucks elle-même, pour le trimestre clos fin juin 2026."
                 },
                 {

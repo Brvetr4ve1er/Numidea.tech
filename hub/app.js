@@ -269,7 +269,7 @@
       + '<span class="st-sting__eyes" aria-hidden="true"><img alt="" width="360" height="294" decoding="async" src="bible/art/rig-k-wide.webp"></span>'
       + '<span class="st-sting__stamp" aria-hidden="true" lang="ja">夜</span>'
       + '<span class="st-sting__wipe" aria-hidden="true"></span>'
-      + '<button type="button" class="st-sting__skip" data-i18n-aria="sting.skipL"><b aria-hidden="true">跳</b><span aria-hidden="true" data-i18n="sting.skip"></span></button>';
+      + '<button type="button" class="st-sting__skip" data-i18n-aria="sting.skipL"><b aria-hidden="true" lang="ja">スキップ</b><span aria-hidden="true" data-i18n="sting.skip"></span></button>';
     // written in the page's language now; the data-i18n names let a switch while it plays translate it too
     $('.st-sting__hud', el).textContent = t('sting.hud');
     $('.st-sting__skip span', el).textContent = t('sting.skip');

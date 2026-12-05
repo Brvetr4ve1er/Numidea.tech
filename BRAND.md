@@ -741,7 +741,7 @@ read by the page language's voice; a translated label through
 ## The hub's faces are self-hosted too
 
 Since the character bible (56f29c1, 2026-11-05) the hub sets five faces, all
-self-hosted: Archivo, Permanent Marker and Noto Sans JP from its own subsets
+self-hosted: Archivo, Permanent Marker and Yuji Syuku (NL Brush, since 2026-12-04; Noto Sans JP before) from its own subsets
 in `hub/fonts/` (`@font-face` at the top of `hub/style.css`, `font-display:swap`,
 licences beside the files; see "hub/" below), and Geist and Geist Mono from
 `assets/fonts-hub.css`, the main site's own files, so a visitor who comes
@@ -1595,8 +1595,9 @@ with `unicode-range`). Display: Archivo 800 to 900 (latin and latin-ext), with
 Condensed (width 62, weight 900) and Expanded (width 125) instances for the
 cases. Text and labels: Geist and Geist Mono, the site's own files named from
 `../../assets/fonts`; IBM Plex Sans Arabic likewise. Hand: Permanent Marker.
-Japanese: Noto Sans JP (700 to 900, cut to the Studio's glyphs and the
-bible's six) and Noto Serif JP (cut to the Traveler's glyphs). Arabic: Reem
+Japanese: Yuji Syuku as "NL Brush" (2026-12-04, replacing Noto Sans JP: a core cut
+of 11 glyphs for the main pages, a world cut for the rest; `npm run check` fails on
+any kana or kanji neither cut holds) and Noto Serif JP (cut to the Traveler's glyphs). Arabic: Reem
 Kufi (600, 700) for display and Aref Ruqaa (700) for the hand, loaded only on
 the Arabic page; the French and English pages set their Arabic watermarks in
 the system serif and draw the nav's ع, so they fetch no Arabic face for a
@@ -1856,9 +1857,9 @@ sections are numbered as the design numbers them:
   (3.87:1 before).
 - **Three faces of its own, with their licences.** Archivo 800–900 (one
   variable latin file) for display, Permanent Marker (latin) for the notes
-  and the speech bubble, Noto Sans JP 700–900 cut to the six kana and kanji
+  and the speech bubble, Yuji Syuku ("NL Brush", since 2026-12-04) cut to the kana and kanji
   the page sets; all three in `hub/fonts/`, `font-display:swap`. Archivo and
-  Noto Sans JP are under the SIL OFL 1.1 (`hub/fonts/OFL.txt` holds their
+  Yuji Syuku are under the SIL OFL 1.1 (`hub/fonts/OFL-yuji-syuku.txt`) (`hub/fonts/OFL.txt` holds their
   name-table copyright lines), Permanent Marker under the Apache License 2.0
   (`hub/fonts/LICENSE-permanent-marker.txt`); `scripts/build-legal.mjs` lists
   the first two with the OFL fonts and the third in a list of its own, with
@@ -4089,7 +4090,7 @@ Every book is the same page made from one data file (`hub/src/lanterne/atlases/<
 - **Acts are modules.** 33 districts in nine acts. An act's plate is its module header (`hub/img/studio/web3c/mod-N.webp`, 16:9 with its 640 px file), a **wide plate**: shown alone in its frame at most at its natural size, no parallax, the guide and companion standing on the paper beside it, not on it; in Arabic the row reverses so the header sits at inline-start. The headers paint Yasser and Kūro, so the no-doubles rule leaves Raven, Techno Pigeon and Ratman as this book's guides and companions. Above each act, its head (the seal, « MODULE n », the minutes, title and lead, then `money.note1` and `money.note2`); below it, its closing lines (the studio's or the « explique » line, the names rule, « module terminé », a print button, its sources).
 - **The dossier.** The lore line is Samia's question to herself (the invented case of volume 1, labelled « exemple inventé »), never a fact; the rule is the stop's explanation; the journal note is the misconception and its answer, labelled « Idée reçue » / « En fait », so an idée reçue never reads as a fact out of context.
 - **The field exercise is the stop's lab** (`hub/web3x.js`, loaded only when an exercise comes within 300 px, or is pressed or focused). A lab is done at its end state, reached by the visitor's own presses (a state the lab sets by itself does not count) and reports `numidea:exercise {atlas:'web3-modules', id, done:true}`. The lab rule of §42 holds: nothing is sent, no real chain or wallet, no figure of rate, yield or price; module 7 carries the mechanism line under every diagram. Without script each lab shows its still state and the district is finished by its situation.
-- **The bag is the carnet.** Keepsakes are the nine module seals (網 塊 鍵 札 契 節 市 議 盾, red squares, Noto Sans JP 700–900 subset of their own), in a 3 × 3 grid, inked when a module is complete, with « a / b » under each and « n à venir ». No reward drawing exists, so nine of nine shows a line and a print button only.
+- **The bag is the carnet.** Keepsakes are the nine module seals (網 塊 鍵 札 契 節 市 議 盾, red squares, set in NL Brush (Yuji Syuku) since 2026-12-04), in a 3 × 3 grid, inked when a module is complete, with « a / b » under each and « n à venir ». No reward drawing exists, so nine of nine shows a line and a print button only.
 
 The two volumes point at each other: each volume 1 district has a « Pour comprendre » line to the module district that explains it, each module ends with its bridge to the volume 1 step, and the shelf's web3 book offers both ways in (« J'ai un projet à préparer », « Je veux comprendre le web3 »). The names policy of §42 (X5, `gen/names.py`) is checked by the build on this page.
 

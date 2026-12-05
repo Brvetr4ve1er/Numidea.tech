@@ -61,11 +61,11 @@
 
   /* the games: their door, title, stamp (kana always glossed, world-voice rule) and where they live */
   var GAMES = {
-    runner: { file: 'runner.js', kana: '走', gloss: { fr: 'hashiru · courir', en: 'hashiru · to run', ar: 'هاشيرو · الجري' },
+    runner: { file: 'runner.js', kana: '走る', gloss: { fr: 'hashiru · courir', en: 'hashiru · to run', ar: 'هاشيرو · الجري' },
       title: { fr: 'La route de Kūro', en: 'Kūro’s road', ar: 'طريق كورو' }, where: { fr: 'La page perdue (404)', en: 'The lost page (404)', ar: 'الصفحة الضائعة (404)' }, href: '/404.html', art: { start: 'runner-start.webp', end: 'runner-end.webp' } },
-    debug: { file: 'debug.js', kana: '検', gloss: { fr: 'ken · inspecter', en: 'ken · to inspect', ar: 'كِن · الفحص' },
+    debug: { file: 'debug.js', kana: '検査', gloss: { fr: 'kensa · inspection', en: 'kensa · inspection', ar: 'كِنسا · الفحص' },
       title: { fr: 'Débug express', en: 'Debug rush', ar: 'تصحيح سريع' }, where: { fr: 'La Scène, sur un projet client', en: 'The Scène, on a client project', ar: 'المشهد، على مشروع عميل' }, href: '/scene/' },
-    deploy: { file: 'deploy.js', kana: '送', gloss: { fr: 'okuru · envoyer', en: 'okuru · to send', ar: 'أوكورو · الإرسال' },
+    deploy: { file: 'deploy.js', kana: '送る', gloss: { fr: 'okuru · envoyer', en: 'okuru · to send', ar: 'أوكورو · الإرسال' },
       title: { fr: 'Mise en prod', en: 'Ship it', ar: 'النشر' }, where: { fr: 'Le Studio, carte hébergement', en: 'The Studio, hosting card', ar: 'الاستوديو، بطاقة الاستضافة' }, href: '/hub/#tech' },
     laser: { file: 'laser.js', kana: '光', gloss: { fr: 'hikari · lumière', en: 'hikari · light', ar: 'هيكاري · الضوء' },
       title: { fr: 'Le point rouge', en: 'The red dot', ar: 'النقطة الحمراء' }, where: { fr: 'À côté de Kūro, dans le coin', en: 'Beside Kūro, in the corner', ar: 'بجانب كورو، في الزاوية' }, href: '/hub/' }
