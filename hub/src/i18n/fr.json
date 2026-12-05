@@ -8250,7 +8250,24 @@
                 "v": "Tout dans la poche : solde, virements, alertes, blocage de carte. Le point faible : un téléphone perdu sans verrouillage, ou une fausse appli. Installez-la seulement depuis le store officiel, par le lien du site de votre banque."
               }
             ],
-            "where": "En Algérie, Algérie Poste propose le guichet, un espace web et l’appli BaridiMob, et chaque banque a son appli. Ailleurs, certaines banques n’existent qu’en ligne, sans aucun guichet."
+            "where": "En Algérie, Algérie Poste propose le guichet, un espace web et l’appli BaridiMob, et chaque banque a son appli. Ailleurs, certaines banques n’existent qu’en ligne, sans aucun guichet.",
+            "check": {
+              "ask": "À vous : votre retrait au distributeur n’apparaît pas sur le compte, et l’appli ne propose aucune démarche. Quelle porte prenez-vous ?",
+              "o": [
+                {
+                  "t": "L’appli, et j’attends",
+                  "fb": "L’appli montre le problème, mais ici elle ne propose rien. Le guichet règle ce que l’appli ne sait pas faire."
+                },
+                {
+                  "t": "Le guichet, avec ma pièce d’identité",
+                  "fb": "Oui. Une personne en face, un reçu papier : c’est la porte pour ce que l’appli ne sait pas régler."
+                },
+                {
+                  "t": "Le lien « régulariser mon retrait » reçu par SMS",
+                  "fb": "Un lien reçu n’est jamais une porte : il choisit à votre place, et mène souvent à une copie du site."
+                }
+              ]
+            }
           },
           "acces": {
             "traps": [
@@ -8307,7 +8324,24 @@
               "due": "Le dû est ce que vous avez déjà dépensé à crédit, à rembourser.",
               "cavail": "Le crédit disponible, c’est le plafond moins le dû : ce que vous pouvez encore emprunter. Ce n’est pas votre argent."
             },
-            "where": "Les cartes de crédit sont rares en Algérie : les cartes Edahabia et CIB débitent directement votre compte. Ailleurs, la carte de crédit est courante ; l’onglet « Carte de crédit » montre comment la lire."
+            "where": "Les cartes de crédit sont rares en Algérie : les cartes Edahabia et CIB débitent directement votre compte. Ailleurs, la carte de crédit est courante ; l’onglet « Carte de crédit » montre comment la lire.",
+            "check": {
+              "ask": "À vous : Lina doit payer 45 000 DA de loyer aujourd’hui. Avec cet écran, que se passe-t-il ?",
+              "o": [
+                {
+                  "t": "Elle paie : le solde affiche 48 500 DA",
+                  "fb": "Le solde compte encore 7 300 DA déjà réservés. Disponible : 41 200 DA, ce n’est pas assez."
+                },
+                {
+                  "t": "Elle ne peut pas tout payer : le disponible est de 41 200 DA",
+                  "fb": "Oui. Il lui manque 3 800 DA : elle attend que les achats en attente passent ou s’annulent, ou elle paie en deux fois."
+                },
+                {
+                  "t": "Elle paie : le virement de 12 000 DA couvre la différence",
+                  "fb": "Ce virement est déjà arrivé : il est compté dans le solde. Il ne s’ajoute pas une deuxième fois."
+                }
+              ]
+            }
           },
           "alerte": {
             "alerts": [
@@ -8976,7 +9010,8 @@
               "mail": "E-mail",
               "chat": "Messagerie"
             }
-          }
+          },
+          "gateLeft": "Dernière étape : répondez à la question."
         },
         "toBag": "Ou tout de suite : une heure avec Yasser pour régler ta banque, à prix fixe.",
         "toBagGo": "Mettre l’appel dans le sac →",

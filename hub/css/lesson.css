@@ -1,0 +1,86 @@
+/* The Lanterne's missions (hub/lesson.js, 2026-12-04): one per act, in the act's head. After lanterne.css, whose tokens and
+   blocks (.btn, .k) it uses. Hard ink lines, offset shadows, no radius. RTL: logical properties only. Motion: none. */
+.ms{min-height:9rem}
+.ms-card{display:grid;gap:8px}
+.ms-card__k{font:700 var(--fs-label)/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red-text)}
+:lang(ar) .ms-card__k{letter-spacing:0;text-transform:none;font-family:var(--f-body);font-size:var(--fs-small)}
+.lt-wrap .ms-card__h{font-size:var(--fs-h3);margin:0;line-height:1.1}
+.ms-card__goal{max-width:70ch;font-size:var(--fs-lead, var(--fs-body));line-height:1.45}
+.ms-card__goal b{display:block;font:700 var(--fs-label)/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+:lang(ar) .ms-card__goal b{letter-spacing:0;text-transform:none;font-family:var(--f-body);font-size:var(--fs-small)}
+.ms-card__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.ms-card__min{font:700 var(--fs-small) var(--f-mono);color:var(--muted)}
+.ms-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ms-chip{padding:4px 10px;border:2px solid var(--ink);background:var(--paper, #fff);font-size:var(--fs-small);font-weight:600}
+.ms-chip.is-done{background:var(--right);border-color:var(--right-line)}
+.ms-card__go{justify-self:start}
+.ms-card__st{font-weight:700}
+.ms-panel{margin-top:16px;padding-top:16px;border-top:2px solid var(--ink);display:grid;gap:14px}
+.ms-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.ms-tab{min-height:44px;padding:8px 14px;background:transparent;border:2px solid var(--ink);font-weight:700}
+.ms-tab[aria-current=step]{background:var(--ink);color:var(--cream)}
+.ms-step{display:grid;gap:14px;max-width:76ch}
+.lt-wrap .ms-step__h{font-size:var(--fs-h4);margin:0}
+.ms-step__h:focus{outline:none}.ms-step__h:focus-visible{outline:3px solid var(--teal)}
+.ms-method{display:grid;gap:8px}
+.ms-method li,.ms-think li{display:grid;gap:2px;padding:10px 14px;background:var(--paper, #fff);border:2px solid var(--ink);border-inline-start-width:6px}
+.ms-method b,.ms-think b{font-weight:800}
+.ms-ex,.ms-run{display:grid;gap:12px}
+.ms-think{display:grid;gap:8px;counter-reset:th}
+.ms-think li{border-inline-start-color:var(--amber)}
+.ms-more{justify-self:start}
+/* a case: the channel on top, then the message or the screen */
+.ms-case{display:grid;gap:6px;max-width:520px;padding:12px 14px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--amber)}
+.ms-case--call,.ms-case--note{box-shadow:4px 4px 0 var(--teal)}
+.ms-case--screen{box-shadow:4px 4px 0 var(--ink)}
+.ms-case__k{font:700 var(--fs-label)/1.4 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+:lang(ar) .ms-case__k{letter-spacing:0;font-family:var(--f-body);font-size:var(--fs-small)}
+.ms-case__k b{color:var(--ink)}
+.ms-case__ctx{font-style:italic;color:var(--muted)}
+.ms-case__b{font-size:var(--fs-body);line-height:1.5;overflow-wrap:anywhere}
+.ms-case__bal{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.ms-case__bal b{font:900 var(--fs-h4)/1 var(--f-cond)}
+.ms-case__lines{display:grid;gap:4px}
+.ms-case__lines li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:4px 0;border-bottom:1px dashed rgba(0,0,0,.25)}
+.ms-case__lines li.is-wait{color:var(--muted)}
+.ms-case__w{grid-column:1;font-size:var(--fs-small);font-style:normal}
+.ms-case__lines li.is-wait .ms-case__a{grid-row:1/3;grid-column:2}
+.ms-case__a{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ms-clue{background:var(--amber);color:#241B16;padding:0 2px;outline:2px solid var(--ink)}
+/* questions */
+.ms-qs{display:grid;gap:12px}
+.ms-q{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
+.ms-q__ask{font-weight:800;padding:0;margin-bottom:6px}
+.ms-q__opts{display:grid;gap:8px}
+.ms-opt{min-height:44px;padding:10px 14px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);text-align:start;font-weight:600}
+.ms-opt[aria-pressed=true]{background:var(--amber);box-shadow:1px 1px 0 var(--ink);transform:translate(2px,2px)}
+:dir(rtl) .ms-opt[aria-pressed=true],[dir=rtl] .ms-opt[aria-pressed=true]{transform:translate(-2px,2px)}
+.ms-opt[data-v=right]{background:var(--right);border-color:var(--right-line)}
+.ms-opt[data-v=wrong]{background:var(--retry);border-color:var(--retry-line)}
+.ms-opt:disabled:not([data-v]){opacity:.55}
+.ms-q__fb{padding:10px 14px;border:2px solid var(--ink)}
+.ms-q__fb[data-v=right]{background:var(--right);border-color:var(--right-line)}
+.ms-q__fb[data-v=wrong]{background:var(--retry);border-color:var(--retry-line)}
+.ms-q__fbs{display:grid;gap:6px}
+.ms-q__fbs .ms-q__fb[data-v=wrong]:not(:last-child){opacity:.8}
+.ms-q__ans{display:block;margin-top:6px;padding-top:6px;border-top:1px solid var(--retry-line)}
+.ms-foot{display:grid;gap:10px;justify-items:start}
+.ms-cluenote{padding:8px 12px;border-inline-start:6px solid var(--amber);background:var(--paper, #fff)}
+.ms-end{padding:12px 14px;border:2px solid var(--ink);font-weight:700}
+.ms-end.is-pass{background:var(--right);border-color:var(--right-line)}
+.ms-end.is-short{background:var(--retry);border-color:var(--retry-line)}
+.ms-row{display:flex;flex-wrap:wrap;gap:10px}
+/* the transfer */
+.ms-tcase{display:grid;gap:10px;padding-bottom:14px;border-bottom:2px dashed var(--ink)}
+.ms-tcase__n{font:700 var(--fs-label)/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+:lang(ar) .ms-tcase__n{letter-spacing:0;text-transform:none;font-family:var(--f-body);font-size:var(--fs-small)}
+.ms-reason{display:grid;gap:6px;font-weight:700}
+.ms-reason textarea{font:inherit;font-weight:400;padding:10px 12px;border:2px solid var(--ink);background:var(--paper, #fff);color:var(--ink);min-height:4.5em;resize:vertical;width:100%}
+.ms-msg:empty{display:none}
+.ms-msg{color:var(--red-text);font-weight:700}
+.ms-debrief{display:grid;gap:12px}
+.ms-cmp{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.ms-cmp>div{padding:12px 14px;border:2px solid var(--ink);background:var(--paper, #fff);display:grid;gap:4px;align-content:start}
+.ms-cmp__k{border-inline-start:6px solid var(--teal)!important}
+@media (max-width:599.98px){.ms-case{box-shadow:3px 3px 0 var(--amber)}.ms-panel{margin-inline:-4px}}
+@media print{.ms{display:none}}
