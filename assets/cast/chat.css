@@ -30,6 +30,15 @@
 .nc.is-quiet:not(.is-open) .nc-pill{opacity:.82;box-shadow:2px 2px 0 var(--red)}
 .nc.is-open .nc-pill .nc-face{background-position:calc(100% * 6 / 11) 0}   /* the grin, while he listens */
 
+/* a comic page (the story, Kūro's episode): his face alone, 44 px, tucked away while the reader scrolls down */
+.nc.is-comic .nc-pill{padding:0;gap:0;border-radius:50%;min-height:44px;box-shadow:2px 2px 0 var(--red)}
+.nc[dir=rtl].is-comic .nc-pill{padding:0;box-shadow:-2px 2px 0 var(--red)}
+.nc.is-comic .nc-label{max-width:0;opacity:0}
+.nc.is-comic .nc-face{width:40px;height:40px}
+.nc.is-comic .nc-pill::after{content:none}
+.nc.is-comic{transition:bottom var(--d3) var(--out),opacity var(--d3) linear}
+.nc.is-tucked:not(.is-open){opacity:0;pointer-events:none}
+
 /* the panel */
 .nc-panel{position:absolute;bottom:calc(100% + 14px);inset-inline-end:0;width:min(392px,calc(100vw - 32px));height:min(580px,calc(100vh - 120px));height:min(580px,calc(100svh - 120px));
   display:flex;flex-direction:column;margin:0;padding:0;background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);transform-origin:100% 100%}

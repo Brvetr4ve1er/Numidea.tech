@@ -338,7 +338,24 @@
     // and once more 100 ms after the scroll: a bar that a scroll turns on (the Studio's dock, by its observer) arrives a
     // frame or two later, and the launcher follows it with the scroll rather than on the next second's tick
     var settle = 0;
-    W.addEventListener('scroll', function () { lift(); clearTimeout(settle); settle = setTimeout(lift, 100); }, { passive: true });
+    // on a comic (the story page, Kūro's episode) the art is the page: his face alone, out of the way while the reader
+    // reads down, back on the way up and at the end block; with reduced motion it stays, still
+    var comic = !!(d.body && d.body.classList.contains('st-story-page')) || /\/hub\/lanterne\/kuro(\.html)?$/.test(location.pathname);
+    if (comic) el.root.classList.add('is-comic');
+    var y0 = W.scrollY || 0;
+    var fold = function () {
+      if (!comic || RM) return;
+      var y = W.scrollY || 0, end = d.querySelector('.ht-end'), atEnd = false;
+      if (end) { var r = end.getBoundingClientRect(); atEnd = r.top < innerHeight && r.bottom > 0; }
+      if (innerHeight + y >= d.documentElement.scrollHeight - 4) atEnd = true;
+      var hide = !open && !atEnd && y > y0 + 2 && y > 80 && !el.root.contains(d.activeElement);
+      var show = atEnd || y < y0 - 2 || y <= 80;
+      if (hide && !el.root.classList.contains('is-tucked')) el.root.classList.add('is-tucked');
+      else if (show && el.root.classList.contains('is-tucked')) el.root.classList.remove('is-tucked');
+      y0 = y;
+    };
+    el.root.addEventListener('focusin', function () { el.root.classList.remove('is-tucked'); });
+    W.addEventListener('scroll', function () { fold(); lift(); clearTimeout(settle); settle = setTimeout(lift, 100); }, { passive: true });
     W.addEventListener('resize', function () { beside(); lift(); }, { passive: true });
     var tick = function () {
       var q = playing();
