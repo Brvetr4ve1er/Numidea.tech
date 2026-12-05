@@ -308,7 +308,7 @@ export function lanterne(ctx) {
     if (GAME.find && !existsSync(join(HUB, 'bible', 'art', GAME.find.art))) fail(`hub/src/lanterne/game.json: the Find's art hub/bible/art/${GAME.find.art} is not a file`);
     for (const b of live) { if (!GAME.service[b.slug]) fail(`hub/src/lanterne/game.json: no service for the book « ${b.slug} »`); gameTitles.add(b.title); }
     const enq = ENQ ? json(join(LS, 'enquetes.json')).store : null;
-    const G0 = { pts: GAME.pts, seals: GAME.seals, arcade: GAME.arcade || null, discount: GAME.discount, ranks: GAME.ranks.map((r) => ({ at: r.at, art: r.art, w: r.w, h: r.h, obj: r.obj || null })), find: GAME.find || null, service: GAME.service, wa: GAME.wa,
+    const G0 = { pts: GAME.pts, seals: GAME.seals, arcade: GAME.arcade || null, missions: GAME.missions || null, discount: GAME.discount, ranks: GAME.ranks.map((r) => ({ at: r.at, art: r.art, w: r.w, h: r.h, obj: r.obj || null })), find: GAME.find || null, service: GAME.service, wa: GAME.wa,
       enq: enq ? { store: enq } : null, art: '../bible/art/', root: '../../',
       titles: Object.fromEntries(live.map((b) => [b.slug, b.title])),
       books: live.map((b) => ({ slug: b.slug, store: b.store, migrate: b.migrate || null, acts: ATLAS[b.slug].acts.map((a) => ({ side: !!a.side, d: a.districts })) })) };

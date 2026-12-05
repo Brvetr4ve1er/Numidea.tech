@@ -303,7 +303,7 @@
           a.qs.forEach(function (q) { N++; n += q.grade(); });
         });
         ta.readOnly = true; sub.remove(); msg.textContent = '';
-        var rr = R(); rr.tr = { s: n, n: N }; keep(S); paint();
+        var rr = R(), pb = rr.tr ? (rr.tr.b != null ? rr.tr.b : rr.tr.s) : 0; rr.tr = { s: n, n: N, b: Math.max(n, rr.tr && rr.tr.n === N ? pb : 0) }; keep(S); paint();
         var res = el('div', 'ms-debrief');
         res.appendChild(el('h4', 'ms-step__h', fill(U.trScore, { n: num(n), N: N })));
         var cmp = el('div', 'ms-cmp');
