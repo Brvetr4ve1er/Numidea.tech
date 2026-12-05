@@ -9928,6 +9928,8 @@
     "here": "أنت هنا",
     "tabAria": "@home:tab.aria",
     "tabLanterne": "@home:tab.lanterne",
-    "tabAtelier": "@home:tab.atelier"
+    "tabAtelier": "@home:tab.atelier",
+    "search": "@home:ui.search",
+    "searchRow": "@home:ui.searchRow"
   }
 }
