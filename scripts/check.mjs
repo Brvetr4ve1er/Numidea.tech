@@ -84,6 +84,9 @@
  *                        infinite, no <video loop>; an animated WebP plays a finite number
  *                        of times, ≤ 5 s in all, and only as a data-anim with a
  *                        reduced-motion still
+ *  17c. the Studio's sheets — each page that links hub/style.css links exactly its
+ *                        pieces (scripts/lib/studio-sheets.mjs), in order, right after
+ *                        it; no page shows a class only an unloaded piece styles
  *  18. SEO and structured data — title, 50-160 character descriptions per language,
  *                        og/twitter tags, og:image size, one h1, 404 and embeds noindex,
  *                        robots.txt against the sitemap, hreflang = sitemap, the
@@ -104,6 +107,7 @@ import { renderTarifs } from './build-tarifs.mjs';
 import { applyVoices } from './build-voices.mjs';
 import { renderLegal, markerRegions } from './build-legal.mjs';
 import { LEGAL, missing as legalMissing } from './legal-data.mjs';
+import { PIECES, PAGES as SHEET_PAGES, piecesFor } from './lib/studio-sheets.mjs';
 import { validate as validateVoices, VOICE_CLIENTS } from './voices-data.mjs';
 import { bakeFr, bakeLang } from './build-lang.mjs';
 import { GTAG_ID, GTAG_SRC, GTAG_INLINE, GTAG_INLINE_TAG, GTAG_LOADER_TAG } from './lib/gtag.mjs';
@@ -1464,6 +1468,11 @@ runtimeDeps.length
     // the Librairie's shell and kit, its sheet and the radio moved out of hub/app.js (2026-11-21, measured + 10%)
     'hub/lanterne.js': 61 * kB,        // 2026-11-29: raised to the measured 60,302 (whole kB), PR #58's text size in the Menu (owner: merge the doors); before: 60 kB at 57,791
     'hub/css/lanterne.css': 97 * kB,   // 2026-11-29: raised to the measured 96,269 (whole kB), PR #58's doors row and text size in the Menu (owner: merge the doors); before: 95 kB at 94,286
+    // the Studio's sheet cut in five (2026-11-30, scripts/lib/studio-sheets.mjs): hub/style.css (the shell, under 'hub') and its four pieces
+    'hub/css/studio.css': 96 * kB,  // 94,067 on 2026-11-30, cut from hub/style.css
+    'hub/css/monde.css': 76 * kB,   // 74,198 on 2026-11-30, cut from hub/style.css
+    'hub/css/manuel.css': 54 * kB,  // 52,692 on 2026-11-30, cut from hub/style.css
+    'hub/css/web3-labs.css': 88 * kB, // 86,483 on 2026-11-30, cut from hub/style.css
     // « Le web3, sans fumée » vol. 2, the nine modules (2026-11-22, measured + 10%): 33 districts in 9 acts, each with its lab's
     // markup in its resting state (SPEC 3.13 had guessed 420 kB); its two dictionaries and the labs' French lines, fetched with
     // the labs; the labs' script, loaded when an exercise comes near
@@ -1577,7 +1586,7 @@ runtimeDeps.length
     [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
     [/^(classique\/)?(en\/|ar\/)?tarifs\//, 212 * kB, 'price guide'],          // 211.2 kB (ar) on 2026-11-30 with the dawn studio's home strings; 210.9 kB before it (navbar round two, style system); 187 kB (ar) before
     [/^404\.html$/, 123800, '404'],                               // 2026-11-30 (404 jump fix): 123,800 B, the arcade's script added after DOMContentLoaded instead of a deferred write (+0.1 kB inline); 2026-11-30: 123,620 B measured with every thread of the day merged (palette tokens, phone tabs, arcade); earlier 122,834 B measured after the arcade and Kūro's voice merged (owner: yes); earlier the same day 122,800 B, the kit button made hook-driven so the Studio's .st-btn can wear it (+0.2 kB in styles.css); 2026-11-29: raised to the measured 122,500 B after the bump (PR #54 shop window, PR #58 command bar, the review's 320px Menu rule, all in styles.css); before: 120,000 B
-    [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire)\.html$|^((en|ar)\/)?hub\/lanterne\//, 380 * kB, 'Studio and Librairie'], // 354 kB (ar web3-modules)
+    [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire)\.html$|^((en|ar)\/)?hub\/lanterne\//, 345 * kB, 'Studio and Librairie'], // 333 kB (ar web3-modules) on 2026-11-30 after the Studio sheet's split (scripts/lib/studio-sheets.mjs); 380 before, at 372 (ar hub/index.html)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];
   const cache = new Map();
@@ -1633,15 +1642,17 @@ runtimeDeps.length
 // never with reduced motion. That <img>'s <picture> holds a
 // (prefers-reduced-motion: reduce) <source> naming a still, the <img>'s src
 // is a still, and the animation is the size of the <img>'s box.
+// the Studio's pieces a page loads after hub/style.css (scripts/lib/studio-sheets.mjs), as files
+const studioPieces = (page) => (piecesFor(page.replace(/^hub\//, '')) || []).map((k) => `hub/${PIECES[k]}`);
 // the Studio (hub/) and the character bible (hub/bible/), each against its own page, sheet and folders
 for (const spec of [
-  { page: 'hub/index.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: ['hub/css/carte.css'], name: 'the Studio' },
+  { page: 'hub/index.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: [...studioPieces('hub/index.html'), 'hub/css/carte.css'], name: 'the Studio' },
   { page: 'hub/manuel.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], name: 'the old manual (a forwarding stub since 2026-11-21)' },
   // La Librairie Lanterne (2026-11-21): the shelf and each published atlas, a level down, the Studio's sheet and its own
-  ...LANTERNE_PAGES.map((page) => ({ page, sheet: 'hub/style.css', base: 'hub/lanterne', DIRS: [], extra: ['hub/css/lanterne.css', ...(page === 'hub/lanterne/enquetes.html' ? ['hub/css/enquetes.css'] : [])], name: page === 'hub/lanterne/index.html' ? 'the Librairie (shelf)' : `the Librairie (${page.slice(13, -5)})` })),
-  { page: 'hub/monde.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], name: 'the world' },
-  { page: 'hub/fabrique.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], name: 'the making page' },
-  { page: 'hub/histoire.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: ['hub/css/histoire.css'], name: 'the story (La dernière page)' },
+  ...LANTERNE_PAGES.map((page) => ({ page, sheet: 'hub/style.css', base: 'hub/lanterne', DIRS: [], extra: [...studioPieces(page), 'hub/css/lanterne.css', ...(page === 'hub/lanterne/enquetes.html' ? ['hub/css/enquetes.css'] : [])], name: page === 'hub/lanterne/index.html' ? 'the Librairie (shelf)' : `the Librairie (${page.slice(13, -5)})` })),
+  { page: 'hub/monde.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: studioPieces('hub/monde.html'), name: 'the world' },
+  { page: 'hub/fabrique.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: studioPieces('hub/fabrique.html'), name: 'the making page' },
+  { page: 'hub/histoire.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: [...studioPieces('hub/histoire.html'), 'hub/css/histoire.css'], name: 'the story (La dernière page)' },
   { page: 'hub/bible/index.html', sheet: 'hub/bible/style.css', base: 'hub/bible', DIRS: ['hub/bible/art'], name: 'the bible' },
   // the three brand books (R09): one sheet, each page's own img folder
   { page: 'hub/brand/almaflow/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/almaflow', DIRS: ['hub/brand/almaflow/img'], extra: ['hub/brand/almaflow/social.css'], name: 'the AlmaFlow brand book' },
@@ -1763,7 +1774,7 @@ for (const spec of [
   for (const [own, m] of [sheet, ...(spec.extra || [])].flatMap((f) => [...read(f).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g)].map((m) => [f, m]))) {
     if (!local(m[2])) continue;
     nUrl++;
-    const f = normalize(join(dirname(own === 'hub/css/enquetes.css' ? own : sheet), m[2].split(/[?#]/)[0])).replace(/\\/g, '/');
+    const f = normalize(join(dirname(own), m[2].split(/[?#]/)[0])).replace(/\\/g, '/');
     (named.get(f) || named.set(f, new Set()).get(f)).add('url()');
     exists(f);
   }
@@ -1793,6 +1804,56 @@ for (const spec of [
   if (/<video\b[^>]*\sloop\b/i.test(src)) hubErr.push(`${page} has a <video loop>`);
   hubErr.length ? bad(`hub art and motion (${spec.name}): ` + hubErr.join('; '))
     : ok(`hub art and motion (${spec.name}): ${nImg} images and ${nSource} sources, each with alt, its box = its widest file, w descriptors and ratios true; ${nFull} viewer files sized; ${nUrl} CSS url()s; ${published.length} files in ${DIRS.join(" and ") || "no art folder"}, all named; ${animRefs.length} animations, each a data-anim with a reduced-motion still, finite and ≤ ${MOTION_MS} ms (${loops.join(', ')}); no infinite, no <video loop>`);
+}
+
+/* 17c — the Studio's sheets, page by page */
+// hub/style.css is the shell; the pieces in hub/css (studio, monde, manuel,
+// web3-labs) load only on the pages scripts/lib/studio-sheets.mjs gives them,
+// right after style.css (2026-11-30, the split). Every built page that links
+// style.css (hub/, en/hub/, ar/hub/) links exactly its map's pieces, in order,
+// as the links straight after it; the map names no page that is not built; and
+// no page shows a class (class="…" in its markup) that only a piece it does not
+// load styles, the drift a page change or a moved rule would bring.
+{
+  const errs = [];
+  const SHEET_RE = new RegExp(`^hub/(?:style\\.css|${Object.values(PIECES).map((f) => f.replace(/[.]/g, '\\.')).join('|')})$`);
+  const walk = (d) => existsSync(join(ROOT, d)) ? readdirSync(join(ROOT, d), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${d}/${e.name}`) : e.name.endsWith('.html') ? [`${d}/${e.name}`] : []) : [];
+  // each piece's selectors, with the classes each needs (what sits in :is(), :not(), :has() or an attribute is left out: looser)
+  const selectorsOf = (css) => [...css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@[a-z-]*keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '').matchAll(/(?:^|[{};])\s*([^{}@;]+)\{/g)]
+    .flatMap((m) => m[1].split(/,(?![^(]*\))/)).map((text) => text.trim()).filter(Boolean)
+    .map((text) => { let x = text.replace(/\[[^\]]*\]/g, ''); for (let i = 0; i < 4; i++) x = x.replace(/:[a-z-]+\([^()]*\)/g, ''); return { text, cls: [...x.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((t) => t[1]) }; });
+  const selectors = new Map();
+  for (const [k, f] of Object.entries(PIECES)) {
+    if (!existsSync(join(ROOT, 'hub', f)) || !read(`hub/${f}`).trim()) { errs.push(`hub/${f} (the ${k} piece) is missing or empty`); continue; }
+    selectors.set(f, selectorsOf(read(`hub/${f}`)));
+  }
+  const seen = new Set();
+  let nPages = 0, nLinks = 0;
+  for (const file of [...walk('hub'), ...walk('en/hub'), ...walk('ar/hub')]) {
+    const html = read(file).replace(/<!--[\s\S]*?-->/g, '');
+    const links = [...html.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)].map((m) => ({ tag: m[0], at: m.index, end: m.index + m[0].length, f: (/\shref="([^"?#]+)/.exec(m[0]) || [])[1] }))
+      .map((l) => ({ ...l, path: l.f && posix.normalize(posix.join(posix.dirname(file), l.f)) }));
+    const ours = links.filter((l) => l.path && SHEET_RE.test(l.path));
+    if (!ours.length || ours[0].path !== 'hub/style.css') { if (ours.length) errs.push(`${file} links ${ours[0].path} without hub/style.css first`); continue; }
+    const page = file.replace(/^(?:en|ar)\//, '').replace(/^hub\//, '');
+    const want = piecesFor(page);
+    if (!want) { errs.push(`${file} links hub/style.css but scripts/lib/studio-sheets.mjs has no entry for hub/${page}`); continue; }
+    seen.add(page); nPages++; nLinks += ours.length;
+    const got = ours.map((l) => l.path), exp = ['hub/style.css', ...want.map((k) => `hub/${PIECES[k]}`)];
+    if (got.join() !== exp.join()) errs.push(`${file} links ${got.join(', ')}; the map gives ${exp.join(', ')}`);
+    else for (let i = 1; i < ours.length; i++) if (!/^\s*$/.test(html.slice(ours[i - 1].end, ours[i].at))) errs.push(`${file}: ${ours[i].path} does not follow ${ours[i - 1].path} straight away (the cascade's order)`);
+    if (file.startsWith('hub/')) {
+      // a selector all of whose classes the page's markup shows, in a piece the page does not load
+      const shown = new Set([...html.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean));
+      const lost = [];
+      for (const [k, f] of Object.entries(PIECES)) if (!want.includes(k)) for (const sel of selectors.get(f) || [])
+        if (sel.cls.length && sel.cls.every((c) => shown.has(c))) lost.push(`${sel.text} (${f})`);
+      if (lost.length) errs.push(`hub/${page} shows what only a piece it does not load styles: ${lost.slice(0, 6).join('; ')}${lost.length > 6 ? ` and ${lost.length - 6} more` : ''}`);
+    }
+  }
+  for (const k of Object.keys(SHEET_PAGES)) if (!k.includes('*') && !seen.has(k)) errs.push(`scripts/lib/studio-sheets.mjs names hub/${k}, which no built page is`);
+  errs.length ? bad('the Studio\'s sheets: ' + errs.join('; '))
+    : ok(`the Studio's sheets: ${nPages} pages link style.css and exactly their pieces (${nLinks} links, scripts/lib/studio-sheets.mjs), in order; no page shows a class only an unloaded piece styles`);
 }
 
 /* 18 — SEO and structured data */

@@ -64,6 +64,7 @@ import { loadDicts } from './lib/i18n.mjs';
 import { AYN } from './lib/ayn.mjs';
 import { WORDMARK } from './lib/wordmark.mjs';
 import { lanterne } from './lib/lanterne.mjs';
+import { sheetLinks } from './lib/studio-sheets.mjs';
 import { carte, CARTE_HOSTS } from './lib/carte.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -300,6 +301,13 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const attr = (s) => esc(s).replace(/"/g, '&quot;');
 const pageSrc = readFileSync(join(SRC, 'page.html'), 'utf8');
 let html = pageSrc;
+/* the Studio's sheets (2026-11-30): style.css, the shell, then the pieces this page uses (scripts/lib/studio-sheets.mjs) */
+const STYLE_LINK = '<link rel="stylesheet" href="style.css?v={{stamp}}">';
+const withSheets = (h, page, prefix = '') => {
+  if (h.split(STYLE_LINK.replace('href="', `href="${prefix}`)).length !== 2) fail(`the head of hub/${page}: style.css's link not found once`);
+  return h.replace(STYLE_LINK.replace('href="', `href="${prefix}`), sheetLinks(page, prefix));
+};
+html = withSheets(html, 'index.html');
 for (const [slug] of CASES) html = html.replace(`<!-- CASE:${slug} -->`, fragments[slug] ? `<!-- CASE:${slug} -->\n${fragments[slug]}` : `<!-- CASE:${slug} -->`);
 /* The manual (hub/manuel.html, 2026-11-16): the Studio's head, re-addressed
    (its own address in og:url, the hreflang links and the canonical the head
@@ -334,19 +342,19 @@ let manual = '';
 /* The world (hub/monde.html, 2026-11-18): the same head again, and
    hub/src/monde.html as its body: the codex, the personal dossiers 06 to
    08, the Lab and the diary, which were the Studio's until then. */
-let monde = headFor('monde.html', 'world.ui', 'Le monde') + readFileSync(join(SRC, 'monde.html'), 'utf8');
+let monde = withSheets(headFor('monde.html', 'world.ui', 'Le monde'), 'monde.html') + readFileSync(join(SRC, 'monde.html'), 'utf8');
 /* La fabrique (hub/fabrique.html, 2026-11-19): the same head again, and hub/src/fabrique.html as its body: the owner's
    "Outside the Artboard" as four scenes (what you get, at the published price), then the application's six lessons and
    the web3 engineering track's six, published as education (OWNER-ANSWERS.md, 2026-11-18). */
-let fab = headFor('fabrique.html', 'fab.ui', 'La fabrique') + readFileSync(join(SRC, 'fabrique.html'), 'utf8');
+let fab = withSheets(headFor('fabrique.html', 'fab.ui', 'La fabrique'), 'fabrique.html') + readFileSync(join(SRC, 'fabrique.html'), 'utf8');
 /* La dernière page (hub/histoire.html, 2026-11-30): the owner's nine-picture story read as a webtoon, out of the world's
    dossier 09 (which keeps a cover that leads here). The same head again, plus its own sheet, and hub/src/histoire.html. */
-let story = headFor('histoire.html', 'story.ui', 'La dernière page').replace('</head>', '<link rel="stylesheet" href="css/histoire.css?v={{stamp}}">\n</head>') + readFileSync(join(SRC, 'histoire.html'), 'utf8');
+let story = withSheets(headFor('histoire.html', 'story.ui', 'La dernière page'), 'histoire.html').replace('</head>', '<link rel="stylesheet" href="css/histoire.css?v={{stamp}}">\n</head>') + readFileSync(join(SRC, 'histoire.html'), 'utf8');
 /* Markup in a dictionary value is allowed only where the page applies it as
    markup (data-i18n-html). The home's Arabic wraps Latin names in <bdi>; a
    text key gets the same isolation as Unicode (FSI ... PDI), so no tag is ever
    printed. Anything else with a '<' is refused. */
-const LANT = lanterne({ HUB, SRC, DICT, LANGS, fail, notes, esc, pageSrc, headEnd, swap, RADIO, RUNTIME_OLD, RUNTIME });
+const LANT = lanterne({ HUB, SRC, DICT, LANGS, fail, notes, esc, pageSrc, headEnd, swap, RADIO, RUNTIME_OLD, RUNTIME, withSheets });
 if (LANT) { manual = LANT.out.find((o) => o.name === 'manuel.html').html; for (const g of LANT.generated) GENERATED.add(g); }
 const LPAGES = LANT ? LANT.out.filter((o) => o.page) : [];
 const htmlKeys = new Set([...(html + manual + monde + fab + story + LPAGES.map((o) => o.html).join('')).matchAll(/\sdata-i18n-html="([^"]+)"/g)].map((m) => m[1]));
