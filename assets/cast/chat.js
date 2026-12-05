@@ -411,6 +411,15 @@
     if (d.elementsFromPoint) [x0 + 12, (x0 + x1) / 2, x1 - 12].forEach(function (x) {
       [vh - 12, vh - 40].forEach(function (y) { d.elementsFromPoint(x, y).forEach(function (e) { take(fixedOf(e)); }); });
     });
+    // and never over a page's main call to action (the home's « Demander mon Aperçu gratuit » reaches the phone's corner
+    // at 390 px): where one crosses the launcher's resting place, the launcher stands just above it
+    var pr = el.pill.getBoundingClientRect(), ph = pr.height || 56, px0 = pr.width ? pr.left : x0, px1 = pr.width ? pr.right : x1;
+    [].forEach.call(d.querySelectorAll('.btn-primary,[data-chat-clear]'), function (b) {
+      if (el.root.contains(b)) return;
+      var r = b.getBoundingClientRect(); if (!r.width || !r.height) return;
+      var bot = vh - 16 - up, top = bot - ph;
+      if (r.right > px0 && r.left < px1 && r.bottom > top && r.top < bot && r.top > vh * .5) up = Math.max(up, vh - r.top + 8);
+    });
     var v = Math.round(up) + 'px';
     if (el.root.style.getPropertyValue('--nc-lift') !== v) el.root.style.setProperty('--nc-lift', v);
   }
