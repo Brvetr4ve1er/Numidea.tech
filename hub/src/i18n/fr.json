@@ -9015,7 +9015,10 @@
         },
         "toBag": "Ou tout de suite : une heure avec Yasser pour régler ta banque, à prix fixe.",
         "toBagGo": "Mettre l’appel dans le sac →",
-        "ogAlt": "Ma banque, sans piège, livre VIII de la Librairie Lanterne : un dessin de Yasser lisant une alerte sur son téléphone, un hameçon rouge au-dessus de l’écran, et Kūro le chat noir qui tend la patte"
+        "ogAlt": "Ma banque, sans piège, livre VIII de la Librairie Lanterne : un dessin de Yasser lisant une alerte sur son téléphone, un hameçon rouge au-dessus de l’écran, et Kūro le chat noir qui tend la patte",
+        "plate": {
+          "block": "La nuit, à son bureau, Yasser appelle sa banque pour bloquer sa carte ; Kūro, sur le bureau, pose la patte sur la carte. Un gros bouton rouge, un carnet ouvert, un cadenas."
+        }
       }
     },
     "book": {},
