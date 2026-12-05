@@ -350,4 +350,22 @@ var I18N = {
   /* the language row at the top (owner's decision 6, 2026-11-28) */
   'langOffer.k': 'Aussi en',
   'langOffer.aria': 'Cette page dans une autre langue',
+  /* the home hero (2026-12-05): the terminal, the letter, the prologue */
+  'hero.tProjet': 'Projet',
+  'hero.tFiche': 'Fiche',
+  'hero.tLien': 'Lien',
+  'hero.open': 'Ouvrir <span aria-hidden="true">→</span>',
+  'hero.site': 'Ouvrir le site <span aria-hidden="true">↗</span>',
+  'hero.sheet': 'Voir la planche <span aria-hidden="true">→</span>',
+  'hero.slots': 'Projets livrés',
+  'hero.fClient': 'Client',
+  'hero.fSector': 'Secteur',
+  'hero.letterK': 'Lettre à votre futur site',
+  'hero.greet': 'Cher futur client,',
+  'hero.l1': 'je construis la page d’accueil de votre futur site,',
+  'hero.l2': 'avec votre vrai contenu,',
+  'hero.l3': 'vous la voyez avant de payer,',
+  'hero.l4': 'et en cinq jours ouvrés, vous décidez.',
+  'hero.sign': '— Yasser, <span lang="ar" dir="rtl">نوميديا</span>',
+  'hero.prologue': 'Prologue · avant l’aube',
 };

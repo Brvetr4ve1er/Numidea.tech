@@ -12,15 +12,8 @@
   border:3px solid var(--d-ink);box-shadow:var(--drop-8,8px 8px) 0 var(--d-hot);background:var(--d-cream);outline:2px solid var(--d-cream);outline-offset:0;overflow:hidden;overflow:clip;
   -webkit-tap-highlight-color:transparent;color:var(--d-cream)}
 @media (min-width:600px){.dawn{aspect-ratio:5/4;max-height:64svh}}
-@media (min-width:960px){
-  main.wrap>section.hero-pro.has-dawn>.dawn{grid-column:7/-1;grid-row:1/span 2;align-self:center;aspect-ratio:auto;height:min(76svh,700px);max-height:none}
-  main.wrap>section.hero-pro.has-dawn>.offer-h,main.wrap>section.hero-pro.has-dawn>.offer-body{grid-column:1/span 6}
-}
-/* phone: the scene first, then the title and the two buttons, all in the first screen */
-@media (max-width:959.98px){
-  main.wrap>section.hero-pro.has-dawn{row-gap:var(--s-4)}
-  main.wrap>section.hero-pro.has-dawn>.dawn{order:-1;max-width:640px}
-}
+/* the prologue under the hero (2026-12-05): the stage takes the page's column */
+@media (min-width:960px){.prologue>.dawn{aspect-ratio:auto;height:min(76svh,700px);max-height:none}}
 .dawn__poster,.dawn canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dawn__poster{object-fit:cover;object-position:62% 60%}
 .dawn canvas{opacity:0;transition:opacity .4s}
@@ -114,26 +107,11 @@ html[dir="rtl"] .dawn__end h3{font-family:var(--font-ar-body);text-transform:non
 .dawn__hud[hidden]{display:none}
 /* phone: the caption is a strip under the picture, so it never hides what you have to touch; the two offer
    buttons come right after the title so the first screen holds the scene, the promise and the way to ask */
-@media (max-width:959.98px){
-  main.wrap>section.hero-pro.has-dawn>.offer-body{display:flex;flex-direction:column}
-  main.wrap>section.hero-pro.has-dawn>.offer-body>.offer-cta{order:-1;margin-bottom:var(--s-4)}
-}
 @media (max-width:599.98px){
   .dawn{aspect-ratio:1/1;max-height:60svh}
   .dawn canvas,.dawn__hot{top:0;bottom:auto;height:calc(100% - var(--cap,0px))}
   .dawn__say{inset-inline:0;bottom:0;max-width:none;border-width:2px 0 0;box-shadow:none;font-size:14px;padding:8px 10px}
   .dawn__say .dawn__act{margin-top:6px}
-}
-/* a short screen (2026-11-30 verify: a laptop at 150%, 960×600, and a phone on its side, 844×390, put the Aperçu
-   button under the fold): the offer's words keep the first screen and the scene gives way, never goes.
-   From 960px and up to 700px tall the title steps down a size and the rows sit closer; under 960px and 480px tall
-   the scene follows the offer instead of leading it (the title, the two buttons, then the scene). */
-@media (min-width:960px) and (max-height:700px){
-  main.wrap>section.hero-pro.has-dawn{row-gap:var(--s-4)}
-  main.wrap>section.hero-pro.has-dawn>.offer-h{font-size:clamp(1.75rem,3.2vw,2.5rem)}
-}
-@media (max-width:959.98px) and (max-height:480px){
-  main.wrap>section.hero-pro.has-dawn>.dawn{order:0}
 }
 /* the caption keeps its height when the face lands (2026-11-30 verify: at 1024px the French caption ran on three
    lines in the fallback and two in Geist, 91→69; the box is border-box, so its 20px of padding and 4px of border count): where it is narrow (the scene's column from 960 to 1279px) it

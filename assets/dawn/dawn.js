@@ -613,7 +613,8 @@
       s.b.hidden = x1 - x0 < 30 || y1 - y0 < 30;
       w = Math.max(44, x1 - x0); h = Math.max(44, y1 - y0);
       var cx = Math.min(cw - w / 2, Math.max(w / 2, (x0 + x1) / 2)), cy = Math.min(ch - h / 2, Math.max(h / 2, (y0 + y1) / 2));
-      s.b.style.left = cx + 'px'; s.b.style.top = cy + 'px'; s.b.style.width = w + 'px'; s.b.style.height = h + 'px';
+      // placed by transform from the stage's corner (2026-12-05): moving left/top counted as a layout shift each time the stage resized
+      s.b.style.left = '0'; s.b.style.top = '0'; s.b.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)'; s.b.style.width = w + 'px'; s.b.style.height = h + 'px';
       s.b.dataset.al = cx < cw / 3 ? 's' : cx > cw * 2 / 3 ? 'e' : '';
     });
   }
