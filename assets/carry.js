@@ -187,8 +187,14 @@
   var go = function () {
     var s = document.createElement('script'); s.src = src; s.async = true; document.head.appendChild(s);
   };
+  // the chat launcher (cast/chat.js, « Parler à Yasser ») comes in at load, before the idle wait: it must be there from
+  // the first screen (owner survey, 2026-11-30); it is small and never runs before the first paint
+  var chat = function () {
+    if (window.NumideaChat) return;
+    var c = document.createElement('script'); c.src = me.src.replace(/carry\.js(\?|$)/, 'cast/chat.js$1'); c.async = true; document.head.appendChild(c);
+  };
   var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(go, { timeout: 4000 }); };
-  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+  if (document.readyState === 'complete') { chat(); idle(); } else window.addEventListener('load', function () { chat(); idle(); });
 })();
 
 /* The home's dawn studio (assets/dawn/dawn.js, 2026-11-30): only on a page that has the stage (.dawn), fetched once

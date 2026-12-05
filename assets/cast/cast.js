@@ -408,7 +408,21 @@
   /* ---------- wiring ---------- */
   var pets = [];
   function wire() {
-    el.btn.addEventListener('click', function () { lastAct = now(); isOpen() ? close(false) : open(); });
+    // the chat on every page (chat.js) owns the conversation: the dock's card opens it; the dock's own panel stays only
+    // as the fallback for a page where chat.js did not load
+    el.btn.addEventListener('click', function () { lastAct = now(); hideSay(); if (W.NumideaChat) return W.NumideaChat.toggle(); isOpen() ? close(false) : open(); });
+    // what the chat says, the dock plays: thinking, then the reply's face, gesture and Kūro's reaction; a failure shrugs
+    W.addEventListener('numidea:chat', function (e) {
+      var x = e.detail || {};
+      if (x.state !== 'think' && x.state !== 'fail' && x.state !== 'reply') return;   // listen / idle / talk / done are for the animation layer
+      lastAct = now(); hideSay();
+      if (x.state === 'think') { setMood('glasses'); face('glasses'); pose('think', 0); return; }
+      setMood('base');
+      if (x.state === 'fail') { pose('shrug', M(30)); return; }
+      unpose('think');
+      hold(ACT[x.act] || EMO[x.emotion] || 'base', M(22));
+      if (x.kuro && x.kuro !== 'none' && KR.indexOf(x.kuro) >= 0) setTimeout(function () { kreact(x.kuro); }, M(2));
+    });
     el.close.addEventListener('click', function () { close(true); });
     el.sayX.addEventListener('click', function () { clearTimeout(sayT); hideSay(); });
     el.min.addEventListener('click', function () {
@@ -561,7 +575,7 @@
     for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
       var es = d.elementsFromPoint(x + w * (i + .5) / 3, y + h * (j + .5) / 3);
       for (var k = 0; k < es.length; k++) {
-        var e = es[k]; if (el.root.contains(e)) continue;
+        var e = es[k]; if (el.root.contains(e) || (e.closest && e.closest('.nc'))) continue;   // nor the chat launcher, which makes room for the dock
         if (e === d.body || e === html) break;
         var n = e.firstChild, txt = false;
         for (; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) { txt = true; break; }

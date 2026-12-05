@@ -1,0 +1,407 @@
+/* ============================================================
+   Numidea Labs — the chat on every page: « Parler à Yasser » (2026-12, owner survey of 2026-11-30, every pick « a »).
+   vanilla, no deps. assets/carry.js loads it once the page has loaded (and 404.html by its own tag); it fetches its own
+   sheet (chat.css) from this folder.
+
+   · One launcher, always there: a pill with Yasser's face, bottom corner (left in Arabic), from the first screen on, above
+     the phone's safe area and any bar fixed to the bottom (the phone's « Accès rapide » tabs). On a phone it is his face
+     alone, with a speech mark, so it covers no button; while a game plays (the arcade, the night stall) it is his face
+     alone everywhere. It never speaks unasked.
+   · One panel: a card above the pill on wide screens, a bottom sheet (75 % of the screen) on phones.
+   · Memory: the conversation lives on this device for 7 days (localStorage), so it follows the visitor from page to page
+     and tab to tab; « Nouvelle conversation » clears it. Nothing leaves the browser but the question, the page's kind,
+     its title and a short note of what is on screen.
+   · Page-aware: the route gets the page kind (a fixed list), its title and a note (the section the visitor is reading,
+     the rules of the game that is open, or what a page registers with NumideaChat.context(fn)); the server adds its own
+     written fact card for that kind of page (api/yasser.js).
+   · Honest failure: a failed answer keeps the question, says so, and offers « Réessayer »; after two failures in a row,
+     or when the route is off (no key: 503), WhatsApp with the question already written.
+   · The dock cast (cast.js) hears it: 'numidea:chat' events ({state: think | reply | fail, emotion, act, kuro}; also listen / idle while typing, talk {text} / done as a line shows) drive his
+     face, a pose and Kūro's reaction. Its own card opens this panel.
+   API for other parts of the site: NumideaChat.open(prompt?), .close(), .toggle(), .context(fn), .isOpen().
+   Not on the legacy theme (classique/, frozen) nor WorkspaceHQ (a product page with its own console and policy).
+   ============================================================ */
+(function () {
+  var d = document, W = window, html = d.documentElement, P = location.pathname;
+  if (W.NumideaChat) return;
+  if (/^\/(classique|workspacehq)\//.test(P) || /\/embed\//.test(P)) return;
+  if (!W.fetch || !d.body || !d.querySelector) return;
+
+  var me = d.currentScript || d.querySelector('script[src*="cast/chat.js"]');
+  var src = me ? me.src : '/assets/cast/chat.js';
+  var BASE = src.replace(/chat\.js(\?.*)?$/, ''), Q = (src.split('?')[1] ? '?' + src.split('?')[1] : '');
+  var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var WA = '213672412578';
+  var KEY = 'numidea-chat', DAYS = 7, KEEP = 30, SEND = 12;
+
+  var lang = function () { var l = (html.getAttribute('lang') || 'fr').slice(0, 2).toLowerCase(); return l === 'en' || l === 'ar' ? l : 'fr'; };
+  var rtl = function () { return html.getAttribute('dir') === 'rtl' || lang() === 'ar'; };
+
+  /* ---------- the words (FR and AR reviewed by the copy thread, 2026-11-30: the interface says « vous »;
+     French spaces per BRAND.md: U+00A0 before « : », U+202F before ; ! ?) ---------- */
+  var S = {
+    fr: {
+      pill: 'Parler à Yasser', name: 'Yasser', fresh: 'Nouvelle conversation', close: 'Fermer',
+      ph: 'Posez votre question…', send: 'Envoyer', think: 'Yasser réfléchit…',
+      hello: 'Salut. Une question sur cette page, un cours, un jeu ou ton projet ? Vas-y.',
+      err: 'La réponse n’est pas arrivée. Votre message est toujours là.',
+      slow: 'Trop de messages d’un coup. Patientez une minute, puis réessayez.',
+      off: 'Le chat est en pause. Écrivez-nous sur WhatsApp : réponse le jour ouvré suivant.',
+      retry: 'Réessayer', wa: 'Écrire plutôt sur WhatsApp', human: 'Parler à un humain (WhatsApp)',
+      ctx: 'Sur cette page : ', note: 'Réponses écrites par une voix IA. N’y mettez pas de données personnelles.',
+      waText: 'Bonjour Numidea Labs, ma question depuis le site : ',
+      chips: {
+        course: ['Explique-moi cette leçon simplement', 'Donne-moi un exemple concret'],
+        game: ['Comment on joue ?', 'Un indice, sans spoiler'],
+        episode: ['C’est qui, Kūro ?', 'Un indice, sans spoiler'],
+        lanterne: ['Par quel cours commencer ?', 'C’est gratuit ?'],
+        tarifs: ['Quelle formule pour mon projet ?', 'C’est quoi, l’Aperçu gratuit ?'],
+        any: ['Quel service pour mon projet ?', 'C’est quoi, l’Aperçu gratuit ?']
+      }
+    },
+    en: {
+      pill: 'Talk to Yasser', name: 'Yasser', fresh: 'New conversation', close: 'Close',
+      ph: 'Ask your question…', send: 'Send', think: 'Yasser is thinking…',
+      hello: 'Hey. A question about this page, a lesson, a game or your project? Go ahead.',
+      err: 'The answer didn’t arrive. Your message is still here.',
+      slow: 'Too many messages at once. Wait a minute, then try again.',
+      off: 'The chat is paused. Message us on WhatsApp: we reply the next working day.',
+      retry: 'Try again', wa: 'Message us on WhatsApp instead', human: 'Talk to a human (WhatsApp)',
+      ctx: 'On this page: ', note: 'Answers are written by an AI voice. Don’t share personal data.',
+      waText: 'Hello Numidea Labs, my question from the website: ',
+      chips: {
+        course: ['Explain this lesson simply', 'Give me a concrete example'],
+        game: ['How do I play?', 'A hint, no spoilers'],
+        episode: ['Who is Kūro?', 'A hint, no spoilers'],
+        lanterne: ['Which course should I start with?', 'Is it free?'],
+        tarifs: ['Which package fits my project?', 'What is the free Preview?'],
+        any: ['Which service fits my project?', 'What is the free Preview?']
+      }
+    },
+    ar: {
+      pill: 'كلّم ياسر', name: 'ياسر', fresh: 'محادثة جديدة', close: 'إغلاق',
+      ph: 'اكتب سؤالك…', send: 'إرسال', think: 'ياسر يفكّر…',
+      hello: 'أهلاً. عندك سؤال عن هذه الصفحة أو درس أو لعبة أو مشروعك؟ تفضّل.',
+      err: 'لم يصل الردّ. رسالتك ما زالت هنا.',
+      slow: 'رسائل كثيرة دفعة واحدة. انتظر دقيقة ثم أعد المحاولة.',
+      off: 'الدردشة متوقّفة الآن. راسلنا على واتساب، نردّ في يوم العمل التالي.',
+      retry: 'أعد المحاولة', wa: 'أو راسلنا على واتساب', human: 'كلّم شخصاً (واتساب)',
+      ctx: 'في هذه الصفحة: ', note: 'الردود تكتبها أداة ذكاء اصطناعي. لا تشارك بيانات شخصية.',
+      waText: 'مرحباً Numidea Labs، سؤالي من الموقع: ',
+      chips: {
+        course: ['اشرح لي هذا الدرس ببساطة', 'أعطني مثالاً ملموساً'],
+        game: ['كيف ألعب؟', 'تلميح من دون حرق الحلّ'],
+        episode: ['من هو كورو؟', 'تلميح من دون حرق الحلّ'],
+        lanterne: ['بأيّ درس أبدأ؟', 'هل الدروس مجانية؟'],
+        tarifs: ['أيّ باقة تناسب مشروعي؟', 'ما هي المعاينة المجانية؟'],
+        any: ['أيّ خدمة تناسب مشروعي؟', 'ما هي المعاينة المجانية؟']
+      }
+    }
+  };
+  var s = function (k) { return (S[lang()] || S.fr)[k]; };
+
+  /* ---------- where the visitor is ---------- */
+  var COURSES = /^\/hub\/lanterne\/(argent|banque|cours-du-soir|marque|outils|route|web3|web3-modules)(\.html)?$/;
+  function playing() {
+    if (html.classList.contains('arc-on') || d.querySelector('.arc-host')) return true;
+    var g = d.querySelector('[data-enq]'), sc = g && !g.hidden && g.getAttribute('data-screen');
+    return !!(sc && sc !== 'door');
+  }
+  function kind() {
+    if (playing()) return 'game';
+    var p = P.replace(/^\/(en|ar)\//, '/');
+    if (d.querySelector('meta[name="robots"][content*="noindex"]') && !/^\/(hub|comptoir|legal)\//.test(p)) return 'lost';
+    if (p === '/' || p === '/index.html') return 'home';
+    if (/^\/tarifs\//.test(p)) return 'tarifs';
+    if (/^\/hub\/lanterne\/kuro(\.html)?$/.test(p)) return 'episode';
+    if (/^\/hub\/lanterne\/(jeu|enquetes)(\.html)?$/.test(p)) return 'game';
+    if (COURSES.test(p)) return 'course';
+    if (/^\/hub\/lanterne\//.test(p)) return 'lanterne';
+    if (/^\/hub\/bible\//.test(p)) return 'bible';
+    if (/^\/hub\/brand\//.test(p) || /^\/scene\//.test(p)) return 'work';
+    if (/^\/hub\//.test(p)) return 'studio';
+    if (/^\/comptoir\//.test(p)) return 'comptoir';
+    if (/^\/carte\//.test(p)) return 'carte';
+    if (/^\/legal\//.test(p)) return 'legal';
+    return 'other';
+  }
+  var txt = function (n) { return n ? (n.textContent || '').replace(/\s+/g, ' ').trim() : ''; };
+  function title() { return (d.title || '').replace(/\s*[|—]\s*Numidea Labs\s*$/, '').trim().slice(0, 90); }
+  var provider = null;
+  // what is on the screen, in a few words: a page's own provider, the open game's rules, or the section being read
+  function note() {
+    try { if (provider) { var v = provider(); if (v) return String(v).slice(0, 360); } } catch (e) {}
+    var arc = d.querySelector('.arc-modal,.arc-inline');
+    if (arc) return [txt(arc.querySelector('.arc-title')), txt(arc.querySelector('.arc-how')), txt(arc.querySelector('.arc-keys')), txt(arc.querySelector('.arc-live'))].filter(Boolean).join(' / ').slice(0, 360);
+    var m = d.querySelector('meta[name="chat-context"]');
+    if (m && m.content) return m.content.slice(0, 360);
+    var h1 = txt(d.querySelector('main h1, h1'));
+    // the last heading above 40 % of the screen: the section the visitor is reading now
+    var cur = '', line = innerHeight * .4;
+    [].forEach.call(d.querySelectorAll('main h2, main h3, article h2, article h3, section h2'), function (h) {
+      var r = h.getBoundingClientRect(); if (r.height && r.top < line) cur = txt(h);
+    });
+    return (h1 + (cur && cur !== h1 ? ' / ' + cur : '')).slice(0, 360);
+  }
+
+  /* ---------- memory: this device, 7 days ---------- */
+  var mem = (function () {
+    try { var v = JSON.parse(W.localStorage.getItem(KEY) || 'null'); if (v && v.m && Date.now() - (v.t || 0) < DAYS * 864e5) return v; } catch (e) {}
+    return { t: Date.now(), m: [] };
+  })();
+  function save() { mem.t = Date.now(); mem.m = mem.m.slice(-KEEP); try { W.localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }
+  // the turns the route gets: the last ones, answered or not, alternating, ending on the visitor's
+  function history() {
+    var out = [];
+    mem.m.forEach(function (x) { var role = x.r === 'u' ? 'user' : 'assistant'; if (out.length && out[out.length - 1].role === role) out[out.length - 1].content = x.c; else out.push({ role: role, content: x.c }); });
+    out = out.slice(-SEND); while (out.length && out[0].role !== 'user') out.shift();
+    return out;
+  }
+  // the question waiting for an answer: the last turn is the visitor's (an answer failed, or the page changed mid-way)
+  var pending = function () { var l = mem.m[mem.m.length - 1]; return l && l.r === 'u'; };
+
+  /* ---------- build ---------- */
+  var el = {}, busy = false, fails = 0, lastErr = '', open = false;
+  var mk = function (tag, cls, parent, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; if (parent) parent.appendChild(n); return n; };
+  var css = mk('link'); css.rel = 'stylesheet'; css.href = BASE + 'chat.css' + Q;
+  var cssOk = false;   // the launcher stays hidden until its sheet is in: never an unstyled button at the foot of the page
+  css.onload = function () { cssOk = true; if (el.root) el.root.hidden = false; };
+  d.head.appendChild(css);
+
+  function build() {
+    var root = el.root = mk('div', 'nc');
+    root.hidden = !cssOk;
+    root.setAttribute('data-nosnippet', '');
+    root.setAttribute('dir', rtl() ? 'rtl' : 'ltr');
+    el.scrim = mk('div', 'nc-scrim', root); el.scrim.hidden = true;
+    var pan = el.panel = mk('div', 'nc-panel', root);
+    pan.id = 'nc-panel'; pan.hidden = true; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-labelledby', 'nc-h');
+    var head = el.head = mk('div', 'nc-head', pan);
+    mk('span', 'nc-face nc-face--head', head).setAttribute('aria-hidden', 'true');
+    var hb = mk('div', 'nc-hb', head);
+    var h = mk('h2', 'nc-h', hb, s('name')); h.id = 'nc-h'; mk('span', '', h, ' · 夜').setAttribute('aria-hidden', 'true');
+    el.ctx = mk('p', 'nc-ctx', hb);
+    el.fresh = mk('button', 'nc-hbtn nc-fresh', head); el.fresh.type = 'button'; el.fresh.setAttribute('aria-label', s('fresh')); el.fresh.title = s('fresh');
+    el.fresh.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>';
+    el.close = mk('button', 'nc-hbtn nc-x', head); el.close.type = 'button'; el.close.setAttribute('aria-label', s('close')); el.close.title = s('close'); mk('span', '', el.close, '×').setAttribute('aria-hidden', 'true');
+    el.log = mk('div', 'nc-log', pan); el.log.setAttribute('aria-live', 'polite'); el.log.setAttribute('tabindex', '-1');
+    el.chips = mk('div', 'nc-chips', pan);
+    var form = el.form = mk('form', 'nc-form', pan);
+    el.input = mk('textarea', 'nc-in', form); el.input.rows = 1; el.input.maxLength = 280; el.input.name = 'q'; el.input.autocomplete = 'off';
+    el.input.setAttribute('aria-label', s('ph')); el.input.placeholder = s('ph'); el.input.setAttribute('enterkeyhint', 'send');
+    el.send = mk('button', 'nc-send', form, s('send')); el.send.type = 'submit';
+    mk('p', 'nc-note', pan, s('note'));
+    var pill = el.pill = mk('button', 'nc-pill', root); pill.type = 'button';
+    pill.setAttribute('aria-expanded', 'false'); pill.setAttribute('aria-controls', 'nc-panel');
+    mk('span', 'nc-face', pill).setAttribute('aria-hidden', 'true');
+    el.label = mk('span', 'nc-label', pill, s('pill'));
+    pill.setAttribute('aria-label', s('pill'));
+    d.body.appendChild(root);
+    html.classList.add('nc-on');
+    wire(); render(); watch();
+  }
+
+  /* ---------- the log ---------- */
+  function bubble(who, text) { var p = mk('p', 'nc-m ' + who, el.log, text); return p; }
+  function render() {
+    el.log.textContent = '';
+    if (!mem.m.length) bubble('y', s('hello'));
+    mem.m.forEach(function (x) { bubble(x.r, x.c); });
+    if (busy) bubble('y is-think', s('think'));
+    else if (pending()) errRow(lastErr || 'err');
+    chips();
+    el.log.scrollTop = el.log.scrollHeight;
+  }
+  function errRow(k) {
+    var box = mk('div', 'nc-err', el.log); box.setAttribute('role', 'status');
+    mk('p', '', box, s(k));
+    var row = mk('div', 'nc-err-row', box);
+    var r = mk('button', 'nc-retry', row, s('retry')); r.type = 'button';
+    r.addEventListener('click', function () { send(); });
+    if (k === 'off' || fails >= 2) {
+      var last = mem.m[mem.m.length - 1];
+      var a = mk('a', 'nc-wa', row, s('wa'));
+      a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(s('waText') + (last ? last.c : ''));
+      a.target = '_blank'; a.rel = 'noopener';
+    }
+  }
+  function chips() {
+    el.chips.textContent = '';
+    if (busy || pending()) { el.chips.hidden = true; return; }
+    el.chips.hidden = false;
+    var c = s('chips'), k = kind(), list = c[k] || c.any;
+    list.forEach(function (q) {
+      var b = mk('button', 'nc-chip', el.chips, q); b.type = 'button';
+      b.addEventListener('click', function () { ask(q); });
+    });
+    var h = mk('a', 'nc-chip nc-chip--wa', el.chips, s('human'));
+    h.href = 'https://wa.me/' + WA; h.target = '_blank'; h.rel = 'noopener';
+  }
+  function context() {
+    var t = title();
+    el.ctx.textContent = '';
+    if (!t) { el.ctx.hidden = true; return; }
+    el.ctx.hidden = false;
+    el.ctx.appendChild(d.createTextNode(s('ctx')));
+    mk('bdi', '', el.ctx, t);   // a Latin title inside Arabic keeps its own direction, the colon stays put
+  }
+
+  /* ---------- talking ---------- */
+  var talkT = 0, listenT = 0, listening = false;
+  var emit = function (detail) { try { W.dispatchEvent(new CustomEvent('numidea:chat', { detail: detail })); } catch (e) {} };
+  function ask(q) {
+    q = String(q || '').replace(/\s+/g, ' ').trim().slice(0, 280);
+    if (!q || busy) return;
+    if (pending()) mem.m.pop();   // a new question replaces the one that never got its answer
+    mem.m.push({ r: 'u', c: q }); save();
+    send();
+  }
+  function send() {
+    if (busy || !pending()) return;
+    busy = true; lastErr = ''; el.form.setAttribute('aria-busy', 'true'); render();
+    emit({ state: 'think' });
+    var body = JSON.stringify({ history: history(), page: kind(), lang: lang(), title: title(), note: note() });
+    var ctl = W.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    fetch('/api/yasser', { method: 'POST', headers: { 'content-type': 'application/json' }, body: body, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        if (r.ok) return r.json();
+        throw { k: r.status === 503 ? 'off' : r.status === 429 ? 'slow' : 'err' };
+      })
+      .then(function (res) {
+        var line = String((res && res.line) || '').replace(/\s+/g, ' ').trim().slice(0, 480);
+        if (!line) throw { k: 'err' };
+        fails = 0; mem.m.push({ r: 'y', c: line }); save();
+        emit({ state: 'reply', emotion: res.emotion, act: res.act, kuro: res.kuro });
+        // the line as it appears (replies arrive whole, not streamed): talk for about its reading time, then done
+        clearTimeout(talkT); emit({ state: 'talk', text: line });
+        talkT = setTimeout(function () { emit({ state: 'done' }); }, Math.min(9000, 400 + line.length * 45));
+      })
+      .catch(function (e) {
+        fails++; lastErr = (e && e.k) || 'err';
+        emit({ state: 'fail', reason: lastErr });
+      })
+      .then(function () {
+        clearTimeout(timer); busy = false; el.form.removeAttribute('aria-busy'); render();
+        if (open && !pending() && hover()) el.input.focus({ preventScroll: true });
+      });
+  }
+
+  /* ---------- open, close ---------- */
+  var hover = function () { return W.matchMedia && W.matchMedia('(hover:hover) and (pointer:fine)').matches; };
+  var sheet = function () { return innerWidth < 640; };
+  function show(prompt) {
+    if (!el.root) return;
+    open = true; context(); render();
+    el.panel.hidden = false; el.scrim.hidden = !sheet();
+    el.root.classList.add('is-open'); html.classList.add('nc-open'); el.pill.setAttribute('aria-expanded', 'true');
+    if (!RM) { el.panel.classList.remove('is-in'); void el.panel.offsetWidth; el.panel.classList.add('is-in'); }
+    if (sheet()) html.classList.add('nc-lock');
+    if (prompt) { el.input.value = String(prompt).slice(0, 280); grow(); }
+    if (hover() || prompt) el.input.focus({ preventScroll: true }); else el.close.focus({ preventScroll: true });
+  }
+  function hide(back) {
+    if (!open) return;
+    open = false; el.panel.hidden = true; el.scrim.hidden = true;
+    el.root.classList.remove('is-open'); html.classList.remove('nc-open'); el.pill.setAttribute('aria-expanded', 'false');
+    html.classList.remove('nc-lock');
+    if (back) el.pill.focus({ preventScroll: true });
+  }
+  function grow() { el.input.style.height = 'auto'; el.input.style.height = Math.min(el.input.scrollHeight, 120) + 'px'; }
+
+  function wire() {
+    el.pill.addEventListener('click', function () { open ? hide(true) : show(); });
+    el.close.addEventListener('click', function () { hide(true); });
+    el.scrim.addEventListener('click', function () { hide(true); });
+    el.fresh.addEventListener('click', function () { mem.m = []; fails = 0; lastErr = ''; save(); render(); el.input.focus({ preventScroll: true }); });
+    el.form.addEventListener('submit', function (e) { e.preventDefault(); var q = el.input.value; if (!q.trim() || busy) return; el.input.value = ''; grow(); clearTimeout(listenT); listening = false; ask(q); });
+    el.input.addEventListener('input', function () {
+      grow();
+      // 'listen' while the visitor types (debounced), 'idle' once the box is empty
+      clearTimeout(listenT);
+      listenT = setTimeout(function () { var on = !!el.input.value.trim(); if (on !== listening) { listening = on; emit({ state: on ? 'listen' : 'idle' }); } }, 250);
+    });
+    el.input.addEventListener('blur', function () { clearTimeout(listenT); if (listening) { listening = false; emit({ state: 'idle' }); } });
+    el.input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); el.form.requestSubmit ? el.form.requestSubmit() : el.form.dispatchEvent(new Event('submit', { cancelable: true })); } });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { e.stopPropagation(); hide(true); } }, true);
+    // the sheet: a swipe down on its head closes it
+    var y0 = null;
+    el.head.addEventListener('pointerdown', function (e) { if (sheet() && e.pointerType !== 'mouse') y0 = e.clientY; }, { passive: true });
+    el.head.addEventListener('pointerup', function (e) { if (y0 != null && e.clientY - y0 > 70) hide(true); y0 = null; }, { passive: true });
+    el.head.addEventListener('pointercancel', function () { y0 = null; }, { passive: true });
+    // another tab of the same site wrote the conversation: follow it
+    W.addEventListener('storage', function (e) { if (e.key !== KEY) return; try { var v = JSON.parse(e.newValue || 'null'); if (v && v.m) { mem = v; if (!busy) render(); } } catch (x) {} });
+    W.addEventListener('resize', function () { if (open) { el.scrim.hidden = !sheet(); html.classList.toggle('nc-lock', sheet()); } }, { passive: true });
+  }
+
+  /* ---------- out of the way: games, bottom bars, scrolling on a phone ---------- */
+  function watch() {
+    // and once more 100 ms after the scroll: a bar that a scroll turns on (the Studio's dock, by its observer) arrives a
+    // frame or two later, and the launcher follows it with the scroll rather than on the next second's tick
+    var settle = 0;
+    W.addEventListener('scroll', function () { lift(); clearTimeout(settle); settle = setTimeout(lift, 100); }, { passive: true });
+    W.addEventListener('resize', function () { beside(); lift(); }, { passive: true });
+    var tick = function () {
+      var q = playing();
+      if (q !== el.root.classList.contains('is-quiet')) el.root.classList.toggle('is-quiet', q);
+      beside(); lift();
+    };
+    tick(); setInterval(tick, 1000);
+    if (W.MutationObserver) new MutationObserver(tick).observe(html, { attributes: true, attributeFilter: ['class'] });
+    // the dock (cast.js) arrives a moment after load: seat the launcher beside it as it appears, not on the next tick
+    if (W.MutationObserver) new MutationObserver(function () { if (!dockSeen && d.querySelector('.cast-dock')) beside(); }).observe(d.body, { childList: true });
+  }
+  // above any bar fixed to the bottom of the screen under the launcher's corner (the phone's « Accès rapide » tabs, the
+  // Studio's bar, a cookie card, the arcade's controls): the corner is probed, so a bar added later is found too; pages
+  // can also name theirs with data-chat-avoid
+  var liftQ = 0;
+  function lift() {
+    if (!el.root || liftQ) return;
+    liftQ = (W.requestAnimationFrame || setTimeout)(function () { liftQ = 0; measure(); });
+  }
+  function fixedOf(e) {
+    for (var i = 0; e && e !== d.body && e !== html && i < 10; i++, e = e.parentElement) {
+      if (el.root.contains(e)) return null;
+      if (e.classList && e.classList.contains('cast-dock')) return null;   // the dock sits beside the launcher, not under it
+      var cs = getComputedStyle(e); if (cs.position === 'fixed' || (cs.position === 'sticky' && cs.bottom !== 'auto')) return e;   // a bottom-sticky bar, not a top-sticky block passing the corner
+    }
+    return null;
+  }
+  // beside the dock figure (cast.js, from 960 px): its buttons' box, read whenever the dock steps in or out
+  var dockSeen = null;
+  function beside() {
+    var dk = d.querySelector('.cast-dock');
+    if (dk && dk !== dockSeen && W.MutationObserver) { dockSeen = dk; new MutationObserver(beside).observe(dk, { attributes: true, attributeFilter: ['class', 'hidden'] }); new MutationObserver(beside).observe(dk, { childList: true, subtree: true }); }
+    var on = false, off = 0;
+    if (dk && innerWidth >= 960 && !dk.hidden && !dk.classList.contains('is-away')) {
+      var lo = Infinity, hi = -Infinity;
+      [].forEach.call(dk.querySelectorAll('button,a[href]'), function (b) { var r = b.getBoundingClientRect(); if (r.width && r.height) { lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); } });
+      if (hi > lo) { on = true; off = Math.round(rtl() ? hi + 10 : innerWidth - lo + 10); }
+    }
+    var v = off + 'px';
+    if (on !== el.root.classList.contains('is-beside')) el.root.classList.toggle('is-beside', on);
+    if (on && el.root.style.getPropertyValue('--nc-beside') !== v) el.root.style.setProperty('--nc-beside', v);
+  }
+  function measure() {
+    var up = 0, vw = innerWidth, vh = innerHeight, w = Math.min(230, vw - 32), x0 = rtl() ? 16 : vw - 16 - w, x1 = x0 + w;
+    if (el.root.classList.contains('is-beside')) { var pr = el.pill.getBoundingClientRect(); if (pr.width) { x0 = pr.left; x1 = pr.right; } }
+    var seen = [];
+    var take = function (b) {
+      if (!b || seen.indexOf(b) >= 0) return; seen.push(b);
+      var r = b.getBoundingClientRect(); if (!r.width || !r.height) return;
+      if (r.bottom >= vh - 80 && r.top < vh && r.right > x0 && r.left < x1 && r.top > vh * .5) up = Math.max(up, vh - r.top + 8);
+    };
+    [].forEach.call(d.querySelectorAll('.st-dock.is-on,.st-pad,.st-rchip,.cookie-card,.consent,.arc-bar,.m-tabs.on,[data-chat-avoid]'), take);
+    if (d.elementsFromPoint) [x0 + 12, (x0 + x1) / 2, x1 - 12].forEach(function (x) {
+      [vh - 12, vh - 40].forEach(function (y) { d.elementsFromPoint(x, y).forEach(function (e) { take(fixedOf(e)); }); });
+    });
+    var v = Math.round(up) + 'px';
+    if (el.root.style.getPropertyValue('--nc-lift') !== v) el.root.style.setProperty('--nc-lift', v);
+  }
+
+  W.NumideaChat = {
+    open: function (prompt) { show(prompt); }, close: function () { hide(false); },
+    toggle: function () { open ? hide(true) : show(); }, isOpen: function () { return open; },
+    context: function (fn) { provider = typeof fn === 'function' ? fn : null; }
+  };
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', build); else build();
+})();
