@@ -404,6 +404,8 @@ for (const f of [...PAGES, ...LEGACY_PAGES]) {
   }
 }
 if (lf(read('sitemap.xml')) !== lf(renderSitemap())) problems.push('sitemap.xml is stale (run: npm run build)');
+// the jump list's index and the chip's game data (scripts/build-jump.mjs, 2026-12-05): written from the built pages
+try { execFileSync(process.execPath, [join(ROOT, 'scripts/build-jump.mjs'), '--check'], { stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { problems.push('assets/nav/ is stale: ' + String(e.stderr || e.message).trim() + ' (run: npm run build)'); }
 problems.length ? problems.forEach(bad) : ok(`deploy set covers every page and link (${DEPLOY.length} entries); sitemap current`);
 // 404.html is served at any depth. Staging gives the published copy its
 // JavaScript-off links (the <noscript> copy, the home links) from the site
@@ -1486,7 +1488,7 @@ runtimeDeps.length
     'hub/web3x.js': 159 * kB,             // 144,192
     // « Ma banque, sans piège », twelfth district « Après l'erreur » (2026-11-29, from the owner's anti-scam guide): its own
     // ceiling so the hub/lanterne row (264 kB) stays tight for the other books
-    'hub/lanterne/banque.html': 303 * kB,   // 2026-12-05: 302,341, the keepsake for « Après l'erreur » and the AR amounts (3qcgct, yxnvjb; owner: raise the small ones); before: 302 kB
+    'hub/lanterne/banque.html': 304 * kB,   // 2026-12-05: 303,236, « Chercher » after the doors and atop the Menu (9tf75d, navbar step 3); before: 303 kB at 302,341
     // « La boîte à outils » (2026-11-22, measured + 10%): the tools page, its sheet and its two dictionaries (within the
     // hub/lanterne, hub/css and hub/lanterne/i18n budgets above; named here so they cannot grow unseen)
     'hub/lanterne/outils.html': 71 * kB,          // 64,226 on 2026-11-22 (review round 3: the free option boxed first, the terms line per card, the two disclosure states; before: 60 kB at 53,661)

@@ -1343,3 +1343,15 @@ html[dir="rtl"] .st-here__in li+li::before{content:"‹"}
   body:has(>.m-tabs) .st-foot{padding-bottom:36px}
 }
 @media (max-width:419.98px){.m-tab{font-size:var(--fs-label)}:lang(ar) .m-tab{font-size:var(--fs-small)}}   /* "Workshop" in a 70px tab at 360; on the system's 420 step (2026-12-05: 374 was a sixth width off the list) */
+/* « Chercher » (2026-12-05, navbar round two, step 3): the jump list's button after the doors (scripts/lib/doors.mjs),
+   the Menu's twin (2px ink, 44px); from 600px in the bar, its word and Ctrl K from 1500 on a desk; on a phone
+   it is the Menu's first row. The seal over its corner (a player's rank) is assets/nav/jump.css's. */
+.jump-btn{position:relative;display:none;flex:none;grid-auto-flow:column;align-items:center;gap:var(--s-2);min-width:44px;height:44px;padding:0 var(--s-3);border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-family:var(--f-body);font-size:var(--fs-body);font-weight:700;line-height:1}
+.jump-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
+.jump-btn__k{display:none}
+.jump-btn__w{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}   /* hidden to the eye, still the button's name */
+.jump-btn__k{padding:var(--s-1) var(--s-1);border:1px solid var(--line);font-family:var(--f-mono,ui-monospace,monospace);font-size:var(--fs-label);color:var(--muted)}
+@media (min-width:600px){.jump-btn{display:inline-grid;place-items:center}}
+@media (min-width:1500px){.jump-btn__w{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}}
+@media (min-width:1500px) and (pointer:fine){.jump-btn__k{display:inline}}
+.jump-row{display:flex;align-items:center;gap:var(--s-3);width:100%;min-height:52px;margin:var(--s-1) 0 var(--s-3);padding:0 var(--s-4);border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--f-body);font-size:var(--fs-body);font-weight:700;text-align:start;cursor:pointer}

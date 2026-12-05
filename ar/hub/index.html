@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-RcuJnKoLY5Peh6AlWGMCBwSBqkjwoG9xHFj2RMIsAw8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-2yp2B2+KoSvxjQ9UPhyRmVCVQ5kqoGJDodsGFGG0zwU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title>استوديو ويب وبرمجيات في برج بوعريريج | نوميديا لابس</title>
 <meta name="description" content="استوديو نوميديا لابس في برج بوعريريج: مواقع وتطبيقات وأتمتة وهويات بصرية، يصمّمها ويبرمجها شخص واحد. المعاينة مجانية.">
 <meta name="theme-color" content="#D8CBB8">
@@ -74,7 +74,7 @@ if(q&&L.indexOf(q)!==-1)l=q;else if(s&&L.indexOf(s)!==-1)l=s;
 if(l!==P){var a=document.querySelector('link[rel="alternate"][hreflang="'+l+'"]');if(a)try{var u=new URL(a.href),w=new URLSearchParams(location.search);w.delete('lang');w=w.toString();d.setAttribute('data-i18n-pending','');location.replace(u.pathname+(w?'?'+w:'')+location.hash);return;}catch(e){}l=P;}
 d.lang=l;d.dir=l==='ar'?'rtl':'ltr';
 window.NUMIDEA_LANG=l;
-if(l!=='fr'){d.setAttribute('data-i18n-pending','');var sc=document.createElement('script');sc.src='i18n.'+l+'.js?v=202612051113';sc.async=true;sc.setAttribute('fetchpriority','high');document.head.appendChild(sc);window.NUMIDEA_DICT=sc;setTimeout(function(){d.removeAttribute('data-i18n-pending');},1500);}if(l==='ar'){['../../hub/fonts/reem-kufi-700-arabic.woff2','../../assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2','../../assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2'].forEach(function(f){var p=document.createElement('link');p.rel='preload';p.as='font';p.type='font/woff2';p.crossOrigin='';p.href=f;document.head.appendChild(p);});}
+if(l!=='fr'){d.setAttribute('data-i18n-pending','');var sc=document.createElement('script');sc.src='../../hub/i18n.'+l+'.js?v=202612051113';sc.async=true;sc.setAttribute('fetchpriority','high');document.head.appendChild(sc);window.NUMIDEA_DICT=sc;setTimeout(function(){d.removeAttribute('data-i18n-pending');},1500);}if(l==='ar'){['../../hub/fonts/reem-kufi-700-arabic.woff2','../../assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2','../../assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2'].forEach(function(f){var p=document.createElement('link');p.rel='preload';p.as='font';p.type='font/woff2';p.crossOrigin='';p.href=f;document.head.appendChild(p);});}
 var mf=1,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ss=null;try{ss=sessionStorage.getItem('numidea-sting');}catch(e){}
 if(!mf&&!rm&&ss!=='1'&&location.hash.length<2&&!d.hasAttribute('data-ui')){var g=document.createElement('div');g.style.position='absolute';g.style.width=g.style.height='50px';g.style.overflow='scroll';d.appendChild(g);if(g.offsetWidth>g.clientWidth)d.classList.add('st-gutter');d.removeChild(g);d.classList.add('st-sting-pending');setTimeout(function(){d.classList.remove('st-sting-pending');},3333);window.stDecode=Promise.all(['y-base','y-up','y-smirk','k-wide'].map(function(f){var i=new Image();i.src='bible/art/rig-'+f+'.webp';return i.decode?i.decode():null;}));}
 addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.viewTransition.finished.then(null,function(){}):null;});
@@ -134,6 +134,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
       <a class="cmd-slab" href="./" aria-current="page"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="door.atelier.label">الورشة</span></a>
       <a class="cmd-slab" href="#contact"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="door.contact.label">تواصل</span></a>
     </nav>
+    <button type="button" class="jump-btn js-only" data-jump aria-keyshortcuts="Control+K Meta+K"><svg class="jump-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="jump-btn__w" data-i18n="door.search">بحث</span><kbd class="jump-btn__k" aria-hidden="true">Ctrl K</kbd></button>
     <div class="st-lang" role="group" data-i18n-aria="nav.lang" aria-label="اللغة">
       <button type="button" data-lang="fr" aria-pressed="true" lang="fr" data-i18n-title="nav.langFr" title="Français">FR</button>
       <button type="button" data-lang="en" aria-pressed="false" lang="en" data-i18n-title="nav.langEn" title="English">EN</button>
@@ -3650,6 +3651,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
     <span class="st-label" data-i18n="nav.menu">القائمة</span>
     <button type="button" class="st-menu__x" data-menu-close data-i18n-aria="nav.menuClose" aria-label="أغلق القائمة"><span aria-hidden="true">✕</span></button>
   </div>
+    <button type="button" class="jump-row js-only" data-jump><svg class="jump-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span data-i18n="door.searchRow">ابحث عن صفحة</span></button>
   <nav class="st-menu__nav" data-i18n-aria="nav.menu" aria-label="القائمة">
     <!-- (2026-11-23) the way home first; each link's mark is its section's seal, not a number (the sections' own
          numbers and the world's 06 and 07 read twice); the Aperçu and WhatsApp stay in view at the sheet's foot -->

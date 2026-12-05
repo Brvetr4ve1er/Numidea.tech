@@ -5541,3 +5541,18 @@ html[data-text] .form-acts{flex-wrap:wrap}
 html[dir="rtl"] .mobile-menu .cmf-btn{font-family:var(--font-ar-body)}
 .mobile-menu .cmf-btn[aria-pressed="true"]{background:var(--crimson);border-color:var(--crimson);color:var(--on-crimson)}
 .mobile-menu .cmf-btn:focus-visible{outline:3px solid var(--crimson);outline-offset:2px}
+/* « Chercher » (2026-12-05, navbar round two, step 3): the jump list's button, the Menu toggle's twin (2px edge, 44px);
+   in the bar from 600px (the phone has it as the Menu's first row), its word and Ctrl K beside it from 1500 on a
+   desk (a phone has no keys). The seal over its corner (a player's rank) is assets/nav/jump.css's. */
+.jump-btn{position:relative;display:none;grid-auto-flow:column;align-items:center;gap:var(--s-2);min-width:44px;height:44px;padding:0 var(--s-3);background:transparent;border:2px solid var(--edge);border-radius:0;color:var(--ice);cursor:pointer;font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);line-height:1}
+html[dir="rtl"] .jump-btn{font-family:var(--font-ar-body)}
+.jump-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
+.jump-btn__k{display:none}
+.jump-btn__w{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}   /* hidden to the eye, still the button's name */
+.jump-btn__k{padding:var(--s-1) var(--s-1);border:1px solid var(--hairline-2);font-family:var(--font-mono,ui-monospace,monospace);font-size:var(--fs-label);color:var(--muted)}
+@media (min-width:600px){.jump-btn{display:inline-grid;place-items:center}}
+@media (min-width:1500px){.jump-btn__w{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}}
+@media (min-width:1500px) and (pointer:fine){.jump-btn__k{display:inline}}
+@media (hover:hover){.jump-btn:hover{border-color:var(--ice)}}
+.jump-row{display:flex;align-items:center;gap:var(--s-3);width:100%;min-height:52px;margin:var(--s-1) 0 var(--s-2);padding:0 var(--s-4);background:transparent;border:2px solid var(--edge);border-radius:0;color:var(--ice);font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);text-align:start;cursor:pointer}
+html[dir="rtl"] .jump-row{font-family:var(--font-ar-body)}
