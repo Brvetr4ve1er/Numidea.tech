@@ -11,6 +11,9 @@
    (window.LANT_MS, built from hub/src/lanterne/missions/<slug>.<lang>.json by scripts/lib/lanterne.mjs), fetched when a
    slot nears the screen. Text goes in by textContent only. Progress on this device only ('<atlas store>-ms', every access
    in try/catch): the example seen, the best practice run, the transfer's score; the learner's sentence is never stored.
+   Feedback (2026-12-05): an option may carry « then », what happens next if you do it, shown first, then « why »; an option
+   « def » is defensible: not wrong, not the best, half a point in the transfer; a mission that states real-world facts
+   (« facts ») lists its sources « src » with the date each was checked.
    Nothing moves by itself; every change answers a press. Without this script the districts work as before. */
 (function () {
   'use strict';
@@ -24,6 +27,18 @@
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var el = function (tag, cls, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   var fill = function (s, v) { return String(s == null ? '' : s).replace(/\{(\w+)\}/g, function (m, k) { return v && v[k] != null ? v[k] : m; }); };
+  /* a score may carry a half (a defensible pick): shown with the language's own decimal mark */
+  var num = function (x) { return String(x).replace('.', lang === 'en' ? '.' : ','); };
+  var VERD = { right: '✓ ', def: '≈ ', wrong: '✕ ' };
+  /* what a pick says: the verdict, then what happens if you do it, then why; the better move when it was not the best */
+  function feedback(op, v, best) {
+    var fb = el('p', 'ms-q__fb'); fb.setAttribute('data-v', v);
+    fb.appendChild(el('b', null, VERD[v] + (v === 'right' ? U.right : v === 'def' ? U.def : U.wrong) + ' '));
+    if (op.then) fb.appendChild(el('span', 'ms-q__then', op.then + ' '));
+    fb.appendChild(d.createTextNode(op.why));
+    if (best && v !== 'right') { var ra = el('span', 'ms-q__ans'); ra.appendChild(el('b', null, U.better + ' ')); ra.appendChild(d.createTextNode(best.t + (best.then ? '. ' + best.then : '') + ' ' + best.why)); fb.appendChild(ra); }
+    return fb;
+  }
   var load = function () { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
   var keep = function (S) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   var emit = function (name, detail) { try { d.dispatchEvent(new CustomEvent(name, { detail: detail })); } catch (e) {} };
@@ -76,13 +91,12 @@
       b.addEventListener('click', function () {
         if (done) return;
         /* a wrong pick keeps its mark and its reason, so the mistake stays readable beside the answer */
-        if (b.getAttribute('data-v') === 'wrong') return;
+        if (b.getAttribute('data-v') === 'wrong' || b.getAttribute('data-v') === 'def') return;
         [].forEach.call(opts.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        var ok = !!op.ok; if (first == null) first = ok;
-        b.setAttribute('data-v', ok ? 'right' : 'wrong');
-        var fb = el('p', 'ms-q__fb'); fb.setAttribute('data-v', ok ? 'right' : 'wrong');
-        fb.appendChild(el('b', null, (ok ? '✓ ' + U.right : '✕ ' + U.wrong) + ' '));
-        fb.appendChild(d.createTextNode(op.why + (ok ? '' : ' ' + U.retry)));
+        var ok = !!op.ok, df = !ok && !!op.def, v = ok ? 'right' : df ? 'def' : 'wrong'; if (first == null) first = ok;
+        b.setAttribute('data-v', v);
+        var fb = feedback(op, v, null);
+        if (!ok) fb.appendChild(d.createTextNode(' ' + (df ? U.defNote : U.retry)));
         fbs.appendChild(fb);
         if (ok) { done = true; [].forEach.call(opts.children, function (x) { if (x !== b) x.disabled = true; }); if (onRight) onRight(); }
       });
@@ -106,14 +120,10 @@
       node: wrap, picked: function () { return pick; },
       grade: function () {
         wrap.disabled = true;
-        var ok = pick > -1 && !!q.o[pick].ok;
-        [].forEach.call(opts.children, function (x, j) { x.disabled = true; if (q.o[j].ok) x.setAttribute('data-v', 'right'); else if (j === pick) x.setAttribute('data-v', 'wrong'); });
-        var fb = el('p', 'ms-q__fb'); fb.setAttribute('data-v', ok ? 'right' : 'wrong');
-        fb.appendChild(el('b', null, (ok ? '✓ ' + U.right : '✕ ' + U.wrong) + ' '));
-        fb.appendChild(d.createTextNode(q.o[pick].why));
-        if (!ok) { var r = q.o.filter(function (o) { return o.ok; })[0]; var ra = el('span', 'ms-q__ans'); ra.appendChild(el('b', null, U.answer + ' ')); ra.appendChild(d.createTextNode(r.t + '. ' + r.why)); fb.appendChild(ra); }
-        wrap.appendChild(fb);
-        return ok;
+        var op = q.o[pick], ok = !!op.ok, df = !ok && !!op.def, v = ok ? 'right' : df ? 'def' : 'wrong';
+        [].forEach.call(opts.children, function (x, j) { x.disabled = true; if (q.o[j].ok) x.setAttribute('data-v', 'right'); else if (j === pick) x.setAttribute('data-v', v); });
+        wrap.appendChild(feedback(op, v, q.o.filter(function (o) { return o.ok; })[0]));
+        return ok ? 1 : df ? 0.5 : 0;
       }
     };
   }
@@ -138,11 +148,21 @@
     var k = el('p', 'ms-card__k', fill(U.k, { act: act }));
     var h = el('h3', 'ms-card__h', m.title); h.id = 'ms-' + id + '-h'; h.tabIndex = -1;
     var goal = el('p', 'ms-card__goal'); goal.appendChild(el('b', null, U.goal + ' ')); goal.appendChild(d.createTextNode(m.goal));
+    /* real-world facts carry their sources and the date they were checked */
+    var srcP = null;
+    if (m.src && m.src.length) {
+      var dts = m.src.map(function (x) { return x.d; }).sort(); srcP = el('p', 'ms-card__src');
+      srcP.appendChild(el('b', null, fill(U.srcK, { d: dts[dts.length - 1] }) + ' '));
+      m.src.forEach(function (x, i) {
+        if (i) srcP.appendChild(d.createTextNode(' · '));
+        if (x.u && /^https:\/\//.test(x.u)) { var a = el('a', null, x.t); a.href = x.u; a.rel = 'noopener'; srcP.appendChild(a); } else srcP.appendChild(d.createTextNode(x.t));
+      });
+    }
     var meta = el('p', 'ms-card__meta'); var min = el('span', 'ms-card__min', fill(U.min, { n: m.min })); meta.appendChild(min);
     var chips = el('ol', 'ms-chips'); meta.appendChild(chips);
     var go = el('button', 'btn btn--amber ms-card__go'); go.type = 'button'; go.setAttribute('aria-expanded', 'false');
     var status = el('p', 'ms-card__st'); status.setAttribute('aria-live', 'polite');
-    card.appendChild(k); card.appendChild(h); card.appendChild(goal); card.appendChild(meta); card.appendChild(status); card.appendChild(go);
+    card.appendChild(k); card.appendChild(h); card.appendChild(goal); if (srcP) card.appendChild(srcP); card.appendChild(meta); card.appendChild(status); card.appendChild(go);
     var panel = el('div', 'ms-panel'); panel.hidden = true; panel.id = 'ms-' + id + '-p'; go.setAttribute('aria-controls', panel.id);
     slot.appendChild(card); slot.appendChild(panel);
     var steps = m.final ? [2] : [0, 1, 2];
@@ -150,14 +170,14 @@
     function paint() {
       var r = R(); chips.textContent = '';
       steps.forEach(function (s) {
-        var st = s === 0 ? (r.ex ? U.st.done : U.st.todo) : s === 1 ? (r.pr ? fill(U.st.score, { n: r.pr.best, N: r.pr.n }) : U.st.todo) : (r.tr ? fill(U.st.score, { n: r.tr.s, N: r.tr.n }) : U.st.todo);
+        var st = s === 0 ? (r.ex ? U.st.done : U.st.todo) : s === 1 ? (r.pr ? fill(U.st.score, { n: r.pr.best, N: r.pr.n }) : U.st.todo) : (r.tr ? fill(U.st.score, { n: num(r.tr.s), N: r.tr.n }) : U.st.todo);
         var li = el('li', 'ms-chip' + ((s === 0 && r.ex) || (s === 1 && r.pr && r.pr.best >= m.pass) || (s === 2 && r.tr && r.tr.s === r.tr.n) ? ' is-done' : ''));
         if (!m.final) li.appendChild(el('b', null, (s + 1) + '. '));
         li.appendChild(d.createTextNode(U.steps[s] + ' · ' + st)); chips.appendChild(li);
       });
       var started = r.ex || r.pr || r.tr;
       go.textContent = panel.hidden ? (r.tr ? U.again : started ? U.resume : U.start) : U.close;
-      status.textContent = r.tr ? fill(r.tr.s >= Math.ceil(r.tr.n * 2 / 3) ? U.done : U.doneLow, { n: r.tr.s, N: r.tr.n }) : '';
+      status.textContent = r.tr ? fill(r.tr.s >= Math.ceil(r.tr.n * 2 / 3) ? U.done : U.doneLow, { n: num(r.tr.s), N: r.tr.n }) : '';
       status.hidden = !r.tr;
     }
     go.addEventListener('click', function () {
@@ -280,17 +300,17 @@
         var n = 0, N = 0;
         all.forEach(function (a) {
           var fresh = caseNode(a.c, true); a.box.replaceChild(fresh, a.cn); a.cn = fresh;
-          a.qs.forEach(function (q) { N++; if (q.grade()) n++; });
+          a.qs.forEach(function (q) { N++; n += q.grade(); });
         });
         ta.readOnly = true; sub.remove(); msg.textContent = '';
         var rr = R(); rr.tr = { s: n, n: N }; keep(S); paint();
         var res = el('div', 'ms-debrief');
-        res.appendChild(el('h4', 'ms-step__h', fill(U.trScore, { n: n, N: N })));
+        res.appendChild(el('h4', 'ms-step__h', fill(U.trScore, { n: num(n), N: N })));
         var cmp = el('div', 'ms-cmp');
         var yours = el('div', 'ms-cmp__y'); yours.appendChild(el('p', 'k', U.yours)); yours.appendChild(el('p', null, ta.value.trim() || U.noReason));
         var his = el('div', 'ms-cmp__k'); his.appendChild(el('p', 'k', U.kuros)); his.appendChild(el('p', null, T.model));
         cmp.appendChild(yours); cmp.appendChild(his); res.appendChild(cmp);
-        res.appendChild(el('p', 'ms-end ' + (n >= Math.ceil(N * 2 / 3) ? 'is-pass' : 'is-short'), fill(n >= Math.ceil(N * 2 / 3) ? U.done : U.doneLow, { n: n, N: N })));
+        res.appendChild(el('p', 'ms-end ' + (n >= Math.ceil(N * 2 / 3) ? 'is-pass' : 'is-short'), fill(n >= Math.ceil(N * 2 / 3) ? U.done : U.doneLow, { n: num(n), N: N })));
         var row = el('p', 'ms-row');
         var redo = el('button', 'btn', U.redo); redo.type = 'button'; redo.addEventListener('click', function () { open(2); });
         row.appendChild(redo);

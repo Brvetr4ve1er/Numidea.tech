@@ -65,7 +65,11 @@
   },
   "wait": "en attente",
   "bal": "Solde affiché",
-  "fake": "Exemple inventé"
+  "fake": "Exemple inventé",
+  "def": "Défendable.",
+  "defNote": "Ce n’est pas le meilleur choix : cherchez mieux.",
+  "better": "Le meilleur geste :",
+  "srcK": "Sources, vérifiées le {d}"
  },
  "missions": {
   "b2": {
@@ -112,7 +116,7 @@
       },
       {
        "h": "Verdict et geste",
-       "t": "Piège. Je ne touche pas au lien. J’ouvre BaridiMob moi-même : si tout est normal, je supprime le SMS et je le signale."
+       "t": "Piège. Je ne touche pas au lien. J’ouvre l’appli de ma banque moi-même : si tout est normal, je supprime le SMS et je le signale."
       }
      ]
     },
@@ -229,7 +233,7 @@
     },
     {
      "kind": "app",
-     "from": "BaridiMob (vous avez ouvert l’appli vous-même)",
+     "from": "Votre appli bancaire (vous avez ouvert l’appli vous-même)",
      "body": "Nouvelle connexion à votre compte depuis un appareil inconnu, le 02/12 à 22:14. Si ce n’est pas vous, changez votre mot de passe dans Paramètres.",
      "clue": "vous avez ouvert l’appli vous-même",
      "fiable": 1,
@@ -462,7 +466,7 @@
          "why": "C’est le numéro de l’escroc. Ne composez que le numéro officiel que vous trouvez vous-même."
         },
         {
-         "t": "Ouvrir BaridiMob, et au besoin appeler le numéro officiel",
+         "t": "Ouvrir l’appli de votre banque, et au besoin appeler le numéro officiel",
          "why": "Oui. Votre compte vous dira lui-même s’il est bloqué.",
          "ok": 1
         },
@@ -698,7 +702,7 @@
      },
      {
       "kind": "app",
-      "from": "BaridiMob (vous avez ouvert l’appli vous-même)",
+      "from": "Votre appli bancaire (vous avez ouvert l’appli vous-même)",
       "body": "Virement reçu : 12 000 DA de la part de BENALI KARIM, référence 7A21-993.",
       "clue": "vous avez ouvert l’appli vous-même",
       "fiable": 1,
@@ -758,7 +762,7 @@
       "bal": "62 000 DA",
       "lines": [
        {
-        "t": "Recharge Mobilis",
+        "t": "Recharge téléphone",
         "a": "−1 000 DA",
         "s": "wait"
        },
@@ -956,7 +960,7 @@
      "bal": "15 000 DA",
      "lines": [
       {
-       "t": "Recharge Djezzy",
+       "t": "Recharge téléphone",
        "a": "−500 DA",
        "s": "wait"
       }
@@ -1192,7 +1196,7 @@
      "steps": [
       {
        "h": "Couper",
-       "t": "D’abord la carte : il la bloque dans BaridiMob, tout de suite. D’autres paiements peuvent suivre en quelques minutes."
+       "t": "D’abord la carte : il la bloque dans son appli bancaire, tout de suite. D’autres paiements peuvent suivre en quelques minutes."
       },
       {
        "h": "Appeler",
@@ -1214,8 +1218,8 @@
    "pool": [
     {
      "kind": "note",
-     "body": "On vient de vous voler votre téléphone dans le bus. BaridiMob et votre messagerie sont dessus.",
-     "clue": "BaridiMob et votre messagerie sont dessus",
+     "body": "On vient de vous voler votre téléphone dans le bus. L’appli de votre banque et votre messagerie sont dessus.",
+     "clue": "L’appli de votre banque et votre messagerie sont dessus",
      "qs": [
       {
        "ask": "Votre premier geste ?",
@@ -1329,7 +1333,7 @@
          "why": "Il ne le fera pas. C’est vous qui coupez."
         },
         {
-         "t": "Ouvrir BaridiMob pour vérifier votre solde",
+         "t": "Ouvrir l’appli de votre banque pour vérifier votre solde",
          "why": "S’il voit encore votre écran, vous lui montrez vos codes."
         }
        ]
@@ -1440,7 +1444,15 @@
      }
     ],
     "model": "D’abord je coupe ce qui peut encore servir à l’escroc, ensuite j’appelle le numéro officiel avec l’heure et le montant, je garde tout et je porte plainte. Et je ne paie personne pour récupérer mon argent."
-   }
+   },
+   "facts": 1,
+   "src": [
+    {
+     "t": "Algérie360, relayant un communiqué de la DGSN et de la Gendarmerie nationale (site de presse, non officiel), 19 juillet 2026",
+     "u": "https://www.algerie360.com/une-nouvelle-escroquerie-cible-les-algeriens-la-police-et-la-gendarmerie-nationale-lancent-lalerte/",
+     "d": "2026-12-05"
+    }
+   ]
   },
   "bx": {
    "title": "L’épreuve du livre",
@@ -1529,6 +1541,405 @@
      }
     ],
     "model": "Un message ne prouve rien : je regarde ce qu’il me demande. Avant de compter mon argent, je retire ce qui est en attente. Et si je me suis trompé, je coupe, j’appelle le numéro officiel et je garde tout."
+   }
+  },
+  "b1-pay": {
+   "title": "Le paiement est-il passé ?",
+   "goal": "Quand un paiement en ligne ne donne ni confirmation ni échec clair, savoir où regarder, quoi garder, et ce qu’il ne faut surtout pas refaire.",
+   "min": 9,
+   "method": [
+    {
+     "h": "1. Que prouve cet écran ?",
+     "t": "Une page de confirmation, une ligne « en attente » et une capture d’écran ne prouvent pas la même chose. Seul l’historique de votre propre compte dit ce qui a été débité."
+    },
+    {
+     "h": "2. Que coûte d’attendre, que coûte de repayer ?",
+     "t": "Attendre quelques minutes coûte presque rien. Payer deux fois peut coûter la somme entière, sans retour garanti."
+    },
+    {
+     "h": "3. Qu’est-ce que je garde ?",
+     "t": "L’heure, le montant, la référence, le nom du marchand. Une capture prouve votre tentative, pas que le marchand a reçu l’argent."
+    },
+    {
+     "h": "Ce que je fais",
+     "t": "Je regarde l’historique de mon propre compte, pas un lien reçu. Je ne repaie pas et je ne livre pas avant d’avoir vu une ligne claire. J’écris au marchand, ou au client, avec la référence."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "screen",
+      "from": "Compte de Lina",
+      "bal": "52 000 DA",
+      "ctx": "Lina a payé sa commande chez la Boutique Zahra. La page est restée blanche, sans confirmation. La boutique écrit : « Nous ne voyons rien. »",
+      "lines": [
+       {
+        "t": "PAIEMENT WEB ZAHRA",
+        "a": "−8 900 DA",
+        "s": "wait"
+       }
+      ]
+     },
+     "steps": [
+      {
+       "h": "Ce que prouve chaque écran",
+       "t": "La page blanche ne prouve rien. L’historique, lui, montre une ligne ZAHRA de 8 900 DA, en attente : l’argent est réservé, il n’est pas encore chez la boutique."
+      },
+      {
+       "h": "Ce que coûte chaque geste",
+       "t": "Attendre quelques minutes ne coûte presque rien. Repayer ferait peut-être sortir 17 800 DA pour une commande à 8 900 DA, avec un remboursement à réclamer."
+      },
+      {
+       "h": "Ce qu’elle garde",
+       "t": "L’heure (19 h 42), le montant, la référence de la ligne, et une capture de l’historique. La capture prouve sa tentative, pas que la boutique a reçu l’argent."
+      },
+      {
+       "h": "Le geste",
+       "t": "Elle ne repaie pas. Elle écrit à la boutique, par son contact officiel, avec l’heure et la référence. Si la ligne reste en attente après le délai annoncé par la boutique, elle appelle sa banque au numéro de sa carte."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "screen",
+     "from": "Compte de Lina",
+     "bal": "41 000 DA",
+     "ctx": "Lina a acheté des écouteurs sur Electro Souk. La page n’a rien confirmé. Le site écrit : « Paiement non reçu. »",
+     "lines": [
+      {
+       "t": "PAIEMENT WEB ELECTRO SOUK",
+       "a": "−15 000 DA",
+       "s": "wait"
+      }
+     ],
+     "clue": "PAIEMENT WEB ELECTRO SOUK",
+     "qs": [
+      {
+       "ask": "Que fait Lina ?",
+       "o": [
+        {
+         "t": "Elle repaie tout de suite, pour être sûre",
+         "then": "Elle risque de voir sortir 30 000 DA pour des écouteurs à 15 000 DA.",
+         "why": "La ligne en attente prouve que le premier paiement existe. Repayer, c’est le doubler avant de savoir."
+        },
+        {
+         "t": "Elle attend un peu et relit son historique",
+         "then": "Elle ne perd rien, mais le site ne sait toujours pas qu’elle a payé et peut annuler la commande.",
+         "why": "Attendre est prudent. Il manque de prévenir le site avec la référence.",
+         "def": 1
+        },
+        {
+         "t": "Elle garde l’heure et la référence, et les envoie au site",
+         "then": "Le site retrouve le paiement, et Lina a une preuve datée si la ligne disparaît.",
+         "why": "L’historique prouve sa tentative ; la référence permet au site de la retrouver.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "screen",
+     "from": "Compte de Karim",
+     "bal": "33 100 DA",
+     "ctx": "Karim a payé un devis en ligne à l’Atelier Nour. Le vendeur répond : « Je ne vois pas votre paiement. »",
+     "lines": [
+      {
+       "t": "PAIEMENT WEB ATELIER NOUR",
+       "a": "−12 500 DA"
+      }
+     ],
+     "clue": "−12 500 DA",
+     "qs": [
+      {
+       "ask": "Que dit l’historique de Karim ?",
+       "o": [
+        {
+         "t": "Que le paiement n’a pas eu lieu",
+         "then": "Karim repaierait 12 500 DA alors que son argent est déjà parti.",
+         "why": "La ligne est passée : elle n’est plus « en attente »."
+        },
+        {
+         "t": "Que l’argent est parti de son compte",
+         "then": "Karim peut le prouver : le problème est chez le vendeur ou entre les deux, pas dans son compte.",
+         "why": "Une ligne passée prouve le débit, pas que le vendeur l’a reçu.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Que fait Karim ?",
+       "o": [
+        {
+         "t": "Il repaie par un autre moyen pour en finir",
+         "then": "Il aurait payé deux fois, sans remboursement garanti.",
+         "why": "Le premier débit reste là. Un second paiement n’efface pas le premier."
+        },
+        {
+         "t": "Il répond « payé » au vendeur et il attend",
+         "then": "Le vendeur n’a toujours rien pour le retrouver, et la discussion tourne en rond.",
+         "why": "Prévenir ne suffit pas sans de quoi retrouver le paiement.",
+         "def": 1
+        },
+        {
+         "t": "Il envoie l’heure, le montant et la référence, puis appelle sa banque si rien ne bouge",
+         "then": "Le vendeur peut chercher le paiement, et la banque a un dossier daté.",
+         "why": "Le vendeur reçoit de quoi chercher, la banque de quoi remonter la trace.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "body": "Karim a payé en ligne. La page a affiché « Erreur, réessayez ». Vingt minutes plus tard, son historique ne montre aucune ligne.",
+     "clue": "aucune ligne",
+     "qs": [
+      {
+       "ask": "Que fait-il ?",
+       "o": [
+        {
+         "t": "Il envoie une photo de sa carte à la boutique pour qu’elle encaisse elle-même",
+         "then": "Il met son numéro de carte dans une conversation, et n’en reprendra plus la main.",
+         "why": "Une photo de carte donne à quelqu’un d’autre tout ce qu’il faut pour payer à votre place."
+        },
+        {
+         "t": "Il écrit d’abord à la boutique pour savoir si elle voit quelque chose",
+         "then": "Il perd du temps pour une réponse qui peut être « rien à signaler ».",
+         "why": "C’est prudent, mais une tentative échouée n’est pas toujours visible côté boutique.",
+         "def": 1
+        },
+        {
+         "t": "Il relit son historique, puis réessaie une seule fois",
+         "then": "Si une ligne est apparue entre-temps, il la voit avant de payer une seconde fois.",
+         "why": "Sans ligne, rien n’est parti. Relire juste avant de réessayer attrape un débit en retard.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "wa",
+     "from": "Support Boutique Zahra",
+     "body": "Votre paiement a échoué. Pour le valider, envoyez-nous le code reçu par SMS dans les 5 minutes, sinon la commande saute.",
+     "clue": "envoyez-nous le code reçu par SMS",
+     "qs": [
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "J’envoie le code pour sauver ma commande",
+         "then": "Quelqu’un peut valider un paiement avec votre carte, et vous le saurez par la ligne qui apparaît.",
+         "why": "Un code reçu par SMS sert à autoriser un paiement. Le donner, c’est l’autoriser."
+        },
+        {
+         "t": "Je réponds que je vérifie, et je demande leur numéro officiel",
+         "then": "Vous ne donnez rien, mais vous restez dans une conversation qu’ils contrôlent.",
+         "why": "Mieux que de céder, moins bien que de couper : votre réponse reste sur leur canal.",
+         "def": 1
+        },
+        {
+         "t": "Je ne donne aucun code, et je regarde mon historique moi-même",
+         "then": "Votre compte reste fermé à celui qui écrit, et vous voyez la vérité sur votre propre écran.",
+         "why": "Seul votre historique dit ce qui est passé. Un message ne le dit pas.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "body": "Vous vendez un logo. Le client écrit « C’est payé » et envoie une capture d’écran de son appli : « Virement effectué ». Il veut le fichier final tout de suite.",
+     "clue": "capture d’écran",
+     "qs": [
+      {
+       "ask": "Que faites-vous avant de livrer ?",
+       "o": [
+        {
+         "t": "Je livre : la capture a l’air vraie",
+         "then": "Vous livrez le fichier, et vous n’avez peut-être rien reçu.",
+         "why": "Une capture peut être retouchée, ou venir d’un virement jamais confirmé."
+        },
+        {
+         "t": "Je lui demande la référence du virement",
+         "then": "Vous avez un détail de plus, pas la preuve que l’argent est arrivé chez vous.",
+         "why": "C’est un début, mais une référence se recopie aussi.",
+         "def": 1
+        },
+        {
+         "t": "Je regarde mon propre compte : une ligne créditée, pas une capture",
+         "then": "Vous livrez ce que vous avez vraiment encaissé, et le client honnête n’attend que quelques minutes.",
+         "why": "Seul votre compte dit ce que vous avez reçu.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "screen",
+     "from": "Compte de Lina",
+     "bal": "22 200 DA",
+     "ctx": "Lina a cliqué deux fois sur « Payer ». La boutique n’a qu’une commande.",
+     "lines": [
+      {
+       "t": "PAIEMENT WEB ZAHRA",
+       "a": "−4 000 DA"
+      },
+      {
+       "t": "PAIEMENT WEB ZAHRA",
+       "a": "−4 000 DA",
+       "s": "wait"
+      }
+     ],
+     "clue": "PAIEMENT WEB ZAHRA",
+     "qs": [
+      {
+       "ask": "Que fait Lina ?",
+       "o": [
+        {
+         "t": "Elle repaie pour que la commande passe",
+         "then": "Elle aurait trois paiements pour une seule commande.",
+         "why": "La boutique a déjà un paiement. Un troisième n’arrange rien."
+        },
+        {
+         "t": "Elle attend de voir si la ligne en attente disparaît seule",
+         "then": "Si la ligne reste, elle s’en aperçoit trop tard, avec 8 000 DA sortis pour une commande à 4 000 DA.",
+         "why": "Cela peut arriver, mais rien ne le garantit.",
+         "def": 1
+        },
+        {
+         "t": "Elle envoie les deux références à la boutique et demande d’annuler l’un des paiements",
+         "then": "La boutique peut annuler ou rembourser un paiement, et Lina n’en refait pas un troisième.",
+         "why": "Avec les deux références, la boutique voit le doublon.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "screen",
+      "from": "Compte d’Amine, graphiste",
+      "bal": "18 000 DA",
+      "ctx": "Amine a envoyé l’aperçu d’un logo. Le client, M. Kadi, écrit : « Virement fait, envoyez-moi les fichiers finaux ! »",
+      "lines": [
+       {
+        "t": "VIREMENT ENTRANT CLIENT KADI",
+        "a": "+25 000 DA",
+        "s": "wait"
+       }
+      ],
+      "clue": "VIREMENT ENTRANT CLIENT KADI",
+      "qs": [
+       {
+        "ask": "Le virement est-il arrivé ?",
+        "o": [
+         {
+          "t": "Oui : la ligne existe",
+          "then": "Amine pourrait livrer sur une ligne qui peut encore changer.",
+          "why": "Une ligne en attente n’est pas une ligne passée.",
+          "def": 1
+         },
+         {
+          "t": "Pas encore : la ligne est en attente",
+          "then": "Amine ne livre pas sur une promesse, et M. Kadi n’est accusé de rien.",
+          "why": "Seule une ligne passée compte comme argent reçu.",
+          "ok": 1
+         },
+         {
+          "t": "Non : il n’y a aucune ligne",
+          "then": "Il accuserait un client honnête sans regarder.",
+          "why": "La ligne est là, en attente."
+         }
+        ]
+       },
+       {
+        "ask": "Que livre Amine maintenant ?",
+        "o": [
+         {
+          "t": "Rien, et il écrit au client qu’il a menti",
+          "then": "Il perd un client honnête pour une accusation sans preuve.",
+          "why": "Un virement en attente est souvent juste lent."
+         },
+         {
+          "t": "Les fichiers finaux, en demandant une capture du virement",
+          "then": "Il remet son travail contre une preuve que le client peut produire sans avoir payé.",
+          "why": "Une capture ne dit pas que l’argent est arrivé chez lui.",
+          "def": 1
+         },
+         {
+          "t": "L’aperçu seulement ; les fichiers finaux dès que la ligne est passée",
+          "then": "La relation continue, et les fichiers partent contre de l’argent réellement reçu.",
+          "why": "Il garde son travail jusqu’au paiement, et le client sait ce qu’il attend.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "Lina a payé une montre en ligne à 19 h 42. La page a gelé. Son historique montre une ligne en attente de 9 500 DA. Le site affiche : « Commande non payée, annulée dans 10 minutes. »",
+      "clue": "annulée dans 10 minutes",
+      "qs": [
+       {
+        "ask": "Que fait Lina dans les dix minutes ?",
+        "o": [
+         {
+          "t": "Elle repaie vite pour sauver la commande",
+          "then": "Elle paierait 19 000 DA pour une montre à 9 500 DA, puis chercherait un remboursement.",
+          "why": "Le compte à rebours est une pression, pas une preuve."
+         },
+         {
+          "t": "Elle appelle sa banque pour faire annuler le paiement",
+          "then": "Elle peut annuler un paiement légitime, et la commande saute quand même.",
+          "why": "Cela protège l’argent, pas la commande.",
+          "def": 1
+         },
+         {
+          "t": "Elle écrit au site avec l’heure, le montant et la référence, et demande de garder la commande",
+          "then": "Le paiement peut être rattaché avant l’annulation, et elle a un message daté.",
+          "why": "Le site a besoin de la référence pour rattacher le paiement.",
+          "ok": 1
+         }
+        ]
+       },
+       {
+        "ask": "Quelle preuve garde-t-elle ?",
+        "o": [
+         {
+          "t": "Aucune : la banque garde tout",
+          "then": "Elle écrirait au site sans heure, sans montant, sans référence.",
+          "why": "La banque a ses traces ; vous, il vous faut les vôtres pour écrire au site."
+         },
+         {
+          "t": "Une capture de la page gelée",
+          "then": "Le site voit une page bloquée, pas la ligne qui prouve que l’argent est réservé.",
+          "why": "Elle montre la tentative, pas le débit.",
+          "def": 1
+         },
+         {
+          "t": "L’heure, le montant et la référence de la ligne de l’historique",
+          "then": "Le site et la banque ont chacun de quoi chercher.",
+          "why": "C’est ce qui permet de retrouver le paiement.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "Je regarde l’historique de mon compte, pas la page ni la capture d’écran. Je ne repaie pas et je ne livre pas avant d’avoir vu une ligne claire. Je garde l’heure, le montant et la référence, et je les envoie au marchand ou au client."
    }
   }
  }

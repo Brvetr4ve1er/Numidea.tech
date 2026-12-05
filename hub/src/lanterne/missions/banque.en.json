@@ -65,7 +65,11 @@
   },
   "wait": "pending",
   "bal": "Balance shown",
-  "fake": "Invented example"
+  "fake": "Invented example",
+  "def": "Defensible.",
+  "defNote": "It’s not the best move: look for a better one.",
+  "better": "The better move:",
+  "srcK": "Sources, checked on {d}"
  },
  "missions": {
   "b2": {
@@ -112,7 +116,7 @@
       },
       {
        "h": "Verdict and action",
-       "t": "Trap. I don’t touch the link. I open BaridiMob myself: if everything is normal, I delete the text and report it."
+       "t": "Trap. I don’t touch the link. I open my bank’s app myself: if everything is normal, I delete the text and report it."
       }
      ]
     },
@@ -229,7 +233,7 @@
     },
     {
      "kind": "app",
-     "from": "BaridiMob (you opened the app yourself)",
+     "from": "Your bank app (you opened the app yourself)",
      "body": "New login to your account from an unknown device on 02/12 at 22:14. If this wasn’t you, change your password in Settings.",
      "clue": "you opened the app yourself",
      "fiable": 1,
@@ -462,7 +466,7 @@
          "why": "That’s the scammer’s number. Only dial the official number you find yourself."
         },
         {
-         "t": "Open BaridiMob, and if needed call the official number",
+         "t": "Open your bank’s app, and if needed call the official number",
          "why": "Yes. Your account will tell you itself whether it’s blocked.",
          "ok": 1
         },
@@ -698,7 +702,7 @@
      },
      {
       "kind": "app",
-      "from": "BaridiMob (you opened the app yourself)",
+      "from": "Your bank app (you opened the app yourself)",
       "body": "Transfer received: 12,000 DA from BENALI KARIM, reference 7A21-993.",
       "clue": "you opened the app yourself",
       "fiable": 1,
@@ -758,7 +762,7 @@
       "bal": "62,000 DA",
       "lines": [
        {
-        "t": "Mobilis top-up",
+        "t": "Phone top-up",
         "a": "−1,000 DA",
         "s": "wait"
        },
@@ -956,7 +960,7 @@
      "bal": "15,000 DA",
      "lines": [
       {
-       "t": "Djezzy top-up",
+       "t": "Phone top-up",
        "a": "−500 DA",
        "s": "wait"
       }
@@ -1192,7 +1196,7 @@
      "steps": [
       {
        "h": "Cut off",
-       "t": "The card first: he blocks it in BaridiMob, right away. More payments can follow within minutes."
+       "t": "The card first: he blocks it in his bank’s app, right away. More payments can follow within minutes."
       },
       {
        "h": "Call",
@@ -1214,8 +1218,8 @@
    "pool": [
     {
      "kind": "note",
-     "body": "Your phone has just been stolen on the bus. BaridiMob and your messages are on it.",
-     "clue": "BaridiMob and your messages are on it",
+     "body": "Your phone has just been stolen on the bus. Your bank’s app and your messages are on it.",
+     "clue": "Your bank’s app and your messages are on it",
      "qs": [
       {
        "ask": "Your first move?",
@@ -1329,7 +1333,7 @@
          "why": "He won’t. You cut it off."
         },
         {
-         "t": "Open BaridiMob to check your balance",
+         "t": "Open your bank’s app to check your balance",
          "why": "If he can still see your screen, you’re showing him your codes."
         }
        ]
@@ -1440,7 +1444,15 @@
      }
     ],
     "model": "First I cut off whatever the scammer can still use, then I call the official number with the time and the amount, I keep everything and I file a complaint. And I pay no one to get my money back."
-   }
+   },
+   "facts": 1,
+   "src": [
+    {
+     "t": "Algérie360, relaying a DGSN and Gendarmerie nationale communiqué (press site, not official), 19 July 2026",
+     "u": "https://www.algerie360.com/une-nouvelle-escroquerie-cible-les-algeriens-la-police-et-la-gendarmerie-nationale-lancent-lalerte/",
+     "d": "2026-12-05"
+    }
+   ]
   },
   "bx": {
    "title": "The book’s final test",
@@ -1529,6 +1541,405 @@
      }
     ],
     "model": "A message proves nothing: I look at what it asks me for. Before I count my money, I take off what’s pending. And if I’ve made a mistake, I cut off, call the official number and keep everything."
+   }
+  },
+  "b1-pay": {
+   "title": "Did the payment go through?",
+   "goal": "When an online payment gives neither a clear confirmation nor a clear failure, know where to look, what to keep, and what you must not do again.",
+   "min": 9,
+   "method": [
+    {
+     "h": "1. What does this screen prove?",
+     "t": "A confirmation page, a “pending” line and a screenshot don’t prove the same thing. Only your own account history says what was debited."
+    },
+    {
+     "h": "2. What does waiting cost, what does paying again cost?",
+     "t": "Waiting a few minutes costs almost nothing. Paying twice can cost the whole amount, with no guaranteed way back."
+    },
+    {
+     "h": "3. What do I keep?",
+     "t": "The time, the amount, the reference, the merchant’s name. A screenshot proves your attempt, not that the merchant received the money."
+    },
+    {
+     "h": "What I do",
+     "t": "I look at my own account history, not a link I was sent. I don’t pay again and I don’t deliver before I’ve seen a clear line. I write to the merchant, or the client, with the reference."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "screen",
+      "from": "Lina’s account",
+      "bal": "52,000 DA",
+      "ctx": "Lina paid her order at Boutique Zahra. The page stayed blank, with no confirmation. The shop writes: “We can’t see anything.”",
+      "lines": [
+       {
+        "t": "WEB PAYMENT ZAHRA",
+        "a": "−8,900 DA",
+        "s": "wait"
+       }
+      ]
+     },
+     "steps": [
+      {
+       "h": "What each screen proves",
+       "t": "The blank page proves nothing. The history does show a ZAHRA line of 8,900 DA, pending: the money is set aside, not yet with the shop."
+      },
+      {
+       "h": "What each move costs",
+       "t": "Waiting a few minutes costs almost nothing. Paying again might take out 17,800 DA for an order of 8,900 DA, with a refund to chase."
+      },
+      {
+       "h": "What she keeps",
+       "t": "The time (7:42 pm), the amount, the line’s reference, and a screenshot of the history. The screenshot proves her attempt, not that the shop received the money."
+      },
+      {
+       "h": "The move",
+       "t": "She doesn’t pay again. She writes to the shop, through its official contact, with the time and the reference. If the line is still pending after the delay the shop announces, she calls her bank on the number of her card."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "screen",
+     "from": "Lina’s account",
+     "bal": "41,000 DA",
+     "ctx": "Lina bought headphones on Electro Souk. The page confirmed nothing. The site writes: “Payment not received.”",
+     "lines": [
+      {
+       "t": "WEB PAYMENT ELECTRO SOUK",
+       "a": "−15,000 DA",
+       "s": "wait"
+      }
+     ],
+     "clue": "WEB PAYMENT ELECTRO SOUK",
+     "qs": [
+      {
+       "ask": "What does Lina do?",
+       "o": [
+        {
+         "t": "She pays again straight away, to be safe",
+         "then": "She may see 30,000 DA leave her account for headphones worth 15,000 DA.",
+         "why": "The pending line proves the first payment exists. Paying again doubles it before she knows."
+        },
+        {
+         "t": "She waits a bit and rereads her history",
+         "then": "She loses nothing, but the site still doesn’t know she paid and may cancel the order.",
+         "why": "Waiting is careful. What’s missing is telling the site, with the reference.",
+         "def": 1
+        },
+        {
+         "t": "She keeps the time and the reference, and sends them to the site",
+         "then": "The site finds the payment, and Lina has dated proof if the line vanishes.",
+         "why": "The history proves her attempt; the reference lets the site find it.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "screen",
+     "from": "Karim’s account",
+     "bal": "33,100 DA",
+     "ctx": "Karim paid a quote online to Atelier Nour. The seller answers: “I can’t see your payment.”",
+     "lines": [
+      {
+       "t": "WEB PAYMENT ATELIER NOUR",
+       "a": "−12,500 DA"
+      }
+     ],
+     "clue": "−12,500 DA",
+     "qs": [
+      {
+       "ask": "What does Karim’s history say?",
+       "o": [
+        {
+         "t": "That the payment didn’t happen",
+         "then": "Karim would pay 12,500 DA again when his money has already left.",
+         "why": "The line went through: it’s no longer “pending”."
+        },
+        {
+         "t": "That the money left his account",
+         "then": "Karim can prove it: the problem is with the seller or in between, not in his account.",
+         "why": "A completed line proves the debit, not that the seller received it.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "What does Karim do?",
+       "o": [
+        {
+         "t": "He pays again another way to be done with it",
+         "then": "He would have paid twice, with no refund guaranteed.",
+         "why": "The first debit stays. A second payment doesn’t erase the first."
+        },
+        {
+         "t": "He answers “paid” to the seller and waits",
+         "then": "The seller still has nothing to find it with, and the conversation goes in circles.",
+         "why": "Saying so isn’t enough without something to trace the payment.",
+         "def": 1
+        },
+        {
+         "t": "He sends the time, the amount and the reference, then calls his bank if nothing moves",
+         "then": "The seller can look for the payment, and the bank has a dated file.",
+         "why": "The seller gets something to search with, the bank something to trace.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "body": "Karim paid online. The page showed “Error, try again”. Twenty minutes later, his history shows no line.",
+     "clue": "no line",
+     "qs": [
+      {
+       "ask": "What does he do?",
+       "o": [
+        {
+         "t": "He sends a photo of his card to the shop so it can take the money itself",
+         "then": "He puts his card number into a chat, and won’t get it back under his control.",
+         "why": "A photo of a card gives someone else everything needed to pay in your place."
+        },
+        {
+         "t": "He first writes to the shop to ask whether it sees anything",
+         "then": "He spends time on an answer that may be “nothing to report”.",
+         "why": "It’s careful, but a failed attempt isn’t always visible on the shop’s side.",
+         "def": 1
+        },
+        {
+         "t": "He rereads his history, then tries once more, once",
+         "then": "If a line appeared in the meantime, he sees it before paying a second time.",
+         "why": "With no line, nothing left. Rereading just before retrying catches a late debit.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "wa",
+     "from": "Boutique Zahra support",
+     "body": "Your payment failed. To validate it, send us the code you got by text within 5 minutes, or the order is lost.",
+     "clue": "send us the code you got by text",
+     "qs": [
+      {
+       "ask": "What do you do?",
+       "o": [
+        {
+         "t": "I send the code to save my order",
+         "then": "Someone can approve a payment with your card, and you’ll learn of it from the line that appears.",
+         "why": "A code sent by text authorises a payment. Giving it away authorises it."
+        },
+        {
+         "t": "I answer that I’m checking, and I ask for their official number",
+         "then": "You give nothing, but you stay in a conversation they control.",
+         "why": "Better than giving in, not as good as cutting off: your reply stays on their channel.",
+         "def": 1
+        },
+        {
+         "t": "I give no code, and I look at my history myself",
+         "then": "Your account stays closed to whoever is writing, and you see the truth on your own screen.",
+         "why": "Only your history says what went through. A message doesn’t.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "body": "You sell a logo. The client writes “It’s paid” and sends a screenshot of his app: “Transfer done”. He wants the final file right now.",
+     "clue": "screenshot",
+     "qs": [
+      {
+       "ask": "What do you do before delivering?",
+       "o": [
+        {
+         "t": "I deliver: the screenshot looks real",
+         "then": "You deliver the file, and you may have received nothing.",
+         "why": "A screenshot can be edited, or come from a transfer that was never confirmed."
+        },
+        {
+         "t": "I ask him for the transfer reference",
+         "then": "You have one more detail, not proof the money reached you.",
+         "why": "It’s a start, but a reference can be copied too.",
+         "def": 1
+        },
+        {
+         "t": "I look at my own account: a credited line, not a screenshot",
+         "then": "You deliver what you’ve really been paid for, and an honest client waits only a few minutes.",
+         "why": "Only your account says what you’ve received.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "screen",
+     "from": "Lina’s account",
+     "bal": "22,200 DA",
+     "ctx": "Lina clicked “Pay” twice. The shop has only one order.",
+     "lines": [
+      {
+       "t": "WEB PAYMENT ZAHRA",
+       "a": "−4,000 DA"
+      },
+      {
+       "t": "WEB PAYMENT ZAHRA",
+       "a": "−4,000 DA",
+       "s": "wait"
+      }
+     ],
+     "clue": "WEB PAYMENT ZAHRA",
+     "qs": [
+      {
+       "ask": "What does Lina do?",
+       "o": [
+        {
+         "t": "She pays again so the order goes through",
+         "then": "She would have three payments for one order.",
+         "why": "The shop already has a payment. A third fixes nothing."
+        },
+        {
+         "t": "She waits to see whether the pending line goes away by itself",
+         "then": "If the line stays, she notices too late, with 8,000 DA gone for a 4,000 DA order.",
+         "why": "It may happen, but nothing guarantees it.",
+         "def": 1
+        },
+        {
+         "t": "She sends both references to the shop and asks to cancel one of the payments",
+         "then": "The shop can cancel or refund one payment, and Lina doesn’t make a third.",
+         "why": "With both references, the shop sees the duplicate.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "screen",
+      "from": "Amine’s account, graphic designer",
+      "bal": "18,000 DA",
+      "ctx": "Amine sent a logo preview. The client, Mr Kadi, writes: “Transfer done, send me the final files!”",
+      "lines": [
+       {
+        "t": "INCOMING TRANSFER CLIENT KADI",
+        "a": "+25,000 DA",
+        "s": "wait"
+       }
+      ],
+      "clue": "INCOMING TRANSFER CLIENT KADI",
+      "qs": [
+       {
+        "ask": "Has the transfer arrived?",
+        "o": [
+         {
+          "t": "Yes: the line exists",
+          "then": "Amine might deliver against a line that can still change.",
+          "why": "A pending line isn’t a completed line.",
+          "def": 1
+         },
+         {
+          "t": "Not yet: the line is pending",
+          "then": "Amine doesn’t deliver on a promise, and Mr Kadi isn’t accused of anything.",
+          "why": "Only a completed line counts as money received.",
+          "ok": 1
+         },
+         {
+          "t": "No: there’s no line at all",
+          "then": "He’d accuse an honest client without looking.",
+          "why": "The line is there, pending."
+         }
+        ]
+       },
+       {
+        "ask": "What does Amine deliver now?",
+        "o": [
+         {
+          "t": "Nothing, and he writes to the client that he lied",
+          "then": "He loses an honest client over an accusation with no proof.",
+          "why": "A pending transfer is often just slow."
+         },
+         {
+          "t": "The final files, asking for a screenshot of the transfer",
+          "then": "He hands over his work against proof the client can produce without having paid.",
+          "why": "A screenshot doesn’t say the money reached him.",
+          "def": 1
+         },
+         {
+          "t": "The preview only; the final files as soon as the line has gone through",
+          "then": "The relationship goes on, and the files leave against money really received.",
+          "why": "He keeps his work until payment, and the client knows what he is waiting for.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "Lina paid for a watch online at 7:42 pm. The page froze. Her history shows a pending line of 9,500 DA. The site displays: “Order unpaid, cancelled in 10 minutes.”",
+      "clue": "cancelled in 10 minutes",
+      "qs": [
+       {
+        "ask": "What does Lina do in the ten minutes?",
+        "o": [
+         {
+          "t": "She pays again fast to save the order",
+          "then": "She would pay 19,000 DA for a 9,500 DA watch, then chase a refund.",
+          "why": "The countdown is pressure, not proof."
+         },
+         {
+          "t": "She calls her bank to cancel the payment",
+          "then": "She may cancel a legitimate payment, and the order is lost anyway.",
+          "why": "That protects the money, not the order.",
+          "def": 1
+         },
+         {
+          "t": "She writes to the site with the time, the amount and the reference, and asks it to hold the order",
+          "then": "The payment can be matched before the cancellation, and she has a dated message.",
+          "why": "The site needs the reference to match the payment.",
+          "ok": 1
+         }
+        ]
+       },
+       {
+        "ask": "What proof does she keep?",
+        "o": [
+         {
+          "t": "None: the bank keeps everything",
+          "then": "She’d write to the site with no time, no amount, no reference.",
+          "why": "The bank has its records; you need yours to write to the site."
+         },
+         {
+          "t": "A screenshot of the frozen page",
+          "then": "The site sees a stuck page, not the line proving the money is set aside.",
+          "why": "It shows the attempt, not the debit.",
+          "def": 1
+         },
+         {
+          "t": "The time, the amount and the reference of the history line",
+          "then": "The site and the bank each have something to search with.",
+          "why": "That is what lets someone find the payment.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "I look at my account history, not the page or the screenshot. I don’t pay again and I don’t deliver before I’ve seen a clear line. I keep the time, the amount and the reference, and I send them to the merchant or the client."
    }
   }
  }

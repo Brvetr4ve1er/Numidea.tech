@@ -8,6 +8,8 @@
 .ms-card__goal{max-width:70ch;font-size:var(--fs-lead, var(--fs-body));line-height:1.45}
 .ms-card__goal b{display:block;font:700 var(--fs-label)/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 :lang(ar) .ms-card__goal b{letter-spacing:0;text-transform:none;font-family:var(--f-body);font-size:var(--fs-small)}
+.ms-card__src{max-width:70ch;font-size:var(--fs-small);color:var(--muted)}
+.ms-card__src b{font-weight:700}
 .ms-card__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .ms-card__min{font:700 var(--fs-small) var(--f-mono);color:var(--muted)}
 .ms-chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -57,10 +59,13 @@
 :dir(rtl) .ms-opt[aria-pressed=true],[dir=rtl] .ms-opt[aria-pressed=true]{transform:translate(-2px,2px)}
 .ms-opt[data-v=right]{background:var(--right);border-color:var(--right-line)}
 .ms-opt[data-v=wrong]{background:var(--retry);border-color:var(--retry-line)}
+.ms-opt[data-v=def]{background:var(--paper, #fff);border-style:dashed}
 .ms-opt:disabled:not([data-v]){opacity:.55}
 .ms-q__fb{padding:10px 14px;border:2px solid var(--ink)}
 .ms-q__fb[data-v=right]{background:var(--right);border-color:var(--right-line)}
 .ms-q__fb[data-v=wrong]{background:var(--retry);border-color:var(--retry-line)}
+.ms-q__fb[data-v=def]{background:var(--paper, #fff);border-style:dashed}
+.ms-q__then{font-weight:700}
 .ms-q__fbs{display:grid;gap:6px}
 .ms-q__fbs .ms-q__fb[data-v=wrong]:not(:last-child){opacity:.8}
 .ms-q__ans{display:block;margin-top:6px;padding-top:6px;border-top:1px solid var(--retry-line)}
