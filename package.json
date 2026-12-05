@@ -40,6 +40,7 @@
     "game:sim": "node scripts/game-sim.mjs",
     "chat:test": "node scripts/chat-route-test.mjs",
     "chat:walk": "node scripts/chat-walk.mjs",
+    "cast:anim": "node scripts/cast-anim-test.mjs",
     "pay:test": "node scripts/pay-test.mjs",
     "pay:link": "node scripts/pay-link.mjs",
     "tokens": "node scripts/build-tokens.mjs"
