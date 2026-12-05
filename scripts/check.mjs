@@ -1469,8 +1469,8 @@ runtimeDeps.length
   const FILES = {
     'assets/cv_yasser_hamisse_2026.pdf': 378 * kB,   // 343,053 on 2026-10-31
     // the Librairie's shell and kit, its sheet and the radio moved out of hub/app.js (2026-11-21, measured + 10%)
-    'hub/lanterne.js': 61 * kB,        // 2026-11-29: raised to the measured 60,302 (whole kB), PR #58's text size in the Menu (owner: merge the doors); before: 60 kB at 57,791
-    'hub/css/lanterne.css': 97 * kB,   // 2026-11-29: raised to the measured 96,269 (whole kB), PR #58's doors row and text size in the Menu (owner: merge the doors); before: 95 kB at 94,286
+    'hub/lanterne.js': 63 * kB,        // 2026-12-05: 62,269, the Menu's comfort switches (9tf75d; owner: raise the small ones); before: 61 kB at 60,302
+    'hub/css/lanterne.css': 98 * kB,   // 2026-12-05: 97,080, the comfort switches' rules (9tf75d; owner: raise the small ones); before: 97 kB at 96,269
     // the Studio's sheet cut in five (2026-11-30, scripts/lib/studio-sheets.mjs): hub/style.css (the shell, under 'hub') and its four pieces
     'hub/css/studio.css': 96 * kB,  // 94,067 on 2026-11-30, cut from hub/style.css
     'hub/css/monde.css': 76 * kB,   // 74,198 on 2026-11-30, cut from hub/style.css
@@ -1486,7 +1486,7 @@ runtimeDeps.length
     'hub/web3x.js': 159 * kB,             // 144,192
     // « Ma banque, sans piège », twelfth district « Après l'erreur » (2026-11-29, from the owner's anti-scam guide): its own
     // ceiling so the hub/lanterne row (264 kB) stays tight for the other books
-    'hub/lanterne/banque.html': 302 * kB,   // 298,821 (2026-12-04: the act heads' mission slots, porte's and solde's closing decisions; the missions' words ride in hub/lanterne/missions/)
+    'hub/lanterne/banque.html': 303 * kB,   // 2026-12-05: 302,341, the keepsake for « Après l'erreur » and the AR amounts (3qcgct, yxnvjb; owner: raise the small ones); before: 302 kB
     // « La boîte à outils » (2026-11-22, measured + 10%): the tools page, its sheet and its two dictionaries (within the
     // hub/lanterne, hub/css and hub/lanterne/i18n budgets above; named here so they cannot grow unseen)
     'hub/lanterne/outils.html': 71 * kB,          // 64,226 on 2026-11-22 (review round 3: the free option boxed first, the terms line per card, the two disclosure states; before: 60 kB at 53,661)
@@ -1586,9 +1586,9 @@ runtimeDeps.length
   const { gzipSync } = await import('node:zlib');
   const kB = 1000;
   const WEIGHT = [
-    [/^(classique\/)?(en\/|ar\/)?index\.html$/, 230 * kB, 'home'],            // 209 kB (ar) on 2026-11-27
-    [/^(classique\/)?(en\/|ar\/)?tarifs\//, 212 * kB, 'price guide'],          // 211.2 kB (ar) on 2026-11-30 with the dawn studio's home strings; 210.9 kB before it (navbar round two, style system); 187 kB (ar) before
-    [/^404\.html$/, 123800, '404'],                               // 2026-11-30 (404 jump fix): 123,800 B, the arcade's script added after DOMContentLoaded instead of a deferred write (+0.1 kB inline); 2026-11-30: 123,620 B measured with every thread of the day merged (palette tokens, phone tabs, arcade); earlier 122,834 B measured after the arcade and Kūro's voice merged (owner: yes); earlier the same day 122,800 B, the kit button made hook-driven so the Studio's .st-btn can wear it (+0.2 kB in styles.css); 2026-11-29: raised to the measured 122,500 B after the bump (PR #54 shop window, PR #58 command bar, the review's 320px Menu rule, all in styles.css); before: 120,000 B
+    [/^(classique\/)?(en\/|ar\/)?index\.html$/, 232 * kB, 'home'],            // 231.4 kB (ar) on 2026-12-05, comfort switches and the copy pass (owner: raise the small ones); 230 kB before
+    [/^(classique\/)?(en\/|ar\/)?tarifs\//, 213 * kB, 'price guide'],          // 212.6 kB (ar) on 2026-12-05, comfort switches (owner: raise the small ones); 212 kB before
+    [/^404\.html$/, 125 * kB, '404'],                            // 124.2 kB on 2026-12-05: the comfort rules in styles.css (9tf75d); the chat stays off this page (owner, 2026-12-05); 123,800 B before
     [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire)\.html$|^((en|ar)\/)?hub\/lanterne\//, 345 * kB, 'Studio and Librairie'], // 333 kB (ar web3-modules) on 2026-11-30 after the Studio sheet's split (scripts/lib/studio-sheets.mjs); 380 before, at 372 (ar hub/index.html)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];
