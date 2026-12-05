@@ -32,7 +32,10 @@
 .dawn__spot[data-al="s"] .dawn__tip{left:0;transform:none}
 .dawn__spot[data-al="e"] .dawn__tip{left:auto;right:0;transform:none}
 @media (hover:hover){.dawn__spot:hover .dawn__tip{opacity:1}}
-html[dir="rtl"] .dawn__spot .dawn__tip{font-family:var(--font-ar-body);font-size:14px;letter-spacing:0}
+/* a spot is placed from its top-left corner whatever the page's direction: resized on the Arabic page, a right-to-left
+   box moved its starting corner, a layout shift (2026-12-05); the label inside keeps its own direction */
+html[dir="rtl"] .dawn__spot{direction:ltr}
+html[dir="rtl"] .dawn__spot .dawn__tip{direction:rtl;font-family:var(--font-ar-body);font-size:14px;letter-spacing:0}
 
 /* the caption: what the scene says, at the bottom-start (the bottom-end corner stays free for the chat launcher) */
 .dawn__say{position:absolute;z-index:3;inset-inline-start:10px;bottom:10px;max-width:min(78%,440px);margin:0;
@@ -109,7 +112,10 @@ html[dir="rtl"] .dawn__end h3{font-family:var(--font-ar-body);text-transform:non
    buttons come right after the title so the first screen holds the scene, the promise and the way to ask */
 @media (max-width:599.98px){
   .dawn{aspect-ratio:1/1;max-height:60svh}
-  .dawn canvas,.dawn__hot{top:0;bottom:auto;height:calc(100% - var(--cap,0px))}
+  /* the strip is held before dawn.js measures it (--cap: the first caption's height, two lines), so the picture does not
+     jump up when the first line arrives (CLS, 2026-12-05) */
+  .dawn{--cap0:57px}html[dir="rtl"] .dawn{--cap0:69px}
+  .dawn canvas,.dawn__hot{top:0;bottom:auto;height:calc(100% - var(--cap,var(--cap0)))}
   .dawn__say{inset-inline:0;bottom:0;max-width:none;border-width:2px 0 0;box-shadow:none;font-size:14px;padding:8px 10px}
   .dawn__say .dawn__act{margin-top:6px}
 }
@@ -131,6 +137,6 @@ html[dir="rtl"] .dawn__mast-b,html[dir="rtl"] .dawn__mast-s{writing-mode:vertica
 html[dir="rtl"] .dawn__mast-b{font-size:20px;font-weight:800}
 .dawn canvas,.dawn__hot{inset-inline-start:30px;width:calc(100% - 30px)}
 .dawn__say{inset-inline-start:40px}
-@media (max-width:599.98px){.dawn__mast{width:24px;bottom:var(--cap,0px)}.dawn__mast-b{font-size:14px}.dawn__mast-s{display:none}.dawn canvas,.dawn__hot{inset-inline-start:24px;width:calc(100% - 24px)}.dawn__say{inset-inline-start:0}}
+@media (max-width:599.98px){.dawn__mast{width:24px;bottom:var(--cap,var(--cap0))}.dawn__mast-b{font-size:14px}.dawn__mast-s{display:none}.dawn canvas,.dawn__hot{inset-inline-start:24px;width:calc(100% - 24px)}.dawn__say{inset-inline-start:0}}
 .dawn__hud{inset-inline-start:38px}
 @media (max-width:599.98px){.dawn__hud{inset-inline-start:30px}}

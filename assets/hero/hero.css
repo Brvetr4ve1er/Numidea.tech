@@ -11,47 +11,56 @@
    ============================================================ */
 @font-face{font-family:"VT323";font-style:normal;font-weight:400;font-display:swap;src:url("../../workspacehq/fonts/VT323.woff2") format("woff2")}
 
-main.wrap>section.hero-pro.nh{display:grid;grid-template-columns:calc(300*var(--u)) minmax(0,1fr);grid-template-rows:calc(244*var(--u)) auto auto 1fr;gap:0;align-items:start;position:relative;isolation:isolate;color:var(--nl-ink);
-  --u:min(1.06px,calc((100svh - var(--nav-h) - 16px) / 621),calc(100cqw / 1264));
+main.wrap>section.hero-pro.nh{display:grid;grid-template-columns:calc(392*var(--u)) minmax(0,1fr);grid-template-rows:calc(166*var(--u)) auto auto 1fr;gap:0;align-items:start;position:relative;isolation:isolate;color:var(--nl-ink);
+  /* one unit for the drawing: 1264 across, and tall enough that the offer column (≈450px of text) ends above the fold
+     under the nav and the two bars over it (72px) */
+  --u:max(.6px,min(1.06px,calc((100svh - var(--nav-h) - 522px) / 185),calc((min(var(--max),100vw) - 2*var(--gutter)) / 1264)));
   --nh-cond:"Archivo Condensed","Archivo Condensed Fallback","Arial Narrow",sans-serif;--ph:var(--nl-amber);--phg:color-mix(in srgb,var(--nl-amber) 55%,transparent);--crt:var(--nl-navy);
+  /* LABS sits under the terminal with room for Kūro on its L; the terminal keeps a readable 264px floor, so on narrow
+     screens LABS (and the cat, and the letter) step down with it */
+  --labs:max(calc(384*var(--u)),calc(114*var(--u) + 254px));
   --sx:-999px;--sy:-999px;--sr:0px;container-type:inline-size;
-  padding-block:var(--nav-h) 0;height:max(100svh,720px);max-height:1000px}
+  /* the hero ends where Yasser's drawing ends (he is cut by the floor, never in mid-air), the offer column permitting */
+  --nh-h:min(max(100svh,720px),1000px,max(calc(var(--nav-h) + 755*var(--u)),680px));
+  padding-block:var(--nav-h) 0;height:var(--nh-h)}
 /* the paper bleeds to both edges; the composition keeps the page's column */
 .nh::before{content:"";position:absolute;z-index:-2;inset:0 calc(50% - 50vw);background:var(--nl-kraft)}
 .nh-ascii{position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;height:100%;pointer-events:none}
 .nh-defs{position:absolute;width:0;height:0}
-.nh-fig{position:absolute;inset:var(--nav-h) 0 0;direction:ltr}
+/* the figure is clipped at the hero's floor only (the names may bleed sideways) */
+.nh-fig{position:absolute;inset:var(--nav-h) 0 0;direction:ltr;clip-path:inset(-100vh -100vw 0 -100vw)}
 .nh-l{position:absolute;inset:0;pointer-events:none}
-.nh-n1,.nh-n2{position:absolute;font:900 calc(250*var(--u))/1 var(--nh-cond);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
-.nh-n1{top:calc(-14*var(--u));left:-.03em;color:var(--nl-red)}
-.nh-n2{top:calc(226*var(--u));right:-.03em;font-size:calc(225*var(--u));color:var(--nl-ink)}
-.nh-yas{display:block;position:absolute;left:calc(300*var(--u));top:calc(18*var(--u));width:calc(540*var(--u));transform-origin:50% 100%}
+.nh-n1,.nh-n2{position:absolute;font:900 calc(190*var(--u))/1 var(--nh-cond);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
+.nh-n1{top:calc(-12*var(--u));left:-.03em;color:var(--nl-red)}
+.nh-n2{top:var(--labs);right:-.03em;font-size:calc(180*var(--u));color:var(--nl-ink)}
+/* Yasser is drawn to the waist: where the hero is taller than he is, he grows until the floor cuts him */
+.nh-yas{--yw:max(calc(520*var(--u)),calc((var(--nh-h) - var(--nav-h) - 4*var(--u)) / 1.44));display:block;position:absolute;left:calc(680*var(--u) - var(--yw) / 2);top:calc(4*var(--u));width:var(--yw);transform-origin:50% 100%}
 .nh-yas img{display:block;width:100%;height:auto}
-.nh-kuro{position:absolute;z-index:3;right:calc(335*var(--u));top:calc(257*var(--u));width:calc(104*var(--u));height:auto;transform:translateY(-96%)}
+.nh-kuro{position:absolute;z-index:3;right:calc(262*var(--u));top:calc(var(--labs) + 26*var(--u));width:calc(84*var(--u));height:auto;transform:translateY(-96%)}
 
 /* the offer, left column; on the Arabic page the composition keeps its sides and only the words run right to left */
 html[dir="rtl"] main.wrap>section.nh{direction:ltr}
 html[dir="rtl"] main.wrap>section.nh>.offer-h,html[dir="rtl"] main.wrap>section.nh>.offer-body,html[dir="rtl"] .nh-letter,html[dir="rtl"] .nt-list,html[dir="rtl"] .nt-cap{direction:rtl}
 html[dir="rtl"] main.wrap>section.nh>.offer-h{text-transform:none;line-height:1.3}
-main.wrap>section.nh>.offer-h,main.wrap>section.nh>.offer-body{position:relative;z-index:4;grid-column:1;margin:0;max-width:none}
-main.wrap>section.nh>.offer-h{grid-row:2;align-self:start;font:900 clamp(1.75rem,calc(36*var(--u)),2.5rem)/1.02 var(--f-cond);text-transform:uppercase;letter-spacing:0}
+main.wrap>section.nh>.offer-h,main.wrap>section.nh>.offer-body{position:relative;z-index:4;grid-column:1;min-width:0;margin:0;max-width:none}
+main.wrap>section.nh>.offer-h{grid-row:2;align-self:start;font:900 clamp(2.5rem,calc(46*var(--u)),3rem)/.94 var(--f-cond);text-transform:uppercase;letter-spacing:0}
 main.wrap>section.nh>.offer-h em{font-style:normal;color:var(--nl-red-text)}
 main.wrap>section.nh>.offer-h .kicker{display:block;margin-bottom:var(--s-3);font:400 12px/1.5 var(--font-mono);letter-spacing:.14em;color:var(--nl-muted)}
-main.wrap>section.nh>.offer-body{grid-row:3;margin-top:var(--s-4)}
+main.wrap>section.nh>.offer-body{grid-row:3;margin-top:var(--s-3)}
 main.wrap>section.nh .offer-lede{color:var(--nl-muted);font-size:var(--t-body,16px);line-height:1.5;margin:0}
 main.wrap>section.nh .offer-who{display:none}
-main.wrap>section.nh .offer-cta{margin-top:var(--s-4)}
+main.wrap>section.nh .offer-cta{margin-top:var(--s-3);gap:var(--s-1)}
 main.wrap>section.nh .offer-cta .btn-primary{background:var(--nl-red);color:var(--nl-cream);border:2px solid var(--nl-ink);border-radius:0;box-shadow:var(--drop-4) var(--drop-4) 0 var(--nl-ink)}
 /* WhatsApp stays a way in, but a quiet one: red belongs to the one button */
 main.wrap>section.nh .offer-cta .wa-link{background:none;border:0;box-shadow:none;padding:4px 0;min-height:44px;color:var(--nl-ink);text-decoration:underline;text-underline-offset:4px}
 main.wrap>section.nh .offer-cta .wa-link .wa-i{display:none}
-main.wrap>section.nh .offer-terms{margin-top:var(--s-3);font-size:12px;color:var(--nl-muted)}
-html main.wrap>section.nh .hp-proof{margin-top:var(--s-2);gap:4px 14px}
-main.wrap>section.nh .hp-proof .pc{min-height:0;padding:0;border:0;background:none;color:var(--nl-muted);font-size:12px;letter-spacing:.08em}
+main.wrap>section.nh .offer-terms{margin-top:var(--s-1);font-size:12px;color:var(--nl-muted)}
+html main.wrap>section.nh .hp-proof{margin-top:var(--s-2);gap:4px 12px}
+main.wrap>section.nh .hp-proof .pc{min-height:0;padding:0;border:0;background:none;color:var(--nl-muted);font-size:12px;letter-spacing:.02em}
 main.wrap>section.nh .hp-proof .pc::before{background:var(--nl-red);box-shadow:none}
 
 /* the project terminal: ink chassis, amber phosphor on navy, four memory cartridges in the side slot */
-.nt{position:absolute;z-index:5;right:0;top:calc(var(--nav-h) + 6*var(--u));width:calc(330*var(--u));direction:ltr}
+.nt{position:absolute;z-index:5;right:0;top:calc(var(--nav-h) + 4*var(--u));width:max(calc(300*var(--u)),264px);direction:ltr}
 .nt-ch{position:relative;display:flex;gap:8px;padding:12px 10px 12px 12px;border:2px solid var(--nl-ink);border-radius:14px;
   background:radial-gradient(color-mix(in srgb,var(--nl-cream) 7%,transparent) 1px,transparent 1px) 0 0/3px 3px,linear-gradient(135deg,var(--nl-tile-dark),var(--nl-ink) 55%,var(--nl-tile-dark));
   box-shadow:inset 0 0 14px #000,var(--drop-8) var(--drop-8) 0 color-mix(in srgb,var(--nl-ink) 28%,transparent)}
@@ -85,11 +94,12 @@ main.wrap>section.nh .hp-proof .pc::before{background:var(--nl-red);box-shadow:n
 .nt-cart:hover{transform:translateX(3px)}
 .nt-cart[aria-current=true]{transform:none;background:var(--nl-red);color:var(--nl-cream)}
 .nt-cart[aria-current=true] span{color:var(--nl-cream)}
-.nt-cap{display:flex;justify-content:space-between;gap:10px;margin:10px 0 0;font:12px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--nl-muted)}
+.nt-cap{display:flex;justify-content:space-between;gap:10px;margin:10px 0 0;white-space:nowrap;font:12px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--nl-muted)}
 .nt-cap b{color:var(--nl-ink);font-weight:400}
+.nt-cap span{display:none}
 
 /* the letter */
-.nh-letter{position:absolute;z-index:5;left:calc(790*var(--u));right:0;top:calc(var(--nav-h) + 444*var(--u));bottom:-40px;padding:20px 24px;
+.nh-letter{position:absolute;z-index:5;left:calc(840*var(--u));right:0;top:calc(var(--nav-h) + var(--labs) + 190*var(--u));bottom:-40px;padding:20px 24px;
   background:var(--nl-cream) repeating-linear-gradient(transparent 0 33px,color-mix(in srgb,var(--nl-line) 35%,transparent) 33px 34px) 0 92px;
   border:2px solid var(--nl-ink);box-shadow:var(--drop-8) var(--drop-8) 0 var(--nl-ink);transform:rotate(-1.2deg)}
 .nh-lk,.nh-lm{margin:0;padding-inline-end:100px;font:12px/1.5 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--nl-muted)}
@@ -128,7 +138,7 @@ main.wrap>section.prologue{padding-block:var(--s-8) var(--s-6)}
   .nh-yas{left:auto;right:-46px;top:min(16vw,120px);width:min(80vw,460px)}
   .nh-kuro{right:auto;left:var(--gutter);top:auto;bottom:0;width:min(18.5vw,110px);transform:none}
   .nt,.nh-letter{position:relative;inset:auto;width:auto;top:auto;left:auto;right:auto;bottom:auto}
-  main.wrap>section.nh>.offer-h{font-size:clamp(1.75rem,7.6vw,2.5rem)}
+  main.wrap>section.nh>.offer-h{font-size:clamp(2rem,8.6vw,2.5rem)}
   main.wrap>section.nh>.offer-body{display:flex;flex-direction:column}
   main.wrap>section.nh>.offer-body>.offer-cta{order:-1;margin:0 0 var(--s-4)}
   main.wrap>section.nh .offer-who{display:inline}
@@ -136,6 +146,7 @@ main.wrap>section.prologue{padding-block:var(--s-8) var(--s-6)}
   .nt-slots{flex-direction:row;width:auto;height:56px}
   .nt-cart{transform:translateY(7px)}.nt-cart:hover{transform:translateY(3px)}.nt-cart[aria-current=true]{transform:none}
   .nh-letter{transform:none;padding:16px 18px}
+  .nt-cap span{display:inline}
   .nh-lk,.nh-lm{padding-inline-end:88px}
 }
 @media (max-width:959.98px) and (min-width:600px){.nt,.nh-letter{max-width:560px}}

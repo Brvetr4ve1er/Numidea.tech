@@ -14,13 +14,6 @@
 <meta name="theme-color" content="#211E1B">
 <meta name="author" content="Numidea Labs">
 
-<!-- Open Graph / social — scrapers require ABSOLUTE urls and run no scripts, so
-     this is what a link preview shows: this page's language. The og:title,
-     og:description, og:image:alt and twitter:* texts are the dictionary's
-     meta.* keys, baked here by scripts/build-lang.mjs, which writes en/ and
-     ar/ from this page with their own texts, og:url, og:locale and card
-     (assets/og.jpg, og-en.jpg, og-ar.jpg: scripts/build-og.mjs, from the
-     theme tokens). Update the host here if the site moves to a custom domain. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Numidea Labs">
 <meta property="og:url" content="https://www.numedialab.dev/ar/">
@@ -42,11 +35,6 @@
 <meta name="twitter:title" content="Numidea Labs — شاهد الصفحة الرئيسية لموقعك الجديد قبل أن تدفع">
 <meta name="twitter:description" content="صفحتك الرئيسية، بمحتواك أنت، خلال 5 أيام عمل. مجّاناً ودون التزام، للشركات المسجّلة، 4 في الشهر كحدّ أقصى.">
 <meta name="twitter:image" content="https://www.numedialab.dev/assets/og-ar.jpg">
-<!-- Structured data: only facts the page itself states (check.mjs compares the
-     phone and email with the page, and the offers with the price cards). The
-     profiles are the founder's own; alternateName catches the domain's
-     spelling (numedialab). build-lang writes the description and the offers'
-     names (price.t1name…) in each language. -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -138,11 +126,6 @@
  }
 }
 </script>
-<!-- The site itself: its name (= og:site_name), the home URL and the three
-     languages the page switches between. Search engines take a site name
-     only from a domain's or subdomain's home page, not from a subdirectory
-     like /Numidea.tech/, so this names the site in results once it has its
-     own domain. -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -158,40 +141,7 @@
 </script>
 
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<!-- iOS ignores the SVG and takes a 180px PNG for the home screen (the same
-     brass N on the page ground, square: the device rounds the corners) -->
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<!-- Resolve theme and fonts BEFORE first paint — one script, ahead of the
-     stylesheets, so the first frame is already the right theme with the right
-     faces on their way.
-
-     index.html is the French page and the template: en/ and ar/ are the same
-     page, written from it by scripts/build-lang.mjs in English and Arabic,
-     this script included, without the block between the LANG:fr-only
-     markers, with BAKED set to their language and the font path one folder
-     up.
-     Theme: only a known name is applied (a name outside the two would leave
-     every colour and type token undefined: the theme blocks are the only
-     place they are set). Nothing stored: Daylight if the OS prefers light,
-     else Arcanum, and no choice is written. A retired theme's name becomes
-     Arcanum and is rewritten.
-     Language: a shared ?lang= link (the address the language versions had
-     until 2026-10-31), or a preference stored by any page's language switch
-     (numidea-lang), goes to that language's own page before anything is
-     painted. The pages that still switch in place (scene/, legal/) keep
-     ?lang=, so a link to them from en/ or ar/ carries it.
-     Fonts are preloaded here rather than as static tags: the preload scanner
-     would otherwise queue an Arabic visitor's faces behind the Latin ones and
-     land them after the first paint, where the swap moves the text (fonts.css
-     says why it is swap). Each visitor gets the faces that set most of their
-     page, each file once; HEAD is each theme's heading face (themes.css
-     --font-head + --head-weight), kept in step by themes-check. Geist and
-     Geist Mono are variable, one file per subset for every weight, so a
-     theme whose heading is Geist adds nothing to the base preloads.
-     SWASH is the h1's second face where it has one. It has none since the
-     headings left Cinzel (#37): they are Archivo Condensed 900 in capitals,
-     one file, and capitals set in the metric fallback stay capitals, so the
-     case never changes under the reader when the face lands (2026-11-27). -->
 <script>
   (function () {
     var d = document.documentElement;
@@ -274,19 +224,10 @@
     }).join(''));
   })();
 </script>
-<!-- Self-hosted. No third-party request on the critical path (the Google tag is
-     async, consent denied: BRAND.md "Google tag"), which is what
-     "0 dependence" has to mean if it is going to be printed on the page. -->
-<!-- The page change's opt-in (the stylesheet has it too), inline and first:
-     in the stylesheet alone it was not yet read when a fast arrival showed its
-     first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="../assets/fonts.css?v=202612051051">
-<!-- themes first: theme blocks are :root[data-theme] (0,2,0); styles.css only reads them -->
-<link rel="stylesheet" href="../assets/themes.css?v=202612051051">
-<!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
-     the full sheet loads right before <main>, below -->
-<link rel="stylesheet" href="../assets/home-first.css?v=202612051051">
+<link rel="stylesheet" href="../assets/fonts.css?v=202612051334">
+<link rel="stylesheet" href="../assets/themes.css?v=202612051334">
+<link rel="stylesheet" href="../assets/home-first.css?v=202612051334">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -296,23 +237,7 @@
 <body>
 
 <a class="skip" href="#main" data-i18n="ui.skip">انتقل إلى المحتوى</a>
-<!-- LEGACY THEME (owner, 2026-11-28): the very top of the page, before the
-     navbar. The label is the owner's name for it, in English on every page;
-     its accessible name says what it does in the page's language. A plain
-     link: classique/ stores the choice (see the head script). -->
 <nav class="idbar" aria-label="مظهر الموقع" data-i18n-aria="identity.nav"><a class="idbar-a" href="../classique/ar/?identity=classique" aria-label="المظهر القديم: عرض الموقع بتصميمه السابق، البسيط والاحترافي" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></nav>
-<!-- The language row (owner's decision 6, 2026-11-28): one line at the very
-     top of the page, in the flow, at every width, under the LEGACY THEME
-     band and above the navbar: the page's other languages, each named in
-     its own, and a close button. Never floating, never over the content, no
-     extra fixed bar. The links carry hreflang, so build-lang.mjs points them
-     from each language's page and marks the current one, which the sheet
-     hides. The browser's first language, when it is one of them, comes
-     first. The script runs right after the row, before the rest of the page
-     is parsed, so showing it moves nothing; closing it (or following a link)
-     is remembered (numidea-lang-offer); with storage blocked it simply shows.
-     The Arabic name is set in the system's face on the French and English
-     pages: the Arabic web font stays the Arabic page's. -->
 <nav class="lang-offer" aria-label="هذه الصفحة بلغة أخرى" data-i18n-aria="langOffer.aria" hidden><span class="lang-offer-k" data-i18n="langOffer.k">لغات أخرى</span><a class="lang-offer-go" href="../" hreflang="fr" lang="fr">Français</a><a class="lang-offer-go" href="../en/" hreflang="en" lang="en">English</a><a class="lang-offer-go" href="../ar/" hreflang="ar" lang="ar" aria-current="page">العربية</a><button type="button" class="lang-offer-x" aria-label="إغلاق" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></nav>
 <script>
   (function () {
@@ -330,18 +255,11 @@
 </script>
 
 
-<!-- ================= NAV ================= -->
 <header class="navbar">
   <div class="nav-inner">
     <div class="bar">
       <a class="logo" href="#top" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
-      <!-- phones fold the links into the menu; this names the section you are in -->
       <span class="crumb" id="crumb" aria-hidden="true"><i>/</i><b id="crumbNow"></b></span>
-      <!-- the command bar: five doors, named as the home menu names them
-           (menu.*.label in every language), so a section has one name
-           everywhere. Slanted slabs from the menu card, 16px words, 44px tall. -->
-      <!-- the doors' pictures (2026-11-30, navbar round two): one drawn set, 24-grid, stroke 2 in the
-           slab's ink, used by the bar, the Menu and the phone tabs (<use href="#di-…">) -->
       <svg class="di-sprite" aria-hidden="true" focusable="false"><symbol id="di-work" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01"/></symbol><symbol id="di-price" viewBox="0 0 24 24"><path d="M3.5 12.5 12 4h7.5v7.5L11 20Z"/><circle cx="15.5" cy="8" r="1.4"/></symbol><symbol id="di-lamp" viewBox="0 0 24 24"><path d="M9.5 2.5h5M12 2.5V5M7.5 5h9l-1.2 13H8.7Z"/><path d="M12 9.5c1.3 1.2 1.3 2.8 0 4-1.3-1.2-1.3-2.8 0-4Z"/><path d="M8 21h8"/></symbol><symbol id="di-pen" viewBox="0 0 24 24"><path d="M15 4.5 19.5 9 9 19.5H4.5V15Z"/><path d="m12.5 7 4.5 4.5"/></symbol><symbol id="di-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1.3 5.7-1 8 1 2.3-2 5-2.3 8-1v13c-3-1.3-5.7-1-8 1-2.3-2-5-2.3-8-1Z"/><path d="M12 6.5v13"/></symbol><symbol id="di-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4Z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></symbol></svg>
       <nav class="nav-links cmd-bar" aria-label="التنقّل الرئيسي" data-i18n-aria="ui.navPrimary">
         <a class="cmd-slab" href="#work"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">الأعمال</span></a>
@@ -354,66 +272,37 @@
         <div class="theme-switch js-only">
           <button type="button" class="theme-btn" data-to="daylight" aria-label="التبديل إلى النهاري (فاتح)" data-i18n-aria="theme.toDaylight"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg></button>
         </div>
-        <!-- the language versions are pages (this one, en/, ar/): plain links,
-             so they work with scripts off; build-lang.mjs marks the current one.
-             The Arabic one is drawn, not typed (scripts/lib/ayn.mjs holds the
-             same path): a typed ع took the Arabic face through styles.css's
-             [lang="ar"] rule, 42 KB on every French and English visit. -->
         <div class="lang" role="group" aria-label="اللغة" data-i18n-aria="ui.lang">
           <a href="../" hreflang="fr" lang="fr" aria-label="Français (FR)">FR</a>
           <a href="../en/" hreflang="en" lang="en" aria-label="English (EN)">EN</a>
           <a href="../ar/" hreflang="ar" aria-label="العربية (ع)" aria-current="page"><svg class="ayn" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M16.2 6.2C14.4 4.2 9.8 4.4 9.2 7.8C8.7 10.6 11.6 12 15.2 11.3C9.4 12.4 4.8 15 5.6 18.6C6.4 22.2 13.6 22.6 18.6 18.6"/></svg></a>
         </div>
-        <!-- the header's one action, from 700px up where the bar has room
-             for it (the phone bar carries it under 700px): styles.css sizes
-             and hides it (.nav-cta); app.js shows it only where nothing in
-             the bar is clipped by it, and gives it its button classes (btn
-             btn-primary) then: shipped with them, the .btn display rule
-             outranked the hidden attribute, the button was painted before
-             the script ran, and hiding it moved the whole bar (a layout
-             shift of 0.01 at 1280). js-only, since a bar this full needs
-             the script's measure. -->
         <a class="nav-cta js-only" href="#contact" data-apercu data-i18n="mbar.cta" hidden>معاينة مجانية</a>
-        <!-- the menu's open and close marks are drawn (24-grid, stroke 1.5),
-             not typed: the system's ☰ and × came in whatever face the
-             platform had for them, at a different weight on every phone -->
         <button type="button" class="menu-toggle js-only" aria-label="القائمة" data-i18n-aria="ui.menu" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="menu-word" data-i18n="ui.menu">القائمة</span></button>
       </div>
     </div>
   </div>
 </header>
 
-<!-- mobile overlay menu -->
 <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="القائمة" data-i18n-aria="ui.menu">
-  <!-- one row at the top, where a thumb that opened the menu is: the
-       language, the theme, the close button. (They were under the eight links,
-       and on a phone the theme was below the fold.) -->
   <div class="menu-top">
     <div class="lang" role="group" aria-label="اللغة" data-i18n-aria="ui.lang">
       <a href="../" hreflang="fr" lang="fr" aria-label="Français (FR)">FR</a>
       <a href="../en/" hreflang="en" lang="en" aria-label="English (EN)">EN</a>
       <a href="../ar/" hreflang="ar" aria-label="العربية (ع)" aria-current="page"><svg class="ayn" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M16.2 6.2C14.4 4.2 9.8 4.4 9.2 7.8C8.7 10.6 11.6 12 15.2 11.3C9.4 12.4 4.8 15 5.6 18.6C6.4 22.2 13.6 22.6 18.6 18.6"/></svg></a>
     </div>
-    <!-- the theme toggle again, for phones: the header's goes below 960px
-         to make room for the language switch (styles.css), and this one takes
-         over inside the menu. app.js wires every .theme-switch on the page;
-         applyTheme keeps both in step. -->
     <div class="theme-switch js-only">
       <button type="button" class="theme-btn" data-to="daylight" aria-label="التبديل إلى النهاري (فاتح)" data-i18n-aria="theme.toDaylight"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg></button>
     </div>
     <button type="button" class="close" aria-label="إغلاق" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <nav aria-label="الأقسام" data-i18n-aria="ui.sections">
-  <!-- the same five doors as the bar, then La Bible, each with its plain
-       line under the name (menu.*.sub, the home menu card's), so a name
-       like "La Lanterne" says what it is to someone who has never been -->
   <a href="#work" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">الأعمال</span><small data-i18n="menu.travaux.sub">المواقع المسلَّمة</small></a>
   <a href="#pricing" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="nav.pricing">الأسعار</span><small data-i18n="menu.tarifs.sub">سعر ثابت، مكتوب مسبقًا</small></a>
   <a href="hub/lanterne/" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="menu.lanterne.label">الفانوس</span><small data-i18n="menu.lanterne.sub">الدروس</small></a>
   <a href="hub/" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="menu.atelier.label">الورشة</span><small data-i18n="menu.atelier.sub">أدوات، عروض، كواليس</small></a>
   <a href="../hub/bible/" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-book"/></svg><span data-i18n="menu.bible.label">الدفتر</span><small data-i18n="menu.bible.sub">من أنا، والقط</small></a>
   <a href="#contact" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="nav.contact">تواصل</span><small data-i18n="menu.contact.sub">واتساب، معي مباشرة</small></a>
-  <!-- the rest of the home, under a rule: plain links -->
   <span class="menu-sep" aria-hidden="true"></span>
   <div class="menu-more">
   <a class="menu-far" href="#services" data-i18n="nav.services">الخدمات</a>
@@ -424,24 +313,17 @@
   <a class="menu-far" href="hub/monde.html" data-i18n="nav.monde">العالم</a>
   </div>
   </nav>
-  <!-- text size for whoever finds the page small: three steps, kept
-       (localStorage numidea-text; the head script restores it before paint) -->
   <div class="text-size js-only" role="group" aria-labelledby="ts-label">
     <span id="ts-label" class="ts-label" data-i18n="ui.textSize">حجم النص</span>
     <button type="button" class="ts-btn" data-ts="0" aria-pressed="true" aria-label="عادي" data-i18n-aria="ui.textSize0">A</button>
     <button type="button" class="ts-btn" data-ts="1" aria-pressed="false" aria-label="كبير" data-i18n-aria="ui.textSize1">A+</button>
     <button type="button" class="ts-btn" data-ts="2" aria-pressed="false" aria-label="كبير جدًا" data-i18n-aria="ui.textSize2">A++</button>
   </div>
-  <!-- comfort (2026-12-04, navbar round two): less motion, strong contrast; kept and restored as the text size -->
   <div class="comfort js-only" role="group" aria-label="راحة القراءة" data-i18n-aria="ui.comfort">
     <button type="button" class="cmf-btn" data-cf="calm" aria-pressed="false" data-i18n="ui.calm">حركة أقل</button>
     <button type="button" class="cmf-btn" data-cf="contrast" aria-pressed="false" data-i18n="ui.contrast">تباين قوي</button>
   </div>
   <img class="menu-kuro" src="../assets/kit/art/kuro/react/loaf.webp" alt="" width="240" height="240" loading="lazy">
-  <!-- the two ways to start, pinned at the foot of the menu (styles.css
-       .menu-acts): eight section links and no action left the visitor who
-       opened the menu to act with nothing to press. The same two links as
-       the phone bar (.m-contact), which is hidden while the menu is open. -->
   <div class="menu-acts">
     <a class="btn btn-primary" href="#contact" data-apercu data-i18n="mbar.cta">معاينة مجانية</a>
     <a class="btn wa-link btn-teal" href="https://wa.me/213672412578?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%20%D9%85%D8%B9%D9%83%D9%85%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener">
@@ -453,26 +335,11 @@
 
 
 <span id="top"></span>
-<!-- The game menu (the intro and navigation menu, 2026-11-27) stood here as the
-     home's first screen. On 2026-11-28 it moved to the Studio, whose first
-     screen it is now (hub/src/page.html, owner: "it should be on the workshop
-     /studio intro, not on the first page"); its files stay in assets/menu and
-     assets/kit. The home opens on the hero at the head of <main>. -->
-<!-- The full stylesheet, here and not in the head: the navbar above paints
-     with assets/home-first.css alone, and what follows waits for this sheet
-     (the empty script makes Firefox wait too). scripts/build-first.mjs says
-     more. (menu.css came again after it until 2026-11-28, when the menu
-     moved to the Studio.) -->
-<link rel="stylesheet" href="../assets/styles.css?v=202612051051">
-<link rel="stylesheet" href="../assets/hero/hero.css?v=202612051051">
+<link rel="stylesheet" href="../assets/styles.css?v=202612051334">
+<link rel="stylesheet" href="../assets/hero/hero.css?v=202612051334">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
-  <!-- ================= THE HERO (2026-12-05) =================
-       The owner's title card: the giant name with Yasser cut out over it, Kūro on the L,
-       the offer in plain HTML (its classes stay the offer's: design-check, build-tarifs and
-       build-lang read them), the project terminal and the letter. assets/hero/hero.css paints
-       it; assets/hero/hero.js (loaded by carry.js after the first paint) only adds motion. -->
   <section class="offer hero-pro nh" aria-labelledby="offer-h">
     <canvas class="nh-ascii" aria-hidden="true"></canvas>
     <svg class="nh-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="nh-duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".129 .639 .953"/><feFuncG type="table" tableValues=".118 .255 .925"/><feFuncB type="table" tableValues=".106 .208 .882"/></feComponentTransfer></filter><filter id="nh-phos" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".059 .55 .94"/><feFuncG type="table" tableValues=".118 .38 .69"/><feFuncB type="table" tableValues=".188 .25 .35"/></feComponentTransfer></filter></svg>
@@ -523,23 +390,14 @@
     </div>
   </section>
 
-  <!-- ================= PROLOGUE: the dawn studio (assets/dawn/dawn.js) =================
-       The home's first screen until 2026-12-05; now the prologue under the hero (owner). carry.js loads
-       dawn.css and dawn.js when the stage nears the screen; until then the poster shows, framed by hero.css. -->
   <section class="prologue" aria-labelledby="prologue-h">
     <h2 class="prologue-h" id="prologue-h" data-i18n="hero.prologue">تمهيد · قبل الفجر</h2>
     <div class="dawn">
       <img class="dawn__poster" src="../assets/dawn/poster-720.webp" srcset="../assets/dawn/poster-720.webp 720w, ../assets/dawn/poster-1200.webp 1200w" sizes="(min-width:960px) 46vw, 92vw" alt="ورشة ياسر قبل الفجر: مصباح مكتب يضيء رسمًا غير مكتمل، وكورو القط الأسود جالس قرب درج مفتوح قليلًا." data-i18n-alt="dawn.alt" width="1200" height="1000" decoding="async" fetchpriority="low">
     </div>
   </section>
-  <!-- ================= PROOF ================= -->
   <section class="proof reveal" aria-labelledby="proof-h">
     <span class="kicker" id="proof-h" data-i18n="proof.kicker">الدلائل</span>
-    <!-- 2026-11-28: the proof chips moved up into the hero (.hp-proof); this band keeps the client logos only. -->
-    <!-- The four delivered client sites, each logo the client's own file
-         (scripts/client-logos.mjs), painted in one theme colour by styles.css
-         ("r3/b: client logos") and linked to its work card below. Never the
-         Glaive demo or WorkspaceHQ: they are not clients. -->
     <div class="clients">
       <h2 class="cl-h sr-only" data-i18n="clients.h">وثقوا بنا في إنجاز مواقعهم</h2>
       <ul class="cl-row">
@@ -551,27 +409,12 @@
     </div>
   </section>
 
-  <!-- ================= SELECTED WORK ================= -->
   <section id="work" aria-labelledby="work-h">
     <span class="kicker" data-i18n="work.kicker">الأعمال</span>
     <h2 class="sec font-swap-display" id="work-h" data-i18n="work.title">أعمال <em>مختارة.</em></h2>
     <p class="sec-lead" data-i18n="work.lead">مواقع عملائنا، تصفّحها بنفسك.</p>
     <div class="work-grid">
 
-      <!-- A lead row and three (Fleet 7, round 2): from 860px the first card
-           is the lead, its capture at 7/12 and the text at 5/12, the
-           visitor's line shown under its label; from 960px the other three
-           stand in one row, their visitor's line folded under the sentence
-           (no label: four labelled quotes read as one form filled four
-           times). One column on a phone. Live sites first; the
-           first card shows the Bordj Steel references page (a steel frame
-           under a crane, four totals), not the site's home and not the
-           white catalogue. Projects in progress get a card only once their
-           site is live.
-           The shots are scripts/shots.mjs's captures, 720 and 1280 wide; sizes is each
-           thumb's measured width: the lead's 49vw from 860px (820px from
-           1920), the others' 28vw from 960px (457px from 1920), 44vw from 720
-           to 959, 91vw below. -->
       <article id="w-nomara" class="proj proj--lead proj--brand reveal" style="--brand:34,180,104">
         <div class="thumb" data-host="nomaravoyages.netlify.app"><img class="shot" src="../assets/previews/nomara.webp" srcset="../assets/previews/nomara-720.webp 720w, ../assets/previews/nomara.webp 1280w" sizes="(min-width:1920px) 820px, (min-width:860px) 49vw, (min-width:720px) 86vw, 91vw" alt="لقطة من موقع Nomara Voyages" data-i18n-alt="proj6.alt" loading="lazy" decoding="async" width="1280" height="800"></div>
         <div class="body">
@@ -604,12 +447,6 @@
         <div class="thumb" data-host="bordjsteelb2b.netlify.app"><img class="shot" src="../assets/previews/bordjsteel-references.webp" srcset="../assets/previews/bordjsteel-references-720.webp 720w, ../assets/previews/bordjsteel-references.webp 1280w" sizes="(min-width:1920px) 457px, (min-width:960px) 28vw, (min-width:720px) 44vw, 91vw" alt="لقطة من موقع Bordj Steel" data-i18n-alt="proj4.alt" loading="lazy" decoding="async" width="1280" height="800"><span class="dev-ph" aria-hidden="true"><img class="ph-shot" src="../assets/work/bordjsteel/m1-416.webp" alt="" width="416" height="900" loading="lazy" decoding="async"></span></div>
         <div class="body">
           <span class="cat" data-i18n="proj4.cat">صناعة · B2B</span>
-          <!-- the title is the way to the sheet (styles.css stretches it over
-               the card: .proj h3 a::after); the benefit line leads to the
-               sheet's own account of it (check.mjs 5c); the live site is the
-               one visible secondary link. The host line and a second "En
-               ligne" pill left on 2026-11-07: an address in netlify type under
-               every title, and a state the live link already says. -->
           <h3><a href="../scene/?lang=ar#bordjsteel">Bordj Steel <span class="arr" aria-hidden="true">→</span><span class="sr-only" data-i18n="work.sheet">تفاصيل المشروع</span></a></h3>
           <p data-i18n="proj4.desc">موقع مؤسسي B2B لمصنّع الهياكل المعدنية في برج بوعريريج: الكتالوج والمراجع وقسم التوظيف.</p>
           <span class="gain-k" data-i18n="work.outcome">ما يكسبه الزائر</span>
@@ -635,15 +472,7 @@
       </article>
 
     </div>
-    <!-- Client voices: filled by scripts/build-voices.mjs from scripts/voices-data.mjs
-         (real, consented quotes only, in the language they were given). Empty = nothing shown. -->
     <!-- SLOT:voices --><!-- /SLOT:voices -->
-    <!-- the other finished work, one muted line each under the four clients
-         (the grid is a lead row and three: client sites only). Glaive is a
-         brand the studio made up to show its work, not a client's order; the
-         industrial directory (wave 3, 2026-11-24) is a finished project under
-         its own name, not counted among the delivered sites; the last line is
-         this site, labelled as the studio's own. -->
     <div class="work-foot reveal">
       <p class="work-demo"><span data-i18n="work.demo">وأيضاً: Glaive Store، علامة خيالية صمّمناها من الألف إلى الياء عرضاً تجريبياً لأعمالنا.</span>
         <span class="work-links"><a data-client="glaive" href="https://glaivestore.netlify.app" target="_blank" rel="noopener" data-i18n="work.demoLive">زيارة موقع <bdi>Glaive Store</bdi> <span aria-hidden="true">↗</span><span class="sr-only"> (يفتح في تبويب جديد)</span></a>
@@ -659,9 +488,6 @@
 
   </section>
 
-  <!-- ================= THE NIGHT WORKSHOP (Night Shift Poster) =================
-       The home's one character scene: the re-inked workbench art (from #82) in a fixed night panel.
-       Red = the way in; brass = place. Copy: assets/i18n atelier.*. -->
   <section class="nsp reveal" id="atelier" aria-labelledby="nsp-h">
     <figure class="nsp-scene">
       <img class="nsp-img" src="../assets/illus/workbench-night-reink-960.avif" srcset="../assets/illus/workbench-night-reink-576.avif 576w, ../assets/illus/workbench-night-reink-960.avif 960w, ../assets/illus/workbench-night-reink-1536.avif 1536w" sizes="(min-width:1000px) min(46vw, 650px), calc(100vw - 32px)" width="1536" height="1024" alt="ياسر على طاولة الورشة ليلاً يرفع لوحة مرسومة، وكورو، القط الأسود، جالس على مخطط بجانبه قرب كوب قهوة." data-i18n-alt="atelier.alt" loading="lazy" decoding="async">
@@ -676,21 +502,13 @@
     </div>
   </section>
 
-  <!-- ================= SERVICES ================= -->
   <section id="services" class="band" aria-labelledby="svc-h">
     <span class="kicker" data-i18n="svc.kicker">الخدمات</span>
     <h2 class="sec font-swap-display" id="svc-h" data-i18n="svc.title">ما <em>نبنيه لك.</em></h2>
-    <!-- the lead and f1's line say what the visitor gets, with no figure
-         (wave 3, drafted, reversible: OWNER-CONTENT, wave 3, the founder and
-         the services); the stack tags left the cards then (they stay on the
-         project sheets, /scene/) -->
     <p class="svc-lead" data-i18n="svc.lead">ما تحصل عليه: موقع يجعل الزائر يراسلك، وصورة تكسب الثقة، وساعات تعود إلى عملك. شخص واحد تتعامل معه، من أول رسالة حتى الإطلاق.</p>
 
-    <!-- SIGNATURE OFFER — pinned -->
     <article class="preview reveal" id="apercu" aria-labelledby="prev-h">
       <div class="body">
-        <!-- the offer's words in one group (2026-11-19): from 1100 it is centred against the stub beside it;
-             narrower it is display:contents, so its lines flow as before -->
         <div class="prev-head">
           <span class="tag" data-i18n="prev.tag">عرضنا الأبرز</span>
           <span class="kseal" lang="ja" aria-hidden="true">技</span>
@@ -698,11 +516,6 @@
           <p class="promise" data-i18n="prev.promise">بلا مخاطرة: ترى النتيجة قبل أن تدفع.</p>
           <p class="prev-terms" data-i18n="prev.terms">مجّاناً ودون التزام · للشركات المسجّلة فقط · 4 معاينات في الشهر كحدّ أقصى لجميع العملاء.</p>
         </div>
-        <!-- The path, from the first message to the decision, told once: the
-             method's steps (its section left the page on 2026-10-26, an owner
-             decision) and the Aperçu's own moments. It is the text, so it is
-             not aria-hidden; the markers are empty. app.js 13b writes the
-             amount in the visitor's currency and draws the marks in. -->
         <div class="ptl-w">
           <ol class="ptl">
             <li class="ptl-s"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl1">تصف المشروع</span><span class="ptl-p" data-i18n="prev.tl1p">دقيقتان، كتابةً أو بالصوت. بالفرنسية أو الإنجليزية أو العربية.</span></li>
@@ -711,17 +524,12 @@
             <li class="ptl-s ptl-call"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl4">نعرضها عليك</span><span class="ptl-p" data-i18n="prev.tl4p">نتصفح الصفحة الرئيسية معًا وتطرح أسئلتك.</span><span class="ptl-d" data-i18n="prev.tl4d">في مكالمة فيديو من 30 دقيقة</span></li>
             <li class="ptl-s ptl-dec"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl5">أنت تقرّر</span><span class="ptl-p" data-i18n="prev.tl5p">إن كان الجواب نعم، فالصفحة الرئيسية جاهزة بالفعل: ننتقل مباشرة إلى بقية العمل.</span></li>
           </ol>
-          <!-- on a phone the path is three lines (describe, send the content, decide);
-               this opens the other two and the sentences (app.js, styles.css) -->
           <button type="button" class="ptl-more js-only" aria-expanded="false"><span data-i18n="prev.more">كل الخطوات بالتفصيل</span></button>
         </div>
-        <!-- the one figure of the path, set beside the promise: what has been paid when the visitor decides (app.js writes it in the visitor's currency) -->
         <div class="prev-stub">
         <p class="prev-paid"><span class="ptl-d" data-i18n="prev.tl5d">المدفوع حتى الآن:</span><b class="ptl-zero">0&nbsp;<span class="cur" data-i18n="price.cur">دج</span></b><span class="prev-out"><b data-i18n="svc.outcomeLabel">النتيجة</b><span data-i18n="prev.outcome">تقول نعم وقد رأيت النتيجة.</span></span></p>
         <p class="prev-actions">
           <a class="btn btn-primary" id="prev-cta" href="#contact" data-apercu data-i18n="prev.cta">اطلب معاينتك المجانية <span aria-hidden="true">←</span></a>
-          <!-- WhatsApp as the offer band wears it (a button with the mark, not an
-               underlined aside): it is the one way in that needs no mail app -->
           <a class="btn wa-link btn-teal" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Numidea%20Labs%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D9%84%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.%0A%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9%3A%20%0A%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%20%0A%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%20(%D8%A5%D9%86%20%D9%88%D9%8F%D8%AC%D8%AF)%3A%20" target="_blank" rel="noopener">
             <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
             <span data-i18n="prev.wa">راسلنا عبر واتساب</span>
@@ -826,24 +634,12 @@
 
   </section>
 
-  <!-- ================= PRICING ================= -->
-  <!-- Numidea's own prices, in dinars. The market table on the price guide
-       (tarifs/) puts the Algerian market beside them (Onyxlab Baromètre 2026
-       grid and the 2026 DZ agency surveys, freelance confirmé to agency); some
-       tiers sit inside that range and some above its top. The estimator
-       applies the same numbers the tiers quote — PRICE_MODEL in app.js
-       (ESTIMATE) is the single source. The tiers and the estimator are
-       rendered again on the guide from this markup, read between the SLOT
-       markers by scripts/build-tarifs.mjs: the two pages cannot differ. -->
   <section id="pricing" aria-labelledby="pricing-h">
     <span class="kicker" data-i18n="price.kicker">الأسعار</span>
     <h2 class="sec font-swap-display" id="pricing-h" data-i18n="price.title">سعر <em>قبل عرض السعر.</em></h2>
     <p class="sec-lead" data-i18n="price.lead">أسعارنا منشورة بالدينار أو اليورو أو الدولار. التفاصيل والمقارنة: في دليل الأسعار.</p>
 
     <!-- SLOT:tiers -->
-    <!-- Display currency for the tiers, the maintenance line and the
-         estimator. Prices are set in dinars (PRICE_MODEL) and converted for
-         display only; ?cur=eur|usd|dzd in a shared link picks the view. -->
     <fieldset class="pr-cur est-field">
       <legend data-i18n="price.curL">العملة</legend>
       <div class="est-chips">
@@ -854,14 +650,6 @@
     </fieldset>
     <p class="pr-cur-note" id="pr-cur-note" hidden></p>
 
-    <!-- Every tier ends on the Aperçu, the way every project starts: the
-         page's one label for it, to the form, where app.js writes the
-         Aperçu's request with the tier named (its name and range as the card
-         shows them, in the shown currency); from the price guide the same
-         line is carried to the home page's form. Studio's is the gold one,
-         as its card is the recommended one. The list and the button share
-         the card's last row (.t-foot): the cards are a six-row subgrid from
-         961px (styles.css), and a seventh child was laid over the list. -->
     <div class="tiers">
       <article class="tier reveal">
         <h3 data-i18n="price.t1name">الأساسي</h3>
@@ -936,13 +724,6 @@
     </p>
     <!-- /SLOT:tiers -->
 
-    <!-- ---------------- estimator ----------------
-         Folded here (open on the price guide, where the page is about
-         prices): open, it took two phone screens and, at its default, quoted
-         the Studio card again. Its summary names what the three tiers do not
-         price; the summary is its title, so the panel has no heading of its
-         own. Nothing in it may carry .reveal (closed, the observer never sees
-         it). -->
     <!-- SLOT:estimator -->
     <details class="capabilities price-more price-est">
       <summary>
@@ -1000,10 +781,6 @@
             </fieldset>
           </div>
 
-          <!-- Without scripts the controls above do nothing (styles.css hides
-               them then), so the three projects the tiers do not price are
-               given as a table instead: each one's base range, PRICE_MODEL's
-               (app.js), before options and size. -->
           <noscript>
             <table class="est-nojs">
               <caption data-i18n="price.qType">أيّ نوع من المشاريع؟</caption>
@@ -1022,10 +799,6 @@
               <span class="cur" data-i18n="price.cur">دج</span>
             </p>
             <p class="eo-time" role="status"><span id="est-weeks">3 –⁠ 7</span> <span data-i18n="price.weeks">أسابيع</span></p>
-            <!-- The estimate placed against the three packages on one price
-                 scale (logarithmic, so a 90 000 and a 1 200 000 DA range both
-                 read). Drawn from PRICE_MODEL by app.js 13b; decoration over the
-                 figures above, which the status line already announces. -->
             <div class="esc" aria-hidden="true">
               <div class="esc-trk"><span class="esc-band" data-tier="vitrine"></span><span class="esc-band" data-tier="surmesure"></span><span class="esc-band" data-tier="app"></span><span class="esc-bar"></span><span class="esc-cap"></span><span class="esc-cap"></span></div>
               <div class="esc-nm"><span data-tier="vitrine" data-i18n="price.t1name">الأساسي</span><span data-tier="surmesure" data-i18n="price.t2name">الاستوديو</span><span data-tier="app" data-i18n="price.t3name">المحرّك</span></div>
@@ -1040,30 +813,11 @@
     </details>
     <!-- /SLOT:estimator -->
 
-    <!-- The market comparison and the pricing models ("Comment on chiffre")
-         left this page for the price guide on 2026-10-31 (decision 13:
-         scripts/build-tarifs.mjs holds them, and renders the tiers and the
-         estimator above once more from this markup). This is the way there. -->
     <p class="price-guide reveal"><a class="btn btn-ghost" href="tarifs/" data-i18n="tarifs.link">اطّلع على دليل الأسعار 2026 <span aria-hidden="true">←</span></a></p>
   </section>
 
 
 
-  <!-- ================= PORTALS (world map thread, 2026-11-27) =================
-       The four ways into the Numidea world (under the hero and the proof since
-       2026-11-28, when the menu above them moved to the Studio): one wide
-       primary (La Carte, the HQ: the map the stores sit on) and three store
-       gates. The three store gates open the owner's store, tr4velerz.studio
-       (shop/ in this repo); they link, so they carry no « Bientôt » label
-       (owner's audit, 28 Nov): only La Carte, still sealed, does. Below the
-       offer and the prices since 2026-11-28 (the same audit: a buyer met four
-       "not yet" doors before the offer); they were under the hero and the proof.
-       La Carte stays sealed (no link) until the map page exists.
-       Game hooks (game loop spec, slice 4): data-city, the empty
-       data-game-stamp spans, data-game-badge on the HQ chip, ?from=numidea on
-       the store links (not on "Toutes les boutiques": check.mjs pairs it with
-       the showcase's plain URL). Rank never gates a store link. Plan: the doc "La carte du monde Numidea". The map
-       is a hand-drawn silhouette of Algeria, not survey-accurate. -->
   <nav class="portals" aria-label="عالم نوميديا: الخريطة والمتاجر" data-i18n-aria="portals.aria">
     <p class="portals-k kicker" data-i18n="portals.k">عالم نوميديا · الخريطة</p>
     <div class="portal portal-hq" data-city="hq">
@@ -1133,26 +887,15 @@
   </nav>
 
 
-  <!-- ================= FOUNDER ================= -->
 
   <section id="founder" class="band" aria-labelledby="founder-h">
     <span class="kicker" data-i18n="founder.kicker">المؤسّس</span>
     <h2 class="sec font-swap-display" id="founder-h" data-i18n="founder.title">من يبني <em>موقعك.</em></h2>
     <p class="sec-lead" data-i18n="founder.lead">خلف <bdi>Numidea Labs</bdi> يد واحدة: مؤسّس يصمّم ويبرمج ويسلّم بنفسه. وينضمّ إليه مستقلّون حين يتطلّب المشروع ذلك.</p>
 
-    <!-- The career panel is taken from the CV (assets/cv_yasser_hamisse_2026.pdf,
-         still linked from the Studio, no longer from here: wave 3), the source
-         of truth for its dates, titles and one-liners. Order follows the CV:
-         current roles first, then past work newest first. The studio is one
-         founder, with freelancers when a project needs one (owner, 2026-10-30):
-         the team block under the card says so, and names nobody. -->
     <div class="founder-card reveal">
       <span class="kseal" lang="ja" aria-hidden="true">夜</span>
-      <!-- the dossier's bar readout, as La Carte's and the night band's: the atelier's coordinates (the same words as #atelier's kicker, so hidden from readers); a phone, too narrow for them, reads the section's own kicker -->
       <span class="fd-bar" aria-hidden="true"><span class="fd-bar-l" data-i18n="atelier.kicker">برج بوعريريج · <bdi dir="ltr">36°04′N 4°46′E</bdi></span><span class="fd-bar-s" data-i18n="founder.kicker">المؤسّس</span></span>
-      <!-- no photograph: the founder's face on the site is the drawn Yasser
-           (owner, wave 3, 2026-11-24: "animated ones or artworks instead"),
-           the night plate in the right column -->
       <div class="fd-top">
         <div class="fd-id">
           <h3>Yasser Hamisse</h3>
@@ -1166,9 +909,6 @@
       </div>
       <p class="fd-bio" data-i18n="founder.bio">ستّ سنوات في تصميم الهويّات وبرمجة الواجهات وتسليم المنتجات، من العلامة حتى النشر على الإنترنت. أحوّل موجز مشروعك إلى منتج مكتمل، وأبقى إلى جانبك بعد الإطلاق.</p>
 
-      <!-- One row, no initial: the three D/S/T "members" went on 2026-11-02
-           (there is one founder, and freelancers when a project needs one).
-           A div, not a list: a list of one said more than there is. -->
       <div class="team">
         <h3 class="team-h" data-i18n="team.h">حين يتطلّب المشروع ذلك</h3>
         <div class="team-grid">
@@ -1176,14 +916,6 @@
         </div>
       </div>
 
-      <!-- what was delivered, not job titles (wave 3, drafted, 2026-11-24):
-           each site live today, what it is in its sheet's own words (scope,
-           scripts/scene-data.mjs), and a date only where the site already
-           gives one (the CV periods, the same keys as the panel below). The
-           four client sites, dated ones first, then the directory, labelled
-           as a finished project like its sheet; each leads to its sheet. In
-           the left column, under the freelance line, so the right column is
-           the drawn plate alone (Fleet 7 round 4) -->
       <div class="fd-recent">
         <h4 data-i18n="founder.recent">على الإنترنت اليوم</h4>
         <ul>
@@ -1195,12 +927,6 @@
         </ul>
       </div>
 
-      <!-- the right column: a painted night plate (assets/illus/founder-night,
-           4:5), Yasser at the workshop window with his coffee and Kūro on the
-           sill, inside a frame with a hard offset shadow (Night Shift Poster).
-           It is the founder's face on the home: no photograph (wave 3). It
-           holds still: the animated Yasser (the rig) is another drawing and
-           lives on the Studio. -->
       <div class="fd-aside">
         <figure class="fd-plate fd-scene">
           <div class="fds-art"><img src="../assets/illus/founder-night-960.webp" srcset="../assets/illus/founder-night-480.webp 480w, ../assets/illus/founder-night-960.webp 960w" sizes="(min-width:1100px) 36vw, (min-width:721px) 38vw, min(100vw, 560px)" width="960" height="1200" alt="ياسر عند نافذة الورشة ليلاً وفي يده قهوة، وكورو على حافة النافذة." data-i18n-alt="founder.sceneAlt" loading="lazy" decoding="async"></div>
@@ -1212,18 +938,11 @@
       <ul class="fd-links" data-i18n-aria="founder.linksAria" aria-label="حسابات المؤسّس">
         <li><a href="https://www.linkedin.com/in/mohamed-yasser-hamisse-553437277/" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">in</span>LinkedIn</a></li>
         <li><a href="https://github.com/Brvetr4ve1er" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">GH</span>GitHub</a></li>
-        <!-- Be + U+0304 as an entity, never the precomposed U+0113: that one letter, the page's only Latin Extended glyph, fetched a 14.7 KB font file -->
         <li><a href="https://www.behance.net/br4vetr4aveler1" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">Be&#x304;</span>Behance</a></li>
-        <!-- the Linktree (2026-11-29): one page for every link; restyled in the Studio palette -->
         <li><a href="https://linktr.ee/stickitty" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">LT</span>Linktree</a></li>
         <li><a href="mailto:hamissemohamedyasser@gmail.com"><span class="fl-b" aria-hidden="true">@</span><span data-i18n="form.email">البريد</span></a></li>
       </ul>
 
-      <!-- the Studio (hub/) is linked from here (owner, 2026-11-11); it
-           switches language with the page (?lang=, build-lang.mjs). The CV
-           download and the character bible's link left the home in wave 3
-           (2026-11-24, Q-13): both stay on the Studio. With scripts off the
-           panel below is open (styles.css, html:not(.js)) -->
       <div class="fd-actions">
         <a class="btn btn-teal fd-studio" href="hub/" data-i18n="founder.studio">الاستوديو بالتفصيل <span aria-hidden="true">←</span></a>
         <button type="button" class="btn btn-teal js-only" id="cv-toggle" aria-expanded="false" aria-controls="cv-panel" data-i18n="founder.cvBtn">عرض المسار <span aria-hidden="true">↓</span></button>
@@ -1263,18 +982,11 @@
     </div>
   </section>
 
-  <!-- ================= FAQ ================= -->
   <section id="faq" aria-labelledby="faq-h">
     <span class="kicker" data-i18n="faq.kicker">الأسئلة</span>
     <h2 class="sec font-swap-display" id="faq-h" data-i18n="faq.title">الأسئلة <em>التي تهمّ.</em></h2>
     <p class="sec-lead" data-i18n="faq.lead">ما يسألنا عنه الناس قبل البدء، بإجابات صريحة.</p>
     <div class="faq-list">
-      <!-- two independent columns (1-4, 5-8): opening a question never
-           stretches the one beside it; DOM and reading order stay 1 to 8.
-           The icons are the page's own, drawn once (.ai). The engraved
-           figures beside five answers left on 2026-11-07 (with their masks,
-           assets/illus/faq*.webp): hidden on phones, they framed some answers
-           and not others. -->
       <div class="faq-col">
 
         <details class="faq-item reveal">
@@ -1323,9 +1035,6 @@
       </div>
 
     </div>
-    <!-- The section's next step: its question (faq.ask), then the two ways
-         in again, under the last answer, so a reader who got this far is not
-         left at a hairline. -->
     <p class="faq-ask">
       <strong data-i18n="faq.ask">سؤال آخر؟</strong>
       <a class="btn btn-primary" href="#contact" data-apercu data-i18n="prev.cta">اطلب معاينتك المجانية <span aria-hidden="true">←</span></a>
@@ -1334,16 +1043,11 @@
         <span data-i18n="prev.wa">راسلنا عبر واتساب</span>
       </a>
     </p>
-    <!-- Kūro's window (the Studio's FAQ shows the same drawing): the empty
-         left column under the two ways in, at 1100 and wider only (lazy and
-         display:none below, so nothing is fetched there). It stays in view
-         while open answers lengthen the list. -->
     <figure class="faq-win">
       <img src="../hub/img/studio/night/kuro-window-600.webp" srcset="../hub/img/studio/night/kuro-window-600.webp 600w, ../hub/img/studio/night/kuro-window-900.webp 900w" sizes="(min-width:1100px) 260px, 1px" width="900" height="1125" alt="كورو جالس على كومة أوراق مطويّة قرب نافذة ليلية، بجانب ختم أحمر وفنجان قهوة." data-i18n-alt="faq.winAlt" loading="lazy" decoding="async">
     </figure>
   </section>
 
-  <!-- ================= CONTACT ================= -->
   <section id="contact" class="contact band" aria-labelledby="contact-h">
     <span class="kicker" data-i18n="contact.kicker">تواصل</span>
     <h2 class="font-swap-display" id="contact-h" data-i18n="contact.title">لنتحدّث عن <em>مشروعك.</em></h2>
@@ -1356,9 +1060,6 @@
           <div class="ch"><dt data-i18n="contact.chStudio">الاستوديو</dt><dd data-i18n="contact.vStudio">برج بوعريريج · الجزائر</dd></div>
           <div class="ch"><dt data-i18n="contact.chReply">الردّ</dt><dd><span data-i18n="contact.vReply">في يوم العمل التالي، من الأحد إلى الخميس، من 9:00 إلى 18:00 بتوقيت الجزائر</span></dd></div>
         </dl>
-        <!-- the workshop door open at night under the details (W07, 2026-11-19), the Studio's contact painting cut
-             16:9 (assets/illus/porte-wide-*); its board is blank, the word on it is this page's text.
-             1100px and wider (display:none below, so nothing is fetched there). -->
         <figure class="ct-door">
           <img src="../assets/illus/porte-wide-720.webp" srcset="../assets/illus/porte-wide-720.webp 720w, ../assets/illus/porte-wide-1280.webp 1280w" sizes="(min-width:1100px) 520px, 1px" width="1280" height="720" alt="باب الورشة مفتوح ليلاً: ياسر عند العتبة يرفع لافتة، وكورو ينتظر على الدرجة." data-i18n-alt="contact.sceneAlt" loading="lazy" decoding="async">
           <span class="ct-door__sign" aria-hidden="true" data-i18n="contact.sign">نتلاقاو.</span>
@@ -1383,10 +1084,6 @@
             <textarea id="f-message" name="message" rows="5" enterkeyhint="enter" required aria-describedby="f-message-err" data-i18n-ph="form.messagePh" placeholder="ماذا سنبني؟"></textarea>
             <span class="err" id="f-message-err" aria-live="polite"></span>
           </div>
-          <!-- The same message on WhatsApp, before the submit and the gold one
-               (WhatsApp first, home-09): the one way that needs no mail app. Baked with the Aperçu's opening line
-               (scripts off); on a click app.js puts the name, the address
-               and the message as typed in its place, through waUrl(). -->
           <div class="form-acts">
             <a class="btn wa-link btn-primary" id="form-wa-send" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Numidea%20Labs%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D9%84%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.%0A%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9%3A%20%0A%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%20%0A%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%20(%D8%A5%D9%86%20%D9%88%D9%8F%D8%AC%D8%AF)%3A%20" target="_blank" rel="noopener">
               <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
@@ -1394,29 +1091,12 @@
             </a>
             <button type="submit" class="btn btn-teal" data-i18n="form.send">أرسل طلبي <span aria-hidden="true">←</span></button>
           </div>
-          <!-- What happens to the message, stated plainly. If the Supabase store is
-               ever switched on this sentence stops being true: check.mjs then
-               requires the legal page and a new note. The privacy link goes after
-               the sentence once legal/ is published (scripts/build-legal.mjs). -->
           <p class="form-note"><span data-i18n="form.note">يفتح الزرّ تطبيق البريد لديك ورسالتك جاهزة: ما عليك إلا إرسالها. لا يحتفظ هذا الموقع برسالتك.</span><!-- LEGAL:form --><!-- /LEGAL:form --></p>
         </form>
-        <!-- The handoff is a mailto:, and a visitor with no mail client configured
-             gets nothing — yet this panel used to show a tick and claim success
-             regardless, on the studio's only conversion path. The copy no longer
-             asserts that anything was sent, its mark is the channels' envelope
-             (mail, not done), and the address is here in plain sight so a
-             failed handoff still leaves the visitor a way through. "Copier mon
-             message" puts the subject and body on the clipboard for a webmail;
-             #form-copied, inside this role=status, says so (app.js). -->
         <div class="form-success" role="status" aria-live="polite" tabindex="-1">
           <span class="seal seal--sent" aria-hidden="true" data-i18n="seal.sent">جاهز</span>
           <svg class="ai ai-mail" viewBox="0 0 24 24" aria-hidden="true"><rect class="p" pathLength="1" x="3" y="5.5" width="18" height="13" rx="1.5"/><path class="p a-flap" pathLength="1" d="m3.6 6.6 8.4 6.4 8.4-6.4"/></svg>
           <p data-i18n="form.success">يفتح تطبيق البريد لديك ورسالتك جاهزة: أرسلها، ونردّ عليك في يوم العمل التالي بأسئلتنا.</p>
-          <!-- The ways on, WhatsApp first: the one that needs no mail app,
-               with the message just typed (app.js sets it on submit; baked
-               with the Aperçu's opening line, as the other WhatsApp links
-               are); then the copy for a webmail, then the way back. The
-               address under them is the plain-text fallback. -->
           <p class="fallback acts">
             <a class="btn wa-link btn-primary" id="form-wa" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Numidea%20Labs%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D9%84%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.%0A%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9%3A%20%0A%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%20%0A%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%20(%D8%A5%D9%86%20%D9%88%D9%8F%D8%AC%D8%AF)%3A%20" target="_blank" rel="noopener">
               <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
@@ -1437,7 +1117,6 @@
 
 <button type="button" class="to-top" id="toTop" data-i18n-aria="ui.top" aria-label="إلى الأعلى"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
-<!-- ================= FOOTER ================= -->
 <footer class="footer wrap">
   <div class="footer-top">
     <a class="logo" href="#top" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
@@ -1455,7 +1134,6 @@
       <a href="hub/monde.html" data-i18n="nav.monde">العالم</a>
       <a href="../workspacehq/" data-i18n="footer.whq">أداتنا WorkspaceHQ بالإنجليزية</a>
     </nav>
-    <!-- how to reach the studio, as #contact gives it (home-19): the number, the address, the town -->
     <address class="foot-reach">
       <a class="wa-link" href="https://wa.me/213672412578?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%20%D9%85%D8%B9%D9%83%D9%85%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener"><span class="foot-k" data-i18n="footer.wa">واتساب</span> <bdi dir="ltr">+213 672 41 25 78</bdi></a>
       <a href="mailto:hamissemohamedyasser@gmail.com">hamissemohamedyasser@<wbr>gmail.com</a>
@@ -1466,37 +1144,24 @@
     <span data-i18n="footer.rights"><bdi dir="ltr">© 2026 Numidea Labs</bdi></span>
     <span data-i18n="footer.tag">جذورها في نوميديا · مبنيّة على الأفكار</span>
     <span class="dim-line foot-coord" aria-hidden="true"><i></i><b dir="ltr">36°04'N · 4°46'E</b><i></i></span>
-    <!-- legal notice + privacy links, written by scripts/build-legal.mjs once legal/ is published -->
     <span class="meta-legal"><!-- LEGAL:footer --><!-- /LEGAL:footer --></span>
   </div>
 </footer>
 
-<!-- phones: the site's five doors at the thumb (2026-11-30, navbar round two), in place of the
-     two-button contact bar it was: each door its picture over a short word, always there (the
-     Menu closes over it); Contact, in red, leads to #contact, where the Aperçu and WhatsApp are,
-     and the Menu's foot keeps both a tap away -->
 <nav class="m-contact m-tabs" aria-label="وصول سريع" data-i18n-aria="tab.aria">
   <a class="m-tab" href="#work"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">الأعمال</span></a>
   <a class="m-tab" href="#pricing" data-tab="pricing"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="nav.pricing">الأسعار</span></a>
   <a class="m-tab" href="hub/lanterne/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="tab.lanterne">الفانوس</span></a>
   <a class="m-tab" href="hub/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="tab.atelier">الورشة</span></a>
   <a class="m-tab m-tab--go" href="#contact"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="nav.contact">تواصل</span></a>
-  <!-- while the estimator is on screen the bar carries its figure and its one
-       action (app.js fills .m-price from #est-range and sends the button to
-       #est-cta): the estimate is in view whichever option the thumb is on,
-       and nothing else is stuck to the top of the screen -->
   <p class="m-price" aria-hidden="true"><b class="mp-n"></b><span class="mp-w"></span></p>
   <a class="btn btn-primary m-estgo" href="#contact" data-i18n="price.estCtaShort" tabindex="-1">السعر النهائي <span aria-hidden="true">←</span></a>
 </nav>
 
-<!-- this page's dictionary (one language), then the script that reads it;
-     both deferred, so they run in this order -->
-<script src="../assets/i18n/ar.js?v=202612051051" defer></script>
+<script src="../assets/i18n/ar.js?v=202612051334" defer></script>
 
-<script src="../assets/app.js?v=202612051051" defer></script>
-<script src="../assets/carry.js?v=202612051051" defer></script>
-<!-- FAQ structured data, written from the page's dictionary by
-     scripts/build-lang.mjs; applyLang() writes it again on load. -->
+<script src="../assets/app.js?v=202612051334" defer></script>
+<script src="../assets/carry.js?v=202612051334" defer></script>
 <script type="application/ld+json" id="ld-faq">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"كم يستغرق الإنجاز؟","acceptedAnswer":{"@type":"Answer","text":"يعتمد على حجم المشروع: من 2 إلى 4 أسابيع للموقع التعريفي، ومن 3 إلى 7 أسابيع للموقع المخصّص، ومن 8 إلى 16 أسبوعاً لتطبيق الويب. ونحدّد معك موعد التسليم النهائي بمجرّد أن نضبط نطاق العمل معاً."}},
