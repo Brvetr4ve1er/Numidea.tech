@@ -18,14 +18,14 @@
    Where they stay out of the way: the home's first screen (owner, 2026-11-28: the first page is realistic and
    professional; the dock comes in only once the visitor has scrolled a screen down), the game menu on the Studio (the big Yasser is there), the bible's talk section (same voice,
    same route) and Kūro's play mode on the Librairie; above the Studio's bottom bar, the play pad and the rank chip.
-   Not on the WorkspaceHQ product page, the legal page, the legacy theme (classique/) or Kūro's episode (his own story). Reduced motion: no
+   Not on the WorkspaceHQ product page, the legal page, the legacy theme (classique/), Kūro's episode or the story page (both are their own story: the cast would sit on top of itself). Reduced motion: no
    breathing, no typing effect, no slides; the faces still change, at once.
    ============================================================ */
 (function () {
   var d = document, W = window, html = d.documentElement, P = location.pathname;
   if (W.__numideaCast) return; W.__numideaCast = 1;
   // nor on the legacy theme (classique/, frozen as the former site, « sobre et professionnel »)
-  if (/^\/(workspacehq|legal|classique)\//.test(P) || /\/embed\//.test(P) || /\/hub\/lanterne\/kuro(\.html)?$/.test(P)) return;
+  if (/^\/(workspacehq|legal|classique)\//.test(P) || /\/embed\//.test(P) || /\/hub\/(lanterne\/kuro|histoire)(\.html)?$/.test(P)) return;
   if (!W.fetch || !W.IntersectionObserver || !d.body) return;
 
   var me = d.currentScript || d.querySelector('script[src*="cast/cast.js"]');
