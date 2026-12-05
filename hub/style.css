@@ -1342,4 +1342,4 @@ html[dir="rtl"] .st-here__in li+li::before{content:"‹"}
   body:has(>.m-tabs) .st-dock{display:none}
   body:has(>.m-tabs) .st-foot{padding-bottom:36px}
 }
-@media (max-width:374px){.m-tab{font-size:var(--fs-label)}:lang(ar) .m-tab{font-size:var(--fs-small)}}
+@media (max-width:419.98px){.m-tab{font-size:var(--fs-label)}:lang(ar) .m-tab{font-size:var(--fs-small)}}   /* "Workshop" in a 70px tab at 360; on the system's 420 step (2026-12-05: 374 was a sixth width off the list) */

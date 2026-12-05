@@ -3,17 +3,22 @@
    90 BPM motion grid. Its layer sits above everything on the page, the arcade's game window included, so a hint is one
    tap away during play (folded to his face there). */
 .nc{--ink:#211E1B;--paper:#F3ECE1;--paper-2:#E4D9C8;--red:#A34135;--red-deep:#7E2E25;--mute:#5B524A;--d3:250ms;--out:cubic-bezier(.16,1,.3,1);
-  position:fixed;z-index:2147483100;inset-inline-end:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom) + var(--nc-lift,0px));
-  font:500 15px/1.45 Geist,system-ui,sans-serif;color:var(--ink);transition:bottom var(--d3) var(--out)}
+  position:fixed;z-index:2147483100;inset-inline-end:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));
+  /* the lift above a bottom bar (chat.js --nc-lift) is a translate, not a change of bottom: a moving bottom is a layout
+     shift on every frame of its glide (/carte/ at 280 px, the quest card lifts it 277 px: CLS 0.0147, 2026-12-05) */
+  translate:0 calc(-1 * var(--nc-lift,0px));
+  font:500 15px/1.45 Geist,system-ui,sans-serif;color:var(--ink);transition:translate var(--d3) var(--out)}
 .nc[dir=rtl]{inset-inline-end:max(16px,env(safe-area-inset-left));font-family:'NL Arabic',var(--font-ar-body,system-ui),'IBM Plex Sans Arabic',system-ui,sans-serif}
 .nc[hidden]{display:none}
 .nc *,.nc *::before,.nc *::after{box-sizing:border-box}
 
 /* the launcher */
-.nc-pill{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 18px 4px 4px;border:2px solid var(--paper);background:var(--ink);color:var(--paper);
-  box-shadow:4px 4px 0 var(--red);font:800 15px/1 Archivo,'Arial Black',system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;border-radius:30px;
+/* its gap, side padding and size are steps of the page's scales (--s-2, --s-4, --fs-body; the fallbacks are their
+   values where a page has no tokens): 10, 18 and 15px were off them on the home and the price guide (design-check) */
+.nc-pill{display:flex;align-items:center;gap:var(--s-2,8px);min-height:52px;padding:4px var(--s-4,16px) 4px 4px;border:2px solid var(--paper);background:var(--ink);color:var(--paper);
+  box-shadow:4px 4px 0 var(--red);font:800 var(--fs-body,1rem)/1 Archivo,'Arial Black',system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;border-radius:30px;
   transition:transform 83ms linear,box-shadow 83ms linear,padding var(--d3) var(--out)}
-.nc[dir=rtl] .nc-pill{padding:4px 4px 4px 18px;font:700 16px/1 'NL Arabic',var(--font-ar-body,system-ui),system-ui,sans-serif;box-shadow:-4px 4px 0 var(--red)}
+.nc[dir=rtl] .nc-pill{padding:4px 4px 4px var(--s-4,16px);font:700 16px/1 'NL Arabic',var(--font-ar-body,system-ui),system-ui,sans-serif;box-shadow:-4px 4px 0 var(--red)}
 @media (hover:hover){.nc-pill:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--red)}}
 .nc-pill:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--red)}
 .nc-pill:focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -93,6 +98,9 @@
   .nc-face{width:48px;height:48px}
   .nc-pill::after{content:'';position:absolute;top:-4px;inset-inline-end:-4px;width:20px;height:16px;background:var(--red);border:2px solid var(--paper);border-radius:8px 8px 8px 2px}
   .nc[dir=rtl] .nc-pill::after{border-radius:8px 8px 2px 8px}
+  /* open, the sheet and the scrim are fixed to the screen: a translated .nc (even 0px, or mid-glide) would become their
+     box and squeeze them into the 60 px launcher, so it lets go at once, with no glide */
+  .nc.is-open{translate:none;transition:none}
   .nc.is-open .nc-pill{visibility:hidden}
   .nc-panel{position:fixed;inset-inline:0;bottom:0;width:auto;height:75vh;height:75svh;border-width:3px 0 0;box-shadow:0 -6px 0 var(--red);border-radius:14px 14px 0 0;
     padding-bottom:env(safe-area-inset-bottom);transform-origin:50% 100%}
@@ -104,8 +112,12 @@
 }
 @keyframes ncUp{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
 /* wide screens: when the dock figure is in the corner, the launcher sits beside it (chat.js sets is-beside and the
-   offset from the dock's own box); when the dock steps out, the launcher takes the corner */
-@media (min-width:960px){.nc.is-beside{inset-inline-end:var(--nc-beside,16px)}
+   offset from the dock's own box); when the dock steps out, the launcher takes the corner.
+   The move is a transform from its 16px corner, not a new inset-inline-end: the dock steps in and out as the page
+   scrolls, and a fixed box whose inset changes is a layout shift each time (192px sideways, 0.003 a hop, 0.06 over
+   the Studio's scroll, 2026-12-05), where a transform is not counted */
+@media (min-width:960px){.nc.is-beside{transform:translateX(calc(16px - var(--nc-beside,16px)))}
+  .nc.is-beside[dir=rtl]{transform:translateX(calc(var(--nc-beside,16px) - 16px))}
   html.nc-open .cast-dock{opacity:0;visibility:hidden}}   /* while the panel is open it is the one Yasser in the corner */
 @media (prefers-reduced-motion:reduce){.nc,.nc *{transition:none!important;animation:none!important}}
 @media print{.nc{display:none}}

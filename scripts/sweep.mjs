@@ -182,7 +182,10 @@ for(const {theme,pname,path,lang,w,h,init={}} of RUNS){ if(ONLY&&theme!==ONLY)co
        // under the dock cast: it takes no pointer (pointer-events:none, but for its buttons), so elementFromPoint
        // below sees through it, while the capture paints it over the text; read once it scrolls clear, as for a bar
        if(!fixed&&[...document.querySelectorAll('.cast-stage,.cast-say,.cast-panel')].some(c=>{const q=c.getBoundingClientRect();return q.width&&!c.hidden&&getComputedStyle(c.closest('.cast-dock')).opacity>.05&&rect.left<q.right&&rect.right>q.left&&rect.top<q.bottom&&rect.bottom>q.top}))continue;
-       if(!fixed&&rect.top>=0&&rect.bottom<=innerHeight){const top=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+       // the test is on the run's centre, not its whole box: a run straddling the foot of the first viewport (the
+       // Studio's "Tarifs" door, the world's "الواقع") sits under the phone tabs (.m-tabs, fixed and always on since
+       // 87f7459d) yet was measured against the bar's own paper (1.36:1); once it scrolls clear it reads on its red
+       if(!fixed&&rect.top+rect.height/2>=0&&rect.top+rect.height/2<innerHeight){const top=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
          if(top&&!el.contains(top)&&!top.contains(el)){let lay=null;for(let f=top;f&&f!==document.body;f=f.parentElement)if(getComputedStyle(f).position==='fixed'){lay=f;break}
            if(lay&&!lay.contains(el))continue}}
        // skip off-screen/clipped-away (skip-link etc.)

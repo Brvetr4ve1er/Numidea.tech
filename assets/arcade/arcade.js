@@ -359,7 +359,7 @@
     if (art && !art.__arc) {
       art.__arc = 1;
       var b = mk('button', 'arc-door arc-door--404', art); b.type = 'button'; b.__arcHost = art;
-      mk('span', 'arc-door-k', b, GAMES.runner.kana);
+      mk('span', 'arc-door-k', b, GAMES.runner.kana.charAt(0));   // the door's 26px seal holds the kanji alone (走): 走る wrapped to two lines there, and its る was a second glyph in a system face on the 404
       door(b, 'runner');
     }
     /* the Scène: a small bug walks along the first client screenshot */
