@@ -1734,8 +1734,8 @@
   "story": {
     "kicker": "DOSSIER 09 · UNE HISTOIRE EN IMAGES",
     "name": "La dernière page",
-    "tag": "9 images · 3 actes",
-    "lead": "Neuf images, trois actes, pas un dialogue. Yasser, Kūro et une carte qui s’allume.",
+    "tag": "Le fil d’or · ép. 0",
+    "lead": "Yasser fait tout seul. Une nuit, son chat lui tend le bout d’un fil d’or. Épisode 0, en trois actes.",
     "p": [
       {
         "a": "L’atelier vu d’en haut, la nuit : Yasser de dos dessine sous la lampe, Kūro dort sur les cartons."
@@ -1766,36 +1766,48 @@
       }
     ],
     "ui": {
-      "title": "La dernière page, une histoire en cases | Numidea Labs",
-      "desc": "Yasser, Kūro et une carte qui s’allume : une histoire muette en trois actes, à lire en défilant. Touchez la carte, la fin change."
+      "title": "La dernière page, épisode 0 du Fil d’or | Numidea Labs",
+      "desc": "À Numidea, tout ce qui passe de main en main finit par casser. Yasser fait tout seul, jusqu’à ce que son chat lui tende un fil d’or."
     },
     "pg": {
-      "kicker": "Une histoire en cases · 3 actes",
-      "how": "Défilez. Une seule chose se touche dans cette histoire, et vous la reconnaîtrez.",
+      "kicker": "Le fil d’or · épisode 0",
+      "how": "À Numidea, tout ce qui passe de main en main finit par casser. Yasser fait tout seul.",
       "back": "Retour au monde",
-      "a1": "L’atelier, deux heures du matin",
-      "a2": "La Casbah, à l’aube",
+      "a1": "Une seule main",
+      "a2": "Le fil",
       "a3": "Sous la ville",
-      "c1": "Deux heures du matin. Il reste une page.",
-      "c2a": "Sur les cartons, quelqu’un fait semblant de dormir.",
-      "c3": "Le dernier trait : un escalier qui ne mène encore nulle part.",
       "touch": "Toucher la carte",
-      "c4lit": "Kūro ne dormait pas.",
-      "c5lit": "Le chemin est déjà dans ses lunettes.",
-      "c5off": "Dans ses verres, rien que la nuit. La carte attend toujours, plus haut.",
-      "up": "Remonter à la carte",
-      "later": "Quatre heures plus tard.",
-      "c6": "L’escalier du croquis existe.",
-      "c8": "Ici, personne ne descend sans carte.",
-      "c10": "Cap sur l’horizon. Kūro dort, pour de vrai cette fois.",
-      "c11": "La page est finie.",
-      "endLit": "Vous avez allumé la carte. Si vous revoyez cette lampe ailleurs sur le site, regardez de plus près.",
-      "endOff": "La carte est restée éteinte. Remontez la toucher : la suite ne se montre qu’à ceux qui l’allument.",
+      "later": "4 h 30. Il n’a pas dormi.",
+      "endLit": "Fin de la page. Tiens le fil.",
+      "endOff": "Fin.",
       "again": "Relire depuis le début",
       "i2": "Gros plan : sur les cartons, Kūro roulé en boule, et posée à côté de lui, une carte.",
       "i11": "Gros plan sur le tableau de bord : la carte, et épinglé dessous, le dessin fini.",
       "teaser": "Lire l’histoire",
-      "teaserLead": "Une histoire muette en trois actes, case par case. Une seule chose s’y touche."
+      "teaserLead": "Épisode 0 du Fil d’or. Yasser fait tout seul. Une nuit, son chat lui tend le bout d’un fil d’or.",
+      "who": {
+        "y": "Yasser : ",
+        "k": "Kūro : "
+      },
+      "t1": "Bordj Bou Arréridj · 2 h 14",
+      "y1": "Dernière page. Après, je dors. Promis.",
+      "s2": "rrr…",
+      "y3": "Un escalier. Vers où, j’en sais rien.",
+      "s4": "Tap",
+      "y4": "Kūro. Tu dormais pas, toi.",
+      "k4": "Jamais.",
+      "s4lit": "Fssh",
+      "y5": "Un fil… il sort de la carte.",
+      "k5": "Dehors.",
+      "s7": "Vrrr",
+      "y7": "Accroche-toi. On suit le fil.",
+      "k7": "Mrr.",
+      "n8": "Sous Numidea dorment tous les fils qu’on a cassés.",
+      "y8": "Combien de mains, pour casser tout ça ?",
+      "s10": "zzz",
+      "y10lit": "Cinq nœuds noirs sur la carte. On commence par le plus proche.",
+      "y10off": "La carte est vide. Bizarre.",
+      "s11": "Tac !"
     }
   },
   "fiche": {

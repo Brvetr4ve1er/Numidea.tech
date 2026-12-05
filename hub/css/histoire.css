@@ -1,34 +1,48 @@
 /* ============================================================
-   « La dernière page » as a webtoon (hub/histoire.html, 2026-11-30).
+   « Le fil d'or », episode 0 (hub/histoire.html; 2026-11-30, re-lettered 2026-12-04).
    One column on every screen, on the night's ink. A panel's job is
-   written beside it in hub/src/histoire.html; this sheet only frames.
-   - .ht-f is the frame; its picture fills it. An insert (.ht-p--insert)
-     frames part of a picture already shown: --z (zoom) around --ox/--oy.
-   - [data-cam]: hub/histoire.js writes --p (0 to 1) while the panel
-     crosses the screen; the zoom runs from --z0 to --z1 and the focus
-     from --ox0 to --ox1. Under reduced motion --p stays 1 (the end
-     framing, which is the composed one).
-   - The gutters are time: .ht-gap-s the same moment, -m a beat, -l a
-     wait; .ht-night is hours.
+   written beside it in hub/src/histoire.html; this sheet frames and letters.
+   - Frames vary on purpose: --bleed (wide, borderless: establish, splash,
+     the silent opening), --insert --over (laid over the corner of the
+     panel it is cut from: the same moment), --sheet (the sketch, a loose
+     page), --tall (a slice that slides: speed), --sq (a close-up).
+   - An insert frames part of a picture already shown: --z around --ox/--oy.
+     [data-cam]: hub/histoire.js writes --cp (0 to 1) while the panel crosses
+     the screen; zoom --z0 → --z1, focus --ox0 → --ox1. Still = the end framing.
+   - Lettering: .ht-b a balloon (Yasser; Archivo Condensed caps, Reem Kufi in
+     Arabic), .ht-b--k Kūro's (black, one word), --wh a whisper, --off from
+     off panel; .ht-box the one narration box (marker); .ht-time the time;
+     .ht-sfx a sound drawn into the picture (aria-hidden).
    - .ht--js[data-lit="0"] is the dark room before the card is touched;
-     without scripts the page reads lit.
+     without scripts the page reads lit. Lit, .ht-thread (gold #E9B949, the
+     home's golden thread) runs from the card to the end, behind the panels.
    ============================================================ */
-.ht{--col:760px;--wide:1100px;--gut:clamp(12px,3vw,28px);background:var(--ink);color:var(--cream);padding:clamp(28px,6vw,72px) var(--gut) clamp(48px,8vw,96px)}
-.ht-head{max-width:var(--col);margin:0 auto clamp(40px,8vw,96px)}
+@property --ht-r{syntax:'<percentage>';inherits:false;initial-value:150%}
+.ht{--col:760px;--wide:1100px;--gut:clamp(12px,3vw,28px);--gold:#E9B949;--paper:#FBF6EA;position:relative;background:var(--ink);color:var(--cream);padding:clamp(28px,6vw,72px) var(--gut) clamp(48px,8vw,96px);overflow-x:clip}
+.ht-head{position:relative;z-index:2;max-width:var(--col);margin:0 auto clamp(40px,8vw,96px)}
 .ht-kick{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-family:var(--f-mono);font-size:var(--fs-micro);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--cream) 70%,transparent)}
 :lang(ar) .ht-kick{letter-spacing:0}
 .ht-title{margin:0;font-family:var(--f-disp);font-weight:900;font-size:clamp(2.4rem,7vw,4.6rem);line-height:.95;text-transform:uppercase;letter-spacing:-.01em}
 :lang(ar) .ht-title{text-transform:none;line-height:1.15}
-.ht-how{max-width:42ch;margin:18px 0 0;font-size:var(--fs-body);line-height:1.5;color:color-mix(in srgb,var(--cream) 82%,transparent)}
+.ht-how{max-width:38ch;margin:18px 0 0;font-family:var(--f-hand);font-size:clamp(1.15rem,1rem + .6vw,1.45rem);line-height:1.35;color:var(--gold);text-wrap:balance}
+:lang(ar) .ht-how{font-family:var(--f-disp);font-weight:600}
 
-.ht-act{display:flex;flex-direction:column;align-items:center}
+/* the slim bar: the way back, the language, the menu. The Studio's doors wait in the footer */
+.ht-nav .st-nav__in{gap:14px}
+.ht-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-inline-start:auto;font-family:var(--f-cond);font-weight:900;font-size:var(--fs-body);text-transform:uppercase;color:var(--ink);text-decoration:none}
+:lang(ar) .ht-back{text-transform:none}
+[dir="rtl"] .ht-back__a{transform:scaleX(-1)}
+.ht-back:hover span:last-child{text-decoration:underline;text-underline-offset:4px}
+.ht-back:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+.ht-act{position:relative;display:flex;flex-direction:column;align-items:center}
 .ht-act + .ht-act{margin-top:clamp(120px,18vw,240px)}
-.ht-act__t{width:100%;max-width:var(--col);display:flex;align-items:baseline;gap:14px;margin:0 0 clamp(24px,4vw,40px);padding-top:12px;border-top:2px solid color-mix(in srgb,var(--cream) 30%,transparent);font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h3);line-height:1.05;text-transform:uppercase}
+.ht-act__t{position:relative;z-index:2;width:100%;max-width:var(--col);display:flex;align-items:baseline;gap:14px;margin:0 0 clamp(24px,4vw,40px);padding-top:12px;border-top:2px solid color-mix(in srgb,var(--cream) 30%,transparent);font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h3);line-height:1.05;text-transform:uppercase}
 :lang(ar) .ht-act__t{text-transform:none}
 .ht-act__n{font-family:var(--f-mono);font-size:var(--fs-micro);letter-spacing:.12em;color:var(--red-on-ink,#E8806E)}
 
 /* the panel and its frame */
-.ht-p{position:relative;width:100%;max-width:var(--col);margin:clamp(56px,9vw,120px) 0 0}
+.ht-p{position:relative;z-index:2;width:100%;max-width:var(--col);margin:clamp(56px,9vw,120px) 0 0}
 .ht-act__t + .ht-p{margin-top:0}
 .ht-p--wide{max-width:var(--col)}
 .ht-p--bleed{max-width:var(--wide)}
@@ -38,72 +52,142 @@
 .ht-p.ht-gap-s{margin-top:clamp(12px,2vw,20px)}
 .ht-p.ht-gap-m{margin-top:clamp(56px,9vw,120px)}
 .ht-p.ht-gap-l{margin-top:clamp(120px,20vw,260px)}
-.ht-f{position:relative;overflow:hidden;border:2px solid var(--cream);background:#000}
+.ht-f{position:relative;overflow:hidden;border:3px solid var(--paper);background:#000}
 .ht-f > img{display:block;width:100%;height:auto}
+/* borderless: the picture is the page */
+.ht-p--nob .ht-f{border:0}
+/* laid over the corner of the panel before it: same moment, no gutter */
+.ht-p--over{z-index:3;width:min(62%,520px);margin:calc(-1 * clamp(48px,9vw,120px)) 0 0;align-self:flex-end;margin-inline-end:clamp(0px,2vw,24px)}
+.ht-p--over .ht-f{border-width:4px;box-shadow:8px 8px 0 #000}
+.ht-p--overs{align-self:flex-start;margin-inline:clamp(0px,2vw,24px) 0}
+/* the sketch: a loose sheet on the desk, not a frame */
+.ht-p--sheet .ht-f{border:0;background:var(--paper);padding:10px;transform:rotate(-1.6deg);box-shadow:6px 10px 0 rgb(0 0 0 / .55)}
+[dir="rtl"] .ht-p--sheet .ht-f{transform:rotate(1.6deg)}
+/* speed: a tall slice the picture slides through */
+.ht-p--tall{max-width:440px;margin-inline-end:clamp(0px,26vw,320px)}
+.ht-p--tall .ht-f{aspect-ratio:4/5}
+.ht-p--tall .ht-f > img{position:absolute;inset:0;height:100%;object-fit:cover}
+.ht-p--tall[data-cam] .ht-f > img{object-position:calc(var(--ox0) + (var(--ox1) - var(--ox0)) * var(--p)) var(--oy);transform:none}
+
 .ht-p--insert .ht-f > img{transform-origin:var(--ox) var(--oy);transform:scale(var(--z))}
 [data-cam] .ht-f > img{--p:1;transform-origin:calc(var(--ox0,var(--ox)) + (var(--ox1,var(--ox)) - var(--ox0,var(--ox))) * var(--p)) var(--oy);transform:scale(calc(var(--z0) + (var(--z1) - var(--z0)) * var(--p)));will-change:transform}
 .ht--js [data-cam] .ht-f > img{--p:var(--cp,0)}
 
-/* the narration box: cream on ink, hung on the frame's top corner; the alt describes the picture, this never does */
-.ht-cap{position:relative;z-index:2;max-width:min(34ch,86%);margin:-22px 0 0 clamp(10px,3vw,28px);padding:10px 14px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--red);font-size:var(--fs-body);line-height:1.4;text-wrap:pretty}
-.ht-cap--end{margin-left:auto;margin-right:clamp(10px,3vw,28px)}
-[dir="rtl"] .ht-cap{margin:-22px clamp(10px,3vw,28px) 0 0;box-shadow:-4px 4px 0 var(--red)}
-[dir="rtl"] .ht-cap--end{margin-right:auto;margin-left:clamp(10px,3vw,28px)}
+/* ---------- lettering ---------- */
+/* balloons hang off the frame's edge and point into it (--bx: where the tail sits) */
+.ht-says{position:relative;z-index:4;display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 14px;margin:-26px 0 0;padding-inline:clamp(8px,4vw,40px);padding-inline-start:max(clamp(8px,4vw,40px),calc(var(--bx,30%) - 9ch))}
+.ht-b{position:relative;margin:0;max-width:min(30ch,88%);padding:12px 18px 11px;background:var(--paper);color:#14110D;border:2.5px solid #14110D;border-radius:22px;font-family:var(--f-cond);font-weight:900;font-size:clamp(1rem,.95rem + .3vw,1.15rem);line-height:1.18;letter-spacing:.015em;text-transform:uppercase;text-wrap:balance;box-shadow:3px 3px 0 rgb(0 0 0 / .5)}
+:lang(ar) .ht-b{font-family:var(--f-disp);font-weight:700;text-transform:none;letter-spacing:0;line-height:1.5;font-size:clamp(1.05rem,1rem + .3vw,1.2rem)}
+/* the tail, pointing up into the picture */
+.ht-b::before,.ht-b::after{content:"";position:absolute;bottom:100%;inset-inline-start:26px;border:solid transparent}
+.ht-b::before{border-width:0 9px 16px 9px;border-bottom-color:#14110D;margin-bottom:0}
+.ht-b::after{border-width:0 6px 12px 6px;border-bottom-color:var(--paper);margin-bottom:-3px;inset-inline-start:29px}
+/* above the frame, the tail pointing down into it (panel 1: the insert takes the frame's lower corner) */
+.ht-says--top{margin:0 0 -26px}
+.ht-says--top .ht-b::before,.ht-says--top .ht-b::after{bottom:auto;top:100%;border-bottom-color:transparent}
+.ht-says--top .ht-b::before{border-width:16px 9px 0 9px;border-top-color:#14110D}
+.ht-says--top .ht-b::after{border-width:12px 6px 0 6px;border-top-color:var(--paper);margin:-3px 0 0}
+/* from off panel: a tail that leaves the frame */
+.ht-b--off{border-style:solid;border-radius:22px 22px 22px 4px}
+/* whispered: dashed */
+.ht-b--wh{border-style:dashed;font-size:clamp(.95rem,.9rem + .25vw,1.05rem)}
+.ht-b--wh::before{border-bottom-color:transparent}
+.ht-b--wh::after{display:none}
+/* Kūro: black balloon, cream word */
+.ht-b--k{background:#0B0A09;color:var(--paper);border-color:var(--paper);box-shadow:3px 3px 0 var(--red)}
+.ht-b--k::before{border-bottom-color:var(--paper)}
+.ht-b--k::after{border-bottom-color:#0B0A09}
+.ht-b--side{align-self:center}
+.ht-b--side::before,.ht-b--side::after{display:none}
+/* the time, in the picture's corner */
+.ht-time{position:absolute;z-index:3;bottom:clamp(10px,2vw,18px);inset-inline-start:clamp(10px,2vw,18px);padding:6px 10px;background:var(--gold);color:#14110D;border:2px solid #14110D;font-family:var(--f-mono);font-size:var(--fs-small);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+:lang(ar) .ht-time{letter-spacing:0}
+/* the one narration box: marker on paper, pinned to the picture's top */
+.ht-box{position:absolute;z-index:3;top:clamp(10px,2vw,20px);inset-inline-start:clamp(10px,2vw,20px);max-width:min(26ch,70%);margin:0;padding:10px 14px;background:var(--gold);color:#14110D;border:2.5px solid #14110D;box-shadow:4px 4px 0 #000;font-family:var(--f-hand);font-size:clamp(1rem,.9rem + .45vw,1.25rem);line-height:1.3;transform:rotate(-1deg);text-wrap:balance}
+:lang(ar) .ht-box{font-family:var(--f-disp);font-weight:600;line-height:1.6}
+/* a sound, drawn in */
+.ht-sfx{position:absolute;z-index:3;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r,0deg));font-family:var(--f-wide);font-weight:900;font-size:clamp(1.6rem,1rem + 3.6vw,3.6rem);line-height:1;letter-spacing:.02em;text-transform:uppercase;color:var(--paper);-webkit-text-stroke:2px #14110D;paint-order:stroke fill;text-shadow:4px 4px 0 #14110D;pointer-events:none;white-space:nowrap}
+:lang(ar) .ht-sfx{letter-spacing:0;text-transform:none}
+.ht-sfx--soft{font-size:clamp(1.05rem,.8rem + 1.6vw,1.8rem);color:color-mix(in srgb,var(--paper) 88%,transparent);text-shadow:2px 2px 0 #14110D;font-style:italic}
+.ht-sfx--gold{color:var(--gold);text-shadow:0 0 18px rgb(233 185 73 / .75),4px 4px 0 #14110D}
+.ht-sfx--red{color:var(--red);-webkit-text-stroke:2px var(--paper);text-shadow:4px 4px 0 #14110D}
 
 /* the black band: hours pass */
-.ht-night{display:grid;place-items:center;min-height:clamp(220px,46vh,460px);margin:clamp(80px,12vw,160px) calc(-1 * var(--gut));background:#000;border-block:2px solid color-mix(in srgb,var(--cream) 18%,transparent)}
-.ht-night p{margin:0;font-family:var(--f-mono);font-size:var(--fs-small);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--cream) 72%,transparent)}
+.ht-night{position:relative;display:grid;place-items:center;min-height:clamp(220px,46vh,460px);margin:clamp(80px,12vw,160px) calc(-1 * var(--gut));background:#000;border-block:2px solid color-mix(in srgb,var(--cream) 18%,transparent)}
+.ht-night p{position:relative;z-index:2;margin:0;padding:6px 12px;background:#000;font-family:var(--f-mono);font-size:var(--fs-small);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--cream) 72%,transparent)}
 :lang(ar) .ht-night p{letter-spacing:0}
 
-/* the card: the one thing touched. Dark room until then */
-.ht-touch{position:absolute;left:var(--x);top:var(--y);z-index:3;display:grid;place-items:center;width:64px;height:64px;margin:-32px 0 0 -32px;padding:0;border:2px solid var(--cream);border-radius:50%;background:color-mix(in srgb,var(--ink) 55%,transparent);color:var(--cream);cursor:pointer}
-.ht-touch .ht-mk{width:30px;height:30px}
-.ht-touch:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.ht-mk{fill:currentColor}
-.ht-mk__flame{fill:var(--red-on-ink,#E8806E)}
-.ht--js[data-lit="0"] .ht-card .ht-f > img{filter:brightness(.42) saturate(.6)}
-.ht-card .ht-f > img{transition:filter .9s ease}
-.ht--js[data-lit="0"] .ht-touch{animation:ht-call 2.4s ease-in-out 4}
-.ht--js[data-lit="1"] .ht-touch{background:transparent;border-color:transparent;color:#FFE7A8;cursor:default}
-.ht--js[data-lit="1"] .ht-touch .ht-mk{filter:drop-shadow(0 0 8px #FFC76B)}
-@keyframes ht-call{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cream) 50%,transparent)}50%{box-shadow:0 0 0 12px transparent}}
+/* ---------- the card: the one thing touched ---------- */
+/* the room is dark; the light starts at the card and spreads when it is touched */
+.ht-dark{position:absolute;inset:0;z-index:1;background:rgb(4 5 12 / .74);-webkit-mask:radial-gradient(circle at var(--x) var(--y),transparent 0,transparent 3%,#000 calc(var(--ht-r) * .1),#000);mask:radial-gradient(circle at var(--x) var(--y),transparent 0,transparent 3%,#000 calc(var(--ht-r) * .1),#000);--ht-r:150%;pointer-events:none;opacity:0}
+.ht--js[data-lit="0"] .ht-dark{opacity:1}
+.ht--js[data-lit="1"] .ht-dark{--ht-r:2400%;transition:--ht-r 1.6s cubic-bezier(.2,.7,.2,1),opacity .4s ease 1.4s;opacity:0}
+.ht-glow{position:absolute;z-index:2;left:var(--x);top:var(--y);width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgb(233 185 73 / .55),rgb(233 185 73 / .18) 55%,transparent);pointer-events:none;opacity:0}
+.ht--js[data-lit="0"] .ht-glow{opacity:1;animation:ht-breathe 2.6s ease-in-out 5}
+@keyframes ht-breathe{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.85)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+/* the hit area IS the card: no drawn button */
+.ht-touch{position:absolute;z-index:5;left:var(--x);top:var(--y);width:max(56px,20%);aspect-ratio:4/3;transform:translate(-50%,-50%) rotate(-14deg);padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer}
+.ht-touch:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.ht--js[data-lit="1"] .ht-touch{cursor:default}
+.ht--js[data-lit="1"] .ht-card .ht-f > img{filter:saturate(1.08) brightness(1.04);transition:filter 1.6s ease}
 
-/* the lenses: lit, the way shows in them; unlit, they hold only the night */
+/* the lenses: unlit, they hold only the night */
 .ht-lens{position:absolute;left:calc(var(--x) - var(--r));top:calc(var(--y) - var(--r));width:calc(var(--r) * 2);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,rgb(120 140 190 / .22),transparent 34%),radial-gradient(closest-side,rgb(9 12 24 / .94) 70%,rgb(9 12 24 / .6) 88%,transparent);opacity:0;transition:opacity 1.2s ease;pointer-events:none}
 .ht--js[data-lit="0"] .ht-lens{opacity:1}
+
+/* lit / unlit */
 .ht-off-only{display:none}
 .ht--js[data-lit="0"] .ht-off-only{display:block}
-.ht--js[data-lit="0"] .ht-cap .ht-off-only{display:inline}
 .ht--js[data-lit="0"] .ht-lit-only{display:none}
-.ht-up{all:unset;cursor:pointer;color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.ht-up:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* the golden thread: lit, from the card to the end, in the gutters, drawing itself down */
+.ht-thread{position:absolute;z-index:1;left:50%;top:var(--t0,0);width:3px;height:var(--th,0);margin-left:-1.5px;background:linear-gradient(var(--gold),color-mix(in srgb,var(--gold) 70%,#fff) 50%,var(--gold));box-shadow:0 0 10px rgb(233 185 73 / .7),0 0 2px #fff;border-radius:2px;transform-origin:top;transform:scaleY(var(--tp,1));pointer-events:none;display:none}
+.ht--js[data-lit="1"] .ht-thread{display:block}
 
 /* the callback: the sketch comes back in a corner as the camera reaches the stairs */
-.ht-inset{position:absolute;top:4%;right:3%;width:min(26%,200px);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--cream);opacity:clamp(0,(var(--cp,1) - .55) * 4,1);transition:opacity .2s linear}
-[dir="rtl"] .ht-inset{right:auto;left:3%}
+.ht-inset{position:absolute;z-index:3;top:4%;right:3%;width:min(26%,200px);padding:5px;background:var(--paper);transform:rotate(3deg);box-shadow:5px 5px 0 #000;opacity:clamp(0,(var(--cp,1) - .55) * 4,1);transition:opacity .2s linear}
+[dir="rtl"] .ht-inset{right:auto;left:3%;transform:rotate(-3deg)}
 .ht-inset img{display:block;width:100%;height:auto}
 
-/* the close: the stamp says it is settled */
-.ht-stamp{position:absolute;left:36%;top:58%;width:56px;height:56px;color:var(--red);transform:rotate(-9deg);opacity:.92}
-.ht-stamp .ht-mk{width:100%;height:100%}
+/* the close: the stamp on the drawing, and Kūro, who did it, out of the frame */
+.ht-stamp{position:absolute;z-index:2;left:36%;top:58%;width:56px;height:56px;color:var(--red);transform:rotate(-9deg);opacity:.92}
+.ht-stamp .ht-mk{width:100%;height:100%;fill:currentColor}
+.ht-kuro{position:absolute;z-index:5;right:-34px;bottom:-30px;width:clamp(96px,18vw,132px);height:auto;filter:drop-shadow(4px 4px 0 #000)}
+[dir="rtl"] .ht-kuro{right:auto;left:-34px;transform:scaleX(-1)}
 
-.ht-end{max-width:var(--col);margin:clamp(80px,12vw,160px) auto 0;padding-top:20px;border-top:2px solid color-mix(in srgb,var(--cream) 30%,transparent)}
-.ht-end__line{display:flex;align-items:flex-start;gap:12px;margin:0;font-size:var(--fs-lead,1.15rem);line-height:1.45;max-width:52ch}
-.ht-end__line .ht-mk{flex:none;width:28px;height:28px;color:#FFE7A8}
-.ht-end__line.ht-off-only{display:none}
-.ht--js[data-lit="0"] .ht-end__line.ht-off-only{display:block}
-.ht-end__ways{display:flex;flex-wrap:wrap;gap:10px 22px;margin:28px 0 0;font-family:var(--f-mono);font-size:var(--fs-small)}
+/* the end: the last word, then the ways out */
+.ht-end{position:relative;z-index:2;max-width:var(--col);margin:clamp(80px,12vw,160px) auto 0;padding-top:24px;text-align:center}
+.ht-end__fin{margin:0;font-family:var(--f-hand);font-size:clamp(2rem,1.4rem + 3vw,3.4rem);line-height:1.1;color:var(--gold);text-wrap:balance}
+:lang(ar) .ht-end__fin{font-family:var(--f-disp);font-weight:700;line-height:1.4}
+.ht-end__fin.ht-off-only{color:var(--cream);display:none}
+.ht--js[data-lit="0"] .ht-end__fin.ht-off-only{display:block}
+.ht-end__ways{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:36px 0 0;font-family:var(--f-mono);font-size:var(--fs-small)}
 .ht-end__ways a{color:var(--cream);text-underline-offset:4px}
 
 @media (max-width:599.98px){
-  .ht-cap{margin-top:-14px;padding:8px 12px;max-width:92%}
-  .ht-touch{width:56px;height:56px;margin:-28px 0 0 -28px}
+  .ht-says{margin-top:-18px;padding-inline:8px}
+  .ht-says--top{margin:0 0 -18px}
+  .ht-b{padding:10px 14px 9px;max-width:92%}
+  .ht-p--over{width:72%;margin-top:-36px}
+  .ht-box{max-width:78%;padding:8px 11px}
   .ht-stamp{width:40px;height:40px}
+  .ht-kuro{right:-14px;bottom:-26px}
+  [dir="rtl"] .ht-kuro{left:-14px}
+  .ht-p--tall{max-width:78%;margin-inline-end:18%}
 }
 @media (prefers-reduced-motion:reduce){
   .ht--js [data-cam] .ht-f > img{--p:1}
-  .ht--js[data-lit="0"] .ht-touch{animation:none}
+  .ht--js[data-lit="0"] .ht-glow{animation:none}
+  .ht--js[data-lit="1"] .ht-dark{transition:none}
   .ht-card .ht-f > img,.ht-lens{transition:none}
 }
 .motion-off .ht--js [data-cam] .ht-f > img{--p:1}
-.motion-off .ht--js[data-lit="0"] .ht-touch{animation:none}
+.motion-off .ht--js[data-lit="0"] .ht-glow{animation:none}
+.motion-off .ht--js[data-lit="1"] .ht-dark{transition:none}
+@media (max-width:599.98px){
+  .ht-back{gap:0;font-size:0;min-width:44px;justify-content:center}
+  .ht-back__a{font-size:1.25rem}
+  .ht-nav .st-nav__in > .st-lang{display:none} /* the language waits in the Menu sheet, as below 360px everywhere */
+  .ht-nav .st-nav__in{gap:8px}
+  .ht-back span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}

@@ -1,12 +1,15 @@
 /* ============================================================
-   « La dernière page » (hub/histoire.html, 2026-11-30): the card and the camera.
+   « Le fil d'or », episode 0 (hub/histoire.html, 2026-11-30, rewritten 2026-12-04): the card, the thread, the camera.
 
    The card: the one thing touched in the story. Lit, it is saved on this device
    (localStorage numidea-card {v:1, lit:<time>}): the room lights, the lenses show
-   the way, the ending changes, and the lamp mark keeps its meaning elsewhere on
-   the site (« look closer »). Unlit, the story still reads to its end and says
-   where the card waits. Without this script the page reads lit (the sheet's dark
-   room lives under .ht--js only).
+   the way, the map in panel 10 and the ending change. Unlit, the story still reads to its end with
+   no instruction at all (the blank map in panel 10 is the only hint). Without this
+   script the page reads lit (the sheet's dark room lives under .ht--js only).
+
+   The thread: lit, a gold line (.ht-thread) runs from the card to the end, in the
+   gutters, behind the panels. Its ends are measured here (--t0, --th) and it draws
+   itself down as you read (--tp); still under reduced motion.
 
    The camera: each [data-cam] panel gets --cp (0 to 1) while it crosses the
    screen; the sheet turns it into a push, a pull or a slide. Only panels on
@@ -36,17 +39,36 @@
     root.setAttribute('data-lit', '1');
     store({ v: 1, lit: Date.now() });
     syncBtn();
-    // say what changed, in the page's language: the caption that just appeared
-    var cap = d.querySelector('.ht-card .ht-lit-only');
-    if (live && cap) { live.textContent = ''; W.setTimeout(function () { live.textContent = cap.textContent; }, 60); }
+    // say what changed, in the page's language: Kūro's answer, the balloon that just appeared
+    var said = d.querySelector('.ht-card .ht-b--k');
+    if (live && said) { live.textContent = ''; W.setTimeout(function () { live.textContent = said.textContent; }, 60); }
+    thread();
   });
-  [].forEach.call(d.querySelectorAll('[data-card-up]'), function (b) {
-    b.addEventListener('click', function () {
-      var c = d.getElementById('la-carte'); if (!c) return;
-      c.scrollIntoView({ block: 'center', behavior: still() ? 'auto' : 'smooth' });
-      if (btn) btn.focus({ preventScroll: true });
-    });
-  });
+
+  /* the thread: from the card's centre to the top of the ending */
+  var line = d.querySelector('.ht-thread'), card = d.getElementById('la-carte'), end = d.querySelector('.ht-end');
+  var t0 = 0, th = 0;
+  function thread() {
+    if (!line || !card || !end) return;
+    var top = root.getBoundingClientRect().top;
+    var c = card.getBoundingClientRect(), e = end.getBoundingClientRect();
+    t0 = c.top + c.height / 2 - top; th = Math.max(0, e.top - top - t0);
+    line.style.setProperty('--t0', Math.round(t0) + 'px');
+    line.style.setProperty('--th', Math.round(th) + 'px');
+    draw();
+  }
+  function draw() {
+    if (!line || !th) return;
+    if (still()) { line.style.removeProperty('--tp'); return; }
+    var vh = W.innerHeight || html.clientHeight, top = root.getBoundingClientRect().top;
+    var p = (vh * 0.6 - top - t0) / th;
+    line.style.setProperty('--tp', (p < 0 ? 0 : p > 1 ? 1 : p).toFixed(3));
+  }
+  if (line) {
+    thread();
+    if ('ResizeObserver' in W) new ResizeObserver(thread).observe(root); else W.addEventListener('resize', thread);
+    W.addEventListener('scroll', function () { if (lit()) W.requestAnimationFrame(draw); }, { passive: true });
+  }
 
   /* the camera */
   var RM = W.matchMedia ? W.matchMedia('(prefers-reduced-motion: reduce)') : null;

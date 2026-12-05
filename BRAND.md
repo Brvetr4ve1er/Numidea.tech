@@ -2092,7 +2092,32 @@ indigo coat, yellow scarf) was pulled back to canon at the owner's word (2026-11
 files' own sizes (the file names are kept so no page changes). The MERCURY red-coat traveller of the
 posters is a separate film world and is not changed.
 
-## The motifs: one meaning each (2026-11-30)
+## Le fil d'or: the lore (owner, 2026-12-04)
+
+The world's spine, signed off by the owner. One rule carries it, and it is the studio's own pitch told as myth:
+**in Numidea, every work is a thread, and a thread that passes through too many hands breaks.**
+
+- **The thread.** Every work runs as a thread from the first idea to the delivery. Handed from hand to hand, it frays,
+  then snaps.
+- **The calamity.** A snapped thread does not vanish: it becomes a calamity, a part of Numidea where something stops
+  working. The loose ends pile up under the city, in the old servers (episode 0, panel 8).
+- **The golden thread** (*fil d'or* / *golden thread* / الخيط الذهبي, gold `#E9B949` on the home and in the story). It shows
+  itself only to someone who holds a work from start to finish. It is a chain of thoughts made visible: each knot pulls
+  the next. Followed, it leads to the next calamity.
+- **Why Yasser works alone.** Once, a client project went through too many hands; the team broke its thread and a
+  calamity followed. That is his wound and his rule. It is never told in full: one panel at a time, across episodes.
+  Working alone is his gift and his flaw; the long arc is learning who he can hand the thread to.
+- **Kūro.** A cat is not a hand, so he alone may touch the thread. He finds its ends; he did not make them. **Who left
+  the card stays a mystery** (owner, 2026-12-04).
+- **La carte.** A card and a map. Lit, it shows where the thread runs: five black knots, five calamities.
+- **The mantra:** « Tiens le fil. » / "Hold the thread." / «أمسك الخيط.»
+
+How it is written (measured against Azuki, 2026-11-30): the place and the mantra are named, the rest stays a mystery.
+Never more than three of these rules on a public page; the calamities are found, never listed, and a link from a story to
+a course or a product is discovered, never announced. Yasser speaks (French tu, Darija in Arabic), Kūro answers in one
+word, and a page never explains its own interface.
+
+## The motifs: one meaning each (2026-11-30, grounded in the thread 2026-12-04)
 
 Yasser and Kūro's world reuses a few objects and marks. Each one means **one thing**, everywhere it appears, so a
 visitor who has met it once can read it the next time without being told. A motif is never decoration: if it is on
@@ -2100,11 +2125,12 @@ a page, it is doing its job there, or it comes off.
 
 | Motif | Means | First met | Where it comes back |
 |---|---|---|---|
-| **The lamp** (the lantern mark, `assets/cast/marks.js` `lamp`) | *A light is missing here: look closer.* | the home's dawn scene (its own thread) | the card in « La dernière page »; any object or panel worth inspecting |
-| **The card** (the glowing tarot-sized card) | *The key you carry.* It opens what is closed. | « La dernière page », panel 2 (beside Kūro) and 4 (the touch) | the vault (« nobody comes down here without a card »), the dashboard of the last panel |
+| **The golden thread** (a gold line, `#E9B949`) | *The work, held whole.* Follow it. | the home's dawn scene (the card tied to it, out the window) | « La dernière page »: from the lit card down the whole page |
+| **The lamp** (the lantern mark, `assets/cast/marks.js` `lamp`) | *The thread passes here: look closer.* | the home's dawn scene (its own thread) | any object or panel worth inspecting |
+| **The card** (the glowing tarot-sized card) | *A thread end, and the map.* It opens what is closed. | the home; « La dernière page », panels 2 and 4 (the touch) | the vault, the cockpit (the map), the dashboard of the last panel |
 | **The staircase** | *A path drawn before it exists.* | the sketch, panel 3 | the Casbah at dawn (the same stairs, real) |
 | **The paw** (marks.js `paw`) | *Kūro passed here.* A joke to find, never a clue. | anywhere marks.js runs | — |
-| **The stamp** (marks.js `stamp`, the red seal) | *Settled. Delivered.* It closes a thread. | the last insert of « La dernière page » | a finished episode, a delivered order |
+| **The stamp** (marks.js `stamp`, the red seal) | *A knot tied: settled, delivered.* It closes a thread. | the last insert of « La dernière page », where Kūro stamps it | a solved calamity, a finished episode, a delivered order |
 | **The compass rose** | *The next direction.* Held for the next story; not used as a clue yet. | the Casbah's paving, the cockpit's pendant | — |
 
 Rules:
@@ -2118,7 +2144,8 @@ Rules:
    absent.
 5. **Each panel has a job.** In a story sequence every panel establishes a place, plants something, reveals it, directs
    the eye, makes a choice matter or closes a thread. Its job is written beside it in the source
-   (`hub/src/histoire.html`). A caption says what the picture cannot; the alt text describes the picture.
+   (`hub/src/histoire.html`). Text is lettered (balloons, sound effects, at most one narration box an episode); it says
+   what the picture cannot, and the alt text describes the picture.
 
 ## The calculator: a receipt that adds up, and the console (2026-11-16)
 
