@@ -311,12 +311,12 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="assets/fonts.css?v=202612051842">
+<link rel="stylesheet" href="assets/fonts.css?v=202612051902">
 <!-- themes first: theme blocks are :root[data-theme] (0,2,0); styles.css only reads them -->
-<link rel="stylesheet" href="assets/themes.css?v=202612051842">
+<link rel="stylesheet" href="assets/themes.css?v=202612051902">
 <!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
      the full sheet loads right before <main>, below -->
-<link rel="stylesheet" href="assets/home-first.css?v=202612051842">
+<link rel="stylesheet" href="assets/home-first.css?v=202612051902">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -493,8 +493,8 @@
      (the empty script makes Firefox wait too). scripts/build-first.mjs says
      more. (menu.css came again after it until 2026-11-28, when the menu
      moved to the Studio.) -->
-<link rel="stylesheet" href="assets/styles.css?v=202612051842">
-<link rel="stylesheet" href="assets/hero/hero.css?v=202612051842">
+<link rel="stylesheet" href="assets/styles.css?v=202612051902">
+<link rel="stylesheet" href="assets/hero/hero.css?v=202612051902">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -540,17 +540,30 @@
       </div>
       <p class="nt-cap"><b>Alliance Travel</b><span data-i18n="proj2.cat">Voyage · Croissance</span></p>
     </div>
+    <!-- the letter: folded, sealed with the N in red wax; hover (or the button, or a tap) pulls out the contract,
+         a Numidea invoice for the Aperçu that totals 0 before you see it (hero.js; the prices are the Tarifs section's) -->
     <div class="nh-letter">
       <p class="nh-lk" data-i18n="hero.letterK">Lettre à votre futur site</p>
-      <p class="nh-lm">Bordj Bou Arréridj · 04:58</p>
-      <img class="nh-stamp" src="assets/hero/stamp.webp" alt="" width="192" height="192" loading="lazy" decoding="async">
       <p class="nh-lg" data-i18n="hero.greet">Cher futur client,</p>
-      <p class="nh-ll" data-i18n="hero.l1">je construis la page d’accueil de votre futur site,</p>
-      <p class="nh-ll" data-i18n="hero.l2">avec votre vrai contenu,</p>
-      <p class="nh-ll" data-i18n="hero.l3">vous la voyez avant de payer,</p>
-      <p class="nh-ll" data-i18n="hero.l4">et en cinq jours ouvrés, vous décidez.</p>
-      <p class="nh-sign" data-i18n="hero.sign">— Yasser, <span lang="ar" dir="rtl">نوميديا</span></p>
+      <p class="nh-lm">Bordj Bou Arréridj · 04:58</p>
+      <button class="nh-inv-b" type="button" aria-expanded="false" aria-controls="nh-inv" data-i18n="hero.invB">Ouvrir le contrat <span aria-hidden="true">↑</span></button>
+      <img class="nh-seal" src="assets/hero/seal.svg" alt="" width="120" height="120" loading="lazy" decoding="async">
+      <div class="nh-inv" id="nh-inv">
+        <p class="nh-ih"><b>NUMIDEA <span>LABS</span></b><span data-i18n="hero.invT">Facture</span></p>
+        <p class="nh-im"><span>N° 2026-0458</span><span data-i18n="hero.invTo">Pour : votre entreprise</span></p>
+        <ul class="nh-il">
+          <li><span data-i18n="hero.inv1">Aperçu : votre page d’accueil, avec votre contenu</span><b data-i18n="hero.inv0">0 DA</b></li>
+          <li><span data-i18n="hero.inv2">Livrée en 5 jours ouvrés</span><b data-i18n="hero.invIn">inclus</b></li>
+          <li><span data-i18n="hero.inv3">Si c’est non : l’Aperçu est supprimé</span><b data-i18n="hero.inv0">0 DA</b></li>
+        </ul>
+        <p class="nh-it"><span data-i18n="hero.invTot">À payer avant de voir</span><b data-i18n="hero.inv0">0 DA</b></p>
+        <p class="nh-if" data-i18n="hero.invF">Si c’est oui : la formule de votre choix, dès 90 000 DA.</p>
+        <p class="nh-is" data-i18n="hero.sign">— Yasser, <span lang="ar" dir="rtl">نوميديا</span></p>
+        <span class="nh-ip" aria-hidden="true" data-i18n="hero.invP">Gratuit</span>
+      </div>
     </div>
+    <!-- the floor: an ink band where the drawing ends (brand marks only, nothing to translate) -->
+    <div class="nh-strip" aria-hidden="true"><b>NUMIDEA LABS</b><i></i><span>04:58</span><i></i><b lang="ar">نوميديا</b></div>
   </section>
 
   <!-- ================= PROLOGUE: the dawn studio (assets/dawn/dawn.js) =================
@@ -1521,10 +1534,10 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="assets/i18n/fr.js?v=202612051842" defer></script>
+<script src="assets/i18n/fr.js?v=202612051902" defer></script>
 
-<script src="assets/app.js?v=202612051842" defer></script>
-<script src="assets/carry.js?v=202612051842" defer></script>
+<script src="assets/app.js?v=202612051902" defer></script>
+<script src="assets/carry.js?v=202612051902" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">

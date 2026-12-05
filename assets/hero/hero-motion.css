@@ -28,10 +28,13 @@
   .nt.sw .nt-mid{animation:nt-glitch .4s ease-out}
   .nt.sw .nt-title{animation:nt-flick .15s 4}
   .nt[data-tab=lien].sw .nt-radar span{animation:nt-rot 1.6s linear 2}
-  .nh-stamp.is-on{animation:nh-press .42s cubic-bezier(.22,1,.36,1)}
+  .nh-seal.is-on{animation:nh-press .42s cubic-bezier(.22,1,.36,1)}
+  .nh-inv{transition:transform .45s var(--m-ease-enter),opacity .2s,visibility 0s .45s}
+  .nh-letter.is-inv .nh-inv{transition:transform .45s var(--m-ease-enter),opacity .2s}
+  .nh-seal{transition:rotate .35s var(--m-ease-enter),scale .35s var(--m-ease-enter)}
 }
 @keyframes nh-breath{0%,100%{scale:1 1}45%{scale:1.004 1.012}}
-@keyframes nh-press{0%{transform:rotate(8deg) scale(1.6);opacity:0}60%{transform:rotate(8deg) scale(.94);opacity:1}100%{transform:rotate(8deg) scale(1)}}
+@keyframes nh-press{0%{scale:1.6;opacity:0}60%{scale:.94;opacity:1}100%{scale:1}}
 @keyframes nt-on{0%{transform:scale(1,.01);opacity:0;filter:brightness(8)}35%{transform:scale(1,.01);opacity:1;filter:brightness(4)}65%{transform:scale(1,1);filter:brightness(1.8)}100%{transform:none;opacity:1;filter:none}}
 @keyframes nt-scan{0%{transform:translateY(-100%);opacity:1}100%{transform:translateY(700%);opacity:1}}
 @keyframes nt-glitch{0%{opacity:0;transform:translateY(-2px)}30%{opacity:.8}60%{opacity:.5;transform:translateY(2px)}100%{opacity:1;transform:none}}
@@ -39,3 +42,36 @@
 @keyframes nt-eq{from{height:3px}to{height:10px}}
 @keyframes nt-blink{50%{opacity:0}}
 @keyframes nt-flick{50%{opacity:.6}}
+
+/* the letter's contract (hero.css sits after this sheet in the page, so these rules name .nh-letter to outrank it): a Numidea invoice for the Aperçu, pulled out over the letter on hover, by the button or by a tap */
+.nh-letter .nh-inv-b{visibility:visible}
+.nh-letter .nh-inv{display:block;position:absolute;z-index:2;left:10px;right:10px;bottom:calc(100% - 30px);padding:16px 20px 14px;color:var(--nl-ink);
+  background:repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--nl-line) 16%,transparent) 27px 28px),var(--nl-cream);
+  border:2px solid var(--nl-ink);box-shadow:inset 0 4px 0 var(--nl-red),var(--drop-8) var(--drop-8) 0 var(--nl-ink);
+  transform:translateY(48px) rotate(2deg);opacity:0;visibility:hidden;pointer-events:none}
+.nh-letter.is-inv .nh-inv{transform:rotate(1deg);opacity:1;visibility:visible;pointer-events:auto}
+.nh-letter.is-inv .nh-seal{rotate:-22deg;scale:1.06}
+@media (hover:hover) and (pointer:fine) and (min-width:960px){
+  .nh-letter:hover .nh-inv{transform:rotate(1deg);opacity:1;visibility:visible;pointer-events:auto;transition:transform .45s var(--m-ease-enter),opacity .2s}
+  .nh-letter:hover .nh-seal{rotate:-22deg;scale:1.06}
+}
+.nh-ih,.nh-im,.nh-it{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0}
+.nh-ih b{font:900 20px/1 var(--f-cond)}.nh-ih b span{color:var(--nl-red)}
+.nh-ih>span{padding:3px 8px 2px;border:2px solid var(--nl-ink);font:12px/1.4 var(--font-mono);letter-spacing:.2em;text-transform:uppercase}
+.nh-im{flex-wrap:wrap;margin-top:10px;padding-bottom:8px;border-bottom:2px solid var(--nl-ink);font:12px/1.5 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--nl-muted)}
+.nh-im span:first-child{white-space:nowrap}
+.nh-il{list-style:none;margin:0;padding:0}
+.nh-il li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0 6px;border-bottom:1px dashed var(--nl-line);font-size:14px;line-height:1.35}
+.nh-il b,.nh-it b{flex:none;font:400 14px/1 var(--font-mono);font-variant-numeric:tabular-nums}
+.nh-it{margin-top:8px;padding-top:8px;border-top:4px double var(--nl-ink);font:900 20px/1.1 var(--f-cond);text-transform:uppercase}
+.nh-it b{font:900 20px/1 var(--f-cond);color:var(--nl-red-text)}
+.nh-if{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--nl-muted)}
+.nh-is{margin:4px 0 0;padding-inline-end:120px;font:900 16px/1.4 var(--f-cond);text-transform:uppercase;color:var(--nl-red-text)}
+.nh-is span{font:700 16px/1 var(--font-ar-body)}
+.nh-ip{position:absolute;inset-inline-end:18px;bottom:12px;padding:4px 10px 3px;border:3px double var(--nl-red);color:var(--nl-red);font:900 20px/1 var(--f-cond);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-12deg);opacity:.85;mix-blend-mode:multiply}
+html[dir="rtl"] .nh-ih b{direction:ltr}
+html[dir="rtl"] .nh-ip{transform:rotate(12deg)}
+@media (max-width:959.98px){
+  .nh-letter .nh-inv{position:relative;inset:auto;display:none;margin:14px -4px 0;transform:none;opacity:1;visibility:visible;pointer-events:auto}
+  .nh-letter.is-inv .nh-inv{display:block;transform:none}
+}

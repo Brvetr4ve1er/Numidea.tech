@@ -124,27 +124,24 @@
     setTimeout(cycle, 2600);
   }
 
-  /* 4. the letter writes itself once, then Kūro stamps it */
+  /* 4. the letter: the greeting writes itself once, then the wax seal presses; the button (or a tap) pulls out the contract */
   var letter = hero.querySelector('.nh-letter');
-  if (letter && !RM) {
-    var lines = [].slice.call(letter.querySelectorAll('.nh-ll'));
-    var texts = lines.map(function (p) { return p.textContent; });
-    var stamp = letter.querySelector('.nh-stamp'), sign = letter.querySelector('.nh-sign');
-    lines.forEach(function (p) { p.textContent = ''; });
-    stamp.style.opacity = '0'; sign.style.opacity = '0';
-    var write = function (k) {
-      if (k >= lines.length) {
-        setTimeout(function () { stamp.style.opacity = ''; stamp.classList.add('is-on'); sign.style.transition = 'opacity .5s'; sign.style.opacity = ''; }, 500);
-        return;
-      }
-      var t = texts[k], n = 0, p = lines[k];
+  if (letter) {
+    var seal = letter.querySelector('.nh-seal'), invB = letter.querySelector('.nh-inv-b');
+    var setInv = function (on) { letter.classList.toggle('is-inv', on); invB.setAttribute('aria-expanded', String(on)); };
+    invB.addEventListener('click', function () { setInv(!letter.classList.contains('is-inv')); });
+    letter.addEventListener('keydown', function (e) { if (e.key === 'Escape' && letter.classList.contains('is-inv')) { setInv(false); invB.focus(); } });
+    document.addEventListener('pointerdown', function (e) { if (letter.classList.contains('is-inv') && !letter.contains(e.target)) setInv(false); }, { passive: true });
+    if (!RM) {
+      var greet = letter.querySelector('.nh-lg'), text = greet.textContent, n = 0;
+      greet.textContent = '\u00a0'; seal.style.opacity = '0';
       var step = function () {
-        n++; p.textContent = t.slice(0, n);
-        if (n < t.length) setTimeout(step, 26 + Math.random() * 30); else setTimeout(function () { write(k + 1); }, 420);
+        n++; greet.textContent = text.slice(0, n);
+        if (n < text.length) setTimeout(step, 40 + Math.random() * 40);
+        else setTimeout(function () { seal.style.opacity = ''; seal.classList.add('is-on'); }, 380);
       };
-      step();
-    };
-    setTimeout(function () { write(0); }, 1700);
+      setTimeout(step, 1700);
+    }
   }
 
   /* 5. the ASCII rain on the paper: about 4.5 s at 20 fps, then it settles into a still grid;
