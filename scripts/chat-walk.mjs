@@ -28,13 +28,19 @@ async function visitor(name, viewport) {
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   const shot = async (n) => { if (OUT) await p.screenshot({ path: `${OUT}/${name}-${n}.png` }); };
-  const pill = p.locator('.nc-pill');
-  const inView = async () => p.evaluate(() => { const e = document.querySelector('.nc-pill'); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 30 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && getComputedStyle(e).visibility !== 'hidden'; });
+  // the launcher: the floating face, or on a phone with the « Accès rapide » tabs, the red Contact tab that wears his face
+  // (owner, 2026-12-05: the phone chat button goes in the bottom tab bar)
+  // returns the selector of the launcher on screen, or '' (a function, not a string: the pages' CSP forbids eval)
+  const find = () => { const v = (e) => { if (!e) return false; const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 30 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && cs.visibility !== 'hidden' && cs.display !== 'none'; };
+    return v(document.querySelector('.nc-pill')) ? '.nc-pill' : v(document.querySelector('[data-nc-tab]')) ? '[data-nc-tab]' : ''; };
+  const pill = { waitFor: async () => p.waitForFunction(find, null, { timeout: 8000 }).catch(() => {}), click: async () => p.click((await p.evaluate(find)) || '.nc-pill') };
+  const inView = async () => !!(await p.evaluate(find));
 
   // 1. the home's first screen: the launcher is there, without scrolling
   await p.goto(base + '/', { waitUntil: 'load' });
   await pill.waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
   ok(await inView(), `${name}: launcher on the home's first screen`);
+  if (viewport.width < 600) ok(await p.evaluate(find) === '[data-nc-tab]' && await p.evaluate(() => getComputedStyle(document.querySelector('.nc-pill')).display === 'none'), `${name}: the Contact tab wears his face, no floating face over the page`);
   await shot('1-home-first');
 
   // 2. ask on the home
@@ -88,8 +94,9 @@ async function visitor(name, viewport) {
   }
   // Arabic: on the left, right to left
   await p.goto(base + '/ar/', { waitUntil: 'load' }); await pill.waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
-  const ar = await p.evaluate(() => { const r = document.querySelector('.nc-pill').getBoundingClientRect(); return { left: r.left < innerWidth / 2, dir: document.querySelector('.nc').getAttribute('dir'), label: document.querySelector('.nc-label').textContent }; });
-  ok(ar.left && ar.dir === 'rtl' && ar.label === 'كلّم ياسر', `${name}: Arabic puts « كلّم ياسر » on the left, right to left`);
+  const arSel = await p.evaluate(find);
+  const ar = await p.evaluate((q) => { const e = q && document.querySelector(q); if (!e) return {}; const r = e.getBoundingClientRect(); return { left: r.left < innerWidth / 2, dir: document.querySelector('.nc').getAttribute('dir'), label: e.matches('[data-nc-tab]') ? e.getAttribute('aria-label') : document.querySelector('.nc-label').textContent }; }, arSel);
+  ok(ar.left && ar.dir === 'rtl' && /كلّم ياسر/.test(ar.label || ''), `${name}: Arabic puts « كلّم ياسر » on the left, right to left`);
   await pill.click(); await p.waitForTimeout(500); await shot('7-ar-open'); await p.keyboard.press('Escape');
   // a game: the launcher folds to his face
   await p.goto(base + '/', { waitUntil: 'load' }); await pill.waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
