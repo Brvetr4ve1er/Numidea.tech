@@ -493,10 +493,6 @@ function localize(h, frFile, lang) {
   h = h.replace(/("item":")([^"]+)"/g, (all, a, u) => { const f = u.startsWith(BASE) && u.slice(BASE.length); if (f === false) return all; const page = f === '' || f.endsWith('/') ? f + 'index.html' : f; return LOCALIZED.has(page) ? `${a}${BASE}${urlOf(lang, page)}"` : all; });
   // the Arabic faces the head script preloads, named in script: re-pointed as the markup's are
   h = h.replace(/'((?:\.\.\/)*(?:fonts|assets)\/[^'"]+\.woff2)'/g, (all, u) => `'${relTo(posix.join(lang, posix.dirname(frFile)), posix.normalize(posix.join(posix.dirname(frFile), u)))}'`);
-  // the page's dictionary, named in the head script (sc.src='i18n…'): the French tree's, as the faces are (2026-12-05,
-  // navbar thread: from en/ and ar/ it was asked beside the page, a 404, and the Librairie's lanterne.js then fell back
-  // to French: html lang="fr" dir="ltr" on every Arabic atlas 1.6 s after load)
-  h = h.replace(/(sc\.src=')(i18n[./])/g, (all, a, u) => `${a}${relTo(posix.join(lang, posix.dirname(frFile)), posix.dirname(frFile) + '/')}${u}`);
   // the game layer's art folder (#game-data "art", read by hub/game.js at run time): the French tree's, as the markup's
   // pictures are, not a copy under en/ or ar/ (2026-11-29; its "root" stays: it is the same language's home)
   h = h.replace(/("art":")(\.\.\/bible\/art\/)"/g, (all, a, u) => `${a}${relTo(posix.join(lang, posix.dirname(frFile)), posix.normalize(posix.join(posix.dirname(frFile), u)))}"`);

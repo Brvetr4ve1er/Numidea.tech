@@ -50,7 +50,6 @@
  * FAQ or studio structured data (ld: false).
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { stripNotes } from './lib/strip.mjs';
 import { join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, BASE, LANGS } from './site.mjs';
@@ -291,7 +290,7 @@ export function bakeLang(html, lang, dict = loadDicts()[lang], { depth = lang ==
     html = html.replace(/^[ \t]*<!--(?!\s*(?:\/?[A-Za-z0-9_-]+:\S|\/?terms\s))[\s\S]*?-->[ \t]*\r?\n/gm, '')
       .replace(/<!--(?!\s*(?:\/?[A-Za-z0-9_-]+:\S|\/?terms\s))[\s\S]*?-->/g, '');
     if (generated) html = once(html, /^<!DOCTYPE html>\r?\n/i, (m) => m + `<!-- Generated: ${generated(lang)} -->\n`, 'the doctype');
-    html = withCsp(withGtag(stripNotes(html)), 'page');
+    html = withCsp(withGtag(html), 'page');
   }
   return html;
 }
