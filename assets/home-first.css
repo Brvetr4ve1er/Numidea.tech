@@ -365,3 +365,9 @@ font-family:var(--font-body);font-weight:700;cursor:pointer}
 .cmd-bar .cmd-slab .di{display:none}
 @media (min-width:1500px){.cmd-bar .cmd-slab{gap:var(--s-2)}.cmd-bar .cmd-slab .di{display:block}}
 .mobile-menu nav a.menu-door{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s-3);align-content:center}
+.mobile-menu nav a.menu-door .di{grid-row:1 / span 2;align-self:center;width:24px;height:24px;color:var(--ice)}
+.mobile-menu .comfort{flex:none;display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.mobile-menu .cmf-btn{min-height:44px;padding:0 var(--s-3);background:transparent;color:var(--ice);border:1px solid var(--hairline-2);border-radius:var(--r-sm);
+font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);cursor:pointer}
+html[dir="rtl"] .mobile-menu .cmf-btn{font-family:var(--font-ar-body)}
+.mobile-menu .cmf-btn:focus-visible{outline:3px solid var(--crimson);outline-offset:2px}
