@@ -54,6 +54,8 @@
 .ht-p.ht-gap-l{margin-top:clamp(120px,20vw,260px)}
 .ht-f{position:relative;overflow:hidden;border:3px solid var(--paper);background:#000}
 .ht-f > img{display:block;width:100%;height:auto}
+/* one print screen over every plate (2026-12-05): nine stills from different renders read as one printed book; CSS only, 0 kB */
+.ht-f::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,.11) .6px,transparent 1.1px) 0 0/4px 4px;mix-blend-mode:multiply}
 /* borderless: the picture is the page */
 .ht-p--nob .ht-f{border:0}
 /* laid over the corner of the panel before it: same moment, no gutter */
@@ -113,8 +115,8 @@
 .ht-sfx--red{color:var(--red);-webkit-text-stroke:2px var(--paper);text-shadow:4px 4px 0 #14110D}
 
 /* the black band: hours pass */
-.ht-night{position:relative;display:grid;place-items:center;min-height:clamp(220px,46vh,460px);margin:clamp(80px,12vw,160px) calc(-1 * var(--gut));background:#000;border-block:2px solid color-mix(in srgb,var(--cream) 18%,transparent)}
-.ht-night p{position:relative;z-index:2;margin:0;padding:6px 12px;background:#000;font-family:var(--f-mono);font-size:var(--fs-small);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--cream) 72%,transparent)}
+.ht-night{position:relative;display:grid;place-items:center;min-height:clamp(88px,12vh,140px);margin:clamp(48px,7vw,96px) calc(-1 * var(--gut));background:#000}
+.ht-night p{position:relative;z-index:2;margin:0;padding:4px 10px;background:#E9B949;color:#000;font-family:var(--f-cond);font-weight:900;font-size:var(--fs-small);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-1.5deg)}
 :lang(ar) .ht-night p{letter-spacing:0}
 
 /* ---------- the card: the one thing touched ---------- */
@@ -152,8 +154,6 @@
 /* the close: the stamp on the drawing, and Kūro, who did it, out of the frame */
 .ht-stamp{position:absolute;z-index:2;left:36%;top:58%;width:56px;height:56px;color:var(--red);transform:rotate(-9deg);opacity:.92}
 .ht-stamp .ht-mk{width:100%;height:100%;fill:currentColor}
-.ht-kuro{position:absolute;z-index:5;right:-34px;bottom:-30px;width:clamp(96px,18vw,132px);height:auto;filter:drop-shadow(4px 4px 0 #000)}
-[dir="rtl"] .ht-kuro{right:auto;left:-34px;transform:scaleX(-1)}
 
 /* the end: the last word, then the ways out */
 .ht-end{position:relative;z-index:2;max-width:var(--col);margin:clamp(80px,12vw,160px) auto 0;padding-top:24px;text-align:center}
@@ -168,11 +168,9 @@
   .ht-says{margin-top:-18px;padding-inline:8px}
   .ht-says--top{margin:0 0 -18px}
   .ht-b{padding:10px 14px 9px;max-width:92%}
-  .ht-p--over{width:72%;margin-top:-36px}
+  .ht-p--over{width:72%;margin-top:14px} /* no overlap on phones: it hid the time box (1) and the balloon of 10 (2026-12-05) */
   .ht-box{max-width:78%;padding:8px 11px}
   .ht-stamp{width:40px;height:40px}
-  .ht-kuro{right:-14px;bottom:-26px}
-  [dir="rtl"] .ht-kuro{left:-14px}
   .ht-p--tall{max-width:78%;margin-inline-end:18%}
 }
 @media (prefers-reduced-motion:reduce){
@@ -191,3 +189,6 @@
   .ht-nav .st-nav__in{gap:8px}
   .ht-back span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+
+/* after « Fin. » the page ends: no skyline in the colophon, only its links (2026-12-05) */
+.st-story-page .st-foot__sky{display:none}
