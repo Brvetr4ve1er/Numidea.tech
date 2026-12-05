@@ -1,0 +1,41 @@
+/* Numidea Labs — the home hero's motion sheet (2026-12-05): what only exists once assets/hero/hero.js runs (the spotlight
+   twin, the terminal's other two views, its finite effects), so the first paint does not carry it. hero.js links it.
+   The terminal adapts « Pip-Boy » from Uiverse.io:
+   From Uiverse.io by Gidarx - https://uiverse.io/Gidarx/moody-falcon-73
+   MIT License, Copyright (c) Gidarx (Gidarx) */
+/* the spotlight twin (hero.js clones the base layer): outlined name, Yasser in ink and red, inside the circle only */
+.nh-ink{-webkit-mask:radial-gradient(circle var(--sr) at var(--sx) var(--sy),#000 calc(var(--sr) + 1px),transparent calc(var(--sr) + 2px));mask:radial-gradient(circle var(--sr) at var(--sx) var(--sy),#000 calc(var(--sr) + 1px),transparent calc(var(--sr) + 2px))}
+.nh-ink .nh-n1,.nh-ink .nh-n2{color:transparent;-webkit-text-stroke:2px var(--nl-ink)}
+.nh-ink .nh-yas img{filter:url(#nh-duo)}
+.nh.is-lens .nh-base{-webkit-mask:radial-gradient(circle var(--sr) at var(--sx) var(--sy),transparent calc(var(--sr) - 1px),#000 calc(var(--sr) + 1px));mask:radial-gradient(circle var(--sr) at var(--sx) var(--sy),transparent calc(var(--sr) - 1px),#000 calc(var(--sr) + 1px))}
+.nt-list{list-style:none;margin:0;padding:0;width:100%;align-self:center;text-transform:none}
+.nt-list li{display:flex;justify-content:space-between;gap:8px;padding:4px 5px 3px;border-bottom:1px dashed color-mix(in srgb,var(--nl-amber) 32%,transparent)}
+.nt-list li span{text-transform:uppercase}
+.nt-list li b{font-weight:400;text-align:end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt-list li:last-child{flex-direction:column;gap:3px}.nt-list li:last-child b{white-space:normal;text-align:start;text-transform:none}
+.nt-list li:first-child{background:var(--ph);color:var(--crt);text-shadow:none}
+.nt-lien{flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.nt-radar{position:relative;width:60px;height:60px;border:2px solid var(--ph);border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--nl-amber) 10%,transparent)}
+.nt-radar span{position:absolute;top:50%;left:50%;width:100%;height:100%;transform-origin:top left;border-top:2px solid var(--ph);box-shadow:4px -40px 18px -12px var(--ph)}
+.nt-sheet{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .nh-yas.is-breath{animation:nh-breath 2.7s ease-in-out 1}
+  .nt.on .nt-boot{animation:nt-on .7s cubic-bezier(.23,1,.32,1) both}
+  .nt.on .nt-crt::after{animation:nt-scan 3.4s linear .5s 2}
+  .nt.on .nt-eq i{animation:nt-eq .5s ease-in-out 6 alternate}
+  .nt.on .nt-eq i:nth-child(2){animation-delay:.15s}.nt.on .nt-eq i:nth-child(3){animation-delay:.05s}.nt.on .nt-eq i:nth-child(4){animation-delay:.25s}
+  .nt.on .nt-colon{animation:nt-blink 1s step-end 6}
+  .nt.sw .nt-mid{animation:nt-glitch .4s ease-out}
+  .nt.sw .nt-title{animation:nt-flick .15s 4}
+  .nt[data-tab=lien].sw .nt-radar span{animation:nt-rot 1.6s linear 2}
+  .nh-stamp.is-on{animation:nh-press .42s cubic-bezier(.22,1,.36,1)}
+}
+@keyframes nh-breath{0%,100%{scale:1 1}45%{scale:1.004 1.012}}
+@keyframes nh-press{0%{transform:rotate(8deg) scale(1.6);opacity:0}60%{transform:rotate(8deg) scale(.94);opacity:1}100%{transform:rotate(8deg) scale(1)}}
+@keyframes nt-on{0%{transform:scale(1,.01);opacity:0;filter:brightness(8)}35%{transform:scale(1,.01);opacity:1;filter:brightness(4)}65%{transform:scale(1,1);filter:brightness(1.8)}100%{transform:none;opacity:1;filter:none}}
+@keyframes nt-scan{0%{transform:translateY(-100%);opacity:1}100%{transform:translateY(700%);opacity:1}}
+@keyframes nt-glitch{0%{opacity:0;transform:translateY(-2px)}30%{opacity:.8}60%{opacity:.5;transform:translateY(2px)}100%{opacity:1;transform:none}}
+@keyframes nt-rot{to{transform:rotate(360deg)}}
+@keyframes nt-eq{from{height:3px}to{height:10px}}
+@keyframes nt-blink{50%{opacity:0}}
+@keyframes nt-flick{50%{opacity:.6}}
