@@ -208,3 +208,32 @@
   };
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
+
+/* « Chercher » (2026-12-05, navbar round two, step 3): a [data-jump] button or Ctrl/⌘K opens the jump list, fetched
+   on that first use (assets/nav/jump.js, its index and its look: nothing on a first load). For a player only (a game
+   key on this device), the same file comes once the page is idle, to show the rank and the Encre (the game chip). */
+(function () {
+  var me = document.currentScript;
+  if (!me || !me.src || !window.Promise || !document.addEventListener) return;
+  var p = null;
+  var load = function () {
+    return p || (p = new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = me.src.replace(/carry\.js(\?|$)/, 'nav/jump.js$1');
+      s.onload = function () { window.numideaJump ? ok(window.numideaJump) : no(); }; s.onerror = function () { p = null; no(); };
+      document.head.appendChild(s);
+    }));
+  };
+  var open = function (from) { load().then(function (J) { return J.open(from); }).catch(function () {}); };
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-jump]'); if (b) { e.preventDefault(); open(b); } });
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'k' || e.key === 'K') && !document.querySelector('dialog.jp[open]')) { e.preventDefault(); open(document.activeElement); }
+  });
+  /* the key's name as this keyboard writes it */
+  if (/Mac|iPhone|iPad/.test(navigator.platform || '')) [].forEach.call(document.querySelectorAll('.jump-btn__k'), function (k) { k.textContent = '⌘ K'; });
+  var played = false;
+  try { for (var i = 0; i < localStorage.length; i++) if (/^numidea-(save|arcade|seals|lanterne-)/.test(localStorage.key(i))) { played = true; break; } } catch (x) {}
+  if (!played || document.getElementById('game-data')) return;
+  var chip = function () { load().then(function (J) { return J.chip(); }).catch(function () {}); };
+  var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(chip, { timeout: 5000 }); };
+  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+})();
