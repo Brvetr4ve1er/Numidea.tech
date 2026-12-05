@@ -602,12 +602,10 @@
 
   /* ---------- the buttons over the canvas ---------- */
   var spots = [];
-  function spot(id, label, rect, fn) { var b = el('button', 'dawn__spot'); b.type = 'button'; b.setAttribute('aria-label', label); b.dataset.id = id; var tip = el('span', 'dawn__tip', label); tip.setAttribute('aria-hidden', 'true'); b.appendChild(tip); b.addEventListener('click', fn); var o = { b: b, r: rect }; place(o); hot.appendChild(b); spots.push(o); return b; }
+  function spot(id, label, rect, fn) { var b = el('button', 'dawn__spot'); b.type = 'button'; b.setAttribute('aria-label', label); b.dataset.id = id; var tip = el('span', 'dawn__tip', label); tip.setAttribute('aria-hidden', 'true'); b.appendChild(tip); b.addEventListener('click', fn); hot.appendChild(b); spots.push({ b: b, r: rect }); return b; }
   function clearSpots() { spots.forEach(function (s) { s.b.remove(); }); spots = []; }
-  function placeSpots() { spots.forEach(place); }
-  // a spot is sized and placed before it joins the page: on the Arabic page a button that grew after it showed moved its
-  // right-hand corner, which counted as a layout shift (2026-12-05)
-  function place(s) {
+  function placeSpots() {
+    spots.forEach(function (s) {
       var r = typeof s.r === 'function' ? s.r() : s.r, p = toScreen(r[0] + r[2] / 2, r[1] + r[3] / 2);
       // keep the button inside the stage: cut it to what shows, drop it when too little of the object is left
       var w = Math.max(44, r[2] * sc), h = Math.max(44, r[3] * sc);
@@ -615,9 +613,9 @@
       s.b.hidden = x1 - x0 < 30 || y1 - y0 < 30;
       w = Math.max(44, x1 - x0); h = Math.max(44, y1 - y0);
       var cx = Math.min(cw - w / 2, Math.max(w / 2, (x0 + x1) / 2)), cy = Math.min(ch - h / 2, Math.max(h / 2, (y0 + y1) / 2));
-      // placed by transform from the stage's corner (2026-12-05): moving left/top counted as a layout shift each time the stage resized
-      s.b.style.left = '0'; s.b.style.top = '0'; s.b.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)'; s.b.style.width = w + 'px'; s.b.style.height = h + 'px';
+      s.b.style.left = cx + 'px'; s.b.style.top = cy + 'px'; s.b.style.width = w + 'px'; s.b.style.height = h + 'px';
       s.b.dataset.al = cx < cw / 3 ? 's' : cx > cw * 2 / 3 ? 'e' : '';
+    });
   }
   var KURO_RECT = [950, 330, 190, 330], DRAWER_RECT = [DRAWER.x, DRAWER.y - 10, DRAWER.w, DRAWER.h + 20], PAPER_RECT = [530, 570, 330, 125], PHONE_RECT = [455, 672, 90, 40];
 

@@ -284,11 +284,6 @@ export function bakeLang(html, lang, dict = loadDicts()[lang], { depth = lang ==
     // a static canonical, after the hreflang set; the scripted one went with the block
     html = html.replace(/[ \t]*<link rel="canonical"[^>]*>\r?\n?/g, '');
     html = once(html, /(<link rel="alternate" hreflang="x-default" href="[^"]*">\r?\n)/, (m) => m + `<link rel="canonical" href="${self}">\n`, 'the x-default hreflang link');
-    // the baked pages carry no notes (2026-12-05, home hero): index.html keeps every comment for whoever edits it; here
-    // they are only weight (≈11 kB gz of ar/'s first load). Markers that a script finds stay: SLOT:x, LEGAL:x,
-    // tr4-window:start/end, MAP:/LOG:, terms and /terms
-    html = html.replace(/^[ \t]*<!--(?!\s*(?:\/?[A-Za-z0-9_-]+:\S|\/?terms\s))[\s\S]*?-->[ \t]*\r?\n/gm, '')
-      .replace(/<!--(?!\s*(?:\/?[A-Za-z0-9_-]+:\S|\/?terms\s))[\s\S]*?-->/g, '');
     if (generated) html = once(html, /^<!DOCTYPE html>\r?\n/i, (m) => m + `<!-- Generated: ${generated(lang)} -->\n`, 'the doctype');
     html = withCsp(withGtag(html), 'page');
   }
