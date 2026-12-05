@@ -499,6 +499,14 @@ function localize(h, frFile, lang) {
   // the Librairie's language row names this page's language as the current one (2026-11-29 review: it said FR on
   // every English and Arabic page until lanterne.js ran)
   h = h.replace(/(\sdata-lt-lang="(fr|en|ar)" aria-current=")(?:true|false)"/g, (all, a, l) => `${a}${l === lang}"`);
+  // the Librairie's counters (lanterne.mjs bake(): key, plural count, numbers): their text in this page's language, as
+  // lanterne.js writes it at run time, so nothing is swapped after the first paint
+  h = h.replace(/(<(span|p)\b[^>]*\sdata-lt-bk="([^"]+)"(?:\sdata-lt-bp="(\d+)")?\sdata-lt-bv="([^"]*)"[^>]*>)[^<]*(<\/\2>)/g, (all, open, tag, k, count, vs, close) => {
+    const v = Object.fromEntries(vs.split(';').filter(Boolean).map((x) => x.split('=')));
+    const D = DICT[lang], form = count == null ? D[k] : D[`${k}.${new Intl.PluralRules(lang).select(+count)}`] ?? D[`${k}.other`];
+    if (form == null) fail(`${lang}/${frFile}: counter ${k} has no ${lang} text`);
+    return open + esc(String(form).replace(/\{(\w+)\}/g, (m, a) => (v[a] != null ? v[a] : m))) + close;
+  });
   return relink(h, frFile, lang);
 }
 for (const [f] of PRE) for (const l of L10N) GENERATED.add(`../${l}/${f}`);   // relative to hub/, as gen() reads them
