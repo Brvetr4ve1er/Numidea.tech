@@ -1,230 +1,383 @@
-/* Numidea Labs — the arcade: « La route de Kūro » (the 404's game, assets/arcade/arcade.js).
-   The page has hit the road; Kūro runs after it, down the night road of the 404's own picture, to the workshop
-   that stayed open. Everything sits on the beat: the markers, the potholes and the broken links arrive on the
-   darbuka's strokes, so jumping in time is jumping right, and each scrap of the page he catches plays the next
-   note of the tune (the tune is the page, put back together). Three sections, each a little faster.
-   Tap / click / Space / ↑ to jump, again in the air for a second jump. Three lanterns; the relaxed mode keeps them.
-   Drawn here on a canvas (the night, the hills, the road, the workshop); Kūro is his walk cycle from La Carte. */
+/* Numidea Labs — the arcade: « La route de Kūro » (the 404's game, assets/arcade/arcade.js). Level 2, 2026-11-30.
+   The lost page ran off through the Casbah at night; Kūro runs after it, to the workshop that stayed open.
+   The choice is the game (owner, 2026-11-30: « voir un joueur décider de monter sur les toits parce qu'il a compris ce
+   qu'il pouvait y gagner »). Three times the street forks under a market awning: land on the awning and it throws Kūro
+   up onto the roofs, where the golden pages are worth three and a kana seal hangs over the widest gap, but every gap
+   is a fall back into the street and a lantern; or stay down in the street, where pages are easy and a stray dog
+   waits in the second quarter (he does not climb). The golden pages glint on the roofs before the fork, so the
+   offer is seen before it is taken. Something in the alleys is eating pages; in the last stretch it comes out and
+   chases Kūro to the workshop door, and the pages he carries are what he throws it to keep his lanterns. What is
+   left rebuilds the page: the end says how much of it.
+   Controls: tap, click, Space, ↑ or W to jump, again in the air for a second jump. Everything on the darbuka's beat.
+   Hazards are announced at the panel's edge before they enter it, at their own height, so a phone reads them early.
+   Rules: three lanterns (relaxed mode keeps them, the falls and the bites only cost pages); one Encre reward per
+   game (the shell); the three seals are the hidden challenge (an extra sticker, never Encre).
+   Canvas 2D over painted art from the owner's board: the bay of Algiers at dusk (runner-far.webp, night falls over
+   the run), Kūro's action poses and the street rat (runner-cast.webp). Kūro's run is the map's walk sheet (one copy). */
 (function () {
   'use strict';
   var A = window.NumideaArcade; if (!A) return;
-  var WORDS = {
-    how: { fr: 'La page a pris la route. Kūro court la rattraper : saute les bornes, les nids-de-poule et les liens cassés en rythme, ramasse les morceaux de page et arrive à l’atelier. Un deuxième appui en l’air fait un double saut.',
-      en: 'The page hit the road. Kūro runs after it: jump the markers, potholes and broken links on the beat, catch the scraps of the page and reach the workshop. Press again in the air for a double jump.',
-      ar: 'الصفحة شدّت الرحال. كورو يركض خلفها: اقفز فوق العلامات والحفر والروابط المكسورة على الإيقاع، اجمع قصاصات الصفحة وصِل إلى الورشة. اضغط مرة ثانية في الهواء لقفزة مزدوجة.' },
-    keys: { fr: 'Espace ou ↑ pour sauter, Échap pour quitter', en: 'Space or ↑ to jump, Esc to quit', ar: 'المسافة أو ↑ للقفز، Esc للخروج' },
+  var L = {
+    how: { fr: 'La page s’est enfuie dans la Casbah. Ramène-la à l’atelier. Saute sur un auvent pour monter sur les toits : les pages dorées valent triple, mais chaque chute coûte une lanterne. En bas, la rue est plus sûre. Deuxième appui en l’air : double saut.',
+      en: 'The page ran off into the Casbah. Bring it back to the workshop. Land on an awning to climb to the rooftops: golden pages are worth three, but every fall costs a lantern. Down in the street it’s safer. Press again in the air to double jump.',
+      ar: 'هربت الصفحة إلى القصبة. أعِدها إلى الورشة. اقفز على مظلّة لتصعد إلى السطوح: الصفحات الذهبية بثلاثة، لكن كل سقطة تكلّفك فانوسًا. في الشارع الأمان أكثر. اضغط مرة ثانية في الهواء لقفزة مزدوجة.' },
+    keys: { fr: 'Espace, ↑ ou W : sauter · Échap : quitter', en: 'Space, ↑ or W: jump · Esc: quit', ar: 'Space أو ↑ أو W: قفز · Esc: خروج' },
     pages: { fr: 'Pages', en: 'Pages', ar: 'صفحات' },
-    tempo: { fr: 'ALLURE ', en: 'TEMPO ', ar: 'السرعة ' },
-    hit: { fr: 'PAF !', en: 'BAM!', ar: 'بام!' },
-    win: { fr: 'L’atelier, enfin', en: 'The workshop, at last', ar: 'الورشة، أخيرًا' },
-    winL: { fr: 'Kūro rapporte {n} morceaux de la page. Yasser fait semblant de ne pas être ému.', en: 'Kūro brings back {n} scraps of the page. Yasser pretends not to be moved.', ar: 'كورو يعيد {n} قصاصة من الصفحة. ياسر يتظاهر بأنه غير متأثر.' },
+    fork1: { fr: 'L’auvent te propulse sur les toits. Pages dorées là-haut, mais un trou = une lanterne.', en: 'The awning throws you onto the roofs. Golden pages up there, but a gap costs a lantern.', ar: 'المظلّة ترفعك إلى السطوح. فوق صفحات ذهبية، لكن كل فجوة بفانوس.' },
+    fork2: { fr: 'Un gros rat rôde dans la rue. Sur les toits, il ne te suit pas.', en: 'A big rat prowls the street. It won’t follow you onto the roofs.', ar: 'جرذ كبير يتجوّل في الشارع. فوق السطوح ما يتبعكش.' },
+    fork3: { fr: 'Dernière montée. Le dernier sceau est tout en haut.', en: 'Last climb. The last seal is right at the top.', ar: 'آخر صعود. الختم الأخير في الأعلى.' },
+    eater: { fr: 'Tu as vu, dans la ruelle ? Quelque chose mange les pages.', en: 'Did you see that, in the alley? Something is eating pages.', ar: 'شفت في الزنقة؟ حاجة راهي تاكل الصفحات.' },
+    chase: { fr: 'Il nous suit ! Cours jusqu’à l’atelier !', en: 'It’s after us! Run to the workshop!', ar: 'راهو يتبعنا! اجرِ حتى الورشة!' },
+    fed: { fr: 'Il a avalé {n} pages. Il ralentit.', en: 'It swallowed {n} pages. It slows down.', ar: 'بلع {n} صفحات. تباطأ.' },
+    lost1: { fr: 'Plus qu’une lanterne.', en: 'One lantern left.', ar: 'بقي فانوس واحد.' },
+    roof: { fr: 'Sur les toits.', en: 'On the roofs.', ar: 'فوق السطوح.' },
+    seal: { fr: 'Un sceau ! ({n}/3)', en: 'A seal! ({n}/3)', ar: 'ختم! ({n}/3)' },
+    pw: { magnet: { fr: 'Aimant à pages', en: 'Page magnet', ar: 'مغناطيس الصفحات' }, shield: { fr: 'Bouclier d’encre', en: 'Ink shield', ar: 'درع الحبر' }, turbo: { fr: 'Turbo', en: 'Turbo', ar: 'تيربو' } },
+    hit: { fr: 'PAF !', en: 'BAM!', ar: 'بام!' }, bonk: { fr: 'BONG !', en: 'BONK!', ar: 'بونغ!' }, gulp: { fr: 'GLOUP', en: 'GULP', ar: 'غلب' },
+    win1: { fr: 'La page est réparée', en: 'The page is mended', ar: 'الصفحة رجعت كاملة' },
+    win2: { fr: 'La page tient, avec des trous', en: 'The page holds, with holes', ar: 'الصفحة صامدة، بثقوب' },
+    win3: { fr: 'Une page en lambeaux', en: 'A page in tatters', ar: 'صفحة ممزّقة' },
+    winL: { fr: 'Kūro rapporte {n} pages sur {m}. La page perdue est reconstituée à {p} %.{e}', en: 'Kūro brings back {n} pages of {m}. The lost page is {p}% rebuilt.{e}', ar: 'كورو أعاد {n} صفحة من {m}. الصفحة الضائعة رجعت بنسبة {p}%.{e}' },
+    winE: { fr: ' Le Mangeur en a avalé {k}.', en: ' The Page-eater swallowed {k}.', ar: ' الآكل بلع {k}.' },
     lose: { fr: 'Plus de lanternes', en: 'Out of lanterns', ar: 'نفدت الفوانيس' },
-    loseL: { fr: 'La route est longue la nuit. Le mode tranquille garde les lanternes allumées.', en: 'The road is long at night. Relaxed mode keeps the lanterns lit.', ar: 'الطريق طويل في الليل. الوضع الهادئ يُبقي الفوانيس مضاءة.' }
+    loseL: { fr: 'Les toits paient plus, mais les trous ne pardonnent pas. Le mode tranquille garde les lanternes.', en: 'Roofs pay more, but the gaps don’t forgive. Relaxed mode keeps the lanterns.', ar: 'السطوح تربّح أكثر، لكن الفجوات ما ترحمش. الوضع الهادئ يحفظ الفوانيس.' },
+    sRoof: { fr: 'Toits pris', en: 'Roofs taken', ar: 'السطوح' }, sLamp: { fr: 'Lanternes', en: 'Lanterns', ar: 'فوانيس' }, sSeal: { fr: 'Sceaux', en: 'Seals', ar: 'أختام' }
   };
-  var LW = 600, LH = 400, GY = 334, KX = 112, PPB = 150;   // logical size, the road's top, Kūro's x, pixels per beat
-  var SECTIONS = [112, 124, 138];                           // bpm of each section; speed = PPB * bpm / 60
-  var BARS = 8;                                             // bars per section
-  // Hijaz on D (the scale of the region's songs): D Eb F# G A Bb C
-  var SCALE = [62, 63, 66, 67, 69, 70, 72, 74];
+  var LW = 600, LH = 400, GY = 346, RY = 212, KX = 96, PPB = 150, AW = GY - 52;   // street top, roof top, Kūro's x, px per beat, awning top
+  var BPM = [112, 124, 138];
+  var SCALE = [62, 63, 66, 67, 69, 70, 72, 74];                // Hijaz on D
   var TUNE = [0, 2, 3, 4, 3, 2, 1, 0, 4, 5, 6, 7, 6, 4, 3, 2, 0, 2, 4, 7, 6, 5, 4, 3, 2, 1, 0];
+  var INK = '#0d0a08';
 
   A.def('runner', {
-    how: WORDS.how, keys: WORDS.keys,
+    how: L.how, keys: L.keys,
     start: function (api) {
       var T = api.words, R = api.relaxed, M = api.motion, au = api.audio;
-      var C = api.canvas(LW, LH), x = C.x, cv = C.cv;
-      var spr = api.img('/carte/img/kuro-walk.webp')   /* one copy: the map's walk sheet, same bytes (2026-11-30) */;
+      var C = api.canvas(LW, LH), x = C.x;
+      var spr = api.img('/carte/img/kuro-walk.webp'), far = api.img('runner-far.webp'), cast = api.img('runner-cast.webp');
+      // painted cuts (owner's art board): Kūro's action poses and the street rat, one sheet; [x, y, w, h] at 2× the game's units
+      var CA = { jump: [0, 30, 220, 120], crouch: [222, 30, 187, 120], hiss: [411, 0, 133, 150], ko: [546, 50, 198, 100], ratrun: [746, 80, 142, 70], ratup: [890, 70, 166, 80], pipe: [1058, 40, 105, 110] };
+      function art(k, px, by, fl) { var c = CA[k]; if (!cast.complete || !cast.naturalWidth) return false; var w = c[2] / 2, h = c[3] / 2; x.save(); x.translate(px, by); if (fl) x.scale(-1, 1); x.drawImage(cast, c[0], c[1], c[2], c[3], -w / 2, -h, w, h); x.restore(); return true; }
+      var K = api.kit({ label: T(L.pages), count: '0' });
+      var rnd = function (a, b) { return a + Math.random() * (b - a); };
 
-      /* ---- the course, written in beats ---- */
-      var items = [], beat = 8;   // two empty bars to start
-      var BAR = {
-        A: [['borne', 0], ['scrap', 2, 30]],
-        B: [['scrap', 1, 90], ['scrap', 1.5, 130], ['scrap', 2, 90]],
-        C: [['hole', 1], ['scrap', 1.5, 160]],
-        D: [['chain', 0], ['chain', 2]],
-        E: [['stack', 1], ['scrap', 1.1, 230]],
-        F: [['scrap', 0, 30], ['scrap', 1, 30], ['scrap', 2, 30], ['scrap', 3, 30]],
-        G: [['borne', 0], ['borne', 2], ['scrap', 1, 150]]
-      };
-      var POOL = [['A', 'B', 'D', 'F', 'A', 'D'], ['A', 'C', 'G', 'B', 'D', 'C', 'F'], ['E', 'C', 'G', 'D', 'E', 'B', 'C', 'A']];
-      var secStart = [];
-      SECTIONS.forEach(function (bpm, si) {
-        secStart.push(beat);
-        for (var b = 0; b < BARS; b++) {
-          var key = b === 0 && si > 0 ? 'F' : POOL[si][Math.floor(Math.random() * POOL[si].length)];
-          BAR[key].forEach(function (it) { items.push({ k: it[0], at: (beat + it[1]) * PPB, h: it[2] || 0, done: false }); });
-          beat += 4;
+      /* ---------- the course, in beats ---------- */
+      var plats = [], obs = [], pages = [], pows = [], seals = [], forks = [], dogs = [], eaters = [], b = 4;   // one empty bar
+      var P = function (beat) { return beat * PPB; };
+      var line = function (from, n, step, y, v) { for (var i = 0; i < n; i++) pages.push({ x: P(from + i * step), y: y, v: v || 1 }); };
+      var secAt = [], split = [];
+      BPM.forEach(function (bpm, si) {
+        secAt.push(b);
+        // two street bars
+        line(b + 0.5, 4, 0.5, GY - 30); obs.push({ k: si ? 'cart' : 'borne', x: P(b + 4) }); line(b + 5.5, 3, 0.5, GY - 120);
+        if (si) obs.push({ k: 'pig', x: P(b + 7), y: GY - 36 });
+        b += 8;
+        // the fork: the awning, and the golden pages already glinting up on the first roof
+        var f = { x: P(b + 1), sec: si, said: 0, took: 0 }; forks.push(f);
+        plats.push({ x0: f.x, x1: f.x + 150, y: AW, bounce: 1 });
+        var r0 = f.x + 230, r1 = P(b + 22), bx = r0, gi = 0;
+        var gaps = [[90, 110, 120], [100, 130, 150, 120], [110, 160, 140, 170]][si];
+        while (bx < r1) {
+          var wid = gi < gaps.length ? (gi === 1 ? rnd(400, 440) : rnd(260, 340)) : r1 - bx; if (bx + wid > r1) wid = r1 - bx;
+          plats.push({ x0: bx, x1: bx + wid, y: RY, roof: 1 });
+          for (var px = bx + 60; px < bx + wid - 40; px += 140) pages.push({ x: px, y: RY - 32 - (gi % 2) * 40, v: 3 });
+          if (gi === 1 && wid > 200) obs.push({ k: 'dish', x: bx + wid * 0.5, y: RY, lvl: 1 });
+          if (gi < gaps.length) {
+            var g = gaps[gi];
+            if (gi === gaps.length - 1) seals.push({ x: bx + wid + g / 2, y: RY - 128 });
+            else pages.push({ x: bx + wid + g / 2, y: RY - 70, v: 3 });
+            if (si && gi === 2) obs.push({ k: 'pig', x: bx + wid * 0.5, y: RY - 30, lvl: 1 });
+            bx += wid + g; gi++;
+          } else bx = r1;
         }
+        split.push([r0, r1]);
+        // the street under the roofs: plain pages, the cart, a pothole, low and high pigeons; the dog in quarter 2
+        line(b + 3, 6, 0.5, GY - 30); obs.push({ k: 'hole', x: P(b + 7) }); line(b + 9, 4, 0.5, GY - 100);
+        obs.push({ k: si > 1 ? 'cart' : 'borne', x: P(b + 12) }); obs.push({ k: 'pig', x: P(b + 15), y: si ? GY - 34 : GY - 96 }); line(b + 16, 6, 0.5, GY - 30);
+        obs.push({ k: 'borne', x: P(b + 20) });
+        if (si === 1) dogs.push({ at: P(b + 3), until: P(b + 22) });
+        pows.push({ x: si === 1 ? r0 + 420 : P(b + 10), y: si === 1 ? RY - 40 : GY - 40, k: ['magnet', 'shield', 'turbo'][si] });
+        b += 24;
+        // the steps down: the last roof ends, the street takes everyone back
+        line(b + 1, 4, 0.5, GY - 30);
+        if (si < 2) eaters.push({ x: P(b + 2.5), shown: 0, sec: si });   // the alley where it is glimpsed, right after the steps down
+        b += 4;
       });
-      var END = (beat + 4) * PPB, nScraps = items.filter(function (i) { return i.k === 'scrap'; }).length;
+      var chase0 = P(b), END = P(b + 20);
+      line(b + 2, 4, 0.5, GY - 30); obs.push({ k: 'borne', x: P(b + 6) }); obs.push({ k: 'pig', x: P(b + 9), y: GY - 34 }); line(b + 10, 4, 0.5, GY - 100);
+      obs.push({ k: 'hole', x: P(b + 13) }); obs.push({ k: 'cart', x: P(b + 16) }); line(b + 17, 3, 0.5, GY - 30);
+      var bites = [P(b + 4), P(b + 11), P(b + 15)];
+      // what a perfect run can carry: the street outside the splits, plus the better side of each split
+      var maxV = 0; pages.forEach(function (p) { var inS = split.some(function (s) { return p.x > s[0] - 260 && p.x < s[1]; }); if (!inS) maxV += p.v; });
+      split.forEach(function (s) { var r = 0, st = 0; pages.forEach(function (p) { if (p.x > s[0] - 260 && p.x < s[1]) { if (p.y < RY) r += p.v; else st += p.v; } }); maxV += Math.max(r, st); });
 
-      /* ---- state ---- */
-      var s = 0, speed = PPB * SECTIONS[0] / 60, sec = 0, ky = GY, vy = 0, air = 0, jumps = 0, lives = 3, inv = 0, got = 0, note = 0;
-      var shake = 0, flash = 0, banner = null, parts = [], over = false, t0 = 0, arrived = 0;
-      var stars = []; for (var i = 0; i < 70; i++) stars.push([Math.random() * LW, Math.random() * 230, Math.random() * 1.6 + 0.3, Math.random() * 6]);
-      /* the hills as a function of the world's x, so the parallax never seams */
-      var hill = function (seed, amp, base) { return function (wx) { return base - amp * (0.55 + 0.25 * Math.sin(wx * 0.011 + seed) + 0.2 * Math.sin(wx * 0.027 + seed * 3)); }; };
-      var H1 = hill(1.3, 46, 300), H2 = hill(4.1, 24, 322);
+      /* ---------- state ---------- */
+      var s = 0, sec = 0, ky = GY, vy = 0, air = 0, jumps = 0, on = null, lives = 3, inv = 0, got = 0, eaten = 0, note = 0, combo = 0;
+      var roofs = 0, sealN = 0, power = null, powT = 0, shield = 0, freeze = 0, shake = 0, flash = 0, banners = [], parts = [], over = false, started = false, arrived = 0;
+      var hl = [], bonus = 0, dog = null, eat = null, low = 0, comeback = 0, onRoof = 0, warned = {};
+      var stars = []; for (var i = 0; i < 60; i++) stars.push([Math.random() * LW, Math.random() * 190, Math.random() * 1.5 + 0.3, Math.random() * 6]);
+      K.meter(3, 3, R); K.face('y', 'focus'); K.face('k', 'squint'); K.prog(0);
 
-      /* ---- the music: a maqsum on the darbuka, a bass on D, an arp from section two ---- */
-      var seq = api.seq(SECTIONS[0], function (i, t) {
+      /* ---------- music: maqsum on the darbuka; the roofs add a high line, the chase doubles the kick ---------- */
+      var seq = api.seq(BPM[0], function (i, t) {
+        if (!started || over) return;
         var st = i % 16;
         if (st === 0 || st === 8) au.doum(t, 0.55);
         if (st === 2 || st === 6 || st === 12) au.tek(t, 0.14);
-        if (st === 14 && sec > 0) au.tek(t, 0.1);
-        if ((st === 0 || st === 10) && !over) au.tone(api.NOTE(st ? 45 : 38), 0.28, 'triangle', 0.22, t, 'm');
-        if (sec > 0 && st % 2 === 0 && !over) au.tone(api.NOTE(SCALE[[0, 2, 4, 2, 0, 4, 6, 4][st / 2]] + 12), 0.09, 'square', 0.035, t, 'm');
-        if (sec > 1 && st % 4 === 0) au.kick(t, 0.4);
+        if (st === 14 && sec) au.tek(t, 0.1);
+        if (st === 0 || st === 10) au.tone(api.NOTE(st ? 45 : 38), 0.28, 'triangle', 0.22, t, 'm');
+        if (onRoof && st % 2 === 0) au.tone(api.NOTE(SCALE[[0, 2, 4, 2, 0, 4, 6, 4][st / 2]] + 24), 0.08, 'square', 0.03, t, 'm');
+        if (s > chase0 ? st % 4 === 0 : sec > 1 && st % 8 === 0) au.kick(t, 0.45);
       });
 
+      /* ---------- input ---------- */
       var jump = function () {
-        if (over) return;
-        if (!air) { vy = -780; air = 1; jumps = 1; au.tone(520, 0.08, 'square', 0.08, 0, null, 880); }
-        else if (jumps < 2) { vy = -660; jumps = 2; au.tone(700, 0.08, 'square', 0.08, 0, null, 1200); burst(KX + 10, ky - 10, '#f3e8d2', 6, 1); }
+        if (over || !started) return;
+        if (!air) { vy = -780; air = 1; jumps = 1; on = null; au.tone(520, 0.08, 'square', 0.07, 0, null, 880); }
+        else if (jumps < 2) { vy = -660; jumps = 2; au.tone(700, 0.08, 'square', 0.07, 0, null, 1200); burst(KX + 20, ky - 6, '#f3e8d2', 6, 1); }
       };
-      var down = function (e) { e.preventDefault(); jump(); };
-      cv.addEventListener('pointerdown', down);
+      var down = function (e) { if (e.button > 0) return; e.preventDefault(); jump(); };
+      api.stage.addEventListener('pointerdown', down);
       var key = function (e) { if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); if (!e.repeat) jump(); } };
       document.addEventListener('keydown', key);
 
-      function burst(px, py, col, n, small) {
-        for (var i = 0; i < n; i++) parts.push({ x: px, y: py, vx: (Math.random() * 2 - 1) * (small ? 120 : 260), vy: -Math.random() * (small ? 160 : 380) - 40, s: small ? 3 : 4 + Math.random() * 6, c: col, life: 0.6 + Math.random() * 0.5, r: Math.random() * 6 });
-      }
-      function hit() {
-        if (inv > 0) return;
-        inv = 1.3; au.noise(0.25, 0.35, 0, 200); au.tone(110, 0.3, 'sawtooth', 0.15, 0, null, 50);
+      function burst(px, py, col, n, small) { for (var i = 0; i < n; i++) parts.push({ x: px, y: py, vx: rnd(-1, 1) * (small ? 120 : 260), vy: -Math.random() * (small ? 160 : 380) - 40, s: small ? 3 : rnd(4, 9), c: col, life: rnd(0.6, 1.1), r: Math.random() * 6 }); }
+      function bang(t, big, col) { banners.push({ t: t, big: big, col: col || '#ff5a3c', life: big ? 1.1 : 0.6 }); }
+      function hud() { K.count(String(got)); K.combo(combo, '×'); K.meter(lives, 3, R); }
+
+      /* a hit: the shield takes it, else the eater takes pages in the chase, else a lantern */
+      function hurt(why) {
+        if (inv > 0 || over) return;
+        if (power === 'turbo' && why !== 'fall') return;
+        combo = 0; inv = 1.2; hl.push(why + '@' + Math.round(s / PPB) + (onRoof ? 'r' : ''));
+        if (shield) { shield = 0; power = null; au.noise(0.2, 0.25, 0, 900); burst(KX + 20, ky - 30, '#7fb3ff', 10, 1); hud(); return; }
+        au.noise(0.25, 0.35, 0, 200); au.tone(110, 0.3, 'sawtooth', 0.15, 0, null, 50);
         burst(KX + 20, ky - 30, '#d8d1c4', 10); burst(KX + 20, ky - 30, '#c0392b', 6);
-        if (M) { shake = 0.35; flash = 0.12; }
-        banner = { t: T(WORDS.hit), life: 0.6, big: 0 };
-        if (!R) { lives--; api.say(T(WORDS.pages) + ' ' + got + ', ♥ ' + lives); if (lives <= 0) finish(false); }
+        if (M) { shake = 0.3; flash = 0.08; freeze = 0.09; }
+        bang(T(L.hit), 0);
+        K.face('y', 'wide', 900);
+        if (R) { hud(); return; }
+        lives--; hud();
+        if (lives === 1) { low = 1; K.face('y', 'sour'); K.line(T(L.lost1), 'y', 1800); }
+        if (lives <= 0) finish(false);
       }
       function finish(win) {
-        if (over) return; over = true;
-        if (win) { [0, 4, 7, 12].forEach(function (n, k) { au.tone(api.NOTE(62 + n), 0.5, 'triangle', 0.16, au.now() + k * 0.12); }); }
+        if (over) return; over = true; K.prog(1);
+        if (win) [0, 4, 7, 12].forEach(function (n, k) { au.tone(api.NOTE(62 + n), 0.5, 'triangle', 0.16, au.now() + k * 0.12); });
         else au.tone(220, 0.6, 'sawtooth', 0.12, 0, null, 70);
-        api.end({ win: win, score: got * 10 + (win ? lives * 50 : 0), hold: win ? 1600 : 900,
-          title: T(win ? WORDS.win : WORDS.lose), line: T(win ? WORDS.winL : WORDS.loseL).replace('{n}', got) });
+        var pct = Math.min(100, Math.round(got / maxV * 100)), rank = !win ? '' : pct >= 75 && lives === 3 && !R ? 'S' : pct >= 55 ? 'A' : pct >= 30 ? 'B' : 'C';
+        api.end({ win: win, score: got * 10 + bonus + (win ? lives * 50 : 0) + sealN * 100, hold: win ? 1500 : 1000, rank: rank, secret: win && sealN === 3,
+          face: !win ? 'tired' : rank === 'S' || rank === 'A' ? 'laugh' : rank === 'B' ? 'smug' : 'shy',
+          title: T(!win ? L.lose : pct >= 75 ? L.win1 : pct >= 40 ? L.win2 : L.win3),
+          line: win ? T(L.winL).replace('{n}', got).replace('{m}', maxV).replace('{p}', pct).replace('{e}', eaten ? T(L.winE).replace('{k}', eaten) : '') : T(L.loseL),
+          stats: [[T(L.pages), got + ' / ' + maxV], [T(L.sRoof), roofs + ' / 3'], [T(L.sLamp), R ? '∞' : lives + ' / 3'], [T(L.sSeal), sealN + ' / 3']] });
       }
 
-      /* ---- draw helpers ---- */
-      function borne(px, py) {
-        x.fillStyle = '#e9e1d2'; x.fillRect(px - 13, py - 44, 26, 44);
-        x.fillStyle = '#b8352a'; x.beginPath(); x.moveTo(px - 15, py - 40); x.quadraticCurveTo(px, py - 58, px + 15, py - 40); x.lineTo(px + 15, py - 36); x.lineTo(px - 15, py - 36); x.fill();
-        x.strokeStyle = '#9d9384'; x.lineWidth = 1.5; x.strokeRect(px - 8, py - 30, 16, 20);
-      }
-      function chain(px, py, broken) {
-        x.save(); x.translate(px, py - 14); x.rotate(-0.35); x.strokeStyle = '#c7cdd6'; x.lineWidth = 5;
-        x.beginPath(); x.ellipse(-9, 0, 10, 6, 0, 0.3, Math.PI * 2 - 0.3); x.stroke();
-        x.beginPath(); x.ellipse(11, 0, 10, 6, 0, Math.PI + 0.3, Math.PI * 3 - 0.3); x.stroke();
-        if (broken) { x.fillStyle = '#ff5a3c'; x.fillRect(-2, -10, 4, 4); x.fillRect(1, 6, 4, 4); }
+      /* ---------- drawing: ink flats ---------- */
+      var ol = function (w) { x.lineWidth = w || 2.5; x.strokeStyle = INK; x.stroke(); };
+      function rr(px, py, w, h, r) { x.beginPath(); x.moveTo(px + r, py); x.arcTo(px + w, py, px + w, py + h, r); x.arcTo(px + w, py + h, px, py + h, r); x.arcTo(px, py + h, px, py, r); x.arcTo(px, py, px + w, py, r); x.closePath(); }
+      function lamp(px) { x.fillStyle = INK; x.fillRect(px, GY - 120, 5, 120); x.fillRect(px - 10, GY - 124, 24, 6);
+        var g = x.createRadialGradient(px + 2, GY - 112, 2, px + 2, GY - 112, 70); g.addColorStop(0, 'rgba(255,207,122,.55)'); g.addColorStop(1, 'rgba(255,207,122,0)'); x.fillStyle = g; x.fillRect(px - 70, GY - 182, 144, 140); }
+      function page(px, py, v, k) {
+        x.save(); x.translate(px, py); x.rotate(Math.sin(k * 3 + px * 0.02) * 0.25);
+        if (v > 1) { x.fillStyle = 'rgba(255,200,80,.35)'; x.beginPath(); x.arc(0, 0, 20, 0, 7); x.fill(); }
+        x.beginPath(); x.moveTo(-10, -13); x.lineTo(10, -13); x.lineTo(12, 12); x.lineTo(-11, 12); x.closePath(); x.fillStyle = v > 1 ? '#ffd36b' : '#f6efe0'; x.fill(); ol(2);
+        x.fillStyle = v > 1 ? '#9a6b12' : '#5a4c3e'; x.fillRect(-6, -6, 12, 2); x.fillRect(-6, -1, 9, 2); x.fillRect(-6, 4, 11, 2);
         x.restore();
       }
-      function scrap(px, py, k) {
-        x.save(); x.translate(px, py); x.rotate(Math.sin(k * 3 + px * 0.02) * 0.3);
-        x.fillStyle = '#f6efe0'; x.beginPath(); x.moveTo(-10, -12); x.lineTo(9, -13); x.lineTo(11, 3); x.lineTo(6, 12); x.lineTo(-11, 11); x.closePath(); x.fill();
-        x.fillStyle = '#5a4c3e'; x.fillRect(-6, -6, 12, 2); x.fillRect(-6, -1, 9, 2); x.fillRect(-6, 4, 11, 2);
+      function drawObs(o, px) {
+        var y = o.y || GY;
+        if (o.k === 'borne') { if (art('pipe', px, y + 2)) return; rr(px - 13, y - 46, 26, 46, 3); x.fillStyle = '#ece4d4'; x.fill(); ol(); x.beginPath(); x.moveTo(px - 15, y - 40); x.quadraticCurveTo(px, y - 60, px + 15, y - 40); x.closePath(); x.fillStyle = '#c0392b'; x.fill(); ol(2); }
+        else if (o.k === 'cart') { rr(px - 30, y - 58, 60, 40, 3); x.fillStyle = '#8a5a34'; x.fill(); ol(); x.fillStyle = '#e67e22'; for (var k = 0; k < 4; k++) { x.beginPath(); x.arc(px - 20 + k * 13, y - 62, 7, 0, 7); x.fill(); ol(1.5); }
+          x.beginPath(); x.arc(px - 16, y - 10, 10, 0, 7); x.arc(px + 16, y - 10, 10, 0, 7); x.fillStyle = '#3a3029'; x.fill(); ol(2); }
+        else if (o.k === 'dish') { x.beginPath(); x.ellipse(px, y - 22, 9, 20, -0.5, 0, 7); x.fillStyle = '#e8e8ee'; x.fill(); ol(2); x.fillStyle = INK; x.fillRect(px - 2, y - 14, 4, 14); }
+        else if (o.k === 'hole') { x.fillStyle = '#060509'; x.beginPath(); x.ellipse(px + 50, GY + 10, 56, 12, 0, 0, 7); x.fill(); x.strokeStyle = '#4a4555'; x.lineWidth = 2; x.stroke(); }
+        else if (o.k === 'pig') { var fy = o.y + Math.sin(o.t * 9) * 4, fl = Math.sin(o.t * 22) > 0;
+          x.beginPath(); x.ellipse(px, fy, 15, 10, 0, 0, 7); x.fillStyle = '#9aa0b4'; x.fill(); ol(2);
+          x.beginPath(); x.arc(px - 13, fy - 6, 7, 0, 7); x.fillStyle = '#7d8398'; x.fill(); ol(2); x.fillStyle = '#e67e22'; x.fillRect(px - 23, fy - 6, 5, 3);
+          x.beginPath(); x.moveTo(px - 2, fy - 4); x.lineTo(px + 10, fy + (fl ? -22 : 14)); x.lineTo(px + 16, fy - 2); x.closePath(); x.fillStyle = '#c3c7d6'; x.fill(); ol(1.5); }
+      }
+      function inkBlob(px, py, sc, eatT, t) {   // the Page-eater: ink with paper teeth and two white eyes
+        x.save(); x.translate(px, py); x.scale(sc, sc);
+        x.beginPath(); for (var a = 0; a <= 6.3; a += 0.35) { var r = 46 + Math.sin(a * 3 + t * 5) * 6 + Math.sin(a * 7 - t * 3) * 3; x.lineTo(Math.cos(a) * r * 1.1, Math.sin(a) * r * 0.9); }
+        x.closePath(); x.fillStyle = '#07060a'; x.fill(); x.strokeStyle = '#3d2a4f'; x.lineWidth = 3; x.stroke();
+        var m = 8 + Math.abs(Math.sin(eatT * 10)) * 18; x.fillStyle = '#4a0f14'; x.beginPath(); x.ellipse(14, 12, 26, m, 0, 0, 7); x.fill();
+        x.fillStyle = '#f6efe0'; for (var k = 0; k < 5; k++) { x.beginPath(); x.moveTo(-8 + k * 10, 12 - m); x.lineTo(-3 + k * 10, 12 - m + 9); x.lineTo(2 + k * 10, 12 - m); x.fill(); }
+        x.beginPath(); x.ellipse(-4, -16, 8, 11, 0.2, 0, 7); x.ellipse(24, -14, 7, 10, -0.2, 0, 7); x.fill();
+        x.fillStyle = INK; x.beginPath(); x.arc(-1, -14, 3.5, 0, 7); x.arc(26, -12, 3, 0, 7); x.fill();
         x.restore();
       }
-      function hole(px) { x.fillStyle = '#07060a'; x.beginPath(); x.ellipse(px + 50, GY + 9, 54, 12, 0, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#3b3a44'; x.lineWidth = 2; x.stroke(); }
+      function dogDraw(px, py, t, lunge, warn) {   // the street rat, painted; scurries, rears up, then lunges at Kūro's heels
+        if (art(warn ? 'ratup' : 'ratrun', px + 20, py + (warn ? 0 : -Math.abs(Math.sin(t * 22)) * 3), !warn) && !lunge) return;
+        if (lunge) { x.save(); x.translate(px + 30, py - 18); x.rotate(-0.25); art('ratrun', 0, 18, 1); x.restore(); return; }
+        x.fillStyle = '#6b5b4b'; x.beginPath(); x.ellipse(px, py - 12, 26, 12, 0, 0, 7); x.fill(); ol(2);
+      }
+      function chip(py, col) { x.save(); x.translate(LW - 18, py); x.beginPath(); x.arc(0, 0, 13, 0, 7); x.fillStyle = col || '#ff5a3c'; x.fill(); ol(2.5); x.fillStyle = '#fff7ec'; x.font = '900 18px "Archivo Condensed",sans-serif'; x.textAlign = 'center'; x.fillText('!', 0, 7); x.restore(); }
 
-      api.hud(T(WORDS.pages) + ' 0/' + nScraps + ' · ♥♥♥');
+      /* ---------- the loop ---------- */
+      /* a read-only probe for the repo's play test (scripts), on the dialog element: no global, nothing writable */
+      api.root.__probe = function () { return { spd: PPB * BPM[sec] / 60 * (power === 'turbo' ? 1.35 : 1), max: maxV, s: s, ky: ky, vy: vy, air: air, on: on ? (on.roof ? 'roof' : on.bounce ? 'awning' : 'street') : null, onRoof: onRoof, lives: lives, got: got, sec: sec, over: over, started: started, roofs: roofs, seals: sealN, eaten: eaten, combo: combo, hl: hl.join(' '),
+        next: obs.filter(function (o) { return !o.done && o.x > s + KX - 30 && o.x < s + KX + 260; }).map(function (o) { return { k: o.k, dx: o.x - s - KX, y: o.y || GY, lvl: o.lvl ? 1 : 0 }; }),
+        forks: forks.map(function (f) { return f.x - s - KX; }), gaps: plats.filter(function (p) { return p.roof; }).map(function (p) { return [p.x0 - s - KX, p.x1 - s - KX]; }).filter(function (g) { return g[1] > -60 && g[0] < 400; }),
+        dog: dog ? dog.st : null, eat: eat ? eat.st : null, seal: seals.filter(function (q) { return !q.got; }).map(function (q) { return q.x - s - KX; }) }; };
+      K.ready(function () { started = true; });
       api.loop(function (dt, t) {
-        /* ---- advance ---- */
-        if (!over || arrived) {
-          var ns = Math.min(SECTIONS.length - 1, secStart.filter(function (b) { return s >= b * PPB; }).length - 1);
-          if (ns > sec) { sec = ns; seq.bpm = SECTIONS[sec]; banner = { t: T(WORDS.tempo) + (sec + 1), life: 1.2, big: 1 }; au.tone(api.NOTE(74), 0.15, 'square', 0.08); }
-          speed = PPB * SECTIONS[sec] / 60;
-        }
-        if (!over) s += speed * dt;
-        vy += 2300 * dt; ky += vy * dt;
-        // the road holds him, except over a pothole: he drops in, it costs a lantern, he scrambles out
-        var overHole = items.some(function (it) { return it.k === 'hole' && s + KX + 26 > it.at + 8 && s + KX + 26 < it.at + 92; });
-        if (!overHole) { if (ky >= GY) { ky = GY; vy = 0; air = 0; jumps = 0; } }
-        else if (ky > GY + 34) { hit(); ky = GY; vy = -760; air = 1; jumps = 1; }
-        inv = Math.max(0, inv - dt); shake = Math.max(0, shake - dt); flash = Math.max(0, flash - dt);
-
-        /* ---- collisions ---- */
-        var kx0 = s + KX - 4, kx1 = s + KX + 50, ky0 = ky - 52, ky1 = ky - 4;
-        items.forEach(function (it) {
-          if (it.done) return;
-          if (it.k === 'scrap') {
-            var sx = it.at, sy = GY - it.h - 20;
-            if (sx > kx0 - 12 && sx < kx1 + 12 && sy > ky0 - 16 && sy < ky1 + 16) {
-              it.done = true; got++; au.tone(api.NOTE(SCALE[TUNE[note % TUNE.length]] + 12), 0.22, 'triangle', 0.2); note++;
-              burst(sx - s, sy, '#f6efe0', 7, 1);
-              api.hud(T(WORDS.pages) + ' ' + got + '/' + nScraps + ' · ' + (R ? '∞' : '♥♥♥'.slice(0, Math.max(0, lives))));
-            }
-          } else if (it.k !== 'hole') {
-            var w2 = it.k === 'chain' ? 20 : 14, hh = it.k === 'stack' ? 140 : it.k === 'chain' ? 26 : 46;
-            if (it.at + w2 > kx0 + 8 && it.at - w2 < kx1 - 8 && ky > GY - hh + 6) { it.done = true; hit(); }
-            else if (it.at + w2 < kx0) it.done = true;
+        if (freeze > 0) { freeze -= dt; dt = 0; }
+        var spd = PPB * BPM[sec] / 60 * (power === 'turbo' ? 1.35 : 1);
+        if (started && !over) {
+          var ns = secAt.filter(function (q) { return s >= P(q); }).length - 1;
+          if (ns > sec) { sec = ns; seq.bpm = BPM[sec]; }
+          s += spd * dt;
+          // powers wear off
+          if (power && power !== 'shield') { powT -= dt; if (powT <= 0) power = null; }
+          /* gravity, platforms (one-way, landed on from above), the street with its potholes */
+          var feet0 = ky; vy += 2300 * dt; ky += vy * dt;
+          var fx0 = s + KX + 8, fx1 = s + KX + 44, landed = null;
+          if (vy >= 0) {
+            plats.forEach(function (p) { if (fx1 > p.x0 && fx0 < p.x1 && feet0 <= p.y + 2 && ky >= p.y) { if (!landed || p.y < landed.y) landed = p; } });
+            if (!landed && power === 'turbo' && on && on.roof && feet0 <= RY + 2 && ky >= RY) landed = { y: RY, roof: 1, ghost: 1 };   // turbo floats over a gap
+            var overHole = obs.some(function (o) { return o.k === 'hole' && fx0 > o.x + 6 && fx1 < o.x + 100; });
+            if (!landed && ky >= GY && feet0 <= GY + 2 && !overHole) landed = { y: GY };
           }
-        });
-        if (!over && s >= END - KX - 60) { arrived = 1; finish(true); }
+          if (landed) {
+            if (landed.bounce) { vy = -900; air = 1; jumps = 1; on = null; ky = landed.y; au.tone(300, 0.15, 'triangle', 0.15, 0, null, 900); burst(KX + 26, ky, '#c0392b', 8, 1); }
+            else { var wasRoof = on && on.roof; ky = landed.y; vy = 0; air = 0; jumps = 0; on = landed;
+              if (landed.roof && !onRoof) { onRoof = 1; var f = forks[sec]; if (f && !f.took) { f.took = 1; roofs++; K.face('k', 'wink', 1400); bang(T(L.roof), 0, '#ffd36b'); } }
+              if (!landed.roof) onRoof = 0; }
+          } else if (on && (fx1 < on.x0 || fx0 > on.x1)) { on = null; air = 1; jumps = Math.max(jumps, 1); }
+          if (on && !on.roof && onRoof) onRoof = 0;
+          if (ky > GY + 30 && overHole) { hurt('hole'); ky = GY; vy = -760; air = 1; jumps = 1; }
+          // fell off the roofs: the street catches him, a lantern goes (unless it is the end of the roof line)
+          if (onRoof && !on && ky > RY + 40) { onRoof = 0; var sp = split[sec]; if (!(sp && s + KX > sp[1] - 40)) { hurt('fall'); K.face('k', 'wide', 900); } }
+          inv = Math.max(0, inv - dt);
 
-        /* ---- draw ---- */
+          /* Kūro's box, then everything he can touch */
+          var kx0 = s + KX + 4, kx1 = s + KX + 46, ky0 = ky - 50, ky1 = ky - 4;
+          pages.forEach(function (p, k) {
+            if (p.got) return;
+            if (power === 'magnet' && Math.abs(p.x - (s + KX + 25)) < 150 && Math.abs(p.y - (ky - 28)) < 150) { p.x += (s + KX + 25 - p.x) * dt * 8; p.y += (ky - 28 - p.y) * dt * 8; }
+            if (p.x > kx0 - 12 && p.x < kx1 + 12 && p.y > ky0 - 16 && p.y < ky1 + 16) {
+              p.got = 1; combo++; got += p.v; bonus += combo >= 10 ? p.v * 10 : 0;
+              au.tone(api.NOTE(SCALE[TUNE[note % TUNE.length]] + (p.v > 1 ? 24 : 12)), 0.2, 'triangle', 0.18); note++;
+              burst(p.x - s, p.y, p.v > 1 ? '#ffd36b' : '#f6efe0', p.v > 1 ? 9 : 5, 1); hud();
+              if (low && !comeback && (p.v > 1 || combo >= 8)) { comeback = 1; K.face('y', 'smug', 2000); }
+            }
+          });
+          seals.forEach(function (q) { if (!q.got && q.x > kx0 - 14 && q.x < kx1 + 14 && q.y > ky0 - 18 && q.y < ky1 + 18) { q.got = 1; sealN++; freeze = M ? 0.12 : 0; au.tone(api.NOTE(74), 0.4, 'sine', 0.2); au.tone(api.NOTE(81), 0.5, 'sine', 0.14, au.now() + 0.08); burst(q.x - s, q.y, '#ff5a3c', 12); bang('走', 1, '#ff5a3c'); K.line(T(L.seal).replace('{n}', sealN), 'k', 1500); K.face('k', 'wink', 1200); } });
+          pows.forEach(function (q) { if (!q.got && q.x > kx0 - 14 && q.x < kx1 + 14 && q.y > ky0 - 18 && q.y < ky1 + 18) { q.got = 1; power = q.k; powT = q.k === 'turbo' ? 3.5 : 7; if (q.k === 'shield') shield = 1; au.tone(api.NOTE(69), 0.3, 'square', 0.08, 0, null, api.NOTE(81)); bang(T(L.pw[q.k]), 0, '#7fb3ff'); } });
+          obs.forEach(function (o) {
+            if (o.done || o.k === 'hole') return;
+            if (!!o.lvl !== !!onRoof) { if (o.x + 40 < kx0) o.done = 1; return; }
+            if (o.k === 'pig') { o.t = (o.t || 0) + dt; o.x -= 70 * dt; }
+            var w2 = o.k === 'cart' ? 28 : o.k === 'pig' ? 15 : o.k === 'borne' ? 18 : 12, top = o.k === 'cart' ? GY - 66 : o.k === 'borne' ? GY - 50 : o.k === 'dish' ? RY - 40 : o.y - 10, bot = o.k === 'pig' ? o.y + 10 : (o.y || GY);
+            if (o.x + w2 > kx0 + 8 && o.x - w2 < kx1 - 8 && ky1 > top + 4 && ky0 < bot) { o.done = 1; if (power === 'turbo') { burst(o.x - s, top, '#d8d1c4', 10); au.noise(0.15, 0.25, 0, 600); } else hurt(o.k); }
+            else if (o.x + w2 < kx0 - 40) o.done = 1;
+          });
+
+          /* the forks: Yasser says it once, when the golden pages are on screen and there is still time to choose */
+          forks.forEach(function (f) { if (!f.said && f.x - s < LW + 140 && f.x - s > KX + 120) { f.said = 1; K.line(T([L.fork1, L.fork2, L.fork3][f.sec]), 'y', 3200); if (f.sec === 0) K.face('y', 'grin', 2400); } });
+          /* the dog: a street thing; he barks from behind, warns, lunges three times; the roofs are out of his reach */
+          dogs.forEach(function (g) {
+            if (!dog && !g.on && s > g.at - KX && s < g.until) { g.on = 1; dog = { x: -70, st: 'in', t: 0, n: 0, until: g.until }; K.face('k', 'hiss', 1400); au.noise(0.12, 0.2, 0, 700); au.noise(0.12, 0.2, au.now() + 0.18, 700); }
+          });
+          if (dog) {
+            dog.t += dt;
+            if (onRoof && dog.st !== 'out') { dog.st = 'out'; dog.t = 0; K.face('k', 'wink', 1200); }
+            if (dog.st === 'in') { dog.x += (KX - 70 - dog.x) * dt * 2; if (dog.t > 1.4) { dog.st = 'warn'; dog.t = 0; } }
+            else if (dog.st === 'warn') { if (dog.t > 0.55) { dog.st = 'lunge'; dog.t = 0; au.noise(0.1, 0.3, 0, 500); } }
+            else if (dog.st === 'lunge') { dog.x = KX - 70 + Math.sin(Math.min(1, dog.t / 0.35) * Math.PI) * 110;
+              if (dog.t > 0.12 && dog.t < 0.25 && ky > GY - 34 && !onRoof) hurt('dog');
+              if (dog.t > 0.35) { dog.n++; dog.st = dog.n >= 3 || s > dog.until ? 'out' : 'in'; dog.t = 0; } }
+            else { dog.x -= 260 * dt; if (dog.x < -120) dog = null; }
+          }
+          /* the eater: glimpsed in an alley in quarters 1 and 2, then it comes out for the last stretch */
+          eaters.forEach(function (e) { if (!e.shown && e.x - s < LW * 0.7) { e.shown = 1; if (e.sec === 1) { K.line(T(L.eater), 'y', 2600); K.face('y', 'side', 1800); } } });
+          if (!eat && s > chase0) { eat = { x: -160, t: 0, bite: 0, st: 'in' }; K.line(T(L.chase), 'y', 2200); K.face('y', 'shock', 1600); K.face('k', 'wide', 1600); au.noise(0.6, 0.3, 0, 120); if (M) shake = 0.35; }
+          if (eat) {
+            eat.t += dt; var home = -10 + Math.sin(eat.t * 2) * 10;
+            if (eat.st === 'in') { eat.x += (home - eat.x) * dt * 2; var nb = bites[eat.bite]; if (nb != null && s > nb - 160) { eat.st = 'warn'; eat.w = 0; } }
+            else if (eat.st === 'warn') { eat.w += dt; eat.x += (home - eat.x) * dt * 2; if (eat.w > 0.6) { eat.st = 'lunge'; eat.w = 0; au.noise(0.3, 0.3, 0, 150); } }
+            else if (eat.st === 'lunge') { eat.w += dt; eat.x = home + Math.sin(Math.min(1, eat.w / 0.45) * Math.PI) * 120;
+              if (eat.w > 0.15 && eat.w < 0.3 && ky > GY - 40 && !eat.hit) { eat.hit = 1; bite(); }
+              if (eat.w > 0.45) { eat.st = 'in'; eat.bite++; eat.hit = 0; } }
+            eat.eatT = Math.max(0, (eat.eatT || 0) - dt);
+          }
+          function bite() {
+            if (power === 'turbo' || shield) { hurt('eat'); return; }
+            var bit = Math.max(5, Math.round(got * 0.2)); if (got >= 5) { got -= bit; eaten += bit; combo = 0; eat.eatT = 0.8; inv = 1; for (var q = 0; q < 5; q++) parts.push({ x: KX + 20, y: ky - 30, vx: -rnd(200, 360), vy: -rnd(60, 220), s: 9, c: '#f6efe0', life: 0.7, r: q });
+              bang(T(L.gulp), 0, '#f6efe0'); K.line(T(L.fed).replace('{n}', bit), 'k', 1600); K.face('y', 'sour', 1200); au.tone(160, 0.3, 'sawtooth', 0.1, 0, null, 60); hud(); if (M) freeze = 0.1; }
+            else hurt('eat');
+          }
+          if (s >= END - KX - 60) { arrived = 1; if (eat) { bang(T(L.bonk), 1, '#f3e8d2'); au.noise(0.2, 0.4, 0, 300); } finish(true); }
+          K.prog(s / END, chase0 / END);
+        }
+        shake = Math.max(0, shake - dt); flash = Math.max(0, flash - dt);
+
+        /* ---------- draw ---------- */
         x.save();
-        if (shake && M) x.translate((Math.random() * 2 - 1) * 8 * shake / 0.35, (Math.random() * 2 - 1) * 5 * shake / 0.35);
-        var g = x.createLinearGradient(0, 0, 0, GY); g.addColorStop(0, '#0b1226'); g.addColorStop(0.6, '#1d2a4d'); g.addColorStop(0.86, '#4a4560'); g.addColorStop(1, '#c9773e');
-        x.fillStyle = g; x.fillRect(-10, -10, LW + 20, GY + 10);
-        stars.forEach(function (st) { x.globalAlpha = 0.45 + 0.4 * Math.sin(t * 1.5 + st[3]); x.fillStyle = '#f3e8d2'; x.fillRect((st[0] - s * 0.02 + LW * 4) % LW, st[1], st[2], st[2]); });
-        x.globalAlpha = 1;
-        // the workshop's light on the horizon, closer as the course goes
-        var p = Math.min(1, s / END), wx = 540 - p * 120, ws = 0.5 + p * 1.6;
-        var gl = x.createRadialGradient(wx, 300, 2, wx, 300, 40 * ws); gl.addColorStop(0, 'rgba(255,200,110,.9)'); gl.addColorStop(1, 'rgba(255,170,80,0)'); x.fillStyle = gl; x.fillRect(wx - 60 * ws, 230, 120 * ws, 110);
-        // the moon, a thin crescent, the way it hangs over the high plateaus
-        x.fillStyle = '#f3e8d2'; x.beginPath(); x.arc(470, 70, 18, 0, Math.PI * 2); x.fill(); x.fillStyle = '#0f1830'; x.beginPath(); x.arc(478, 64, 16, 0, Math.PI * 2); x.fill();
-        [[H1, 0.08, '#151b33'], [H2, 0.22, '#0e1221']].forEach(function (L) {
-          x.fillStyle = L[2]; x.beginPath(); x.moveTo(-10, GY);
-          for (var sx = -10; sx <= LW + 10; sx += 8) x.lineTo(sx, L[0](sx + s * L[1]));
-          x.lineTo(LW + 10, GY); x.fill();
+        if (shake && M) x.translate(rnd(-1, 1) * 8 * shake / 0.35, rnd(-1, 1) * 5 * shake / 0.35);
+        var nt = Math.min(1, s / END);   // dusk at the start, night by the chase
+        x.fillStyle = '#3a2a3a'; x.fillRect(-10, -10, LW + 20, GY + 10);
+        if (far.complete && far.naturalWidth) x.drawImage(far, -nt * (far.naturalWidth * 1.2 - LW), -14, far.naturalWidth * 1.2, 360);
+        x.fillStyle = 'rgba(14,16,48,' + (0.18 + 0.52 * nt) + ')'; x.fillRect(-10, -10, LW + 20, GY + 10);
+        if (nt > 0.35) { x.globalAlpha = Math.min(1, (nt - 0.35) * 3); stars.forEach(function (st) { x.fillStyle = '#f3e8d2'; x.globalAlpha *= 1; x.fillRect((st[0] - s * 0.02 + LW * 9) % LW, st[1] * 0.7, st[2], st[2]); });
+          x.fillStyle = '#f3e8d2'; x.beginPath(); x.arc(470, 70, 16, 0, 7); x.fill(); x.fillStyle = 'rgba(30,30,70,.95)'; x.beginPath(); x.arc(477, 65, 14, 0, 7); x.fill(); x.globalAlpha = 1; }
+        // the eater, glimpsed between two facades (it's in the mid layer, it moves with it)
+        eaters.forEach(function (e) { var ex = e.x - s; if (ex > -80 && ex < LW + 80) { x.fillStyle = '#05050a'; x.fillRect(ex - 34, 236, 68, GY - 236); inkBlob(ex, GY - 50, 0.55, t, t); } });
+        for (var lp = -((s) % 420); lp < LW + 20; lp += 420) lamp(lp + 300);
+        // the street
+        x.fillStyle = '#4a3f38'; x.fillRect(-10, GY, LW + 20, LH - GY + 10);
+        x.fillStyle = '#6a5b4e'; for (var cb = -((s) % 36); cb < LW; cb += 36) { x.fillRect(cb, GY + 8, 30, 10); x.fillRect(cb + 18, GY + 24, 30, 10); }
+        x.fillStyle = INK; x.fillRect(-10, GY, LW + 20, 3);
+        // platforms: the awnings and the roofs
+        plats.forEach(function (p) {
+          var a = p.x0 - s, z = p.x1 - s; if (z < -40 || a > LW + 40) return;
+          if (p.bounce) { x.fillStyle = '#3a3029'; x.fillRect(a + 8, p.y, 5, GY - p.y); x.fillRect(z - 13, p.y, 5, GY - p.y);
+            x.beginPath(); x.moveTo(a, p.y + 10); x.lineTo(a + 8, p.y - 4); x.lineTo(z - 8, p.y - 4); x.lineTo(z, p.y + 10); x.closePath(); x.fillStyle = '#c0392b'; x.fill(); ol();
+            x.fillStyle = '#f3e8d2'; for (var st2 = a + 14; st2 < z - 14; st2 += 22) x.fillRect(st2, p.y - 2, 10, 10);
+            x.save(); x.translate((a + z) / 2, p.y - 26 + Math.sin(t * 6) * 3); x.beginPath(); x.moveTo(-10, 6); x.lineTo(0, -8); x.lineTo(10, 6); x.closePath(); x.fillStyle = '#ffd36b'; x.fill(); ol(2); x.restore(); }
+          else { var rg = x.createLinearGradient(0, p.y, 0, GY); rg.addColorStop(0, '#efe5cf'); rg.addColorStop(1, '#bfae93'); x.fillStyle = rg; x.fillRect(a, p.y, z - a, GY - p.y); x.fillStyle = '#9c8c74'; x.fillRect(a, p.y, z - a, 9);
+            x.strokeStyle = 'rgba(13,10,8,.35)'; x.lineWidth = 1; x.beginPath(); for (var cr = a + 40; cr < z - 20; cr += 97) { x.moveTo(cr, p.y + 14); x.lineTo(cr + 6, p.y + 30); x.lineTo(cr + 2, p.y + 44); } x.stroke();
+            x.fillStyle = 'rgba(13,10,8,.5)'; for (var wx = a + 30; wx < z - 30; wx += 70) { x.beginPath(); x.moveTo(wx, GY); x.lineTo(wx, GY - 40); x.arc(wx + 9, GY - 40, 9, Math.PI, 0); x.lineTo(wx + 18, GY); x.fill(); x.fillStyle = '#ffcf7a'; x.fillRect(wx + 4, p.y + 30, 10, 12); x.fillStyle = 'rgba(13,10,8,.5)'; }
+            x.strokeStyle = INK; x.lineWidth = 2.5; x.strokeRect(a, p.y, z - a, GY - p.y + 4); }
         });
-        // poles at the roadside, the near parallax that sells the speed
-        x.fillStyle = '#0a0d18'; for (var px0 = -((s * 0.6) % 260); px0 < LW + 20; px0 += 260) { x.fillRect(px0, GY - 120, 4, 120); x.fillRect(px0 - 12, GY - 116, 28, 3); }
-        x.strokeStyle = 'rgba(10,13,24,.8)'; x.lineWidth = 1; x.beginPath(); for (var px1 = -((s * 0.6) % 260) - 260; px1 < LW + 260; px1 += 260) { x.moveTo(px1 + 2, GY - 114); x.quadraticCurveTo(px1 + 132, GY - 96, px1 + 262, GY - 114); } x.stroke();
-        // the workshop itself, riding in at the end
-        var bx = END - s + 40;
-        if (bx < LW + 200) { x.fillStyle = '#1a1510'; x.fillRect(bx, GY - 150, 190, 150); x.beginPath(); x.moveTo(bx - 10, GY - 150); x.lineTo(bx + 95, GY - 196); x.lineTo(bx + 200, GY - 150); x.fill();
-          x.fillStyle = '#ffcf7a'; x.fillRect(bx + 24, GY - 110, 40, 34); x.fillRect(bx + 120, GY - 110, 40, 34); x.fillStyle = '#ffe2a6'; x.fillRect(bx + 76, GY - 76, 36, 76);
-          x.fillStyle = '#c0392b'; x.font = '900 18px "Archivo Condensed", sans-serif'; x.textAlign = 'center'; x.fillText('NUMIDEA', bx + 95, GY - 126); }
-        // the road
-        x.fillStyle = '#26242b'; x.fillRect(-10, GY, LW + 20, LH - GY + 10);
-        x.fillStyle = '#3a3842'; x.fillRect(-10, GY, LW + 20, 4);
-        x.fillStyle = '#d9d2c2'; for (var dx = -((s * 1) % 80); dx < LW; dx += 80) x.fillRect(dx, GY + 34, 42, 5);
-        if (M && sec === 2 && !over) { x.strokeStyle = 'rgba(243,232,210,.25)'; x.lineWidth = 2; for (var k = 0; k < 6; k++) { var yy = 40 + ((k * 53 + t * 900) % 280); x.beginPath(); x.moveTo(LW, yy); x.lineTo(LW - 120 - k * 20, yy); x.stroke(); } }
-        // the items
-        items.forEach(function (it, k) {
-          var px = it.at - s; if (px < -120 || px > LW + 60) return;
-          if (it.k === 'hole') hole(px);
-          else if (it.done) return;
-          else if (it.k === 'borne') borne(px, GY);
-          else if (it.k === 'chain') chain(px, GY, true);
-          else if (it.k === 'stack') { borne(px, GY); chain(px, GY - 50, true); chain(px, GY - 80, true); chain(px, GY - 110, true); }
-          else if (it.k === 'scrap') scrap(px, GY - it.h - 20 + Math.sin(t * 4 + k) * 3, k);
-        });
-        // Kūro: the walk cycle fast, the stretched frame in the air, sitting at the door when he has arrived
-        if (spr.complete && spr.naturalWidth) {
-          var fr = arrived && s >= END - KX - 60 ? 5 : air ? 2 : Math.floor(t * (speed / 34)) % 5;
-          if (!(inv > 0 && Math.floor(t * 16) % 2)) x.drawImage(spr, fr * 135, 0, 135, 114, KX - 22, ky - 84, 101, 85);
-        } else { x.fillStyle = '#000'; x.fillRect(KX, ky - 50, 50, 50); }
-        // particles: chunky, they fall
+        // things to take and things to avoid
+        pages.forEach(function (p, k) { if (!p.got) { var px = p.x - s; if (px > -30 && px < LW + 30) page(px, p.y + Math.sin(t * 4 + k) * 3, p.v, k); } });
+        seals.forEach(function (q) { if (q.got) return; var px = q.x - s; if (px < -30 || px > LW + 30) return; x.save(); x.translate(px, q.y + Math.sin(t * 3) * 4); x.rotate(-0.15); x.beginPath(); x.arc(0, 0, 16, 0, 7); x.fillStyle = '#fbf4e4'; x.fill(); x.lineWidth = 3; x.strokeStyle = '#c0392b'; x.stroke(); x.fillStyle = '#c0392b'; x.font = '700 18px "Hiragino Mincho ProN","Yu Mincho",serif'; x.textAlign = 'center'; x.fillText('走', 0, 6); x.restore(); });
+        pows.forEach(function (q) { if (q.got) return; var px = q.x - s; if (px < -30 || px > LW + 30) return; x.save(); x.translate(px, q.y + Math.sin(t * 5) * 3); rr(-13, -13, 26, 26, 6); x.fillStyle = '#7fb3ff'; x.fill(); ol(2.5); x.fillStyle = INK; x.font = '900 15px "Archivo Condensed",sans-serif'; x.textAlign = 'center'; x.fillText(q.k === 'magnet' ? 'U' : q.k === 'shield' ? '◆' : '»', 0, 5); x.restore(); });
+        obs.forEach(function (o) { var px = o.x - s; if (px > -120 && px < LW + 60 && !o.done) drawObs(o, px); else if (o.k === 'hole' && px > -120 && px < LW + 60) drawObs(o, px);
+          if (!o.done && o.k !== 'hole' && !!o.lvl === !!onRoof && px > LW && px < LW + 300 && !over) chip(o.k === 'pig' ? o.y : (o.y || GY) - 30, o.k === 'pig' ? '#7d8398' : null); });
+        if (dog) { dogDraw(dog.x, GY, t, dog.st === 'lunge', dog.st === 'warn'); if (dog.st === 'warn') { x.fillStyle = '#ff5a3c'; x.font = '900 28px "Archivo Condensed",sans-serif'; x.textAlign = 'center'; x.fillText('!', dog.x + 30, GY - 66); } }
+        // Kūro
+        var fr = over && arrived ? 5 : air ? 2 : Math.floor(t * (spd / 34)) % 5;
+        if (shield) { x.beginPath(); x.arc(KX + 26, ky - 34, 42, 0, 7); x.fillStyle = 'rgba(127,179,255,.18)'; x.fill(); x.strokeStyle = 'rgba(127,179,255,.8)'; x.lineWidth = 2; x.stroke(); }
+        if (power === 'turbo' && M) { x.strokeStyle = 'rgba(255,211,107,.6)'; x.lineWidth = 3; for (var k2 = 0; k2 < 5; k2++) { var yy = ky - 60 + k2 * 12; x.beginPath(); x.moveTo(KX - 10, yy); x.lineTo(KX - 60 - k2 * 8, yy); x.stroke(); } }
+        var pose = over && !arrived ? 'ko' : inv > 0.75 ? 'hiss' : air && vy < -150 ? 'jump' : air && vy > 250 ? 'crouch' : null, blink = inv > 0 && inv <= 0.75 && Math.floor(t * 16) % 2;
+        if (pose && !blink && art(pose, KX + 28, ky + 2)) {}
+        else if (spr.complete && spr.naturalWidth) { if (!blink) x.drawImage(spr, fr * 135, 0, 135, 114, KX - 22, ky - 84, 101, 85); }
+        else { x.fillStyle = INK; x.fillRect(KX, ky - 50, 50, 50); }
+        if (eat) { var ex2 = eat.x + 30; inkBlob(ex2, GY - 60, 1, eat.eatT ? eat.t : 0, t); if (eat.st === 'warn') { x.fillStyle = '#ff5a3c'; x.font = '900 30px "Archivo Condensed",sans-serif'; x.textAlign = 'center'; x.fillText('!', ex2 + 30, GY - 130); } }
+        // the workshop at the end: its door shuts on the eater
+        var bx = END - s + 30;
+        if (bx < LW + 220) { x.fillStyle = '#1a1510'; x.fillRect(bx, GY - 160, 200, 160); x.beginPath(); x.moveTo(bx - 10, GY - 160); x.lineTo(bx + 100, GY - 206); x.lineTo(bx + 210, GY - 160); x.fill();
+          x.fillStyle = '#ffcf7a'; x.fillRect(bx + 24, GY - 118, 40, 34); x.fillRect(bx + 130, GY - 118, 40, 34); x.fillStyle = '#ffe2a6'; x.fillRect(bx + 80, GY - 80, 40, 80);
+          x.fillStyle = '#c0392b'; x.font = '900 18px "Archivo Condensed",sans-serif'; x.textAlign = 'center'; x.fillText('NUMIDEA', bx + 100, GY - 134); }
+        x.fillStyle = 'rgba(14,16,48,' + (0.05 + 0.25 * nt) + ')'; x.fillRect(-10, -10, LW + 20, LH + 20);
+        // particles, then the impact words
         parts = parts.filter(function (q) { q.life -= dt; q.vy += 900 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.r += dt * 8;
           x.save(); x.translate(q.x, q.y); x.rotate(q.r); x.fillStyle = q.c; x.globalAlpha = Math.max(0, Math.min(1, q.life * 2)); x.fillRect(-q.s / 2, -q.s / 2, q.s, q.s); x.restore(); return q.life > 0; });
-        // the banner: an impact word, slanted, stamped
-        if (banner) {
-          banner.life -= dt;
-          var a = Math.min(1, banner.life * 3), sc = banner.big ? 1 : 0.8;
-          x.save(); x.globalAlpha = a; x.translate(banner.big ? LW / 2 : KX + 60, banner.big ? 140 : ky - 110); x.rotate(-0.12); x.scale(sc, sc);
-          x.font = '900 46px "Archivo Condensed", "Arial Narrow", sans-serif'; x.textAlign = 'center';
-          x.lineWidth = 8; x.strokeStyle = '#0d0a08'; x.strokeText(banner.t, 0, 0); x.fillStyle = banner.big ? '#f3e8d2' : '#ff5a3c'; x.fillText(banner.t, 0, 0);
-          x.restore(); if (banner.life <= 0) banner = null;
-        }
-        // the progress, a thin line of road at the top
-        x.fillStyle = 'rgba(243,232,210,.25)'; x.fillRect(16, 14, LW - 32, 3); x.fillStyle = '#ff5a3c'; x.fillRect(16, 14, (LW - 32) * p, 3);
+        banners = banners.filter(function (bn) {
+          bn.life -= dt; var a = Math.min(1, bn.life * 3);
+          x.save(); x.globalAlpha = a; x.translate(bn.big ? LW / 2 : KX + 70, bn.big ? 170 : ky - 104); x.rotate(-0.12);
+          x.font = '900 ' + (bn.big ? 56 : 34) + 'px "Archivo Condensed","Arial Narrow",sans-serif'; x.textAlign = 'center';
+          x.lineWidth = 8; x.strokeStyle = INK; x.strokeText(bn.t, 0, 0); x.fillStyle = bn.col; x.fillText(bn.t, 0, 0); x.restore(); return bn.life > 0;
+        });
         x.restore();
         if (flash && M) { x.fillStyle = 'rgba(255,255,255,' + flash * 3 + ')'; x.fillRect(0, 0, LW, LH); }
+        // a soft vignette, the panel's edge
+        x.strokeStyle = INK; x.lineWidth = 6; x.strokeRect(3, 3, LW - 6, LH - 6);
       });
-      return { stop: function () { cv.removeEventListener('pointerdown', down); document.removeEventListener('keydown', key); } };
+      return { stop: function () { api.stage.removeEventListener('pointerdown', down); document.removeEventListener('keydown', key); } };
     }
   });
 })();

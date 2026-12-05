@@ -116,3 +116,63 @@ html[dir="rtl"] .arc-door--404{left:61%;right:auto}
 .arc-laser{position:fixed;inset:0;z-index:2147482000;cursor:none;touch-action:none}
 .arc-laser canvas{display:block;width:100%;height:100%}
 .arc-laser-tip{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(13,10,8,.85);color:#f3e8d2;font:600 12px/1.3 var(--font-mono,ui-monospace,monospace);padding:8px 12px;border:1.5px solid #f3e8d2;pointer-events:auto;cursor:pointer;max-width:calc(100% - 32px);text-align:center}
+
+/* the fight HUD (arcade.js kit(), 2026-11-30): a fighting game's hierarchy, drawn like a manga panel.
+   Portraits in slanted ink frames at the two top corners, the lantern meter under Yasser, the big count under Kūro,
+   the run's road between them; a speech line in a ruled caption box; « Prêt ? Go ! » stamped across the panel. */
+.arc-stage{container-type:inline-size}
+.arc-k{position:absolute;inset:0;pointer-events:none;font-family:var(--a-head);color:#f3e8d2;z-index:2;direction:ltr}   /* the run goes left to right in every language: the panel does not mirror, its words do */
+.arc-k-side{position:absolute;top:1.6cqw;display:flex;align-items:flex-start;gap:1.2cqw}
+.arc-k-y{inset-inline-start:1.6cqw}.arc-k-k{inset-inline-end:1.6cqw;flex-direction:row-reverse}
+.arc-k-face{flex:none;display:block;width:clamp(40px,10.5cqw,78px);aspect-ratio:1;background:#8e2b22 0 0/1200% 100% no-repeat;border:2.5px solid #0d0a08;box-shadow:3px 3px 0 #0d0a08,0 0 0 1.5px #f3e8d2 inset;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.arc-k-face[data-who="k"]{background-color:#33405c;background-size:700% auto;background-position-y:30%}
+.arc-k-face.is-hit{animation:arc-face .32s steps(3,end)}
+@keyframes arc-face{0%{translate:-3px 0;filter:brightness(1.6)}33%{translate:3px 0}66%{translate:-1px 0;filter:none}}
+.arc-k-meta{display:flex;flex-direction:column;gap:.5cqw;min-width:0;padding-top:.3cqw}
+.arc-k-k .arc-k-meta{align-items:flex-end}
+.arc-k-name{font:900 clamp(10px,2cqw,15px)/1 var(--a-head);letter-spacing:.14em;color:#f3e8d2;text-shadow:2px 2px 0 #0d0a08;transform:skewX(-10deg)}
+.arc-k-meter{display:flex;gap:.6cqw}
+.arc-k-meter i{display:block;width:clamp(12px,3cqw,22px);height:clamp(12px,3cqw,22px);background:#2a221c;border:2px solid #0d0a08;transform:skewX(-14deg);box-shadow:2px 2px 0 #0d0a08}
+.arc-k-meter i.is-on{background:radial-gradient(circle at 50% 60%,#fff1c4 0 22%,#ffb547 23% 55%,#c0392b 56%)}
+.arc-k-meter i.is-inf{width:auto;padding:0 .6em;background:#2a221c;font:900 clamp(11px,2.4cqw,18px)/1.2 var(--a-head);color:#ffb547;font-style:normal}
+.arc-k.is-low .arc-k-meter i.is-on{animation:arc-low .9s ease-in-out 5}
+@keyframes arc-low{50%{background:radial-gradient(circle at 50% 60%,#fff 0 22%,#ff5a3c 23%)}}
+.arc-k-count{font:900 clamp(22px,6.4cqw,48px)/.9 var(--a-head);font-style:italic;letter-spacing:-.01em;color:#fff7ec;-webkit-text-stroke:1.5px #0d0a08;text-shadow:3px 3px 0 #0d0a08;font-variant-numeric:tabular-nums}
+.arc-k-count.is-pop{animation:arc-pop .22s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes arc-pop{from{scale:1.35}}
+.arc-k-lbl{font:700 clamp(9px,1.7cqw,12px)/1 var(--a-mono);letter-spacing:.12em;text-transform:uppercase;color:#f3e8d2;text-shadow:1px 1px 0 #0d0a08}
+.arc-k-combo{font:900 clamp(13px,3.2cqw,24px)/1 var(--a-head);font-style:italic;color:#ffb547;-webkit-text-stroke:1px #0d0a08;text-shadow:2px 2px 0 #0d0a08;min-height:1em}
+.arc-k-combo.is-hot{color:#ff5a3c}
+.arc-k-mid{position:absolute;top:2.4cqw;left:50%;translate:-50% 0;width:34cqw}
+.arc-k-prog{position:relative;display:block;height:clamp(6px,1.3cqw,10px);background:#2a221c;border:2px solid #0d0a08;transform:skewX(-20deg);box-shadow:2px 2px 0 #0d0a08}
+.arc-k-prog i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:repeating-linear-gradient(90deg,#f3e8d2 0 6px,#d8cbb2 6px 7px)}
+.arc-k-prog em{position:absolute;top:-4px;bottom:-4px;width:4px;background:#ff5a3c;border:1px solid #0d0a08}
+.arc-k-say{position:absolute;top:calc(1.6cqw + clamp(40px,10.5cqw,78px) + 1.4cqw);left:1.6cqw;max-width:min(52cqw,340px);margin:0;padding:.5em .8em;background:#fbf4e4;color:#1d1712;border:2px solid #0d0a08;box-shadow:3px 3px 0 #0d0a08;font:600 clamp(11px,2.2cqw,15px)/1.3 var(--font-body,system-ui,sans-serif);opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s}
+.arc-k-say.is-k{left:auto;right:1.6cqw}
+@container (max-width:480px){.arc-k-say{font-size:11px;padding:.35em .6em;max-width:60cqw}}
+.arc-k-say.is-on{opacity:1;transform:none}
+.arc-k-ready{position:absolute;left:50%;top:46%;translate:-50% -50%;padding:.15em .6em;background:#fbf4e4;color:#1d1712;border:3px solid #0d0a08;box-shadow:6px 6px 0 #c0392b;font:900 clamp(30px,10cqw,84px)/1 var(--a-head);font-style:italic;text-transform:uppercase;transform:rotate(-5deg);white-space:nowrap}
+.arc-k-ready.is-go{background:#c0392b;color:#fff7ec;box-shadow:6px 6px 0 #0d0a08}
+@media (prefers-reduced-motion:no-preference){html:not(.motion-off) .arc-k-ready{animation:arc-slam .28s cubic-bezier(.2,.9,.3,1.3)}html:not(.motion-off) .arc-k-ready.is-go{animation:arc-slam .2s cubic-bezier(.2,.9,.3,1.5)}@keyframes arc-slam{from{scale:2.2;opacity:0}}}
+@media (prefers-reduced-motion:reduce){.arc-k-face.is-hit,.arc-k-count.is-pop,.arc-k.is-low .arc-k-meter i.is-on{animation:none}}
+html.motion-off .arc-k *{animation:none!important}
+
+
+/* the end card, fight-game style: a rank letter stamped in a screentone disc, Yasser's face, the run's numbers */
+.arc-card--end{overflow:hidden}
+.arc-rank{float:inline-start;display:grid;place-items:center;width:84px;height:84px;margin:0 12px 6px 0;border:3px solid var(--a-ink);border-radius:50%;background:radial-gradient(circle,rgba(29,23,18,.22) 1px,transparent 1.6px) 0 0/6px 6px,#fff;transform:rotate(-8deg);box-shadow:4px 4px 0 var(--a-ink)}
+html[dir="rtl"] .arc-rank{margin:0 0 6px 12px}
+.arc-rank small{font:700 10px/1 var(--a-mono);letter-spacing:.1em;text-transform:uppercase;margin-top:10px}
+.arc-rank b{font:900 46px/.8 var(--a-head);font-style:italic;margin-top:-10px}
+.arc-rank--s b{color:var(--a-red)}.arc-rank--s{background:radial-gradient(circle,rgba(192,57,43,.3) 1px,transparent 1.6px) 0 0/6px 6px,#fff3e0}
+.arc-end-face{float:inline-end;width:64px;height:64px;margin:0 0 6px 10px}
+.arc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:6px 0 10px;clear:both}
+.arc-stats div{border:1.5px solid var(--a-ink);padding:6px 8px;background:#fff}
+.arc-stats dt{font:600 10.5px/1.2 var(--a-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--a-mute)}
+.arc-stats dd{margin:2px 0 0;font:900 20px/1 var(--a-head)}
+.arc-prize--secret{border-color:var(--a-ink);background:#f3e8d2}
+.arc-home{text-decoration:none;color:inherit}
+/* a painted plate behind the start and end cards (runner: the Casbah stairs) */
+.arc-stage--art{background:#1a1510 center/cover no-repeat}
+.arc-stage--art::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,8,.15),rgba(13,10,8,.55))}
+.arc-stage--art>.arc-card{position:relative}
