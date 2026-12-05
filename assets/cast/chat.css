@@ -36,7 +36,8 @@
 .nc.is-comic .nc-label{max-width:0;opacity:0}
 .nc.is-comic .nc-face{width:40px;height:40px}
 .nc.is-comic .nc-pill::after{content:none}
-.nc.is-comic{transition:bottom var(--d3) var(--out),opacity var(--d3) linear}
+/* the lift glides as a translate (the launcher's base rule: a moving bottom is a layout shift), so this keeps it in the list */
+.nc.is-comic{transition:translate var(--d3) var(--out),opacity var(--d3) linear}
 .nc.is-tucked:not(.is-open){opacity:0;pointer-events:none}
 
 /* the panel */

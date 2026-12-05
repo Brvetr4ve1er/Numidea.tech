@@ -1451,7 +1451,7 @@ runtimeDeps.length
     // two client courses (marque, web3 vol. 1) were in with their fiche markup and its runtime strings (SPEC 3.13 had guessed
     // 160 kB; before: 160 kB at jeu.html 153,760, and 65 kB at route.ar.js 58,764)
     'hub/lanterne': 267 * kB,   // 2026-11-29: raised to the measured 266,472 (banque.html, whole kB), PR #58's site doors on every Librairie masthead and Menu (owner: merge the doors); before: 265 kB at 264,238
-    'hub/lanterne/i18n': 95 * kB,   // 93,700 on 2026-11-28 (web3.ar.js): the Find's lantern parts and sound button; before: 93 kB
+    'hub/lanterne/i18n': 96 * kB,   // 2026-12-05: 95,017 (web3.ar.js) after round 34's copy and search strings (owner: raise slightly); before: 95 kB at 93,700
     // the open night cases' own files (2026-11-23, the season plan's per-case budgets: structure 15 kB, fr 51, en 46, ar 59)
     'hub/lanterne/enq': 59 * kB,
     'hub/audio': 1321 * kB,       // 1,200,723 on 2026-11-16 (the workshop radio's tracks: two minutes each, MP3 at 80 kbit/s; +10%)
@@ -1508,7 +1508,7 @@ runtimeDeps.length
     // for readers without scripts (about 9 kB a case, its sources and dated links the most of it, against the plan's 5 kB;
     // the plan had guessed 130 kB at thirteen), and the two dictionaries each case's chart line, sticker, claims and reveals.
     'hub/lanterne/enquetes.html': 209 * kB,       // 189,926 on 2026-11-24, thirteen open (98,170 at five; 156,405 before case 1 moved out)
-    'hub/lanterne/i18n/enquetes.ar.js': 53 * kB,  // 2026-11-29: raised to the measured 52,620 (whole kB), PR #58's door names and plain lines (owner: merge the doors); before: 52 kB at 47,206
+    'hub/lanterne/i18n/enquetes.ar.js': 54 * kB,  // 2026-12-05: 53,049 after round 34 (owner: raise slightly); before: 53 kB at 52,620
     'hub/lanterne/i18n/enquetes.en.js': 40 * kB,  // 2026-11-29: raised to the measured 39,260 (whole kB), PR #58's door names and plain lines (owner: merge the doors); before: 39 kB at 34,822
     // the Lantern objects (2026-11-24, lb2 SPEC §4): their controller, on the atlases that show an object or a panel (the plan
     // had 4,500 bytes; measured with its comments and the language and Mouvement watches), and web3.html, which carries two
@@ -1520,7 +1520,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 76 * MB; // declared cap; 2026-12-01: 84 -> 76 MB, hub/src and hub/i18n.js left the published set (site.mjs DEPLOY_SKIP_PATHS; 75.7 MB measured); before: 84 MB (2026-11-30). A merge never raises it unasked
+  const TOTAL = 76.1 * MB; // declared cap; 2026-12-05: 76 -> 76.1 MB, round 34's home hero and story plates (owner: raise slightly); before: 76 MB
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';

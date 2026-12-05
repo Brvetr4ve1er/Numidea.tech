@@ -15,11 +15,6 @@
 <meta name="theme-color" content="#211E1B">
 <meta name="author" content="Numidea Labs">
 
-<!-- Open Graph / social — absolute URLs, no scripts run: this page's language.
-     Its texts name their own keys (tarifs.*: data-i18n-content; the share card
-     is the guide's own, assets/og-tarifs*.jpg, with its alt, tarifs.ogAlt: renderTarifs), so bakeLang writes them from each
-     dictionary as it writes the page. og:url, og:locale, the canonical and
-     the card follow the language (scripts/build-lang.mjs). -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Numidea Labs">
 <meta property="og:url" content="https://www.numedialab.dev/tarifs/">
@@ -41,19 +36,11 @@
 <meta name="twitter:title" content="Prix d’un site web en Algérie (2026) — Numidea Labs" data-i18n-content="tarifs.title">
 <meta name="twitter:description" content="Combien coûte un site web en Algérie en 2026 ? Nos formules dès 90 000 DA, un estimateur, et les tarifs courants en Algérie, en France et aux États-Unis." data-i18n-content="tarifs.desc">
 <meta name="twitter:image" content="https://www.numedialab.dev/assets/og-tarifs.jpg">
-<!-- Where the page sits: the home, then this guide (for search results; the
-     page itself shows no breadcrumb, its navbar marks Tarifs). -->
 <script type="application/ld+json" id="ld-crumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Numidea Labs","item":"https://www.numedialab.dev/"},{"@type":"ListItem","position":2,"name":"Tarifs","item":"https://www.numedialab.dev/tarifs/"}]}</script>
-<!-- The three formulas and their ranges, as the home states them (check.mjs
-     holds the home's offers against its price cards). -->
 <script type="application/ld+json" id="ld-offers">{"@context":"https://schema.org","@type":"OfferCatalog","name":"Tarifs","itemListElement":[{"@type":"Offer","name":"Essentiel","itemOffered":{"@type":"Service","name":"Essentiel"},"priceSpecification":{"@type":"PriceSpecification","minPrice":90000,"maxPrice":160000,"priceCurrency":"DZD"},"offeredBy":{"@id":"https://www.numedialab.dev/#studio"}},{"@type":"Offer","name":"Studio","itemOffered":{"@type":"Service","name":"Studio"},"priceSpecification":{"@type":"PriceSpecification","minPrice":180000,"maxPrice":420000,"priceCurrency":"DZD"},"offeredBy":{"@id":"https://www.numedialab.dev/#studio"}},{"@type":"Offer","name":"Moteur","itemOffered":{"@type":"Service","name":"Moteur"},"priceSpecification":{"@type":"PriceSpecification","minPrice":450000,"maxPrice":1200000,"priceCurrency":"DZD"},"offeredBy":{"@id":"https://www.numedialab.dev/#studio"}}]}</script>
 
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<!-- Resolve theme and fonts BEFORE first paint: the home page's script
-     (index.html says why each line is there), with its French-only block
-     replaced by this page's. Generated: the comment above the doctype says
-     where to edit. -->
 <script>
   (function () {
     var d = document.documentElement;
@@ -149,16 +136,11 @@
     }).join(''));
   })();
 </script>
-<!-- Self-hosted. themes first: theme blocks are :root[data-theme] (0,2,0);
-     styles.css only reads them; this page's own rules come last. -->
-<!-- The page change's opt-in (the stylesheet has it too), inline and first:
-     in the stylesheet alone it was not yet read when a fast arrival showed its
-     first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="../assets/fonts.css?v=202612051339">
-<link rel="stylesheet" href="../assets/themes.css?v=202612051339">
-<link rel="stylesheet" href="../assets/styles.css?v=202612051339">
-<link rel="stylesheet" href="../tarifs/style.css?v=202612051339">
+<link rel="stylesheet" href="../assets/fonts.css?v=202612051347">
+<link rel="stylesheet" href="../assets/themes.css?v=202612051347">
+<link rel="stylesheet" href="../assets/styles.css?v=202612051347">
+<link rel="stylesheet" href="../tarifs/style.css?v=202612051347">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -168,9 +150,7 @@
 <body>
 
 <a class="skip" href="#main" data-i18n="ui.skip">Aller au contenu</a>
-<!-- LEGACY THEME (the home page's: see index.html); bakeLang points it at this page's classique/ twin -->
 <nav class="idbar" aria-label="Thème du site" data-i18n-aria="identity.nav"><a class="idbar-a" href="../classique/tarifs/?identity=classique" aria-label="Ancien thème : voir le site dans sa version sobre et professionnelle" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></nav>
-<!-- the language row (the home page's, owner's decision 6: see index.html), its links pointed at this page's versions -->
 <nav class="lang-offer" aria-label="Cette page dans une autre langue" data-i18n-aria="langOffer.aria" hidden><span class="lang-offer-k" data-i18n="langOffer.k">Aussi en</span><a class="lang-offer-go" href="../tarifs/" hreflang="fr" lang="fr" aria-current="page">Français</a><a class="lang-offer-go" href="../en/tarifs/" hreflang="en" lang="en">English</a><a class="lang-offer-go" href="../ar/tarifs/" hreflang="ar" lang="ar">العربية</a><button type="button" class="lang-offer-x" aria-label="Fermer" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></nav>
 <script>
   (function () {
@@ -189,18 +169,11 @@
 <div class="progress" aria-hidden="true"></div>
 
 
-<!-- ================= NAV (the home page's: see index.html) ================= -->
 <header class="navbar">
   <div class="nav-inner">
     <div class="bar">
       <a class="logo" href="../" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
-      <!-- phones fold the links into the menu; this names the section you are in -->
       <span class="crumb" id="crumb" aria-hidden="true"><i>/</i><b id="crumbNow"></b></span>
-      <!-- the command bar: five doors, named as the home menu names them
-           (menu.*.label in every language), so a section has one name
-           everywhere. Slanted slabs from the menu card, 16px words, 44px tall. -->
-      <!-- the doors' pictures (2026-11-30, navbar round two): one drawn set, 24-grid, stroke 2 in the
-           slab's ink, used by the bar, the Menu and the phone tabs (<use href="#di-…">) -->
       <svg class="di-sprite" aria-hidden="true" focusable="false"><symbol id="di-work" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01"/></symbol><symbol id="di-price" viewBox="0 0 24 24"><path d="M3.5 12.5 12 4h7.5v7.5L11 20Z"/><circle cx="15.5" cy="8" r="1.4"/></symbol><symbol id="di-lamp" viewBox="0 0 24 24"><path d="M9.5 2.5h5M12 2.5V5M7.5 5h9l-1.2 13H8.7Z"/><path d="M12 9.5c1.3 1.2 1.3 2.8 0 4-1.3-1.2-1.3-2.8 0-4Z"/><path d="M8 21h8"/></symbol><symbol id="di-pen" viewBox="0 0 24 24"><path d="M15 4.5 19.5 9 9 19.5H4.5V15Z"/><path d="m12.5 7 4.5 4.5"/></symbol><symbol id="di-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1.3 5.7-1 8 1 2.3-2 5-2.3 8-1v13c-3-1.3-5.7-1-8 1-2.3-2-5-2.3-8-1Z"/><path d="M12 6.5v13"/></symbol><symbol id="di-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4Z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></symbol></svg>
       <nav class="nav-links cmd-bar" aria-label="Navigation principale" data-i18n-aria="ui.navPrimary">
         <a class="cmd-slab" href="../#work"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">Travaux</span></a>
@@ -210,71 +183,42 @@
         <a class="cmd-slab" href="../#contact"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="nav.contact">Contact</span></a>
       </nav>
       <div class="nav-right">
+        <button type="button" class="jump-btn js-only" data-jump aria-keyshortcuts="Control+K Meta+K"><svg class="jump-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="jump-btn__w" data-i18n="ui.search">Chercher</span><kbd class="jump-btn__k" aria-hidden="true">Ctrl K</kbd></button>
         <div class="theme-switch js-only">
           <button type="button" class="theme-btn" data-to="daylight" aria-label="Passer en Daylight (clair)" data-i18n-aria="theme.toDaylight"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg></button>
         </div>
-        <!-- the language versions are pages (this one, en/, ar/): plain links,
-             so they work with scripts off; build-lang.mjs marks the current one.
-             The Arabic one is drawn, not typed (scripts/lib/ayn.mjs holds the
-             same path): a typed ع took the Arabic face through styles.css's
-             [lang="ar"] rule, 42 KB on every French and English visit. -->
         <div class="lang" role="group" aria-label="Langue" data-i18n-aria="ui.lang">
           <a href="../tarifs/" hreflang="fr" lang="fr" aria-label="Français (FR)" aria-current="page">FR</a>
           <a href="../en/tarifs/" hreflang="en" lang="en" aria-label="English (EN)">EN</a>
           <a href="../ar/tarifs/" hreflang="ar" aria-label="العربية (ع)"><svg class="ayn" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M16.2 6.2C14.4 4.2 9.8 4.4 9.2 7.8C8.7 10.6 11.6 12 15.2 11.3C9.4 12.4 4.8 15 5.6 18.6C6.4 22.2 13.6 22.6 18.6 18.6"/></svg></a>
         </div>
-        <!-- the header's one action, from 700px up where the bar has room
-             for it (the phone bar carries it under 700px): styles.css sizes
-             and hides it (.nav-cta); app.js shows it only where nothing in
-             the bar is clipped by it, and gives it its button classes (btn
-             btn-primary) then: shipped with them, the .btn display rule
-             outranked the hidden attribute, the button was painted before
-             the script ran, and hiding it moved the whole bar (a layout
-             shift of 0.01 at 1280). js-only, since a bar this full needs
-             the script's measure. -->
         <a class="nav-cta js-only" href="../#contact" data-apercu data-i18n="mbar.cta" hidden>Aperçu gratuit</a>
-        <!-- the menu's open and close marks are drawn (24-grid, stroke 1.5),
-             not typed: the system's ☰ and × came in whatever face the
-             platform had for them, at a different weight on every phone -->
         <button type="button" class="menu-toggle js-only" aria-label="Menu" data-i18n-aria="ui.menu" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="menu-word" data-i18n="ui.menu">Menu</span></button>
       </div>
     </div>
   </div>
 </header>
 
-<!-- mobile overlay menu (the home page's); its "Tarifs" leads to the home's
-     prices (walk-phone-12: as this page's own link it did nothing in a menu
-     opened on this page) -->
 <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" data-i18n-aria="ui.menu">
-  <!-- one row at the top, where a thumb that opened the menu is: the
-       language, the theme, the close button. (They were under the eight links,
-       and on a phone the theme was below the fold.) -->
   <div class="menu-top">
     <div class="lang" role="group" aria-label="Langue" data-i18n-aria="ui.lang">
       <a href="../tarifs/" hreflang="fr" lang="fr" aria-label="Français (FR)" aria-current="page">FR</a>
       <a href="../en/tarifs/" hreflang="en" lang="en" aria-label="English (EN)">EN</a>
       <a href="../ar/tarifs/" hreflang="ar" aria-label="العربية (ع)"><svg class="ayn" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M16.2 6.2C14.4 4.2 9.8 4.4 9.2 7.8C8.7 10.6 11.6 12 15.2 11.3C9.4 12.4 4.8 15 5.6 18.6C6.4 22.2 13.6 22.6 18.6 18.6"/></svg></a>
     </div>
-    <!-- the theme toggle again, for phones: the header's goes below 960px
-         to make room for the language switch (styles.css), and this one takes
-         over inside the menu. app.js wires every .theme-switch on the page;
-         applyTheme keeps both in step. -->
     <div class="theme-switch js-only">
       <button type="button" class="theme-btn" data-to="daylight" aria-label="Passer en Daylight (clair)" data-i18n-aria="theme.toDaylight"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg></button>
     </div>
     <button type="button" class="close" aria-label="Fermer" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
+  <button type="button" class="jump-row js-only" data-jump><svg class="jump-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span data-i18n="ui.searchRow">Chercher une page</span></button>
   <nav aria-label="Sections" data-i18n-aria="ui.sections">
-  <!-- the same five doors as the bar, then La Bible, each with its plain
-       line under the name (menu.*.sub, the home menu card's), so a name
-       like "La Lanterne" says what it is to someone who has never been -->
   <a href="../#work" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">Travaux</span><small data-i18n="menu.travaux.sub">Les sites livrés</small></a>
   <a href="../#pricing" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="nav.pricing">Tarifs</span><small data-i18n="menu.tarifs.sub">Prix fixe, écrit avant</small></a>
   <a href="../hub/lanterne/" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="menu.lanterne.label">La Lanterne</span><small data-i18n="menu.lanterne.sub">Les cours</small></a>
   <a href="../hub/" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="menu.atelier.label">L’Atelier</span><small data-i18n="menu.atelier.sub">Outils, démos, coulisses</small></a>
   <a href="../hub/bible/" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-book"/></svg><span data-i18n="menu.bible.label">La Bible</span><small data-i18n="menu.bible.sub">Qui je suis, et le chat</small></a>
   <a href="../#contact" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="nav.contact">Contact</span><small data-i18n="menu.contact.sub">WhatsApp, en direct</small></a>
-  <!-- the rest of the home, under a rule: plain links -->
   <span class="menu-sep" aria-hidden="true"></span>
   <div class="menu-more">
   <a class="menu-far" href="../#services" data-i18n="nav.services">Services</a>
@@ -284,24 +228,17 @@
   <a class="menu-far" href="../hub/monde.html" data-i18n="nav.monde">Le monde</a>
   </div>
   </nav>
-  <!-- text size for whoever finds the page small: three steps, kept
-       (localStorage numidea-text; the head script restores it before paint) -->
   <div class="text-size js-only" role="group" aria-labelledby="ts-label">
     <span id="ts-label" class="ts-label" data-i18n="ui.textSize">Taille du texte</span>
     <button type="button" class="ts-btn" data-ts="0" aria-pressed="true" aria-label="Normale" data-i18n-aria="ui.textSize0">A</button>
     <button type="button" class="ts-btn" data-ts="1" aria-pressed="false" aria-label="Grande" data-i18n-aria="ui.textSize1">A+</button>
     <button type="button" class="ts-btn" data-ts="2" aria-pressed="false" aria-label="Très grande" data-i18n-aria="ui.textSize2">A++</button>
   </div>
-  <!-- comfort (2026-12-04, navbar round two): less motion, strong contrast; kept and restored as the text size -->
   <div class="comfort js-only" role="group" aria-label="Confort de lecture" data-i18n-aria="ui.comfort">
     <button type="button" class="cmf-btn" data-cf="calm" aria-pressed="false" data-i18n="ui.calm">Moins d’animation</button>
     <button type="button" class="cmf-btn" data-cf="contrast" aria-pressed="false" data-i18n="ui.contrast">Contraste fort</button>
   </div>
   <img class="menu-kuro" src="../assets/kit/art/kuro/react/loaf.webp" alt="" width="240" height="240" loading="lazy">
-  <!-- the two ways to start, pinned at the foot of the menu (styles.css
-       .menu-acts): eight section links and no action left the visitor who
-       opened the menu to act with nothing to press. The same two links as
-       the phone bar (.m-contact), which is hidden while the menu is open. -->
   <div class="menu-acts">
     <a class="btn btn-primary" href="../#contact" data-apercu data-i18n="mbar.cta">Aperçu gratuit</a>
     <a class="btn wa-link btn-teal" href="https://wa.me/213672412578?text=Bonjour%20Numidea%20Labs%2C%20j%E2%80%99aimerais%20vous%20parler%20d%E2%80%99un%20projet." target="_blank" rel="noopener">
@@ -315,10 +252,7 @@
 <span id="top"></span>
 <main id="main" class="wrap tarifs" tabindex="-1">
 
-  <!-- ================= THE GUIDE ================= -->
   <section id="pricing" aria-labelledby="pricing-h">
-    <!-- the answer first: the title, the three tiers' prices and weeks (the
-         hero's right column from 1100px), the lead, the two ways on -->
     <div class="t-hero">
       <span class="kicker" data-i18n="tarifs.kicker">Tarifs · guide 2026</span>
       <h1 class="sec font-swap-display" id="pricing-h" data-i18n="tarifs.h1">Prix d’un site web <em>en Algérie, en 2026.</em></h1>
@@ -339,9 +273,6 @@
               </a>
       </p>
     </div>
-    <!-- the guide's parts, one tap each (it runs twelve phone screens), each
-         an h2 below; kept under the navbar while the page scrolls, except on
-         a phone or a short screen (tarifs/style.css) -->
     <nav class="t-jump" aria-label="Tarifs">
       <a href="#pricing-tiers" data-i18n="tarifs.jTiers">Formules</a>
       <a href="#est-h" data-i18n="tarifs.jEst">Estimateur</a>
@@ -350,18 +281,9 @@
       <a href="#faq-t" data-i18n="tarifs.jFaq">FAQ</a>
     </nav>
 
-    <!-- Numidea's own prices, in dinars: the home page's tiers and estimator,
-         read from index.html between its SLOT markers at build time. The
-         estimator applies the same numbers the tiers quote — PRICE_MODEL in
-         app.js (ESTIMATE) is the single source. Each part's heading is the
-         home's section heading (h2.sec); the tiers' is the guide's word for
-         them, the jump row's. -->
     <span class="t-pl" aria-hidden="true"></span>
     <h2 class="sec font-swap-display" id="pricing-tiers" data-i18n="tarifs.jTiers">Formules</h2>
     <p class="sec-lead" data-i18n="price.title">Un prix <em>avant le devis.</em></p>
-    <!-- Display currency for the tiers, the maintenance line and the
-         estimator. Prices are set in dinars (PRICE_MODEL) and converted for
-         display only; ?cur=eur|usd|dzd in a shared link picks the view. -->
     <fieldset class="pr-cur est-field">
       <legend data-i18n="price.curL">Afficher les prix en</legend>
       <div class="est-chips">
@@ -372,14 +294,6 @@
     </fieldset>
     <p class="pr-cur-note" id="pr-cur-note" hidden></p>
 
-    <!-- Every tier ends on the Aperçu, the way every project starts: the
-         page's one label for it, to the form, where app.js writes the
-         Aperçu's request with the tier named (its name and range as the card
-         shows them, in the shown currency); from the price guide the same
-         line is carried to the home page's form. Studio's is the gold one,
-         as its card is the recommended one. The list and the button share
-         the card's last row (.t-foot): the cards are a six-row subgrid from
-         961px (styles.css), and a seventh child was laid over the list. -->
     <div class="tiers">
       <article class="tier reveal">
         <h3 data-i18n="price.t1name">Essentiel</h3>
@@ -506,10 +420,6 @@
             </fieldset>
           </div>
 
-          <!-- Without scripts the controls above do nothing (styles.css hides
-               them then), so the three projects the tiers do not price are
-               given as a table instead: each one's base range, PRICE_MODEL's
-               (app.js), before options and size. -->
           <noscript>
             <table class="est-nojs">
               <caption data-i18n="price.qType">Quel type de projet ?</caption>
@@ -528,10 +438,6 @@
               <span class="cur" data-i18n="price.cur">DA</span>
             </p>
             <p class="eo-time" role="status"><span id="est-weeks">3 –⁠ 7</span> <span data-i18n="price.weeks">semaines</span></p>
-            <!-- The estimate placed against the three packages on one price
-                 scale (logarithmic, so a 90 000 and a 1 200 000 DA range both
-                 read). Drawn from PRICE_MODEL by app.js 13b; decoration over the
-                 figures above, which the status line already announces. -->
             <div class="esc" aria-hidden="true">
               <div class="esc-trk"><span class="esc-band" data-tier="vitrine"></span><span class="esc-band" data-tier="surmesure"></span><span class="esc-band" data-tier="app"></span><span class="esc-bar"></span><span class="esc-cap"></span><span class="esc-cap"></span></div>
               <div class="esc-nm"><span data-tier="vitrine" data-i18n="price.t1name">Essentiel</span><span data-tier="surmesure" data-i18n="price.t2name">Studio</span><span data-tier="app" data-i18n="price.t3name">Moteur</span></div>
@@ -544,14 +450,6 @@
       </div>
     </details>
 
-    <!-- Reference material: market comparison, billing models, cost drivers.
-         Open: this page is where whoever wants to check the numbers comes. -->
-    <!-- ---------------- market comparison ----------------
-         Each cell runs from the low end of an experienced freelancer's range
-         to the high end of an agency's, per the sources listed below. Static
-         values are the native currency, so the table reads correctly with
-         JS off; app.js (section 14) converts on request and computes the
-         Numidea column from PRICE_MODEL. -->
     <div class="market" id="market">
       <span class="t-pl" aria-hidden="true"></span>
       <h2 class="sec font-swap-display" id="mk-h" data-i18n="mk.h">Un projet, trois marchés</h2>
@@ -567,12 +465,6 @@
         </div>
       </fieldset>
 
-      <!-- The table, drawn: each range as a bar on one price scale, so the
-           gap between the markets reads before any figure does. Built by
-           app.js 13b from MARKET and PRICE_MODEL (the same numbers as the
-           table, which stays the exact and accessible version, so the
-           picture and its reading note are aria-hidden); hidden until
-           then, so it never shows half-built or with scripts off. -->
       <figure class="mkv" aria-hidden="true" hidden>
         <div class="mkv-plot"></div>
         <figcaption class="mkv-cap" data-i18n="mk.vizCap">Échelle logarithmique : chaque grande graduation vaut dix fois la précédente. Entre les deux lignes en tirets, la fourchette de Numidea, prolongée sur les trois marchés ; une barre qui s’estompe n’a pas de plafond. Montants convertis au taux officiel, chiffres exacts dans le tableau ci-dessous.</figcaption>
@@ -625,11 +517,9 @@
       </details>
     </div>
 
-    <!-- ---------------- pricing models ---------------- -->
     <div class="models" id="models">
       <span class="t-pl" aria-hidden="true"></span>
       <h2 class="sec font-swap-display" id="md-h" data-i18n="md.h">Comment un projet est chiffré</h2>
-      <!-- the Studio's price console, framed at the head of the models (W06b): one link to it -->
       <a class="t-console" href="../hub/#pricing"><span class="t-console__art"><img src="../hub/img/studio/douro-kuro.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="t-console__cap" data-i18n="tarifs.console">DOURO·8 · La console du Studio</span></a>
       <p class="sec-lead" data-i18n="md.p">Il y a quatre façons de facturer un projet. Chacune est la norme quelque part.</p>
       <div class="md-grid">
@@ -668,8 +558,6 @@
       </ul>
     </div>
 
-    <!-- The home page's FAQ entries about money (scripts/build-tarifs.mjs
-         FAQ_ON_TARIFS), answers and icons included. -->
     <span class="t-pl" aria-hidden="true"></span>
     <h2 class="sec font-swap-display" id="faq-t" data-i18n="faq.title">Les questions <em>qui comptent.</em></h2>
     <div class="faq-list">
@@ -697,7 +585,6 @@
       </div>
     </div>
 
-    <!-- the way on: the Aperçu and WhatsApp, as the home's offer band has them -->
     <p class="tarifs-next">
       <a class="btn btn-primary" href="../#contact" data-apercu data-i18n="prev.cta">Demander mon Aperçu gratuit <span aria-hidden="true">→</span></a>
       <a class="btn btn-teal wa-link" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=Bonjour%20Numidea%20Labs%2C%20je%20souhaite%20l%E2%80%99Aper%C3%A7u%20gratuit%20de%20mon%20futur%20site.%0AEntreprise%E2%80%AF%3A%20%0AActivit%C3%A9%20et%20ville%E2%80%AF%3A%20%0ASite%20actuel%20(s%E2%80%99il%20existe)%E2%80%AF%3A%20" target="_blank" rel="noopener">
@@ -706,9 +593,6 @@
             </a>
     </p>
 
-    <!-- paper only (tarifs/style.css): where the guide lives and how to reach
-         the studio, for the copy an SME prints for its manager; the date is
-         the guide's edition -->
     <p class="t-print"><span dir="ltr">https://www.numedialab.dev/tarifs/</span> · <span dir="ltr">hamissemohamedyasser@gmail.com</span> · WhatsApp <span dir="ltr">+213 672 41 25 78</span> · <span data-i18n="tarifs.kicker">Tarifs · guide 2026</span></p>
   </section>
 
@@ -716,7 +600,6 @@
 
 <button type="button" class="to-top" id="toTop" data-i18n-aria="ui.top" aria-label="Haut de page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
-<!-- ================= FOOTER (the home page's) ================= -->
 <footer class="footer wrap">
   <div class="footer-top">
     <a class="logo" href="../" aria-label="Numidea Labs"><span class="wm-t">NUMIDEA <span class="wm-l">LABS</span></span><span class="cursor" aria-hidden="true"></span><span class="wm-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</span></a>
@@ -733,7 +616,6 @@
       <a href="../hub/monde.html" data-i18n="nav.monde">Le monde</a>
       <a href="../workspacehq/" data-i18n="footer.whq">WorkspaceHQ, notre outil (EN)</a>
     </nav>
-    <!-- how to reach the studio, as #contact gives it (home-19): the number, the address, the town -->
     <address class="foot-reach">
       <a class="wa-link" href="https://wa.me/213672412578?text=Bonjour%20Numidea%20Labs%2C%20j%E2%80%99aimerais%20vous%20parler%20d%E2%80%99un%20projet." target="_blank" rel="noopener"><span class="foot-k" data-i18n="footer.wa">WhatsApp</span> <bdi dir="ltr">+213 672 41 25 78</bdi></a>
       <a href="mailto:hamissemohamedyasser@gmail.com">hamissemohamedyasser@<wbr>gmail.com</a>
@@ -744,31 +626,22 @@
     <span data-i18n="footer.rights">© 2026 Numidea Labs</span>
     <span data-i18n="footer.tag">Enraciné en Numidie · bâti sur des idées</span>
     <span class="dim-line foot-coord" aria-hidden="true"><i></i><b dir="ltr">36°04'N · 4°46'E</b><i></i></span>
-    <!-- legal notice + privacy links, written by scripts/build-legal.mjs once legal/ is published -->
-    <span class="meta-legal"><!-- LEGAL:footer --><!-- /LEGAL:footer --></span>
+    <span class="meta-legal"></span>
   </div>
 </footer>
 
-<!-- phones: the two ways to start, kept in reach past the first screen (the
-     home page's bar; both lead to the home page's #contact and WhatsApp) -->
 <nav class="m-contact m-tabs" aria-label="Accès rapide" data-i18n-aria="tab.aria">
   <a class="m-tab" href="../#work"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">Travaux</span></a>
   <a class="m-tab" href="../tarifs/" data-tab="pricing" aria-current="page"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="nav.pricing">Tarifs</span></a>
   <a class="m-tab" href="../hub/lanterne/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="tab.lanterne">Lanterne</span></a>
   <a class="m-tab" href="../hub/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="tab.atelier">Atelier</span></a>
   <a class="m-tab m-tab--go" href="../#contact"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="nav.contact">Contact</span></a>
-  <!-- while the estimator is on screen the bar carries its figure and its one
-       action (app.js fills .m-price from #est-range and sends the button to
-       #est-cta): the estimate is in view whichever option the thumb is on,
-       and nothing else is stuck to the top of the screen -->
   <p class="m-price" aria-hidden="true"><b class="mp-n"></b><span class="mp-w"></span></p>
   <a class="btn btn-primary m-estgo" href="../#contact" data-i18n="price.estCtaShort" tabindex="-1">Prix ferme <span aria-hidden="true">→</span></a>
 </nav>
 
-<!-- this page's dictionary (one language), then the script that reads it;
-     both deferred, so they run in this order -->
-<script src="../assets/i18n/fr.js?v=202612051339" defer></script>
-<script src="../assets/app.js?v=202612051339" defer></script>
-<script src="../assets/carry.js?v=202612051339" defer></script>
+<script src="../assets/i18n/fr.js?v=202612051347" defer></script>
+<script src="../assets/app.js?v=202612051347" defer></script>
+<script src="../assets/carry.js?v=202612051347" defer></script>
 </body>
 </html>
