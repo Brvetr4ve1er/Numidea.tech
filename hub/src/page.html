@@ -64,6 +64,7 @@
      rewraps under the eye (the Arabic atlases' hero moved 24px, CLS 0.026). -->
 <script>(function(){var d=document.documentElement,L=['fr','en','ar'],P=d.getAttribute('data-l10n')||'fr',l=P,q=null,s=null;d.classList.add('js');
 try{var tx=localStorage.getItem('numidea-text');if(tx==='1'||tx==='2')d.setAttribute('data-text',tx);}catch(e){}
+try{if(localStorage.getItem('numidea-calm')==='1')d.setAttribute('data-calm','');if(localStorage.getItem('numidea-contrast')==='1')d.setAttribute('data-contrast','');}catch(e){}
 try{q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase()||null;}catch(e){}
 if(P==='fr'){try{s=localStorage.getItem('numidea-lang');}catch(e){}}
 if(q&&L.indexOf(q)!==-1)l=q;else if(s&&L.indexOf(s)!==-1)l=s;
@@ -1043,6 +1044,10 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
     <button type="button" class="ts-btn" data-ts="0" aria-pressed="true" data-i18n-aria="door.textSize0">A</button>
     <button type="button" class="ts-btn" data-ts="1" aria-pressed="false" data-i18n-aria="door.textSize1">A+</button>
     <button type="button" class="ts-btn" data-ts="2" aria-pressed="false" data-i18n-aria="door.textSize2">A++</button>
+  </div>
+  <div class="st-size st-comfort" role="group" data-i18n-aria="door.comfort">
+    <button type="button" class="cmf-btn" data-cf="calm" aria-pressed="false" data-i18n="door.calm"></button>
+    <button type="button" class="cmf-btn" data-cf="contrast" aria-pressed="false" data-i18n="door.contrast"></button>
   </div>
   <div class="st-menu__foot">
     <div class="st-lang" role="group" data-i18n-aria="nav.lang">

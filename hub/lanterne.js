@@ -22,6 +22,25 @@
   var t = function (k, v) { var D = dict(); return fills(D[k] != null ? D[k] : (FR[k] != null ? FR[k] : ''), v); };
   var rules = null;
   var tp = function (base, n, v) { var c = rules.select(n); return t(has(base + '.' + c) ? base + '.' + c : base + '.other', v); };
+  /* Comfort (the Menu's two switches, 2026-12-04, navbar round two): less motion (html[data-calm]) and strong
+     contrast (html[data-contrast]), each kept (numidea-calm, numidea-contrast) so the choice follows the visitor
+     across the site, the Studio and the Lanterne included; every head script restores them before paint */
+  (function () {
+    var btns = [].slice.call(document.querySelectorAll('.cmf-btn'));
+    if (!btns.length) return;
+    var d = document.documentElement, KEY = { calm: 'numidea-calm', contrast: 'numidea-contrast' };
+    var show = function () { btns.forEach(function (b) { b.setAttribute('aria-pressed', String(d.hasAttribute('data-' + b.getAttribute('data-cf')))); }); };
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-cf'), on = !d.hasAttribute('data-' + k);
+        if (on) d.setAttribute('data-' + k, ''); else d.removeAttribute('data-' + k);
+        try { if (on) localStorage.setItem(KEY[k], '1'); else localStorage.removeItem(KEY[k]); } catch (e) {}
+        if (k === 'calm' && on) document.documentElement.classList.add('motion-off');
+        show();
+      });
+    });
+    show();
+  })();
   /* text size (the Menu's A / A+ / A++, 2026-11-28, as on the Studio's sheet: hub/app.js): html[data-text] scales the
      root, kept in numidea-text so the choice follows the visitor across the site; the head restores it before paint */
   (function () {
@@ -155,6 +174,7 @@
     /* the mast's toggle, and the Menu's on phones (L-15) */
     var btns = $$('[data-lt-motion]');
     try { if (sessionStorage.getItem('numidea-motion') === 'off') root.classList.add('motion-off'); } catch (e) {}
+    if (root.hasAttribute('data-calm')) root.classList.add('motion-off');   // the Menu's "less motion" (2026-12-04)
     var reset = function (n) { n.classList.remove('is-tracking'); n.style.setProperty('--px', '0px'); n.style.setProperty('--py', '0px'); };
     var sync = function () {
       btns.forEach(function (btn) { btn.hidden = reduce.matches; btn.setAttribute('aria-pressed', String(!root.classList.contains('motion-off'))); });

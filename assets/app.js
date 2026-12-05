@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-calm');   // the Menu's "less motion" counts as the system's (2026-12-04)
   // the site's tempo (the stylesheets' --m-* tokens): 90 BPM, a beat of 667 ms;
   // M(n) is n eighths of a beat, Q() rounds a drawn time to the nearest sixteenth
   var BEAT = 2000 / 3;
@@ -668,6 +668,7 @@
     // A modal dialog: while open, everything behind it is inert (aria-modal is
     // not honoured everywhere; inert is), Tab stays inside, and closing returns
     // focus to the toggle unless a link click is taking the reader elsewhere.
+    var menuWatch = null;
     function setMenu(open, keepFocus) {
       if (!menu || open === menu.classList.contains('open')) return;
       menu.classList.toggle('open', open);
@@ -678,6 +679,12 @@
       Array.prototype.forEach.call(document.body.children, function (el) {
         if (el !== menu && !el.contains(menu) && el.tagName !== 'SCRIPT') el.inert = open;
       });
+      // what lands in <body> while the menu is open (Kūro's paw marks, the cast dock: loaded on idle, later on a slow
+      // first visit) is inert too, or it joins the Tab order behind the dialog (2026-12-04, full verify, ar/ 1280)
+      if (open && window.MutationObserver) {
+        menuWatch = menuWatch || new MutationObserver(function (rs) { rs.forEach(function (r) { [].forEach.call(r.addedNodes, function (el) { if (el.nodeType === 1 && el !== menu && el.tagName !== 'SCRIPT') el.inert = true; }); }); });
+        menuWatch.observe(document.body, { childList: true });
+      } else if (menuWatch) menuWatch.disconnect();
       // the menu itself leaves the Tab order the moment it starts to close:
       // it stays painted for its slide-out (styles.css), and a Tab pressed
       // then landed inside it, on a link about to vanish under the focus
@@ -699,6 +706,26 @@
     // five doors do not (Services, Aperçu gratuit, Fondateur, FAQ, Le monde),
     // so a viewport grown past 960 no longer closes the menu (it used to,
     // when the menu was hidden there and stayed open invisible)
+
+    /* Comfort (the Menu's two switches, 2026-12-04, navbar round two): less motion (html[data-calm]) and strong
+       contrast (html[data-contrast]), each kept (numidea-calm, numidea-contrast) so the choice follows the visitor
+       across the site, the Studio and the Lanterne included; every head script restores them before paint */
+    (function () {
+      var btns = [].slice.call(document.querySelectorAll('.cmf-btn'));
+      if (!btns.length) return;
+      var d = document.documentElement, KEY = { calm: 'numidea-calm', contrast: 'numidea-contrast' };
+      var show = function () { btns.forEach(function (b) { b.setAttribute('aria-pressed', String(d.hasAttribute('data-' + b.getAttribute('data-cf')))); }); };
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-cf'), on = !d.hasAttribute('data-' + k);
+          if (on) d.setAttribute('data-' + k, ''); else d.removeAttribute('data-' + k);
+          try { if (on) localStorage.setItem(KEY[k], '1'); else localStorage.removeItem(KEY[k]); } catch (e) {}
+          if (k === 'calm') reduceMotion = on || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          show();
+        });
+      });
+      show();
+    })();
 
     /* Text size (the menu's A / A+ / A++): html[data-text] scales the root
        size (styles.css), so every rem on the page grows with it. The step is

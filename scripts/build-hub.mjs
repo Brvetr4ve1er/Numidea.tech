@@ -55,6 +55,7 @@
  * no dates, so two runs leave no diff.
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync } from 'node:fs';
+import { dress } from './lib/doors.mjs';
 import { join, dirname, relative, posix } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BASE } from './site.mjs';
@@ -428,6 +429,7 @@ const used = new Set(), PAGE_KEYS = {};
 // holes, then the dictionary's French: the same steps for the Studio and for the manual
 function fill(html, name, lang = 'fr') {
   html = html.replace(/\{\{([a-zA-Z][a-zA-Z0-9.]*)\}\}/g, (all, k) => { if (k === 'fr' && name === 'manuel.html') k = 'frManual'; if (holes[k] == null) { fail(`${name}: unknown hole {{${k}}}`); return all; } return holes[k]; });
+  html = dress(html);   // the doors' pictures and the phone tabs, once the holes are in (scripts/lib/doors.mjs, 2026-12-04)
   // a template line that is all hole (caseCss with no case css yet) leaves no blank line
   html = html.replace(/\n\n(?=<script type="application\/ld\+json">)/, '\n');
   const mine = new Set();

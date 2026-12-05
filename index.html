@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-Mf4LUi9rSsJFoVOqDUVT5PzGhuYIu8rrhk9lV9848XI=' 'sha256-o3G8PYtC821qn4/uYA2DYsKtTQvoDF38y6EFov+w7GI=' 'sha256-Nqnn8clbgv+5l0PgxcTOldg8mkMKrFn4TvPL+rYUUGg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-NKEPVgIqFZZ07znaHCjEsp6JrR6IPUHIcw7wdL8ShhY=' 'sha256-o3G8PYtC821qn4/uYA2DYsKtTQvoDF38y6EFov+w7GI=' 'sha256-Nqnn8clbgv+5l0PgxcTOldg8mkMKrFn4TvPL+rYUUGg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title>Création de sites web en Algérie | Numidea Labs</title>
 <meta name="description" content="Création de sites web en français, anglais et arabe, dès 90 000 DA. Voyez votre page d’accueil avant de payer. Studio à Bordj Bou Arréridj, Algérie.">
 <meta name="theme-color" content="#211E1B">
@@ -274,6 +274,8 @@
     /* Text size (the menu's A / A+ / A++): the stored step, 1 or 2, before
        paint, so a visitor who chose it never sees the page jump */
     try { var tx = localStorage.getItem('numidea-text'); if (tx === '1' || tx === '2') d.setAttribute('data-text', tx); } catch (e) {}
+    /* comfort (the Menu's switches): less motion and strong contrast, before paint as the text size */
+    try { if (localStorage.getItem('numidea-calm') === '1') d.setAttribute('data-calm', ''); if (localStorage.getItem('numidea-contrast') === '1') d.setAttribute('data-contrast', ''); } catch (e) {}
     var bar = document.querySelector('meta[name="theme-color"]');
     if (bar) bar.setAttribute('content', VOID[th]);
     /* illustration masks load lazily (app.js adds .lz-on near the viewport);
@@ -309,12 +311,12 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="assets/fonts.css?v=202612041811">
+<link rel="stylesheet" href="assets/fonts.css?v=202612050911">
 <!-- themes first: theme blocks are :root[data-theme] (0,2,0); styles.css only reads them -->
-<link rel="stylesheet" href="assets/themes.css?v=202612041811">
+<link rel="stylesheet" href="assets/themes.css?v=202612050911">
 <!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
      the full sheet loads right before <main>, below -->
-<link rel="stylesheet" href="assets/home-first.css?v=202612041811">
+<link rel="stylesheet" href="assets/home-first.css?v=202612050911">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -435,12 +437,12 @@
   <!-- the same five doors as the bar, then La Bible, each with its plain
        line under the name (menu.*.sub, the home menu card's), so a name
        like "La Lanterne" says what it is to someone who has never been -->
-  <a href="#work" class="menu-door"><span data-i18n="menu.travaux.label">Travaux</span><small data-i18n="menu.travaux.sub">Les sites livrés</small></a>
-  <a href="#pricing" class="menu-door"><span data-i18n="nav.pricing">Tarifs</span><small data-i18n="menu.tarifs.sub">Prix fixe, écrit avant</small></a>
-  <a href="hub/lanterne/" class="menu-door"><span data-i18n="menu.lanterne.label">La Lanterne</span><small data-i18n="menu.lanterne.sub">Les cours</small></a>
-  <a href="hub/" class="menu-door"><span data-i18n="menu.atelier.label">L’Atelier</span><small data-i18n="menu.atelier.sub">Outils, démos, coulisses</small></a>
-  <a href="hub/bible/" class="menu-door"><span data-i18n="menu.bible.label">La Bible</span><small data-i18n="menu.bible.sub">Qui je suis, et le chat</small></a>
-  <a href="#contact" class="menu-door"><span data-i18n="nav.contact">Contact</span><small data-i18n="menu.contact.sub">WhatsApp, en direct</small></a>
+  <a href="#work" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">Travaux</span><small data-i18n="menu.travaux.sub">Les sites livrés</small></a>
+  <a href="#pricing" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="nav.pricing">Tarifs</span><small data-i18n="menu.tarifs.sub">Prix fixe, écrit avant</small></a>
+  <a href="hub/lanterne/" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="menu.lanterne.label">La Lanterne</span><small data-i18n="menu.lanterne.sub">Les cours</small></a>
+  <a href="hub/" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="menu.atelier.label">L’Atelier</span><small data-i18n="menu.atelier.sub">Outils, démos, coulisses</small></a>
+  <a href="hub/bible/" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-book"/></svg><span data-i18n="menu.bible.label">La Bible</span><small data-i18n="menu.bible.sub">Qui je suis, et le chat</small></a>
+  <a href="#contact" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="nav.contact">Contact</span><small data-i18n="menu.contact.sub">WhatsApp, en direct</small></a>
   <!-- the rest of the home, under a rule: plain links -->
   <span class="menu-sep" aria-hidden="true"></span>
   <div class="menu-more">
@@ -459,6 +461,11 @@
     <button type="button" class="ts-btn" data-ts="0" aria-pressed="true" aria-label="Normale" data-i18n-aria="ui.textSize0">A</button>
     <button type="button" class="ts-btn" data-ts="1" aria-pressed="false" aria-label="Grande" data-i18n-aria="ui.textSize1">A+</button>
     <button type="button" class="ts-btn" data-ts="2" aria-pressed="false" aria-label="Très grande" data-i18n-aria="ui.textSize2">A++</button>
+  </div>
+  <!-- comfort (2026-12-04, navbar round two): less motion, strong contrast; kept and restored as the text size -->
+  <div class="comfort js-only" role="group" aria-label="Confort de lecture" data-i18n-aria="ui.comfort">
+    <button type="button" class="cmf-btn" data-cf="calm" aria-pressed="false" data-i18n="ui.calm">Moins d’animation</button>
+    <button type="button" class="cmf-btn" data-cf="contrast" aria-pressed="false" data-i18n="ui.contrast">Contraste fort</button>
   </div>
   <img class="menu-kuro" src="assets/kit/art/kuro/react/loaf.webp" alt="" width="240" height="240" loading="lazy">
   <!-- the two ways to start, pinned at the foot of the menu (styles.css
@@ -486,8 +493,8 @@
      (the empty script makes Firefox wait too). scripts/build-first.mjs says
      more. (menu.css came again after it until 2026-11-28, when the menu
      moved to the Studio.) -->
-<link rel="stylesheet" href="assets/styles.css?v=202612041811">
-<link rel="stylesheet" href="assets/dawn/dawn.css?v=202612041811">
+<link rel="stylesheet" href="assets/styles.css?v=202612050911">
+<link rel="stylesheet" href="assets/dawn/dawn.css?v=202612050911">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -1495,10 +1502,10 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="assets/i18n/fr.js?v=202612041811" defer></script>
+<script src="assets/i18n/fr.js?v=202612050911" defer></script>
 
-<script src="assets/app.js?v=202612041811" defer></script>
-<script src="assets/carry.js?v=202612041811" defer></script>
+<script src="assets/app.js?v=202612050911" defer></script>
+<script src="assets/carry.js?v=202612050911" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">

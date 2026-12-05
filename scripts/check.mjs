@@ -1512,7 +1512,7 @@ runtimeDeps.length
     // had 4,500 bytes; measured with its comments and the language and Mouvement watches), and web3.html, which carries two
     // objects and two panels (246,015 measured, over the hub/lanterne row's 245 kB; that row stays for the other pages)
     'hub/lanterne-objects.js': 7 * kB, // 6,549 on 2026-11-24 (lb2 fix round 1: a toggle's caption per state)
-    'hub/lanterne/web3.html': 260 * kB, // 252,630 on 2026-11-26 (two objects, two panels, the game card's words); was a byte-exact ceiling
+    'hub/lanterne/web3.html': 264 * kB, // 262,253 on 2026-12-04 (the doors' pictures and the phone tabs, scripts/lib/doors.mjs); 252,630 on 2026-11-26 (two objects, two panels, the game card's words); was a byte-exact ceiling
     'hub/radio.js': 9 * kB,          // 8,014
     // la carte's sheet, the Studio's services catalogue (2026-11-21, measured + 10%)
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
