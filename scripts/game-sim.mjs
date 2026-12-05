@@ -78,6 +78,20 @@ const arcadeBroken = P().encre - beforeArcade;
 delete keys[D.arcade.key];
 console.log(`  + three arcade games cleared: +${arcadeGain} Encre`);
 
+// the missions (hub/lesson.js, 2026-12-05): a passed test pays once, on the best score; a failed or broken one pays nothing
+const bq = D.books.find((b) => b.slug === 'banque'), msKey = bq.store + '-ms', msIds = D.missions.banque;
+const beforeMs = P().encre;
+keys[msKey] = { 'b1-pay': { tr: { s: 3.5, n: 4, b: 3.5 } }, b2: { tr: { s: 1, n: 3 } }, b3: { ex: 1 }, nope: { tr: { s: 3, n: 3 } } };
+const msGain = P().encre - beforeMs;
+keys[msKey]['b1-pay'].tr = { s: 1, n: 4, b: 3.5 };
+const msRetake = P().encre - beforeMs;
+keys[msKey]['b1-pay'].tr = { s: 1, n: 4 };
+const msLost = P().encre - beforeMs;
+keys[msKey] = 'broken';
+const msBroken = P().encre - beforeMs;
+delete keys[msKey];
+console.log(`  + one mission test passed, one failed: +${msGain} Encre`);
+
 console.log('\nminutes to each rank');
 let prev = 0, worst = 0;
 for (let r = 2; r <= N; r++) {
@@ -90,6 +104,11 @@ console.log('\nthe tuning rules');
 ok(arcadeGain === 3 * D.pts.arcade, `an arcade game pays ${D.pts.arcade} Encre once, only the known games count (3 cleared: +${arcadeGain})`);
 ok(arcadeAgain === arcadeGain, 'a best score or a replay never pays more Encre');
 ok(arcadeBroken === 0, 'a broken arcade save pays nothing and breaks nothing');
+ok(msIds.includes('b1-pay') && D.pts.mission > 0, `missions are listed (${msIds.join(', ')}) and a passed one pays ${D.pts.mission} Encre`);
+ok(msGain === D.pts.mission, `only a passed test pays, once (a failed one and an unknown id pay nothing: +${msGain})`);
+ok(msRetake === msGain, 'a worse retake never takes the Encre back (the best score is kept)');
+ok(msLost === 0, 'a save without a best score and below the bar pays nothing');
+ok(msBroken === 0, 'a broken mission save pays nothing and breaks nothing');
 ok(reached[2] === MIN_PER_DISTRICT, 'rank 2 on the first lesson');
 ok(firstBookRank >= 3, `rank 3 or more by the end of the first book (rank ${firstBookRank} at ${firstBookMin} min)`);
 ok(atlasOnly >= D.ranks[N - 1].at, `the top rank on the atlases alone (${atlasOnly} ≥ ${D.ranks[N - 1].at})`);

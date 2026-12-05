@@ -65,7 +65,11 @@
   },
   "wait": "pending",
   "bal": "Balance shown",
-  "fake": "Invented example"
+  "fake": "Invented example",
+  "def": "Defensible.",
+  "defNote": "It’s not the best move: look for a better one.",
+  "better": "The better move:",
+  "srcK": "Sources, checked on {d}"
  },
  "missions": {
   "b2": {
@@ -112,7 +116,7 @@
       },
       {
        "h": "Verdict and action",
-       "t": "Trap. I don’t touch the link. I open BaridiMob myself: if everything is normal, I delete the text and report it."
+       "t": "Trap. I don’t touch the link. I open my bank’s app myself: if everything is normal, I delete the text and report it."
       }
      ]
     },
@@ -157,12 +161,14 @@
        "o": [
         {
          "t": "Genuine",
-         "why": "A small amount doesn’t make a message honest. It wants you to pay through its link: your card number is what it’s after."
+         "why": "A small amount doesn’t make a message honest. It wants you to pay through its link: your card number is what it’s after.",
+         "then": "You’d follow the link and hand over your card for 150 DA."
         },
         {
          "t": "Trap",
-         "why": "Yes. Pay before receiving, through a link, under a deadline: all three signs are there.",
-         "ok": 1
+         "why": "Pay before receiving, through a link, under a deadline: all three signs are there.",
+         "ok": 1,
+         "then": "You leave the link alone, and nothing is debited."
         }
        ]
       },
@@ -171,16 +177,19 @@
        "o": [
         {
          "t": "Pay, it’s only 150 DA",
-         "why": "The payment page captures your card number, expiry date and code. The 150 DA is just bait."
+         "why": "The payment page captures your card number, expiry date and code. The 150 DA is just bait.",
+         "then": "The page keeps your card’s number, date and code: the scammer can then pay in your place."
         },
         {
          "t": "Pay nothing, delete it and report it",
-         "why": "Yes. If you really were expecting a parcel, you’d track it on the courier’s site, typed in yourself.",
-         "ok": 1
+         "why": "If you really were expecting a parcel, you’d track it on the courier’s site, typed in yourself.",
+         "ok": 1,
+         "then": "Nothing is sent, and you track your real parcel on the carrier’s own site."
         },
         {
          "t": "Reply to ask which parcel it is",
-         "why": "Replying confirms your number is active. You’ll get more traps."
+         "why": "Replying confirms your number is active. You’ll get more traps.",
+         "then": "Your number is marked as active: more traps will follow."
         }
        ]
       }
@@ -198,12 +207,14 @@
        "o": [
         {
          "t": "Genuine: it’s the bank’s number",
-         "why": "A displayed number can be faked: that’s caller ID spoofing. And no bank asks you to read out a code you received."
+         "why": "A displayed number can be faked: that’s caller ID spoofing. And no bank asks you to read out a code you received.",
+         "then": "You read him a code that approves the operation in your place."
         },
         {
          "t": "Trap",
-         "why": "Yes. The code he wants blocks nothing: it approves the transaction for you.",
-         "ok": 1
+         "why": "The code he wants blocks nothing: it approves the transaction for you.",
+         "ok": 1,
+         "then": "You give no code, and you stay in control."
         }
        ]
       },
@@ -212,16 +223,19 @@
        "o": [
         {
          "t": "Read the code, to block it fast",
-         "why": "That code is the key to your account. Giving it authorises the payment."
+         "why": "That code is the key to your account. Giving it authorises the payment.",
+         "then": "The payment is authorised: the money leaves with your apparent consent."
         },
         {
          "t": "Hang up, then call the number on the back of the card",
-         "why": "Yes. The number you dial yourself doesn’t lie. A minute later, or from another phone.",
-         "ok": 1
+         "why": "The number you dial yourself doesn’t lie. A minute later, or from another phone.",
+         "ok": 1,
+         "then": "You speak to the real bank, which tells you whether anything is wrong."
         },
         {
          "t": "Ask for his name and staff number first",
-         "why": "He’ll give you a name and a number, both invented. Nothing he says can be checked during the call."
+         "why": "He’ll give you a name and a number, both invented. Nothing he says can be checked during the call.",
+         "then": "He gives you a made-up name, you believe it, and you stay on the line with him."
         }
        ]
       }
@@ -229,7 +243,7 @@
     },
     {
      "kind": "app",
-     "from": "BaridiMob (you opened the app yourself)",
+     "from": "Your bank app (you opened the app yourself)",
      "body": "New login to your account from an unknown device on 02/12 at 22:14. If this wasn’t you, change your password in Settings.",
      "clue": "you opened the app yourself",
      "fiable": 1,
@@ -239,12 +253,14 @@
        "o": [
         {
          "t": "Genuine",
-         "why": "Yes. It’s inside the app you opened yourself, and it asks for no link and no code.",
-         "ok": 1
+         "why": "It’s inside the app you opened yourself, and it asks for no link and no code.",
+         "ok": 1,
+         "then": "You take a real warning seriously, without panicking for nothing."
         },
         {
          "t": "A trap",
-         "why": "Nothing comes from a link or a call: it’s the official app, opened by you. The danger is real, but the message is true."
+         "why": "Nothing comes from a link or a call: it’s the official app, opened by you. The danger is real, but the message is true.",
+         "then": "You’d ignore a real signal from your bank."
         }
        ]
       },
@@ -253,16 +269,19 @@
        "o": [
         {
          "t": "Change the password in the app, then call the official number",
-         "why": "Yes. You cut off access, then warn the bank on its real number.",
-         "ok": 1
+         "why": "You cut off access, then warn the bank on its real number.",
+         "ok": 1,
+         "then": "The intruder’s access is cut, and the bank is warned."
         },
         {
          "t": "Wait and see whether money leaves",
-         "why": "Someone may have your login. Every minute counts: cut it off now."
+         "why": "Someone may have your login. Every minute counts: cut it off now.",
+         "then": "The intruder has time to prepare a transfer."
         },
         {
          "t": "Reply to the notification",
-         "why": "You can’t reply to a notification. Act in Settings and call the official number."
+         "why": "You can’t reply to a notification. Act in Settings and call the official number.",
+         "then": "Nothing reaches the bank: a notification isn’t a way to reply."
         }
        ]
       }
@@ -280,12 +299,14 @@
        "o": [
         {
          "t": "Genuine: it’s a friend",
-         "why": "Nothing proves it’s Samir. That code is for taking over YOUR WhatsApp account, then scamming your contacts."
+         "why": "Nothing proves it’s Samir. That code is for taking over YOUR WhatsApp account, then scamming your contacts.",
+         "then": "You send back a code that gives a stranger your WhatsApp account."
         },
         {
          "t": "Trap",
-         "why": "Yes. A new number, a code requested, urgency: the classic account takeover.",
-         "ok": 1
+         "why": "A new number, a code requested, urgency: the classic account takeover.",
+         "ok": 1,
+         "then": "You give nothing, and your account stays yours."
         }
        ]
       },
@@ -294,16 +315,19 @@
        "o": [
         {
          "t": "Send the code back, it costs nothing",
-         "why": "That code opens your account on his phone. Then your family gets asked for money, in your name."
+         "why": "That code opens your account on his phone. Then your family gets asked for money, in your name.",
+         "then": "He takes your account, then asks your contacts for money in your name."
         },
         {
          "t": "Send nothing and call Samir on his old number",
-         "why": "Yes. You check through a channel you already know.",
-         "ok": 1
+         "why": "You check through a channel you already know.",
+         "ok": 1,
+         "then": "You learn the truth and warn the real Samir."
         },
         {
          "t": "Ask him for proof in the chat",
-         "why": "He can invent any proof. Check outside the conversation."
+         "why": "He can invent any proof. Check outside the conversation.",
+         "then": "He supplies a fake proof, you believe it, and you give the code."
         }
        ]
       }
@@ -321,12 +345,14 @@
        "o": [
         {
          "t": "Genuine: he wants to pay",
-         "why": "To receive money you never enter your card on a link you were sent. At most you give your RIP account number, and that’s all."
+         "why": "To receive money you never enter your card on a link you were sent. At most you give your RIP account number, and that’s all.",
+         "then": "You fill in a page that collects your card."
         },
         {
          "t": "Trap",
-         "why": "Yes. The link is there to take your card, not to pay you.",
-         "ok": 1
+         "why": "The link is there to take your card, not to pay you.",
+         "ok": 1,
+         "then": "You don’t hand over your card."
         }
        ]
       },
@@ -335,16 +361,19 @@
        "o": [
         {
          "t": "Fill in the form to get paid",
-         "why": "The form empties your account instead of filling it."
+         "why": "The form empties your account instead of filling it.",
+         "then": "The phantom buyer empties your account instead of filling it."
         },
         {
          "t": "Refuse the link and suggest handing it over in person",
-         "why": "Yes. In person, or a transfer you check in the app before handing over the item.",
-         "ok": 1
+         "why": "In person, or a transfer you check in the app before handing over the item.",
+         "ok": 1,
+         "then": "The item changes hands against money you saw arrive."
         },
         {
          "t": "Send a photo of your card, it’s simpler",
-         "why": "A photo of the card is often enough to pay online in your name."
+         "why": "A photo of the card is often enough to pay online in your name.",
+         "then": "A photo is often enough to pay online in your place."
         }
        ]
       }
@@ -363,12 +392,14 @@
        "o": [
         {
          "t": "Genuine",
-         "why": "Yes. You started the transaction, and the message tells you to give the code to no one: that’s the bank doing the right thing.",
-         "ok": 1
+         "why": "You started the transaction, and the message tells you to give the code to no one: that’s the bank doing the right thing.",
+         "ok": 1,
+         "then": "You carry on with your purchase."
         },
         {
          "t": "Trap",
-         "why": "Here, you started the payment. The code arrives as expected."
+         "why": "Here, you started the payment. The code arrives as expected.",
+         "then": "You’d abandon a payment you started yourself."
         }
        ]
       },
@@ -377,16 +408,19 @@
        "o": [
         {
          "t": "Type the code on the payment page you opened",
-         "why": "Yes. This code confirms YOUR transaction, on YOUR screen.",
-         "ok": 1
+         "why": "This code confirms YOUR transaction, on YOUR screen.",
+         "ok": 1,
+         "then": "Your payment goes through."
         },
         {
          "t": "Read it to someone who calls right after “to check”",
-         "why": "If anyone asks you for this code, it’s a trap, even at the right moment."
+         "why": "If anyone asks you for this code, it’s a trap, even at the right moment.",
+         "then": "The caller approves whatever he wants with your code."
         },
         {
          "t": "Do nothing, to be safe",
-         "why": "Your payment won’t go through. The code is meant for this, typed in by you."
+         "why": "Your payment won’t go through. The code is meant for this, typed in by you.",
+         "then": "Your payment doesn’t go through, and you start over for nothing."
         }
        ]
       }
@@ -404,12 +438,14 @@
        "o": [
         {
          "t": "Genuine: it’s a refund",
-         "why": "A gift that asks for your bank details through a button, within 24 hours, is bait. The address isn’t a government one."
+         "why": "A gift that asks for your bank details through a button, within 24 hours, is bait. The address isn’t a government one.",
+         "then": "You’d click a link that collects your bank details."
         },
         {
          "t": "Trap",
-         "why": "Yes. A gift, a deadline, and a request for data through a link.",
-         "ok": 1
+         "why": "A gift, a deadline, and a request for data through a link.",
+         "ok": 1,
+         "then": "You don’t click, and your details stay with you."
         }
        ]
       },
@@ -418,16 +454,19 @@
        "o": [
         {
          "t": "Click to look, without filling anything in",
-         "why": "The page itself can trap you, and you’ll be tempted to fill it in. Don’t click."
+         "why": "The page itself can trap you, and you’ll be tempted to fill it in. Don’t click.",
+         "then": "The page can trap you the moment you click, or tempt you to fill it in."
         },
         {
          "t": "Delete it, and check with the tax office through its official channel",
-         "why": "Yes. If a refund exists, it also exists at the counter or on the site you type yourself.",
-         "ok": 1
+         "why": "If a refund exists, it also exists at the counter or on the site you type yourself.",
+         "ok": 1,
+         "then": "If a real refund exists, you find it through the official channel."
         },
         {
          "t": "Reply to ask for proof",
-         "why": "Replying confirms your address is read. You’ll get more traps."
+         "why": "Replying confirms your address is read. You’ll get more traps.",
+         "then": "Your address is confirmed as read: more traps will follow."
         }
        ]
       }
@@ -445,12 +484,14 @@
        "o": [
         {
          "t": "Genuine: there’s no link",
-         "why": "No link, but a number to call: at the other end, someone will ask for your codes. The trap just changes channel."
+         "why": "No link, but a number to call: at the other end, someone will ask for your codes. The trap just changes channel.",
+         "then": "You call a number where you’ll be asked for your codes."
         },
         {
          "t": "Trap",
-         "why": "Yes. A threat, a two-hour deadline, and a number that isn’t the official one.",
-         "ok": 1
+         "why": "A threat, a two-hour deadline, and a number that isn’t the official one.",
+         "ok": 1,
+         "then": "You don’t call the number in the message."
         }
        ]
       },
@@ -459,16 +500,19 @@
        "o": [
         {
          "t": "Call the number in the message",
-         "why": "That’s the scammer’s number. Only dial the official number you find yourself."
+         "why": "That’s the scammer’s number. Only dial the official number you find yourself.",
+         "then": "You speak to the scammer, who is ready to ask for your codes."
         },
         {
-         "t": "Open BaridiMob, and if needed call the official number",
-         "why": "Yes. Your account will tell you itself whether it’s blocked.",
-         "ok": 1
+         "t": "Open your bank’s app, and if needed call the official number",
+         "why": "Your account will tell you itself whether it’s blocked.",
+         "ok": 1,
+         "then": "Your account tells you itself whether it’s blocked."
         },
         {
          "t": "Forward the text to a friend for their opinion",
-         "why": "Forwarding spreads the trap and checks nothing."
+         "why": "Forwarding spreads the trap and checks nothing.",
+         "then": "The trap circulates, and nothing gets checked."
         }
        ]
       }
@@ -486,12 +530,14 @@
        "o": [
         {
          "t": "Genuine: it’s a real job",
-         "why": "Moving money through your account makes you a “money mule”. The money is stolen, and your name is on it."
+         "why": "Moving money through your account makes you a “money mule”. The money is stolen, and your name is on it.",
+         "then": "Your account is used to move stolen money."
         },
         {
          "t": "Trap",
-         "why": "Yes. And here you risk more than your money: the law traces the account holder.",
-         "ok": 1
+         "why": "And here you risk more than your money: the law traces the account holder.",
+         "ok": 1,
+         "then": "You stay out of a theft that would carry your name."
         }
        ]
       },
@@ -500,16 +546,19 @@
        "o": [
         {
          "t": "Accept one transfer to try it",
-         "why": "One transfer is enough to make you an accomplice to theft."
+         "why": "One transfer is enough to make you an accomplice to theft.",
+         "then": "A single transfer is enough to make you an accomplice in a theft."
         },
         {
          "t": "Refuse and give no account details",
-         "why": "Yes. No real job runs through your personal account.",
-         "ok": 1
+         "why": "No real job runs through your personal account.",
+         "ok": 1,
+         "then": "None of your account details ends up in anyone’s hands."
         },
         {
          "t": "Ask for a contract first",
-         "why": "A contract can be faked. The scheme itself is illegal."
+         "why": "A contract can be faked. The scheme itself is illegal.",
+         "then": "You think you’re protecting yourself, but the scheme is still illegal."
         }
        ]
       }
@@ -527,12 +576,14 @@
        "o": [
         {
          "t": "Genuine: he wants to help",
-         "why": "A remote support app gives him your screen: he sees your codes and acts in your place."
+         "why": "A remote support app gives him your screen: he sees your codes and acts in your place.",
+         "then": "He’d see your codes and act in your place."
         },
         {
          "t": "Trap",
-         "why": "Yes. No bank makes you install a remote-control app.",
-         "ok": 1
+         "why": "No bank makes you install a remote-control app.",
+         "ok": 1,
+         "then": "You install nothing."
         }
        ]
       },
@@ -541,16 +592,19 @@
        "o": [
         {
          "t": "Install it, but watch what he does",
-         "why": "You won’t see everything. A few seconds are enough for a transfer."
+         "why": "You won’t see everything. A few seconds are enough for a transfer.",
+         "then": "A few seconds of control are enough for a transfer."
         },
         {
          "t": "Hang up and call the official number",
-         "why": "Yes. If your app really has a problem, the bank will tell you on its real number.",
-         "ok": 1
+         "why": "If your app really has a problem, the bank will tell you on its real number.",
+         "ok": 1,
+         "then": "If your app really has a problem, the bank will tell you on its real number."
         },
         {
          "t": "Just share the screen, without installing",
-         "why": "Sharing the screen shows him your codes. Hang up."
+         "why": "Sharing the screen shows him your codes. Hang up.",
+         "then": "He sees your codes as you open them."
         }
        ]
       }
@@ -569,12 +623,14 @@
        "o": [
         {
          "t": "Genuine",
-         "why": "Yes. You were expecting it, there’s no link or code, and it sends you to the counter.",
-         "ok": 1
+         "why": "You were expecting it, there’s no link or code, and it sends you to the counter.",
+         "ok": 1,
+         "then": "You go and collect the card you were waiting for."
         },
         {
          "t": "Trap",
-         "why": "It asks nothing more than a visit to the counter, and you were waiting for this card."
+         "why": "It asks nothing more than a visit to the counter, and you were waiting for this card.",
+         "then": "You’d ignore your own card."
         }
        ]
       },
@@ -583,16 +639,19 @@
        "o": [
         {
          "t": "Go to the branch with your ID",
-         "why": "Yes. At the counter you know you’re dealing with the bank.",
-         "ok": 1
+         "why": "At the counter you know you’re dealing with the bank.",
+         "ok": 1,
+         "then": "You have the bank in front of you."
         },
         {
          "t": "Reply to the text asking them to post it to you",
-         "why": "You don’t reply to this kind of text. And a card isn’t posted on request."
+         "why": "You don’t reply to this kind of text. And a card isn’t posted on request.",
+         "then": "Your reply settles nothing, and a card isn’t sent on a simple request."
         },
         {
          "t": "Ignore it, on principle",
-         "why": "This one is real. The method is for telling them apart, not for binning everything."
+         "why": "This one is real. The method is for telling them apart, not for binning everything.",
+         "then": "Your card waits, and you see a trap where there isn’t one."
         }
        ]
       }
@@ -610,12 +669,14 @@
        "o": [
         {
          "t": "Genuine: people do win",
-         "why": "A contest you never entered, and fees to pay for a gift: that’s the bait."
+         "why": "A contest you never entered, and fees to pay for a gift: that’s the bait.",
+         "then": "You’d pay for a gift that doesn’t exist."
         },
         {
          "t": "Trap",
-         "why": "Yes. A gift, paying before receiving, a deadline.",
-         "ok": 1
+         "why": "A gift, paying before receiving, a deadline.",
+         "ok": 1,
+         "then": "You pay nothing for a gift."
         }
        ]
       },
@@ -624,16 +685,19 @@
        "o": [
         {
          "t": "Pay the 2,000 DA, the phone is worth more",
-         "why": "There is no phone. And the payment page keeps your card."
+         "why": "There is no phone. And the payment page keeps your card.",
+         "then": "You lose 2,000 DA, and the page keeps your card."
         },
         {
          "t": "Delete and report it",
-         "why": "Yes.",
-         "ok": 1
+         "why": "A message that promises a gift against a payment gets deleted: there’s nothing to verify.",
+         "ok": 1,
+         "then": "Nothing is paid and nobody has your card."
         },
         {
          "t": "Click just to see the photo of the phone",
-         "why": "The link has one purpose: getting you to pay. Don’t open it."
+         "why": "The link has one purpose: getting you to pay. Don’t open it.",
+         "then": "The link has one purpose: to bring you to the payment page."
         }
        ]
       }
@@ -654,16 +718,19 @@
         "o": [
          {
           "t": "Genuine: I vote, it’s Nadia",
-          "why": "Nadia’s account has probably already been taken over, in exactly this way. The code they want will open yours."
+          "why": "Nadia’s account has probably already been taken over, in exactly this way. The code they want will open yours.",
+          "then": "You give a code that opens your account to whoever took Nadia’s."
          },
          {
           "t": "Trap: I give no code and I call Nadia",
-          "why": "Yes. Even a friend, even their real number: a request for a code is a warning sign. A call checks, and warns Nadia.",
-          "ok": 1
+          "why": "Even a friend, even their real number: a request for a code is a warning sign. A call checks, and warns Nadia.",
+          "ok": 1,
+          "then": "You keep your account and warn Nadia that hers has been taken."
          },
          {
           "t": "Genuine: I vote, but I don’t give my number",
-          "why": "The page’s only purpose is to get your number and code. Don’t open it; call Nadia."
+          "why": "The page’s only purpose is to get your number and code. Don’t open it; call Nadia.",
+          "then": "The page has no other purpose than to take your number and your code."
          }
         ]
        }
@@ -681,16 +748,19 @@
         "o": [
          {
           "t": "Genuine: I give my date of birth, not the digits",
-          "why": "Even partial information helps the scammer, and he’ll push for the rest. Hang up."
+          "why": "Even partial information helps the scammer, and he’ll push for the rest. Hang up.",
+          "then": "The scammer has a piece of your data and will ask for the rest."
          },
          {
           "t": "Trap: I hang up and call the branch on its official number",
-          "why": "Yes. The three digits on the back are never given to anyone. A renewal is done at the counter.",
-          "ok": 1
+          "why": "The three digits on the back are never given to anyone. A renewal is done at the counter.",
+          "ok": 1,
+          "then": "He gets nothing, and the branch handles the renewal at the counter."
          },
          {
           "t": "Genuine: my card really is expiring soon",
-          "why": "He may have guessed, or read the date on an old photo. What he asks for is still off-limits."
+          "why": "He may have guessed, or read the date on an old photo. What he asks for is still off-limits.",
+          "then": "You’d believe his call because he guessed a plausible date."
          }
         ]
        }
@@ -698,7 +768,7 @@
      },
      {
       "kind": "app",
-      "from": "BaridiMob (you opened the app yourself)",
+      "from": "Your bank app (you opened the app yourself)",
       "body": "Transfer received: 12,000 DA from BENALI KARIM, reference 7A21-993.",
       "clue": "you opened the app yourself",
       "fiable": 1,
@@ -709,16 +779,19 @@
         "o": [
          {
           "t": "Genuine: the money’s arrived, I thank Karim",
-          "why": "Yes. You were expecting it, and you read it in the app you opened yourself. Nothing to do.",
-          "ok": 1
+          "why": "You were expecting it, and you read it in the app you opened yourself. Nothing to do.",
+          "ok": 1,
+          "then": "You thank Karim, and there is nothing else to do."
          },
          {
           "t": "Trap: I pay it back at once, just in case",
-          "why": "Nothing asks you to send money back. The overpayment trick starts with a request: here there isn’t one."
+          "why": "Nothing asks you to send money back. The overpayment trick starts with a request: here there isn’t one.",
+          "then": "You send back money nobody has asked for."
          },
          {
           "t": "Trap: I call the bank to freeze the account",
-          "why": "This message is true and expected. The method is for sorting, not for blocking everything."
+          "why": "This message is true and expected. The method is for sorting, not for blocking everything.",
+          "then": "You block an account for no reason and cut yourself off from your money."
          }
         ]
        }
@@ -758,7 +831,7 @@
       "bal": "62,000 DA",
       "lines": [
        {
-        "t": "Mobilis top-up",
+        "t": "Phone top-up",
         "a": "−1,000 DA",
         "s": "wait"
        },
@@ -818,16 +891,19 @@
        "o": [
         {
          "t": "35,000 DA",
-         "why": "That’s the balance: it still counts the 4,200 DA of shopping, already set aside."
+         "why": "That’s the balance: it still counts the 4,200 DA of shopping, already set aside.",
+         "then": "You’d count 4,200 DA of groceries that are already set aside."
         },
         {
          "t": "30,800 DA",
-         "why": "Yes: 35,000 − 4,200. The withdrawal is already taken out of the balance.",
-         "ok": 1
+         "why": "35,000 − 4,200. The withdrawal is already taken out of the balance.",
+         "ok": 1,
+         "then": "You know what you can really still spend."
         },
         {
          "t": "25,800 DA",
-         "why": "The withdrawal isn’t pending: it’s already out of the balance. Don’t subtract it twice."
+         "why": "The withdrawal isn’t pending: it’s already out of the balance. Don’t subtract it twice.",
+         "then": "You’d think you’re poorer than you are and skip a purchase you could make."
         }
        ]
       },
@@ -836,12 +912,14 @@
        "o": [
         {
          "t": "None, I recognise everything",
-         "why": "Yes. The shopping and the withdrawal are yours.",
-         "ok": 1
+         "why": "The shopping and the withdrawal are yours.",
+         "ok": 1,
+         "then": "You block nothing needlessly and keep your card."
         },
         {
          "t": "The ATM withdrawal",
-         "why": "You made it yourself: nothing unusual."
+         "why": "You made it yourself: nothing unusual.",
+         "then": "You’d raise the alarm over a withdrawal that is yours."
         }
        ]
       }
@@ -869,16 +947,19 @@
        "o": [
         {
          "t": "20,450 DA",
-         "why": "Yes: 20,500 − 50.",
-         "ok": 1
+         "why": "20,500 − 50.",
+         "ok": 1,
+         "then": "You know 20,450 DA are really free."
         },
         {
          "t": "17,350 DA",
-         "why": "The bill has already gone through: it’s in the balance. Only pending items come off."
+         "why": "The bill has already gone through: it’s in the balance. Only pending items come off.",
+         "then": "You’d subtract the 3,100 DA bill, which has already gone through, and think you have less than you do."
         },
         {
          "t": "20,500 DA",
-         "why": "The pending 50 DA is already set aside."
+         "why": "The pending 50 DA is already set aside.",
+         "then": "You’d ignore the pending amount: with a larger one, you’d spend money already set aside."
         }
        ]
       },
@@ -887,12 +968,14 @@
        "o": [
         {
          "t": "Nothing, it’s only 50 DA",
-         "why": "A small unknown amount is often a test: checking the card works before the big charge."
+         "why": "A small unknown amount is often a test: checking the card works before the big charge.",
+         "then": "If it’s a test, the big debit follows and you find out afterwards."
         },
         {
          "t": "Block the card and call the official number",
-         "why": "Yes. The small test often comes before a big charge: act now.",
-         "ok": 1
+         "why": "The small test often comes before a big charge: act now.",
+         "ok": 1,
+         "then": "The next attempt fails: whoever copied the card can no longer use it."
         }
        ]
       }
@@ -921,16 +1004,19 @@
        "o": [
         {
          "t": "23,000 DA",
-         "why": "You’ve only taken off one of the two transfers. Both are pending: 48,000 − 50,000 = −2,000 DA."
+         "why": "You’ve only taken off one of the two transfers. Both are pending: 48,000 − 50,000 = −2,000 DA.",
+         "then": "You’d think you have 23,000 DA; if both transfers go through, you slip into overdraft without seeing it coming."
         },
         {
          "t": "Nothing: the account will go to −2,000 DA",
-         "why": "Yes: two lots of 25,000 DA are pending. If both go through, you’re overdrawn.",
-         "ok": 1
+         "why": "Two lots of 25,000 DA are pending. If both go through, you’re overdrawn.",
+         "ok": 1,
+         "then": "You spend nothing and avoid the overdraft."
         },
         {
          "t": "48,000 DA",
-         "why": "The balance doesn’t yet count the two pending transfers."
+         "why": "The balance doesn’t yet count the two pending transfers.",
+         "then": "You’d spend money already promised to the two transfers."
         }
        ]
       },
@@ -939,12 +1025,14 @@
        "o": [
         {
          "t": "Nothing, the bank will fix it",
-         "why": "A duplicate can go through. Report it while it’s still pending."
+         "why": "A duplicate can go through. Report it while it’s still pending.",
+         "then": "The duplicate goes through, and you have to get the money back afterwards."
         },
         {
          "t": "Report the duplicate through the app or the official number",
-         "why": "Yes. A transfer sent twice is easier to cancel before it’s executed.",
-         "ok": 1
+         "why": "A transfer sent twice is easier to cancel before it’s executed.",
+         "ok": 1,
+         "then": "The duplicate transfer can be stopped before it is executed."
         }
        ]
       }
@@ -956,7 +1044,7 @@
      "bal": "15,000 DA",
      "lines": [
       {
-       "t": "Djezzy top-up",
+       "t": "Phone top-up",
        "a": "−500 DA",
        "s": "wait"
       }
@@ -969,16 +1057,19 @@
        "o": [
         {
          "t": "14,500 DA",
-         "why": "Yes: 15,000 − 500.",
-         "ok": 1
+         "why": "15,000 − 500.",
+         "ok": 1,
+         "then": "You know 14,500 DA are free."
         },
         {
          "t": "15,500 DA",
-         "why": "A pending transaction comes off; it isn’t added."
+         "why": "A pending transaction comes off; it isn’t added.",
+         "then": "You’d think you have 1,000 DA more than you do."
         },
         {
          "t": "15,000 DA",
-         "why": "The top-up is already set aside."
+         "why": "The top-up is already set aside.",
+         "then": "You’d ignore the top-up already set aside: you’d overspend by 500 DA."
         }
        ]
       },
@@ -987,12 +1078,14 @@
        "o": [
         {
          "t": "Yes, easily",
-         "why": "Yes: 1,800 DA out of 14,500 available.",
-         "ok": 1
+         "why": "1,800 DA out of 14,500 available.",
+         "ok": 1,
+         "then": "You buy the ticket without a worry."
         },
         {
          "t": "No",
-         "why": "14,500 DA available is enough."
+         "why": "14,500 DA available is enough.",
+         "then": "You’d give up a ticket you can afford."
         }
        ]
       }
@@ -1017,16 +1110,19 @@
        "o": [
         {
          "t": "1,500 DA",
-         "why": "Yes: 9,000 − 7,500.",
-         "ok": 1
+         "why": "9,000 − 7,500.",
+         "ok": 1,
+         "then": "You know you have almost nothing free."
         },
         {
          "t": "9,000 DA",
-         "why": "The 7,500 DA is already set aside."
+         "why": "The 7,500 DA is already set aside.",
+         "then": "You’d spend 7,500 DA that are already set aside."
         },
         {
          "t": "16,500 DA",
-         "why": "Pending amounts come off."
+         "why": "Pending amounts come off.",
+         "then": "You’d think you have 16,500 DA free instead of 1,500: a payment would be refused or you’d go overdrawn."
         }
        ]
       },
@@ -1035,12 +1131,14 @@
        "o": [
         {
          "t": "Wait for the line to go through and see",
-         "why": "A card payment in a city you’re not in: your card may have been copied. Act now."
+         "why": "A card payment in a city you’re not in: your card may have been copied. Act now.",
+         "then": "If the card is copied, more payments go through while you wait."
         },
         {
          "t": "Block the card in the app, then call the official number",
-         "why": "Yes. Block first, explain afterwards.",
-         "ok": 1
+         "why": "Block first, explain afterwards.",
+         "ok": 1,
+         "then": "The copied card can no longer be used, and the bank has your report."
         }
        ]
       }
@@ -1065,12 +1163,14 @@
        "o": [
         {
          "t": "67,300 DA",
-         "why": "A “pending” transfer isn’t yours: it can still disappear."
+         "why": "A “pending” transfer isn’t yours: it can still disappear.",
+         "then": "You’d spend 40,000 DA that can still vanish."
         },
         {
          "t": "27,300 DA",
-         "why": "Yes. Pending money doesn’t count until it has actually arrived.",
-         "ok": 1
+         "why": "Pending money doesn’t count until it has actually arrived.",
+         "ok": 1,
+         "then": "You count only the money that has really arrived."
         }
        ]
       },
@@ -1079,12 +1179,14 @@
        "o": [
         {
          "t": "Send back 15,000 DA right away, it’s the honest thing",
-         "why": "If the transfer is cancelled, you lose the 15,000 DA you sent: that’s the overpayment trick."
+         "why": "If the transfer is cancelled, you lose the 15,000 DA you sent: that’s the overpayment trick.",
+         "then": "If the transfer is cancelled, you’ve paid 15,000 DA out of your own pocket."
         },
         {
          "t": "Wait until the transfer has really arrived, and check with the bank",
-         "why": "Yes. You send nothing back until the money is actually in the account.",
-         "ok": 1
+         "why": "You send nothing back until the money is actually in the account.",
+         "ok": 1,
+         "then": "You return nothing until the money is really there, and the bank confirms."
         }
        ]
       }
@@ -1124,16 +1226,19 @@
         "o": [
          {
           "t": "41,600 DA",
-          "why": "The balance still counts two pending payments."
+          "why": "The balance still counts two pending payments.",
+          "then": "You’d count 13,000 DA of pending payments as free."
          },
          {
           "t": "28,600 DA",
-          "why": "Yes: 41,600 − 100 − 12,900. Lines already through are in the balance.",
-          "ok": 1
+          "why": "41,600 − 100 − 12,900. Lines already through are in the balance.",
+          "ok": 1,
+          "then": "You know what Karim can really spend."
          },
          {
           "t": "22,600 DA",
-          "why": "The parts are already paid for: they’re in the balance. Don’t take them off twice."
+          "why": "The parts are already paid for: they’re in the balance. Don’t take them off twice.",
+          "then": "You’d subtract the parts that were already paid, twice."
          }
         ]
        },
@@ -1142,16 +1247,19 @@
         "o": [
          {
           "t": "He blocks his card in the app",
-          "why": "Yes. A 100 DA test followed by a big payment: someone is using his card. Block first.",
-          "ok": 1
+          "why": "A 100 DA test followed by a big payment: someone is using his card. Block first.",
+          "ok": 1,
+          "then": "The card can no longer pay while the bank investigates."
          },
          {
           "t": "He writes to GAMESTORE to complain",
-          "why": "The merchant won’t block his card. Block first, call the bank second."
+          "why": "The merchant won’t block his card. Block first, call the bank second.",
+          "then": "The card stays usable while he argues with a merchant."
          },
          {
           "t": "He waits until the end of the month to check",
-          "why": "By then, more payments can go through."
+          "why": "By then, more payments can go through.",
+          "then": "More payments go through in the meantime."
          }
         ]
        }
@@ -1192,7 +1300,7 @@
      "steps": [
       {
        "h": "Cut off",
-       "t": "The card first: he blocks it in BaridiMob, right away. More payments can follow within minutes."
+       "t": "The card first: he blocks it in his bank’s app, right away. More payments can follow within minutes."
       },
       {
        "h": "Call",
@@ -1214,24 +1322,27 @@
    "pool": [
     {
      "kind": "note",
-     "body": "Your phone has just been stolen on the bus. BaridiMob and your messages are on it.",
-     "clue": "BaridiMob and your messages are on it",
+     "body": "Your phone has just been stolen on the bus. Your bank’s app and your messages are on it.",
+     "clue": "Your bank’s app and your messages are on it",
      "qs": [
       {
        "ask": "Your first move?",
        "o": [
         {
          "t": "Go home and think it over calmly",
-         "why": "The thief may already have the screen unlocked. Every minute counts."
+         "why": "The thief may already have the screen unlocked. Every minute counts.",
+         "then": "The thief has time to act while you think it over."
         },
         {
          "t": "From another phone, call the bank to block access and the card",
-         "why": "Yes. Cut off first, from a safe device.",
-         "ok": 1
+         "why": "Cut off first, from a safe device.",
+         "ok": 1,
+         "then": "Access and card are cut off before the thief uses them."
         },
         {
          "t": "Text your own number with a message for the thief",
-         "why": "The thief won’t give anything back, and you lose time."
+         "why": "The thief won’t give anything back, and you lose time.",
+         "then": "The thief doesn’t answer, and you’ve lost minutes."
         }
        ]
       },
@@ -1240,12 +1351,14 @@
        "o": [
         {
          "t": "Have the SIM suspended by the operator, change passwords, report the theft",
-         "why": "Yes. Without the SIM, he no longer gets your codes by text.",
-         "ok": 1
+         "why": "Without the SIM, he no longer gets your codes by text.",
+         "ok": 1,
+         "then": "He no longer receives your codes, and the theft is reported."
         },
         {
          "t": "Wait and see whether money disappears",
-         "why": "Act before: afterwards, it takes longer to recover."
+         "why": "Act before: afterwards, it takes longer to recover.",
+         "then": "The thief has time to empty the account."
         }
        ]
       }
@@ -1261,12 +1374,14 @@
        "o": [
         {
          "t": "Nothing, since nothing has gone",
-         "why": "The code may have approved a new device or a scheduled transfer. Act now."
+         "why": "The code may have approved a new device or a scheduled transfer. Act now.",
+         "then": "What the code opened stays open."
         },
         {
          "t": "Call the official number and say you gave out a code",
-         "why": "Yes. The bank can cancel what the code opened.",
-         "ok": 1
+         "why": "The bank can cancel what the code opened.",
+         "ok": 1,
+         "then": "The bank can undo what the code opened."
         }
        ]
       },
@@ -1275,12 +1390,14 @@
        "o": [
         {
          "t": "“I have a small problem with my account”",
-         "why": "Too vague: the bank won’t know what to block."
+         "why": "Too vague: the bank won’t know what to block.",
+         "then": "The bank doesn’t know what to block and loses time questioning you."
         },
         {
          "t": "“At 2:05 pm I gave the code I received to a fake adviser”",
-         "why": "Yes. The time and what you gave: that’s what lets them act fast.",
-         "ok": 1
+         "why": "The time and what you gave: that’s what lets them act fast.",
+         "ok": 1,
+         "then": "The bank knows what to look for and when."
         }
        ]
       }
@@ -1296,16 +1413,19 @@
        "o": [
         {
          "t": "Pay: they know the exact amount",
-         "why": "They learned it, or it’s the same scammer. A real refund never asks for fees."
+         "why": "They learned it, or it’s the same scammer. A real refund never asks for fees.",
+         "then": "You lose money a second time, and the “recovery” never comes."
         },
         {
          "t": "Refuse, keep the evidence and follow up your complaint yourself",
-         "why": "Yes. A paid “recovery” is a second scam.",
-         "ok": 1
+         "why": "A paid “recovery” is a second scam.",
+         "ok": 1,
+         "then": "You pay nothing and keep the proof for the real procedure."
         },
         {
          "t": "Send them your complaint reference so they can move forward",
-         "why": "Your reference helps them pose as the police or the bank."
+         "why": "Your reference helps them pose as the police or the bank.",
+         "then": "They pass themselves off as the police using your real reference."
         }
        ]
       }
@@ -1321,16 +1441,19 @@
        "o": [
         {
          "t": "Turn off the phone’s internet and uninstall the app",
-         "why": "Yes. He can no longer see your screen. Then call the bank from another phone.",
-         "ok": 1
+         "why": "He can no longer see your screen. Then call the bank from another phone.",
+         "ok": 1,
+         "then": "He can no longer see your screen."
         },
         {
          "t": "Ask him to disconnect",
-         "why": "He won’t. You cut it off."
+         "why": "He won’t. You cut it off.",
+         "then": "He carries on while you wait for him to comply."
         },
         {
-         "t": "Open BaridiMob to check your balance",
-         "why": "If he can still see your screen, you’re showing him your codes."
+         "t": "Open your bank’s app to check your balance",
+         "why": "If he can still see your screen, you’re showing him your codes.",
+         "then": "He sees your codes live."
         }
        ]
       },
@@ -1339,12 +1462,14 @@
        "o": [
         {
          "t": "From another device, call the bank and change your passwords",
-         "why": "Yes. The affected phone isn’t safe until it’s been checked.",
-         "ok": 1
+         "why": "The affected phone isn’t safe until it’s been checked.",
+         "ok": 1,
+         "then": "You cut off access and warn the bank without exposing the affected phone."
         },
         {
          "t": "Keep using the phone as normal",
-         "why": "Another spy app may have been installed. Have it checked."
+         "why": "Another spy app may have been installed. Have it checked.",
+         "then": "Any spyware keeps watching you."
         }
        ]
       }
@@ -1360,12 +1485,14 @@
        "o": [
         {
          "t": "“How could you do that?”",
-         "why": "Shame keeps people quiet, and silence gives the scammer time."
+         "why": "Shame keeps people quiet, and silence gives the scammer time.",
+         "then": "She goes quiet with shame, and the scammer gains time."
         },
         {
          "t": "“It’s not your fault. Let’s call the bank together, now.”",
-         "why": "Yes. Being tricked isn’t a fault. The urgent thing is to call.",
-         "ok": 1
+         "why": "Being tricked isn’t a fault. The urgent thing is to call.",
+         "ok": 1,
+         "then": "She talks, and you call the bank together straight away."
         }
        ]
       },
@@ -1374,12 +1501,14 @@
        "o": [
         {
          "t": "Call the number on the back of her card and give the time of the call",
-         "why": "Yes.",
-         "ok": 1
+         "why": "Only the number on the back of the card leads to the real bank, and the time of the call tells it where to look.",
+         "ok": 1,
+         "then": "The bank hears the time of the call and can act."
         },
         {
          "t": "Call back the number that called her, to cancel",
-         "why": "That’s the scammer’s number. Only the official number counts."
+         "why": "That’s the scammer’s number. Only the official number counts.",
+         "then": "You call the scammer back."
         }
        ]
       }
@@ -1395,16 +1524,19 @@
        "o": [
         {
          "t": "Call the number stuck on the machine",
-         "why": "Anyone can stick a number there. This one often leads to the scammer."
+         "why": "Anyone can stick a number there. This one often leads to the scammer.",
+         "then": "You may be calling the scammer who stuck that number there."
         },
         {
          "t": "Block the card from the app or the number on the back of your own card, without leaving too quickly",
-         "why": "Yes. You alone choose the number. And never type your PIN in front of a “helper”.",
-         "ok": 1
+         "why": "You alone choose the number. And never type your PIN in front of a “helper”.",
+         "ok": 1,
+         "then": "The card is blocked through a number you chose yourself."
         },
         {
          "t": "Type your PIN again while the passer-by watches",
-         "why": "Seeing your PIN is exactly what he wants."
+         "why": "Seeing your PIN is exactly what he wants.",
+         "then": "The bystander sees your code."
         }
        ]
       }
@@ -1423,16 +1555,19 @@
         "o": [
          {
           "t": "Block the card, call the bank, keep the evidence, file a complaint, refuse the “investigator”",
-          "why": "Yes. Cut off, call, keep and report, and refuse the second wave.",
-          "ok": 1
+          "why": "Cut off, call, keep and report, and refuse the second wave.",
+          "ok": 1,
+          "then": "You cut off, warn, keep the proof and close the door on the second wave."
          },
          {
           "t": "Pay the investigator, then file a complaint if he does nothing",
-          "why": "A real investigator never asks for money. You’d lose another 1,500 DA."
+          "why": "A real investigator never asks for money. You’d lose another 1,500 DA.",
+          "then": "You lose another 1,500 DA."
          },
          {
           "t": "File a complaint on Monday, then block the card",
-          "why": "Over the weekend the card stays open to more charges. Block first: it takes a minute."
+          "why": "Over the weekend the card stays open to more charges. Block first: it takes a minute.",
+          "then": "The card stays open to more debits all weekend."
          }
         ]
        }
@@ -1440,7 +1575,15 @@
      }
     ],
     "model": "First I cut off whatever the scammer can still use, then I call the official number with the time and the amount, I keep everything and I file a complaint. And I pay no one to get my money back."
-   }
+   },
+   "facts": 1,
+   "src": [
+    {
+     "t": "Algérie360, relaying a DGSN and Gendarmerie nationale communiqué (press site, not official), 19 July 2026",
+     "u": "https://www.algerie360.com/une-nouvelle-escroquerie-cible-les-algeriens-la-police-et-la-gendarmerie-nationale-lancent-lalerte/",
+     "d": "2026-12-05"
+    }
+   ]
   },
   "bx": {
    "title": "The book’s final test",
@@ -1461,12 +1604,14 @@
         "o": [
          {
           "t": "I click: I’m expecting a new card",
-          "why": "A PIN is never typed on a link you were sent, even at the right moment. And the site belongs to dz-info.com."
+          "why": "A PIN is never typed on a link you were sent, even at the right moment. And the site belongs to dz-info.com.",
+          "then": "You type your secret code on a site that isn’t the bank’s."
          },
          {
           "t": "I don’t click; I go to the branch or open the app myself",
-          "why": "Yes. A card is collected at the counter.",
-          "ok": 1
+          "why": "A card is collected at the counter.",
+          "ok": 1,
+          "then": "You collect your card at the counter, without giving your code."
          }
         ]
        }
@@ -1495,12 +1640,14 @@
         "o": [
          {
           "t": "I send back 20,000 DA: it’s his money",
-          "why": "The transfer is still pending: if it’s cancelled, you’ll have paid 20,000 DA out of your own pocket."
+          "why": "The transfer is still pending: if it’s cancelled, you’ll have paid 20,000 DA out of your own pocket.",
+          "then": "If the transfer is cancelled, you lose 20,000 DA."
          },
          {
           "t": "I send nothing back and call my bank’s official number",
-          "why": "Yes. If there’s a real mistake, the bank will correct it itself.",
-          "ok": 1
+          "why": "If there’s a real mistake, the bank will correct it itself.",
+          "ok": 1,
+          "then": "The bank corrects a real error itself."
          }
         ]
        }
@@ -1516,12 +1663,14 @@
         "o": [
          {
           "t": "Change the password in the official app and call the bank",
-          "why": "Yes. Cut off access before it’s used.",
-          "ok": 1
+          "why": "Cut off access before it’s used.",
+          "ok": 1,
+          "then": "Access is cut off before it’s used."
          },
          {
           "t": "Wait and see whether anything happens",
-          "why": "When something happens, it will be a transfer."
+          "why": "When something happens, it will be a transfer.",
+          "then": "What happens next is a transfer."
          }
         ]
        }
@@ -1529,6 +1678,405 @@
      }
     ],
     "model": "A message proves nothing: I look at what it asks me for. Before I count my money, I take off what’s pending. And if I’ve made a mistake, I cut off, call the official number and keep everything."
+   }
+  },
+  "b1-pay": {
+   "title": "Did the payment go through?",
+   "goal": "When an online payment gives neither a clear confirmation nor a clear failure, know where to look, what to keep, and what you must not do again.",
+   "min": 9,
+   "method": [
+    {
+     "h": "1. What does this screen prove?",
+     "t": "A confirmation page, a “pending” line and a screenshot don’t prove the same thing. Only your own account history says what was debited."
+    },
+    {
+     "h": "2. What does waiting cost, what does paying again cost?",
+     "t": "Waiting a few minutes costs almost nothing. Paying twice can cost the whole amount, with no guaranteed way back."
+    },
+    {
+     "h": "3. What do I keep?",
+     "t": "The time, the amount, the reference, the merchant’s name. A screenshot proves your attempt, not that the merchant received the money."
+    },
+    {
+     "h": "What I do",
+     "t": "I look at my own account history, not a link I was sent. I don’t pay again and I don’t deliver before I’ve seen a clear line. I write to the merchant, or the client, with the reference."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "screen",
+      "from": "Lina’s account",
+      "bal": "52,000 DA",
+      "ctx": "Lina paid her order at Boutique Zahra. The page stayed blank, with no confirmation. The shop writes: “We can’t see anything.”",
+      "lines": [
+       {
+        "t": "WEB PAYMENT ZAHRA",
+        "a": "−8,900 DA",
+        "s": "wait"
+       }
+      ]
+     },
+     "steps": [
+      {
+       "h": "What each screen proves",
+       "t": "The blank page proves nothing. The history does show a ZAHRA line of 8,900 DA, pending: the money is set aside, not yet with the shop."
+      },
+      {
+       "h": "What each move costs",
+       "t": "Waiting a few minutes costs almost nothing. Paying again might take out 17,800 DA for an order of 8,900 DA, with a refund to chase."
+      },
+      {
+       "h": "What she keeps",
+       "t": "The time (7:42 pm), the amount, the line’s reference, and a screenshot of the history. The screenshot proves her attempt, not that the shop received the money."
+      },
+      {
+       "h": "The move",
+       "t": "She doesn’t pay again. She writes to the shop, through its official contact, with the time and the reference. If the line is still pending after the delay the shop announces, she calls her bank on the number of her card."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "screen",
+     "from": "Lina’s account",
+     "bal": "41,000 DA",
+     "ctx": "Lina bought headphones on Electro Souk. The page confirmed nothing. The site writes: “Payment not received.”",
+     "lines": [
+      {
+       "t": "WEB PAYMENT ELECTRO SOUK",
+       "a": "−15,000 DA",
+       "s": "wait"
+      }
+     ],
+     "clue": "WEB PAYMENT ELECTRO SOUK",
+     "qs": [
+      {
+       "ask": "What does Lina do?",
+       "o": [
+        {
+         "t": "She pays again straight away, to be safe",
+         "then": "She may see 30,000 DA leave her account for headphones worth 15,000 DA.",
+         "why": "The pending line proves the first payment exists. Paying again doubles it before she knows."
+        },
+        {
+         "t": "She waits a bit and rereads her history",
+         "then": "She loses nothing, but the site still doesn’t know she paid and may cancel the order.",
+         "why": "Waiting is careful. What’s missing is telling the site, with the reference.",
+         "def": 1
+        },
+        {
+         "t": "She keeps the time and the reference, and sends them to the site",
+         "then": "The site finds the payment, and Lina has dated proof if the line vanishes.",
+         "why": "The history proves her attempt; the reference lets the site find it.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "screen",
+     "from": "Karim’s account",
+     "bal": "33,100 DA",
+     "ctx": "Karim paid a quote online to Atelier Nour. The seller answers: “I can’t see your payment.”",
+     "lines": [
+      {
+       "t": "WEB PAYMENT ATELIER NOUR",
+       "a": "−12,500 DA"
+      }
+     ],
+     "clue": "−12,500 DA",
+     "qs": [
+      {
+       "ask": "What does Karim’s history say?",
+       "o": [
+        {
+         "t": "That the payment didn’t happen",
+         "then": "Karim would pay 12,500 DA again when his money has already left.",
+         "why": "The line went through: it’s no longer “pending”."
+        },
+        {
+         "t": "That the money left his account",
+         "then": "Karim can prove it: the problem is with the seller or in between, not in his account.",
+         "why": "A completed line proves the debit, not that the seller received it.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "What does Karim do?",
+       "o": [
+        {
+         "t": "He pays again another way to be done with it",
+         "then": "He would have paid twice, with no refund guaranteed.",
+         "why": "The first debit stays. A second payment doesn’t erase the first."
+        },
+        {
+         "t": "He answers “paid” to the seller and waits",
+         "then": "The seller still has nothing to find it with, and the conversation goes in circles.",
+         "why": "Saying so isn’t enough without something to trace the payment.",
+         "def": 1
+        },
+        {
+         "t": "He sends the time, the amount and the reference, then calls his bank if nothing moves",
+         "then": "The seller can look for the payment, and the bank has a dated file.",
+         "why": "The seller gets something to search with, the bank something to trace.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "body": "Karim paid online. The page showed “Error, try again”. Twenty minutes later, his history shows no line.",
+     "clue": "no line",
+     "qs": [
+      {
+       "ask": "What does he do?",
+       "o": [
+        {
+         "t": "He sends a photo of his card to the shop so it can take the money itself",
+         "then": "He puts his card number into a chat, and won’t get it back under his control.",
+         "why": "A photo of a card gives someone else everything needed to pay in your place."
+        },
+        {
+         "t": "He first writes to the shop to ask whether it sees anything",
+         "then": "He spends time on an answer that may be “nothing to report”.",
+         "why": "It’s careful, but a failed attempt isn’t always visible on the shop’s side.",
+         "def": 1
+        },
+        {
+         "t": "He rereads his history, then tries once more, once",
+         "then": "If a line appeared in the meantime, he sees it before paying a second time.",
+         "why": "With no line, nothing left. Rereading just before retrying catches a late debit.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "wa",
+     "from": "Boutique Zahra support",
+     "body": "Your payment failed. To validate it, send us the code you got by text within 5 minutes, or the order is lost.",
+     "clue": "send us the code you got by text",
+     "qs": [
+      {
+       "ask": "What do you do?",
+       "o": [
+        {
+         "t": "I send the code to save my order",
+         "then": "Someone can approve a payment with your card, and you’ll learn of it from the line that appears.",
+         "why": "A code sent by text authorises a payment. Giving it away authorises it."
+        },
+        {
+         "t": "I answer that I’m checking, and I ask for their official number",
+         "then": "You give nothing, but you stay in a conversation they control.",
+         "why": "Better than giving in, not as good as cutting off: your reply stays on their channel.",
+         "def": 1
+        },
+        {
+         "t": "I give no code, and I look at my history myself",
+         "then": "Your account stays closed to whoever is writing, and you see the truth on your own screen.",
+         "why": "Only your history says what went through. A message doesn’t.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "body": "You sell a logo. The client writes “It’s paid” and sends a screenshot of his app: “Transfer done”. He wants the final file right now.",
+     "clue": "screenshot",
+     "qs": [
+      {
+       "ask": "What do you do before delivering?",
+       "o": [
+        {
+         "t": "I deliver: the screenshot looks real",
+         "then": "You deliver the file, and you may have received nothing.",
+         "why": "A screenshot can be edited, or come from a transfer that was never confirmed."
+        },
+        {
+         "t": "I ask him for the transfer reference",
+         "then": "You have one more detail, not proof the money reached you.",
+         "why": "It’s a start, but a reference can be copied too.",
+         "def": 1
+        },
+        {
+         "t": "I look at my own account: a credited line, not a screenshot",
+         "then": "You deliver what you’ve really been paid for, and an honest client waits only a few minutes.",
+         "why": "Only your account says what you’ve received.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "screen",
+     "from": "Lina’s account",
+     "bal": "22,200 DA",
+     "ctx": "Lina clicked “Pay” twice. The shop has only one order.",
+     "lines": [
+      {
+       "t": "WEB PAYMENT ZAHRA",
+       "a": "−4,000 DA"
+      },
+      {
+       "t": "WEB PAYMENT ZAHRA",
+       "a": "−4,000 DA",
+       "s": "wait"
+      }
+     ],
+     "clue": "WEB PAYMENT ZAHRA",
+     "qs": [
+      {
+       "ask": "What does Lina do?",
+       "o": [
+        {
+         "t": "She pays again so the order goes through",
+         "then": "She would have three payments for one order.",
+         "why": "The shop already has a payment. A third fixes nothing."
+        },
+        {
+         "t": "She waits to see whether the pending line goes away by itself",
+         "then": "If the line stays, she notices too late, with 8,000 DA gone for a 4,000 DA order.",
+         "why": "It may happen, but nothing guarantees it.",
+         "def": 1
+        },
+        {
+         "t": "She sends both references to the shop and asks to cancel one of the payments",
+         "then": "The shop can cancel or refund one payment, and Lina doesn’t make a third.",
+         "why": "With both references, the shop sees the duplicate.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "screen",
+      "from": "Amine’s account, graphic designer",
+      "bal": "18,000 DA",
+      "ctx": "Amine sent a logo preview. The client, Mr Kadi, writes: “Transfer done, send me the final files!”",
+      "lines": [
+       {
+        "t": "INCOMING TRANSFER CLIENT KADI",
+        "a": "+25,000 DA",
+        "s": "wait"
+       }
+      ],
+      "clue": "INCOMING TRANSFER CLIENT KADI",
+      "qs": [
+       {
+        "ask": "Has the transfer arrived?",
+        "o": [
+         {
+          "t": "Yes: the line exists",
+          "then": "Amine might deliver against a line that can still change.",
+          "why": "A pending line isn’t a completed line.",
+          "def": 1
+         },
+         {
+          "t": "Not yet: the line is pending",
+          "then": "Amine doesn’t deliver on a promise, and Mr Kadi isn’t accused of anything.",
+          "why": "Only a completed line counts as money received.",
+          "ok": 1
+         },
+         {
+          "t": "No: there’s no line at all",
+          "then": "He’d accuse an honest client without looking.",
+          "why": "The line is there, pending."
+         }
+        ]
+       },
+       {
+        "ask": "What does Amine deliver now?",
+        "o": [
+         {
+          "t": "Nothing, and he writes to the client that he lied",
+          "then": "He loses an honest client over an accusation with no proof.",
+          "why": "A pending transfer is often just slow."
+         },
+         {
+          "t": "The final files, asking for a screenshot of the transfer",
+          "then": "He hands over his work against proof the client can produce without having paid.",
+          "why": "A screenshot doesn’t say the money reached him.",
+          "def": 1
+         },
+         {
+          "t": "The preview only; the final files as soon as the line has gone through",
+          "then": "The relationship goes on, and the files leave against money really received.",
+          "why": "He keeps his work until payment, and the client knows what he is waiting for.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "Lina paid for a watch online at 7:42 pm. The page froze. Her history shows a pending line of 9,500 DA. The site displays: “Order unpaid, cancelled in 10 minutes.”",
+      "clue": "cancelled in 10 minutes",
+      "qs": [
+       {
+        "ask": "What does Lina do in the ten minutes?",
+        "o": [
+         {
+          "t": "She pays again fast to save the order",
+          "then": "She would pay 19,000 DA for a 9,500 DA watch, then chase a refund.",
+          "why": "The countdown is pressure, not proof."
+         },
+         {
+          "t": "She calls her bank to cancel the payment",
+          "then": "She may cancel a legitimate payment, and the order is lost anyway.",
+          "why": "That protects the money, not the order.",
+          "def": 1
+         },
+         {
+          "t": "She writes to the site with the time, the amount and the reference, and asks it to hold the order",
+          "then": "The payment can be matched before the cancellation, and she has a dated message.",
+          "why": "The site needs the reference to match the payment.",
+          "ok": 1
+         }
+        ]
+       },
+       {
+        "ask": "What proof does she keep?",
+        "o": [
+         {
+          "t": "None: the bank keeps everything",
+          "then": "She’d write to the site with no time, no amount, no reference.",
+          "why": "The bank has its records; you need yours to write to the site."
+         },
+         {
+          "t": "A screenshot of the frozen page",
+          "then": "The site sees a stuck page, not the line proving the money is set aside.",
+          "why": "It shows the attempt, not the debit.",
+          "def": 1
+         },
+         {
+          "t": "The time, the amount and the reference of the history line",
+          "then": "The site and the bank each have something to search with.",
+          "why": "That is what lets someone find the payment.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "I look at my account history, not the page or the screenshot. I don’t pay again and I don’t deliver before I’ve seen a clear line. I keep the time, the amount and the reference, and I send them to the merchant or the client."
    }
   }
  }

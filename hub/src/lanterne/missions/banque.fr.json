@@ -65,7 +65,11 @@
   },
   "wait": "en attente",
   "bal": "Solde affiché",
-  "fake": "Exemple inventé"
+  "fake": "Exemple inventé",
+  "def": "Défendable.",
+  "defNote": "Ce n’est pas le meilleur choix : cherchez mieux.",
+  "better": "Le meilleur geste :",
+  "srcK": "Sources, vérifiées le {d}"
  },
  "missions": {
   "b2": {
@@ -112,7 +116,7 @@
       },
       {
        "h": "Verdict et geste",
-       "t": "Piège. Je ne touche pas au lien. J’ouvre BaridiMob moi-même : si tout est normal, je supprime le SMS et je le signale."
+       "t": "Piège. Je ne touche pas au lien. J’ouvre l’appli de ma banque moi-même : si tout est normal, je supprime le SMS et je le signale."
       }
      ]
     },
@@ -157,12 +161,14 @@
        "o": [
         {
          "t": "Fiable",
-         "why": "Un petit montant ne rend pas un message honnête. Il veut que vous payiez par son lien : c’est le numéro de votre carte qui l’intéresse."
+         "why": "Un petit montant ne rend pas un message honnête. Il veut que vous payiez par son lien : c’est le numéro de votre carte qui l’intéresse.",
+         "then": "Vous suivriez le lien et livreriez votre carte pour 150 DA."
         },
         {
          "t": "Piège",
-         "why": "Oui. Payer avant de recevoir, par un lien reçu, sous délai : les trois signaux sont là.",
-         "ok": 1
+         "why": "Payer avant de recevoir, par un lien reçu, sous délai : les trois signaux sont là.",
+         "ok": 1,
+         "then": "Vous ne touchez pas au lien, et rien n’est débité."
         }
        ]
       },
@@ -171,16 +177,19 @@
        "o": [
         {
          "t": "Payer, ce n’est que 150 DA",
-         "why": "La page de paiement récupère le numéro, la date et le code de votre carte. Les 150 DA ne sont que l’appât."
+         "why": "La page de paiement récupère le numéro, la date et le code de votre carte. Les 150 DA ne sont que l’appât.",
+         "then": "La page garde le numéro, la date et le code de votre carte : l’escroc peut ensuite payer à votre place."
         },
         {
          "t": "Ne rien payer, supprimer et signaler",
-         "why": "Oui. Si vous attendiez vraiment un colis, vous suivriez sur le site du transporteur tapé vous-même.",
-         "ok": 1
+         "why": "Si vous attendiez vraiment un colis, vous suivriez sur le site du transporteur tapé vous-même.",
+         "ok": 1,
+         "then": "Rien n’est envoyé, et vous suivrez votre vrai colis sur le site du transporteur."
         },
         {
          "t": "Répondre pour demander de quel colis il s’agit",
-         "why": "Répondre confirme que votre numéro est actif. Vous recevrez d’autres pièges."
+         "why": "Répondre confirme que votre numéro est actif. Vous recevrez d’autres pièges.",
+         "then": "Votre numéro est marqué comme actif : d’autres pièges suivront."
         }
        ]
       }
@@ -198,12 +207,14 @@
        "o": [
         {
          "t": "Fiable : le numéro est celui de la banque",
-         "why": "Le numéro affiché se falsifie : c’est l’usurpation de numéro. Et aucune banque ne vous demande de lire un code reçu."
+         "why": "Le numéro affiché se falsifie : c’est l’usurpation de numéro. Et aucune banque ne vous demande de lire un code reçu.",
+         "then": "Vous lui lisez un code qui valide l’opération à votre place."
         },
         {
          "t": "Piège",
-         "why": "Oui. Le code qu’il veut ne bloque rien : il valide l’opération à votre place.",
-         "ok": 1
+         "why": "Le code qu’il veut ne bloque rien : il valide l’opération à votre place.",
+         "ok": 1,
+         "then": "Vous ne donnez aucun code, et vous gardez la main."
         }
        ]
       },
@@ -212,16 +223,19 @@
        "o": [
         {
          "t": "Lire le code, pour bloquer vite",
-         "why": "Ce code est la clé de votre compte. Le donner, c’est autoriser le paiement."
+         "why": "Ce code est la clé de votre compte. Le donner, c’est autoriser le paiement.",
+         "then": "Le paiement est autorisé : l’argent part avec votre accord apparent."
         },
         {
          "t": "Raccrocher, puis appeler le numéro au dos de la carte",
-         "why": "Oui. Le numéro que vous composez vous-même ne ment pas. Une minute plus tard, ou d’un autre téléphone.",
-         "ok": 1
+         "why": "Le numéro que vous composez vous-même ne ment pas. Une minute plus tard, ou d’un autre téléphone.",
+         "ok": 1,
+         "then": "Vous parlez à la vraie banque, qui vous dit si quelque chose cloche."
         },
         {
          "t": "Lui demander son nom et son matricule d’abord",
-         "why": "Il vous donnera un nom et un matricule, inventés. Rien de ce qu’il dit ne se vérifie pendant l’appel."
+         "why": "Il vous donnera un nom et un matricule, inventés. Rien de ce qu’il dit ne se vérifie pendant l’appel.",
+         "then": "Il vous donne un faux nom, vous le croyez, et vous restez en ligne avec lui."
         }
        ]
       }
@@ -229,7 +243,7 @@
     },
     {
      "kind": "app",
-     "from": "BaridiMob (vous avez ouvert l’appli vous-même)",
+     "from": "Votre appli bancaire (vous avez ouvert l’appli vous-même)",
      "body": "Nouvelle connexion à votre compte depuis un appareil inconnu, le 02/12 à 22:14. Si ce n’est pas vous, changez votre mot de passe dans Paramètres.",
      "clue": "vous avez ouvert l’appli vous-même",
      "fiable": 1,
@@ -239,12 +253,14 @@
        "o": [
         {
          "t": "Fiable",
-         "why": "Oui. Il est dans l’appli que vous avez ouverte vous-même, et il ne demande ni lien ni code.",
-         "ok": 1
+         "why": "Il est dans l’appli que vous avez ouverte vous-même, et il ne demande ni lien ni code.",
+         "ok": 1,
+         "then": "Vous prenez au sérieux un vrai avertissement, sans paniquer pour rien."
         },
         {
          "t": "Piège",
-         "why": "Rien ne vient d’un lien ou d’un appel : c’est l’appli officielle, ouverte par vous. Le danger est réel, mais le message est vrai."
+         "why": "Rien ne vient d’un lien ou d’un appel : c’est l’appli officielle, ouverte par vous. Le danger est réel, mais le message est vrai.",
+         "then": "Vous ignoreriez un vrai signal de votre banque."
         }
        ]
       },
@@ -253,16 +269,19 @@
        "o": [
         {
          "t": "Changer le mot de passe dans l’appli, puis appeler le numéro officiel",
-         "why": "Oui. Vous coupez l’accès, puis vous prévenez la banque par son vrai numéro.",
-         "ok": 1
+         "why": "Vous coupez l’accès, puis vous prévenez la banque par son vrai numéro.",
+         "ok": 1,
+         "then": "L’accès de l’intrus est coupé, et la banque est prévenue."
         },
         {
          "t": "Attendre de voir si de l’argent part",
-         "why": "Quelqu’un a peut-être votre accès. Chaque minute compte : coupez-le maintenant."
+         "why": "Quelqu’un a peut-être votre accès. Chaque minute compte : coupez-le maintenant.",
+         "then": "L’intrus a le temps de préparer un virement."
         },
         {
          "t": "Répondre à la notification",
-         "why": "Une notification ne se répond pas. Agissez dans Paramètres et appelez le numéro officiel."
+         "why": "Une notification ne se répond pas. Agissez dans Paramètres et appelez le numéro officiel.",
+         "then": "Rien n’arrive à la banque : une notification n’est pas un canal de réponse."
         }
        ]
       }
@@ -280,12 +299,14 @@
        "o": [
         {
          "t": "Fiable : c’est un ami",
-         "why": "Rien ne prouve que c’est Samir. Ce code sert à prendre VOTRE compte WhatsApp, puis à piéger vos contacts."
+         "why": "Rien ne prouve que c’est Samir. Ce code sert à prendre VOTRE compte WhatsApp, puis à piéger vos contacts.",
+         "then": "Vous renvoyez un code qui donne votre compte WhatsApp à un inconnu."
         },
         {
          "t": "Piège",
-         "why": "Oui. Un nouveau numéro, un code demandé, de l’urgence : c’est le vol de compte classique.",
-         "ok": 1
+         "why": "Un nouveau numéro, un code demandé, de l’urgence : c’est le vol de compte classique.",
+         "ok": 1,
+         "then": "Vous ne donnez rien, et votre compte reste le vôtre."
         }
        ]
       },
@@ -294,16 +315,19 @@
        "o": [
         {
          "t": "Renvoyer le code, ça ne coûte rien",
-         "why": "Ce code ouvre votre compte sur son téléphone. Ensuite, c’est à vos proches qu’on demande de l’argent, en votre nom."
+         "why": "Ce code ouvre votre compte sur son téléphone. Ensuite, c’est à vos proches qu’on demande de l’argent, en votre nom.",
+         "then": "Il prend votre compte, puis demande de l’argent à vos proches en votre nom."
         },
         {
          "t": "Ne rien envoyer et appeler Samir sur son ancien numéro",
-         "why": "Oui. Vous vérifiez par un canal que vous connaissez déjà.",
-         "ok": 1
+         "why": "Vous vérifiez par un canal que vous connaissez déjà.",
+         "ok": 1,
+         "then": "Vous apprenez la vérité et vous prévenez le vrai Samir."
         },
         {
          "t": "Lui demander une preuve dans la conversation",
-         "why": "Il peut inventer n’importe quelle preuve. Vérifiez hors de la conversation."
+         "why": "Il peut inventer n’importe quelle preuve. Vérifiez hors de la conversation.",
+         "then": "Il fournit une fausse preuve, vous le croyez, et vous donnez le code."
         }
        ]
       }
@@ -321,12 +345,14 @@
        "o": [
         {
          "t": "Fiable : il veut payer",
-         "why": "Pour recevoir de l’argent, on n’entre jamais sa carte sur un lien reçu. On donne au plus son RIP, et c’est tout."
+         "why": "Pour recevoir de l’argent, on n’entre jamais sa carte sur un lien reçu. On donne au plus son RIP, et c’est tout.",
+         "then": "Vous remplissez une page qui récupère votre carte."
         },
         {
          "t": "Piège",
-         "why": "Oui. Le lien sert à récupérer votre carte, pas à vous payer.",
-         "ok": 1
+         "why": "Le lien sert à récupérer votre carte, pas à vous payer.",
+         "ok": 1,
+         "then": "Vous ne livrez pas votre carte."
         }
        ]
       },
@@ -335,16 +361,19 @@
        "o": [
         {
          "t": "Remplir le formulaire pour être payé",
-         "why": "Le formulaire vide votre compte au lieu de le remplir."
+         "why": "Le formulaire vide votre compte au lieu de le remplir.",
+         "then": "L’acheteur fantôme vide votre compte au lieu de le remplir."
         },
         {
          "t": "Refuser le lien et proposer une remise en main propre",
-         "why": "Oui. En main propre, ou un virement que vous vérifiez dans l’appli avant de remettre l’objet.",
-         "ok": 1
+         "why": "En main propre, ou un virement que vous vérifiez dans l’appli avant de remettre l’objet.",
+         "ok": 1,
+         "then": "L’objet change de main contre de l’argent que vous avez vu arriver."
         },
         {
          "t": "Envoyer une photo de votre carte, plus simple",
-         "why": "Une photo de la carte suffit souvent pour payer en ligne à votre place."
+         "why": "Une photo de la carte suffit souvent pour payer en ligne à votre place.",
+         "then": "Une photo suffit souvent pour payer en ligne à votre place."
         }
        ]
       }
@@ -363,12 +392,14 @@
        "o": [
         {
          "t": "Fiable",
-         "why": "Oui. Vous avez lancé l’opération, et le message vous dit de ne donner le code à personne : c’est le bon réflexe de la banque.",
-         "ok": 1
+         "why": "Vous avez lancé l’opération, et le message vous dit de ne donner le code à personne : c’est le bon réflexe de la banque.",
+         "ok": 1,
+         "then": "Vous continuez votre achat."
         },
         {
          "t": "Piège",
-         "why": "Ici, c’est vous qui avez lancé le paiement. Le code arrive comme prévu."
+         "why": "Ici, c’est vous qui avez lancé le paiement. Le code arrive comme prévu.",
+         "then": "Vous abandonneriez un paiement que vous avez lancé vous-même."
         }
        ]
       },
@@ -377,16 +408,19 @@
        "o": [
         {
          "t": "Taper le code sur la page de paiement que vous avez ouverte",
-         "why": "Oui. Ce code sert à confirmer VOTRE opération, sur VOTRE écran.",
-         "ok": 1
+         "why": "Ce code sert à confirmer VOTRE opération, sur VOTRE écran.",
+         "ok": 1,
+         "then": "Votre paiement aboutit."
         },
         {
          "t": "Le dicter à quelqu’un qui appelle juste après « pour vérifier »",
-         "why": "Si quelqu’un vous demande ce code, c’est un piège, même au bon moment."
+         "why": "Si quelqu’un vous demande ce code, c’est un piège, même au bon moment.",
+         "then": "Celui qui appelle valide ce qu’il veut avec votre code."
         },
         {
          "t": "Ne rien faire, par prudence",
-         "why": "Votre paiement n’aboutira pas. Le code est fait pour ça, tapé par vous."
+         "why": "Votre paiement n’aboutira pas. Le code est fait pour ça, tapé par vous.",
+         "then": "Votre paiement n’aboutit pas, et vous recommencez pour rien."
         }
        ]
       }
@@ -404,12 +438,14 @@
        "o": [
         {
          "t": "Fiable : c’est un remboursement",
-         "why": "Un cadeau qui demande vos coordonnées bancaires par un bouton, sous 24 h, c’est un appât. L’adresse n’est pas celle d’une administration."
+         "why": "Un cadeau qui demande vos coordonnées bancaires par un bouton, sous 24 h, c’est un appât. L’adresse n’est pas celle d’une administration.",
+         "then": "Vous cliqueriez sur un lien qui récupère vos coordonnées bancaires."
         },
         {
          "t": "Piège",
-         "why": "Oui. Cadeau, délai, et demande de données par un lien.",
-         "ok": 1
+         "why": "Cadeau, délai, et demande de données par un lien.",
+         "ok": 1,
+         "then": "Vous ne cliquez pas, et vos coordonnées restent chez vous."
         }
        ]
       },
@@ -418,16 +454,19 @@
        "o": [
         {
          "t": "Cliquer pour voir, sans rien remplir",
-         "why": "La page peut déjà vous piéger, et vous serez tenté de remplir. Ne cliquez pas."
+         "why": "La page peut déjà vous piéger, et vous serez tenté de remplir. Ne cliquez pas.",
+         "then": "La page peut vous piéger dès le clic, ou vous tenter de la remplir."
         },
         {
          "t": "Supprimer, et vérifier auprès de l’administration par son canal officiel",
-         "why": "Oui. Si un remboursement existe, il existe aussi au guichet ou sur le site tapé vous-même.",
-         "ok": 1
+         "why": "Si un remboursement existe, il existe aussi au guichet ou sur le site tapé vous-même.",
+         "ok": 1,
+         "then": "S’il existe un vrai remboursement, vous le trouvez par le canal officiel."
         },
         {
          "t": "Répondre pour demander une preuve",
-         "why": "Répondre confirme que votre adresse est lue. Vous recevrez d’autres pièges."
+         "why": "Répondre confirme que votre adresse est lue. Vous recevrez d’autres pièges.",
+         "then": "Votre adresse est confirmée comme lue : d’autres pièges suivront."
         }
        ]
       }
@@ -445,12 +484,14 @@
        "o": [
         {
          "t": "Fiable : il n’y a pas de lien",
-         "why": "Pas de lien, mais un numéro à appeler : au bout, quelqu’un vous demandera vos codes. Le piège change seulement de canal."
+         "why": "Pas de lien, mais un numéro à appeler : au bout, quelqu’un vous demandera vos codes. Le piège change seulement de canal.",
+         "then": "Vous appelez un numéro où l’on vous demandera vos codes."
         },
         {
          "t": "Piège",
-         "why": "Oui. Menace, délai de deux heures, et un numéro qui n’est pas l’officiel.",
-         "ok": 1
+         "why": "Menace, délai de deux heures, et un numéro qui n’est pas l’officiel.",
+         "ok": 1,
+         "then": "Vous ne rappelez pas le numéro du message."
         }
        ]
       },
@@ -459,16 +500,19 @@
        "o": [
         {
          "t": "Appeler le numéro du message",
-         "why": "C’est le numéro de l’escroc. Ne composez que le numéro officiel que vous trouvez vous-même."
+         "why": "C’est le numéro de l’escroc. Ne composez que le numéro officiel que vous trouvez vous-même.",
+         "then": "Vous parlez à l’escroc, qui est prêt à vous demander vos codes."
         },
         {
-         "t": "Ouvrir BaridiMob, et au besoin appeler le numéro officiel",
-         "why": "Oui. Votre compte vous dira lui-même s’il est bloqué.",
-         "ok": 1
+         "t": "Ouvrir l’appli de votre banque, et au besoin appeler le numéro officiel",
+         "why": "Votre compte vous dira lui-même s’il est bloqué.",
+         "ok": 1,
+         "then": "Votre compte vous dit lui-même s’il est bloqué."
         },
         {
          "t": "Transférer le SMS à un ami pour avoir son avis",
-         "why": "Transférer fait circuler le piège et ne vérifie rien."
+         "why": "Transférer fait circuler le piège et ne vérifie rien.",
+         "then": "Le piège circule, et rien n’est vérifié."
         }
        ]
       }
@@ -486,12 +530,14 @@
        "o": [
         {
          "t": "Fiable : c’est un vrai travail",
-         "why": "Faire passer de l’argent par votre compte, c’est servir de « mule ». L’argent est volé, et c’est votre nom qui apparaît."
+         "why": "Faire passer de l’argent par votre compte, c’est servir de « mule ». L’argent est volé, et c’est votre nom qui apparaît.",
+         "then": "Votre compte sert à faire passer de l’argent volé."
         },
         {
          "t": "Piège",
-         "why": "Oui. Et ici, vous risquez plus que votre argent : la justice retrouve le titulaire du compte.",
-         "ok": 1
+         "why": "Et ici, vous risquez plus que votre argent : la justice retrouve le titulaire du compte.",
+         "ok": 1,
+         "then": "Vous restez hors d’un vol dont votre nom serait la trace."
         }
        ]
       },
@@ -500,16 +546,19 @@
        "o": [
         {
          "t": "Accepter un seul virement pour essayer",
-         "why": "Un seul virement suffit à faire de vous le complice d’un vol."
+         "why": "Un seul virement suffit à faire de vous le complice d’un vol.",
+         "then": "Un seul virement suffit à faire de vous le complice d’un vol."
         },
         {
          "t": "Refuser et ne donner aucune information de compte",
-         "why": "Oui. Aucun vrai travail ne passe par votre compte personnel.",
-         "ok": 1
+         "why": "Aucun vrai travail ne passe par votre compte personnel.",
+         "ok": 1,
+         "then": "Aucune de vos informations de compte ne sert à personne."
         },
         {
          "t": "Demander un contrat d’abord",
-         "why": "Un contrat se fabrique. Le principe même est illégal."
+         "why": "Un contrat se fabrique. Le principe même est illégal.",
+         "then": "Vous croyez vous protéger, mais le principe reste illégal."
         }
        ]
       }
@@ -527,12 +576,14 @@
        "o": [
         {
          "t": "Fiable : il veut aider",
-         "why": "Une appli d’assistance lui donne votre écran : il voit vos codes et agit à votre place."
+         "why": "Une appli d’assistance lui donne votre écran : il voit vos codes et agit à votre place.",
+         "then": "Il verrait vos codes et agirait à votre place."
         },
         {
          "t": "Piège",
-         "why": "Oui. Aucune banque ne vous fait installer une appli de contrôle à distance.",
-         "ok": 1
+         "why": "Aucune banque ne vous fait installer une appli de contrôle à distance.",
+         "ok": 1,
+         "then": "Vous n’installez rien."
         }
        ]
       },
@@ -541,16 +592,19 @@
        "o": [
         {
          "t": "Installer, mais surveiller ce qu’il fait",
-         "why": "Vous ne verrez pas tout. Quelques secondes suffisent pour un virement."
+         "why": "Vous ne verrez pas tout. Quelques secondes suffisent pour un virement.",
+         "then": "Quelques secondes de contrôle suffisent pour un virement."
         },
         {
          "t": "Raccrocher et appeler le numéro officiel",
-         "why": "Oui. Si votre appli a vraiment un souci, la banque vous le dira par son vrai numéro.",
-         "ok": 1
+         "why": "Si votre appli a vraiment un souci, la banque vous le dira par son vrai numéro.",
+         "ok": 1,
+         "then": "Si votre appli a un vrai souci, la banque vous le dira par son vrai numéro."
         },
         {
          "t": "Partager l’écran seulement, sans installer",
-         "why": "Partager l’écran, c’est lui montrer vos codes. Raccrochez."
+         "why": "Partager l’écran, c’est lui montrer vos codes. Raccrochez.",
+         "then": "Il voit vos codes à mesure que vous les ouvrez."
         }
        ]
       }
@@ -569,12 +623,14 @@
        "o": [
         {
          "t": "Fiable",
-         "why": "Oui. Vous l’attendiez, il n’y a ni lien ni code, et il vous envoie au guichet.",
-         "ok": 1
+         "why": "Vous l’attendiez, il n’y a ni lien ni code, et il vous envoie au guichet.",
+         "ok": 1,
+         "then": "Vous allez chercher la carte que vous attendiez."
         },
         {
          "t": "Piège",
-         "why": "Il ne demande rien d’autre que de passer au guichet, et vous attendiez cette carte."
+         "why": "Il ne demande rien d’autre que de passer au guichet, et vous attendiez cette carte.",
+         "then": "Vous ignoreriez votre propre carte."
         }
        ]
       },
@@ -583,16 +639,19 @@
        "o": [
         {
          "t": "Aller à l’agence avec votre pièce d’identité",
-         "why": "Oui. Au guichet, vous êtes sûr de parler à la banque.",
-         "ok": 1
+         "why": "Au guichet, vous êtes sûr de parler à la banque.",
+         "ok": 1,
+         "then": "Vous avez la banque en face de vous."
         },
         {
          "t": "Répondre au SMS pour qu’on vous l’envoie à domicile",
-         "why": "Un SMS de ce type ne se répond pas. Et une carte ne s’envoie pas sur simple demande."
+         "why": "Un SMS de ce type ne se répond pas. Et une carte ne s’envoie pas sur simple demande.",
+         "then": "Votre réponse ne règle rien, et la carte ne part pas sur une simple demande."
         },
         {
          "t": "Ignorer, par principe",
-         "why": "Celui-ci est vrai. La méthode sert à distinguer, pas à tout jeter."
+         "why": "Celui-ci est vrai. La méthode sert à distinguer, pas à tout jeter.",
+         "then": "Votre carte attend, et vous voyez un piège là où il n’y en a pas."
         }
        ]
       }
@@ -610,12 +669,14 @@
        "o": [
         {
          "t": "Fiable : on peut gagner",
-         "why": "Un concours auquel vous n’avez pas participé, et des frais à payer pour un cadeau : c’est l’appât."
+         "why": "Un concours auquel vous n’avez pas participé, et des frais à payer pour un cadeau : c’est l’appât.",
+         "then": "Vous payeriez pour un cadeau qui n’existe pas."
         },
         {
          "t": "Piège",
-         "why": "Oui. Cadeau, paiement avant de recevoir, délai.",
-         "ok": 1
+         "why": "Cadeau, paiement avant de recevoir, délai.",
+         "ok": 1,
+         "then": "Vous ne payez rien pour un cadeau."
         }
        ]
       },
@@ -624,16 +685,19 @@
        "o": [
         {
          "t": "Payer les 2 000 DA, le téléphone vaut plus",
-         "why": "Il n’y a pas de téléphone. Et la page de paiement garde votre carte."
+         "why": "Il n’y a pas de téléphone. Et la page de paiement garde votre carte.",
+         "then": "Vous perdez 2 000 DA, et la page garde votre carte."
         },
         {
          "t": "Supprimer et signaler",
-         "why": "Oui.",
-         "ok": 1
+         "why": "Un message qui promet un cadeau contre un paiement se supprime : il n’y a rien à vérifier.",
+         "ok": 1,
+         "then": "Rien n’est payé et personne n’a votre carte."
         },
         {
          "t": "Cliquer juste pour voir la photo du téléphone",
-         "why": "Le lien n’a qu’un but : vous faire payer. Ne l’ouvrez pas."
+         "why": "Le lien n’a qu’un but : vous faire payer. Ne l’ouvrez pas.",
+         "then": "Le lien n’a qu’un but : vous amener à la page de paiement."
         }
        ]
       }
@@ -654,16 +718,19 @@
         "o": [
          {
           "t": "Fiable : je vote, c’est Nadia",
-          "why": "Le compte de Nadia a sans doute déjà été volé, de cette même façon. Le code demandé ouvrira le vôtre."
+          "why": "Le compte de Nadia a sans doute déjà été volé, de cette même façon. Le code demandé ouvrira le vôtre.",
+          "then": "Vous donnez un code qui ouvre votre compte à celui qui a pris celui de Nadia."
          },
          {
           "t": "Piège : je ne donne aucun code et j’appelle Nadia",
-          "why": "Oui. Même un proche, même son vrai numéro : un code demandé est un signal. Un appel vérifie, et prévient Nadia.",
-          "ok": 1
+          "why": "Même un proche, même son vrai numéro : un code demandé est un signal. Un appel vérifie, et prévient Nadia.",
+          "ok": 1,
+          "then": "Vous gardez votre compte et vous prévenez Nadia que le sien est volé."
          },
          {
           "t": "Fiable : je vote, mais je ne donne pas mon numéro",
-          "why": "Le seul but de la page est d’obtenir votre numéro et votre code. Ne l’ouvrez pas, et appelez Nadia."
+          "why": "Le seul but de la page est d’obtenir votre numéro et votre code. Ne l’ouvrez pas, et appelez Nadia.",
+          "then": "La page n’a pas d’autre but que de vous prendre votre numéro et votre code."
          }
         ]
        }
@@ -681,16 +748,19 @@
         "o": [
          {
           "t": "Fiable : je donne la date de naissance, pas les chiffres",
-          "why": "Même partielle, l’information aide l’escroc, et il insistera pour le reste. Raccrochez."
+          "why": "Même partielle, l’information aide l’escroc, et il insistera pour le reste. Raccrochez.",
+          "then": "L’escroc a un morceau de vos données et réclamera le reste."
          },
          {
           "t": "Piège : je raccroche et j’appelle l’agence par son numéro officiel",
-          "why": "Oui. Les trois chiffres au dos ne se donnent jamais, à personne. Un renouvellement se règle au guichet.",
-          "ok": 1
+          "why": "Les trois chiffres au dos ne se donnent jamais, à personne. Un renouvellement se règle au guichet.",
+          "ok": 1,
+          "then": "Il n’obtient rien, et l’agence règle le renouvellement au guichet."
          },
          {
           "t": "Fiable : c’est vrai que ma carte expire bientôt",
-          "why": "Il a pu deviner, ou lire la date sur une vieille photo. Ce qu’il demande reste interdit."
+          "why": "Il a pu deviner, ou lire la date sur une vieille photo. Ce qu’il demande reste interdit.",
+          "then": "Vous croiriez son appel parce qu’il a deviné une date plausible."
          }
         ]
        }
@@ -698,7 +768,7 @@
      },
      {
       "kind": "app",
-      "from": "BaridiMob (vous avez ouvert l’appli vous-même)",
+      "from": "Votre appli bancaire (vous avez ouvert l’appli vous-même)",
       "body": "Virement reçu : 12 000 DA de la part de BENALI KARIM, référence 7A21-993.",
       "clue": "vous avez ouvert l’appli vous-même",
       "fiable": 1,
@@ -709,16 +779,19 @@
         "o": [
          {
           "t": "Fiable : l’argent est arrivé, je remercie Karim",
-          "why": "Oui. Vous l’attendiez, et vous le lisez dans l’appli ouverte vous-même. Rien à faire.",
-          "ok": 1
+          "why": "Vous l’attendiez, et vous le lisez dans l’appli ouverte vous-même. Rien à faire.",
+          "ok": 1,
+          "then": "Vous remerciez Karim, et rien d’autre n’est à faire."
          },
          {
           "t": "Piège : je le rembourse aussitôt, au cas où",
-          "why": "Rien ne vous demande de renvoyer de l’argent. Le piège du trop-perçu commence par une demande : ici, il n’y en a pas."
+          "why": "Rien ne vous demande de renvoyer de l’argent. Le piège du trop-perçu commence par une demande : ici, il n’y en a pas.",
+          "then": "Vous renvoyez de l’argent que personne ne réclame."
          },
          {
           "t": "Piège : j’appelle la banque pour bloquer le compte",
-          "why": "Ce message est vrai et attendu. La méthode sert à trier, pas à tout bloquer."
+          "why": "Ce message est vrai et attendu. La méthode sert à trier, pas à tout bloquer.",
+          "then": "Vous bloquez un compte sans raison et vous vous coupez de votre argent."
          }
         ]
        }
@@ -758,7 +831,7 @@
       "bal": "62 000 DA",
       "lines": [
        {
-        "t": "Recharge Mobilis",
+        "t": "Recharge téléphone",
         "a": "−1 000 DA",
         "s": "wait"
        },
@@ -818,16 +891,19 @@
        "o": [
         {
          "t": "35 000 DA",
-         "why": "C’est le solde : il compte encore les 4 200 DA des courses, déjà réservés."
+         "why": "C’est le solde : il compte encore les 4 200 DA des courses, déjà réservés.",
+         "then": "Vous compteriez à tort 4 200 DA de courses déjà réservés."
         },
         {
          "t": "30 800 DA",
-         "why": "Oui : 35 000 − 4 200. Le retrait est déjà déduit du solde.",
-         "ok": 1
+         "why": "35 000 − 4 200. Le retrait est déjà déduit du solde.",
+         "ok": 1,
+         "then": "Vous savez ce qu’il vous reste vraiment à dépenser."
         },
         {
          "t": "25 800 DA",
-         "why": "Le retrait n’est pas en attente : il est déjà retiré du solde. Ne le soustrayez pas deux fois."
+         "why": "Le retrait n’est pas en attente : il est déjà retiré du solde. Ne le soustrayez pas deux fois.",
+         "then": "Vous vous croiriez plus pauvre que vous ne l’êtes et renonceriez à un achat possible."
         }
        ]
       },
@@ -836,12 +912,14 @@
        "o": [
         {
          "t": "Aucune, je reconnais tout",
-         "why": "Oui. Les courses et le retrait sont à vous.",
-         "ok": 1
+         "why": "Les courses et le retrait sont à vous.",
+         "ok": 1,
+         "then": "Vous ne bloquez rien d’inutile et vous gardez votre carte."
         },
         {
          "t": "Le retrait DAB",
-         "why": "Vous l’avez fait vous-même : rien d’anormal."
+         "why": "Vous l’avez fait vous-même : rien d’anormal.",
+         "then": "Vous donneriez l’alerte pour une opération qui est la vôtre."
         }
        ]
       }
@@ -869,16 +947,19 @@
        "o": [
         {
          "t": "20 450 DA",
-         "why": "Oui : 20 500 − 50.",
-         "ok": 1
+         "why": "20 500 − 50.",
+         "ok": 1,
+         "then": "Vous savez que 20 450 DA sont réellement libres."
         },
         {
          "t": "17 350 DA",
-         "why": "La facture est déjà passée : elle est dans le solde. Seule l’attente se retire."
+         "why": "La facture est déjà passée : elle est dans le solde. Seule l’attente se retire.",
+         "then": "Vous retireriez la facture de 3 100 DA, déjà passée, et vous croiriez avoir moins que vous n’avez."
         },
         {
          "t": "20 500 DA",
-         "why": "Les 50 DA en attente sont déjà réservés."
+         "why": "Les 50 DA en attente sont déjà réservés.",
+         "then": "Vous oubliez l’attente : avec un montant plus gros, vous dépenseriez de l’argent déjà réservé."
         }
        ]
       },
@@ -887,12 +968,14 @@
        "o": [
         {
          "t": "Rien, ce n’est que 50 DA",
-         "why": "Un petit montant inconnu est souvent un essai : on vérifie que la carte marche avant le gros débit."
+         "why": "Un petit montant inconnu est souvent un essai : on vérifie que la carte marche avant le gros débit.",
+         "then": "Si c’est un essai, le gros débit suit et vous le découvrez après coup."
         },
         {
          "t": "Bloquer la carte et appeler le numéro officiel",
-         "why": "Oui. Le petit essai annonce souvent un gros débit : agissez maintenant.",
-         "ok": 1
+         "why": "Le petit essai annonce souvent un gros débit : agissez maintenant.",
+         "ok": 1,
+         "then": "L’essai suivant échoue : la carte ne peut plus servir à celui qui la copie."
         }
        ]
       }
@@ -921,16 +1004,19 @@
        "o": [
         {
          "t": "23 000 DA",
-         "why": "Vous n’avez retiré qu’un des deux virements. Les deux sont en attente : 48 000 − 50 000 = −2 000 DA."
+         "why": "Vous n’avez retiré qu’un des deux virements. Les deux sont en attente : 48 000 − 50 000 = −2 000 DA.",
+         "then": "Vous croiriez avoir 23 000 DA ; si les deux virements passent, vous basculez à découvert sans l’avoir vu venir."
         },
         {
          "t": "Rien : le compte passera à −2 000 DA",
-         "why": "Oui : deux fois 25 000 DA attendent. Si les deux passent, vous êtes à découvert.",
-         "ok": 1
+         "why": "Deux fois 25 000 DA attendent. Si les deux passent, vous êtes à découvert.",
+         "ok": 1,
+         "then": "Vous ne dépensez rien et vous évitez le découvert."
         },
         {
          "t": "48 000 DA",
-         "why": "Le solde ne compte pas encore les deux virements en attente."
+         "why": "Le solde ne compte pas encore les deux virements en attente.",
+         "then": "Vous dépenseriez de l’argent déjà promis aux deux virements."
         }
        ]
       },
@@ -939,12 +1025,14 @@
        "o": [
         {
          "t": "Rien, la banque corrigera",
-         "why": "Un doublon peut passer. Signalez-le pendant qu’il est encore en attente."
+         "why": "Un doublon peut passer. Signalez-le pendant qu’il est encore en attente.",
+         "then": "Le doublon s’exécute, et c’est à vous de le récupérer ensuite."
         },
         {
          "t": "Signaler le doublon par l’appli ou le numéro officiel",
-         "why": "Oui. Un virement envoyé deux fois s’annule plus facilement avant d’être exécuté.",
-         "ok": 1
+         "why": "Un virement envoyé deux fois s’annule plus facilement avant d’être exécuté.",
+         "ok": 1,
+         "then": "Le virement en double peut être arrêté avant d’être exécuté."
         }
        ]
       }
@@ -956,7 +1044,7 @@
      "bal": "15 000 DA",
      "lines": [
       {
-       "t": "Recharge Djezzy",
+       "t": "Recharge téléphone",
        "a": "−500 DA",
        "s": "wait"
       }
@@ -969,16 +1057,19 @@
        "o": [
         {
          "t": "14 500 DA",
-         "why": "Oui : 15 000 − 500.",
-         "ok": 1
+         "why": "15 000 − 500.",
+         "ok": 1,
+         "then": "Vous savez que 14 500 DA sont libres."
         },
         {
          "t": "15 500 DA",
-         "why": "Une opération en attente se retire, elle ne s’ajoute pas."
+         "why": "Une opération en attente se retire, elle ne s’ajoute pas.",
+         "then": "Vous croiriez avoir 1 000 DA de plus qu’il n’y en a."
         },
         {
          "t": "15 000 DA",
-         "why": "La recharge est déjà réservée."
+         "why": "La recharge est déjà réservée.",
+         "then": "Vous oubliez la recharge déjà réservée : vous dépenseriez 500 DA de trop."
         }
        ]
       },
@@ -987,12 +1078,14 @@
        "o": [
         {
          "t": "Oui, largement",
-         "why": "Oui : 1 800 DA sur 14 500 disponibles.",
-         "ok": 1
+         "why": "1 800 DA sur 14 500 disponibles.",
+         "ok": 1,
+         "then": "Vous achetez le billet sans souci."
         },
         {
          "t": "Non",
-         "why": "14 500 DA disponibles suffisent."
+         "why": "14 500 DA disponibles suffisent.",
+         "then": "Vous renonceriez à un billet que vous pouvez payer."
         }
        ]
       }
@@ -1017,16 +1110,19 @@
        "o": [
         {
          "t": "1 500 DA",
-         "why": "Oui : 9 000 − 7 500.",
-         "ok": 1
+         "why": "9 000 − 7 500.",
+         "ok": 1,
+         "then": "Vous savez qu’il ne vous reste presque rien de libre."
         },
         {
          "t": "9 000 DA",
-         "why": "Les 7 500 DA sont déjà réservés."
+         "why": "Les 7 500 DA sont déjà réservés.",
+         "then": "Vous dépenseriez 7 500 DA déjà réservés."
         },
         {
          "t": "16 500 DA",
-         "why": "L’attente se retire."
+         "why": "L’attente se retire.",
+         "then": "Vous croiriez avoir 16 500 DA de libres au lieu de 1 500 : un paiement serait refusé ou vous seriez à découvert."
         }
        ]
       },
@@ -1035,12 +1131,14 @@
        "o": [
         {
          "t": "Attendre que la ligne passe pour voir",
-         "why": "Un paiement par carte dans une ville où vous n’êtes pas : votre carte est peut-être copiée. Agissez maintenant."
+         "why": "Un paiement par carte dans une ville où vous n’êtes pas : votre carte est peut-être copiée. Agissez maintenant.",
+         "then": "Si la carte est copiée, d’autres paiements passent pendant que vous attendez."
         },
         {
          "t": "Bloquer la carte dans l’appli, puis appeler le numéro officiel",
-         "why": "Oui. Bloquer d’abord, raconter ensuite.",
-         "ok": 1
+         "why": "Bloquer d’abord, raconter ensuite.",
+         "ok": 1,
+         "then": "La carte copiée ne peut plus servir, et la banque a votre signalement."
         }
        ]
       }
@@ -1065,12 +1163,14 @@
        "o": [
         {
          "t": "67 300 DA",
-         "why": "Un virement « en attente » n’est pas à vous : il peut encore disparaître."
+         "why": "Un virement « en attente » n’est pas à vous : il peut encore disparaître.",
+         "then": "Vous dépenseriez 40 000 DA qui peuvent encore disparaître."
         },
         {
          "t": "27 300 DA",
-         "why": "Oui. L’argent en attente ne compte pas tant qu’il n’est pas arrivé.",
-         "ok": 1
+         "why": "L’argent en attente ne compte pas tant qu’il n’est pas arrivé.",
+         "ok": 1,
+         "then": "Vous ne comptez que l’argent réellement arrivé."
         }
        ]
       },
@@ -1079,12 +1179,14 @@
        "o": [
         {
          "t": "Rendre 15 000 DA tout de suite, c’est honnête",
-         "why": "Si le virement est annulé, vous perdez les 15 000 DA rendus : c’est le piège du trop-perçu."
+         "why": "Si le virement est annulé, vous perdez les 15 000 DA rendus : c’est le piège du trop-perçu.",
+         "then": "Si le virement est annulé, vous avez payé 15 000 DA de votre poche."
         },
         {
          "t": "Attendre que le virement soit vraiment arrivé, et vérifier par la banque",
-         "why": "Oui. On ne rend rien tant que l’argent n’est pas réellement sur le compte.",
-         "ok": 1
+         "why": "On ne rend rien tant que l’argent n’est pas réellement sur le compte.",
+         "ok": 1,
+         "then": "Vous ne rendez rien tant que l’argent n’est pas vraiment là, et la banque confirme."
         }
        ]
       }
@@ -1124,16 +1226,19 @@
         "o": [
          {
           "t": "41 600 DA",
-          "why": "Le solde compte encore deux paiements en attente."
+          "why": "Le solde compte encore deux paiements en attente.",
+          "then": "Vous compteriez 13 000 DA de paiements en attente comme libres."
          },
          {
           "t": "28 600 DA",
-          "why": "Oui : 41 600 − 100 − 12 900. Les lignes déjà passées sont dans le solde.",
-          "ok": 1
+          "why": "41 600 − 100 − 12 900. Les lignes déjà passées sont dans le solde.",
+          "ok": 1,
+          "then": "Vous savez ce que Karim peut réellement dépenser."
          },
          {
           "t": "22 600 DA",
-          "why": "Les pièces sont déjà payées : elles sont dans le solde. Ne les retirez pas deux fois."
+          "why": "Les pièces sont déjà payées : elles sont dans le solde. Ne les retirez pas deux fois.",
+          "then": "Vous retireriez deux fois les pièces déjà payées."
          }
         ]
        },
@@ -1142,16 +1247,19 @@
         "o": [
          {
           "t": "Il bloque sa carte dans l’appli",
-          "why": "Oui. Un essai à 100 DA suivi d’un gros paiement : quelqu’un utilise sa carte. Bloquer d’abord.",
-          "ok": 1
+          "why": "Un essai à 100 DA suivi d’un gros paiement : quelqu’un utilise sa carte. Bloquer d’abord.",
+          "ok": 1,
+          "then": "La carte ne peut plus payer pendant que la banque enquête."
          },
          {
           "t": "Il écrit à GAMESTORE pour se plaindre",
-          "why": "Le marchand ne bloquera pas sa carte. Bloquer d’abord, appeler la banque ensuite."
+          "why": "Le marchand ne bloquera pas sa carte. Bloquer d’abord, appeler la banque ensuite.",
+          "then": "La carte reste utilisable pendant qu’il discute avec un marchand."
          },
          {
           "t": "Il attend la fin du mois pour vérifier",
-          "why": "D’ici là, d’autres paiements peuvent passer."
+          "why": "D’ici là, d’autres paiements peuvent passer.",
+          "then": "D’autres paiements passent pendant ce temps."
          }
         ]
        }
@@ -1192,7 +1300,7 @@
      "steps": [
       {
        "h": "Couper",
-       "t": "D’abord la carte : il la bloque dans BaridiMob, tout de suite. D’autres paiements peuvent suivre en quelques minutes."
+       "t": "D’abord la carte : il la bloque dans son appli bancaire, tout de suite. D’autres paiements peuvent suivre en quelques minutes."
       },
       {
        "h": "Appeler",
@@ -1214,24 +1322,27 @@
    "pool": [
     {
      "kind": "note",
-     "body": "On vient de vous voler votre téléphone dans le bus. BaridiMob et votre messagerie sont dessus.",
-     "clue": "BaridiMob et votre messagerie sont dessus",
+     "body": "On vient de vous voler votre téléphone dans le bus. L’appli de votre banque et votre messagerie sont dessus.",
+     "clue": "L’appli de votre banque et votre messagerie sont dessus",
      "qs": [
       {
        "ask": "Votre premier geste ?",
        "o": [
         {
          "t": "Rentrer chez vous et y réfléchir au calme",
-         "why": "Le voleur a peut-être déjà l’écran déverrouillé. Chaque minute compte."
+         "why": "Le voleur a peut-être déjà l’écran déverrouillé. Chaque minute compte.",
+         "then": "Le voleur a le temps d’agir pendant que vous réfléchissez."
         },
         {
          "t": "D’un autre téléphone, appeler la banque pour bloquer l’accès et la carte",
-         "why": "Oui. Couper d’abord, depuis un appareil sûr.",
-         "ok": 1
+         "why": "Couper d’abord, depuis un appareil sûr.",
+         "ok": 1,
+         "then": "L’accès et la carte sont coupés avant que le voleur s’en serve."
         },
         {
          "t": "Envoyer un SMS à votre propre numéro pour le voleur",
-         "why": "Le voleur ne vous rendra rien, et vous perdez du temps."
+         "why": "Le voleur ne vous rendra rien, et vous perdez du temps.",
+         "then": "Le voleur ne répond pas, et vous avez perdu des minutes."
         }
        ]
       },
@@ -1240,12 +1351,14 @@
        "o": [
         {
          "t": "Faire suspendre la puce chez l’opérateur, changer les mots de passe, déclarer le vol",
-         "why": "Oui. Sans la puce, il ne reçoit plus vos codes par SMS.",
-         "ok": 1
+         "why": "Sans la puce, il ne reçoit plus vos codes par SMS.",
+         "ok": 1,
+         "then": "Il ne reçoit plus vos codes, et le vol est déclaré."
         },
         {
          "t": "Attendre de voir si de l’argent disparaît",
-         "why": "Agissez avant : après, c’est plus long à récupérer."
+         "why": "Agissez avant : après, c’est plus long à récupérer.",
+         "then": "Le voleur a le temps de vider le compte."
         }
        ]
       }
@@ -1261,12 +1374,14 @@
        "o": [
         {
          "t": "Rien, puisque rien n’est parti",
-         "why": "Le code a peut-être validé un nouvel appareil ou un virement programmé. Agissez maintenant."
+         "why": "Le code a peut-être validé un nouvel appareil ou un virement programmé. Agissez maintenant.",
+         "then": "Ce que le code a ouvert reste ouvert."
         },
         {
          "t": "Appeler le numéro officiel et dire que vous avez donné un code",
-         "why": "Oui. La banque peut annuler ce que le code a ouvert.",
-         "ok": 1
+         "why": "La banque peut annuler ce que le code a ouvert.",
+         "ok": 1,
+         "then": "La banque peut annuler ce que le code a ouvert."
         }
        ]
       },
@@ -1275,12 +1390,14 @@
        "o": [
         {
          "t": "« J’ai un petit souci avec mon compte »",
-         "why": "Trop vague : la banque ne saura pas quoi bloquer."
+         "why": "Trop vague : la banque ne saura pas quoi bloquer.",
+         "then": "La banque ne sait pas quoi bloquer et perd du temps à vous questionner."
         },
         {
          "t": "« À 14 h 05, j’ai donné le code reçu à un faux conseiller »",
-         "why": "Oui. L’heure et ce que vous avez donné : c’est ce qui permet d’agir vite.",
-         "ok": 1
+         "why": "L’heure et ce que vous avez donné : c’est ce qui permet d’agir vite.",
+         "ok": 1,
+         "then": "La banque sait quoi chercher et à quelle heure."
         }
        ]
       }
@@ -1296,16 +1413,19 @@
        "o": [
         {
          "t": "Payer : ils connaissent le montant exact",
-         "why": "Ils l’ont appris, ou c’est le même escroc. Un vrai remboursement ne demande jamais de frais."
+         "why": "Ils l’ont appris, ou c’est le même escroc. Un vrai remboursement ne demande jamais de frais.",
+         "then": "Vous perdez de l’argent une seconde fois, et la « récupération » ne vient pas."
         },
         {
          "t": "Refuser, garder les preuves et suivre votre plainte vous-même",
-         "why": "Oui. Une « récupération » payante est une deuxième arnaque.",
-         "ok": 1
+         "why": "Une « récupération » payante est une deuxième arnaque.",
+         "ok": 1,
+         "then": "Vous ne payez rien et vous gardez les preuves pour la vraie procédure."
         },
         {
          "t": "Leur envoyer votre référence de plainte pour qu’ils avancent",
-         "why": "Votre référence les aide à se faire passer pour la police ou la banque."
+         "why": "Votre référence les aide à se faire passer pour la police ou la banque.",
+         "then": "Ils se font passer pour la police avec votre vraie référence."
         }
        ]
       }
@@ -1321,16 +1441,19 @@
        "o": [
         {
          "t": "Couper l’internet du téléphone et désinstaller l’appli",
-         "why": "Oui. Il ne voit plus votre écran. Ensuite, appelez la banque depuis un autre téléphone.",
-         "ok": 1
+         "why": "Il ne voit plus votre écran. Ensuite, appelez la banque depuis un autre téléphone.",
+         "ok": 1,
+         "then": "Il ne voit plus votre écran."
         },
         {
          "t": "Lui demander de se déconnecter",
-         "why": "Il ne le fera pas. C’est vous qui coupez."
+         "why": "Il ne le fera pas. C’est vous qui coupez.",
+         "then": "Il continue pendant que vous attendez qu’il obéisse."
         },
         {
-         "t": "Ouvrir BaridiMob pour vérifier votre solde",
-         "why": "S’il voit encore votre écran, vous lui montrez vos codes."
+         "t": "Ouvrir l’appli de votre banque pour vérifier votre solde",
+         "why": "S’il voit encore votre écran, vous lui montrez vos codes.",
+         "then": "Il voit vos codes en direct."
         }
        ]
       },
@@ -1339,12 +1462,14 @@
        "o": [
         {
          "t": "Depuis un autre appareil, appeler la banque et changer les mots de passe",
-         "why": "Oui. Le téléphone touché n’est plus sûr tant qu’il n’est pas vérifié.",
-         "ok": 1
+         "why": "Le téléphone touché n’est plus sûr tant qu’il n’est pas vérifié.",
+         "ok": 1,
+         "then": "Vous coupez l’accès et prévenez la banque sans exposer le téléphone touché."
         },
         {
          "t": "Continuer à utiliser le téléphone normalement",
-         "why": "Une autre appli espionne a pu être installée. Faites-le vérifier."
+         "why": "Une autre appli espionne a pu être installée. Faites-le vérifier.",
+         "then": "Un logiciel espion éventuel continue de vous regarder."
         }
        ]
       }
@@ -1360,12 +1485,14 @@
        "o": [
         {
          "t": "« Comment as-tu pu faire ça ? »",
-         "why": "La honte fait taire, et le silence laisse du temps à l’escroc."
+         "why": "La honte fait taire, et le silence laisse du temps à l’escroc.",
+         "then": "Elle se tait de honte, et l’escroc gagne du temps."
         },
         {
          "t": "« Ce n’est pas ta faute. On appelle la banque ensemble, maintenant. »",
-         "why": "Oui. Être trompé n’est pas une faute. L’urgence, c’est d’appeler.",
-         "ok": 1
+         "why": "Être trompé n’est pas une faute. L’urgence, c’est d’appeler.",
+         "ok": 1,
+         "then": "Elle parle, et vous appelez la banque ensemble tout de suite."
         }
        ]
       },
@@ -1374,12 +1501,14 @@
        "o": [
         {
          "t": "Appelez le numéro au dos de sa carte et donnez l’heure de l’appel",
-         "why": "Oui.",
-         "ok": 1
+         "why": "Seul le numéro au dos de la carte mène à la vraie banque, et l’heure de l’appel lui dit où chercher.",
+         "ok": 1,
+         "then": "La banque entend l’heure de l’appel et peut agir."
         },
         {
          "t": "Rappelez le numéro qui l’a appelée, pour annuler",
-         "why": "C’est le numéro de l’escroc. Seul le numéro officiel compte."
+         "why": "C’est le numéro de l’escroc. Seul le numéro officiel compte.",
+         "then": "Vous rappelez l’escroc."
         }
        ]
       }
@@ -1395,16 +1524,19 @@
        "o": [
         {
          "t": "Appeler le numéro collé sur la machine",
-         "why": "N’importe qui peut coller un numéro. Celui-ci mène souvent à l’escroc."
+         "why": "N’importe qui peut coller un numéro. Celui-ci mène souvent à l’escroc.",
+         "then": "Vous appelez peut-être l’escroc qui a collé ce numéro."
         },
         {
          "t": "Bloquer la carte depuis l’appli ou le numéro au dos de votre propre carte, sans quitter les lieux trop vite",
-         "why": "Oui. Vous seul choisissez le numéro. Et ne tapez jamais votre code devant un « aidant ».",
-         "ok": 1
+         "why": "Vous seul choisissez le numéro. Et ne tapez jamais votre code devant un « aidant ».",
+         "ok": 1,
+         "then": "La carte est bloquée par un numéro que vous avez choisi vous-même."
         },
         {
          "t": "Retaper votre code pendant que le passant regarde",
-         "why": "Il cherche justement à voir votre code."
+         "why": "Il cherche justement à voir votre code.",
+         "then": "Le passant voit votre code."
         }
        ]
       }
@@ -1423,16 +1555,19 @@
         "o": [
          {
           "t": "Bloquer la carte, appeler la banque, garder les preuves, porter plainte, refuser l’« enquêteur »",
-          "why": "Oui. Couper, appeler, garder et déclarer, et refuser la deuxième vague.",
-          "ok": 1
+          "why": "Couper, appeler, garder et déclarer, et refuser la deuxième vague.",
+          "ok": 1,
+          "then": "Vous coupez, prévenez, gardez les preuves et fermez la porte à la deuxième vague."
          },
          {
           "t": "Payer l’enquêteur, puis porter plainte s’il ne fait rien",
-          "why": "Un vrai enquêteur ne demande jamais d’argent. Vous perdriez 1 500 DA de plus."
+          "why": "Un vrai enquêteur ne demande jamais d’argent. Vous perdriez 1 500 DA de plus.",
+          "then": "Vous perdez 1 500 DA de plus."
          },
          {
           "t": "Porter plainte lundi, puis bloquer la carte",
-          "why": "Le week-end, la carte reste ouverte à d’autres débits. Bloquer d’abord, ça se fait tout de suite."
+          "why": "Le week-end, la carte reste ouverte à d’autres débits. Bloquer d’abord, ça se fait tout de suite.",
+          "then": "La carte reste ouverte à d’autres débits pendant tout le week-end."
          }
         ]
        }
@@ -1440,7 +1575,15 @@
      }
     ],
     "model": "D’abord je coupe ce qui peut encore servir à l’escroc, ensuite j’appelle le numéro officiel avec l’heure et le montant, je garde tout et je porte plainte. Et je ne paie personne pour récupérer mon argent."
-   }
+   },
+   "facts": 1,
+   "src": [
+    {
+     "t": "Algérie360, relayant un communiqué de la DGSN et de la Gendarmerie nationale (site de presse, non officiel), 19 juillet 2026",
+     "u": "https://www.algerie360.com/une-nouvelle-escroquerie-cible-les-algeriens-la-police-et-la-gendarmerie-nationale-lancent-lalerte/",
+     "d": "2026-12-05"
+    }
+   ]
   },
   "bx": {
    "title": "L’épreuve du livre",
@@ -1461,12 +1604,14 @@
         "o": [
          {
           "t": "Je clique : j’attends justement une nouvelle carte",
-          "why": "Le code secret ne se tape jamais sur un lien reçu, même au bon moment. Et le site appartient à dz-info.com."
+          "why": "Le code secret ne se tape jamais sur un lien reçu, même au bon moment. Et le site appartient à dz-info.com.",
+          "then": "Vous tapez votre code secret sur un site qui n’est pas celui de la banque."
          },
          {
           "t": "Je ne clique pas, je passe à l’agence ou j’ouvre l’appli moi-même",
-          "why": "Oui. Une carte se retire au guichet.",
-          "ok": 1
+          "why": "Une carte se retire au guichet.",
+          "ok": 1,
+          "then": "Vous retirez votre carte au guichet, sans donner votre code."
          }
         ]
        }
@@ -1495,12 +1640,14 @@
         "o": [
          {
           "t": "Je renvoie 20 000 DA : c’est son argent",
-          "why": "Le virement est encore en attente : s’il est annulé, vous aurez payé 20 000 DA de votre poche."
+          "why": "Le virement est encore en attente : s’il est annulé, vous aurez payé 20 000 DA de votre poche.",
+          "then": "Si le virement est annulé, vous perdez 20 000 DA."
          },
          {
           "t": "Je ne renvoie rien et j’appelle le numéro officiel de ma banque",
-          "why": "Oui. S’il y a une vraie erreur, la banque la corrigera elle-même.",
-          "ok": 1
+          "why": "S’il y a une vraie erreur, la banque la corrigera elle-même.",
+          "ok": 1,
+          "then": "La banque corrige elle-même une vraie erreur."
          }
         ]
        }
@@ -1516,12 +1663,14 @@
         "o": [
          {
           "t": "Changer le mot de passe dans l’appli officielle et appeler la banque",
-          "why": "Oui. Couper l’accès avant qu’il serve.",
-          "ok": 1
+          "why": "Couper l’accès avant qu’il serve.",
+          "ok": 1,
+          "then": "L’accès est coupé avant qu’il serve."
          },
          {
           "t": "Attendre de voir s’il se passe quelque chose",
-          "why": "Quand il se passera quelque chose, ce sera un virement."
+          "why": "Quand il se passera quelque chose, ce sera un virement.",
+          "then": "Ce qui arrive ensuite, c’est un virement."
          }
         ]
        }
@@ -1529,6 +1678,405 @@
      }
     ],
     "model": "Un message ne prouve rien : je regarde ce qu’il me demande. Avant de compter mon argent, je retire ce qui est en attente. Et si je me suis trompé, je coupe, j’appelle le numéro officiel et je garde tout."
+   }
+  },
+  "b1-pay": {
+   "title": "Le paiement est-il passé ?",
+   "goal": "Quand un paiement en ligne ne donne ni confirmation ni échec clair, savoir où regarder, quoi garder, et ce qu’il ne faut surtout pas refaire.",
+   "min": 9,
+   "method": [
+    {
+     "h": "1. Que prouve cet écran ?",
+     "t": "Une page de confirmation, une ligne « en attente » et une capture d’écran ne prouvent pas la même chose. Seul l’historique de votre propre compte dit ce qui a été débité."
+    },
+    {
+     "h": "2. Que coûte d’attendre, que coûte de repayer ?",
+     "t": "Attendre quelques minutes coûte presque rien. Payer deux fois peut coûter la somme entière, sans retour garanti."
+    },
+    {
+     "h": "3. Qu’est-ce que je garde ?",
+     "t": "L’heure, le montant, la référence, le nom du marchand. Une capture prouve votre tentative, pas que le marchand a reçu l’argent."
+    },
+    {
+     "h": "Ce que je fais",
+     "t": "Je regarde l’historique de mon propre compte, pas un lien reçu. Je ne repaie pas et je ne livre pas avant d’avoir vu une ligne claire. J’écris au marchand, ou au client, avec la référence."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "screen",
+      "from": "Compte de Lina",
+      "bal": "52 000 DA",
+      "ctx": "Lina a payé sa commande chez la Boutique Zahra. La page est restée blanche, sans confirmation. La boutique écrit : « Nous ne voyons rien. »",
+      "lines": [
+       {
+        "t": "PAIEMENT WEB ZAHRA",
+        "a": "−8 900 DA",
+        "s": "wait"
+       }
+      ]
+     },
+     "steps": [
+      {
+       "h": "Ce que prouve chaque écran",
+       "t": "La page blanche ne prouve rien. L’historique, lui, montre une ligne ZAHRA de 8 900 DA, en attente : l’argent est réservé, il n’est pas encore chez la boutique."
+      },
+      {
+       "h": "Ce que coûte chaque geste",
+       "t": "Attendre quelques minutes ne coûte presque rien. Repayer ferait peut-être sortir 17 800 DA pour une commande à 8 900 DA, avec un remboursement à réclamer."
+      },
+      {
+       "h": "Ce qu’elle garde",
+       "t": "L’heure (19 h 42), le montant, la référence de la ligne, et une capture de l’historique. La capture prouve sa tentative, pas que la boutique a reçu l’argent."
+      },
+      {
+       "h": "Le geste",
+       "t": "Elle ne repaie pas. Elle écrit à la boutique, par son contact officiel, avec l’heure et la référence. Si la ligne reste en attente après le délai annoncé par la boutique, elle appelle sa banque au numéro de sa carte."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "screen",
+     "from": "Compte de Lina",
+     "bal": "41 000 DA",
+     "ctx": "Lina a acheté des écouteurs sur Electro Souk. La page n’a rien confirmé. Le site écrit : « Paiement non reçu. »",
+     "lines": [
+      {
+       "t": "PAIEMENT WEB ELECTRO SOUK",
+       "a": "−15 000 DA",
+       "s": "wait"
+      }
+     ],
+     "clue": "PAIEMENT WEB ELECTRO SOUK",
+     "qs": [
+      {
+       "ask": "Que fait Lina ?",
+       "o": [
+        {
+         "t": "Elle repaie tout de suite, pour être sûre",
+         "then": "Elle risque de voir sortir 30 000 DA pour des écouteurs à 15 000 DA.",
+         "why": "La ligne en attente prouve que le premier paiement existe. Repayer, c’est le doubler avant de savoir."
+        },
+        {
+         "t": "Elle attend un peu et relit son historique",
+         "then": "Elle ne perd rien, mais le site ne sait toujours pas qu’elle a payé et peut annuler la commande.",
+         "why": "Attendre est prudent. Il manque de prévenir le site avec la référence.",
+         "def": 1
+        },
+        {
+         "t": "Elle garde l’heure et la référence, et les envoie au site",
+         "then": "Le site retrouve le paiement, et Lina a une preuve datée si la ligne disparaît.",
+         "why": "L’historique prouve sa tentative ; la référence permet au site de la retrouver.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "screen",
+     "from": "Compte de Karim",
+     "bal": "33 100 DA",
+     "ctx": "Karim a payé un devis en ligne à l’Atelier Nour. Le vendeur répond : « Je ne vois pas votre paiement. »",
+     "lines": [
+      {
+       "t": "PAIEMENT WEB ATELIER NOUR",
+       "a": "−12 500 DA"
+      }
+     ],
+     "clue": "−12 500 DA",
+     "qs": [
+      {
+       "ask": "Que dit l’historique de Karim ?",
+       "o": [
+        {
+         "t": "Que le paiement n’a pas eu lieu",
+         "then": "Karim repaierait 12 500 DA alors que son argent est déjà parti.",
+         "why": "La ligne est passée : elle n’est plus « en attente »."
+        },
+        {
+         "t": "Que l’argent est parti de son compte",
+         "then": "Karim peut le prouver : le problème est chez le vendeur ou entre les deux, pas dans son compte.",
+         "why": "Une ligne passée prouve le débit, pas que le vendeur l’a reçu.",
+         "ok": 1
+        }
+       ]
+      },
+      {
+       "ask": "Que fait Karim ?",
+       "o": [
+        {
+         "t": "Il repaie par un autre moyen pour en finir",
+         "then": "Il aurait payé deux fois, sans remboursement garanti.",
+         "why": "Le premier débit reste là. Un second paiement n’efface pas le premier."
+        },
+        {
+         "t": "Il répond « payé » au vendeur et il attend",
+         "then": "Le vendeur n’a toujours rien pour le retrouver, et la discussion tourne en rond.",
+         "why": "Prévenir ne suffit pas sans de quoi retrouver le paiement.",
+         "def": 1
+        },
+        {
+         "t": "Il envoie l’heure, le montant et la référence, puis appelle sa banque si rien ne bouge",
+         "then": "Le vendeur peut chercher le paiement, et la banque a un dossier daté.",
+         "why": "Le vendeur reçoit de quoi chercher, la banque de quoi remonter la trace.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "body": "Karim a payé en ligne. La page a affiché « Erreur, réessayez ». Vingt minutes plus tard, son historique ne montre aucune ligne.",
+     "clue": "aucune ligne",
+     "qs": [
+      {
+       "ask": "Que fait-il ?",
+       "o": [
+        {
+         "t": "Il envoie une photo de sa carte à la boutique pour qu’elle encaisse elle-même",
+         "then": "Il met son numéro de carte dans une conversation, et n’en reprendra plus la main.",
+         "why": "Une photo de carte donne à quelqu’un d’autre tout ce qu’il faut pour payer à votre place."
+        },
+        {
+         "t": "Il écrit d’abord à la boutique pour savoir si elle voit quelque chose",
+         "then": "Il perd du temps pour une réponse qui peut être « rien à signaler ».",
+         "why": "C’est prudent, mais une tentative échouée n’est pas toujours visible côté boutique.",
+         "def": 1
+        },
+        {
+         "t": "Il relit son historique, puis réessaie une seule fois",
+         "then": "Si une ligne est apparue entre-temps, il la voit avant de payer une seconde fois.",
+         "why": "Sans ligne, rien n’est parti. Relire juste avant de réessayer attrape un débit en retard.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "wa",
+     "from": "Support Boutique Zahra",
+     "body": "Votre paiement a échoué. Pour le valider, envoyez-nous le code reçu par SMS dans les 5 minutes, sinon la commande saute.",
+     "clue": "envoyez-nous le code reçu par SMS",
+     "qs": [
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "J’envoie le code pour sauver ma commande",
+         "then": "Quelqu’un peut valider un paiement avec votre carte, et vous le saurez par la ligne qui apparaît.",
+         "why": "Un code reçu par SMS sert à autoriser un paiement. Le donner, c’est l’autoriser."
+        },
+        {
+         "t": "Je réponds que je vérifie, et je demande leur numéro officiel",
+         "then": "Vous ne donnez rien, mais vous restez dans une conversation qu’ils contrôlent.",
+         "why": "Mieux que de céder, moins bien que de couper : votre réponse reste sur leur canal.",
+         "def": 1
+        },
+        {
+         "t": "Je ne donne aucun code, et je regarde mon historique moi-même",
+         "then": "Votre compte reste fermé à celui qui écrit, et vous voyez la vérité sur votre propre écran.",
+         "why": "Seul votre historique dit ce qui est passé. Un message ne le dit pas.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "body": "Vous vendez un logo. Le client écrit « C’est payé » et envoie une capture d’écran de son appli : « Virement effectué ». Il veut le fichier final tout de suite.",
+     "clue": "capture d’écran",
+     "qs": [
+      {
+       "ask": "Que faites-vous avant de livrer ?",
+       "o": [
+        {
+         "t": "Je livre : la capture a l’air vraie",
+         "then": "Vous livrez le fichier, et vous n’avez peut-être rien reçu.",
+         "why": "Une capture peut être retouchée, ou venir d’un virement jamais confirmé."
+        },
+        {
+         "t": "Je lui demande la référence du virement",
+         "then": "Vous avez un détail de plus, pas la preuve que l’argent est arrivé chez vous.",
+         "why": "C’est un début, mais une référence se recopie aussi.",
+         "def": 1
+        },
+        {
+         "t": "Je regarde mon propre compte : une ligne créditée, pas une capture",
+         "then": "Vous livrez ce que vous avez vraiment encaissé, et le client honnête n’attend que quelques minutes.",
+         "why": "Seul votre compte dit ce que vous avez reçu.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "screen",
+     "from": "Compte de Lina",
+     "bal": "22 200 DA",
+     "ctx": "Lina a cliqué deux fois sur « Payer ». La boutique n’a qu’une commande.",
+     "lines": [
+      {
+       "t": "PAIEMENT WEB ZAHRA",
+       "a": "−4 000 DA"
+      },
+      {
+       "t": "PAIEMENT WEB ZAHRA",
+       "a": "−4 000 DA",
+       "s": "wait"
+      }
+     ],
+     "clue": "PAIEMENT WEB ZAHRA",
+     "qs": [
+      {
+       "ask": "Que fait Lina ?",
+       "o": [
+        {
+         "t": "Elle repaie pour que la commande passe",
+         "then": "Elle aurait trois paiements pour une seule commande.",
+         "why": "La boutique a déjà un paiement. Un troisième n’arrange rien."
+        },
+        {
+         "t": "Elle attend de voir si la ligne en attente disparaît seule",
+         "then": "Si la ligne reste, elle s’en aperçoit trop tard, avec 8 000 DA sortis pour une commande à 4 000 DA.",
+         "why": "Cela peut arriver, mais rien ne le garantit.",
+         "def": 1
+        },
+        {
+         "t": "Elle envoie les deux références à la boutique et demande d’annuler l’un des paiements",
+         "then": "La boutique peut annuler ou rembourser un paiement, et Lina n’en refait pas un troisième.",
+         "why": "Avec les deux références, la boutique voit le doublon.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "screen",
+      "from": "Compte d’Amine, graphiste",
+      "bal": "18 000 DA",
+      "ctx": "Amine a envoyé l’aperçu d’un logo. Le client, M. Kadi, écrit : « Virement fait, envoyez-moi les fichiers finaux ! »",
+      "lines": [
+       {
+        "t": "VIREMENT ENTRANT CLIENT KADI",
+        "a": "+25 000 DA",
+        "s": "wait"
+       }
+      ],
+      "clue": "VIREMENT ENTRANT CLIENT KADI",
+      "qs": [
+       {
+        "ask": "Le virement est-il arrivé ?",
+        "o": [
+         {
+          "t": "Oui : la ligne existe",
+          "then": "Amine pourrait livrer sur une ligne qui peut encore changer.",
+          "why": "Une ligne en attente n’est pas une ligne passée.",
+          "def": 1
+         },
+         {
+          "t": "Pas encore : la ligne est en attente",
+          "then": "Amine ne livre pas sur une promesse, et M. Kadi n’est accusé de rien.",
+          "why": "Seule une ligne passée compte comme argent reçu.",
+          "ok": 1
+         },
+         {
+          "t": "Non : il n’y a aucune ligne",
+          "then": "Il accuserait un client honnête sans regarder.",
+          "why": "La ligne est là, en attente."
+         }
+        ]
+       },
+       {
+        "ask": "Que livre Amine maintenant ?",
+        "o": [
+         {
+          "t": "Rien, et il écrit au client qu’il a menti",
+          "then": "Il perd un client honnête pour une accusation sans preuve.",
+          "why": "Un virement en attente est souvent juste lent."
+         },
+         {
+          "t": "Les fichiers finaux, en demandant une capture du virement",
+          "then": "Il remet son travail contre une preuve que le client peut produire sans avoir payé.",
+          "why": "Une capture ne dit pas que l’argent est arrivé chez lui.",
+          "def": 1
+         },
+         {
+          "t": "L’aperçu seulement ; les fichiers finaux dès que la ligne est passée",
+          "then": "La relation continue, et les fichiers partent contre de l’argent réellement reçu.",
+          "why": "Il garde son travail jusqu’au paiement, et le client sait ce qu’il attend.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "Lina a payé une montre en ligne à 19 h 42. La page a gelé. Son historique montre une ligne en attente de 9 500 DA. Le site affiche : « Commande non payée, annulée dans 10 minutes. »",
+      "clue": "annulée dans 10 minutes",
+      "qs": [
+       {
+        "ask": "Que fait Lina dans les dix minutes ?",
+        "o": [
+         {
+          "t": "Elle repaie vite pour sauver la commande",
+          "then": "Elle paierait 19 000 DA pour une montre à 9 500 DA, puis chercherait un remboursement.",
+          "why": "Le compte à rebours est une pression, pas une preuve."
+         },
+         {
+          "t": "Elle appelle sa banque pour faire annuler le paiement",
+          "then": "Elle peut annuler un paiement légitime, et la commande saute quand même.",
+          "why": "Cela protège l’argent, pas la commande.",
+          "def": 1
+         },
+         {
+          "t": "Elle écrit au site avec l’heure, le montant et la référence, et demande de garder la commande",
+          "then": "Le paiement peut être rattaché avant l’annulation, et elle a un message daté.",
+          "why": "Le site a besoin de la référence pour rattacher le paiement.",
+          "ok": 1
+         }
+        ]
+       },
+       {
+        "ask": "Quelle preuve garde-t-elle ?",
+        "o": [
+         {
+          "t": "Aucune : la banque garde tout",
+          "then": "Elle écrirait au site sans heure, sans montant, sans référence.",
+          "why": "La banque a ses traces ; vous, il vous faut les vôtres pour écrire au site."
+         },
+         {
+          "t": "Une capture de la page gelée",
+          "then": "Le site voit une page bloquée, pas la ligne qui prouve que l’argent est réservé.",
+          "why": "Elle montre la tentative, pas le débit.",
+          "def": 1
+         },
+         {
+          "t": "L’heure, le montant et la référence de la ligne de l’historique",
+          "then": "Le site et la banque ont chacun de quoi chercher.",
+          "why": "C’est ce qui permet de retrouver le paiement.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "Je regarde l’historique de mon compte, pas la page ni la capture d’écran. Je ne repaie pas et je ne livre pas avant d’avoir vu une ligne claire. Je garde l’heure, le montant et la référence, et je les envoie au marchand ou au client."
    }
   }
  }
