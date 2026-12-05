@@ -130,3 +130,9 @@
   html.nc-open .cast-dock{opacity:0;visibility:hidden}}   /* while the panel is open it is the one Yasser in the corner */
 @media (prefers-reduced-motion:reduce){.nc,.nc *{transition:none!important;animation:none!important}}
 @media print{.nc{display:none}}
+
+/* the phone tabs: the red Contact tab wears his face and opens the panel (chat.js tab()); while that tab is on screen the
+   floating launcher steps aside, so nothing floats over the page's lines or its main button */
+/* outside .nc its palette tokens are not defined: the shorthand above would fall to nothing, so the values are written */
+.m-tabs .nc-face--tab{width:24px;height:24px;border:1.5px solid #F3ECE1;background:#7E2E25 url(yasser-faces.webp) 0 0/1200% 100% no-repeat}
+.nc.is-tabbed .nc-pill{display:none}

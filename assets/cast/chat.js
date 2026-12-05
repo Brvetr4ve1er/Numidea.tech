@@ -48,7 +48,7 @@
       slow: 'Trop de messages d’un coup. Patientez une minute, puis réessayez.',
       off: 'Le chat est en pause. Écrivez-nous sur WhatsApp : réponse le jour ouvré suivant.',
       retry: 'Réessayer', wa: 'Écrire plutôt sur WhatsApp', human: 'Parler à un humain (WhatsApp)',
-      ctx: 'Sur cette page : ', note: 'Réponses écrites par une voix IA. N’y mettez pas de données personnelles.',
+      ctx: 'Sur cette page : ', form: 'Formulaire de contact', tab: 'Contact : parler à Yasser', note: 'Réponses écrites par une voix IA. N’y mettez pas de données personnelles.',
       waText: 'Bonjour Numidea Labs, ma question depuis le site : ',
       chips: {
         course: ['Explique-moi cette leçon simplement', 'Donne-moi un exemple concret'],
@@ -67,7 +67,7 @@
       slow: 'Too many messages at once. Wait a minute, then try again.',
       off: 'The chat is paused. Message us on WhatsApp: we reply the next working day.',
       retry: 'Try again', wa: 'Message us on WhatsApp instead', human: 'Talk to a human (WhatsApp)',
-      ctx: 'On this page: ', note: 'Answers are written by an AI voice. Don’t share personal data.',
+      ctx: 'On this page: ', form: 'Contact form', tab: 'Contact: talk to Yasser', note: 'Answers are written by an AI voice. Don’t share personal data.',
       waText: 'Hello Numidea Labs, my question from the website: ',
       chips: {
         course: ['Explain this lesson simply', 'Give me a concrete example'],
@@ -86,7 +86,7 @@
       slow: 'رسائل كثيرة دفعة واحدة. انتظر دقيقة ثم أعد المحاولة.',
       off: 'الدردشة متوقّفة الآن. راسلنا على واتساب، نردّ في يوم العمل التالي.',
       retry: 'أعد المحاولة', wa: 'أو راسلنا على واتساب', human: 'كلّم شخصاً (واتساب)',
-      ctx: 'في هذه الصفحة: ', note: 'الردود تكتبها أداة ذكاء اصطناعي. لا تشارك بيانات شخصية.',
+      ctx: 'في هذه الصفحة: ', form: 'نموذج التواصل', tab: 'تواصل: كلّم ياسر', note: 'الردود تكتبها أداة ذكاء اصطناعي. لا تشارك بيانات شخصية.',
       waText: 'مرحباً Numidea Labs، سؤالي من الموقع: ',
       chips: {
         course: ['اشرح لي هذا الدرس ببساطة', 'أعطني مثالاً ملموساً'],
@@ -198,8 +198,30 @@
     pill.setAttribute('aria-label', s('pill'));
     d.body.appendChild(root);
     html.classList.add('nc-on');
+    tab();
     wire(); render(); watch();
   }
+
+  /* ---------- the phone tabs: the Contact door is Yasser's (owner, 2026-12-05: « Put it in the bottom tab bar ») ----------
+     On a phone the « Accès rapide » tabs (.m-tabs, app.js) are always on; a floating face above them covered the end of
+     a page's lines and its main button. So the red Contact tab takes his face and opens this panel, whose chips keep the
+     contact form one tap away; the floating launcher steps aside while that tab is on screen. Label, size and place of
+     the tab do not change (the navbar's words stay theirs); without this script the tab is the plain link it was. */
+  function tab() {
+    var t = d.querySelector('.m-tabs .m-tab--go');
+    if (!t || t.hasAttribute('data-nc-tab')) return;
+    el.tab = t; el.tabHref = t.getAttribute('href');
+    t.setAttribute('data-nc-tab', ''); t.setAttribute('aria-controls', 'nc-panel'); t.setAttribute('aria-expanded', 'false');
+    t.setAttribute('aria-label', s('tab'));
+    var ic = t.querySelector('.di'), face = d.createElement('span');
+    face.className = 'nc-face nc-face--tab'; face.setAttribute('aria-hidden', 'true');
+    if (ic) ic.parentNode.replaceChild(face, ic); else t.insertBefore(face, t.firstChild);
+    t.addEventListener('click', function (e) {
+      if (!tabOn()) return;   // a wide screen never shows it; if it ever does, it stays the link it was
+      e.preventDefault(); open ? hide(false) : show();
+    });
+  }
+  var tabOn = function () { var t = el.tab; if (!t) return false; var r = t.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
 
   /* ---------- the log ---------- */
   function bubble(who, text) { var p = mk('p', 'nc-m ' + who, el.log, text); return p; }
@@ -234,6 +256,7 @@
       var b = mk('button', 'nc-chip', el.chips, q); b.type = 'button';
       b.addEventListener('click', function () { ask(q); });
     });
+    if (el.tab && el.tabHref) { var f = mk('a', 'nc-chip', el.chips, s('form')); f.href = el.tabHref; f.addEventListener('click', function () { hide(false); }); }
     var h = mk('a', 'nc-chip nc-chip--wa', el.chips, s('human'));
     h.href = 'https://wa.me/' + WA; h.target = '_blank'; h.rel = 'noopener';
   }
@@ -294,6 +317,7 @@
     open = true; context(); render();
     el.panel.hidden = false; el.scrim.hidden = !sheet();
     el.root.classList.add('is-open'); html.classList.add('nc-open'); el.pill.setAttribute('aria-expanded', 'true');
+    if (el.tab) el.tab.setAttribute('aria-expanded', 'true');
     if (!RM) { el.panel.classList.remove('is-in'); void el.panel.offsetWidth; el.panel.classList.add('is-in'); }
     if (sheet()) html.classList.add('nc-lock');
     if (prompt) { el.input.value = String(prompt).slice(0, 280); grow(); }
@@ -304,7 +328,8 @@
     open = false; el.panel.hidden = true; el.scrim.hidden = true;
     el.root.classList.remove('is-open'); html.classList.remove('nc-open'); el.pill.setAttribute('aria-expanded', 'false');
     html.classList.remove('nc-lock');
-    if (back) el.pill.focus({ preventScroll: true });
+    if (el.tab) el.tab.setAttribute('aria-expanded', 'false');
+    if (back) (el.root.classList.contains('is-tabbed') ? el.tab : el.pill).focus({ preventScroll: true });
   }
   function grow() { el.input.style.height = 'auto'; el.input.style.height = Math.min(el.input.scrollHeight, 120) + 'px'; }
 
@@ -399,6 +424,8 @@
     if (on && el.root.style.getPropertyValue('--nc-beside') !== v) el.root.style.setProperty('--nc-beside', v);
   }
   function measure() {
+    var tb = tabOn();
+    if (tb !== el.root.classList.contains('is-tabbed')) el.root.classList.toggle('is-tabbed', tb);
     var up = 0, vw = innerWidth, vh = innerHeight, w = Math.min(230, vw - 32), x0 = rtl() ? 16 : vw - 16 - w, x1 = x0 + w;
     if (el.root.classList.contains('is-beside')) { var pr = el.pill.getBoundingClientRect(); if (pr.width) { x0 = pr.left; x1 = pr.right; } }
     var seen = [];
