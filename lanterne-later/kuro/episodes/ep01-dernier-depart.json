@@ -10,7 +10,7 @@
   "kicker": {
     "fr": "Épisode 1 · Après la fermeture",
     "en": "Episode 1 · After closing time",
-    "ar": "الحلقة ١ · بعد الإغلاق"
+    "ar": "الحلقة 1 · بعد الإغلاق"
   },
   "reward": {
     "encre": 100,
@@ -120,7 +120,7 @@
           "line": {
             "fr": "Page 12 : « Sacoche v2. Hublot découpé à hauteur de moustaches. Testé par l'utilisateur. » L'utilisateur, évidemment, c'est Kūro.",
             "en": "Page 12: “Bag v2. Porthole cut at whisker height. Tested by the user.” The user, of course, is Kūro.",
-            "ar": "الصفحة ١٢: «الحقيبة، النسخة الثانية. نافذة مستديرة بارتفاع الشوارب. جرّبها المستخدم». والمستخدم، طبعاً، هو كورو."
+            "ar": "الصفحة 12: «الحقيبة، النسخة الثانية. نافذة مستديرة بارتفاع الشوارب. جرّبها المستخدم». والمستخدم، طبعاً، هو كورو."
           }
         }
       ]

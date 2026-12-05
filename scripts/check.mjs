@@ -811,7 +811,10 @@ voiceErr.length ? bad('client voices: ' + voiceErr.join('; '))
 // Arabic uses Western digits on this site (owner decision): no Arabic-Indic
 // digits in any shipped page, dictionary or generator.
 const indic = [];
-for (const f of [...PAGES, ...Object.values(I18N_FILES), 'assets/app.js', 'hub/i18n.js', 'hub/app.js', 'scripts/scene-data.mjs', 'scripts/build-legal.mjs', 'scripts/voices-data.mjs']) {
+// Kūro's episodes (hub/kuro/*.json) carry their own Arabic, so they are scanned too.
+// The night case c10 is exempt on purpose: its puzzle is a look-alike ٤ in a domain name.
+const KURO_EPS = readdirSync(join(ROOT, 'hub/kuro')).filter((f) => f.endsWith('.json')).map((f) => 'hub/kuro/' + f);
+for (const f of [...PAGES, ...Object.values(I18N_FILES), 'assets/app.js', 'hub/i18n.js', 'hub/app.js', 'scripts/scene-data.mjs', 'scripts/build-legal.mjs', 'scripts/voices-data.mjs', ...KURO_EPS]) {
   const hits = (read(f).match(/[٠-٩۰-۹٫٬]/g) || []).length;
   if (hits) indic.push(`${f} (${hits})`);
 }

@@ -152,7 +152,7 @@
   },
   "services": {
     "kicker": "/ 02 · CE QU’ON FAIT · QUATRE FAMILLES",
-    "title": "Ce qu’on rend réel.",
+    "title": "Ce qu’on fabrique.",
     "lead": "Quatre familles de services. Une fois le travail payé en entier, il vous appartient : le code, les fichiers de design et le contenu.",
     "actor": "Yasser montre les services",
     "items": [
@@ -628,7 +628,7 @@
   },
   "founder": {
     "kicker": "/ 09 · LE STUDIO · UNE SEULE MAIN",
-    "title": "Assez petits pour s’en soucier. Assez rodés pour livrer.",
+    "title": "Assez petit pour tout suivre. Assez rodé pour livrer.",
     "name": "Yasser Hamisse",
     "role": "FONDATEUR · CEO / DIRECTEUR CRÉATIF",
     "bio": "Développeur et designer. Code, image et systèmes, et un chat noir qui juge chaque commit.",
@@ -783,7 +783,7 @@
     "aria": "Les trois couches du monde",
     "day": {
       "k": "LE JOUR",
-      "d": "Yasser, Numidea Labs, les clients, la vraie ville. Ce qui paie le café."
+      "d": "Yasser, Numidea Labs, les clients, la vraie ville. Ce qui fait bouillir la marmite."
     },
     "night": {
       "k": "LA NUIT",
