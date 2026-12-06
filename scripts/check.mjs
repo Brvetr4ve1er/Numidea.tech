@@ -1558,10 +1558,16 @@ runtimeDeps.length
   const cards = files.filter(([f]) => /(^|\/)og(-[a-z]{2})?\.jpg$/.test(f));
   if (!cards.length) budgetErr.push('no published og.jpg');
   for (const [f, n] of cards) if (n > OG) budgetErr.push(`${f} is ${bytes(n)}, over the share-card ceiling of ${bytes(OG)}`);
-  const total = files.reduce((a, [, n]) => a + n, 0);
+  // TOTAL is held against what ships (owner, 2026-12-05, PR #104): stage-site.mjs strips every stylesheet's and script's
+  // comments (scripts/lib/strip-comments.mjs) before upload, so those files count as staged; every other file ships as it
+  // sits. The folder and file ceilings above stay on the repository's bytes; repoTotal is reported beside it.
+  const { stripComments } = await import('./lib/strip-comments.mjs');
+  const shipped = ([f, n]) => (/\.(?:css|m?js)$/i.test(f) ? Buffer.byteLength(stripComments(readFileSync(join(ROOT, f), 'utf8'), f)) : n);
+  const repoTotal = files.reduce((a, [, n]) => a + n, 0);
+  const total = files.reduce((a, e) => a + shipped(e), 0);
   if (total > TOTAL) {
     const top = [...files].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([f, n]) => `${f} ${fmt(n)}`).join(', ');
-    budgetErr.push(`the published set is ${bytes(total)} in ${files.length} files, over its ceiling of ${bytes(TOTAL)} (largest: ${top})`);
+    budgetErr.push(`the published set is ${bytes(total)} in ${files.length} files, as shipped, over its ceiling of ${bytes(TOTAL)} (largest: ${top})`);
   }
   // A budget is a number someone chose, not a measurement copied in: every ceiling is whole kB (TOTAL tenths of an MB), and its
   // note is one line. Byte-exact ceilings (zero headroom, so every edit raised them) and notes that merges concatenated
@@ -1575,7 +1581,7 @@ runtimeDeps.length
     if (long) budgetErr.push(`${long} line(s) of block 17 run past 240 characters: a ceiling's note is one line (its history is in git)`);
   }
   budgetErr.length ? bad('asset budgets: ' + budgetErr.join('; '))
-    : ok(`asset budgets: largest file per folder ${largest.join(', ')}; single files ${singles.join(', ')}; ${nHashed} files hashed, no two alike (OFL.txt aside); ${cards.length} share cards ≤ ${fmt(OG)}; published ${fmt(total)} of ${fmt(TOTAL)}`);
+    : ok(`asset budgets: largest file per folder ${largest.join(', ')}; single files ${singles.join(', ')}; ${nHashed} files hashed, no two alike (OFL.txt aside); ${cards.length} share cards ≤ ${fmt(OG)}; published ${fmt(total)} of ${fmt(TOTAL)} as shipped (CSS and JS without comments; ${fmt(repoTotal)} in the repository)`);
 }
 
 /* 17c — first-load weight per page */
