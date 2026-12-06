@@ -151,23 +151,14 @@
 
   /* ---------- the portrait ---------- */
   var cur = 'base';
-  // the portrait shows one of 12 drawn expressions (yasser-faces.webp, PR #55); line faces keep the sprite's names, mapped
-  // here; the big figure keeps the sprite's 13 frames (root.__big), in step while the box is open
-  var X = ['neutral', 'smirk', 'surprised', 'annoyed', 'laugh', 'tired', 'grin', 'side-eye', 'shocked', 'sheepish', 'scheming', 'soft'];
-  var XOF = { base: 'neutral', blink: 'neutral', glance: 'side-eye', 'glance-r': 'side-eye', smirk: 'smirk', laugh: 'laugh', yawn: 'tired',
-    half: 'annoyed', up: 'surprised', sip: 'soft', glasses: 'scheming' };
-  // a drawn expression named directly (EMO, the talk route): the big figure takes the nearest of its 13 frames
+  // the portrait is the dock's own sprite (yasser.webp, the 13 head-rig frames: one Yasser everywhere, 2026-12-06); lines
+  // may still name the old 12 drawn expressions, mapped here to the nearest rig frame; the big figure stays in step
   var YOF = { neutral: 'base', smirk: 'smirk', surprised: 'up', annoyed: 'glance', laugh: 'laugh', tired: 'half', grin: 'smirk',
     'side-eye': 'glance', shocked: 'up', sheepish: 'glasses', scheming: 'glasses', soft: 'sip' };
   function face(n) {
-    var xn = X.indexOf(n) >= 0 ? n : '';
-    var i = Y.indexOf(xn ? YOF[n] : n); if (i < 0) i = 0; cur = Y[i];
+    var i = Y.indexOf(YOF[n] || n); if (i < 0) i = 0; cur = Y[i];
     if (isOpen() && root.__big) root.__big.frame(cur);
-    if (cur === 'blink') return;   // the big figure blinks; the drawn portrait keeps its expression
-    if (cur === 'talk-a' || cur === 'talk-b') { el.face.classList.toggle('tk', cur === 'talk-a'); return; }
-    el.face.classList.remove('tk');
-    var x = X.indexOf(xn || XOF[cur] || cur); if (x < 0) x = 0;
-    el.face.style.setProperty('--x', x);
+    el.face.style.setProperty('--x', i);
   }
   (function blink() {
     setTimeout(function () {

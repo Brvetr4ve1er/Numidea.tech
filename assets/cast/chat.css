@@ -22,19 +22,21 @@
 @media (hover:hover){.nc-pill:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--red)}}
 .nc-pill:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--red)}
 .nc-pill:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.nc-face{flex:none;display:block;width:42px;height:42px;border-radius:50%;border:2px solid var(--paper);background:var(--red-deep) url(yasser-faces.webp) 0 0/1200% 100% no-repeat}
+.nc-face{flex:none;display:block;width:42px;height:42px;border-radius:50%;border:2px solid var(--paper);--fw:38px;background:var(--red-deep) url(yasser.webp) no-repeat;background-size:calc(var(--fw) * 2184 / 101) calc(var(--fw) * 160 / 101);background-position:calc(var(--fw) * (-168 * var(--f,0) - 28) / 101) calc(var(--fw) * -29 / 101)}
+/* his round face is the dock's own sprite (yasser.webp, the head-rig frames: rig skin, no hairsticks, BRAND.md), framed on
+   the face: --fw = the inside width, --f = the frame (chat.js face()); 101 px of the 168x160 cell, from x 28, y 29 */
 .nc-label{white-space:nowrap;overflow:hidden;max-width:220px;transition:max-width var(--d3) var(--out),opacity var(--d3) linear}
 /* quiet (a game is playing): his face alone, still one tap away */
 .nc.is-quiet .nc-pill{padding:4px;gap:0}
 .nc.is-quiet .nc-label{max-width:0;opacity:0}
 .nc.is-quiet:not(.is-open) .nc-pill{opacity:.82;box-shadow:2px 2px 0 var(--red)}
-.nc.is-open .nc-pill .nc-face{background-position:calc(100% * 6 / 11) 0}   /* the grin, while he listens */
+.nc.is-open .nc-pill .nc-face{--f:6}   /* the grin, while he listens (the chat's state, chat.js face(), takes over while it runs) */
 
 /* a comic page (the story, Kūro's episode): his face alone, 44 px, tucked away while the reader scrolls down */
 .nc.is-comic .nc-pill{padding:0;gap:0;border-radius:50%;min-height:44px;box-shadow:2px 2px 0 var(--red)}
 .nc[dir=rtl].is-comic .nc-pill{padding:0;box-shadow:-2px 2px 0 var(--red)}
 .nc.is-comic .nc-label{max-width:0;opacity:0}
-.nc.is-comic .nc-face{width:40px;height:40px}
+.nc.is-comic .nc-face{width:40px;height:40px;--fw:36px}
 .nc.is-comic .nc-pill::after{content:none}
 /* the lift glides as a translate (the launcher's base rule: a moving bottom is a layout shift), so this keeps it in the list */
 .nc.is-comic{transition:translate var(--d3) var(--out),opacity var(--d3) linear}
@@ -48,7 +50,7 @@
 .nc-panel.is-in{animation:ncIn var(--d3) var(--out) both}
 @keyframes ncIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 .nc-head{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 12px;background:var(--ink);color:var(--paper);touch-action:none}
-.nc-face--head{width:40px;height:40px;border-color:var(--paper)}
+.nc-face--head{width:40px;height:40px;--fw:36px;border-color:var(--paper)}
 .nc-hb{flex:1;min-width:0}
 .nc-h{margin:0;white-space:nowrap;font:900 17px/1.1 Archivo,'Arial Black',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--paper)}
 .nc-h span{color:#E3B8AF}
@@ -105,7 +107,7 @@
   /* on a phone: his face alone with a speech mark, so the launcher covers no button of the page */
   .nc-pill,.nc[dir=rtl] .nc-pill{position:relative;padding:4px;gap:0;border-radius:50%}
   .nc-label{max-width:0;opacity:0}
-  .nc-face{width:48px;height:48px}
+  .nc-face{width:48px;height:48px;--fw:44px}
   .nc-pill::after{content:'';position:absolute;top:-4px;inset-inline-end:-4px;width:20px;height:16px;background:var(--red);border:2px solid var(--paper);border-radius:8px 8px 8px 2px}
   .nc[dir=rtl] .nc-pill::after{border-radius:8px 8px 2px 8px}
   /* open, the sheet and the scrim are fixed to the screen: a translated .nc (even 0px, or mid-glide) would become their
@@ -135,5 +137,5 @@
 /* the phone tabs: the red Contact tab wears his face and opens the panel (chat.js tab()); while that tab is on screen the
    floating launcher steps aside, so nothing floats over the page's lines or its main button */
 /* outside .nc its palette tokens are not defined: the shorthand above would fall to nothing, so the values are written */
-.m-tabs .nc-face--tab{width:24px;height:24px;border:1.5px solid #F3ECE1;background:#7E2E25 url(yasser-faces.webp) 0 0/1200% 100% no-repeat}
+.m-tabs .nc-face--tab{width:24px;height:24px;border:1.5px solid #F3ECE1;--fw:21px;background:#7E2E25 url(yasser.webp) no-repeat;background-size:calc(var(--fw) * 2184 / 101) calc(var(--fw) * 160 / 101);background-position:calc(var(--fw) * (-168 * var(--f,0) - 28) / 101) calc(var(--fw) * -29 / 101)}
 .nc.is-tabbed .nc-pill{display:none}

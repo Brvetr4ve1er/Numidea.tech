@@ -451,6 +451,53 @@
     if (el.root.style.getPropertyValue('--nc-lift') !== v) el.root.style.setProperty('--nc-lift', v);
   }
 
+  /* ---------- his face in the chat follows the chat (2026-12-05) ----------
+     The round face (head, pill, phone tab) is the dock's own sprite of the 13 head-rig drawings (yasser.webp, framed
+     on the face in chat.css: no new bytes), so the chat and the dock show one Yasser: the rig's skin, no hairsticks (BRAND.md).
+     Anime limited animation, the dock's timing table: listen 6 fps, think 5, talk 8 (on threes), react 12 (on twos).
+     The mouth uses the dock's text track (cast.js __castMouth) when the dock is on the page, else a plain half/open
+     alternation. Reduced motion: the faces still change with the state, the mouth does not flap. */
+  var HF = ['base', 'blink', 'talk-a', 'talk-b', 'glance', 'glance-r', 'smirk', 'laugh', 'yawn', 'half', 'up', 'sip', 'glasses'];
+  var HEMO = { neutral: 'base', joy: 'laugh', smug: 'smirk', thinking: 'glasses', focus: 'up', surprised: 'up', annoyed: 'glance', angry: 'glance-r', tired: 'half', sleepy: 'yawn', embarrassed: 'glasses', decisive: 'smirk' };
+  var HACT = { coffee: 'sip', nap: 'yawn', celebrate: 'laugh', inspect: 'glasses', shrug: 'glance' };
+  var HT = { talk: 125, react: 83 }, faceT = 0, mouthI = 0, replyF = 'base', faceNow = '';
+  function face(n) {
+    if (!el.root || n === faceNow) return;
+    faceNow = n; var i = Math.max(0, HF.indexOf(n));
+    [].forEach.call(el.root.querySelectorAll('.nc-face'), function (f) { f.style.setProperty('--f', i); });
+    if (el.tab) { var t = el.tab.querySelector('.nc-face'); if (t) t.style.setProperty('--f', i); }
+  }
+  function quiet() { clearTimeout(faceT); clearInterval(mouthI); mouthI = 0; }
+  function track(text, per) {
+    if (W.__castMouth) return W.__castMouth(text, per);
+    var n = Math.max(1, Math.round(String(text || '').length * per / HT.talk)), out = [];
+    for (var i = 0; i < n; i++) out.push(i % 3 === 2 ? 'base' : i % 2 ? 'talk-a' : 'talk-b');
+    out.push('base'); return out;
+  }
+  W.__chatFace = function () { return faceNow; };
+  W.addEventListener('numidea:chat', function (e) {
+    var x = e.detail || {};
+    if (x.state === 'listen') { if (!mouthI) { quiet(); face('glance'); } return; }
+    if (x.state === 'idle') { if (!mouthI && !busy) face('base'); return; }
+    if (x.state === 'think') { quiet(); face('glasses'); return; }
+    if (x.state === 'fail') { quiet(); face('glance'); return; }
+    if (x.state === 'reply') {
+      quiet(); replyF = HACT[x.act] || HEMO[x.emotion] || 'base';
+      if (RM || replyF === faceNow) return face(replyF);
+      face('blink'); faceT = setTimeout(function () { face(replyF); }, HT.react);   // the cut through one blink drawing
+      return;
+    }
+    if (x.state === 'talk') {
+      if (RM) return;
+      var n = String(x.text || '').length, per = Math.max(20, (Math.min(9000, 400 + 45 * n) - 400) / Math.max(1, n));
+      var tr = track(x.text, per), k = 0;
+      quiet(); face(tr[0]);
+      mouthI = setInterval(function () { k += 1; if (k >= tr.length) { quiet(); return face(replyF); } face(tr[k]); }, HT.talk);
+      return;
+    }
+    if (x.state === 'done') { quiet(); face(replyF); }
+  });
+
   W.NumideaChat = {
     open: function (prompt) { show(prompt); }, close: function () { hide(false); },
     toggle: function () { open ? hide(true) : show(); }, isOpen: function () { return open; },

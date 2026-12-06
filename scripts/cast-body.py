@@ -3,13 +3,18 @@
 from the transparent cuts of the original pose sheets (Magnific B03 tC2BhVlmZJ for Yasser, C04
 Lwt1lkkswO for Kuro), kept in the project files at characters/originals/cuts/.
 
-Run from the repo root: python3 scripts/cast-body.py [CUTS_DIR]   (Pillow only).
+Run from the repo root: python3 scripts/cast-body.py [CUTS_DIR]   (Pillow; Yasser's skin repaint in
+scripts/cast-skin.py also needs numpy, scipy, scikit-image).
 The cell order is the order cast.js reads (YB, KS, KW there): change both together.
 Stray specks (a loc tip at the feet, a guide line) are dropped: only alpha islands of at least
 2% of the figure's largest island are kept.
 """
+import importlib.util
 import sys
 from PIL import Image, ImageFilter
+
+_sp = importlib.util.spec_from_file_location('cast_skin', __file__.rsplit('/', 1)[0] + '/cast-skin.py')
+skin = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(skin)
 
 CUTS = (sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/characters/originals/cuts').rstrip('/') + '/'
 YB = [('point', 'yasser-body/y-body-02-point'), ('triumph', 'yasser-body/y-body-06-triumph'),
@@ -60,7 +65,10 @@ ERASE = {'assets/cast/yasser-body.webp': [(1, (100, 258, 140, 280))]}
 def strip(names, cell, out, q=76):
     s = Image.new('RGBA', (cell[0] * len(names), cell[1]), (0, 0, 0, 0))
     for i, f in enumerate(names):
-        im = clean(Image.open(CUTS + f + '.png').convert('RGBA'))
+        im = Image.open(CUTS + f + '.png').convert('RGBA')
+        if f.startswith('yasser-body/'):          # the sheet's lighter Yasser -> the rig's skin
+            im = skin.repaint(im, f.split('/')[1])[0]
+        im = clean(im)
         im.thumbnail(cell, Image.LANCZOS)
         s.alpha_composite(im, (i * cell[0] + (cell[0] - im.width) // 2, cell[1] - im.height))
     # a loc tip lying between the triumph pose's feet, joined to the ground shadow: dark pixels only, so the shadow stays
