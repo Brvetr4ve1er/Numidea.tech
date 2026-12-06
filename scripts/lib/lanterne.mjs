@@ -369,8 +369,7 @@ export function lanterne(ctx) {
         if (q.o.some((o) => o.then) && !q.o.every((o) => o.then)) fail(`missions/${P}.fr.json ${id}: « ${q.ask} » has a « then » on some options only`);
       }
       /* answer-length bias (2026-12-06): the right option must not give itself away by being the longest. Per language and mission: at most 15% of the questions may have it >= 10% longer than every other option (options of 12 characters or fewer are ignored), and it may be the strictly longest in at most 60% (ties ignored). Three books in a row came out at 19 of 20 on the first draft. */
-      /* BIAS_DEBT: Banque (2026-12-04/05) predates this check and is biased (right option longest in 10 of 11 questions in b3); it is waived here, by name, until its options are rebalanced. Never add a book to this list: fix the draft. */
-      if (!['banque'].includes(P)) for (const l of LANGS) {
+      for (const l of LANGS) {
         const ml = by[l].missions[id], qs = [...(ml.pool || []), ...ml.transfer.cases].flatMap((c) => c.qs); let big = 0, top = 0;
         for (const q of qs) { const L = q.o.map((o) => [...o.t].length), i = q.o.findIndex((o) => o.ok), oth = Math.max(...L.filter((_, j) => j !== i)); if (Math.max(...L) > 12 && L[i] >= 1.1 * oth) big++; if (L[i] > oth) top++; }
         if (big > Math.floor(qs.length * 0.15)) fail(`missions/${P}.${l}.json ${id}: the right option is >= 10% longer than every other in ${big} of ${qs.length} questions (max ${Math.floor(qs.length * 0.15)}); shorten it or lengthen the wrong ones`);
