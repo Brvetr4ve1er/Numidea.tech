@@ -368,6 +368,13 @@ export function lanterne(ctx) {
         /* consequence first (2026-12-05): a question either gives every option its « then » line or none */
         if (q.o.some((o) => o.then) && !q.o.every((o) => o.then)) fail(`missions/${P}.fr.json ${id}: « ${q.ask} » has a « then » on some options only`);
       }
+      /* answer-length bias (2026-12-06): the right option must not give itself away by being the longest. Per language and mission: at most 15% of the questions may have it >= 10% longer than every other option (options of 12 characters or fewer are ignored), and it may be the strictly longest in at most 60% (ties ignored). Three books in a row came out at 19 of 20 on the first draft. */
+      for (const l of LANGS) {
+        const ml = by[l].missions[id], qs = [...(ml.pool || []), ...ml.transfer.cases].flatMap((c) => c.qs); let big = 0, top = 0;
+        for (const q of qs) { const L = q.o.map((o) => [...o.t].length), i = q.o.findIndex((o) => o.ok), oth = Math.max(...L.filter((_, j) => j !== i)); if (Math.max(...L) > 12 && L[i] >= 1.1 * oth) big++; if (L[i] > oth) top++; }
+        if (big > Math.floor(qs.length * 0.15)) fail(`missions/${P}.${l}.json ${id}: the right option is >= 10% longer than every other in ${big} of ${qs.length} questions (max ${Math.floor(qs.length * 0.15)}); shorten it or lengthen the wrong ones`);
+        if (top > Math.floor(qs.length * 0.6)) fail(`missions/${P}.${l}.json ${id}: the right option is the longest in ${top} of ${qs.length} questions (max ${Math.floor(qs.length * 0.6)})`);
+      }
       for (const l of LANGS) { const ml = by[l].missions[id]; for (const c of [...(ml.pool || []), ...((ml.example || []).map((e) => e.case)), ...ml.transfer.cases]) if (c.clue && !(c.body || '').includes(c.clue) && !(c.from || '').includes(c.clue) && !(c.lines || []).some((x) => x.t.includes(c.clue) || x.a === c.clue)) fail(`missions/${P}.${l}.json ${id}: the clue « ${c.clue} » is not in its case`); }
       if (m.facts && !(Array.isArray(m.src) && m.src.length && m.src.every((x) => x.t && /^\d{4}-\d{2}-\d{2}$/.test(x.d || '')))) fail(`missions/${P}.fr.json ${id}: a mission that states real-world facts needs src: [{ t, u?, d: "YYYY-MM-DD" }], each with the date it was checked`);
       if (!m.final && (m.pool.length < (m.draw || 5) || !(m.pass <= (m.draw || 5)))) fail(`missions/${P}.fr.json ${id}: the pool is smaller than a draw, or the pass mark is over it`);
