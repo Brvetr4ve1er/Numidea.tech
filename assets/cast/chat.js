@@ -16,6 +16,11 @@
      written fact card for that kind of page (api/yasser.js).
    · Honest failure: a failed answer keeps the question, says so, and offers « Réessayer »; after two failures in a row,
      or when the route is off (no key: 503), WhatsApp with the question already written.
+   · A real conversation (2026-12-06, owner's « full upgrade »): the route gets chat: true and answers from the site's own
+     text (api/_kb.js), at panel length (about 700 characters, short numbered steps), streamed as it is written; it keeps
+     a memo, his notes about the visitor (their project, what he advised), on this device with the talk and sent back each
+     turn; his last reply may carry two buttons (a place on the site, or WhatsApp with the memo as the brief) and two
+     follow-up questions that take the chips' place. « Nouvelle conversation » clears the memo too.
    · The dock cast (cast.js) hears it: 'numidea:chat' events ({state: think | reply | fail, emotion, act, kuro}; also listen / idle while typing, talk {text} / done as a line shows) drive his
      face, a pose and Kūro's reaction. Its own card opens this panel.
    API for other parts of the site: NumideaChat.open(prompt?), .close(), .toggle(), .context(fn), .isOpen().
@@ -32,7 +37,7 @@
   var BASE = src.replace(/chat\.js(\?.*)?$/, ''), Q = (src.split('?')[1] ? '?' + src.split('?')[1] : '');
   var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var WA = '213672412578';
-  var KEY = 'numidea-chat', DAYS = 7, KEEP = 30, SEND = 12;
+  var KEY = 'numidea-chat', DAYS = 7, KEEP = 40, SEND = 24;
 
   var lang = function () { var l = (html.getAttribute('lang') || 'fr').slice(0, 2).toLowerCase(); return l === 'en' || l === 'ar' ? l : 'fr'; };
   var rtl = function () { return html.getAttribute('dir') === 'rtl' || lang() === 'ar'; };
@@ -48,7 +53,8 @@
       slow: 'Trop de messages d’un coup. Patientez une minute, puis réessayez.',
       off: 'Le chat est en pause. Écrivez-nous sur WhatsApp : réponse le jour ouvré suivant.',
       retry: 'Réessayer', wa: 'Écrire plutôt sur WhatsApp', human: 'Parler à un humain (WhatsApp)',
-      ctx: 'Sur cette page : ', form: 'Formulaire de contact', tab: 'Contact : parler à Yasser', note: 'Réponses écrites par une voix IA. N’y mettez pas de données personnelles.',
+      ctx: 'Sur cette page : ', form: 'Formulaire de contact', brief: 'Bonjour Yasser, je viens du chat du site. Mon projet : ',
+      go: { apercu: 'Demander mon Aperçu gratuit', tarifs: 'Voir les tarifs', travaux: 'Voir les réalisations', studio: 'Ouvrir le Studio', services: 'Les 18 services et leurs prix', lanterne: 'Les cours gratuits', banque: 'Cours : Ma banque sans piège', marque: 'Cours : Le logo vient après', web3: 'Cours : Le web3 sans fumée', argent: 'Cours : Gagner sa vie de loin', route: 'Cours : Le carnet de route', soir: 'Cours : Le cours du soir', outils: 'La boîte à outils', jeu: 'Jouer au jeu de la foire', enquetes: 'Les enquêtes de nuit', kuro: 'Les épisodes de Kūro', carte: 'Ouvrir La Carte', whatsapp: 'Envoyer mon projet sur WhatsApp' }, tab: 'Contact : parler à Yasser', note: 'Réponses écrites par une voix IA. N’y mettez pas de données personnelles.',
       waText: 'Bonjour Numidea Labs, ma question depuis le site : ',
       chips: {
         course: ['Explique-moi cette leçon simplement', 'Donne-moi un exemple concret'],
@@ -67,7 +73,8 @@
       slow: 'Too many messages at once. Wait a minute, then try again.',
       off: 'The chat is paused. Message us on WhatsApp: we reply the next working day.',
       retry: 'Try again', wa: 'Message us on WhatsApp instead', human: 'Talk to a human (WhatsApp)',
-      ctx: 'On this page: ', form: 'Contact form', tab: 'Contact: talk to Yasser', note: 'Answers are written by an AI voice. Don’t share personal data.',
+      ctx: 'On this page: ', form: 'Contact form', brief: 'Hello Yasser, I come from the site chat. My project: ',
+      go: { apercu: 'Ask for my free Preview', tarifs: 'See the prices', travaux: 'See the work', studio: 'Open the Studio', services: 'The 18 services and their prices', lanterne: 'The free courses', banque: 'Course: My bank, no traps', marque: 'Course: The logo comes later', web3: 'Course: Web3 without smoke', argent: 'Course: Earning from afar', route: 'Course: The road notebook', soir: 'Course: The evening class', outils: 'The toolbox', jeu: 'Play the fair game', enquetes: 'The night investigations', kuro: 'Kūro’s episodes', carte: 'Open the Map', whatsapp: 'Send my project on WhatsApp' }, tab: 'Contact: talk to Yasser', note: 'Answers are written by an AI voice. Don’t share personal data.',
       waText: 'Hello Numidea Labs, my question from the website: ',
       chips: {
         course: ['Explain this lesson simply', 'Give me a concrete example'],
@@ -86,7 +93,8 @@
       slow: 'رسائل كثيرة دفعة واحدة. انتظر دقيقة ثم أعد المحاولة.',
       off: 'الدردشة متوقّفة الآن. راسلنا على واتساب، نردّ في يوم العمل التالي.',
       retry: 'أعد المحاولة', wa: 'أو راسلنا على واتساب', human: 'كلّم شخصاً (واتساب)',
-      ctx: 'في هذه الصفحة: ', form: 'نموذج التواصل', tab: 'تواصل: كلّم ياسر', note: 'الردود تكتبها أداة ذكاء اصطناعي. لا تشارك بيانات شخصية.',
+      ctx: 'في هذه الصفحة: ', form: 'نموذج التواصل', brief: 'مرحباً ياسر، أكتب لك من دردشة الموقع. مشروعي: ',
+      go: { apercu: 'اطلب معاينتي المجانية', tarifs: 'شاهد الأسعار', travaux: 'شاهد الأعمال', studio: 'افتح الاستوديو', services: 'الخدمات الـ18 وأسعارها', lanterne: 'الدروس المجانية', banque: 'درس: بنكي بلا فخاخ', marque: 'درس: الشعار يأتي لاحقاً', web3: 'درس: الويب 3 بلا دخان', argent: 'درس: الكسب عن بُعد', route: 'درس: دفتر الطريق', soir: 'درس: الدرس المسائي', outils: 'صندوق الأدوات', jeu: 'العب لعبة السوق', enquetes: 'تحقيقات الليل', kuro: 'حلقات كورو', carte: 'افتح الخريطة', whatsapp: 'أرسل مشروعي على واتساب' }, tab: 'تواصل: كلّم ياسر', note: 'الردود تكتبها أداة ذكاء اصطناعي. لا تشارك بيانات شخصية.',
       waText: 'مرحباً Numidea Labs، سؤالي من الموقع: ',
       chips: {
         course: ['اشرح لي هذا الدرس ببساطة', 'أعطني مثالاً ملموساً'],
@@ -147,8 +155,19 @@
   /* ---------- memory: this device, 7 days ---------- */
   var mem = (function () {
     try { var v = JSON.parse(W.localStorage.getItem(KEY) || 'null'); if (v && v.m && Date.now() - (v.t || 0) < DAYS * 864e5) return v; } catch (e) {}
-    return { t: Date.now(), m: [] };
+    return { t: Date.now(), m: [], memo: '' };
   })();
+  // where a button of his reply leads (api/yasser.js GO), in the page's language where the page has one
+  function goHref(g) {
+    var L = lang() === 'fr' ? '' : '/' + lang();
+    var map = { apercu: L + '/#contact', tarifs: L + '/tarifs/', travaux: L + '/#work', studio: L + '/hub/', services: L + '/hub/#carte', lanterne: L + '/hub/lanterne/',
+      banque: L + '/hub/lanterne/banque.html', marque: L + '/hub/lanterne/marque.html', web3: L + '/hub/lanterne/web3.html', argent: L + '/hub/lanterne/argent.html',
+      route: L + '/hub/lanterne/route.html', soir: L + '/hub/lanterne/cours-du-soir.html', outils: L + '/hub/lanterne/outils.html', jeu: L + '/hub/lanterne/jeu.html',
+      enquetes: L + '/hub/lanterne/enquetes.html', kuro: L + '/hub/lanterne/kuro.html', carte: '/carte/',
+      whatsapp: 'https://wa.me/' + WA + '?text=' + encodeURIComponent(s('brief') + (mem.memo || (lastU() || '')).slice(0, 400)) };
+    return map[g] || '';
+  }
+  var lastU = function () { for (var i = mem.m.length - 1; i >= 0; i--) if (mem.m[i].r === 'u') return mem.m[i].c; return ''; };
   function save() { mem.t = Date.now(); mem.m = mem.m.slice(-KEEP); try { W.localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }
   // the turns the route gets: the last ones, answered or not, alternating, ending on the visitor's
   function history() {
@@ -228,8 +247,19 @@
   function render() {
     el.log.textContent = '';
     if (!mem.m.length) bubble('y', s('hello'));
-    mem.m.forEach(function (x) { bubble(x.r, x.c); });
-    if (busy) bubble('y is-think', s('think'));
+    mem.m.forEach(function (x, i) {
+      bubble(x.r, x.c);
+      // his last reply's buttons: places on the site, or WhatsApp with his notes as the brief
+      if (x.r === 'y' && i === mem.m.length - 1 && x.g && x.g.length && !busy) {
+        var row = mk('div', 'nc-go', el.log);
+        x.g.forEach(function (g) {
+          var href = goHref(g), label = (s('go') || {})[g]; if (!href || !label) return;
+          var a = mk('a', 'nc-gobtn' + (g === 'whatsapp' ? ' nc-gobtn--wa' : ''), row, label); a.href = href;
+          if (g === 'whatsapp') { a.target = '_blank'; a.rel = 'noopener'; } else a.addEventListener('click', function () { hide(false); });
+        });
+      }
+    });
+    if (busy) el.live = bubble('y is-think', s('think'));
     else if (pending()) errRow(lastErr || 'err');
     chips();
     el.log.scrollTop = el.log.scrollHeight;
@@ -252,6 +282,8 @@
     if (busy || pending()) { el.chips.hidden = true; return; }
     el.chips.hidden = false;
     var c = s('chips'), k = kind(), list = c[k] || c.any;
+    var last = mem.m[mem.m.length - 1];
+    if (last && last.r === 'y' && last.n && last.n.length) list = last.n;   // his own follow-ups, fitted to the talk
     list.forEach(function (q) {
       var b = mk('button', 'nc-chip', el.chips, q); b.type = 'button';
       b.addEventListener('click', function () { ask(q); });
@@ -281,21 +313,52 @@
   }
   function send() {
     if (busy || !pending()) return;
-    busy = true; lastErr = ''; el.form.setAttribute('aria-busy', 'true'); render();
+    busy = true; lastErr = ''; el.form.setAttribute('aria-busy', 'true'); el.log.setAttribute('aria-busy', 'true'); render();   // the log is read once the line is whole, not piece by piece
     emit({ state: 'think' });
-    var body = JSON.stringify({ history: history(), page: kind(), lang: lang(), title: title(), note: note() });
-    var ctl = W.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    var body = JSON.stringify({ history: history(), page: kind(), lang: lang(), title: title(), note: note(), memo: mem.memo || '', chat: true, stream: true });
+    var ctl = W.AbortController ? new AbortController() : null, timer = 0;
+    var arm = function () { clearTimeout(timer); timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000); };   // 20 s of silence, not 20 s in all
+    arm();
+    var shown = '';
     fetch('/api/yasser', { method: 'POST', headers: { 'content-type': 'application/json' }, body: body, signal: ctl ? ctl.signal : undefined })
       .then(function (r) {
-        if (r.ok) return r.json();
-        throw { k: r.status === 503 ? 'off' : r.status === 429 ? 'slow' : 'err' };
+        if (!r.ok) throw { k: r.status === 503 ? 'off' : r.status === 429 ? 'slow' : 'err' };
+        if (!/ndjson/.test(r.headers.get('content-type') || '') || !r.body || !r.body.getReader) return r.json();
+        // the answer as it is written: pieces of the line into his bubble, then the whole reply
+        var rd = r.body.getReader(), dec = new TextDecoder(), buf = '', end = null;
+        var row = function (l) {
+          if (!l.trim()) return; var o = JSON.parse(l);
+          if (o.error) throw { k: 'err' };
+          if (o.d) {
+            shown += o.d;
+            if (el.live) { el.live.className = 'nc-m y is-live'; el.live.textContent = shown; el.log.scrollTop = el.log.scrollHeight; }
+          }
+          if (o.end) end = o.end;
+        };
+        var pump = function () {
+          return rd.read().then(function (x) {
+            arm();
+            if (x.done) { row(buf); if (!end) throw { k: 'err' }; return end; }
+            buf += dec.decode(x.value, { stream: true });
+            var k; while ((k = buf.indexOf('\n')) >= 0) { row(buf.slice(0, k)); buf = buf.slice(k + 1); }
+            return pump();
+          });
+        };
+        return pump();
       })
       .then(function (res) {
-        var line = String((res && res.line) || '').replace(/\s+/g, ' ').trim().slice(0, 480);
+        var line = String((res && res.line) || '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim().slice(0, 900);
         if (!line) throw { k: 'err' };
-        fails = 0; mem.m.push({ r: 'y', c: line }); save();
+        fails = 0;
+        var turn = { r: 'y', c: line };
+        if (res.go && res.go.length) turn.g = res.go.slice(0, 2);
+        if (res.next && res.next.length) turn.n = res.next.slice(0, 2);
+        mem.m.forEach(function (x) { delete x.g; delete x.n; });   // only the last reply keeps its buttons and follow-ups
+        mem.m.push(turn);
+        if (typeof res.memo === 'string') mem.memo = res.memo.slice(0, 320);
+        save();
         emit({ state: 'reply', emotion: res.emotion, act: res.act, kuro: res.kuro });
-        // the line as it appears (replies arrive whole, not streamed): talk for about its reading time, then done
+        // the line as it appears: talk for about its reading time, then done
         clearTimeout(talkT); emit({ state: 'talk', text: line });
         talkT = setTimeout(function () { emit({ state: 'done' }); }, Math.min(9000, 400 + line.length * 45));
       })
@@ -304,7 +367,7 @@
         emit({ state: 'fail', reason: lastErr });
       })
       .then(function () {
-        clearTimeout(timer); busy = false; el.form.removeAttribute('aria-busy'); render();
+        clearTimeout(timer); busy = false; el.live = null; el.form.removeAttribute('aria-busy'); el.log.removeAttribute('aria-busy'); render();
         if (open && !pending() && hover()) el.input.focus({ preventScroll: true });
       });
   }
@@ -337,7 +400,7 @@
     el.pill.addEventListener('click', function () { open ? hide(true) : show(); });
     el.close.addEventListener('click', function () { hide(true); });
     el.scrim.addEventListener('click', function () { hide(true); });
-    el.fresh.addEventListener('click', function () { mem.m = []; fails = 0; lastErr = ''; save(); render(); el.input.focus({ preventScroll: true }); });
+    el.fresh.addEventListener('click', function () { mem.m = []; mem.memo = ''; fails = 0; lastErr = ''; save(); render(); el.input.focus({ preventScroll: true }); });
     el.form.addEventListener('submit', function (e) { e.preventDefault(); var q = el.input.value; if (!q.trim() || busy) return; el.input.value = ''; grow(); clearTimeout(listenT); listening = false; ask(q); });
     el.input.addEventListener('input', function () {
       grow();
