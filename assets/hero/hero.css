@@ -26,6 +26,10 @@ main.wrap>section.hero-pro.nh{display:block;position:relative;isolation:isolate;
   padding-block:calc(var(--nav-h) + 166*var(--u)) calc(var(--strip) + 12px);min-height:min(calc(var(--nh-h) + var(--strip)),max(calc(100svh - 72px),var(--nh-h)))}
 /* the paper bleeds to both edges; the composition keeps the page's column */
 main.wrap>section.nh::before{content:"";position:absolute;z-index:-2;inset:0 calc(50% - 50vw);width:auto;height:auto;transform:none;background:var(--nl-kraft)}
+/* the sky the home intro ends on (owner, 2026-12-06): its last frame with the wordmark painted out, under the hero, the rest unchanged; a kraft wash over the rooftops keeps the small print readable */
+main.wrap>section.nh{--nh-wash:linear-gradient(to top,rgb(216 203 184/.82),rgb(216 203 184/.5) 24%,rgb(216 203 184/0) 48%)}
+main.wrap>section.nh::before{background:var(--nh-wash),url(sky-960.avif) 50% 100%/cover no-repeat var(--nl-kraft)}
+@media (min-width:961px){main.wrap>section.nh::before{background-image:var(--nh-wash),url(sky-1920.avif)}}
 .nh-ascii{position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;height:100%;pointer-events:none}
 .nh-defs{position:absolute;width:0;height:0}
 /* the figure is clipped at the hero's floor only (the names may bleed sideways) */
