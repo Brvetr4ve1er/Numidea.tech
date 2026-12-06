@@ -3,7 +3,7 @@
   "pts": { "district": 100, "side": 50, "act": 150, "book": 300, "enqDiv": 2, "seal": 50, "episode": 100, "arcade": 50, "mission": 100 },
   "seals": { "key": "numidea-seals", "n": 7 },
   "arcade": { "key": "numidea-arcade", "ids": ["runner", "debug", "deploy", "laser"] },
-  "missions": { "banque": ["b1", "b1-pay", "b2", "b3", "bx"], "argent": ["a1", "a2"], "marque": ["a1", "a2"], "web3": ["a1", "a2"] },
+  "missions": { "banque": ["b1", "b1-pay", "b2", "b3", "bx"], "argent": ["a1", "a2"], "marque": ["a1", "a2"], "web3": ["a1", "a2", "a3"] },
   "find": { "art": "actor-win-a.webp", "w": 252, "h": 540 },
   "discount": { "rank": 5, "code": "LANTERNE-5" },
   "ranks": [

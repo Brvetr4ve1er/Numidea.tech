@@ -764,6 +764,355 @@
     ],
     "model": "I start from the result I want, count who writes, check whether the data is personal or needs correcting, and take the simplest tool. If I only want to be paid, I choose a means of payment. I wait for the receipt before I deliver."
    }
+  },
+  "a3": {
+   "title": "Spot the scam before the click",
+   "goal": "Recognise within seconds the signs of a trap message (urgency, guaranteed gain, recovery phrase, payment demanded upfront or in crypto, a link that imitates the real one), stop paying, and put the law before the code.",
+   "min": 10,
+   "method": [
+    {
+     "h": "1. The five signs",
+     "t": "Urgency; a guaranteed gain; a request for the recovery phrase; payment demanded upfront or in crypto only; a link that looks like the real one. A single sign is enough to stop."
+    },
+    {
+     "h": "2. You do not click, you go yourself",
+     "t": "To check, you open the real site or app by typing the address yourself, or call the number printed on your card or contract. Never the link or the number in the message."
+    },
+    {
+     "h": "3. After a payment, you stop",
+     "t": "Paying again “to release” what you already paid makes the loss worse. You stop paying, keep screenshots, tell someone you trust and report it."
+    },
+    {
+     "h": "What I do",
+     "t": "I count the signs before clicking, check by a path I chose, never pay to receive, and for a project with users I get the law of their country before the code."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "sms",
+      "from": "SMS · invented example",
+      "body": "Selma receives: “Your parcel is held at the sorting centre. Pay 150 DA of fees within 24 h: parcel-dz-payment.example/pay”. She is in fact expecting a parcel.",
+      "clue": "within 24 h",
+      "qs": []
+     },
+     "steps": [
+      {
+       "h": "The signs",
+       "t": "Urgency (24 h), a small payment demanded upfront, and a link that is not the carrier’s official address: three signs out of five."
+      },
+      {
+       "h": "The trap of the expected parcel",
+       "t": "Expecting a parcel proves nothing: scammers write to everyone, and some happen to be right."
+      },
+      {
+       "h": "The move",
+       "t": "She does not click, opens the carrier’s own site or app herself with her tracking number, and deletes the SMS."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "sms",
+     "from": "SMS · invented example",
+     "body": "“Your bank account will be suspended today. Confirm your details here: bank-security.example/verify”. Your bank’s app shows no alert.",
+     "clue": "will be suspended today",
+     "qs": [
+      {
+       "ask": "What do you do?",
+       "o": [
+        {
+         "t": "I click the link fast, to save my account",
+         "then": "You give your details to whoever wrote the message.",
+         "why": "The urgency is made so that you do not check."
+        },
+        {
+         "t": "I reply to the SMS to ask if it is true",
+         "then": "The sender confirms with assurance, and your number is marked as active.",
+         "why": "Asking the sender checks nothing.",
+         "def": 1
+        },
+        {
+         "t": "I open my bank’s app myself",
+         "then": "You see the account is normal, and the message leads nowhere.",
+         "why": "You check by a path you chose.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "wa",
+     "from": "Job offer · invented example",
+     "body": "An offer on a messaging app: “Earn 8,000 DA a day by liking videos. To activate your account, first send 5,000 DA in crypto.”",
+     "clue": "first send 5,000 DA in crypto",
+     "qs": [
+      {
+       "ask": "What do you do?",
+       "o": [
+        {
+         "t": "I refuse: you do not pay to get paid",
+         "then": "You keep your 5,000 DA, and you can report the account.",
+         "why": "Upfront payment, crypto only, a huge gain: three signs.",
+         "ok": 1
+        },
+        {
+         "t": "I send the 5,000 DA: a job is worth this advance",
+         "then": "You pay to receive, then you are asked to pay again to “withdraw”.",
+         "why": "A real employer does not make you pay to work."
+        },
+        {
+         "t": "I try with 500 DA only",
+         "then": "You lose less, but you have already answered a trap offer.",
+         "why": "Better to pay nothing than a little.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "wa",
+     "from": "Message · invented example",
+     "body": "A message: “Free distribution of 1,000 tokens tonight only. Connect your wallet here: the-real-site.example”. The link looks like a known project’s site.",
+     "clue": "tonight only",
+     "qs": [
+      {
+       "ask": "What do you do?",
+       "o": [
+        {
+         "t": "I connect my wallet, since it is free",
+         "then": "The site can then show you a spending approval that you will sign without reading.",
+         "why": "An urgent “free”, with a link that imitates the real one: two signs."
+        },
+        {
+         "t": "I do not click, I look it up myself",
+         "then": "You see no distribution is announced on the real site.",
+         "why": "You check by a path you chose, not by the link.",
+         "ok": 1
+        },
+        {
+         "t": "I connect, but make sure to sign nothing",
+         "then": "You risk almost nothing, but the site now knows your address is active.",
+         "why": "The best is not to open that link at all.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Private message · invented example",
+     "body": "You posted under a video: “my wallet will not open”. A “Support official” account replies in a private message: “Send us your 12 words to fix it.”",
+     "clue": "Send us your 12 words",
+     "qs": [
+      {
+       "ask": "What alerts you most?",
+       "o": [
+        {
+         "t": "It writes first, in private, and wants the phrase",
+         "then": "You end the conversation and report the account.",
+         "why": "A real support desk never asks for the recovery phrase.",
+         "ok": 1
+        },
+        {
+         "t": "The account says “official”, so it is safe and checked",
+         "then": "Anyone can put “official” in their name.",
+         "why": "The word in the name is not proof."
+        },
+        {
+         "t": "The reply arrived very quickly",
+         "then": "You look for a sign that proves nothing either way.",
+         "why": "Speed is not one of the five signs.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "mail",
+     "from": "E-mail · invented example",
+     "body": "“We found the funds you lost last year. Pay 20,000 DA of recovery fees to receive them.”",
+     "clue": "recovery fees",
+     "qs": [
+      {
+       "ask": "What do you do?",
+       "o": [
+        {
+         "t": "I pay: that money is mine, and I want it back",
+         "then": "You lose another 20,000 DA, and you will be asked to pay again.",
+         "why": "These messages target people who have already lost money."
+        },
+        {
+         "t": "I ask for proof before paying",
+         "then": "The sender sends a fake document, and you have already agreed to pay.",
+         "why": "Asking for proof is fine, but “before paying” keeps the door open.",
+         "def": 1
+        },
+        {
+         "t": "I delete the message, without answering or paying",
+         "then": "You pay nothing, and the e-mail has no hold on you.",
+         "why": "You never pay upfront to receive a sum.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ad",
+     "from": "Advert · invented example",
+     "body": "An advert: “Guaranteed return of 3% a day, 200 members have already withdrawn their gains. Limited places.”",
+     "clue": "Guaranteed return of 3% a day",
+     "qs": [
+      {
+       "ask": "What is the main sign?",
+       "o": [
+        {
+         "t": "The number of members: 200 is a lot of people",
+         "then": "You believe a figure the advert wrote itself.",
+         "why": "A member count cannot be checked."
+        },
+        {
+         "t": "A guaranteed gain: nobody can guarantee a return",
+         "then": "You put no money into a promise that cannot be kept.",
+         "why": "3% a day would roughly double the sum in a month: a sign of a trap.",
+         "ok": 1
+        },
+        {
+         "t": "The limited places: you must decide fast",
+         "then": "It is a sign, but not the main one: the guaranteed gain is.",
+         "why": "There are several signs, and this one counts for less.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "sms",
+      "from": "SMS then call · invented example",
+      "body": "Selma receives: “Account blocked. Call this number.” On the phone, the “adviser” asks her to install a screen-sharing app “to check”.",
+      "clue": "screen-sharing",
+      "qs": [
+       {
+        "ask": "What is the first sign?",
+        "o": [
+         {
+          "t": "The adviser is very polite to her",
+          "then": "Politeness proves nothing, and you look for a weak sign.",
+          "why": "A scammer can be very polite."
+         },
+         {
+          "t": "A number from the message to call",
+          "then": "You follow an instruction that comes from the message itself.",
+          "why": "The number in the message is not the bank’s.",
+          "ok": 1
+         },
+         {
+          "t": "The call costs her nothing",
+          "then": "Being free is neither a sign of trust nor a warning sign.",
+          "why": "The number and the request count more than the cost.",
+          "def": 1
+         }
+        ]
+       },
+       {
+        "ask": "What does she do?",
+        "o": [
+         {
+          "t": "She installs the app, then watches what happens",
+          "then": "The stranger sees your screen, your codes and your messages.",
+          "why": "Sharing the screen gives everything."
+         },
+         {
+          "t": "She gives a fake code to test",
+          "then": "A fake code does not stop the stranger from talking to you.",
+          "why": "The right answer is to cut off, not to test.",
+          "def": 1
+         },
+         {
+          "t": "She hangs up and calls her card’s number",
+          "then": "You speak to the real bank, on a number you chose.",
+          "why": "You call back yourself on the number on your card.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "wa",
+      "from": "Messaging · invented example",
+      "body": "You have already sent 3,000 DA to a “recovery agent”. He writes: “The funds are ready. Send 5,000 DA more to release them.”",
+      "clue": "5,000 DA more",
+      "qs": [
+       {
+        "ask": "What do you do?",
+        "o": [
+         {
+          "t": "I stop paying and keep the screenshots",
+          "then": "You limit the loss to 3,000 DA, and someone can help you report.",
+          "why": "You stop paying and keep the proof.",
+          "ok": 1
+         },
+         {
+          "t": "I pay again: otherwise the 3,000 DA are lost",
+          "then": "You lose 8,000 DA instead of 3,000, and more will be asked.",
+          "why": "Paying again makes the loss worse."
+         },
+         {
+          "t": "I ask him to first return the 3,000 DA I sent",
+          "then": "The agent promises to return the money, and you keep talking with him.",
+          "why": "Asking does not stop the loss: you must stop paying.",
+          "def": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "from": "Developer · invented example",
+      "body": "Samia’s developer says: “Let us launch the token for your members in Algeria, Tunisia and Dubai; for the law, we will see after launch.”",
+      "clue": "we will see after launch",
+      "qs": [
+       {
+        "ask": "What do you answer?",
+        "o": [
+         {
+          "t": "Agreed: the launch will show whether it is allowed",
+          "then": "The token is launched in three countries whose law you have not checked.",
+          "why": "The law that counts is the law of the users’ countries."
+         },
+         {
+          "t": "Launch only in the most permissive country",
+          "then": "You leave out the members of the two other countries.",
+          "why": "The most permissive country does not protect your other members.",
+          "def": 1
+         },
+         {
+          "t": "First each country’s law, then the code",
+          "then": "You know before paying for development whether the project is allowed.",
+          "why": "The law first, the code second.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "I count the signs before clicking: urgency, guaranteed gain, recovery phrase, upfront or crypto-only payment, a link that imitates the real one. I check by a path I chose, never pay to receive, and if I have already paid I stop. For a project with users, their countries’ law comes before the code."
+   }
   }
  }
 }

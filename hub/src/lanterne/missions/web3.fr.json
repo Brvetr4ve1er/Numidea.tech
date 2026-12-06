@@ -764,6 +764,355 @@
     ],
     "model": "Je pars du résultat voulu, je compte qui écrit, je vérifie si les données sont personnelles ou à corriger, et je prends l’outil le plus simple. Si je veux seulement être payé, je choisis un moyen de paiement. J’attends le reçu avant de livrer."
    }
+  },
+  "a3": {
+   "title": "Repérer l’arnaque avant le clic",
+   "goal": "Reconnaître en quelques secondes les signes d’un message piégé (urgence, gain garanti, phrase de récupération, paiement exigé d’avance ou en crypto, lien qui imite le vrai), arrêter de payer, et mettre la loi avant le code.",
+   "min": 10,
+   "method": [
+    {
+     "h": "1. Les cinq signes",
+     "t": "Urgence ; gain garanti ; demande de phrase de récupération ; paiement exigé d’avance ou en crypto seulement ; lien qui ressemble au vrai. Un seul signe suffit pour s’arrêter."
+    },
+    {
+     "h": "2. On ne clique pas, on va soi-même",
+     "t": "Pour vérifier, on ouvre le vrai site ou l’appli en tapant l’adresse soi-même, ou on appelle le numéro inscrit sur sa carte ou son contrat. Jamais le lien ni le numéro du message."
+    },
+    {
+     "h": "3. Après un paiement, on s’arrête",
+     "t": "Payer encore « pour débloquer » ce qu’on a déjà payé aggrave la perte. On cesse de payer, on garde les captures, on prévient quelqu’un de confiance et on signale."
+    },
+    {
+     "h": "Ce que je fais",
+     "t": "Je compte les signes avant de cliquer, je vérifie par un chemin que j’ai choisi, je ne paie jamais pour recevoir, et pour un projet avec des utilisateurs j’ai la loi de leur pays avant le code."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "sms",
+      "from": "SMS · exemple inventé",
+      "body": "Selma reçoit : « Votre colis est bloqué au centre de tri. Réglez 150 DA de frais sous 24 h : colis-dz-paiement.example/payer ». Elle attend justement un colis.",
+      "clue": "sous 24 h",
+      "qs": []
+     },
+     "steps": [
+      {
+       "h": "Les signes",
+       "t": "Urgence (24 h), un petit paiement demandé d’avance, et un lien qui n’est pas l’adresse officielle du transporteur : trois signes sur cinq."
+      },
+      {
+       "h": "Le piège du colis attendu",
+       "t": "Qu’elle attende un colis ne prouve rien : les arnaqueurs envoient à tout le monde, et certains tombent juste."
+      },
+      {
+       "h": "Le geste",
+       "t": "Elle ne clique pas, ouvre elle-même le site ou l’appli du transporteur avec son numéro de suivi, et supprime le SMS."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "sms",
+     "from": "SMS · exemple inventé",
+     "body": "« Votre compte bancaire sera suspendu aujourd’hui. Confirmez vos informations ici : banque-securite.example/verif ». Vous n’avez reçu aucune alerte dans l’appli de votre banque.",
+     "clue": "sera suspendu aujourd’hui",
+     "qs": [
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "Je clique vite sur le lien, pour sauver mon compte",
+         "then": "Vous donnez vos informations à celui qui a écrit le message.",
+         "why": "L’urgence est faite pour que vous ne vérifiiez pas."
+        },
+        {
+         "t": "Je réponds au SMS pour demander si c’est vrai",
+         "then": "Celui qui a écrit confirme avec assurance, et votre numéro est marqué comme actif.",
+         "why": "Demander à l’expéditeur ne vérifie rien.",
+         "def": 1
+        },
+        {
+         "t": "J’ouvre l’appli de ma banque moi-même",
+         "then": "Vous voyez que le compte est normal, et le message ne mène nulle part.",
+         "why": "On vérifie par un chemin qu’on a choisi.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "wa",
+     "from": "Offre d’emploi · exemple inventé",
+     "body": "Une offre sur la messagerie : « Gagnez 8 000 DA par jour en aimant des vidéos. Pour activer votre compte, versez d’abord 5 000 DA en crypto. »",
+     "clue": "versez d’abord 5 000 DA en crypto",
+     "qs": [
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "Je refuse : on ne paie pas pour être payé",
+         "then": "Vous gardez vos 5 000 DA, et vous pouvez signaler le compte.",
+         "why": "Paiement d’avance, crypto seulement, gain énorme : trois signes.",
+         "ok": 1
+        },
+        {
+         "t": "Je verse les 5 000 DA : un emploi vaut cette avance",
+         "then": "Vous payez pour recevoir, puis on vous demande encore de payer pour « retirer ».",
+         "why": "Un vrai employeur ne fait pas payer pour travailler."
+        },
+        {
+         "t": "J’essaie avec 500 DA seulement",
+         "then": "Vous perdez moins, mais vous avez déjà répondu à une offre piégée.",
+         "why": "Mieux vaut ne rien payer que payer peu.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "wa",
+     "from": "Message · exemple inventé",
+     "body": "Un message : « Distribution gratuite de 1 000 jetons ce soir seulement. Connectez votre portefeuille ici : le-vrai-site.example ». Le lien ressemble au site d’un projet connu.",
+     "clue": "ce soir seulement",
+     "qs": [
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "Je connecte mon portefeuille, puisque c’est gratuit",
+         "then": "Le site peut vous présenter ensuite une approbation de dépense que vous signerez sans lire.",
+         "why": "Un « gratuit » urgent, avec un lien qui imite le vrai : deux signes."
+        },
+        {
+         "t": "Je ne clique pas, je cherche le projet moi-même",
+         "then": "Vous voyez qu’aucune distribution n’est annoncée sur le vrai site.",
+         "why": "On vérifie par un chemin qu’on a choisi, pas par le lien.",
+         "ok": 1
+        },
+        {
+         "t": "Je connecte, mais je ne signe rien",
+         "then": "Vous ne risquez presque rien, mais le site sait maintenant que votre adresse est active.",
+         "why": "Le mieux est de ne pas ouvrir ce lien du tout.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Message privé · exemple inventé",
+     "body": "Vous avez publié sous une vidéo : « mon portefeuille ne s’ouvre plus ». Un compte « Support officiel » vous répond en message privé : « Envoyez-nous vos 12 mots pour réparer. »",
+     "clue": "Envoyez-nous vos 12 mots",
+     "qs": [
+      {
+       "ask": "Qu’est-ce qui vous alerte le plus ?",
+       "o": [
+        {
+         "t": "Il écrit le premier, en privé, et veut la phrase",
+         "then": "Vous coupez la conversation et vous signalez le compte.",
+         "why": "Un vrai support ne demande jamais la phrase de récupération.",
+         "ok": 1
+        },
+        {
+         "t": "Le compte se dit « officiel », donc il est sûr et vérifié",
+         "then": "N’importe qui peut mettre « officiel » dans son nom.",
+         "why": "Le mot dans le nom n’est pas une preuve."
+        },
+        {
+         "t": "La réponse est arrivée très rapidement",
+         "then": "Vous cherchez un signe qui ne prouve rien dans un sens ni dans l’autre.",
+         "why": "La rapidité n’est pas l’un des cinq signes.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "mail",
+     "from": "E-mail · exemple inventé",
+     "body": "« Nous avons retrouvé les fonds que vous avez perdus l’an dernier. Payez 20 000 DA de frais de récupération pour les recevoir. »",
+     "clue": "frais de récupération",
+     "qs": [
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "Je paie : cet argent est à moi, et je veux le récupérer",
+         "then": "Vous perdez 20 000 DA de plus, et l’on vous demandera encore de payer.",
+         "why": "Ces messages visent ceux qui ont déjà perdu de l’argent."
+        },
+        {
+         "t": "Je demande une preuve avant de payer",
+         "then": "L’expéditeur envoie un faux document, et vous avez déjà accepté de payer.",
+         "why": "Demander une preuve est bien, mais « avant de payer » garde la porte ouverte.",
+         "def": 1
+        },
+        {
+         "t": "Je supprime le message, sans répondre ni payer",
+         "then": "Vous ne payez rien, et le courriel n’a plus de prise sur vous.",
+         "why": "On ne paie jamais d’avance pour recevoir une somme.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ad",
+     "from": "Annonce · exemple inventé",
+     "body": "Une annonce : « Rendement garanti de 3 % par jour, 200 membres ont déjà retiré leurs gains. Places limitées. »",
+     "clue": "Rendement garanti de 3 % par jour",
+     "qs": [
+      {
+       "ask": "Quel est le signe principal ?",
+       "o": [
+        {
+         "t": "Le nombre de membres : 200, c’est beaucoup de monde",
+         "then": "Vous croyez un chiffre que l’annonce a écrit elle-même.",
+         "why": "Un nombre de membres ne se vérifie pas."
+        },
+        {
+         "t": "Un gain garanti : personne ne peut garantir un rendement",
+         "then": "Vous ne mettez pas d’argent dans une promesse qui ne peut pas être tenue.",
+         "why": "3 % par jour doublerait la somme en un mois environ : c’est le signe d’un piège.",
+         "ok": 1
+        },
+        {
+         "t": "Les places limitées : il faut se décider vite",
+         "then": "C’est bien un signe, mais pas le principal : le gain garanti l’est.",
+         "why": "Il y a plusieurs signes, et celui-ci compte moins.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "sms",
+      "from": "SMS puis appel · exemple inventé",
+      "body": "Selma reçoit : « Compte bloqué. Appelez ce numéro. » Au téléphone, le « conseiller » lui demande d’installer une appli de partage d’écran « pour vérifier ».",
+      "clue": "partage d’écran",
+      "qs": [
+       {
+        "ask": "Quel est le premier signe ?",
+        "o": [
+         {
+          "t": "Le conseiller est très poli avec elle",
+          "then": "La politesse ne prouve rien, et vous cherchez un signe faible.",
+          "why": "Un escroc peut être très poli."
+         },
+         {
+          "t": "Un numéro du message à appeler",
+          "then": "Vous suivez une consigne qui vient du message lui-même.",
+          "why": "Le numéro du message n’est pas celui de la banque.",
+          "ok": 1
+         },
+         {
+          "t": "L’appel ne lui coûte rien",
+          "then": "La gratuité n’est pas un signe de confiance, ni un signe d’alerte.",
+          "why": "Le numéro et la demande comptent plus que le coût.",
+          "def": 1
+         }
+        ]
+       },
+       {
+        "ask": "Que fait-elle ?",
+        "o": [
+         {
+          "t": "Elle installe l’appli, puis elle regarde ce qui se passe",
+          "then": "L’inconnu voit votre écran, vos codes et vos messages.",
+          "why": "Partager l’écran donne tout."
+         },
+         {
+          "t": "Elle donne un faux code pour tester",
+          "then": "Un faux code n’empêche pas l’inconnu de continuer à vous parler.",
+          "why": "La bonne réponse est de couper, pas de tester.",
+          "def": 1
+         },
+         {
+          "t": "Elle raccroche et appelle le numéro de sa carte",
+          "then": "Vous parlez à la vraie banque, par un numéro que vous avez choisi.",
+          "why": "On rappelle soi-même par le numéro de sa carte.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "wa",
+      "from": "Messagerie · exemple inventé",
+      "body": "Vous avez déjà versé 3 000 DA à un « agent de récupération ». Il écrit : « Les fonds sont prêts. Versez 5 000 DA de plus pour les débloquer. »",
+      "clue": "5 000 DA de plus",
+      "qs": [
+       {
+        "ask": "Que faites-vous ?",
+        "o": [
+         {
+          "t": "Je ne paie plus et je garde les captures",
+          "then": "Vous limitez la perte à 3 000 DA, et quelqu’un peut vous aider à signaler.",
+          "why": "On s’arrête de payer, on garde les preuves.",
+          "ok": 1
+         },
+         {
+          "t": "Je paie encore : sinon les 3 000 DA seront perdus",
+          "then": "Vous perdez 8 000 DA au lieu de 3 000, et l’on réclamera encore.",
+          "why": "Payer encore aggrave la perte."
+         },
+         {
+          "t": "Je demande qu’il me rende d’abord les 3 000 DA versés",
+          "then": "L’agent promet de rendre l’argent, et vous continuez à discuter avec lui.",
+          "why": "Demander n’arrête pas la perte : il faut cesser de payer.",
+          "def": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "from": "Développeur · exemple inventé",
+      "body": "Le développeur de Samia dit : « Lançons le jeton pour vos membres en Algérie, en Tunisie et à Dubaï ; pour la loi, on verra après le lancement. »",
+      "clue": "on verra après le lancement",
+      "qs": [
+       {
+        "ask": "Que répondez-vous ?",
+        "o": [
+         {
+          "t": "D’accord : le lancement montrera si c’est permis",
+          "then": "Le jeton est lancé dans trois pays dont vous n’avez pas vérifié la loi.",
+          "why": "La loi qui compte est celle des pays des utilisateurs."
+         },
+         {
+          "t": "Lancez seulement dans le pays le plus permissif",
+          "then": "Vous laissez de côté les membres des deux autres pays.",
+          "why": "Le pays le plus permissif ne protège pas vos autres membres.",
+          "def": 1
+         },
+         {
+          "t": "D’abord la loi de chaque pays, ensuite le code",
+          "then": "Vous savez avant de payer le développement si le projet est permis.",
+          "why": "La loi d’abord, le code ensuite.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "Je compte les signes avant de cliquer : urgence, gain garanti, phrase de récupération, paiement d’avance ou en crypto seulement, lien qui imite le vrai. Je vérifie par un chemin que j’ai choisi, je ne paie jamais pour recevoir, et si j’ai déjà payé je m’arrête. Pour un projet avec des utilisateurs, la loi de leurs pays passe avant le code."
+   }
   }
  }
 }
