@@ -1,0 +1,732 @@
+{
+ "ui": {
+  "k": "Mission · {act}",
+  "goal": "À la fin, vous saurez",
+  "min": "≈ {n} min",
+  "steps": [
+   "L’exemple",
+   "L’entraînement",
+   "L’épreuve"
+  ],
+  "start": "Commencer la mission",
+  "resume": "Reprendre la mission",
+  "again": "Revoir la mission",
+  "close": "Replier",
+  "st": {
+   "todo": "à faire",
+   "done": "fait",
+   "score": "{n} sur {N}"
+  },
+  "done": "Mission accomplie : épreuve réussie à {n} sur {N}.",
+  "doneLow": "Épreuve passée à {n} sur {N}. Refaites l’entraînement, puis retentez-la.",
+  "method": "La méthode",
+  "watch": "Kūro résout un cas devant vous",
+  "exN": "Exemple {i} sur {N}",
+  "more": "La suite du raisonnement",
+  "nextEx": "Exemple suivant",
+  "toPractice": "À vous : l’entraînement",
+  "verdict": "Verdict",
+  "caseN": "Cas {i} sur {N}",
+  "check": "Valider",
+  "right": "Juste.",
+  "wrong": "Pas tout à fait.",
+  "retry": "Relisez le cas et choisissez encore.",
+  "clue": "L’indice qui trahit le cas :",
+  "nextCase": "Cas suivant",
+  "seeScore": "Voir le résultat",
+  "prScore": "{n} cas sur {N} justes du premier coup.",
+  "prPass": "C’est solide : place à l’épreuve, sans aide.",
+  "prFail": "Il en faut {p} sur {N}. Un autre tour, avec d’autres cas ?",
+  "prAgain": "Un autre tour, d’autres cas",
+  "toTransfer": "Passer à l’épreuve",
+  "toTransferAnyway": "Passer à l’épreuve quand même",
+  "trK": "Sans aide",
+  "trIntro": "Pas d’indice ni de correction avant la fin. Répondez à tout, puis comparez.",
+  "reasonLabel": "En une phrase : comment avez-vous décidé ?",
+  "reasonPh": "Par exemple : il me demande… alors je…",
+  "submit": "Rendre ma copie",
+  "missing": "Répondez d’abord à chaque cas.",
+  "trScore": "Épreuve : {n} sur {N}.",
+  "answer": "La bonne réponse :",
+  "yours": "Votre phrase",
+  "kuros": "La phrase de Kūro",
+  "noReason": "(vous n’avez rien écrit)",
+  "redo": "Refaire l’épreuve",
+  "redoPractice": "Retour à l’entraînement",
+  "from": {
+   "sms": "SMS",
+   "call": "Appel",
+   "wa": "WhatsApp",
+   "mail": "E-mail",
+   "app": "Dans l’appli",
+   "screen": "Écran du compte",
+   "note": "Situation",
+   "ad": "Site d’annonces"
+  },
+  "wait": "en attente",
+  "bal": "Solde affiché",
+  "fake": "Exemple inventé",
+  "def": "Défendable.",
+  "defNote": "Ce n’est pas le meilleur choix : cherchez mieux.",
+  "better": "Le meilleur geste :",
+  "srcK": "Sources, vérifiées le {d}"
+ },
+ "missions": {
+  "m4": {
+   "title": "Lire les règles d’un jeton avant le discours",
+   "goal": "Devant une offre de jeton ou de NFT, poser les questions qui comptent : combien en existent, qui peut en créer, geler ou reprendre, qui reçoit quoi et quand, et où vivent les données d’un NFT.",
+   "min": 9,
+   "method": [
+    {
+     "h": "1. Combien, et qui peut en créer",
+     "t": "Les règles d’un jeton sont écrites dans son programme. On cherche : une quantité maximale fixe, ou un droit de créer sans limite ; et qui détient ce droit."
+    },
+    {
+     "h": "2. Qui reçoit quoi, et quand",
+     "t": "On calcule la part de l’équipe et ce qu’elle peut vendre le premier jour. Une grande part sans blocage, c’est une grande quantité qui peut arriver sur le marché d’un coup."
+    },
+    {
+     "h": "3. Où vit l’objet",
+     "t": "Un NFT est une ligne qui pointe vers une image et des données. Si elles sont sur le serveur d’une entreprise, l’objet dure autant que ce serveur."
+    },
+    {
+     "h": "Ce que je fais",
+     "t": "Je pose les trois questions par écrit avant tout discours : combien et qui crée, qui reçoit quoi et quand, où sont les données. Pas de réponse écrite, pas de projet."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "note",
+      "from": "Présentation · exemple inventé",
+      "body": "Une présentation dit : « 1 000 000 de jetons, dont 40 % pour l’équipe, sans blocage, et le créateur du contrat peut en émettre davantage. »",
+      "clue": "sans blocage",
+      "qs": []
+     },
+     "steps": [
+      {
+       "h": "La part de l’équipe",
+       "t": "40 % de 1 000 000 = 400 000 jetons, sans blocage : l’équipe peut en vendre 400 000 dès le premier jour."
+      },
+      {
+       "h": "Le droit d’émettre",
+       "t": "Si le créateur peut émettre davantage, la quantité de 1 000 000 n’est pas une limite : elle peut augmenter sans que personne ne vote."
+      },
+      {
+       "h": "Le geste",
+       "t": "On demande par écrit : un plafond fixe, un blocage de l’équipe sur plusieurs mois, et qui détient le droit d’émettre."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "note",
+     "from": "Annonce · exemple inventé",
+     "body": "Une équipe annonce : « 2 000 000 de jetons, 25 % pour l’équipe, sans blocage. » Vous voulez savoir ce qui peut arriver sur le marché le premier jour.",
+     "clue": "25 % pour l’équipe, sans blocage",
+     "qs": [
+      {
+       "ask": "Combien de jetons l’équipe peut-elle vendre le premier jour ?",
+       "o": [
+        {
+         "t": "250 000",
+         "then": "Vous sous-estimez de moitié ce qui peut arriver sur le marché.",
+         "why": "25 % de 2 000 000 n’est pas 250 000."
+        },
+        {
+         "t": "Aucun : les jetons de l’équipe sont toujours bloqués",
+         "then": "Vous comptez sur un blocage que l’annonce exclut.",
+         "why": "L’annonce dit « sans blocage »."
+        },
+        {
+         "t": "500 000",
+         "then": "Vous voyez qu’un quart de tous les jetons peut être vendu dès l’ouverture.",
+         "why": "25 % de 2 000 000 = 500 000.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Contrat · exemple inventé",
+     "body": "Le contrat d’un jeton dit : « Le propriétaire du contrat peut créer de nouveaux jetons à tout moment, sans limite. » Le discours promet « une rareté garantie ».",
+     "clue": "sans limite",
+     "qs": [
+      {
+       "ask": "Que concluez-vous ?",
+       "o": [
+        {
+         "t": "La rareté dépend du propriétaire, pas du contrat",
+         "then": "Vous posez la bonne question : qui est ce propriétaire, et s’engage-t-il par écrit ?",
+         "why": "Un droit de créer sans limite contredit une rareté garantie.",
+         "ok": 1
+        },
+        {
+         "t": "La rareté est garantie : le discours le dit",
+         "then": "Vous croyez le discours contre le contrat.",
+         "why": "Les règles sont dans le contrat, pas dans le discours."
+        },
+        {
+         "t": "Le contrat ne compte pas, seul le prix compte",
+         "then": "Vous ignorez le seul texte qui fixe les règles.",
+         "why": "Le prix suit les règles, pas l’inverse.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "NFT · exemple inventé",
+     "body": "Une carte NFT affiche une belle image. Son enregistrement pointe vers une adresse sur le serveur de l’entreprise qui l’a créée, pas vers un stockage partagé.",
+     "clue": "sur le serveur de l’entreprise",
+     "qs": [
+      {
+       "ask": "Que se passe-t-il si l’entreprise ferme son serveur ?",
+       "o": [
+        {
+         "t": "Rien : la chaîne garde l’image pour toujours",
+         "then": "Vous croyez à une garde que personne n’a promise.",
+         "why": "La chaîne garde la ligne, pas forcément l’image."
+        },
+        {
+         "t": "L’image disparaît, la ligne du registre reste",
+         "then": "Vous gardez une ligne qui pointe vers une adresse vide.",
+         "why": "L’objet dure autant que le serveur qui le garde.",
+         "ok": 1
+        },
+        {
+         "t": "L’image devient plus précieuse",
+         "then": "Vous supposez une valeur qu’aucune règle ne prévoit.",
+         "why": "Une valeur n’est pas une règle.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Contrat · exemple inventé",
+     "body": "Un projet vend un jeton « pour la communauté ». Dans le contrat, une adresse unique peut geler le solde de n’importe quel détenteur.",
+     "clue": "geler le solde de n’importe quel détenteur",
+     "qs": [
+      {
+       "ask": "Que demandez-vous avant d’acheter ?",
+       "o": [
+        {
+         "t": "Qui tient cette adresse, et quand gèle-t-elle ?",
+         "then": "Vous obtenez une règle écrite, ou vous voyez que personne n’en a.",
+         "why": "Un droit de geler se juge par qui l’a et quand il s’applique.",
+         "ok": 1
+        },
+        {
+         "t": "Rien du tout : un gel n’arrive qu’aux autres",
+         "then": "Vous découvrez le gel quand c’est votre solde.",
+         "why": "Le droit existe pour tous les détenteurs."
+        },
+        {
+         "t": "Je compare seulement le prix à celui d’autres jetons",
+         "then": "Vous comparez un prix et laissez de côté la règle qui peut vous bloquer.",
+         "why": "Le prix ne dit rien du gel.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Calendrier · exemple inventé",
+     "body": "Un jeton annonce : « 10 000 000 en tout. 20 % pour l’équipe, bloqués 12 mois, puis libérés par tranches de 5 % par mois. » Le premier mois après le blocage, l’équipe libère une tranche.",
+     "clue": "tranches de 5 % par mois",
+     "qs": [
+      {
+       "ask": "Combien de jetons de l’équipe arrivent ce mois-là ?",
+       "o": [
+        {
+         "t": "200 000",
+         "then": "Vous comptez 10 % de la part au lieu de 5 %.",
+         "why": "2 000 000 × 5 % = 100 000, pas 200 000."
+        },
+        {
+         "t": "500 000",
+         "then": "Vous prenez 5 % de tous les jetons, pas de la part de l’équipe.",
+         "why": "5 % de 10 000 000 = 500 000, mais la tranche est celle de l’équipe."
+        },
+        {
+         "t": "100 000",
+         "then": "Vous vérifiez : 20 % de 10 000 000 = 2 000 000 ; 5 % de cela = 100 000 par mois.",
+         "why": "2 000 000 × 5 % = 100 000.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "note",
+      "from": "Offre · exemple inventé",
+      "body": "Une offre : « 5 000 000 de jetons. 30 % pour l’équipe, sans blocage. Le contrat permet à son créateur d’émettre davantage. » Vous avez 3 minutes.",
+      "clue": "Le contrat permet à son créateur d’émettre davantage",
+      "qs": [
+       {
+        "ask": "Combien de jetons l’équipe peut-elle vendre le premier jour ?",
+        "o": [
+         {
+          "t": "1 000 000",
+          "then": "Vous comptez 20 % au lieu de 30 %.",
+          "why": "La part est de 30 %, soit 1 500 000."
+         },
+         {
+          "t": "1 500 000",
+          "then": "Vous voyez que 30 % de 5 000 000 peuvent arriver d’un coup.",
+          "why": "5 000 000 × 30 % = 1 500 000.",
+          "ok": 1
+         },
+         {
+          "t": "3 000 000",
+          "then": "Vous comptez 60 % de tous les jetons.",
+          "why": "3 000 000 serait 60 % : la part est de 30 %."
+         }
+        ]
+       },
+       {
+        "ask": "Que demandez-vous par écrit ?",
+        "o": [
+         {
+          "t": "Un prix plus bas pour compenser",
+          "then": "Le prix baisse, les règles restent les mêmes.",
+          "why": "Le prix ne change pas ce que l’équipe peut vendre."
+         },
+         {
+          "t": "Un plafond, un blocage et qui peut émettre",
+          "then": "Vous obtenez un cadre écrit sur les trois points qui comptent.",
+          "why": "Plafond, blocage, droit d’émettre : trois règles.",
+          "ok": 1
+         },
+         {
+          "t": "Une garantie orale de la part du créateur",
+          "then": "Une promesse orale ne lie personne.",
+          "why": "Ce qui compte est écrit, dans le contrat.",
+          "def": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "Une collection NFT promet des « œuvres éternelles ». L’enregistrement de chaque NFT pointe vers un lien sur le site de la galerie.",
+      "clue": "un lien sur le site de la galerie",
+      "qs": [
+       {
+        "ask": "Que répondez-vous ?",
+        "o": [
+         {
+          "t": "Éternelles : la chaîne garde tout, image comprise",
+          "then": "Vous promettez à vos clients ce que le site peut défaire.",
+          "why": "La chaîne ne garde pas forcément l’image."
+         },
+         {
+          "t": "Éternelles tant que le prix monte",
+          "then": "Vous liez l’éternité à un prix, qui ne garde rien.",
+          "why": "Un prix n’est pas une garde.",
+          "def": 1
+         },
+         {
+          "t": "Autant que le site : où est la copie ?",
+          "then": "Vous demandez une copie ailleurs, ou une promesse écrite de garde.",
+          "why": "L’objet dure autant que le serveur qui le garde.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "Un jeton annonce 8 000 000 en tout, 15 % pour l’équipe bloqués 6 mois, puis 5 % de cette part chaque mois.",
+      "clue": "5 % de cette part chaque mois",
+      "qs": [
+       {
+        "ask": "Combien de jetons de l’équipe arrivent chaque mois après le blocage ?",
+        "o": [
+         {
+          "t": "60 000",
+          "then": "Vous voyez 60 000 jetons arriver par mois.",
+          "why": "8 000 000 × 15 % = 1 200 000 ; 5 % de 1 200 000 = 60 000.",
+          "ok": 1
+         },
+         {
+          "t": "400 000",
+          "then": "Vous prenez 5 % de tous les jetons, pas de la part de l’équipe.",
+          "why": "5 % de 8 000 000 = 400 000, mais la tranche est celle de la part de l’équipe."
+         },
+         {
+          "t": "1 200 000",
+          "then": "Vous prenez toute la part de l’équipe d’un coup.",
+          "why": "La part est 1 200 000, libérée par tranches de 5 %."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "Je pose les trois questions par écrit : combien et qui peut créer, qui reçoit quoi et quand, où sont les données. Je calcule la part de l’équipe et ce qu’elle peut vendre le premier jour. Pas de réponse écrite, pas de projet."
+   }
+  },
+  "m7": {
+   "title": "D’où vient le rendement ?",
+   "goal": "Lire une promesse de rendement ou un prêt en chaîne sans rien y engager : d’où vient l’argent, à quel prix le collatéral est liquidé, et ce qui tient un jeton « stable ». Ce module ne conseille ni d’échanger, ni de prêter, ni d’investir.",
+   "min": 10,
+   "method": [
+    {
+     "h": "1. D’où vient l’argent",
+     "t": "Un rendement vient soit de frais payés par des utilisateurs, soit de jetons nouvellement créés par le projet, soit de l’argent de nouveaux déposants. Seul le premier a une source extérieure."
+    },
+    {
+     "h": "2. Le calcul de liquidation",
+     "t": "Pour un prêt garanti : dette ÷ seuil = valeur minimale du collatéral. La baisse tolérée = 1 − (cette valeur ÷ valeur actuelle)."
+    },
+    {
+     "h": "3. Ce qui tient un jeton « stable »",
+     "t": "On demande ce qu’il y a dans la réserve, qui peut l’échanger contre de l’argent réel, et si le jeton est adossé à un autre jeton du même projet."
+    },
+    {
+     "h": "Ce que je fais",
+     "t": "Je cherche la source du rendement, je calcule la baisse qui déclenche la liquidation, et je demande la réserve du jeton « stable ». Sans réponse écrite, je n’engage rien."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "app",
+      "from": "Appli · exemple inventé",
+      "body": "Une appli affiche : « Rendement 40 % par an, payé chaque jour en jetons PROJ que le contrat crée au fur et à mesure. »",
+      "clue": "que le contrat crée au fur et à mesure",
+      "qs": []
+     },
+     "steps": [
+      {
+       "h": "La source",
+       "t": "Les jetons sont créés par le contrat : aucun utilisateur extérieur n’a payé ces 40 %. Ils valent ce que d’autres acceptent de payer pour PROJ."
+      },
+      {
+       "h": "L’effet",
+       "t": "Plus le contrat en crée, plus il y en a pour le même nombre d’acheteurs : le rendement affiché peut s’effacer par la baisse du prix."
+      },
+      {
+       "h": "Le geste",
+       "t": "On demande : quelle part du rendement vient de frais payés par des utilisateurs, et quelle part de jetons créés ? Sans réponse, on n’engage rien."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "app",
+     "from": "Appli · exemple inventé",
+     "body": "Une appli annonce « 30 % par an », payés en jetons que le projet émet chaque jour. Elle ne dit pas d’où viennent les frais.",
+     "clue": "jetons que le projet émet chaque jour",
+     "qs": [
+      {
+       "ask": "D’où vient surtout ce rendement ?",
+       "o": [
+        {
+         "t": "De frais payés par des utilisateurs extérieurs",
+         "then": "Vous cherchez une source que l’appli n’affiche pas.",
+         "why": "Le texte parle de jetons émis, pas de frais."
+        },
+        {
+         "t": "D’intérêts versés par une banque",
+         "then": "Vous imaginez une banque qui n’apparaît nulle part.",
+         "why": "Aucune banque n’est citée.",
+         "def": 1
+        },
+        {
+         "t": "De jetons nouvellement créés par le projet",
+         "then": "Vous voyez que la valeur dépend de ce que d’autres paieront pour ces jetons.",
+         "why": "Le projet émet les jetons chaque jour : c’est l’émission, pas une source extérieure.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Réserve · exemple inventé",
+     "body": "Une réserve commune gagne 2 000 DA de frais par jour, partagés au prorata des dépôts. Vous détenez 1 % des dépôts.",
+     "clue": "Vous détenez 1 % des dépôts",
+     "qs": [
+      {
+       "ask": "Que gagnez-vous par jour ?",
+       "o": [
+        {
+         "t": "20 DA",
+         "then": "Vous savez ce que vous gagnez, et vous voyez que ce montant dépend des frais qu’on paie.",
+         "why": "2 000 × 1 % = 20.",
+         "ok": 1
+        },
+        {
+         "t": "200 DA",
+         "then": "Vous comptez 10 % au lieu de 1 %.",
+         "why": "1 % de 2 000 = 20."
+        },
+        {
+         "t": "2 000 DA",
+         "then": "Vous prenez toutes les frais pour vous seul.",
+         "why": "Les frais sont partagés au prorata."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Prêt · exemple inventé",
+     "body": "Un prêt : collatéral de 10 000 DA, dette de 6 000 DA. Le prêt est liquidé si la dette dépasse 80 % de la valeur du collatéral.",
+     "clue": "80 % de la valeur du collatéral",
+     "qs": [
+      {
+       "ask": "De combien le collatéral peut-il baisser avant la liquidation ?",
+       "o": [
+        {
+         "t": "20 %",
+         "then": "Vous retranchez le seuil de 100 %, mais le seuil s’applique à la dette.",
+         "why": "Il faut d’abord calculer 6 000 ÷ 0,8."
+        },
+        {
+         "t": "25 %",
+         "then": "Vous savez qu’à 7 500 DA le prêt est liquidé.",
+         "why": "6 000 ÷ 0,8 = 7 500 ; 10 000 − 7 500 = 2 500, soit 25 %.",
+         "ok": 1
+        },
+        {
+         "t": "40 %",
+         "then": "Vous prenez le rapport 6 000 ÷ 10 000 à l’envers.",
+         "why": "40 % est ce que représente le reste du collatéral, non la baisse tolérée."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Jeton stable · exemple inventé",
+     "body": "Un jeton « stable » promet « toujours 1 USD ». Sa réserve est faite surtout d’un autre jeton émis par le même projet.",
+     "clue": "un autre jeton émis par le même projet",
+     "qs": [
+      {
+       "ask": "Quelle est la bonne question ?",
+       "o": [
+        {
+         "t": "Et si le jeton de la réserve perd sa valeur ?",
+         "then": "Vous voyez que la stabilité dépend d’un jeton que le projet peut créer à volonté.",
+         "why": "Un jeton adossé à un autre du même projet tient tant que l’autre tient.",
+         "ok": 1
+        },
+        {
+         "t": "Le nom contient « stable » : je n’ai pas besoin de poser de question",
+         "then": "Vous croyez le nom contre la réserve.",
+         "why": "Un nom n’est pas une réserve."
+        },
+        {
+         "t": "Combien d’utilisateurs le jeton a-t-il déjà ?",
+         "then": "Vous apprenez un nombre qui ne dit rien de la réserve.",
+         "why": "Le nombre d’utilisateurs n’est pas la réserve.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "app",
+     "from": "Échange · exemple inventé",
+     "body": "Avant un échange, l’appli propose une tolérance de glissement de 50 %. Vous échangez dans une petite réserve où un grand échange fait bouger le prix.",
+     "clue": "tolérance de glissement de 50 %",
+     "qs": [
+      {
+       "ask": "Que faites-vous de ce réglage ?",
+       "o": [
+        {
+         "t": "Je le garde : plus c’est large, plus l’échange passe",
+         "then": "Vous acceptez de recevoir jusqu’à 50 % de moins que le prix vu.",
+         "why": "La tolérance est l’écart que vous acceptez de payer."
+        },
+        {
+         "t": "Je le règle à 0 % pour ne rien perdre",
+         "then": "L’échange est presque toujours annulé, et les frais de réseau sont payés quand même.",
+         "why": "Un réglage trop serré échoue, et l’échec coûte des frais.",
+         "def": 1
+        },
+        {
+         "t": "Je le resserre à quelques pour cent",
+         "then": "L’échange est annulé si le prix s’écarte trop, et vous ne payez pas l’écart.",
+         "why": "Une petite tolérance limite ce que l’on peut perdre sur un échange.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Appli · exemple inventé",
+     "body": "Une appli affiche « 120 % par an ». Ses seuls emprunteurs sont des comptes créés par le projet lui-même.",
+     "clue": "comptes créés par le projet lui-même",
+     "qs": [
+      {
+       "ask": "Que cela vous dit-il ?",
+       "o": [
+        {
+         "t": "Le rendement est élevé, donc il est solide",
+         "then": "Vous prenez un chiffre pour une preuve.",
+         "why": "Un chiffre élevé n’est pas une source."
+        },
+        {
+         "t": "L’argent des déposants peut venir du projet",
+         "then": "Vous demandez un emprunteur extérieur, ou vous n’engagez rien.",
+         "why": "Sans emprunteur extérieur, il n’y a pas de source extérieure.",
+         "ok": 1
+        },
+        {
+         "t": "Rien du tout : tous les prêts se ressemblent",
+         "then": "Vous écartez le seul détail qui compte.",
+         "why": "Le détail est qui emprunte.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "app",
+      "from": "Appli · exemple inventé",
+      "body": "Une appli affiche : « Dépôt : 30 % par an, payés chaque jour en jetons GAIN que le contrat crée. Frais payés par les utilisateurs : 2 % par an. » Un client veut que vous la commentiez.",
+      "clue": "Frais payés par les utilisateurs : 2 % par an",
+      "qs": [
+       {
+        "ask": "Quelle part du rendement vient de frais payés par des utilisateurs ?",
+        "o": [
+         {
+          "t": "Les 30 points, ou presque tous",
+          "then": "Vous prenez le rendement entier pour des frais.",
+          "why": "Seuls 2 points sur 30 sont des frais."
+         },
+         {
+          "t": "2 sur 30, environ 7 %",
+          "then": "Vous voyez que presque tout vient d’ailleurs que des frais.",
+          "why": "2 ÷ 30 ≈ 7 %.",
+          "ok": 1
+         },
+         {
+          "t": "Environ les deux tiers",
+          "then": "Vous inversez : ce sont les jetons créés qui forment l’essentiel.",
+          "why": "Les frais font environ un quatorzième."
+         }
+        ]
+       },
+       {
+        "ask": "Que répondez-vous à votre client ?",
+        "o": [
+         {
+          "t": "Le rendement est de 30 % : écrivez-le comme tel",
+          "then": "Votre client lit un chiffre qui peut s’effacer avec le prix du jeton.",
+          "why": "Écrire 30 % comme tel fait passer l’émission pour un gain."
+         },
+         {
+          "t": "Ne dites rien du tout : cela ne nous regarde pas",
+          "then": "Votre client décide sans votre lecture, et vous aviez vu le problème.",
+          "why": "Dire ce qu’on a vu fait partie du travail.",
+          "def": 1
+         },
+         {
+          "t": "Surtout des jetons créés : je ne m’engage pas",
+          "then": "Votre client sait que le chiffre dépend du prix d’un jeton créé à volonté.",
+          "why": "On ne s’engage pas sur un chiffre dont la source est l’émission.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "Un prêt : collatéral de 20 000 DA, dette de 9 000 DA. Le prêt est liquidé si la dette dépasse 75 % de la valeur du collatéral.",
+      "clue": "75 % de la valeur du collatéral",
+      "qs": [
+       {
+        "ask": "De combien le collatéral peut-il baisser avant la liquidation ?",
+        "o": [
+         {
+          "t": "40 %",
+          "then": "Vous savez que le prêt est liquidé à 12 000 DA, soit 40 % de moins.",
+          "why": "9 000 ÷ 0,75 = 12 000 ; 20 000 − 12 000 = 8 000, soit 40 %.",
+          "ok": 1
+         },
+         {
+          "t": "25 %",
+          "then": "Vous utilisez les chiffres de l’exemple précédent.",
+          "why": "Ici le seuil est de 75 % et la dette de 9 000 DA."
+         },
+         {
+          "t": "55 %",
+          "then": "Vous additionnez la baisse et le seuil au lieu de calculer.",
+          "why": "Il faut diviser la dette par le seuil."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "Un projet dit : « Notre jeton PAIX vaut toujours 1 USD, car il est adossé à notre jeton de gouvernance GOUV. » Vous devez dire à un client s’il peut l’accepter en paiement.",
+      "clue": "adossé à notre jeton de gouvernance",
+      "qs": [
+       {
+        "ask": "Que dites-vous ?",
+        "o": [
+         {
+          "t": "Acceptez-le tel quel : il vaut toujours 1 USD",
+          "then": "Vous acceptez un jeton qui tient tant que GOUV tient.",
+          "why": "La stabilité vient d’un jeton que le projet crée."
+         },
+         {
+          "t": "Refusez tout jeton dont le nom est inconnu",
+          "then": "Vous refusez peut-être un jeton honnête, faute de l’avoir examiné.",
+          "why": "Un nom inconnu se vérifie, il ne se refuse pas d’office.",
+          "def": 1
+         },
+         {
+          "t": "Demandez la réserve hors GOUV et qui échange",
+          "then": "Vous demandez ce qui tient réellement le jeton, et qui peut l’échanger.",
+          "why": "Réserve et échange : deux questions écrites.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "Je cherche la source du rendement : frais d’utilisateurs extérieurs, jetons créés, ou argent de nouveaux déposants. Je calcule la baisse qui déclenche la liquidation (dette ÷ seuil). Je demande la réserve d’un jeton « stable » et qui peut l’échanger. Sans réponse écrite, je n’engage rien."
+   }
+  }
+ }
+}
