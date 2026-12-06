@@ -134,12 +134,12 @@
        "ask": "Which one costs you less?",
        "o": [
         {
-         "t": "D: 0 fees, so nothing to pay",
+         "t": "D: 0 fees, so there is nothing to pay",
          "then": "You would lose 4 × 500 = 2,000 DA in the rate, more than the 1,500 DA of C.",
          "why": "A rate below the market is a hidden fee."
         },
         {
-         "t": "They cost the same",
+         "t": "They cost about the same, give or take",
          "then": "You would pick at random and could lose 500 DA.",
          "why": "They cost 1,500 and 2,000 DA: not the same."
         },
@@ -163,7 +163,7 @@
        "ask": "What does each option cost, and which do you take?",
        "o": [
         {
-         "t": "Option 2: 2% of €60 = €1.20 = 180 DA",
+         "t": "Option 2: 2% of €60 = 180 DA",
          "then": "You keep 720 DA more than in option 1.",
          "why": "On a small invoice, the percentage is cheaper than the flat fee.",
          "ok": 1
@@ -272,7 +272,7 @@
        "ask": "Your verdict?",
        "o": [
         {
-         "t": "A bargain: 2,400 DA more for me",
+         "t": "A bargain: 2,400 DA more for me, I take it",
          "then": "You would send €400 to a stranger and see neither euros nor dinars.",
          "why": "Nobody gives you more than the market: the extra is the bait."
         },
@@ -283,7 +283,7 @@
          "ok": 1
         },
         {
-         "t": "I send him €100 to try, no risk",
+         "t": "I send him €100 to try it out, no risk",
          "then": "You give a stranger €100 to see: it does not come back.",
          "why": "A small test is still a payment to a stranger who promises more than the market.",
          "def": 1
@@ -334,12 +334,12 @@
         "ask": "Which costs less?",
         "o": [
          {
-          "t": "His: 0 fees, so nothing lost",
+          "t": "His: 0 fees, so he loses nothing at all",
           "then": "You would pick the service that takes 5 × 600 = 3,000 DA from you in the rate.",
           "why": "“0 fees” is not “0 lost”: 150 − 145 = 5 DA per euro."
          },
          {
-          "t": "Much the same price",
+          "t": "Much the same price, give or take",
           "then": "You would accept the worse offer without comparing.",
           "why": "1,350 DA and 3,000 DA: not the same price."
          },
@@ -366,7 +366,7 @@
           "why": "Reviews say nothing of your withdrawal or its price."
          },
          {
-          "t": "Nothing, they accept residents",
+          "t": "Nothing more, they both accept residents",
           "then": "You would find the withdrawal price after receiving the money.",
           "why": "Accepting residents does not say how you withdraw or at what price.",
           "def": 1
@@ -610,18 +610,18 @@
        "ask": "What do you answer?",
        "o": [
         {
-         "t": "Not as it stands: 30,000 DA short, I ask for a deposit",
+         "t": "Not as it stands: 30,000 DA short, I want a deposit",
          "then": "You keep the job and hold until payment.",
          "why": "The gap is 30,000 DA a month; three months need 90,000. A deposit fills the difference.",
          "ok": 1
         },
         {
-         "t": "Yes, I trust him, he will pay",
+         "t": "Yes, I trust him, he is a serious client, he will pay",
          "then": "After two months you are 30,000 DA short and the job is unpaid.",
          "why": "Three months × 30,000 = 90,000 DA to hold, for 60,000 of savings."
         },
         {
-         "t": "I refuse the job, it is too risky",
+         "t": "I refuse the job: 90 days unpaid is too risky",
          "then": "You lose the job when a deposit made it possible.",
          "why": "Careful, but refusing before offering a deposit costs more than needed.",
          "def": 1
@@ -640,12 +640,12 @@
        "ask": "How many months of runway?",
        "o": [
         {
-         "t": "0.6 months",
+         "t": "0.6 months: she is nearly broke",
          "then": "She would think she is short and take any job.",
          "why": "30,000 ÷ 50,000 ignores her sure income."
         },
         {
-         "t": "0 months",
+         "t": "0 months: she has no margin at all",
          "then": "She would think she has no margin when she does.",
          "why": "She spends no more than she earns: nothing runs out."
         },

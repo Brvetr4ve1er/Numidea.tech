@@ -139,7 +139,7 @@
          "why": "Un taux plus bas que le marché est un frais caché."
         },
         {
-         "t": "Les deux coûtent pareil",
+         "t": "Les deux coûtent à peu près pareil",
          "then": "Vous choisiriez au hasard et pourriez perdre 500 DA.",
          "why": "Elles coûtent 1 500 et 2 000 DA : pas pareil."
         },
@@ -163,7 +163,7 @@
        "ask": "Que coûte chaque option, et laquelle prenez-vous ?",
        "o": [
         {
-         "t": "Option 2 : 2 % de 60 € = 1,20 € = 180 DA",
+         "t": "Option 2 : 2 % de 60 € = 180 DA",
          "then": "Vous gardez 720 DA de plus que dans l’option 1.",
          "why": "Sur une petite facture, le pourcentage est moins cher que le frais fixe.",
          "ok": 1
@@ -616,12 +616,12 @@
          "ok": 1
         },
         {
-         "t": "Oui, je lui fais confiance, il paiera",
+         "t": "Oui, je lui fais confiance, c’est un client sérieux, il paiera",
          "then": "Au bout de deux mois il vous manque 30 000 DA et la mission n’est pas payée.",
          "why": "Trois mois × 30 000 = 90 000 DA à tenir, pour 60 000 d’épargne."
         },
         {
-         "t": "Je refuse la mission, c’est trop risqué",
+         "t": "Je refuse la mission : 90 jours sans être payé, c’est trop risqué",
          "then": "Vous perdez la mission alors qu’un acompte la rendait possible.",
          "why": "Prudent, mais refuser avant de proposer un acompte coûte plus que nécessaire.",
          "def": 1
@@ -640,12 +640,12 @@
        "ask": "Combien de mois de trésorerie ?",
        "o": [
         {
-         "t": "0,6 mois",
+         "t": "0,6 mois : elle est presque à sec",
          "then": "Elle croirait être à court et prendrait n’importe quelle mission.",
          "why": "30 000 ÷ 50 000 ignore ses revenus sûrs."
         },
         {
-         "t": "0 mois",
+         "t": "0 mois : elle n’a aucune marge du tout",
          "then": "Elle croirait n’avoir aucune marge alors qu’elle en a.",
          "why": "Elle ne dépense pas plus qu’elle ne gagne : rien ne s’épuise."
         },
@@ -786,13 +786,13 @@
           "why": "Aucun support ne demande ces mots, et le délai de 30 minutes est la pression d’un escroc."
          },
          {
-          "t": "Je réponds que je n’ai que 6 mots, pas 12",
+          "t": "Je réponds que je n’ai que 6 mots, pas 12, pour gagner du temps",
           "then": "Vous confirmez à l’escroc que le portefeuille existe, et il insistera.",
           "why": "Répondre, même pour mentir, c’est entrer dans son jeu.",
           "def": 1
          },
          {
-          "t": "Je ne réponds pas, je vérifie dans mon appli, je ne donne jamais ces mots",
+          "t": "Je ne réponds pas, je vérifie dans mon appli, je garde mes mots",
           "then": "Votre portefeuille reste à vous, et vous voyez l’état réel du paiement.",
           "why": "Urgence plus phrase demandée : arnaque, sans exception.",
           "ok": 1
