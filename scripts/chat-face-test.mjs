@@ -40,6 +40,25 @@ for (const vp of [{ n: 'desktop', width: 1440, height: 900 }, { n: 'phone', widt
   ok(!errs.length, `${vp.n}: no page errors ${errs.join(' | ')}`);
   await ctx.close();
 }
+// one Yasser everywhere: the menu NPC portrait and the arcade draw the same rig sprite, and the old face sheet is gone
+{
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto(base + '/hub/', { waitUntil: 'load' });
+  await p.waitForSelector('.npc-hit', { timeout: 15000 }); await p.locator('.npc-hit').first().click({ force: true }); await p.waitForTimeout(600);
+  const nb = await p.evaluate(() => getComputedStyle(document.querySelector('.npc-face')).backgroundImage);
+  ok(/cast\/yasser\.webp/.test(nb), 'menu NPC portrait draws the rig sprite');
+  const seen = new Set(); for (let i = 0; i < 12; i++) { seen.add(await p.evaluate(() => getComputedStyle(document.querySelector('.npc-face')).getPropertyValue('--x').trim())); await p.waitForTimeout(120); }
+  ok([...seen].some((x) => x === '2' || x === '3'), `menu NPC portrait talks with the real mouth frames (--x seen: ${[...seen].join(',')})`);
+  await p.goto(base + '/no-such-page/', { waitUntil: 'load' });
+  await p.waitForFunction(() => window.NumideaArcade, null, { timeout: 15000 }); await p.evaluate(() => window.NumideaArcade.open('runner')); await p.waitForTimeout(1200);
+  await p.locator('.arc-go').first().click(); await p.waitForTimeout(2000);
+  const af = await p.evaluate(() => { const f = document.querySelector('.arc-k-face[data-who="y"]'); return f && f.style.backgroundImage; });
+  ok(af && /cast\/yasser\.webp/.test(af), 'arcade portrait draws the rig sprite');
+  const gone = await p.evaluate(() => fetch('/assets/cast/yasser-faces.webp').then((r) => r.status));
+  ok(gone === 404, `the old face sheet is retired (${gone})`);
+  ok(!errs.length, `menu + arcade: no page errors ${errs.join(' | ')}`);
+  await ctx.close();
+}
 await b.close(); close();
 console.log(fails.length ? `\n${fails.length} failed` : '\nall passed');
 process.exit(fails.length ? 1 : 0);

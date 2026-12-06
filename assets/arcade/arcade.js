@@ -257,13 +257,16 @@
      Two portraits in slanted ink frames (Yasser on the start side, Kūro on the far side), a lantern meter under Yasser,
      the big count and the combo under Kūro, the run's progress between them, a speech line that also goes to the live
      region, and the « Prêt ? Go ! » card. Faces come from the dock's own sheets (already cached on every page). */
-  var YF = { base: 0, smug: 1, wide: 2, sour: 3, laugh: 4, tired: 5, grin: 6, side: 7, shock: 8, shy: 9, focus: 10, soft: 11 };
+  // Yasser's face is the dock's own sprite (yasser.webp, the de-sticked head rig, 13 frames of 168x160), framed on the face
+  // (101 px from x 28, y 29): one Yasser on every screen (2026-12-06). The games' face names map to the nearest rig frame.
+  var YF = { base: 0, smug: 6, wide: 10, sour: 5, laugh: 7, tired: 8, grin: 6, side: 4, shock: 10, shy: 12, focus: 12, soft: 9 };
+  var yFace = function (f, i) { f.style.backgroundSize = '2162.4% 158.4%'; f.style.backgroundPosition = ((168 * i + 28) / 2083 * 100).toFixed(3) + '% 49.15%'; };
   var KF = { base: 0, shut: 1, ear: 2, squint: 3, wink: 4, wide: 5, hiss: 6 };
   function kit(c, o) {
     var k = mk('div', 'arc-k', c.stage); k.setAttribute('aria-hidden', 'true');
     var side = function (who, name) {
       var s = mk('div', 'arc-k-side arc-k-' + who, k), f = mk('span', 'arc-k-face', s); f.setAttribute('data-who', who);
-      f.style.backgroundImage = 'url(' + BASE + '../cast/' + (who === 'y' ? 'yasser-faces' : 'kuro-face') + '.webp' + Q + ')';
+      f.style.backgroundImage = 'url(' + BASE + '../cast/' + (who === 'y' ? 'yasser' : 'kuro-face') + '.webp' + Q + ')';
       var m = mk('span', 'arc-k-meta', s); mk('b', 'arc-k-name', m, name); return { s: s, f: f, m: m };
     };
     var Y = side('y', 'YASSER'), K = side('k', 'KŪRO');
@@ -271,7 +274,7 @@
     var mid = mk('div', 'arc-k-mid', k), bar = mk('span', 'arc-k-prog', mid), fill = mk('i', '', bar), pin = mk('em', '', bar);
     var say = mk('p', 'arc-k-say', k), sayT = 0; say.dir = lang() === 'ar' ? 'rtl' : 'ltr'; var sayD = 0, faceT = { y: 0, k: 0 }, rest = { y: 'base', k: 'base' };
     var setF = function (who, n) { var P = who === 'y' ? Y : K, i = (who === 'y' ? YF : KF)[n] || 0, nn = who === 'y' ? 12 : 7;
-      P.f.style.backgroundPosition = (i / (nn - 1) * 100) + '% 0'; P.f.classList.remove('is-hit'); if (motionOn() && n !== rest[who]) { void P.f.offsetWidth; P.f.classList.add('is-hit'); } };
+      if (who === 'y') yFace(P.f, i); else P.f.style.backgroundPosition = (i / (nn - 1) * 100) + '% 0'; P.f.classList.remove('is-hit'); if (motionOn() && n !== rest[who]) { void P.f.offsetWidth; P.f.classList.add('is-hit'); } };
     setF('y', 'base'); setF('k', 'base');
     var api = {
       el: k,
@@ -308,7 +311,7 @@
     var card = mk('div', 'arc-card arc-card--end' + (res.win ? ' is-win' : ' is-lose'), c.stage);
     stamp(card, G);
     if (res.rank) { var rk = mk('div', 'arc-rank arc-rank--' + res.rank.toLowerCase(), card); mk('small', '', rk, w('rank')); mk('b', '', rk, res.rank); }
-    if (res.face) { var rf = mk('span', 'arc-k-face arc-end-face', card); rf.style.backgroundImage = 'url(' + BASE + '../cast/yasser-faces.webp' + Q + ')'; rf.style.backgroundPosition = ((YF[res.face] || 0) / 11 * 100) + '% 0'; rf.setAttribute('aria-hidden', 'true'); }
+    if (res.face) { var rf = mk('span', 'arc-k-face arc-end-face', card); rf.style.backgroundImage = 'url(' + BASE + '../cast/yasser.webp' + Q + ')'; yFace(rf, YF[res.face] || 0); rf.setAttribute('aria-hidden', 'true'); }
     mk('h2', 'arc-title', card, res.win ? (res.title || w('win')) : (res.title || w('lose')));
     if (res.line) mk('p', 'arc-how', card, res.line);
     if (res.stats && res.stats.length) { var dl = mk('dl', 'arc-stats', card); res.stats.forEach(function (st) { var row = mk('div', '', dl); mk('dt', '', row, st[0]); mk('dd', '', row, String(st[1])); }); }
