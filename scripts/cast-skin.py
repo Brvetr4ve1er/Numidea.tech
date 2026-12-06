@@ -4,7 +4,7 @@
 The pose sheet was drawn with a lighter Yasser. Skin tone is the one drift we fix locally, with no
 new drawing: find the skin by hue (Lab hue 46-67 degrees, chroma > 8, the coat's beige sits above
 67 and its shading too), keep only solid patches (an opening drops coat edges), fill the face's
-inner lines, then map each Lab channel of those pixels, quantile by quantile, onto the rig's own
+inner lines (only to find the patch), then map each Lab channel of those pixels, quantile by quantile, onto the rig's own
 face and hand quantiles (RIG, measured on hub/bible/art/rig-y-base.webp). Shading survives because
 the mapping is monotone. Teeth and glass glints (bright, grey) are left as drawn.
 Boxes in EXCL hold no skin (the crate, the coat's inner lining) and are skipped.
@@ -46,22 +46,28 @@ def skin_mask(s, lb, name):
     for i, sl in enumerate(ndi.find_objects(lab)):
         if sl[0].stop - sl[0].start > .2 * H and sl[0].start > .2 * H:
             m[lab == i + 1] = 0
-    return m
+    return m, raw
 
 
 def repaint(im, name):
     """im: RGBA PIL image of one Yasser cut. Returns (repainted image, mask)."""
     s = np.asarray(im.convert('RGBA')).astype(float)
     lb = color.rgb2lab(s[..., :3] / 255)
-    m = skin_mask(s, lb, name)
+    m, raw = skin_mask(s, lb, name)
     out = lb.copy()
     for i in range(3):
         out[..., i] = np.interp(lb[..., i], np.percentile(lb[..., i][m], Q), RIG[i])
-    keep = (lb[..., 0] > 80) & (np.hypot(lb[..., 1], lb[..., 2]) < 10)   # teeth, glints
-    w = ndi.gaussian_filter((m & ~keep).astype(float), 1.2)[..., None]
+    # Only skin-coloured pixels move. The holes the fill closed (eye lines, irises, eye whites,
+    # brows, the glasses' rims and glints, teeth) keep the drawing's own values: mapped, the dark
+    # lines were lifted to the rig's darkest skin and the eyes went muddy.
+    # Pale, greyish skin seen through the lenses is still skin (mid L, any chroma); lines stay dark.
+    paint = m & (raw | ((lb[..., 0] > 45) & (lb[..., 0] <= 80))) & ~((lb[..., 0] > 80) & (np.hypot(lb[..., 1], lb[..., 2]) < 10))
+    # Lens glare drawn over light skin reads as a white band over dark skin: take it halfway.
+    glare = m & ~paint & (lb[..., 0] > 80)
+    w = ndi.gaussian_filter(paint + .55 * glare, .8)[..., None]
     rgb = np.clip(color.lab2rgb(out), 0, 1) * 255
     s[..., :3] = s[..., :3] * (1 - w) + rgb * w
-    return Image.fromarray(np.round(s).astype(np.uint8), 'RGBA'), m
+    return Image.fromarray(np.round(s).astype(np.uint8), 'RGBA'), paint
 
 
 if __name__ == '__main__':
