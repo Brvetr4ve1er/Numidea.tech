@@ -1,0 +1,732 @@
+{
+ "ui": {
+  "k": "Mission · {act}",
+  "goal": "By the end, you will be able to",
+  "min": "≈ {n} min",
+  "steps": [
+   "The example",
+   "Practice",
+   "The test"
+  ],
+  "start": "Start the mission",
+  "resume": "Resume the mission",
+  "again": "Review the mission",
+  "close": "Fold away",
+  "st": {
+   "todo": "to do",
+   "done": "done",
+   "score": "{n} of {N}"
+  },
+  "done": "Mission complete: test passed with {n} of {N}.",
+  "doneLow": "Test taken: {n} of {N}. Practise again, then retake it.",
+  "method": "The method",
+  "watch": "Kūro solves a case in front of you",
+  "exN": "Example {i} of {N}",
+  "more": "Next step of the reasoning",
+  "nextEx": "Next example",
+  "toPractice": "Your turn: practice",
+  "verdict": "Verdict",
+  "caseN": "Case {i} of {N}",
+  "check": "Check",
+  "right": "Right.",
+  "wrong": "Not quite.",
+  "retry": "Read the case again and pick another answer.",
+  "clue": "The giveaway:",
+  "nextCase": "Next case",
+  "seeScore": "See the result",
+  "prScore": "{n} of {N} cases right at the first try.",
+  "prPass": "That’s solid: on to the test, with no help.",
+  "prFail": "You need {p} of {N}. Another round, with different cases?",
+  "prAgain": "Another round, new cases",
+  "toTransfer": "Go to the test",
+  "toTransferAnyway": "Go to the test anyway",
+  "trK": "No help",
+  "trIntro": "No hints and no corrections until the end. Answer everything, then compare.",
+  "reasonLabel": "In one sentence: how did you decide?",
+  "reasonPh": "For example: it asks me to… so I…",
+  "submit": "Hand in my answers",
+  "missing": "Answer every case first.",
+  "trScore": "Test: {n} of {N}.",
+  "answer": "The right answer:",
+  "yours": "Your sentence",
+  "kuros": "Kūro’s sentence",
+  "noReason": "(you wrote nothing)",
+  "redo": "Retake the test",
+  "redoPractice": "Back to practice",
+  "from": {
+   "sms": "SMS",
+   "call": "Call",
+   "wa": "WhatsApp",
+   "mail": "Email",
+   "app": "In the app",
+   "screen": "Account screen",
+   "note": "Situation",
+   "ad": "Classifieds site"
+  },
+  "wait": "pending",
+  "bal": "Balance shown",
+  "fake": "Invented example",
+  "def": "Defensible.",
+  "defNote": "It’s not the best move: look for a better one.",
+  "better": "The better move:",
+  "srcK": "Sources, checked on {d}"
+ },
+ "missions": {
+  "m4": {
+   "title": "Read a token’s rules before the pitch",
+   "goal": "Faced with a token or NFT offer, ask the questions that matter: how many exist, who can create, freeze or take back, who gets what and when, and where an NFT’s data lives.",
+   "min": 9,
+   "method": [
+    {
+     "h": "1. How many, and who can create more",
+     "t": "A token’s rules are written in its program. You look for: a fixed maximum, or a right to create without limit; and who holds that right."
+    },
+    {
+     "h": "2. Who gets what, and when",
+     "t": "You work out the team’s share and what it can sell on day one. A big share with no lock is a large quantity that can reach the market at once."
+    },
+    {
+     "h": "3. Where the object lives",
+     "t": "An NFT is a line that points to an image and data. If they sit on a company’s server, the object lasts as long as that server."
+    },
+    {
+     "h": "What I do",
+     "t": "I ask the three questions in writing before any pitch: how many and who creates, who gets what and when, where the data is. No written answer, no project."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "note",
+      "from": "Presentation · invented example",
+      "body": "A presentation says: “1,000,000 tokens, 40% for the team, no lock, and the contract’s creator can issue more.”",
+      "clue": "no lock",
+      "qs": []
+     },
+     "steps": [
+      {
+       "h": "The team’s share",
+       "t": "40% of 1,000,000 = 400,000 tokens, no lock: the team can sell 400,000 on day one."
+      },
+      {
+       "h": "The right to issue",
+       "t": "If the creator can issue more, the 1,000,000 figure is not a limit: it can grow without anyone voting."
+      },
+      {
+       "h": "The move",
+       "t": "You ask in writing: a fixed cap, a team lock of several months, and who holds the right to issue."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "note",
+     "from": "Announcement · invented example",
+     "body": "A team announces: “2,000,000 tokens, 25% for the team, no lock.” You want to know what can reach the market on day one.",
+     "clue": "25% for the team, no lock",
+     "qs": [
+      {
+       "ask": "How many tokens can the team sell on day one?",
+       "o": [
+        {
+         "t": "250,000",
+         "then": "You underestimate by half what can reach the market.",
+         "why": "25% of 2,000,000 is not 250,000."
+        },
+        {
+         "t": "None: the team’s tokens are always locked",
+         "then": "You count on a lock that the announcement rules out.",
+         "why": "The announcement says “no lock”."
+        },
+        {
+         "t": "500,000",
+         "then": "You see that a quarter of all tokens can be sold from the opening.",
+         "why": "25% of 2,000,000 = 500,000.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Contract · invented example",
+     "body": "A token’s contract says: “The contract owner can create new tokens at any time, with no limit.” The pitch promises “guaranteed scarcity”.",
+     "clue": "with no limit",
+     "qs": [
+      {
+       "ask": "What do you conclude?",
+       "o": [
+        {
+         "t": "Scarcity depends on the owner, not the contract",
+         "then": "You ask the right question: who is that owner, and do they commit in writing?",
+         "why": "A right to create without limit contradicts guaranteed scarcity.",
+         "ok": 1
+        },
+        {
+         "t": "Scarcity is guaranteed: the pitch says so",
+         "then": "You believe the pitch against the contract.",
+         "why": "The rules are in the contract, not in the pitch."
+        },
+        {
+         "t": "The contract does not matter, only the price does",
+         "then": "You ignore the only text that sets the rules.",
+         "why": "The price follows the rules, not the reverse.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "NFT · invented example",
+     "body": "An NFT card shows a beautiful image. Its record points to an address on the server of the company that made it, not to shared storage.",
+     "clue": "on the server of the company",
+     "qs": [
+      {
+       "ask": "What happens if the company shuts its server?",
+       "o": [
+        {
+         "t": "Nothing: the chain keeps the image forever",
+         "then": "You believe in a keeping nobody promised.",
+         "why": "The chain keeps the line, not necessarily the image."
+        },
+        {
+         "t": "The image vanishes, the register line stays",
+         "then": "You keep a line that points to an empty address.",
+         "why": "The object lasts as long as the server that keeps it.",
+         "ok": 1
+        },
+        {
+         "t": "The image becomes more valuable",
+         "then": "You assume a value that no rule provides.",
+         "why": "A value is not a rule.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Contract · invented example",
+     "body": "A project sells a token “for the community”. In the contract, a single address can freeze any holder’s balance.",
+     "clue": "freeze any holder’s balance",
+     "qs": [
+      {
+       "ask": "What do you ask before buying?",
+       "o": [
+        {
+         "t": "Who holds that address, and when does it freeze?",
+         "then": "You get a written rule, or you see that nobody has one.",
+         "why": "A right to freeze is judged by who holds it and when it applies.",
+         "ok": 1
+        },
+        {
+         "t": "Nothing at all: a freeze only happens to others",
+         "then": "You find out about the freeze when it is your balance.",
+         "why": "The right exists for all holders."
+        },
+        {
+         "t": "I only compare the price to other tokens’",
+         "then": "You compare a price and leave aside the rule that can block you.",
+         "why": "The price says nothing about the freeze.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Schedule · invented example",
+     "body": "A token announces: “10,000,000 in all. 20% for the team, locked for 12 months, then released in 5% slices a month.” In the first month after the lock, the team releases one slice.",
+     "clue": "5% slices a month",
+     "qs": [
+      {
+       "ask": "How many team tokens arrive that month?",
+       "o": [
+        {
+         "t": "200,000",
+         "then": "You count 10% of the share instead of 5%.",
+         "why": "2,000,000 × 5% = 100,000, not 200,000."
+        },
+        {
+         "t": "500,000",
+         "then": "You take 5% of all tokens, not the team’s share.",
+         "why": "5% of 10,000,000 = 500,000, but the slice is the team’s."
+        },
+        {
+         "t": "100,000",
+         "then": "You check: 20% of 10,000,000 = 2,000,000; 5% of that = 100,000 a month.",
+         "why": "2,000,000 × 5% = 100,000.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "note",
+      "from": "Offer · invented example",
+      "body": "An offer: “5,000,000 tokens. 30% for the team, no lock. The contract lets its creator issue more.” You have 3 minutes.",
+      "clue": "The contract lets its creator issue more",
+      "qs": [
+       {
+        "ask": "How many tokens can the team sell on day one?",
+        "o": [
+         {
+          "t": "1,000,000",
+          "then": "You count 20% instead of 30%.",
+          "why": "The share is 30%, that is 1,500,000."
+         },
+         {
+          "t": "1,500,000",
+          "then": "You see that 30% of 5,000,000 can arrive at once.",
+          "why": "5,000,000 × 30% = 1,500,000.",
+          "ok": 1
+         },
+         {
+          "t": "3,000,000",
+          "then": "You count 60% of all tokens.",
+          "why": "3,000,000 would be 60%: the share is 30%."
+         }
+        ]
+       },
+       {
+        "ask": "What do you ask for in writing?",
+        "o": [
+         {
+          "t": "A lower price to make up for it",
+          "then": "The price drops, the rules stay the same.",
+          "why": "The price does not change what the team can sell."
+         },
+         {
+          "t": "A cap, a lock, and who can issue",
+          "then": "You get a written frame on the three points that matter.",
+          "why": "Cap, lock, right to issue: three rules.",
+          "ok": 1
+         },
+         {
+          "t": "An oral guarantee from the creator’s side",
+          "then": "An oral promise binds nobody.",
+          "why": "What counts is written, in the contract.",
+          "def": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "An NFT collection promises “eternal artworks”. Each NFT’s record points to a link on the gallery’s website.",
+      "clue": "a link on the gallery’s website",
+      "qs": [
+       {
+        "ask": "What do you answer?",
+        "o": [
+         {
+          "t": "Eternal: the chain keeps everything, image included",
+          "then": "You promise your customers what the site can undo.",
+          "why": "The chain does not necessarily keep the image."
+         },
+         {
+          "t": "Eternal as long as the price rises",
+          "then": "You tie eternity to a price, which keeps nothing.",
+          "why": "A price is not a safekeeping.",
+          "def": 1
+         },
+         {
+          "t": "As long as the site: where is the copy?",
+          "then": "You ask for a copy elsewhere, or a written promise to keep it.",
+          "why": "The object lasts as long as the server that keeps it.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "A token announces 8,000,000 in all, 15% for the team locked for 6 months, then 5% of that share each month.",
+      "clue": "5% of that share each month",
+      "qs": [
+       {
+        "ask": "How many team tokens arrive each month after the lock?",
+        "o": [
+         {
+          "t": "60,000",
+          "then": "You see 60,000 tokens arriving each month.",
+          "why": "8,000,000 × 15% = 1,200,000; 5% of 1,200,000 = 60,000.",
+          "ok": 1
+         },
+         {
+          "t": "400,000",
+          "then": "You take 5% of all tokens, not the team’s share.",
+          "why": "5% of 8,000,000 = 400,000, but the slice is of the team’s share."
+         },
+         {
+          "t": "1,200,000",
+          "then": "You take the whole team share at once.",
+          "why": "The share is 1,200,000, released in 5% slices."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "I ask the three questions in writing: how many and who can create, who gets what and when, where the data is. I work out the team’s share and what it can sell on day one. No written answer, no project."
+   }
+  },
+  "m7": {
+   "title": "Where does the yield come from?",
+   "goal": "Read a yield promise or an on-chain loan without putting anything in: where the money comes from, at what price the collateral is liquidated, and what holds a “stable” token. This module does not advise swapping, lending or investing.",
+   "min": 10,
+   "method": [
+    {
+     "h": "1. Where the money comes from",
+     "t": "A yield comes either from fees paid by users, from tokens the project newly creates, or from new depositors’ money. Only the first has an outside source."
+    },
+    {
+     "h": "2. The liquidation sum",
+     "t": "For a secured loan: debt ÷ threshold = the collateral’s minimum value. The fall tolerated = 1 − (that value ÷ current value)."
+    },
+    {
+     "h": "3. What holds a “stable” token",
+     "t": "You ask what is in the reserve, who can swap it for real money, and whether the token is backed by another token of the same project."
+    },
+    {
+     "h": "What I do",
+     "t": "I look for the yield’s source, work out the fall that triggers liquidation, and ask for the “stable” token’s reserve. With no written answer, I commit nothing."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "app",
+      "from": "App · invented example",
+      "body": "An app shows: “Yield 40% a year, paid each day in PROJ tokens the contract creates as it goes.”",
+      "clue": "the contract creates as it goes",
+      "qs": []
+     },
+     "steps": [
+      {
+       "h": "The source",
+       "t": "The tokens are created by the contract: no outside user paid that 40%. They are worth what others agree to pay for PROJ."
+      },
+      {
+       "h": "The effect",
+       "t": "The more the contract creates, the more there are for the same number of buyers: the displayed yield can be wiped out by a falling price."
+      },
+      {
+       "h": "The move",
+       "t": "You ask: what share of the yield comes from fees paid by users, and what share from created tokens? With no answer, you commit nothing."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "app",
+     "from": "App · invented example",
+     "body": "An app announces “30% a year”, paid in tokens the project issues each day. It does not say where fees come from.",
+     "clue": "tokens the project issues each day",
+     "qs": [
+      {
+       "ask": "Where does this yield mainly come from?",
+       "o": [
+        {
+         "t": "From fees paid by outside users",
+         "then": "You look for a source the app does not show.",
+         "why": "The text speaks of issued tokens, not fees."
+        },
+        {
+         "t": "From interest paid by a bank",
+         "then": "You imagine a bank that appears nowhere.",
+         "why": "No bank is named.",
+         "def": 1
+        },
+        {
+         "t": "From tokens the project creates",
+         "then": "You see that the value depends on what others will pay for those tokens.",
+         "why": "The project issues the tokens each day: that is issuance, not an outside source.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Pool · invented example",
+     "body": "A shared pool earns 2,000 DA of fees a day, split in proportion to deposits. You hold 1% of the deposits.",
+     "clue": "You hold 1% of the deposits",
+     "qs": [
+      {
+       "ask": "What do you earn a day?",
+       "o": [
+        {
+         "t": "20 DA",
+         "then": "You know what you earn, and you see that the sum depends on the fees people pay.",
+         "why": "2,000 × 1% = 20.",
+         "ok": 1
+        },
+        {
+         "t": "200 DA",
+         "then": "You count 10% instead of 1%.",
+         "why": "1% of 2,000 = 20."
+        },
+        {
+         "t": "2,000 DA",
+         "then": "You take all the fees for yourself.",
+         "why": "The fees are split in proportion."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Loan · invented example",
+     "body": "A loan: collateral of 10,000 DA, debt of 6,000 DA. The loan is liquidated if the debt goes over 80% of the collateral’s value.",
+     "clue": "80% of the collateral’s value",
+     "qs": [
+      {
+       "ask": "By how much can the collateral fall before liquidation?",
+       "o": [
+        {
+         "t": "20%",
+         "then": "You subtract the threshold from 100%, but the threshold applies to the debt.",
+         "why": "First work out 6,000 ÷ 0.8."
+        },
+        {
+         "t": "25%",
+         "then": "You know that at 7,500 DA the loan is liquidated.",
+         "why": "6,000 ÷ 0.8 = 7,500; 10,000 − 7,500 = 2,500, that is 25%.",
+         "ok": 1
+        },
+        {
+         "t": "40%",
+         "then": "You take the 6,000 ÷ 10,000 ratio the wrong way round.",
+         "why": "40% is what the rest of the collateral represents, not the fall tolerated."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Stable token · invented example",
+     "body": "A “stable” token promises “always 1 USD”. Its reserve is mostly another token issued by the same project.",
+     "clue": "another token issued by the same project",
+     "qs": [
+      {
+       "ask": "What is the right question?",
+       "o": [
+        {
+         "t": "What if the reserve’s token loses value?",
+         "then": "You see that the stability depends on a token the project can create at will.",
+         "why": "A token backed by another of the same project holds as long as the other holds.",
+         "ok": 1
+        },
+        {
+         "t": "The name contains “stable”: I do not need to ask a question",
+         "then": "You believe the name against the reserve.",
+         "why": "A name is not a reserve."
+        },
+        {
+         "t": "How many users does the token already have?",
+         "then": "You learn a number that says nothing about the reserve.",
+         "why": "The user count is not the reserve.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "app",
+     "from": "Swap · invented example",
+     "body": "Before a swap, the app offers a slippage tolerance of 50%. You are swapping in a small pool where a large swap moves the price.",
+     "clue": "slippage tolerance of 50%",
+     "qs": [
+      {
+       "ask": "What do you do with that setting?",
+       "o": [
+        {
+         "t": "I keep it: the wider, the more likely it goes through",
+         "then": "You accept receiving up to 50% less than the price seen.",
+         "why": "The tolerance is the gap you agree to pay."
+        },
+        {
+         "t": "I set it to 0% so as to lose nothing",
+         "then": "The swap is almost always cancelled, and the network fee is paid anyway.",
+         "why": "A setting that is too tight fails, and a failure costs a fee.",
+         "def": 1
+        },
+        {
+         "t": "I tighten it to a few per cent",
+         "then": "The swap is cancelled if the price strays too far, and you do not pay the gap.",
+         "why": "A small tolerance limits what you can lose on a swap.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "App · invented example",
+     "body": "An app shows “120% a year”. Its only borrowers are accounts created by the project itself.",
+     "clue": "accounts created by the project itself",
+     "qs": [
+      {
+       "ask": "What does this tell you?",
+       "o": [
+        {
+         "t": "The yield is high, so it must be a solid one",
+         "then": "You take a figure for proof.",
+         "why": "A high figure is not a source."
+        },
+        {
+         "t": "Depositors’ money may come from the project",
+         "then": "You ask for an outside borrower, or you commit nothing.",
+         "why": "With no outside borrower, there is no outside source.",
+         "ok": 1
+        },
+        {
+         "t": "Nothing at all: all loans look alike",
+         "then": "You dismiss the only detail that matters.",
+         "why": "The detail is who borrows.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "app",
+      "from": "App · invented example",
+      "body": "An app shows: “Deposit: 30% a year, paid each day in GAIN tokens the contract creates. Fees paid by users: 2% a year.” A client wants your comment on it.",
+      "clue": "Fees paid by users: 2% a year",
+      "qs": [
+       {
+        "ask": "What share of the yield comes from fees paid by users?",
+        "o": [
+         {
+          "t": "All 30 points, or nearly all",
+          "then": "You take the whole yield for fees.",
+          "why": "Only 2 points out of 30 are fees."
+         },
+         {
+          "t": "2 of 30, about 7%",
+          "then": "You see that almost all of it comes from something other than fees.",
+          "why": "2 ÷ 30 ≈ 7%.",
+          "ok": 1
+         },
+         {
+          "t": "About two thirds",
+          "then": "You invert it: created tokens make up most of it.",
+          "why": "The fees are about a fourteenth."
+         }
+        ]
+       },
+       {
+        "ask": "What do you tell your client?",
+        "o": [
+         {
+          "t": "The yield is 30%: write it as such",
+          "then": "Your client reads a figure that can vanish with the token’s price.",
+          "why": "Writing 30% as it stands passes issuance off as a gain."
+         },
+         {
+          "t": "Say nothing at all: it is not our business",
+          "then": "Your client decides without your reading, and you had seen the problem.",
+          "why": "Saying what you saw is part of the job.",
+          "def": 1
+         },
+         {
+          "t": "Mostly created tokens: I do not commit",
+          "then": "Your client knows the figure depends on the price of a token created at will.",
+          "why": "You do not commit to a figure whose source is issuance.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "A loan: collateral of 20,000 DA, debt of 9,000 DA. The loan is liquidated if the debt goes over 75% of the collateral’s value.",
+      "clue": "75% of the collateral’s value",
+      "qs": [
+       {
+        "ask": "By how much can the collateral fall before liquidation?",
+        "o": [
+         {
+          "t": "40%",
+          "then": "You know the loan is liquidated at 12,000 DA, 40% lower.",
+          "why": "9,000 ÷ 0.75 = 12,000; 20,000 − 12,000 = 8,000, that is 40%.",
+          "ok": 1
+         },
+         {
+          "t": "25%",
+          "then": "You use the numbers of the previous example.",
+          "why": "Here the threshold is 75% and the debt 9,000 DA."
+         },
+         {
+          "t": "55%",
+          "then": "You add the fall and the threshold instead of working it out.",
+          "why": "You must divide the debt by the threshold."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "A project says: “Our PAIX token is always worth 1 USD, because it is backed by our governance token GOUV.” You must tell a client whether to accept it as payment.",
+      "clue": "backed by our governance token",
+      "qs": [
+       {
+        "ask": "What do you say?",
+        "o": [
+         {
+          "t": "Accept it as it is: it is always worth 1 USD",
+          "then": "You accept a token that holds as long as GOUV holds.",
+          "why": "The stability comes from a token the project creates."
+         },
+         {
+          "t": "Refuse any token whose name is unknown",
+          "then": "You may refuse an honest token for lack of examining it.",
+          "why": "An unknown name is checked, not refused outright.",
+          "def": 1
+         },
+         {
+          "t": "Ask for the reserve outside GOUV and who swaps",
+          "then": "You ask what really holds the token, and who can swap it.",
+          "why": "Reserve and swap: two written questions.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "I look for the yield’s source: outside users’ fees, created tokens, or new depositors’ money. I work out the fall that triggers liquidation (debt ÷ threshold). I ask for a “stable” token’s reserve and who can swap it. With no written answer, I commit nothing."
+   }
+  }
+ }
+}
