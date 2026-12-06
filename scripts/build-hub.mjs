@@ -61,6 +61,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BASE } from './site.mjs';
 import { withCsp, cspKind } from './lib/csp.mjs';
 import { withGtag } from './lib/gtag.mjs';
+import { stripNotes } from './lib/strip.mjs';
 import { loadDicts } from './lib/i18n.mjs';
 import { AYN } from './lib/ayn.mjs';
 import { WORDMARK } from './lib/wordmark.mjs';
@@ -656,7 +657,15 @@ if (unref.length) (casesIn === CASES.length && lantAll ? fail : (m) => notes.pus
 /* ---------------- outputs ---------------- */
 // a template hole that fills with nothing leaves its indentation on a line of its own: html-validate's
 // no-trailing-whitespace reads it as an error, so those lines go blank (before the CSP hashes are taken)
-const tidy = (s) => s.replace(/^[ \t]+$/gm, '');
+// the published pages carry no notes (2026-12-05, the 76 MB set: ≈0.43 MB of comments over 55 pages): hub/src keeps
+// every comment for whoever edits it; the output gets one line saying where to edit. Scripts, styles, textarea and pre
+// are left whole (scripts/lib/strip.mjs), and the CASE: markers are spent before this runs.
+const HUB_NOTE = '<!-- Generated: by scripts/build-hub.mjs from hub/src. Edit there, then run: node scripts/build-hub.mjs -->\n';
+// and no indentation (≈0.34 MB more): a newline plus spaces collapses to one space exactly as a bare newline does, so the
+// render is the same; <pre>, <textarea>, <code> (white-space:pre in web3-labs.css), scripts and styles keep theirs.
+const KEEP = /(<(script|style|textarea|pre|code)\b[\s\S]*?<\/\2>)/;
+const unindent = (s) => s.split(KEEP).map((part, i) => (i % 3 === 0 ? part.replace(/\n[ \t]+/g, '\n') : i % 3 === 1 ? part : '')).join('');
+const tidy = (s) => unindent(stripNotes(s).replace(/^[ \t]+$/gm, '')).replace(/^<!DOCTYPE html>\r?\n/i, (m) => m + HUB_NOTE);
 const page = withCsp(withGtag(tidy(html)), cspKind('hub/index.html'));
 const manualPage = withCsp(withGtag(tidy(manual)), cspKind('hub/manuel.html'));
 const mondePage = withCsp(withGtag(tidy(monde)), cspKind('hub/monde.html'));
