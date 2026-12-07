@@ -224,6 +224,24 @@
   } else if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
 
+/* Réalisations as a case stack (assets/work-stack.css + .js, owner 2026-12-07): until they come the dossiers are a
+   plain list; they come when the section is within two screens, or at once when the address names a project (#w-…). */
+(function () {
+  var me = document.currentScript, ws = document.getElementById('ws');
+  if (!me || !me.src || !ws || window.__numideaWs) return;
+  window.__numideaWs = 1;
+  var url = function (p) { return me.src.replace(/carry\.js(\?|$)/, p + '$1'); };
+  var go = function () {
+    if (go.done) return; go.done = 1;
+    var run = function () { var s = document.createElement('script'); s.src = url('work-stack.js'); s.async = true; document.head.appendChild(s); };
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = url('work-stack.css');
+    l.onload = l.onerror = run; document.head.appendChild(l);   // the stack's script after its sheet
+  };
+  if (/^#w-/.test(location.hash) || !('IntersectionObserver' in window)) return go();
+  var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: '200% 0px' });
+  io.observe(ws);
+})();
+
 /* « Chercher » (2026-12-05, navbar round two, step 3): a [data-jump] button or Ctrl/⌘K opens the jump list, fetched
    on that first use (assets/nav/jump.js, its index and its look: nothing on a first load). For a player only (a game
    key on this device), the same file comes once the page is idle, to show the rank and the Encre (the game chip). */
