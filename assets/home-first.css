@@ -161,7 +161,7 @@ padding-right:max(var(--gutter),env(safe-area-inset-right))}}
 .wa-i svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;
 stroke-linecap:round;stroke-linejoin:round}
 html[dir="rtl"] body::before{transform:scaleX(-1)}
-.theme-btn,.lang :is(a,button),.btn,.proj .actions a,.field input,.field textarea{transition-property:color,background-color,border-color,box-shadow,transform,opacity,filter,text-decoration-color;
+.theme-btn,.lang :is(a,button),.btn,.field input,.field textarea{transition-property:color,background-color,border-color,box-shadow,transform,opacity,filter,text-decoration-color;
 transition-duration:var(--m-hover),var(--m-hover),var(--m-hover),var(--m-hover),var(--m-hover),var(--m-hover),var(--m-hover),var(--m-hover);
 transition-timing-function:var(--m-ease-enter);transition-delay:0s}
 @media (forced-colors:active){button,.btn,a.btn,.theme-btn,.lang :is(a,button){border:1px solid ButtonText!important}a:not(.btn){text-decoration:underline}.echip:has(input:checked),.lang :is(a[aria-current],button[aria-pressed="true"]){forced-color-adjust:none;

@@ -2,13 +2,13 @@
 <!-- Generated: the English page, written from index.html (the French page, the
      template) and assets/i18n/en.js by scripts/build-lang.mjs. Do not edit it here:
      change index.html or the dictionary, then npm run build. -->
-<html lang="en" dir="ltr" data-theme="arcanum">
+<html lang="en" dir="ltr" data-theme="arcanum" data-intro="home:always">
 <head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var nc;try{nc=localStorage.getItem('numidea.consent')}catch(e){}gtag('consent','default',{ad_storage:'denied',analytics_storage:nc==='granted'?'granted':'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted'});gtag('js',new Date());</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-ZaHVOsdEjqBQtJZAQNsEYLJAFTgg/aav9z/njerHVXo=' 'sha256-Nqnn8clbgv+5l0PgxcTOldg8mkMKrFn4TvPL+rYUUGg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-k0gFSCm0c8fiJr3nKbQ+mUr4x1FJORhfrCHCEvCMcTM=' 'sha256-o3G8PYtC821qn4/uYA2DYsKtTQvoDF38y6EFov+w7GI=' 'sha256-Nqnn8clbgv+5l0PgxcTOldg8mkMKrFn4TvPL+rYUUGg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title>Website design and development in Algeria | Numidea Labs</title>
 <meta name="description" content="Website design and development in English, French and Arabic, from 90,000 DZD. See your homepage before you pay. A web studio in Bordj Bou Arréridj, Algeria.">
 <meta name="theme-color" content="#211E1B">
@@ -145,6 +145,8 @@
 <script>
   (function () {
     var d = document.documentElement;
+    /* the home intro (hub/intro.js): cover the first paint until it runs; same line as hub/src/page.html */
+    var it=d.getAttribute('data-intro');if(it){it=it.split(':');var so=null;try{so=(it[1]==='local'?localStorage:sessionStorage).getItem('numidea-intro-'+it[0]);}catch(e){}if(so!=='1'){d.classList.add('nx-intro-pending');setTimeout(function(){d.classList.remove('nx-intro-pending');},4000);}}
     var HEAD = { arcanum: '../../hub/fonts/archivo-cond-900-latin', daylight: '../../hub/fonts/archivo-cond-900-latin' };
     var SWASH = {};
     var BAKED = 'en', th = 'arcanum';
@@ -225,9 +227,10 @@
   })();
 </script>
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="../assets/fonts.css?v=202612071324">
-<link rel="stylesheet" href="../assets/themes.css?v=202612071324">
-<link rel="stylesheet" href="../assets/home-first.css?v=202612071324">
+<link rel="stylesheet" href="../assets/fonts.css?v=202612071758">
+<link rel="stylesheet" href="../assets/themes.css?v=202612071758">
+<link rel="stylesheet" href="../assets/home-first.css?v=202612071758">
+<link rel="stylesheet" href="../hub/css/intro.css?v=202612071758">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -235,9 +238,28 @@
 </style></noscript>
 </head>
 <body>
+<div class="nx-intro nx-intro--fit" data-intro="home" data-once="always" data-max="9000" data-still="1200" hidden>
+  <img class="nx-intro__poster" src="../assets/intro/home-poster.avif" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+  <button class="nx-intro__skip" type="button" data-intro-skip data-i18n="intro.skip">Skip <span aria-hidden="true">→</span></button>
+</div>
 
 <a class="skip" href="#main" data-i18n="ui.skip">Skip to content</a>
 <nav class="idbar" aria-label="Site theme" data-i18n-aria="identity.nav"><a class="idbar-a" href="../classique/en/?identity=classique" aria-label="LEGACY THEME: see the site in its former theme, clean and professional" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></nav>
+<nav class="lang-offer" aria-label="This page in another language" data-i18n-aria="langOffer.aria" hidden><span class="lang-offer-k" data-i18n="langOffer.k">Also in</span><a class="lang-offer-go" href="../" hreflang="fr" lang="fr">Français</a><a class="lang-offer-go" href="../en/" hreflang="en" lang="en" aria-current="page">English</a><a class="lang-offer-go" href="../ar/" hreflang="ar" lang="ar">العربية</a><button type="button" class="lang-offer-x" aria-label="Close" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></nav>
+<script>
+  (function () {
+    var row = document.querySelector('.lang-offer'), K = 'numidea-lang-offer';
+    if (!row) return;
+    try { if (localStorage.getItem(K)) return; } catch (e) {}
+    var keep = function () { try { localStorage.setItem(K, '1'); } catch (e) {} };
+    var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+    var top = row.querySelector('.lang-offer-go[hreflang="' + first + '"]:not([aria-current])');
+    if (top) row.insertBefore(top, row.querySelector('.lang-offer-k').nextSibling);
+    row.querySelectorAll('.lang-offer-go').forEach(function (a) { a.addEventListener('click', keep); });
+    row.querySelector('.lang-offer-x').addEventListener('click', function () { keep(); row.hidden = true; var n = document.querySelector('.navbar a[href]'); if (n) n.focus(); });
+    row.hidden = false;
+  })();
+</script>
 
 
 <header class="navbar">
@@ -282,7 +304,6 @@
     </div>
     <button type="button" class="close" aria-label="Close" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <p class="menu-look"><span data-i18n="identity.look">Appearance</span> <a class="legacy-link" href="../classique/en/?identity=classique" aria-label="LEGACY THEME: see the site in its former theme, clean and professional" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></p>
   <button type="button" class="jump-row js-only" data-jump><svg class="jump-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span data-i18n="ui.searchRow">Search for a page</span></button>
   <nav aria-label="Sections" data-i18n-aria="ui.sections">
   <a href="#work" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">Work</span><small data-i18n="menu.travaux.sub">Sites I shipped</small></a>
@@ -323,8 +344,8 @@
 
 
 <span id="top"></span>
-<link rel="stylesheet" href="../assets/styles.css?v=202612071324">
-<link rel="stylesheet" href="../assets/hero/hero.css?v=202612071324">
+<link rel="stylesheet" href="../assets/styles.css?v=202612071758">
+<link rel="stylesheet" href="../assets/hero/hero.css?v=202612071758">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -369,18 +390,18 @@
       <p class="nh-lk" data-i18n="hero.letterK">A letter to your future site</p>
       <p class="nh-lg" data-i18n="hero.greet">Dear future client,</p>
       <p class="nh-lm">Bordj Bou Arréridj · 04:58</p>
-      <button class="nh-inv-b" type="button" aria-expanded="false" aria-controls="nh-inv"><span class="nh-inv-show" data-i18n="hero.invB">See the free Preview terms</span><span class="nh-inv-hide" data-i18n="hero.invBx">Hide the terms</span> <span class="nh-inv-ar" aria-hidden="true">↑</span></button>
+      <button class="nh-inv-b" type="button" aria-expanded="false" aria-controls="nh-inv" data-i18n="hero.invB">See the free Preview terms</button>
       <img class="nh-seal" src="../assets/hero/seal.svg" alt="" width="120" height="120" loading="lazy" decoding="async">
       <div class="nh-inv" id="nh-inv">
         <p class="nh-ih"><b>NUMIDEA <span>LABS</span></b><span data-i18n="hero.invT">Free Preview terms</span></p>
-        <p class="nh-im"><span data-i18n="hero.invTo">To: your business</span></p>
+        <p class="nh-im"><span>N° 2026-0458</span><span data-i18n="hero.invTo">To: your business</span></p>
         <ul class="nh-il">
-          <li><span data-i18n="hero.inv1">Preview: your homepage, with your content</span><b data-i18n="hero.inv0" data-inv-zero>0 DZD</b></li>
+          <li><span data-i18n="hero.inv1">Preview: your homepage, with your content</span><b data-i18n="hero.inv0">0 DZD</b></li>
           <li><span data-i18n="hero.inv2">Delivered in 5 working days</span><b data-i18n="hero.invIn">included</b></li>
-          <li><span data-i18n="hero.inv3">If it is a no: the Preview is deleted</span><b data-i18n="hero.inv0" data-inv-zero>0 DZD</b></li>
+          <li><span data-i18n="hero.inv3">If it is a no: the Preview is deleted</span><b data-i18n="hero.inv0">0 DZD</b></li>
         </ul>
-        <p class="nh-it"><span data-i18n="hero.invTot">To pay before you see it</span><b data-i18n="hero.inv0" data-inv-zero>0 DZD</b></p>
-        <p class="nh-if" data-i18n="hero.invF" data-inv-from>If it is a yes: the package you choose, from 90,000 DZD.</p>
+        <p class="nh-it"><span data-i18n="hero.invTot">To pay before you see it</span><b data-i18n="hero.inv0">0 DZD</b></p>
+        <p class="nh-if" data-i18n="hero.invF">If it is a yes: the package you choose, from 90,000 DZD.</p>
         <p class="nh-is" data-i18n="hero.sign">— Yasser, <span lang="ar" dir="rtl">نوميديا</span></p>
         <span class="nh-ip" aria-hidden="true" data-i18n="hero.invP">Free</span>
       </div>
@@ -1138,7 +1159,6 @@
       <a href="hub/lanterne/" data-i18n="nav.librairie">The Lantern</a>
       <a href="hub/monde.html" data-i18n="nav.monde">The world</a>
       <a href="../workspacehq/" data-i18n="footer.whq">WorkspaceHQ, our tool</a>
-      <a class="legacy-link" href="../classique/en/?identity=classique" aria-label="LEGACY THEME: see the site in its former theme, clean and professional" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a>
     </nav>
     <address class="foot-reach">
       <a class="wa-link" href="https://wa.me/213672412578?text=Hello%20Numidea%20Labs%20%E2%80%94%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener"><span class="foot-k" data-i18n="footer.wa">WhatsApp</span> <bdi dir="ltr">+213 672 41 25 78</bdi></a>
@@ -1164,10 +1184,11 @@
   <a class="btn btn-primary m-estgo" href="#contact" data-i18n="price.estCtaShort" tabindex="-1">Firm price <span aria-hidden="true">→</span></a>
 </nav>
 
-<script src="../assets/i18n/en.js?v=202612071324" defer></script>
+<script src="../assets/i18n/en.js?v=202612071758" defer></script>
 
-<script src="../assets/app.js?v=202612071324" defer></script>
-<script src="../assets/carry.js?v=202612071324" defer></script>
+<script src="../assets/app.js?v=202612071758" defer></script>
+<script src="../hub/intro.js?v=202612071758" defer></script>
+<script src="../assets/carry.js?v=202612071758" defer></script>
 <script type="application/ld+json" id="ld-faq">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How long does a project take?","acceptedAnswer":{"@type":"Answer","text":"It depends on the scope: 2 to 4 weeks for a showcase site, 3 to 7 for a custom site and 8 to 16 for a web application. You get a firm timeline as soon as we have agreed the scope together."}},
