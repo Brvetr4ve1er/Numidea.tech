@@ -25,6 +25,8 @@
   var root = document.getElementById('ws');
   if (!root || !('IntersectionObserver' in window) || !window.requestAnimationFrame) return;
   var dossier = root.querySelector('.ws-dossier');
+  /* the palette swatches carry their colour as data-c (no inline style in the HTML: html-validate); the hex is in the sr-only text */
+  [].forEach.call(dossier.querySelectorAll('.ws-sw i[data-c]'), function (i) { i.style.background = i.getAttribute('data-c'); });
   var arts = [].slice.call(dossier.querySelectorAll(':scope > article'));
   var n = arts.length;
   if (n < 2) return;
