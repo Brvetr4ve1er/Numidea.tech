@@ -18,7 +18,7 @@ import { VOICES, VOICE_CLIENTS } from './voices-data.mjs';
 import { BASE, THEMES } from './site.mjs';
 import { withCsp } from './lib/csp.mjs';
 import { withGtag } from './lib/gtag.mjs';
-import { esc, loadDicts } from './lib/i18n.mjs';
+import { esc, loadDicts, i18nNodes } from './lib/i18n.mjs';
 import { AYN } from './lib/ayn.mjs';
 import { LOCKUP } from './lib/wordmark.mjs';
 
@@ -608,15 +608,56 @@ ${sheets}
 </html>
 `), 'page');
 export const SCENE_HTML = html;
+
+/* The English and Arabic sheets, written at build time (live QA 2026-12-07: /scene/?lang=en shipped a French h1, html
+   lang and og:title, so a share preview, a crawler and a reader with scripts off all got French). scene/en.html and
+   scene/ar.html are this page with the dictionary applied as ../assets/page-i18n.js applies it (data-i18n text,
+   -html, -alt, -aria; the title, description, share tags, og:url and og:locale, the breadcrumb's last name, the
+   switch's pressed button). The host serves them AT /scene/?lang=en and ?lang=ar (middleware.js on Vercel, a forced
+   200 rule in netlify.toml; not a redirect), so every link, query and #anchor in use keeps working; the same folder,
+   so every relative path holds. The inline scripts are untouched, so the CSP hashes stay valid. */
+const LOCALE = { fr: 'fr_FR', en: 'en_US', ar: 'ar_DZ' };
+function bake(src, lang) {
+  const d = DICT[lang];
+  const need = (k) => { if (d[k] == null) throw new Error(`scene ${lang}: key ${k} has no text`); return d[k]; };
+  let h = src;
+  for (const n of i18nNodes(h).reverse()) h = h.slice(0, n.from) + esc(need(n.key)) + h.slice(n.to);
+  h = h.replace(/(<([a-z][a-z0-9-]*)\b[^>]*\sdata-i18n-html="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g, (all, a, t, k, inner, b) => a + need(k) + b);
+  for (const [suffix, attr] of [['alt', 'alt'], ['aria', 'aria-label']]) {
+    h = h.replace(new RegExp(`<[^>]*\\sdata-i18n-${suffix}="([^"]+)"[^>]*>`, 'g'), (tag, k) => {
+      const re = new RegExp(`(\\s${attr}=")[^"]*(")`);
+      return re.test(tag) ? tag.replace(re, (_, o, c) => o + esc(need(k)) + c) : tag.replace(/\s*\/?>$/, (end) => ` ${attr}="${esc(need(k))}"${end}`);
+    });
+  }
+  const one = (re, to, what) => { const n = (h.match(new RegExp(re.source, 'g')) || []).length; if (n !== 1) throw new Error(`scene ${lang}: ${what} found ${n} times`); h = h.replace(re, to); };
+  one(/<html lang="fr" dir="ltr"/, `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"`, 'the html tag');
+  one(/<title>[^<]*<\/title>/, `<title>${esc(need('ui.title'))}</title>`, '<title>');
+  for (const [a, n, k] of [['name', 'description', 'ui.desc'], ['property', 'og:title', 'ui.title'], ['property', 'og:description', 'ui.desc'], ['name', 'twitter:title', 'ui.title'], ['name', 'twitter:description', 'ui.desc']]) {
+    one(new RegExp(`(<meta ${a}="${n}" content=")[^"]*(")`), `$1${esc(need(k))}$2`, `<meta ${a}="${n}">`);
+  }
+  one(/(<meta property="og:url" content=")[^"]*(")/, `$1${BASE}scene/?lang=${lang}$2`, 'og:url');
+  one(/(<meta property="og:locale" content=")[^"]*(")/, `$1${LOCALE[lang]}$2`, 'og:locale');
+  h = h.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, a, body, b) => {
+    let o; try { o = JSON.parse(body); } catch { return all; }
+    if (o['@type'] !== 'BreadcrumbList' || d['ui.crumb'] == null) return all;
+    const last = o.itemListElement[o.itemListElement.length - 1];
+    return a + body.split(JSON.stringify(last.name)).join(JSON.stringify(d['ui.crumb'])) + b;
+  });
+  h = h.replace(/(<button type="button" data-lang="(fr|en|ar)" aria-pressed=")(?:true|false)"/g, (all, a, l) => `${a}${l === lang}"`);
+  return h;
+}
+const BAKED = Object.fromEntries(['en', 'ar'].map((l) => [l, bake(html, l)]));
 const OUT = join(ROOT, 'scene/index.html');
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes('--check')) {
-    const same = existsSync(OUT) && readFileSync(OUT, 'utf8') === html;
-    console.log(same ? '✓ scene/index.html matches its generator' : '✗ scene/index.html differs from scripts/build-scene.mjs output (run: npm run scene)');
+    const same = existsSync(OUT) && readFileSync(OUT, 'utf8') === html
+      && Object.entries(BAKED).every(([l, h]) => existsSync(join(ROOT, `scene/${l}.html`)) && readFileSync(join(ROOT, `scene/${l}.html`), 'utf8') === h);
+    console.log(same ? '✓ scene/index.html, en.html and ar.html match their generator' : '✗ scene/index.html, en.html or ar.html differs from scripts/build-scene.mjs output (run: npm run scene)');
     process.exit(same ? 0 : 1);
   }
   writeFileSync(OUT, html);
-  console.log('✓ scene/index.html — ' + PROJECTS.length + ' sheets, ' + Object.keys(DICT.fr).length + ' strings × 3 languages');
+  for (const [l, h] of Object.entries(BAKED)) writeFileSync(join(ROOT, `scene/${l}.html`), h);
+  console.log('✓ scene/index.html, en.html, ar.html — ' + PROJECTS.length + ' sheets, ' + Object.keys(DICT.fr).length + ' strings × 3 languages');
 for (const p of PROJECTS) {
   const b = files(p.slug, 'before').length, a = files(p.slug, 'after').length, r = files(p.slug, 'brand').length;
   if (b || a || r) console.log(`  ${p.slug}: before ${b} · after ${a} · brand ${r}`);

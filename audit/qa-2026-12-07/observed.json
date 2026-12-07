@@ -1,0 +1,47 @@
+[
+  {
+    "check": "en lesson -> same-language service counter",
+    "result": "FAIL",
+    "observed": {
+      "locale": "fr",
+      "direction": "ltr",
+      "title": "LE COMPTOIR",
+      "quantity": "1"
+    }
+  },
+  {
+    "check": "ar lesson -> same-language service counter",
+    "result": "FAIL",
+    "observed": {
+      "locale": "fr",
+      "direction": "ltr",
+      "title": "LE COMPTOIR",
+      "quantity": "1"
+    }
+  },
+  {
+    "check": "English portfolio language in HTML and share preview",
+    "result": "FAIL",
+    "observed": {
+      "lang": "fr",
+      "heading": "Nos réalisations, livrable par livrable.",
+      "share_title": "Nos réalisations web, projet par projet — Numidea Labs"
+    }
+  },
+  {
+    "check": "Mobile menu keyboard round-trip",
+    "result": "PASS",
+    "observed": {
+      "tab_kept_focus_in_menu": true,
+      "escape_restored_focus": true
+    }
+  },
+  {
+    "check": "EUR e-commerce estimate -> WhatsApp draft",
+    "result": "PASS",
+    "observed": {
+      "draft": "E-⁠commerce · 60 products · Accelerated — ≈ €1,800⁠–⁠4,500 excl. tax",
+      "outgoing": "E-⁠commerce · 60 products · Accelerated — ≈ €1,800⁠–⁠4,500 excl. tax"
+    }
+  }
+]

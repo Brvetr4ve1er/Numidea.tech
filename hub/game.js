@@ -311,7 +311,7 @@
     if (P.rank >= D.discount.rank) {
       // the code is real at the counter now: one link puts it in the bag (comptoir/?code=…, checked again by api/_shop.js)
       var cp = el('p', 'gm-card__code', t('lant.ui.game.code', { code: D.discount.code }) + ' ');
-      var ca = el('a', 'lnk', t('lant.ui.game.codeGo')); ca.href = D.root + 'comptoir/?code=' + encodeURIComponent(D.discount.code);
+      var ca = el('a', 'lnk', t('lant.ui.game.codeGo')); ca.href = D.root + 'comptoir/?code=' + encodeURIComponent(D.discount.code) + (lang() === 'fr' ? '' : '&lang=' + lang());
       cp.appendChild(ca); box.appendChild(cp);
     }
     var go = el('div', 'gm-card__go');

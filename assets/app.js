@@ -1213,6 +1213,16 @@
         ret.textContent = rangeText(RETAINER[0], RETAINER[1], CUR);
         ret.parentNode.querySelector('.cur').textContent = post(CUR);
       }
+      /* the hero's « Conditions de l'Aperçu gratuit » (live QA 2026-12-07): its figures follow the same currency as the
+         price cards, through the same formatter. The « dès » line names the dinar base it is converted from, since the
+         studio invoices in dinars; in dinars it is the dictionary's own line, as baked */
+      var zero = (pre(CUR) ? pre(CUR) + '0' : '0 ' + sym(CUR));
+      document.querySelectorAll('[data-inv-zero]').forEach(function (b) { b.textContent = CUR === 'DZD' ? t('hero.inv0') : zero; });
+      var from = document.querySelector('[data-inv-from]');
+      if (from) {
+        var lo = PRICE_MODEL.vitrine.base[0];
+        from.textContent = CUR === 'DZD' ? t('hero.invF') : t('hero.invFx').replace('{p}', '≈ ' + pre(CUR) + grp(shown(lo, CUR)) + (post(CUR) ? '\u00a0' + post(CUR) : '')).replace('{base}', grp(lo) + '\u00a0' + sym('DZD'));
+      }
       var note = document.getElementById('pr-cur-note');
       if (note) { note.hidden = CUR === 'DZD'; note.textContent = CUR === 'DZD' ? '' : t('price.curNote' + CUR); }
       document.querySelectorAll('input[name="pr-cur"]').forEach(function (r) { r.checked = r.value === CUR; });

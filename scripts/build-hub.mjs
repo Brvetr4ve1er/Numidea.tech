@@ -468,6 +468,17 @@ const relTo = (fromDir, to) => { const r = posix.relative(fromDir, to.replace(/\
 /* a page's links, written for its language: a language link (?lang=xx) goes to that language's page; on an English or
    Arabic page, a link to another page that exists in the three languages stays relative (it lands on the same
    language's), and any other address (art, sheets, scripts, the pages kept in French) is re-pointed at the French tree */
+/* the counter (comptoir/) is one French page that speaks ?lang=en|ar: every link to it from an English or Arabic page
+   carries that language next to its add= and from=, so a visitor lands at the counter in the language they were reading
+   (live QA 2026-12-07: EN and AR "put it in the bag" landed on a French LTR counter). One builder, for every counter link. */
+const COUNTER = 'comptoir/index.html';
+export function counterQuery(q, lang) {
+  if (lang === 'fr') return q;
+  const [, query = '', hash = ''] = /^(?:\?([^#]*))?(#.*)?$/.exec(q || '') || [];
+  const parts = query.split(/&amp;|&/).filter((p) => p && !/^lang=/.test(p));
+  parts.push('lang=' + lang);
+  return '?' + parts.join('&amp;') + hash;
+}
 function relink(h, frFile, lang) {
   const frDir = posix.dirname(frFile), myDir = lang === 'fr' ? frDir : posix.join(lang, frDir);
   const one = (u) => {
@@ -478,7 +489,8 @@ function relink(h, frFile, lang) {
     const to = posix.normalize(posix.join(frDir, m[1]));
     const page = dirish ? posix.join(to, 'index.html') : to;
     if (LOCALIZED.has(page.replace(/^\.\//, ''))) return u;
-    return relTo(myDir, dirish ? (to === '.' ? '' : to + '/') : to) + m[2];
+    const tail = page === COUNTER ? counterQuery(m[2], lang) : m[2];
+    return relTo(myDir, dirish ? (to === '.' ? '' : to + '/') : to) + tail;
   };
   h = h.replace(/(\s(?:href|src|poster|data-href|data-src|data-zoom|data-lt-zoom|data-full|data-anim)=")([^"]*)"/g, (all, a, u) => `${a}${one(u)}"`);
   return h.replace(/(\ssrcset=")([^"]*)"/g, (all, a, v) => `${a}${v.split(',').map((c) => c.replace(/^(\s*)(\S+)/, (x, sp, u) => sp + one(u))).join(',')}"`);
@@ -512,6 +524,11 @@ function localize(h, frFile, lang) {
     if (form == null) fail(`${lang}/${frFile}: counter ${k} has no ${lang} text`);
     return open + esc(String(form).replace(/\{(\w+)\}/g, (m, a) => (v[a] != null ? v[a] : m))) + close;
   });
+  /* the stop picker before scripts run (live QA 2026-12-07: the English and Arabic pages shipped its options and act
+     groups in French until hub/lanterne.js re-wrote them): each option and group label written in the page's language */
+  const word = (k) => { const v = DICT[lang][k] ?? DICT.fr[k]; if (v == null) fail(`${lang}/${frFile}: picker key ${k} has no text`); return esc(String(v).replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '\u00a0')); };
+  h = h.replace(/(<optgroup data-i18n-label="([^"]+)" label=")[^"]*"/g, (all, a, k) => `${a}${word(k)}"`);
+  h = h.replace(/(<option\b[^>]*\sdata-i18n-opt="([^"]+)"[^>]*>)[^<]*(<\/option>)/g, (all, a, ks, b) => a + ks.split('|').map(word).join(' · ') + b);
   return relink(h, frFile, lang);
 }
 for (const [f] of PRE) for (const l of L10N) GENERATED.add(`../${l}/${f}`);   // relative to hub/, as gen() reads them

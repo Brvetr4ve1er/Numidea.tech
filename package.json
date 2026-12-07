@@ -33,6 +33,7 @@
     "hub:mobile": "node scripts/check-hub-mobile.mjs",
     "motion:add": "node scripts/motion-add.mjs",
     "links": "node scripts/links.mjs",
+    "journeys": "node scripts/journeys.mjs",
     "kb": "node scripts/build-kb.mjs",
     "metrics": "node scripts/metrics.mjs",
     "enquetes:lint": "node scripts/enquetes-lint.mjs",

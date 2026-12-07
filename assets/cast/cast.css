@@ -45,10 +45,13 @@
 .cast-min:focus-visible{outline:3px solid var(--red);outline-offset:-6px}
 
 /* the body (2026-11-29 survey): a full-body pose stands where the card was, Kūro walks in and out on his side walk */
-.cast-pose{position:absolute;left:50%;bottom:-4px;width:120px;height:140px;margin-left:-60px;background:url(yasser-body.webp) calc(var(--pi,0) * -120px) 0/840px 140px no-repeat;
+.cast-pose{position:absolute;left:50%;bottom:-4px;width:120px;height:140px;margin-left:-60px;background:calc(var(--pi,0) * -120px) 0/840px 140px no-repeat;
   filter:drop-shadow(1.5px 0 0 var(--paper)) drop-shadow(-1.5px 0 0 var(--paper)) drop-shadow(0 -1.5px 0 var(--paper)) drop-shadow(4px 4px 0 var(--red));
   opacity:0;visibility:hidden;pointer-events:none;transform-origin:50% 100%}
 .cast-pose.is-flip{scale:-1 1}
+/* the body sheet (85 kB) is fetched the first time a pose is asked for, not on every page load (live QA 2026-12-07: a
+   visibility:hidden box still downloads its background); cast.js adds has-body, then shows the pose once it decoded */
+.cast-dock.has-body .cast-pose{background-image:url(yasser-body.webp)}
 .cast-dock.is-pose .cast-pose{opacity:1;visibility:visible}
 .cast-dock.is-pose .cast-card{opacity:0}
 .cast-pose.is-snap{animation:castSnap 200ms var(--out) both}
@@ -349,3 +352,8 @@ html:not(.motion-off) .ck-mark.is-found{animation:ckFound 520ms cubic-bezier(.34
 .ic-x,.ic-min{display:inline-block;vertical-align:middle;pointer-events:none}
 .ic-x{width:14px;height:14px;background:linear-gradient(45deg,transparent calc(50% - 1.2px),currentColor calc(50% - 1.2px) calc(50% + 1.2px),transparent calc(50% + 1.2px)),linear-gradient(-45deg,transparent calc(50% - 1.2px),currentColor calc(50% - 1.2px) calc(50% + 1.2px),transparent calc(50% + 1.2px))}
 .ic-min{width:12px;height:2px;background:currentColor}
+
+/* one Yasser to talk to (owner, 2026-12-07: "remove the duplication of the chatbot"): where the site chat runs
+   (assets/cast/chat.js, its .nc launcher, or its phone tab), the dock's own "Parler à Yasser" figure steps aside;
+   display:none also keeps its sheets from loading. Pages without the chat keep the dock as before. */
+html:has(.nc) .cast-dock{display:none}
