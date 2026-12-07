@@ -524,6 +524,11 @@ function localize(h, frFile, lang) {
     if (form == null) fail(`${lang}/${frFile}: counter ${k} has no ${lang} text`);
     return open + esc(String(form).replace(/\{(\w+)\}/g, (m, a) => (v[a] != null ? v[a] : m))) + close;
   });
+  /* the stop picker before scripts run (live QA 2026-12-07: the English and Arabic pages shipped its options and act
+     groups in French until hub/lanterne.js re-wrote them): each option and group label written in the page's language */
+  const word = (k) => { const v = DICT[lang][k] ?? DICT.fr[k]; if (v == null) fail(`${lang}/${frFile}: picker key ${k} has no text`); return esc(String(v).replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '\u00a0')); };
+  h = h.replace(/(<optgroup data-i18n-label="([^"]+)" label=")[^"]*"/g, (all, a, k) => `${a}${word(k)}"`);
+  h = h.replace(/(<option\b[^>]*\sdata-i18n-opt="([^"]+)"[^>]*>)[^<]*(<\/option>)/g, (all, a, ks, b) => a + ks.split('|').map(word).join(' · ') + b);
   return relink(h, frFile, lang);
 }
 for (const [f] of PRE) for (const l of L10N) GENERATED.add(`../${l}/${f}`);   // relative to hub/, as gen() reads them
