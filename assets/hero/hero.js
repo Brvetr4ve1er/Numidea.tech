@@ -18,6 +18,11 @@
   if (me && me.src && !document.querySelector('link[href*="hero/hero-motion.css"]')) {
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = me.src.replace(/hero\.js(\?|$)/, 'hero-motion.css$1'); document.head.appendChild(l);
   }
+  /* the home intro (hub/intro.js) covers the hero first: the motion starts when it ends, not under it */
+  var D = document.documentElement;
+  if (D.classList.contains('nx-intro-on') || D.classList.contains('nx-intro-pending')) document.addEventListener('intro:done', start, { once: true });
+  else start();
+  function start() {
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var WIDE = matchMedia('(min-width: 960px)');
   var FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -195,5 +200,6 @@
       }, { passive: true });
       hero.addEventListener('pointerleave', function () { lx = ly = -999; if (!rain) draw(performance.now()); });
     }
+  }
   }
 })();

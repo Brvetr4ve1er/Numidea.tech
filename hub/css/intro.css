@@ -29,3 +29,8 @@
 @media (prefers-reduced-motion:reduce){.nx-intro,.nx-intro__v{transition:none}}
 [dir="rtl"] .nx-intro__bar{transform-origin:right}
 [dir="rtl"] .nx-intro__skip [aria-hidden]{display:inline-block;transform:scaleX(-1)}
+/* --fit: the home intro (2026-12-06). The site's --nl-* tokens stand in for the hub's; the whole 16:9 frame stays
+   visible: cropped to cover on landscape screens, letterboxed on ink in portrait (owner: nothing cut on phones). */
+.nx-intro--fit{--ink:var(--nl-ink,#211E1B);--cream:var(--nl-cream,#F3ECE1);--red:var(--nl-red,#A34135);--red-text:var(--nl-red-text,#8A3127);--f-mono:var(--font-mono,ui-monospace,monospace);--f-body:var(--font-body,system-ui,sans-serif);background:#211E1B}
+.nx-intro--fit .nx-intro__poster,.nx-intro--fit .nx-intro__v{object-position:50% 50%}
+@media (max-aspect-ratio:1/1){.nx-intro--fit .nx-intro__poster,.nx-intro--fit .nx-intro__v{object-fit:contain}}

@@ -1594,7 +1594,7 @@ runtimeDeps.length
   const { gzipSync } = await import('node:zlib');
   const kB = 1000;
   const WEIGHT = [
-    [/^(classique\/)?(en\/|ar\/)?index\.html$/, 233 * kB, 'home'],            // 232.4 kB (fr) on 2026-12-05, the home hero (round 35; owner: raise slightly); 232 kB before
+    [/^(classique\/)?(en\/|ar\/)?index\.html$/, 238 * kB, 'home'],            // 237.3 kB (fr) on 2026-12-06, the home intro (hub/intro.js + hub/css/intro.css, owner's call on PR); 233 kB before; 232.4 kB (fr) on 2026-12-05, the home hero (round 35; owner: raise slightly); 232 kB before
     [/^(classique\/)?(en\/|ar\/)?tarifs\//, 213 * kB, 'price guide'],          // 212.6 kB (ar) on 2026-12-05, comfort switches (owner: raise the small ones); 212 kB before
     [/^404\.html$/, 125 * kB, '404'],                            // 124.2 kB on 2026-12-05: the comfort rules in styles.css (9tf75d); the chat stays off this page (owner, 2026-12-05); 123,800 B before
     [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire)\.html$|^((en|ar)\/)?hub\/lanterne\//, 345 * kB, 'Studio and Librairie'], // 333 kB (ar web3-modules) on 2026-11-30 after the Studio sheet's split (scripts/lib/studio-sheets.mjs); 380 before, at 372 (ar hub/index.html)
