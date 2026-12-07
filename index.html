@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-NKEPVgIqFZZ07znaHCjEsp6JrR6IPUHIcw7wdL8ShhY=' 'sha256-o3G8PYtC821qn4/uYA2DYsKtTQvoDF38y6EFov+w7GI=' 'sha256-Nqnn8clbgv+5l0PgxcTOldg8mkMKrFn4TvPL+rYUUGg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-NKEPVgIqFZZ07znaHCjEsp6JrR6IPUHIcw7wdL8ShhY=' 'sha256-Nqnn8clbgv+5l0PgxcTOldg8mkMKrFn4TvPL+rYUUGg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title>Création de sites web en Algérie | Numidea Labs</title>
 <meta name="description" content="Création de sites web en français, anglais et arabe, dès 90 000 DA. Voyez votre page d’accueil avant de payer. Studio à Bordj Bou Arréridj, Algérie.">
 <meta name="theme-color" content="#211E1B">
@@ -331,33 +331,10 @@
      its accessible name says what it does in the page's language. A plain
      link: classique/ stores the choice (see the head script). -->
 <nav class="idbar" aria-label="Thème du site" data-i18n-aria="identity.nav"><a class="idbar-a" href="classique/?identity=classique" aria-label="Ancien thème : voir le site dans sa version sobre et professionnelle" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></nav>
-<!-- The language row (owner's decision 6, 2026-11-28): one line at the very
-     top of the page, in the flow, at every width, under the LEGACY THEME
-     band and above the navbar: the page's other languages, each named in
-     its own, and a close button. Never floating, never over the content, no
-     extra fixed bar. The links carry hreflang, so build-lang.mjs points them
-     from each language's page and marks the current one, which the sheet
-     hides. The browser's first language, when it is one of them, comes
-     first. The script runs right after the row, before the rest of the page
-     is parsed, so showing it moves nothing; closing it (or following a link)
-     is remembered (numidea-lang-offer); with storage blocked it simply shows.
-     The Arabic name is set in the system's face on the French and English
-     pages: the Arabic web font stays the Arabic page's. -->
-<nav class="lang-offer" aria-label="Cette page dans une autre langue" data-i18n-aria="langOffer.aria" hidden><span class="lang-offer-k" data-i18n="langOffer.k">Aussi en</span><a class="lang-offer-go" href="./" hreflang="fr" lang="fr" aria-current="page">Français</a><a class="lang-offer-go" href="en/" hreflang="en" lang="en">English</a><a class="lang-offer-go" href="ar/" hreflang="ar" lang="ar">العربية</a><button type="button" class="lang-offer-x" aria-label="Fermer" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></nav>
-<script>
-  (function () {
-    var row = document.querySelector('.lang-offer'), K = 'numidea-lang-offer';
-    if (!row) return;
-    try { if (localStorage.getItem(K)) return; } catch (e) {}
-    var keep = function () { try { localStorage.setItem(K, '1'); } catch (e) {} };
-    var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
-    var top = row.querySelector('.lang-offer-go[hreflang="' + first + '"]:not([aria-current])');
-    if (top) row.insertBefore(top, row.querySelector('.lang-offer-k').nextSibling);
-    row.querySelectorAll('.lang-offer-go').forEach(function (a) { a.addEventListener('click', keep); });
-    row.querySelector('.lang-offer-x').addEventListener('click', function () { keep(); row.hidden = true; var n = document.querySelector('.navbar a[href]'); if (n) n.focus(); });
-    row.hidden = false;
-  })();
-</script>
+<!-- The « Aussi en » language row is gone (live QA 2026-12-07, owner's survey): on a phone it took 45 px above the
+     offer, with the header's language switch right under it. The header's switch (FR · EN · ع) and the menu's are the
+     language control now. LEGACY THEME's band above is shown only where no other way to it exists (styles.css): the
+     menu's Apparence row and the footer carry it (.legacy-link). -->
 
 
 <!-- ================= NAV ================= -->
@@ -436,6 +413,7 @@
     </div>
     <button type="button" class="close" aria-label="Fermer" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
+  <p class="menu-look"><span data-i18n="identity.look">Apparence</span> <a class="legacy-link" href="classique/?identity=classique" aria-label="Ancien thème : voir le site dans sa version sobre et professionnelle" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></p>
   <button type="button" class="jump-row js-only" data-jump><svg class="jump-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span data-i18n="ui.searchRow">Chercher une page</span></button>
   <nav aria-label="Sections" data-i18n-aria="ui.sections">
   <!-- the same five doors as the bar, then La Bible, each with its plain
@@ -550,18 +528,18 @@
       <p class="nh-lk" data-i18n="hero.letterK">Lettre à votre futur site</p>
       <p class="nh-lg" data-i18n="hero.greet">Cher futur client,</p>
       <p class="nh-lm">Bordj Bou Arréridj · 04:58</p>
-      <button class="nh-inv-b" type="button" aria-expanded="false" aria-controls="nh-inv" data-i18n="hero.invB">Ouvrir le contrat <span aria-hidden="true">↑</span></button>
+      <button class="nh-inv-b" type="button" aria-expanded="false" aria-controls="nh-inv"><span class="nh-inv-show" data-i18n="hero.invB">Voir les conditions</span><span class="nh-inv-hide" data-i18n="hero.invBx">Masquer les conditions</span> <span class="nh-inv-ar" aria-hidden="true">↑</span></button>
       <img class="nh-seal" src="assets/hero/seal.svg" alt="" width="120" height="120" loading="lazy" decoding="async">
       <div class="nh-inv" id="nh-inv">
-        <p class="nh-ih"><b>NUMIDEA <span>LABS</span></b><span data-i18n="hero.invT">Facture</span></p>
-        <p class="nh-im"><span>N° 2026-0458</span><span data-i18n="hero.invTo">Pour : votre entreprise</span></p>
+        <p class="nh-ih"><b>NUMIDEA <span>LABS</span></b><span data-i18n="hero.invT">Conditions de l’Aperçu gratuit</span></p>
+        <p class="nh-im"><span data-i18n="hero.invTo">Pour : votre entreprise</span></p>
         <ul class="nh-il">
-          <li><span data-i18n="hero.inv1">Aperçu : votre page d’accueil, avec votre contenu</span><b data-i18n="hero.inv0">0 DA</b></li>
+          <li><span data-i18n="hero.inv1">Aperçu : votre page d’accueil, avec votre contenu</span><b data-i18n="hero.inv0" data-inv-zero>0 DA</b></li>
           <li><span data-i18n="hero.inv2">Livrée en 5 jours ouvrés</span><b data-i18n="hero.invIn">inclus</b></li>
-          <li><span data-i18n="hero.inv3">Si c’est non : l’Aperçu est supprimé</span><b data-i18n="hero.inv0">0 DA</b></li>
+          <li><span data-i18n="hero.inv3">Si c’est non : l’Aperçu est supprimé</span><b data-i18n="hero.inv0" data-inv-zero>0 DA</b></li>
         </ul>
-        <p class="nh-it"><span data-i18n="hero.invTot">À payer avant de voir</span><b data-i18n="hero.inv0">0 DA</b></p>
-        <p class="nh-if" data-i18n="hero.invF">Si c’est oui : la formule de votre choix, dès 90 000 DA.</p>
+        <p class="nh-it"><span data-i18n="hero.invTot">À payer avant de voir</span><b data-i18n="hero.inv0" data-inv-zero>0 DA</b></p>
+        <p class="nh-if" data-i18n="hero.invF" data-inv-from>Si c’est oui : la formule de votre choix, dès 90 000 DA.</p>
         <p class="nh-is" data-i18n="hero.sign">— Yasser, <span lang="ar" dir="rtl">نوميديا</span></p>
         <span class="nh-ip" aria-hidden="true" data-i18n="hero.invP">Gratuit</span>
       </div>
@@ -570,15 +548,9 @@
     <div class="nh-strip" aria-hidden="true"><b>NUMIDEA LABS</b><i></i><span>04:58</span><i></i><b lang="ar">نوميديا</b></div>
   </section>
 
-  <!-- ================= PROLOGUE: the dawn studio (assets/dawn/dawn.js) =================
-       The home's first screen until 2026-12-05; now the prologue under the hero (owner). carry.js loads
-       dawn.css and dawn.js when the stage nears the screen; until then the poster shows, framed by hero.css. -->
-  <section class="prologue" aria-labelledby="prologue-h">
-    <h2 class="prologue-h" id="prologue-h" data-i18n="hero.prologue">Prologue · avant l’aube</h2>
-    <div class="dawn">
-      <img class="dawn__poster" src="assets/dawn/poster-720.webp" srcset="assets/dawn/poster-720.webp 720w, assets/dawn/poster-1200.webp 1200w" sizes="(min-width:960px) 46vw, 92vw" alt="L’atelier de Yasser avant l’aube : une lampe de bureau éclaire un dessin inachevé, Kūro le chat noir est assis à côté d’un tiroir entrouvert." data-i18n-alt="dawn.alt" width="1200" height="1000" decoding="async" fetchpriority="low">
-    </div>
-  </section>
+  <!-- PROLOGUE « Avant l'aube » (the dawn studio game, assets/dawn/): taken off the home for now (owner, 2026-12-07: "not
+       working well"). Its files stay in assets/dawn/ and carry.js still starts it wherever a .dawn stage exists, so
+       putting the section back brings it back as it was (git history: this file before 2026-12-07). -->
   <!-- ================= PROOF ================= -->
   <section class="proof reveal" aria-labelledby="proof-h">
     <span class="kicker" id="proof-h" data-i18n="proof.kicker">Preuves</span>
@@ -1439,7 +1411,7 @@
               <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
               <span data-i18n="form.waInstead">Écrire sur WhatsApp</span>
             </a>
-            <button type="submit" class="btn btn-teal" data-i18n="form.send">Envoyer ma demande <span aria-hidden="true">→</span></button>
+            <button type="submit" class="btn btn-teal" data-i18n="form.send">Ouvrir l’e-mail prêt à envoyer <span aria-hidden="true">→</span></button>
           </div>
           <!-- What happens to the message, stated plainly. If the Supabase store is
                ever switched on this sentence stops being true: check.mjs then
@@ -1501,6 +1473,7 @@
       <a href="hub/lanterne/" data-i18n="nav.librairie">La Lanterne</a>
       <a href="hub/monde.html" data-i18n="nav.monde">Le monde</a>
       <a href="workspacehq/" data-i18n="footer.whq">WorkspaceHQ, notre outil (EN)</a>
+      <a class="legacy-link" href="classique/?identity=classique" aria-label="Ancien thème : voir le site dans sa version sobre et professionnelle" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a>
     </nav>
     <!-- how to reach the studio, as #contact gives it (home-19): the number, the address, the town -->
     <address class="foot-reach">

@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-dgt2yy+xux2c2gn0hV1PgHUhIf8007KZzaR1W/hRxLo=' 'sha256-o3G8PYtC821qn4/uYA2DYsKtTQvoDF38y6EFov+w7GI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-dgt2yy+xux2c2gn0hV1PgHUhIf8007KZzaR1W/hRxLo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title data-i18n="tarifs.title">The price of a website in Algeria (2026) — Numidea Labs</title>
 <meta name="description" content="How much does a website cost in Algeria in 2026? Our packages from 90,000 DZD, an estimator, and typical rates in Algeria, France and the United States." data-i18n-content="tarifs.desc">
 <meta name="theme-color" content="#211E1B">
@@ -138,21 +138,6 @@
 
 <a class="skip" href="#main" data-i18n="ui.skip">Skip to content</a>
 <nav class="idbar" aria-label="Site theme" data-i18n-aria="identity.nav"><a class="idbar-a" href="../../classique/en/tarifs/?identity=classique" aria-label="LEGACY THEME: see the site in its former theme, clean and professional" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></nav>
-<nav class="lang-offer" aria-label="This page in another language" data-i18n-aria="langOffer.aria" hidden><span class="lang-offer-k" data-i18n="langOffer.k">Also in</span><a class="lang-offer-go" href="../../tarifs/" hreflang="fr" lang="fr">Français</a><a class="lang-offer-go" href="../../en/tarifs/" hreflang="en" lang="en" aria-current="page">English</a><a class="lang-offer-go" href="../../ar/tarifs/" hreflang="ar" lang="ar">العربية</a><button type="button" class="lang-offer-x" aria-label="Close" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></nav>
-<script>
-  (function () {
-    var row = document.querySelector('.lang-offer'), K = 'numidea-lang-offer';
-    if (!row) return;
-    try { if (localStorage.getItem(K)) return; } catch (e) {}
-    var keep = function () { try { localStorage.setItem(K, '1'); } catch (e) {} };
-    var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
-    var top = row.querySelector('.lang-offer-go[hreflang="' + first + '"]:not([aria-current])');
-    if (top) row.insertBefore(top, row.querySelector('.lang-offer-k').nextSibling);
-    row.querySelectorAll('.lang-offer-go').forEach(function (a) { a.addEventListener('click', keep); });
-    row.querySelector('.lang-offer-x').addEventListener('click', function () { keep(); row.hidden = true; var n = document.querySelector('.navbar a[href]'); if (n) n.focus(); });
-    row.hidden = false;
-  })();
-</script>
 <div class="progress" aria-hidden="true"></div>
 
 
@@ -198,6 +183,7 @@
     </div>
     <button type="button" class="close" aria-label="Close" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
+  <p class="menu-look"><span data-i18n="identity.look">Appearance</span> <a class="legacy-link" href="../../classique/en/tarifs/?identity=classique" aria-label="LEGACY THEME: see the site in its former theme, clean and professional" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></p>
   <button type="button" class="jump-row js-only" data-jump><svg class="jump-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span data-i18n="ui.searchRow">Search for a page</span></button>
   <nav aria-label="Sections" data-i18n-aria="ui.sections">
   <a href="../#work" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">Work</span><small data-i18n="menu.travaux.sub">Sites I shipped</small></a>
@@ -602,6 +588,7 @@
       <a href="../hub/lanterne/" data-i18n="nav.librairie">The Lantern</a>
       <a href="../hub/monde.html" data-i18n="nav.monde">The world</a>
       <a href="../../workspacehq/" data-i18n="footer.whq">WorkspaceHQ, our tool</a>
+      <a class="legacy-link" href="../../classique/en/tarifs/?identity=classique" aria-label="LEGACY THEME: see the site in its former theme, clean and professional" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a>
     </nav>
     <address class="foot-reach">
       <a class="wa-link" href="https://wa.me/213672412578?text=Hello%20Numidea%20Labs%20%E2%80%94%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener"><span class="foot-k" data-i18n="footer.wa">WhatsApp</span> <bdi dir="ltr">+213 672 41 25 78</bdi></a>

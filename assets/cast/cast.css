@@ -352,3 +352,8 @@ html:not(.motion-off) .ck-mark.is-found{animation:ckFound 520ms cubic-bezier(.34
 .ic-x,.ic-min{display:inline-block;vertical-align:middle;pointer-events:none}
 .ic-x{width:14px;height:14px;background:linear-gradient(45deg,transparent calc(50% - 1.2px),currentColor calc(50% - 1.2px) calc(50% + 1.2px),transparent calc(50% + 1.2px)),linear-gradient(-45deg,transparent calc(50% - 1.2px),currentColor calc(50% - 1.2px) calc(50% + 1.2px),transparent calc(50% + 1.2px))}
 .ic-min{width:12px;height:2px;background:currentColor}
+
+/* one Yasser to talk to (owner, 2026-12-07: "remove the duplication of the chatbot"): where the site chat runs
+   (assets/cast/chat.js, its .nc launcher, or its phone tab), the dock's own "Parler à Yasser" figure steps aside;
+   display:none also keeps its sheets from loading. Pages without the chat keep the dock as before. */
+html:has(.nc) .cast-dock{display:none}

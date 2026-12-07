@@ -118,6 +118,10 @@ html[lang="ar"] main.wrap>section.nh{--nh-cond:"Archivo Condensed Hero","Archivo
 .nh-lg{margin:6px 0;font:900 20px/1 var(--f-cond);text-transform:uppercase}
 .nh-inv-b{all:unset;visibility:hidden;margin-top:6px;cursor:pointer;font:var(--t-label)/24px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--nl-red-text);text-decoration:underline;text-underline-offset:4px}
 .nh-inv-b:focus-visible{outline:2px solid var(--nl-ink);outline-offset:2px}
+/* one button, two words (live QA 2026-12-07): « Voir les conditions » closed, « Masquer les conditions » open, as aria-expanded says */
+.nh-inv-b[aria-expanded="true"] .nh-inv-show,.nh-inv-b:not([aria-expanded="true"]) .nh-inv-hide{display:none}
+.nh-inv-ar{display:inline-block}
+.nh-inv-b[aria-expanded="true"] .nh-inv-ar{transform:rotate(180deg)}
 .nh-seal{position:absolute;inset-inline-end:calc(10px + 6*var(--u));top:50%;width:calc(52px + 44*var(--u));height:auto;translate:0 -50%;rotate:-8deg;filter:drop-shadow(2px 3px 0 color-mix(in srgb,var(--nl-ink) 30%,transparent))}
 .nh-inv{display:none}
 /* narrow desktops (to 1440: at 1280 the full letter ran its button out under the floor): the seal moves onto the

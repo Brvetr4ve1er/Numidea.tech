@@ -104,6 +104,24 @@ for (const lang of ['en', 'ar']) {
   });
 }
 
+/* 3c. the hero's free Preview terms follow the price cards' currency (owner's policy, 2026-12-07: converted figure +
+   the dinar base), and its button says what it does, open or closed */
+await run('terms', 'hero terms follow the currency toggle (EUR)', async () => {
+  const c = await ctx();
+  try {
+    const p = await c.newPage();
+    await visit(p, 'en/');
+    await p.evaluate(() => document.querySelector('#pricing input[name="pr-cur"][value="EUR"]').click());
+    const b = p.locator('.nh-inv-b');
+    const closed = (await b.innerText()).trim();
+    await b.evaluate((x) => x.click());
+    const got = await p.evaluate(() => ({ title: document.querySelector('.nh-ih>span').textContent, zero: document.querySelector('[data-inv-zero]').textContent, from: document.querySelector('[data-inv-from]').textContent, tier: document.querySelector('.t-range[data-tier="vitrine"] b')?.textContent || '', expanded: document.querySelector('.nh-inv-b').getAttribute('aria-expanded') }));
+    got.closed = closed; got.open = (await b.innerText()).trim();
+    const lo = (got.tier.match(/[\d,]+/) || [''])[0];
+    return [!/invoice/i.test(got.title) && got.zero.includes('€') && got.from.includes('€' + lo) && /90,000\sDZD/.test(got.from) && got.expanded === 'true' && got.closed !== got.open, got];
+  } finally { await c.close(); }
+});
+
 /* 4. the mobile menu, keyboard only */
 await run('menu', 'mobile menu keyboard round-trip', async () => {
   const c = await ctx();

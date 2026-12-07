@@ -385,6 +385,11 @@ html[dir="rtl"] .offer-h em{white-space:nowrap}
   min-height:44px;padding-inline:max(var(--gutter),env(safe-area-inset-left)) max(4px,env(safe-area-inset-right));
   background:var(--navy);border-bottom:1px solid var(--hairline-2);font-size:var(--t-small);color:var(--muted)}
 .lang-offer[hidden]{display:none}
+/* LEGACY THEME (live QA 2026-12-07, owner's survey): a page that carries it in its menu and footer (.legacy-link) drops
+   the band above the navbar, which pushed the offer down 45 px on a phone */
+html:has(.legacy-link) .idbar{display:none}
+.menu-look{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);margin:0 0 var(--s-2);font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase}
+.menu-look a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}
 .lang-offer-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase}
 html[dir="rtl"] .lang-offer-k{font-family:var(--font-ar-body);letter-spacing:0;text-transform:none}
 .lang-offer-go{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s-2);color:var(--ice);text-decoration:underline;text-underline-offset:4px}

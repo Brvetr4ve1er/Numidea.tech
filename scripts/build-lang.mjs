@@ -278,6 +278,8 @@ export function bakeLang(html, lang, dict = loadDicts()[lang], { depth = lang ==
   const legacy = '../'.repeat(depth) + 'classique/' + path;
   html = once(html, /(\bvar LEGACY = ')[^']*(')/, `$1${legacy}$2`, "the head script's var LEGACY");
   html = once(html, /(<a class="idbar-a" href=")[^"]*(")/, `$1${legacy}?identity=classique$2`, 'the LEGACY THEME button');
+  // and its two quieter doors, in the menu's Apparence row and the footer (live QA 2026-12-07): the same address
+  html = html.replace(/(<a class="legacy-link" href=")[^"]*(")/g, `$1${legacy}?identity=classique$2`);
   if (lang !== 'fr') {
     // the head script without the French page's block, baked for this language
     html = once(html, /[ \t]*\/\* LANG:fr-only[\s\S]*?\/\* \/LANG:fr-only \*\/\r?\n/, '', 'the LANG:fr-only block of the head script');
