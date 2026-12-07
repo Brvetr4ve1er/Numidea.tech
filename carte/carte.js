@@ -151,7 +151,12 @@
   const $ = (id) => document.getElementById(id);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const game = (what) => { try { window.numideaGame && window.numideaGame(what); } catch { /* the game never blocks the map */ } };
-  const withLang = (href) => (lang === 'fr' || /^https?:/.test(href) ? href : href.replace(/^([^#]*?)(#.*)?$/, (m, p, h) => `${p}?lang=${lang}${h || ''}`));
+  /* pages that have their own /en/ and /ar/ copies open those (site audit B03: ../tarifs/?lang=en served the French
+     guide); every other page reads ?lang= */
+  const LOCAL = /^\.\.\/(tarifs\/|hub\/(?!brand\/|bible\/))/;
+  const withLang = (href) => (lang === 'fr' || /^https?:/.test(href) ? href
+    : LOCAL.test(href) ? href.replace(/^\.\.\//, `../${lang}/`)
+    : href.replace(/^([^#]*?)(#.*)?$/, (m, p, h) => `${p}?lang=${lang}${h || ''}`));
 
   /* ---------- language ---------- */
   const root = document.documentElement;

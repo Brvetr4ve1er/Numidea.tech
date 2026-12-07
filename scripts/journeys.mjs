@@ -11,6 +11,7 @@
  *  1. links: every counter link (comptoir/) on an English or Arabic page carries that page's lang= (in the HTML itself)
  *  2. en / ar lesson → counter: "put it in the bag" lands on the counter in the same language and direction, one item,
  *     and still does after a reload
+ *  2b. en / ar workshop catalogue (after its script runs) → the root counter in the same language (site audit B01)
  *  3. the English portfolio (/scene/?lang=en) is English in the HTML before scripts: html lang, h1, og:title. Served
  *     locally, the repository has no host rules, so it reads scene/en.html, the file the host serves at that address
  *     (middleware.js, netlify.toml); with BASE_URL, the address itself
@@ -75,6 +76,30 @@ for (const lang of ['en', 'ar']) {
       const again = await read();
       const good = (g) => g.locale === lang && g.direction === (lang === 'ar' ? 'rtl' : 'ltr') && g.quantity === '1';
       return [good(first) && good(again), { first, after_reload: again }];
+    } finally { await c.close(); }
+  });
+}
+
+/* 2b. the workshop catalogue → counter, after hub/app.js has run (site audit 2026-12-07, B01: the script rewrote the
+   built links to ../comptoir/, which under /en/hub/ and /ar/hub/ is /en/comptoir/, a 404). Every rendered "in the bag"
+   link must point at the root counter with this page's lang=, and following one must fill the bag in that language. */
+for (const lang of ['en', 'ar']) {
+  await run('workshop-bag-' + lang, `${lang} workshop catalogue → root counter, same language`, async () => {
+    const c = await ctx(lang);
+    try {
+      const p = await c.newPage();
+      await visit(p, `${lang}/hub/#carte`);
+      await p.waitForFunction(() => document.querySelectorAll('[data-shop-add]').length > 0);
+      await p.waitForTimeout(300);
+      const want = new URL('comptoir/', BASE).pathname;
+      const links = await p.locator('[data-shop-add]').evaluateAll((es) => es.map((e) => [e.dataset.shopAdd, e.href]));
+      const wrong = links.filter(([k, h]) => { const u = new URL(h); return u.pathname !== want || u.searchParams.get('lang') !== lang || u.searchParams.get('add') !== k; }).map(([k]) => k);
+      const first = links.find(([k]) => k === 'logo-sig') || links[0];
+      const res = await p.goto(first[1], { waitUntil: 'domcontentloaded' });
+      await p.locator('#c-sum li').first().waitFor({ state: 'attached' });
+      const got = await p.evaluate(() => ({ locale: document.documentElement.lang, direction: getComputedStyle(document.documentElement).direction, bag: JSON.parse(sessionStorage.getItem('comptoir-bag') || '{}').bag }));
+      const ok = links.length > 0 && !wrong.length && res.status() === 200 && got.locale === lang && got.direction === (lang === 'ar' ? 'rtl' : 'ltr') && JSON.stringify(got.bag) === JSON.stringify([[first[0], 1]]);
+      return [ok, { links: links.length, wrong: wrong.slice(0, 6), http: res.status(), ...got }];
     } finally { await c.close(); }
   });
 }
