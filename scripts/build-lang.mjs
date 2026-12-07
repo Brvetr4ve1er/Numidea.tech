@@ -92,18 +92,18 @@ const HEAD_TEXTS = [
    template's order, Bordj Steel first. The first card is the lead
    (proj--lead) and takes the lead's image sizes; the one that was first
    takes the cards'. The proof's logo row keeps the template order. */
-export const WORK_ORDER = { ar: ['nomara', 'alliance', 'bordjsteel', 'almaflow'] };
+export const WORK_ORDER = { ar: ['nomara', 'alliance', 'bordjsteel', 'almaflow', 'annuaire', 'glaive', 'workspacehq', 'tr4velerz', 'numidea'] };
 const LEAD_SIZES = '(min-width:1920px) 820px, (min-width:860px) 49vw, (min-width:720px) 86vw, 91vw';
 const CARD_SIZES = '(min-width:1920px) 457px, (min-width:960px) 28vw, (min-width:720px) 44vw, 91vw';
 export function workOrder(html, lang) {
   const order = WORK_ORDER[lang];
-  if (!order || !html.includes('<div class="work-grid">')) return html;
+  if (!order || !/<div class="work-grid[ "]/.test(html)) return html;
   const re = /^([ \t]*)<article id="w-([a-z0-9-]+)" class="proj\b[\s\S]*?^\1<\/article>/gm;
   const cards = [...html.matchAll(re)];
   const by = Object.fromEntries(cards.map((m) => [m[2], m[0].slice(m[1].length)]));
   if (cards.length !== order.length || order.some((c) => !by[c])) throw new Error(`index.html: the work cards are not ${order.join(', ')}, one <article id="w-…" class="proj"> each`);
   const lead = (c) => by[c]
-    .replace(/(<article id="w-[a-z0-9-]+" class="proj\b[^"]*?)( proj--lead)?(\b[^"]*")/, (a, b, l, e) => b + ' proj--lead' + e)
+    .replace(/(<article id="w-[a-z0-9-]+" class=")([^"]*)"/, (a, b, cl) => b + cl.replace(/ proj--lead\b/, '') + ' proj--lead"')
     .replace(/(<img class="shot"[^>]*\ssizes=")[^"]*(")/, `$1${LEAD_SIZES}$2`);
   const card = (c) => by[c]
     .replace(/ proj--lead\b/, '')

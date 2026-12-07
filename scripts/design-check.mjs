@@ -643,9 +643,12 @@ const HOME_H = { 390: 14698, 768: 12327 };   // 2026-12-06 (owner's choice): the
     const p = await ctx.newPage();
     await p.goto(srv.base + path, { waitUntil: 'load' }).catch(() => {});
     const empty = [];
-    for (const id of await p.evaluate(() => [...document.querySelectorAll('.proj')].map((e) => e.id))) {
-      await p.evaluate((i) => document.getElementById(i).querySelector('.thumb').scrollIntoView({ block: 'center' }), id);
-      await p.waitForFunction((i) => { const s = document.getElementById(i).querySelector('.shot'); return s && s.complete && s.naturalWidth > 0; }, id, { timeout: 5000 }).catch(() => empty.push(id));
+    /* 2026-12-07: the work is a stack of cards (assets/work-stack.js); each card's capture must arrive once it is in front */
+    const n = await p.evaluate(() => document.querySelectorAll('#ws .ws-card').length);
+    if (!n) empty.push('no .ws-card built');
+    for (let k = 0; k < n; k++) {
+      await p.evaluate((k) => document.querySelectorAll('#ws .ws-ix button')[k].click(), k);
+      await p.waitForFunction((k) => { const s = document.querySelectorAll('#ws .ws-card img')[k]; return s && s.complete && s.naturalWidth > 0; }, k, { timeout: 5000 }).catch(() => empty.push('card ' + k));
     }
     if (empty.length) fails.push(`captures ${path} @1440: ${empty.join(', ')} still empty after being on screen`);
     await ctx.close();

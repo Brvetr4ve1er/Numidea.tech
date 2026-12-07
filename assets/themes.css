@@ -59,7 +59,6 @@
   --hairline:#4A423A; --hairline-2:#5E544A;
   --edge:#F3ECE1; --drop:#A34135; --trace:#5E544A; --console:#211E1B;
   --band:transparent; --shade:0 0 0; --shade-k:0;
-  --grad-blood:linear-gradient(#A34135,#A34135);
   --grad-noir:linear-gradient(#2C2824,#2C2824);
   --glow-teal:0 0 0 2px #D8CBB8;
   --glow-crimson:0 0 0 2px #A34135;
@@ -82,7 +81,6 @@
   --hairline:#B5A28C; --hairline-2:#937F6B;
   --edge:#211E1B; --drop:#211E1B; --trace:#937F6B; --console:#211E1B;
   --band:transparent; --shade:0 0 0; --shade-k:0;
-  --grad-blood:linear-gradient(#A34135,#A34135);
   --grad-noir:linear-gradient(#F3ECE1,#F3ECE1);
   --glow-teal:0 0 0 2px #211E1B;
   --glow-crimson:0 0 0 2px #A34135;

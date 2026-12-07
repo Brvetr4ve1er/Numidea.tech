@@ -584,7 +584,7 @@ html[dir="ltr"] .lang-offer .lang-offer-go[lang="ar"]{font-family:system-ui,"Seg
 .js-ready .reveal:target:is(*,:not(.in)){opacity:1;transform:none;animation:none}
 /* the row a logo lands on shows it on its capture, in the client's own colour
    (the row has no box of its own any more) */
-.proj:target .thumb{border-color:rgb(var(--brand,230,180,80));box-shadow:0 0 0 1px rgb(var(--brand,230,180,80))}
+
 /* print keeps the silhouettes (backgrounds are dropped by default) */
 @media print{.cl img{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* forced colours replace backgrounds with Canvas: the silhouettes take the
@@ -605,68 +605,52 @@ html[dir="ltr"] .lang-offer .lang-offer-go[lang="ar"]{font-family:system-ui,"Seg
    fewer pixels than four rows). The whole plate is a way to its sheet: the
    title's link is stretched over it (.proj h3 a::after), and the live site
    and the benefit line, which lead elsewhere, sit above it. */
-.work-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-7) 0;counter-reset:work}
-@media (min-width:600px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-7);row-gap:var(--s-8)}}
-.proj{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);align-content:start;align-items:start;counter-increment:work;
-  background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
-.proj h3 a::after{content:"";position:absolute;inset:0;z-index:4}   /* the title's link, the plate's way to its sheet */
+
+
+
+   /* the title's link, the plate's way to its sheet */
 /* that link is a phone's tap target too: 12px above and below, given back by
    the margin, so the box grows and the title's rhythm does not */
-.proj h3 a{display:inline-block;padding-block:var(--s-3);margin-block:calc(-1 * var(--s-3));text-decoration:none}
-@media (hover:hover){.proj h3 a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}}
-.proj .actions a[data-client],.proj .body .gain{position:relative;z-index:5}
+
+
+
 /* the capture: 16:10 like the file, a hairline and the page's radius, nothing
    over it; four crop marks stand 4px outside it (the hero plate's idiom) */
-.proj .thumb{position:relative;display:block;aspect-ratio:16/10;overflow:visible;
-  border:1px solid var(--hairline-2);border-radius:var(--r-md);background:var(--grad-blood);
-  box-shadow:0 36px 60px -42px rgb(var(--shade) / calc(.9 * var(--shade-k)));
-  transition:border-color var(--t-hover)}
-.proj .thumb:has(.shot){background:var(--navy)}
-.proj .thumb::before{content:"";position:absolute;inset:-12px;z-index:3;pointer-events:none;
-  --k:color-mix(in srgb,var(--crimson) 75%,transparent);
-  background:
-    linear-gradient(var(--k),var(--k)) 0 0/8px 1px,linear-gradient(var(--k),var(--k)) 0 0/1px 8px,
-    linear-gradient(var(--k),var(--k)) 100% 0/8px 1px,linear-gradient(var(--k),var(--k)) 100% 0/1px 8px,
-    linear-gradient(var(--k),var(--k)) 0 100%/8px 1px,linear-gradient(var(--k),var(--k)) 0 100%/1px 8px,
-    linear-gradient(var(--k),var(--k)) 100% 100%/8px 1px,linear-gradient(var(--k),var(--k)) 100% 100%/1px 8px;
-  background-repeat:no-repeat}
-.proj .thumb.sk::after{border-radius:inherit}
-.proj .browser{display:none}
-.proj .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;border-radius:inherit}
-@media (hover:hover){.proj:hover .thumb{border-color:rgba(var(--brand,230,180,80),.7)}}
-.proj .body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s-4);align-items:center;align-content:start;justify-items:start;min-width:0;padding:0}
-.proj .body>*{grid-column:1/-1}
-.proj .body>h3{grid-column:1}
-.proj .body>.actions{grid-column:2;grid-row:2;justify-self:end}
+
+
+
+
+
+
+
+
+
+
+
 /* the caption: its number, a rule, what it is (the plate row under the hero's capture) */
-.proj .cat{display:flex;align-items:center;margin-bottom:var(--s-2);font-family:var(--font-body);font-size:var(--t-small);font-weight:400;
-  letter-spacing:0;text-transform:none;color:var(--muted)}
-.proj .cat::before{content:counter(work,decimal-leading-zero);margin-inline-end:var(--s-3);padding-inline-end:var(--s-3);border-inline-end:1px solid var(--hairline-2);
-  font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.08em;line-height:1.4;color:var(--crimson-text);font-variant-numeric:tabular-nums}
-.proj h3{font-family:var(--font-display);font-weight:600;font-size:var(--t-feature);line-height:1.12;letter-spacing:-.015em;margin-bottom:var(--s-2)}
-html[dir="rtl"] .proj h3{font-family:var(--font-ar-display)}
-.proj .body p{font-size:var(--t-body);line-height:1.6;color:var(--body-strong);margin-bottom:var(--s-2);min-height:0}
+
+
+
+
+
 /* What the client gets: the second sentence under the description, in the
    muted ink. It links to the full list on the project sheet (scene/, "Ce que
    le site apporte"); a card without a sheet would carry it as plain text (all four have one since wave 3). */
-.proj .body .gain{display:block;margin:0;padding:0;border:0;font-size:var(--t-body);line-height:1.6;color:var(--muted);text-decoration:none;text-wrap:pretty}
-.proj .body a.gain{padding-block:10px;margin-block:-10px}   /* a one-line sentence is still a 44px tap target */
-@media (hover:hover){.proj .body a.gain:hover{color:var(--ice);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
-.proj .actions{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-5);margin-top:0}
-.proj .actions a{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:0;font-family:var(--font-body);font-size:var(--t-body);font-weight:600;white-space:nowrap;
-  color:var(--crimson-text);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--crimson-text) 45%,transparent);
-  transition:color var(--t-hover),text-decoration-color var(--t-hover)}
-@media (hover:hover){.proj .actions a:hover{color:var(--ice);text-decoration-color:currentColor}}
+
+   /* a one-line sentence is still a 44px tap target */
+
+
+
+
 /* a demo is not client work: one ruled row under the four rows. The sentence
    and its two links on the left (each link keeps to one line), the link to
    the sheets at the end of the same hairline; on a phone they stack under it */
 .work-foot{margin-top:var(--s-7);padding-top:var(--s-4);border-top:1px solid var(--hairline);
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-2) var(--s-7)}
-.work-demo{flex:1 1 34em;min-width:0;margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s-5);
-  font-size:var(--t-small);line-height:1.6;color:var(--muted)}
-.work-links{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s-5)}
-.work-demo a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;color:var(--crimson-text);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-@media (hover:hover){.work-demo a:hover{color:var(--ice)}}
+
+
+
+
 .scene-link{display:flex;align-items:center;min-height:44px;flex:none;
   font-size:var(--t-body);font-weight:600;color:var(--crimson-text);text-decoration:none}
 .scene-link .sb-go{min-height:44px;padding:0;border:0;font-family:var(--font-body);font-size:inherit;font-weight:inherit;color:inherit;white-space:normal;
@@ -1247,7 +1231,7 @@ main.wrap>section h2.sec em{color:inherit}
   main.wrap>section>.kicker+h2.sec+:not(.sec-lead,.svc-lead){margin-top:var(--head-gap)}
 
   /* — per-section content spans — */
-  .work-grid,.svc-grid,.founder-card,.contact-grid,.preview,.work-foot,.voices{grid-column:1/-1}
+  .svc-grid,.founder-card,.contact-grid,.preview,.work-foot,.voices{grid-column:1/-1}
   /* two columns of questions rather than one tall stack */
   .faq-list{grid-column:1/-1;max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-4) var(--col-gap);align-content:start}
 
@@ -2036,7 +2020,7 @@ html[dir="rtl"] body::before{transform:scaleX(-1)}
    indicator must be instant. Each shorthand now lists its own properties
    (2026-11); this guard stays, outline excluded, after them on purpose: a
    later shorthand naming every property would reset the list. */
-.theme-btn,.lang :is(a,button),.btn,.proj .actions a,.field input,.field textarea{
+.theme-btn,.lang :is(a,button),.btn,.field input,.field textarea{
   transition-property:color,background-color,border-color,box-shadow,transform,opacity,filter,text-decoration-color;
   /* one duration per property, all eight written out, so none takes its
      time by repeating a shorter list (the press shortens transform alone) */
@@ -2050,7 +2034,7 @@ html[dir="rtl"] body::before{transform:scaleX(-1)}
 @media (forced-colors:active){
   button,.btn,a.btn,.theme-btn,.lang :is(a,button){border:1px solid ButtonText!important}
   a:not(.btn){text-decoration:underline}
-  .proj,.svc-row,.faq-item,.capabilities{border:1px solid CanvasText!important}
+  .svc-row,.faq-item,.capabilities{border:1px solid CanvasText!important}
   /* Every selected, pressed or current state on the page was drawn with a
      background colour or a gradient, and forced colours replace the first with
      Canvas and drop the second: the checked estimator chip, the option ticks,
@@ -2112,7 +2096,7 @@ html[dir="rtl"] body::before{transform:scaleX(-1)}
   /* the cards keep together, the sections do not: a section kept whole is
      taller than a page, so the hero went to page 2 and left page 1 blank
      but for the wordmark */
-  .proj,.svc-row,.tier,.faq-item{break-inside:avoid}
+  .svc-row,.tier,.faq-item{break-inside:avoid}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:var(--fs-small);color:#555}
   /* not a WhatsApp link or any address with a query: its percent-encoded
      message ran off the page and squeezed the label to a word a line (the
@@ -2122,7 +2106,7 @@ html[dir="rtl"] body::before{transform:scaleX(-1)}
   /* the captures print: their loading veil is not drawn on paper, and the
      frame around a capture takes 60% of the width */
   .sk::after{display:none!important}
-  .proj .thumb{max-width:60%;background:none!important}
+  
   /* the price guide's chrome and the estimator's controls do nothing on
      paper; its result and every price print */
   .t-jump,.est-controls{display:none!important}
@@ -2289,9 +2273,9 @@ main.wrap>section.proof{padding-block:clamp(48px,5.5vw,84px)}
 @keyframes sk-shine{
   from{transform:translateX(0);clip-path:inset(0 0 0 54.545% round var(--sk-r,0px))}
   to{transform:translateX(54.545%);clip-path:inset(0 45.455% 0 0 round var(--sk-r,0px))}}
-.proj .thumb.sk{--sk-r:var(--r-md)}
-.proj .thumb.sk::after{z-index:2}
-.proj .thumb .browser{z-index:3}
+
+
+
 
 /* ---- Wayfinding: the section you are in ---- */
 .nav-links a[aria-current="true"]{color:var(--ice)}
@@ -2388,14 +2372,12 @@ html[dir="rtl"]{--t-label:var(--fs-micro);--t-small:var(--fs-small);--t-body:var
 .capabilities>summary .hint{color:var(--muted)}
 
 /* body */
-.proj .body p,.svc-row .brief,.cap .brief,.t-for,.t-list li,.est-head p,
-.mk-head p,.price-note,.md-card p:not(.md-where),.proof-line,.mk-day,
-.faq-item .a,.faq-item p,.fd-bio{font-size:var(--t-body);line-height:1.6}
+.svc-row .brief,.cap .brief,.t-for,.t-list li,.est-head p,.mk-head p,.price-note,.md-card p:not(.md-where),.proof-line,.mk-day,.faq-item .a,.faq-item p,.fd-bio{font-size:var(--t-body);line-height:1.6}
 /* a running paragraph keeps a reading measure, 75 characters at most,
    wherever its box is wider (the estimator's intro ran 119 characters a line
    at 1440, the market panel's day rate 160). In em, not ch: Geist's zero is
    .66em wide, so 66ch let 100 characters through. */
-.est-head p,.mk-head p,.mk-note,.mk-day,.mk-src p,.mk-src li,.pr-cur-note,.eo-fine,.price-note,.proj .body p,.faq-item .a,.faq-item p,.fd-bio,.preview .prev-terms{max-width:31em}
+.est-head p,.mk-head p,.mk-note,.mk-day,.mk-src p,.mk-src li,.pr-cur-note,.eo-fine,.price-note,.faq-item .a,.faq-item p,.fd-bio,.preview .prev-terms{max-width:31em}
 
 /* lead */
 .sec-lead,.svc-lead,.contact .sub,.offer-lede,.faq-item summary .q,
@@ -2404,8 +2386,7 @@ html[dir="rtl"]{--t-label:var(--fs-micro);--t-small:var(--fs-small);--t-body:var
 
 /* titles */
 .svc-row h3,.tier h3,.cap h4,.md-card h4{font-size:var(--t-title);line-height:1.2;letter-spacing:-.01em}
-.preview h3,.fd-id h3,.mk-head h3,
-.proj h3{font-size:var(--t-feature);line-height:1.15;letter-spacing:-.015em}
+.preview h3,.fd-id h3,.mk-head h3{font-size:var(--t-feature);line-height:1.15;letter-spacing:-.015em}
 /* price figures cannot wrap ("1 200 000" is one unit), so they scale down to
    fit three tiers abreast on a tablet, currency included: at 2.2vw the "DA"
    dropped to its own line on two tiers of three and their lists started at
@@ -2438,8 +2419,8 @@ html[dir="rtl"]{--t-label:var(--fs-micro);--t-small:var(--fs-small);--t-body:var
    tested the same way and balances alike in both faces. */
 /* not the FAQ questions: balanced, "Combien de temps pour livrer ?" broke
    after "de" on a line that had room for the whole question */
-.offer-h,h2.sec,.contact h2,.preview h3,.tier h3,.svc-row h3,.proj h3,.cap h4,.md-card h4,.fd-id h3,.mk-head h3,.form-success p{text-wrap:balance}
-.sec-lead,.svc-lead,.contact .sub,.fd-bio,.svc-row .brief,.cap .brief,.proj .body p,.t-for,.price-note,.est-head p,.mk-head p,.faq-item .a,.faq-item p,.form-note,.preview .prev-terms,.proof-line{text-wrap:pretty}
+.offer-h,h2.sec,.contact h2,.preview h3,.tier h3,.svc-row h3,.cap h4,.md-card h4,.fd-id h3,.mk-head h3,.form-success p{text-wrap:balance}
+.sec-lead,.svc-lead,.contact .sub,.fd-bio,.svc-row .brief,.cap .brief,.t-for,.price-note,.est-head p,.mk-head p,.faq-item .a,.faq-item p,.form-note,.preview .prev-terms,.proof-line{text-wrap:pretty}
 
 /* ---- rhythm: one section padding (section{} reads --sec-pad at every
    width) and one header-to-content gap, --head-gap, at every width ---- */
@@ -2580,7 +2561,7 @@ section.band::after,section.band+section.band::after{
 @media print{.m-contact{display:none!important}}
 /* on A4 (794 px) the tablet band laid the Aperçu's and the form's two buttons side by side, past the page: they stack on paper */
 @media print{.prev-actions,.form-acts{flex-wrap:wrap!important}.prev-actions .btn,.form-acts .btn,.form-acts button{max-width:100%;white-space:normal}}
-@media print{.proj .actions{flex-wrap:wrap}.proj .actions a{max-width:100%;overflow-wrap:anywhere;white-space:normal}}   /* a delivered site's link prints its address after it: it wraps inside the page box (2026-11-24) */
+   /* a delivered site's link prints its address after it: it wraps inside the page box (2026-11-24) */
 
 /* ---- Client voices (scripts/build-voices.mjs; absent until a real quote exists) ---- */
 .voices{margin-top:var(--s-7);display:grid;gap:var(--s-5)}
@@ -3159,23 +3140,22 @@ html[dir="ltr"] main:has(>#work)>section:not(.offer,.proof)>.kicker::before{
 html[dir="ltr"] main:has(>#work)>section:not(.offer,.proof)>.kicker::after{align-self:flex-end;padding-bottom:var(--s-1)}
 
 /* ---- the work rows: one voice per part ---- */
-.proj{grid-template-rows:auto minmax(0,1fr);align-content:stretch}
-.proj .body{display:flex;flex-direction:column;align-items:stretch;align-self:stretch;justify-items:normal}
-.proj .body>*{grid-column:auto}
-.proj .body>h3{grid-column:auto}
-.proj .body>.actions{grid-column:auto;grid-row:auto;justify-self:auto}
-.proj .body p:not(.gain){color:var(--muted)}
-.proj .body>p:not(.gain){margin-bottom:0;max-width:31em}
-.proj .gain-k{display:block;margin-top:var(--s-4);padding-inline-start:var(--s-3);border-inline-start:2px solid var(--crimson);
-  font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;line-height:1.5;color:var(--crimson-text)}
-html[dir="rtl"] .proj .gain-k{font-family:var(--font-ar-body);letter-spacing:0;text-transform:none;font-size:var(--t-small)}
-.proj .body .gain{color:var(--ice);margin-bottom:var(--s-4);max-width:31em}
-.proj .body a.gain{margin-block:-10px var(--s-3)}
-.proj .body a.gain>span:first-child,.proj .body p.gain{display:block;padding-inline-start:var(--s-3);border-inline-start:2px solid var(--crimson)}
-.proj .body p.gain{padding-block:0}
-.proj .actions{margin-top:auto;padding-top:var(--s-2);border-top:1px solid var(--hairline-2);gap:0 var(--s-5)}
-.proj .actions a.stretch{position:static}
-.proj .actions a.stretch::after{content:"";position:absolute;inset:0;z-index:4}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ---- the Aperçu: a two-column card from 1100px ---- */
 .prev-paid{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-1);margin:var(--s-5) 0 0;order:1}
@@ -3316,30 +3296,15 @@ main.wrap>section.proof::before{content:"";position:absolute;inset:0 0 auto;heig
    quote with a label is the lead's). A phone keeps one column, the label
    gone from the three too. The last card is a second wide row between 720
    and 959, where three abreast would be 200px captures. */
-.proj:not(.proj--lead) .gain-k{display:none}
-.proj:not(.proj--lead) .body .gain{margin-top:var(--s-2);margin-bottom:var(--s-3);color:var(--muted)}
-.proj:not(.proj--lead) .body a.gain{padding-block:12px;margin-block:calc(var(--s-2) - 12px) calc(var(--s-2) - 12px)}   /* a one-line sentence is still a 44px target */
-.proj:not(.proj--lead) .body a.gain>span:first-child,.proj:not(.proj--lead) .body p.gain{padding-inline-start:0;border-inline-start:0}
-.proj:not(.proj--lead) .body .gain{font-size:var(--t-small);line-height:1.55}
-@media (min-width:600px){
-  .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-6);row-gap:var(--s-8)}
-  .proj--lead{grid-column:1/-1}
-}
-@media (min-width:600px) and (max-width:959px){.proj:last-child{grid-column:1/-1}}
-@media (min-width:960px) and (max-width:959px){
-  .proj--lead,.proj:last-child{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto;column-gap:var(--s-6);align-items:center}
-  .proj--lead .body,.proj:last-child .body{align-self:center}
-}
-@media (min-width:960px){
-  .work-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-6);row-gap:var(--s-8)}
-  .proj{grid-column:span 4}
-  .proj--lead{grid-column:1/-1;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto;column-gap:var(--s-7);align-items:center}
-  .proj--lead .body{align-self:center}
-  .proj--lead .cat{margin-bottom:var(--s-3)}
-  .proj--lead h3{font-size:var(--t-display);margin-bottom:var(--s-4)}
-  .proj--lead .body>p:not(.gain){font-size:var(--t-lead);max-width:30em}
-  .proj--lead .gain-k{margin-top:var(--s-5)}
-}
+
+
+   /* a one-line sentence is still a 44px target */
+
+
+
+
+
+
 
 /* ═══════════════════════════════════════════════════════════════════════
    FLEET 7 / ROUND 2 — the sheet carried below the hero, 2026-11-09
@@ -3397,21 +3362,21 @@ html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::after{align
 
 /* ---- the work cards: one paragraph, one link treatment ---- */
 .work-foot{row-gap:0}
-.work-demo{flex:1 1 100%;gap:0 var(--s-5)}
-.work-demo>span:first-child{flex:1 1 100%;margin-bottom:var(--s-1)}
-.work-demo a,.scene-link{font-family:var(--font-body);font-size:var(--t-body);font-weight:600;gap:var(--s-2);
+
+
+.scene-link{font-family:var(--font-body);font-size:var(--t-body);font-weight:600;gap:var(--s-2);
   text-decoration-color:color-mix(in srgb,var(--crimson-text) 45%,transparent);text-underline-offset:5px}
 .scene-link{flex:1 1 100%}
 .scene-link .sb-go{min-height:44px;display:inline-flex;align-items:center;gap:var(--s-2)}
-@media (hover:hover){.work-demo a:hover{text-decoration-color:currentColor}}
+
 @media (min-width:600px){
   .work-foot{flex-wrap:wrap;justify-content:flex-start;align-items:center;column-gap:var(--s-5)}
-  .work-demo{display:contents}
-  .work-demo>span:first-child{flex:1 1 100%;margin-bottom:0}
-  .work-links{flex:none}
+  
+  
+  
   .scene-link{flex:none;margin-inline-start:auto}
 }
-@media (max-width:959px){.work-grid{row-gap:var(--s-7)}.work-foot{margin-top:var(--s-6)}}
+@media (max-width:959px){.work-foot{margin-top:var(--s-6)}}
 
 /* ---- services: a brass tick on each rule (the tools line left the home in wave 3) ---- */
 #services .svc-grid>.svc-row{position:relative}
@@ -3460,10 +3425,9 @@ html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::after{align
    ═══════════════════════════════════════════════════════════════════════ */
 
 /* ---- (1) the captures' common edge ---- */
-.proj .thumb:not(.sk)::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ice) 13%,transparent)}
+
 /* the lead's capture is a pale page (the client's own light scheme): a step down (more on Arcanum) so it does not outweigh the three beside it */
-.proj--lead .shot{filter:brightness(calc(1 - .07 * var(--shade-k)))}   /* a token, not a theme selector: .93 on Arcanum, .98 on Daylight */
+   /* a token, not a theme selector: .93 on Arcanum, .98 on Daylight */
 
 
 
@@ -3622,23 +3586,11 @@ html[dir="rtl"] .prev-paid .ptl-zero{font-family:var(--font-ar-display);font-wei
    three quarters strong); on hover or focus they close in to it and darken,
    by transform and opacity on the hover's clock. They used to grow by
    inset and two registered lengths, a layout and a repaint every frame. */
-.proj .thumb::before{inset:-6px;--k:var(--crimson);opacity:.75;transform:scale(1.04);
-  background:
-    linear-gradient(var(--k),var(--k)) 0 0/12px 1px,linear-gradient(var(--k),var(--k)) 0 0/1px 12px,
-    linear-gradient(var(--k),var(--k)) 100% 0/12px 1px,linear-gradient(var(--k),var(--k)) 100% 0/1px 12px,
-    linear-gradient(var(--k),var(--k)) 0 100%/12px 1px,linear-gradient(var(--k),var(--k)) 0 100%/1px 12px,
-    linear-gradient(var(--k),var(--k)) 100% 100%/12px 1px,linear-gradient(var(--k),var(--k)) 100% 100%/1px 12px;
-  background-repeat:no-repeat}
-@media (prefers-reduced-motion:no-preference){
-  .proj .thumb{transition:border-color var(--t-hover),transform var(--t-hover),box-shadow var(--t-hover)}
-  .proj .thumb::before{transition:transform var(--t-hover),opacity var(--t-hover)}
-}
-.proj:has(:focus-visible) .thumb::before{transform:none;opacity:1}
-.proj:has(:focus-visible) .thumb{transform:translateY(-3px);box-shadow:0 44px 70px -40px rgb(var(--shade) / calc(1 * var(--shade-k)))}
-@media (hover:hover){
-  .proj:hover .thumb::before{transform:none;opacity:1}
-  .proj:hover .thumb{transform:translateY(-3px);box-shadow:0 44px 70px -40px rgb(var(--shade) / calc(1 * var(--shade-k)))}
-}
+
+
+
+
+
 
 /* ---- G4 · one drawn plus for every fold ---- */
 .capabilities>summary .chev{position:relative;flex:none;width:20px;height:20px;font-size:0;line-height:0;color:transparent}
@@ -3811,27 +3763,19 @@ html[dir="rtl"] .ptl-more{font-family:var(--font-ar-body);letter-spacing:0;text-
 }
 
 /* ---- the work: a rail on a phone, two by two on a tablet ---- */
-.rail-dots{display:none}
-@media (max-width:959px){
-  .proj .body>p:not(.gain){display:none}   /* the visitor's line is the one that sells; the sheet has the rest */
-  .proj .gain-k{display:none}
-}
+
+
 /* 2026-11-28 mobile pass (owner's decision 4): a set of six or fewer stacks on
    a phone; only long collections ride a rail. The work cases stack, one
    column, in their order (they were a sideways rail with dots) */
 @media (max-width:599px){
-  #work .work-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6)}
-  #work .work-grid>.proj{grid-column:auto;min-width:0}
-  .proj .body .gain{margin-bottom:var(--s-2)}
+  
+  
+  
   .work-foot{margin-top:var(--s-4)}
   .scene-lead{display:none}
 }
-@media (min-width:600px) and (max-width:959px){
-  .work-grid{row-gap:var(--s-6)}
-  .proj--lead,.proj:last-child{grid-column:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start}
-  .proj--lead .body,.proj:last-child .body{align-self:stretch}
-  .proj--lead h3{font-size:var(--t-feature)}
-}
+
 
 /* ---- the services: the ten as rows (the five, then the five others, open) that open on a tap on a phone ---- */
 .svc-tog{display:none}
@@ -4231,11 +4175,7 @@ html.m-swap *,html.m-swap *::before,html.m-swap *::after{transition:none!importa
    the phone's card rail (its cards are forced visible), never on a card the
    address names (:target), and nothing with reduced motion. ---- */
 @media (prefers-reduced-motion:no-preference){
-  @media (min-width:600px){
-    .js-ready .reveal:not(.in):not(:target) .thumb .shot{clip-path:inset(0 0 100% 0)}
-    .js-ready .reveal.in .thumb .shot{animation:m-unroll var(--m-beat) var(--m-ease-move) calc(var(--rd,0ms) + var(--m-step)) backwards}
-    /* 2026-11-27: the paused hold under .sk went: held fully clipped, a lazy capture was never fetched (white frames at 1440, live on production); app.js now asks for a capture once its box is on screen, and the frame's skeleton covers the wait */
-  }
+  
   .nsp-scene{overflow:clip}
   .js-ready .reveal:not(.in) .nsp-img{clip-path:inset(0 0 100% 0)}
   .js-ready .reveal.in .nsp-img{animation:m-unroll var(--m-beat) var(--m-ease-move) var(--m-step) backwards,m-settle var(--m-draw) var(--m-ease-enter) var(--m-step) backwards}
@@ -4314,18 +4254,12 @@ html[dir="rtl"] .mobile-menu .menu-kuro{--kuro-x:right}
    capture's top border, painted by its background (content-box, so the
    16:10 picture keeps its size and the card grows by the bar); the crop
    marks move up with it. ---- */
-.proj .thumb{--bar:22px;--dot:color-mix(in srgb,var(--muted) 60%,transparent);box-sizing:content-box;border-top:var(--bar) solid transparent}
-.proj .thumb,.proj .thumb:has(.shot){
-  background:
-    radial-gradient(circle,var(--dot) 0 3px,transparent 3.5px) 10px calc((var(--bar) - 8px) / 2)/8px 8px no-repeat border-box,
-    radial-gradient(circle,var(--dot) 0 3px,transparent 3.5px) 24px calc((var(--bar) - 8px) / 2)/8px 8px no-repeat border-box,
-    radial-gradient(circle,var(--dot) 0 3px,transparent 3.5px) 38px calc((var(--bar) - 8px) / 2)/8px 8px no-repeat border-box,
-    linear-gradient(var(--plum),var(--plum)) 0 0/100% var(--bar) no-repeat border-box,
-    var(--navy)}
-html[dir="rtl"] .proj .thumb:is(*,:has(.shot)){background-position:calc(100% - 10px) calc((var(--bar) - 8px) / 2),calc(100% - 24px) calc((var(--bar) - 8px) / 2),calc(100% - 38px) calc((var(--bar) - 8px) / 2),0 0,0 0}
-.proj .thumb::before{top:calc(-6px - var(--bar))}
-.proj .shot{border-radius:0 0 var(--r-md) var(--r-md)}
-.proj .thumb:not(.sk)::after{border-radius:0 0 var(--r-md) var(--r-md)}
+
+
+
+
+
+
 
 /* ---- the services from 1100: the drawing beside the title, not under it (home-05: 271px rows) ---- */
 @media (min-width:960px){
@@ -4396,24 +4330,15 @@ html[dir="rtl"] .proj .thumb:is(*,:has(.shot)){background-position:calc(100% - 1
    headline.
    ============================================================ */
 /* the phone: a bezel in ink, a brass hairline, the capture at 416/900 */
-.dev-ph{--ph-w:clamp(64px,22%,150px);position:absolute;z-index:5;inset-block-end:calc(-1 * var(--s-4));inset-inline-end:calc(-1 * var(--s-3));
-  width:var(--ph-w);aspect-ratio:416/900;box-sizing:content-box;padding:5px;border-radius:calc(var(--ph-w) * .16);
-  background:var(--nsp-ink);border:1px solid color-mix(in srgb,var(--crimson) 55%,var(--hairline-2));
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--void) 60%,transparent),0 24px 40px -18px rgb(var(--shade) / calc(.9 * var(--shade-k)));
-  pointer-events:none;overflow:hidden}
-.dev-ph::before{content:"";position:absolute;z-index:2;top:9px;left:50%;width:26%;height:4px;border-radius:4px;transform:translateX(-50%);background:var(--nsp-ink)}
-.dev-ph .ph-shot{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:calc(var(--ph-w) * .12)}
+
+
+
 /* on a phone the device stays inside the column (nothing past the screen) */
-@media (max-width:959px){
-  .dev-ph{--ph-w:clamp(58px,20%,120px);inset-inline-end:var(--s-2);inset-block-end:var(--s-2)}
-}
+
 /* the work: the phone straddles the capture's corner on a wide screen; on a phone it stays inside (the rule above) */
-@media (min-width:960px){.proj .thumb .dev-ph{inset-block-end:calc(-1 * var(--s-3))}}
-.proj--lead .thumb .dev-ph{--ph-w:clamp(70px,20%,160px)}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .proj .thumb .dev-ph{transition:transform var(--m-hover) var(--m-ease-enter)}
-  .proj:hover .thumb .dev-ph{transform:translateY(-6px)}
-}
+
+
+
 
 /* ---------- the portals (world map thread, 2026-11-27) ----------
    Under the menu: La Carte (the HQ) is the one wide primary, the three
@@ -4748,59 +4673,40 @@ html[dir="rtl"] .proof-line .pc{letter-spacing:0;text-transform:none;font-family
 
 /* ---------- 01 Réalisations: dossiers with real hardware ---------- */
 /* the window: a 2px edge, a hard drop, a console title bar printing the host */
-.proj .thumb,.proj .thumb:has(.shot),html[dir="rtl"] .proj .thumb:is(*,:has(.shot)){
-  --bar:28px;position:relative;box-sizing:content-box;border:2px solid var(--edge);border-top:var(--bar) solid var(--mr-ink);border-radius:0;
-  box-shadow:calc(var(--drop-8) * var(--dx)) var(--drop-8) 0 var(--drop);
-  /* the empty frame (a skeleton) is never white: the panel, the stripe, the blueprint grid */
-  background:
-    linear-gradient(color-mix(in srgb,var(--trace) 35%,transparent) 1px,transparent 1px) 0 0/24px 24px,
-    linear-gradient(90deg,color-mix(in srgb,var(--trace) 35%,transparent) 1px,transparent 1px) 0 0/24px 24px,
-    repeating-linear-gradient(-45deg,color-mix(in srgb,var(--trace) 30%,transparent) 0 2px,transparent 2px 12px),
-    var(--plum)}
-.proj .shot,.proj .thumb:not(.sk)::after{border-radius:0}
+
+
 /* the bar's keys (three squares) and the host, drawn: the host is the live link's, data, the same in every language */
-.proj .thumb::before{content:attr(data-host);content:attr(data-host) / "";position:absolute;z-index:4;top:calc(-1 * var(--bar));left:-2px;right:-2px;height:var(--bar);display:block;text-align:center;line-height:var(--bar);padding:0 56px;border:0;width:auto;
-  font-family:var(--font-mono);font-size:var(--fs-micro);letter-spacing:.08em;line-height:1;color:var(--mr-paper);direction:ltr;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:1;transform:none;
-  background:
-    linear-gradient(var(--mr-paper),var(--mr-paper)) 10px 50%/8px 8px no-repeat,
-    linear-gradient(var(--mr-red),var(--mr-red)) 24px 50%/8px 8px no-repeat,
-    linear-gradient(var(--mr-paper-2),var(--mr-paper-2)) 38px 50%/8px 8px no-repeat}
-html[dir="rtl"] .proj .thumb::before{background-position:calc(100% - 10px) 50%,calc(100% - 24px) 50%,calc(100% - 38px) 50%}
-.proj .thumb .browser{display:none}
+
+
+
 /* the skeleton's sweep in the panel's own colours */
-.proj .thumb.sk::after{background:linear-gradient(100deg,transparent 36%,color-mix(in srgb,var(--mr-paper) 10%,transparent) 50%,transparent 64%)}
+
 /* the phone: hardware, a bezel, a camera pill, two side keys */
-.proj .dev-ph{border:8px solid var(--mr-ink)!important;border-radius:14px!important;outline:2px solid var(--edge);
-  box-shadow:calc(var(--drop-4) * var(--dx)) var(--drop-4) 0 var(--drop)!important;background:var(--mr-ink)!important}
-.proj .dev-ph::before{content:"";position:absolute;z-index:3;top:-5px;left:50%;width:22px;height:4px;margin-left:-11px;border-radius:var(--rad-1);background:var(--mr-paper-2);opacity:1;border:0}
-.proj .dev-ph::after{content:"";position:absolute;z-index:3;top:22%;inset-inline-end:-13px;width:3px;height:18px;border-radius:0;background:var(--edge);
-  box-shadow:0 26px 0 var(--edge);opacity:1;border:0}
-.proj .dev-ph .ph-shot{border-radius:var(--rad-2)!important}
+
+
+
+
 /* the card's words: index tag, category chips, the display name, the visitor's line in a well */
-.proj .cat{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-html[dir="rtl"] .proj .cat{letter-spacing:0;text-transform:none}
-.proj h3{font-family:var(--f-cond);font-weight:900;text-transform:uppercase;letter-spacing:0;line-height:1;font-size:var(--t-title)}
-.proj--lead h3{font-size:var(--t-display)}
-html[dir="rtl"] .proj h3{font-weight:700;text-transform:none;line-height:1.3}
-.proj h3 a{color:var(--ice);text-decoration:none}
-.proj h3 .arr{color:var(--crimson-text)}
-#work .proj .gain-k{color:var(--mr-paper);background:var(--mr-red)}
-.proj .gain-k{position:relative;z-index:1;margin-bottom:-6px;display:inline-block;width:max-content;padding:4px 8px;background:var(--mr-red);color:var(--mr-paper);border:0;
-  font-family:var(--font-mono);font-weight:700;font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;line-height:1.2;transform:rotate(-2deg)}
-html[dir="rtl"] .proj .gain-k{letter-spacing:0;text-transform:none;transform:rotate(2deg)}
-.proj .gain{display:block;padding:var(--s-3) var(--s-4);background:var(--plum);border:0;border-inline-start:3px solid var(--mr-red);color:var(--ice)}
-.proj .gain::before,.proj .gain::after{display:none}
-.proj .actions a{font-family:var(--font-body);font-weight:600;font-size:var(--t-ui);letter-spacing:0;text-transform:none;color:var(--ice);
-  display:inline-flex;align-items:center;gap:8px;min-height:44px;
-  text-decoration:underline;text-decoration-color:var(--crimson);text-decoration-thickness:2px;text-underline-offset:4px;border:0;background:none}
-.proj .actions a>span[aria-hidden]{display:inline-grid;place-items:center;width:20px;height:20px;background:var(--ice);color:var(--void);font-size:var(--t-label);text-decoration:none}
-.proj .actions{border-top:2px solid var(--edge)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* the other works: ruled rows, each led by a red "+" */
 /* the rule and the padding only where the row is a box (under 720px; above it .work-demo is display:contents and a border on it is drawn nowhere, but vbugs measured its text against it, 2026-11-27) */
-@media (max-width:599px){.work-foot .work-demo{border-top:1px solid var(--hairline-2);padding-block:var(--s-3)}}
-.work-foot .work-demo>span:first-child::before{content:"+ ";content:"+ " / "";font-family:var(--font-mono);font-weight:700;color:var(--crimson-text)}
-.work-foot .work-links a{color:var(--ice);text-decoration-color:var(--crimson);text-decoration-thickness:2px;text-underline-offset:4px}
+
+
+
 .work-foot .scene-link{display:inline-flex;align-items:center;min-height:52px;padding:var(--s-3) var(--card-pad);margin-top:var(--s-4);
   background:var(--teal);color:var(--on-teal);border:2px solid var(--mr-ink);box-shadow:calc(var(--drop-6) * var(--dx)) var(--drop-6) 0 var(--drop);text-decoration:none;
   font-family:var(--f-disp);font-weight:900;text-transform:uppercase;letter-spacing:var(--tr-ui);font-size:var(--t-small);
@@ -5116,13 +5022,13 @@ html[dir="rtl"] .footer nav a{letter-spacing:0;text-transform:none}
 .m-contact,.mobile-menu .menu-acts{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @media (max-width:599px){.m-contact{background:var(--void);border-top:2px solid var(--edge)}}
 /* the visitor's line: its tape sits over the well's top edge */
-.proj .gain-k{z-index:6}
-.proj .body a.gain>span:first-child,.proj .body p.gain{border-inline-start:0;padding-inline-start:0}
-.proj .body .gain{padding:var(--s-3) var(--s-4);border-inline-start:3px solid var(--mr-red)}
+
+
+
 /* the founder's links: square chips with room inside */
 .fd-links a{padding:0 var(--s-3)!important;text-decoration:none}
 /* phone width: a 24px bar, the host truncated with an ellipsis */
-@media (max-width:599px){.proj .thumb,.proj .thumb:has(.shot),html[dir="rtl"] .proj .thumb:is(*,:has(.shot)){--bar:24px}}
+
 /* the build bar fills once as the offer arrives (five cells, five working days), then stays; with reduced motion it is filled at once */
 @media (prefers-reduced-motion:no-preference){
   .js-ready #apercu.reveal:not(.in) .ptl-build .ptl-m i{background:transparent}
@@ -5155,9 +5061,9 @@ main.wrap .btn.btn.btn{min-height:52px}
   .faq-item .faq-mark{width:28px;height:28px}
   .faq-item .faq-a{margin:0 var(--s-3) var(--s-3);padding-inline-start:var(--s-3)}
   #founder .founder-card{padding:var(--s-7) var(--card-pad) var(--card-pad)!important}
-  .work-foot .work-demo{padding-block:var(--s-2)}
+  
   .work-foot .scene-link{margin-top:var(--s-3)}
-  .proj .body .gain{padding:var(--s-2) var(--s-3)}
+  
   .tier-pop .t-pop{top:-14px}
   .footer,footer.footer{padding-top:calc(30px + var(--s-4))!important;margin-top:var(--s-6)}
   .footer::before{height:30px}
@@ -5177,10 +5083,10 @@ main.wrap .btn.btn.btn{min-height:52px}
   #apercu .ptl-d{padding:var(--s-1) var(--s-2)}
 }
 @media (max-width:599px){
-  .work-foot .work-demo{padding-block:0 var(--s-1)}
+  
   .work-foot .scene-link{margin-top:var(--s-2);padding-inline:var(--card-pad);letter-spacing:0}
-  .proj .gain-k{margin-bottom:-4px}
-  .proj .actions{padding-top:0}
+  
+  
 }
 /* tablet and phone, continued: the portals' seam, the offer's readout, the proof, the FAQ and the footer keep the old rows' height */
 @media (max-width:959px){
@@ -5190,7 +5096,7 @@ main.wrap .btn.btn.btn{min-height:52px}
   .offer>.kicker,html[dir="ltr"] .offer>.kicker{margin:var(--s-4) 0 var(--s-3)}
   main.wrap>section.proof{padding-block:var(--s-3)}
   .proof .cl{min-height:44px;padding:var(--s-1) var(--s-2)}
-  .proj .thumb,.proj .thumb:has(.shot),html[dir="rtl"] .proj .thumb:is(*,:has(.shot)){--bar:24px}
+  
   .faq-list .faq-item{margin-bottom:var(--s-2)}
   .faq-item>summary{padding:var(--s-3)!important}
   .faq-item>summary .q{font-size:var(--t-ui);line-height:1.35}
@@ -5219,7 +5125,7 @@ main.wrap .btn.btn.btn{min-height:52px}
 .navbar .logo .wm-t{font-size:var(--t-lead)}
 @media (max-width:599px){
   .navbar .logo .wm-t{font-size:var(--t-ui)}
-  .proj--lead h3,#apercu h3{font-size:var(--t-title)}
+  #apercu h3{font-size:var(--t-title)}
   .btn.btn.btn{padding-inline:var(--card-pad)}
 }
 /* the footer is the console in both themes: its small print reads parchment-2 on the ink whatever the theme tokens say (8.1:1) */
@@ -5499,3 +5405,11 @@ html[dir="rtl"] .jump-btn{font-family:var(--font-ar-body)}
 @media (hover:hover){.jump-btn:hover{border-color:var(--ice)}}
 .jump-row{display:flex;align-items:center;gap:var(--s-3);width:100%;min-height:52px;margin:var(--s-1) 0 var(--s-2);padding:0 var(--s-4);background:transparent;border:2px solid var(--edge);border-radius:0;color:var(--ice);font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);text-align:start;cursor:pointer}
 html[dir="rtl"] .jump-row{font-family:var(--font-ar-body)}
+
+/* Réalisations: the case stack's own sheet is assets/work-stack.css, loaded with its script by carry.js; here only the
+   skip link and the list the dossiers make without that script (owner, 2026-12-07) */
+.ws-skip:focus-visible{position:static;width:auto;height:auto;margin:0 0 var(--s-3);overflow:visible;clip:auto;white-space:normal;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-4);background:var(--nl-cream);color:var(--nl-ink);border:2px solid var(--nl-ink);font-weight:700;outline:3px solid var(--nl-teal);outline-offset:2px}
+/* no script: the dossiers as a list of cards */
+.ws:not(.ws--on) .ws-dossier{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--s-4)}
+.ws:not(.ws--on) .proj-ws{background:var(--nl-ink);color:var(--nl-on-dark);border:2px solid var(--nl-ink);padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-2)}
+.ws-skip:not(:focus-visible){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
