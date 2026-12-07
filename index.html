@@ -311,12 +311,12 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="assets/fonts.css?v=202612061326">
+<link rel="stylesheet" href="assets/fonts.css?v=202612071324">
 <!-- themes first: theme blocks are :root[data-theme] (0,2,0); styles.css only reads them -->
-<link rel="stylesheet" href="assets/themes.css?v=202612061326">
+<link rel="stylesheet" href="assets/themes.css?v=202612071324">
 <!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
      the full sheet loads right before <main>, below -->
-<link rel="stylesheet" href="assets/home-first.css?v=202612061326">
+<link rel="stylesheet" href="assets/home-first.css?v=202612071324">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -497,8 +497,8 @@
      (the empty script makes Firefox wait too). scripts/build-first.mjs says
      more. (menu.css came again after it until 2026-11-28, when the menu
      moved to the Studio.) -->
-<link rel="stylesheet" href="assets/styles.css?v=202612061326">
-<link rel="stylesheet" href="assets/hero/hero.css?v=202612061326">
+<link rel="stylesheet" href="assets/styles.css?v=202612071324">
+<link rel="stylesheet" href="assets/hero/hero.css?v=202612071324">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -570,15 +570,9 @@
     <div class="nh-strip" aria-hidden="true"><b>NUMIDEA LABS</b><i></i><span>04:58</span><i></i><b lang="ar">نوميديا</b></div>
   </section>
 
-  <!-- ================= PROLOGUE: the dawn studio (assets/dawn/dawn.js) =================
-       The home's first screen until 2026-12-05; now the prologue under the hero (owner). carry.js loads
-       dawn.css and dawn.js when the stage nears the screen; until then the poster shows, framed by hero.css. -->
-  <section class="prologue" aria-labelledby="prologue-h">
-    <h2 class="prologue-h" id="prologue-h" data-i18n="hero.prologue">Prologue · avant l’aube</h2>
-    <div class="dawn">
-      <img class="dawn__poster" src="assets/dawn/poster-720.webp" srcset="assets/dawn/poster-720.webp 720w, assets/dawn/poster-1200.webp 1200w" sizes="(min-width:960px) 46vw, 92vw" alt="L’atelier de Yasser avant l’aube : une lampe de bureau éclaire un dessin inachevé, Kūro le chat noir est assis à côté d’un tiroir entrouvert." data-i18n-alt="dawn.alt" width="1200" height="1000" decoding="async" fetchpriority="low">
-    </div>
-  </section>
+  <!-- PROLOGUE « Avant l'aube » (the dawn studio game, assets/dawn/): taken off the home (owner, 2026-12-07). Its files stay in
+       assets/dawn/ and carry.js still starts it wherever a .dawn stage exists, so putting the section back brings it back as it was
+       (git history: this file before 2026-12-07). -->
   <!-- ================= PROOF ================= -->
   <section class="proof reveal" aria-labelledby="proof-h">
     <span class="kicker" id="proof-h" data-i18n="proof.kicker">Preuves</span>
@@ -1538,10 +1532,10 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="assets/i18n/fr.js?v=202612061326" defer></script>
+<script src="assets/i18n/fr.js?v=202612071324" defer></script>
 
-<script src="assets/app.js?v=202612061326" defer></script>
-<script src="assets/carry.js?v=202612061326" defer></script>
+<script src="assets/app.js?v=202612071324" defer></script>
+<script src="assets/carry.js?v=202612071324" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">
