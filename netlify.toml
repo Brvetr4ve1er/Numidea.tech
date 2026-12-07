@@ -40,6 +40,23 @@
   force = true
   query = {lang = "ar"}
 
+# The portfolio sheet in English and Arabic (live QA 2026-12-07): /scene/?lang=en|ar is served the sheet already
+# written in that language (scene/en.html, ar.html, scripts/build-scene.mjs) at the same address. Forced, since
+# scene/index.html exists. Same rule as middleware.js on Vercel.
+[[redirects]]
+  from = "/scene/"
+  to = "/scene/en.html"
+  status = 200
+  force = true
+  query = {lang = "en"}
+
+[[redirects]]
+  from = "/scene/"
+  to = "/scene/ar.html"
+  status = 200
+  force = true
+  query = {lang = "ar"}
+
 [[redirects]]
   from = "/en/*"
   to = "/:splat"

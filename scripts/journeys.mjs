@@ -11,7 +11,10 @@
  *  1. links: every counter link (comptoir/) on an English or Arabic page carries that page's lang= (in the HTML itself)
  *  2. en / ar lesson → counter: "put it in the bag" lands on the counter in the same language and direction, one item,
  *     and still does after a reload
- *  3. the English portfolio (/scene/?lang=en) is English in the HTML before scripts: html lang, h1, og:title
+ *  3. the English portfolio (/scene/?lang=en) is English in the HTML before scripts: html lang, h1, og:title. Served
+ *     locally, the repository has no host rules, so it reads scene/en.html, the file the host serves at that address
+ *     (middleware.js, netlify.toml); with BASE_URL, the address itself
+ *  3b. the EN and AR banking lessons ship their stop picker (options, act groups) in their own language
  *  4. the mobile menu: keyboard in, Tab stays inside, Escape returns focus to its button
  *  5. EUR e-commerce estimate → the contact message → the outgoing WhatsApp draft carry the same words
  * A check named in KNOWN is a finding still open on the trunk: it is reported, and does not fail the run. The pull
@@ -22,9 +25,7 @@ import { join, relative } from 'node:path';
 import { serve, launch } from './lib/serve.mjs';
 import { ROOT } from './site.mjs';
 
-const KNOWN = new Set([
-  'portfolio-locale',   // finding 3: the scene's locale is applied by script, not in the HTML (own PR)
-]);
+const KNOWN = new Set([]);
 
 const fails = [], known = [];
 const row = (id, name, pass, observed) => {
@@ -83,11 +84,25 @@ await run('portfolio-locale', 'English portfolio is English in the HTML and the 
   const c = await ctx('en', false);
   try {
     const p = await c.newPage();
-    await visit(p, 'scene/?lang=en#alliance');
+    await visit(p, own ? 'scene/en.html?lang=en#alliance' : 'scene/?lang=en#alliance');
     const got = { lang: await p.locator('html').getAttribute('lang'), heading: await p.locator('h1').first().innerText(), share_title: (await p.locator('meta[property="og:title"]').getAttribute('content')) || '' };
     return [got.lang === 'en' && ![got.heading, got.share_title].some((x) => /réalisations/i.test(x)), got];
   } finally { await c.close(); }
 });
+
+/* 3b. the lessons' stop picker, scripts off */
+for (const lang of ['en', 'ar']) {
+  await run('picker-' + lang, `${lang} banking lesson picker is in its language before scripts`, async () => {
+    const c = await ctx(lang, false);
+    try {
+      const p = await c.newPage();
+      await visit(p, `${lang}/hub/lanterne/banque.html`);
+      const got = await p.evaluate(() => ({ first_group: document.querySelector('[data-lt-jump] optgroup')?.label || '', first_option: document.querySelector('[data-lt-jump] option')?.textContent || '' }));
+      const fr = /Acte|La porte|Débuter/;
+      return [!!got.first_option && !fr.test(got.first_group) && !fr.test(got.first_option), got];
+    } finally { await c.close(); }
+  });
+}
 
 /* 4. the mobile menu, keyboard only */
 await run('menu', 'mobile menu keyboard round-trip', async () => {
