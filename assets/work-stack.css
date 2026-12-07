@@ -106,3 +106,12 @@ html[dir="rtl"] .proj-ws h3{font-family:var(--font-ar-display)}
   .ws--on .proj-ws .actions a{flex:1;border:1px solid #4a423b;border-radius:var(--rad-2);padding:0 10px}
 }
 @media (prefers-reduced-motion:reduce){.ws-rec::before,.ws-crt.ws-blip .ws-stage{animation:none}.ws-cur span{transition:none}}
+/* contrast (publisher, 2026-12-07; the round-37 sweep read 3.1-3.7:1 on the index's numbers and hosts, grey on the dark panel):
+   the number takes the panel's muted ink and the host its full strength */
+.ws-ix button i{color:var(--ws-mute)}
+.ws-ix small{opacity:1}
+/* the card tabs likewise: host and number in plain ink (the screen's scanlines darken the kraft under them: ink holds 6:1 through it), and the shade that darkens the cards behind
+   covers the screenshot, not the tab */
+.ws-tab span{opacity:1;color:var(--nl-ink)}
+.ws-tab em{color:var(--nl-ink)}
+.ws-card::after{inset:var(--ws-tab) 0 0}

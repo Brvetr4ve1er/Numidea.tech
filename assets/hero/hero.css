@@ -210,3 +210,9 @@ main.wrap>section.prologue{padding-block:var(--s-8) var(--s-6)}
 }
 /* a phone held sideways: the terminal and the letter keep a tablet's width, so the screen and its keys fit the height */
 @media (max-width:959.98px) and (min-width:600px) and (max-height:500px){.nt,.nh-letter{max-width:560px}}
+/* legibility on the sky (publisher, 2026-12-07; the round-37 sweep read 2.5-2.8:1 for the name and under 4.5:1 for the small print):
+   the kraft wash also covers the offer column, strongest at its edge and gone by the figure; on phones the offer sits under the picture,
+   so the wash is even; the name takes the deep red (4:1 on the sky, 3:1 is the floor for large type) */
+main.wrap>section.nh{--nh-wash:linear-gradient(to right,rgb(216 203 184/.9),rgb(216 203 184/.8) 34%,rgb(216 203 184/.4) 56%,rgb(216 203 184/0) 74%),linear-gradient(to top,rgb(216 203 184/.86),rgb(216 203 184/.55) 26%,rgb(216 203 184/0) 52%)}
+@media (max-width:959.98px){main.wrap>section.nh{--nh-wash:linear-gradient(rgb(216 203 184/.86),rgb(216 203 184/.86))}}
+.nh-n1{color:var(--nl-red-deep)}
