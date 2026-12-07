@@ -1469,6 +1469,7 @@ runtimeDeps.length
     'workspacehq/embed/assets/audio': 1645 * kB, // 1,494,807 on 2026-10-31 (music2.mp3)
   };
   const FILES = {
+    'assets/intro/home.mp4': 1321 * kB,  // 1,200,570 on 2026-12-07: the home intro, 4 s 1920x1080 H.264 CRF 22, silent (owner: full quality), +10%
     'assets/cv_yasser_hamisse_2026.pdf': 378 * kB,   // 343,053 on 2026-10-31
     // the Librairie's shell and kit, its sheet and the radio moved out of hub/app.js (2026-11-21, measured + 10%)
     'hub/lanterne.js': 63 * kB,        // 2026-12-05: 62,269, the Menu's comfort switches (9tf75d; owner: raise the small ones); before: 61 kB at 60,302
