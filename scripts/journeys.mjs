@@ -1,0 +1,134 @@
+#!/usr/bin/env node
+/**
+ * Visitor journeys across pages, checked in a browser (`npm run journeys`, live QA review of 2026-12-07).
+ * Read-only: nothing is sent, ordered or paid. The counter's bag lives in a throwaway browser context, and the
+ * WhatsApp hand-off is stopped after the link is built.
+ *
+ *   npm run journeys                          the repository, served locally
+ *   BASE_URL=https://<preview>/ npm run journeys   a Vercel preview or the live site
+ *
+ * The checks (ported from the review's check_journeys.py, kept with its live baseline in audit/qa-2026-12-07/):
+ *  1. links: every counter link (comptoir/) on an English or Arabic page carries that page's lang= (in the HTML itself)
+ *  2. en / ar lesson → counter: "put it in the bag" lands on the counter in the same language and direction, one item,
+ *     and still does after a reload
+ *  3. the English portfolio (/scene/?lang=en) is English in the HTML before scripts: html lang, h1, og:title
+ *  4. the mobile menu: keyboard in, Tab stays inside, Escape returns focus to its button
+ *  5. EUR e-commerce estimate → the contact message → the outgoing WhatsApp draft carry the same words
+ * A check named in KNOWN is a finding still open on the trunk: it is reported, and does not fail the run. The pull
+ * request that fixes it takes it out of KNOWN, so it cannot come back.
+ */
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { serve, launch } from './lib/serve.mjs';
+import { ROOT } from './site.mjs';
+
+const KNOWN = new Set([
+  'portfolio-locale',   // finding 3: the scene's locale is applied by script, not in the HTML (own PR)
+]);
+
+const fails = [], known = [];
+const row = (id, name, pass, observed) => {
+  const k = !pass && KNOWN.has(id);
+  console.log(`${pass ? '✓' : k ? '·' : '✗'} ${name}${pass ? '' : k ? ' (known, open)' : ''}  ${JSON.stringify(observed)}`);
+  if (!pass) (k ? known : fails).push(name);
+};
+const run = async (id, name, fn) => { try { const [p, o] = await fn(); row(id, name, p, o); } catch (e) { row(id, name, false, String(e).slice(0, 300)); } };
+
+/* 1. the counter links in the built HTML (no browser) */
+const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : []; });
+await run('links', 'counter links carry the page language', async () => {
+  const bad = [];
+  let n = 0;
+  for (const lang of ['en', 'ar']) for (const f of walk(join(ROOT, lang))) {
+    for (const [, u] of readFileSync(f, 'utf8').matchAll(/\shref="([^"]*comptoir\/[^"]*)"/g)) {
+      n++;
+      const q = new URLSearchParams((u.split('?')[1] || '').split('#')[0].replace(/&amp;/g, '&'));
+      if (q.get('lang') !== lang) bad.push(`${relative(ROOT, f)}: ${u}`);
+    }
+  }
+  return [n > 0 && !bad.length, { links: n, without_lang: bad.slice(0, 6) }];
+});
+
+const own = !process.env.BASE_URL;
+const srv = own ? await serve(undefined, { fallback404: true }) : null;
+const BASE = (process.env.BASE_URL || srv.base).replace(/\/?$/, '/');
+const b = await launch();
+const ctx = (lang = 'en', js = true) => b.newContext({ locale: lang, javaScriptEnabled: js, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+const visit = async (p, path) => { await p.goto(new URL(path, BASE).href, { waitUntil: 'domcontentloaded', timeout: 20000 }); p.setDefaultTimeout(6000); };
+
+/* 2. lesson → counter, same language, survives a reload */
+for (const lang of ['en', 'ar']) {
+  await run('counter-' + lang, `${lang} lesson → same-language counter`, async () => {
+    const c = await ctx(lang);
+    try {
+      const p = await c.newPage();
+      await visit(p, `${lang}/hub/lanterne/banque.html`);
+      const href = await p.locator('main a[href*="comptoir/"][href*="add="]').last().getAttribute('href');
+      await p.goto(new URL(href, p.url()).href, { waitUntil: 'domcontentloaded' });
+      const read = async () => {
+        await p.locator('#c-sum li').first().waitFor({ state: 'attached' });
+        return p.evaluate(() => ({ locale: document.documentElement.lang, direction: getComputedStyle(document.documentElement).direction, title: document.querySelector('h1').innerText, quantity: (document.querySelector('#c-bag').innerText.split('\n')[1] || '').trim(), url: location.search }));
+      };
+      const first = await read();
+      await p.reload({ waitUntil: 'domcontentloaded' });
+      const again = await read();
+      const good = (g) => g.locale === lang && g.direction === (lang === 'ar' ? 'rtl' : 'ltr') && g.quantity === '1';
+      return [good(first) && good(again), { first, after_reload: again }];
+    } finally { await c.close(); }
+  });
+}
+
+/* 3. the English portfolio, scripts off: what a share preview and a crawler read */
+await run('portfolio-locale', 'English portfolio is English in the HTML and the share preview', async () => {
+  const c = await ctx('en', false);
+  try {
+    const p = await c.newPage();
+    await visit(p, 'scene/?lang=en#alliance');
+    const got = { lang: await p.locator('html').getAttribute('lang'), heading: await p.locator('h1').first().innerText(), share_title: (await p.locator('meta[property="og:title"]').getAttribute('content')) || '' };
+    return [got.lang === 'en' && ![got.heading, got.share_title].some((x) => /réalisations/i.test(x)), got];
+  } finally { await c.close(); }
+});
+
+/* 4. the mobile menu, keyboard only */
+await run('menu', 'mobile menu keyboard round-trip', async () => {
+  const c = await ctx();
+  try {
+    const p = await c.newPage();
+    await visit(p, 'en/');
+    const m = p.locator('button.menu-toggle');
+    await m.focus(); await m.press('Enter');
+    await p.locator('#mobile-menu :focus').waitFor({ state: 'attached' });
+    await p.keyboard.press('Tab');
+    const trapped = await p.evaluate(() => document.querySelector('#mobile-menu').contains(document.activeElement));
+    await p.keyboard.press('Escape');
+    await p.locator('.menu-toggle:focus').waitFor({ state: 'attached' });
+    return [trapped, { tab_kept_focus_in_menu: trapped, escape_restored_focus: true }];
+  } finally { await c.close(); }
+});
+
+/* 5. the estimate's words reach the WhatsApp draft (the navigation is cancelled: nothing is sent) */
+await run('quote', 'EUR e-commerce estimate → WhatsApp draft', async () => {
+  const c = await ctx();
+  try {
+    const p = await c.newPage();
+    await visit(p, 'en/');
+    await p.evaluate(() => {
+      const d = document.querySelector('#pricing details:has(#est-range)'); if (d) d.open = true;
+      for (const [n, v] of [['pr-cur', 'EUR'], ['est-type', 'ecommerce'], ['est-pace', 'rush']]) document.querySelector(`#pricing input[name="${n}"][value="${v}"]`).click();
+    });
+    await p.locator('#est-cta').evaluate((a) => a.click());
+    await p.waitForFunction(() => document.querySelector('#f-message').value.includes('€'));
+    const out = await p.evaluate(() => {
+      const a = document.querySelector('#form-wa-send');
+      a.addEventListener('click', (e) => e.preventDefault(), { once: true });
+      a.click();
+      return { draft: document.querySelector('#f-message').value, outgoing: new URL(a.href).searchParams.get('text') };
+    });
+    return [(out.outgoing || '').includes(out.draft) && out.draft.includes('60 products') && out.draft.includes('Accelerated'), out];
+  } finally { await c.close(); }
+});
+
+await b.close();
+if (srv) await srv.close();
+console.log(`\n${fails.length ? '✗' : '✓'} journeys against ${own ? 'the repository' : BASE}: ${fails.length} failed${known.length ? `, ${known.length} known and open (${known.join('; ')})` : ''}`);
+process.exit(fails.length ? 1 : 0);

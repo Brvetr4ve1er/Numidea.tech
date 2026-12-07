@@ -468,6 +468,17 @@ const relTo = (fromDir, to) => { const r = posix.relative(fromDir, to.replace(/\
 /* a page's links, written for its language: a language link (?lang=xx) goes to that language's page; on an English or
    Arabic page, a link to another page that exists in the three languages stays relative (it lands on the same
    language's), and any other address (art, sheets, scripts, the pages kept in French) is re-pointed at the French tree */
+/* the counter (comptoir/) is one French page that speaks ?lang=en|ar: every link to it from an English or Arabic page
+   carries that language next to its add= and from=, so a visitor lands at the counter in the language they were reading
+   (live QA 2026-12-07: EN and AR "put it in the bag" landed on a French LTR counter). One builder, for every counter link. */
+const COUNTER = 'comptoir/index.html';
+export function counterQuery(q, lang) {
+  if (lang === 'fr') return q;
+  const [, query = '', hash = ''] = /^(?:\?([^#]*))?(#.*)?$/.exec(q || '') || [];
+  const parts = query.split(/&amp;|&/).filter((p) => p && !/^lang=/.test(p));
+  parts.push('lang=' + lang);
+  return '?' + parts.join('&amp;') + hash;
+}
 function relink(h, frFile, lang) {
   const frDir = posix.dirname(frFile), myDir = lang === 'fr' ? frDir : posix.join(lang, frDir);
   const one = (u) => {
@@ -478,7 +489,8 @@ function relink(h, frFile, lang) {
     const to = posix.normalize(posix.join(frDir, m[1]));
     const page = dirish ? posix.join(to, 'index.html') : to;
     if (LOCALIZED.has(page.replace(/^\.\//, ''))) return u;
-    return relTo(myDir, dirish ? (to === '.' ? '' : to + '/') : to) + m[2];
+    const tail = page === COUNTER ? counterQuery(m[2], lang) : m[2];
+    return relTo(myDir, dirish ? (to === '.' ? '' : to + '/') : to) + tail;
   };
   h = h.replace(/(\s(?:href|src|poster|data-href|data-src|data-zoom|data-lt-zoom|data-full|data-anim)=")([^"]*)"/g, (all, a, u) => `${a}${one(u)}"`);
   return h.replace(/(\ssrcset=")([^"]*)"/g, (all, a, v) => `${a}${v.split(',').map((c) => c.replace(/^(\s*)(\S+)/, (x, sp, u) => sp + one(u))).join(',')}"`);
