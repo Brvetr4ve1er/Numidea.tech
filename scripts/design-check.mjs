@@ -53,6 +53,9 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import { serve, launch } from './lib/serve.mjs';
 import { ROOT } from './site.mjs';
+// the home plays its intro on every load (hub/intro.js): the page is measured on the page, not under the overlay
+const introDone = (p) => p.waitForFunction(() => !document.querySelector('.nx-intro:not([hidden])'), null, { timeout: 20000 }).catch(() => {});
+
 
 const PAGES = ['/', '/en/', '/ar/', '/tarifs/', '/ar/tarifs/'];
 const VIEWS = [[1440, 900], [390, 844]];
@@ -438,6 +441,7 @@ for (const path of PAGES) {
     const ctx = await br.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     await p.goto(srv.base + path, { waitUntil: 'networkidle' }).catch(() => {});
+    await introDone(p);
     await p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 25)); } window.scrollTo(0, 0); });
     await p.waitForTimeout(300);
     const m = await p.evaluate(measure);
@@ -472,13 +476,13 @@ for (const path of PAGES) {
       for (const r of rows) {
         await p.evaluate((i) => window.scrollTo(0, Math.max(0, +document.querySelector(`[data-dc="${i}"]`).getBoundingClientRect().top + scrollY - innerHeight / 2)), r.i);
         await p.waitForTimeout(30);
-        const box = await p.evaluate((i) => { const e = document.querySelector(`[data-dc="${i}"]`); const rg = document.createRange(); rg.selectNodeContents([...e.childNodes].find((c) => c.nodeType === 3 && c.nodeValue.trim().length > 2)); const b = rg.getBoundingClientRect(); const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); const seen = !!hit && (e === hit || e.contains(hit) || hit.contains(e)); e.__col = e.style.color; e.style.setProperty('color', 'transparent', 'important'); e.style.setProperty('text-shadow', 'none', 'important'); e.style.setProperty('-webkit-text-fill-color', 'transparent', 'important'); return { x: b.left, y: b.top, w: b.width, h: b.height, seen }; }, r.i);
+        const box = await p.evaluate((i) => { const e = document.querySelector(`[data-dc="${i}"]`); const rg = document.createRange(); rg.selectNodeContents([...e.childNodes].find((c) => c.nodeType === 3 && c.nodeValue.trim().length > 2)); const b = rg.getBoundingClientRect(); const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); const seen = !!hit && (e === hit || e.contains(hit) || hit.contains(e)); const col = getComputedStyle(e).color; e.__col = e.style.color; e.style.setProperty('color', 'transparent', 'important'); e.style.setProperty('text-shadow', 'none', 'important'); e.style.setProperty('-webkit-text-fill-color', 'transparent', 'important'); return { x: b.left, y: b.top, w: b.width, h: b.height, seen, col }; }, r.i);
         let ok = box.seen && box.w > 8 && box.h > 6 && box.y >= 0 && box.y + box.h <= h && box.x >= 0 && box.x + box.w <= w;
         let png;
         if (ok) png = await p.screenshot({ clip: { x: Math.floor(box.x), y: Math.floor(box.y), width: Math.ceil(box.w), height: Math.ceil(box.h) } }).catch(() => null);
         await p.evaluate((i) => { const e = document.querySelector(`[data-dc="${i}"]`); e.style.removeProperty('color'); e.style.removeProperty('text-shadow'); e.style.removeProperty('-webkit-text-fill-color'); if (e.__col) e.style.color = e.__col; }, r.i);
         if (!png) continue;
-        const fg = rgbOf(r.color);
+        const fg = rgbOf(box.col || r.color);   // the colour as it is at the screenshot: a scroll-driven state (the case stack's index) has moved since the list was made
         if (!fg) continue;
         const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
         const cs = [];
@@ -514,6 +518,7 @@ console.log(`hover: ${hoverSeen.size} :hover selectors outside @media (hover: ho
       const ctx = await br.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce', hasTouch: true, isMobile: w < 700 });
       const p = await ctx.newPage();
       await p.goto(srv.base + path, { waitUntil: 'networkidle' }).catch(() => {});
+      await introDone(p);
       const total = await p.evaluate(() => document.documentElement.scrollHeight);
       const stops = [];
       for (let y = 0; y < total; y += Math.round(h * 0.6)) stops.push(y);
@@ -542,6 +547,7 @@ for (const path of ['/', '/en/', '/ar/']) {
     const ctx = await br.newContext({ viewport: { width: w, height: 800 }, reducedMotion: 'reduce', isMobile: true, hasTouch: true });
     const p = await ctx.newPage();
     await p.goto(srv.base + path, { waitUntil: 'load' }).catch(() => {});
+    await introDone(p);
     await p.waitForTimeout(250);
     const r = await p.evaluate(() => { const els = [...document.querySelectorAll('.offer-h, .offer-h em, .offer-cta .btn')]; if (els.length < 4) return null; const vw = document.documentElement.clientWidth; return els.map((e) => { const a = e.getBoundingClientRect(); return { k: e.className || e.tagName.toLowerCase(), left: Math.round(a.left), right: Math.round(a.right), vw }; }).filter((x) => x.left < 0 || x.right > x.vw); });
     if (!r) fails.push(`offer ${path} @${w}: no .offer-h with its accent and two .offer-cta buttons`);
@@ -557,6 +563,7 @@ console.log('offer: the h1 and its two buttons inside the screen, fr/en/ar at 32
     const ctx = await br.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     await p.goto(srv.base + path, { waitUntil: 'networkidle' }).catch(() => {});
+    await introDone(p);
     await p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 25)); } window.scrollTo(0, 0); });
     await p.waitForTimeout(300);
     const r = await p.evaluate(rtlMeasure);
@@ -599,6 +606,7 @@ const HOME_H = { 390: 14698, 768: 12327 };   // 2026-12-06 (owner's choice): the
       const ctx = await br.newContext({ viewport: { width: w, height: 834 }, reducedMotion: 'reduce', isMobile: true, hasTouch: true });
       const p = await ctx.newPage();
       await p.goto(srv.base + path, { waitUntil: 'load' }).catch(() => {});
+      await introDone(p);
       await p.evaluate(() => document.fonts.ready);
       await p.waitForTimeout(200);
       const hit = await p.evaluate(() => {
@@ -617,6 +625,7 @@ const HOME_H = { 390: 14698, 768: 12327 };   // 2026-12-06 (owner's choice): the
     const ctx = await br.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce', isMobile: true, hasTouch: true });
     const p = await ctx.newPage();
     await p.goto(srv.base + '/', { waitUntil: 'networkidle' }).catch(() => {});
+    await introDone(p);
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(300);
     const H = await p.evaluate(() => document.documentElement.scrollHeight);
@@ -629,6 +638,7 @@ const HOME_H = { 390: 14698, 768: 12327 };   // 2026-12-06 (owner's choice): the
       const ctx = await br.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce', isMobile: true, hasTouch: true });
       const p = await ctx.newPage();
       await p.goto(srv.base + path, { waitUntil: 'load' }).catch(() => {});
+      await introDone(p);
       await p.waitForTimeout(250);
       const sw = await p.evaluate(() => document.documentElement.scrollWidth);
       if (sw > w) fails.push(`tablet ${path} @${w}: scrolls sideways (${sw}px in ${w})`);
@@ -642,6 +652,7 @@ const HOME_H = { 390: 14698, 768: 12327 };   // 2026-12-06 (owner's choice): the
     const ctx = await br.newContext({ viewport: { width: 1440, height: 900 } });
     const p = await ctx.newPage();
     await p.goto(srv.base + path, { waitUntil: 'load' }).catch(() => {});
+    await introDone(p);
     const empty = [];
     /* 2026-12-07: the work is a stack of cards (assets/work-stack.js); each card's capture must arrive once it is in front */
     const n = await p.evaluate(() => document.querySelectorAll('#ws .ws-card').length);
@@ -658,6 +669,7 @@ const HOME_H = { 390: 14698, 768: 12327 };   // 2026-12-06 (owner's choice): the
     const ctx = await br.newContext({ viewport: { width: 390, height: 664 }, reducedMotion: 'reduce', isMobile: true, hasTouch: true });
     const p = await ctx.newPage();
     await p.goto(srv.base + '/', { waitUntil: 'networkidle' }).catch(() => {});
+    await introDone(p);
     await p.evaluate(() => { document.querySelector('.price-est').open = true; });
     const top = await p.evaluate(() => document.querySelector('.price-est').getBoundingClientRect().top + scrollY);
     const hh = await p.evaluate(() => document.querySelector('.price-est').offsetHeight);

@@ -336,6 +336,14 @@ async function open(w, h, opts = {}) {
   });
   await watchCsp(p, (u, v) => csp.push((u.replace(B, '').split(/[?#]/)[0] || '/') + ': ' + v));
   await p.addInitScript(HELPERS);
+  // the home plays its intro on every load (hub/intro.js, data-once="always"): the page is inert under it and its keys end it. A path is
+  // tested on the page, not under the overlay, so each goto returns once the intro is over (the intro's own keyboard path, Skip and Esc, is not covered here)
+  const go0 = p.goto.bind(p);
+  p.goto = async (...a) => {
+    const r = await go0(...a);
+    await p.waitForFunction(() => { const d = document.documentElement.classList; return !d.contains('nx-intro-on') && !d.contains('nx-intro-pending') && !document.querySelector('.nx-intro:not([hidden])'); }, null, { timeout: 20000 }).catch(() => {});
+    return r;
+  };
   return { p, errs, csp, close: () => ctx.close() };
 }
 

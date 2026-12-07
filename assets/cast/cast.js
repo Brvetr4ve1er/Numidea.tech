@@ -600,7 +600,7 @@
     // from 960 a stepped-out dock is out of reach at once (inert), and back in reach only once it has slid in, so the
     // keyboard never lands on a card off the screen (2026-11-29, keys « covered for the pointer »)
     clearTimeout(apply.t);
-    if (hide && innerWidth >= 960) el.root.inert = true;
+    if (hide && innerWidth >= 960) { if (!el.root.inert) el.root.inert = true; }   // (no write when it already is: the browser logs one as a change)
     else if (el.root.inert) apply.t = setTimeout(function () { el.root.inert = false; }, RM ? 0 : 450); }
   function watchStages() {
     // the big stagings of the same characters: while one is on screen, the dock steps out

@@ -59,7 +59,8 @@
       document.removeEventListener('keydown', onKey, true);
       el.removeEventListener('click', onClick);
       mo.disconnect();
-      inerted.forEach(function (n) { n.inert = false; });
+      /* a stepped-away chat dock stays inert: its own code brings it back when it slides in */
+      inerted.forEach(function (n) { if (!(n.classList && n.classList.contains('is-away'))) n.inert = false; });
       el.classList.add('is-out');
       d.classList.remove('nx-intro-on');
       var gone = function () {
@@ -69,7 +70,13 @@
       };
       if (rm) gone(); else setTimeout(gone, 420);
       if (back && back !== document.body && document.contains(back)) back.focus({ preventScroll: true });
-      else { var m = document.getElementById('main'); if (m) m.focus({ preventScroll: true }); }
+      else {
+        /* nothing had focus before the overlay: leave it at the page's start, so the next Tab reaches the skip link (not the first stop inside <main>) */
+        var bd = document.body, had = bd.hasAttribute('tabindex');
+        if (!had) bd.setAttribute('tabindex', '-1');
+        bd.focus({ preventScroll: true });
+        if (!had) bd.removeAttribute('tabindex');
+      }
       document.dispatchEvent(new CustomEvent('intro:done', { detail: { key: key, skipped: !!skipped } }));
     }
     function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); end(true); } }
