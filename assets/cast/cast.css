@@ -45,10 +45,13 @@
 .cast-min:focus-visible{outline:3px solid var(--red);outline-offset:-6px}
 
 /* the body (2026-11-29 survey): a full-body pose stands where the card was, Kūro walks in and out on his side walk */
-.cast-pose{position:absolute;left:50%;bottom:-4px;width:120px;height:140px;margin-left:-60px;background:url(yasser-body.webp) calc(var(--pi,0) * -120px) 0/840px 140px no-repeat;
+.cast-pose{position:absolute;left:50%;bottom:-4px;width:120px;height:140px;margin-left:-60px;background:calc(var(--pi,0) * -120px) 0/840px 140px no-repeat;
   filter:drop-shadow(1.5px 0 0 var(--paper)) drop-shadow(-1.5px 0 0 var(--paper)) drop-shadow(0 -1.5px 0 var(--paper)) drop-shadow(4px 4px 0 var(--red));
   opacity:0;visibility:hidden;pointer-events:none;transform-origin:50% 100%}
 .cast-pose.is-flip{scale:-1 1}
+/* the body sheet (85 kB) is fetched the first time a pose is asked for, not on every page load (live QA 2026-12-07: a
+   visibility:hidden box still downloads its background); cast.js adds has-body, then shows the pose once it decoded */
+.cast-dock.has-body .cast-pose{background-image:url(yasser-body.webp)}
 .cast-dock.is-pose .cast-pose{opacity:1;visibility:visible}
 .cast-dock.is-pose .cast-card{opacity:0}
 .cast-pose.is-snap{animation:castSnap 200ms var(--out) both}

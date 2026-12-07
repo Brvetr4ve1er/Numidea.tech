@@ -225,8 +225,20 @@
 
   /* ---------- the body ---------- */
   // a full-body pose stands where the card was, then the card comes back; ms 0 holds it until unpose()
-  var poseNow = '', poseT = 0;
+  var poseNow = '', poseT = 0, bodyReady = false, bodyWait = null;
+  /* the body sheet loads on the first pose (or when the visitor reaches for the dock), not with every page: the head
+     (yasser.webp) is the one drawing painted at load. The pose waits for the sheet, 1.5 s at most */
+  function warmBody(then) {
+    if (bodyReady) { if (then) then(); return; }
+    if (then) bodyWait = then;
+    if (el.root.classList.contains('has-body')) return;
+    el.root.classList.add('has-body');
+    var im = new Image(), done = function () { if (bodyReady) return; bodyReady = true; var f = bodyWait; bodyWait = null; if (f) f(); };
+    im.onload = im.onerror = done; setTimeout(done, 1500);
+    im.src = BASE + 'yasser-body.webp';
+  }
   function pose(n, ms) {
+    if (!bodyReady) { warmBody(function () { pose(n, ms); }); return; }
     var i = YB.indexOf(n); if (i < 0 || !el.pose || el.root.classList.contains('is-min')) return;
     clearTimeout(poseT);
     if (poseNow !== n) { el.pose.style.setProperty('--pi', i); el.pose.classList.toggle('is-flip', n === 'point' && el.root.getAttribute('dir') !== 'rtl'); }
@@ -457,6 +469,7 @@
   function wire() {
     // the chat on every page (chat.js) owns the conversation: the dock's card opens it; the dock's own panel stays only
     // as the fallback for a page where chat.js did not load
+    ['pointerenter', 'focus', 'touchstart'].forEach(function (ev) { el.btn.addEventListener(ev, function () { warmBody(); }, { once: true, passive: true }); });
     el.btn.addEventListener('click', function () { lastAct = now(); hideSay(); if (W.NumideaChat) return W.NumideaChat.toggle(); isOpen() ? close(false) : open(); });
     // what the chat says, the dock plays: thinking, then the reply's face, gesture and Kūro's reaction; a failure shrugs
     W.addEventListener('numidea:chat', function (e) {
