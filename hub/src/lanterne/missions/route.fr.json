@@ -1,0 +1,757 @@
+{
+ "ui": {
+  "k": "Mission · {act}",
+  "goal": "À la fin, vous saurez",
+  "min": "≈ {n} min",
+  "steps": [
+   "L’exemple",
+   "L’entraînement",
+   "L’épreuve"
+  ],
+  "start": "Commencer la mission",
+  "resume": "Reprendre la mission",
+  "again": "Revoir la mission",
+  "close": "Replier",
+  "st": {
+   "todo": "à faire",
+   "done": "fait",
+   "score": "{n} sur {N}"
+  },
+  "done": "Mission accomplie : épreuve réussie à {n} sur {N}.",
+  "doneLow": "Épreuve passée à {n} sur {N}. Refaites l’entraînement, puis retentez-la.",
+  "method": "La méthode",
+  "watch": "Kūro résout un cas devant vous",
+  "exN": "Exemple {i} sur {N}",
+  "more": "La suite du raisonnement",
+  "nextEx": "Exemple suivant",
+  "toPractice": "À vous : l’entraînement",
+  "verdict": "Verdict",
+  "caseN": "Cas {i} sur {N}",
+  "check": "Valider",
+  "right": "Juste.",
+  "wrong": "Pas tout à fait.",
+  "retry": "Relisez le cas et choisissez encore.",
+  "clue": "L’indice qui trahit le cas :",
+  "nextCase": "Cas suivant",
+  "seeScore": "Voir le résultat",
+  "prScore": "{n} cas sur {N} justes du premier coup.",
+  "prPass": "C’est solide : place à l’épreuve, sans aide.",
+  "prFail": "Il en faut {p} sur {N}. Un autre tour, avec d’autres cas ?",
+  "prAgain": "Un autre tour, d’autres cas",
+  "toTransfer": "Passer à l’épreuve",
+  "toTransferAnyway": "Passer à l’épreuve quand même",
+  "trK": "Sans aide",
+  "trIntro": "Pas d’indice ni de correction avant la fin. Répondez à tout, puis comparez.",
+  "reasonLabel": "En une phrase : comment avez-vous décidé ?",
+  "reasonPh": "Par exemple : il me demande… alors je…",
+  "submit": "Rendre ma copie",
+  "missing": "Répondez d’abord à chaque cas.",
+  "trScore": "Épreuve : {n} sur {N}.",
+  "answer": "La bonne réponse :",
+  "yours": "Votre phrase",
+  "kuros": "La phrase de Kūro",
+  "noReason": "(vous n’avez rien écrit)",
+  "redo": "Refaire l’épreuve",
+  "redoPractice": "Retour à l’entraînement",
+  "from": {
+   "sms": "SMS",
+   "call": "Appel",
+   "wa": "WhatsApp",
+   "mail": "E-mail",
+   "app": "Dans l’appli",
+   "screen": "Écran du compte",
+   "note": "Situation",
+   "ad": "Site d’annonces"
+  },
+  "wait": "en attente",
+  "bal": "Solde affiché",
+  "fake": "Exemple inventé",
+  "def": "Défendable.",
+  "defNote": "Ce n’est pas le meilleur choix : cherchez mieux.",
+  "better": "Le meilleur geste :",
+  "srcK": "Sources, vérifiées le {d}"
+ },
+ "missions": {
+  "r1": {
+   "title": "Compter ses clients à rebours",
+   "goal": "Partir du nombre de clients voulus et remonter : combien de messages envoyer, à quel rythme par semaine, et quelle étape fuit (réponse ou signature) avant de changer quoi que ce soit.",
+   "min": 9,
+   "method": [
+    {
+     "h": "1. Remonter du but",
+     "t": "Messages nécessaires = clients voulus ÷ part qui répond ÷ part qui signe. On compte avec ses propres taux, pas avec ceux d’un autre."
+    },
+    {
+     "h": "2. Trouver la fuite",
+     "t": "On compare les étapes : messages → réponses → signatures. La plus faible fuit le plus. Baisser le prix ne fait pas plus répondre ; un meilleur premier message, oui."
+    },
+    {
+     "h": "3. Un rythme par semaine",
+     "t": "On divise le total du mois par les semaines : un chiffre qu’on peut faire un lundi matin, pas un but flou."
+    },
+    {
+     "h": "Ce que je fais",
+     "t": "Je calcule les messages à envoyer, je les divise par semaine, je note réponses et signatures, et je change l’étape qui fuit."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "note",
+      "from": "Selma, en route · exemple inventé",
+      "body": "Selma part une saison et veut 3 clients par mois. Jusqu’ici : 1 signature pour 40 messages.",
+      "clue": "1 signature pour 40 messages",
+      "qs": []
+     },
+     "steps": [
+      {
+       "h": "Le total",
+       "t": "3 clients × 40 messages = 120 messages dans le mois."
+      },
+      {
+       "h": "Le rythme",
+       "t": "120 messages ÷ 4 semaines = 30 messages par semaine."
+      },
+      {
+       "h": "Le geste",
+       "t": "Elle écrit 30 messages par semaine et note chaque réponse et chaque signature, pour savoir quelle étape améliorer."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "note",
+     "from": "Karim · exemple inventé",
+     "body": "Karim veut 3 clients ce mois-ci. Son rythme : 1 signature pour 40 messages.",
+     "clue": "1 signature pour 40 messages",
+     "qs": [
+      {
+       "ask": "Combien de messages doit-il envoyer ?",
+       "o": [
+        {
+         "t": "40",
+         "then": "Il en envoie 40 et obtient environ un client sur trois voulus.",
+         "why": "40 messages donnent 1 client, pas 3."
+        },
+        {
+         "t": "43",
+         "then": "Il ajoute les clients aux messages au lieu de les multiplier.",
+         "why": "Il faut multiplier : 3 × 40."
+        },
+        {
+         "t": "120",
+         "then": "Il sait ce qu’il doit faire et peut le répartir sur le mois.",
+         "why": "3 × 40 = 120.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Lina · exemple inventé",
+     "body": "Lina écrit à des gérants de boutique. 1 sur 4 répond ; parmi ceux qui répondent, 1 sur 5 signe. Elle veut 3 clients.",
+     "clue": "1 sur 4 répond",
+     "qs": [
+      {
+       "ask": "Combien de messages doit-elle envoyer ?",
+       "o": [
+        {
+         "t": "60",
+         "then": "Elle sait qu’il faut 4 × 5 = 20 messages par client.",
+         "why": "3 clients × 20 messages = 60.",
+         "ok": 1
+        },
+        {
+         "t": "15",
+         "then": "Elle oublie l’étape de réponse et envoie trop peu.",
+         "why": "15 = 3 × 5 ne compte que la signature."
+        },
+        {
+         "t": "24",
+         "then": "Elle additionne les taux au lieu de les multiplier.",
+         "why": "Les étapes se multiplient : 4 × 5."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Sami · exemple inventé",
+     "body": "Sami a envoyé 100 messages ce mois-ci : 30 réponses, 1 signature.",
+     "clue": "30 réponses, 1 signature",
+     "qs": [
+      {
+       "ask": "Quelle étape fuit le plus ?",
+       "o": [
+        {
+         "t": "Message → réponse : 30 sur 100, c’est peu",
+         "then": "Il réécrit ses messages alors que 30 % répondent déjà.",
+         "why": "30 % de réponses n’est pas la fuite."
+        },
+        {
+         "t": "Réponse → signature : 1 sur 30",
+         "then": "Il revoit ce qu’il dit après la réponse : prix, devis, délai.",
+         "why": "30 réponses pour 1 signature : c’est là que ça fuit.",
+         "ok": 1
+        },
+        {
+         "t": "Aucune : un seul client suffit",
+         "then": "Il ne cherche pas à comprendre ce qui bloque.",
+         "why": "Compter sert à voir la fuite.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Rania · exemple inventé",
+     "body": "Rania a baissé son prix de 30 % : le nombre de réponses n’a pas changé (5 sur 100). Elle veut plus de réponses.",
+     "clue": "5 sur 100",
+     "qs": [
+      {
+       "ask": "Que change-t-elle ?",
+       "o": [
+        {
+         "t": "Le premier message, plus précis",
+         "then": "Elle teste un message plus clair auprès de 20 personnes et compte.",
+         "why": "Le premier message est ce que le client lit avant de répondre.",
+         "ok": 1
+        },
+        {
+         "t": "Baisser encore le prix de 10 % de plus",
+         "then": "Elle perd de la marge sans plus de réponses.",
+         "why": "Le prix n’est pas vu avant la réponse."
+        },
+        {
+         "t": "Rien : attendre le mois suivant",
+         "then": "Les mêmes 5 sur 100 reviennent le mois suivant.",
+         "why": "Attendre ne change aucun taux.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Yacine · exemple inventé",
+     "body": "Yacine doit envoyer 120 messages en 4 semaines, en travaillant aussi pour ses clients actuels.",
+     "clue": "120 messages en 4 semaines",
+     "qs": [
+      {
+       "ask": "Quel rythme par semaine ?",
+       "o": [
+        {
+         "t": "40",
+         "then": "Il a envoyé 160 messages en 4 semaines, plus que nécessaire.",
+         "why": "120 ÷ 4 = 30."
+        },
+        {
+         "t": "10",
+         "then": "Il arrive à 40 messages seulement.",
+         "why": "10 × 4 = 40, pas 120."
+        },
+        {
+         "t": "30",
+         "then": "Il a un chiffre à faire chaque lundi.",
+         "why": "120 ÷ 4 = 30.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Imène · exemple inventé",
+     "body": "Imène vise 60 000 DA par mois. Son tarif : 6 000 DA par jour ; un projet type dure 2 jours. Rythme : 1 signature pour 40 messages.",
+     "clue": "60 000 DA par mois",
+     "qs": [
+      {
+       "ask": "Combien de messages ce mois-ci ?",
+       "o": [
+        {
+         "t": "100",
+         "then": "Elle envoie 100 messages et décroche environ 2,5 projets.",
+         "why": "Un projet = 12 000 DA, donc 5 projets : 200 messages."
+        },
+        {
+         "t": "200",
+         "then": "Elle sait qu’il lui faut 5 projets, donc 200 messages.",
+         "why": "2 × 6 000 = 12 000 par projet ; 60 000 ÷ 12 000 = 5 ; 5 × 40 = 200.",
+         "ok": 1
+        },
+        {
+         "t": "480",
+         "then": "Elle envoie bien plus que nécessaire.",
+         "why": "480 = 12 × 40 compterait 12 projets."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "note",
+      "from": "Nour · exemple inventé",
+      "body": "Le mois dernier, Nour a envoyé 50 messages et obtenu 2 signatures. Ce mois-ci elle veut 4 clients.",
+      "clue": "50 messages et obtenu 2 signatures",
+      "qs": [
+       {
+        "ask": "Combien de messages pour 1 signature ?",
+        "o": [
+         {
+          "t": "50",
+          "then": "Vous prenez tous les messages pour une signature.",
+          "why": "Il y a eu 2 signatures pour 50 messages."
+         },
+         {
+          "t": "25",
+          "then": "Vous gardez le premier chiffre sans l’avoir ramené à un client.",
+          "why": "50 messages ÷ 2 signatures = 25.",
+          "ok": 1
+         },
+         {
+          "t": "2",
+          "then": "Vous prenez le nombre de signatures pour le nombre de messages.",
+          "why": "2 est le nombre de signatures."
+         }
+        ]
+       },
+       {
+        "ask": "Combien de messages pour 4 clients ?",
+        "o": [
+         {
+          "t": "200",
+          "then": "Vous comptez le double de ce qu’il faut.",
+          "why": "4 × 25 = 100, pas 200."
+         },
+         {
+          "t": "54",
+          "then": "Vous ajoutez les clients aux messages envoyés.",
+          "why": "Il faut multiplier, pas additionner."
+         },
+         {
+          "t": "100",
+          "then": "Vous savez que 100 messages donnent environ 4 clients.",
+          "why": "4 clients × 25 messages = 100.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "from": "Walid · exemple inventé",
+      "body": "Walid a envoyé 80 messages : 4 réponses, 2 signatures. Il pense baisser son prix.",
+      "clue": "4 réponses, 2 signatures",
+      "qs": [
+       {
+        "ask": "Quelle étape fuit le plus ?",
+        "o": [
+         {
+          "t": "Message → réponse : 4 sur 80",
+          "then": "Vous améliorez le premier message, car seuls 5 % répondent.",
+          "why": "4 ÷ 80 = 5 % : la fuite est avant la réponse.",
+          "ok": 1
+         },
+         {
+          "t": "Réponse → signature : 2 sur 4 est déjà bon",
+          "then": "Vous revoyez le prix alors que la moitié des clients qui répondent signent.",
+          "why": "2 sur 4 est un bon taux."
+         },
+         {
+          "t": "Aucune : le prix doit baisser",
+          "then": "Vous baissez un prix qui n’est vu qu’après la réponse.",
+          "why": "Le problème est avant le prix.",
+          "def": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "Sofia veut 6 clients ce mois-ci. Son rythme : 1 signature pour 30 messages. Elle compte 4 semaines.",
+      "clue": "1 signature pour 30 messages",
+      "qs": [
+       {
+        "ask": "Quel rythme par semaine ?",
+        "o": [
+         {
+          "t": "30",
+          "then": "Vous comptez 30 messages en tout, pas par semaine.",
+          "why": "6 × 30 = 180 en 4 semaines."
+         },
+         {
+          "t": "60",
+          "then": "Vous envoyez 240 messages, plus que nécessaire.",
+          "why": "180 ÷ 4 = 45, pas 60."
+         },
+         {
+          "t": "45",
+          "then": "Vous faites 45 messages chaque lundi, soit 180 en 4 semaines.",
+          "why": "6 × 30 = 180 ; 180 ÷ 4 = 45.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "Je pars du nombre de clients voulus, je le multiplie par les messages par signature, je divise par les semaines, et je note réponses et signatures pour voir l’étape qui fuit. Je change cette étape, pas le prix par défaut."
+   }
+  },
+  "r1-quote": {
+   "title": "Écrire un devis qui protège",
+   "goal": "Avant de commencer, mettre par écrit cinq choses : ce qui est livré, le prix et l’acompte, le nombre de retouches, à qui appartiennent les fichiers, et le délai. Ce qui manque devient un litige.",
+   "min": 8,
+   "method": [
+    {
+     "h": "1. Cinq lignes",
+     "t": "Un devis répond à cinq questions : quoi (périmètre), combien et quand payer, combien de retouches, qui possède les fichiers, pour quand."
+    },
+    {
+     "h": "2. Un acompte avant de commencer",
+     "t": "Un acompte, souvent la moitié, se paie avant le travail. Le solde se paie avant de remettre les fichiers définitifs."
+    },
+    {
+     "h": "3. Ce qui sort du devis a un prix",
+     "t": "Retouche en plus, page en plus : le devis dit le prix de chaque extra, pour qu’on puisse répondre sans se disputer."
+    },
+    {
+     "h": "Ce que je fais",
+     "t": "J’écris les cinq lignes et l’acompte, je fais signer ou confirmer par écrit, puis je commence."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "note",
+      "from": "Un client · exemple inventé",
+      "body": "Un client écrit à Selma : « Fais-moi un logo, c’est urgent, on parlera du prix après. »",
+      "clue": "on parlera du prix après",
+      "qs": []
+     },
+     "steps": [
+      {
+       "h": "Le périmètre",
+       "t": "Elle écrit : 1 logo, 3 fichiers livrés (couleur, noir, blanc)."
+      },
+      {
+       "h": "Le prix",
+       "t": "12 000 DA, dont 6 000 DA d’acompte avant de commencer."
+      },
+      {
+       "h": "Les limites",
+       "t": "2 retouches incluses ; la suivante coûte 1 000 DA. Les fichiers sont remis après paiement du solde. Délai : 7 jours après l’acompte."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "note",
+     "from": "Un client · exemple inventé",
+     "body": "Un client écrit à Karim : « Fais-moi un site, on verra le prix quand ce sera fini. »",
+     "clue": "on verra le prix quand ce sera fini",
+     "qs": [
+      {
+       "ask": "Que fait Karim avant de commencer ?",
+       "o": [
+        {
+         "t": "Il commence tout de suite, car le client a l’air sérieux et pressé",
+         "then": "Il travaille des jours sans savoir s’il sera payé, ni combien.",
+         "why": "Sans prix écrit, rien n’engage le client."
+        },
+        {
+         "t": "Il annonce un prix à l’oral au téléphone",
+         "then": "Le client retient un autre chiffre trois semaines plus tard.",
+         "why": "Ce qui n’est pas écrit se discute.",
+         "def": 1
+        },
+        {
+         "t": "Il envoie un devis écrit : périmètre, prix, acompte",
+         "then": "Le client répond « oui » ou discute, et Karim sait où il va.",
+         "why": "Prix, périmètre et acompte se fixent avant le travail.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Lina · exemple inventé",
+     "body": "Le devis de Lina ne mentionne aucune retouche. Le client demande une 6e version du logo et refuse de payer plus.",
+     "clue": "aucune retouche",
+     "qs": [
+      {
+       "ask": "Quelle ligne manquait au devis ?",
+       "o": [
+        {
+         "t": "Le nombre de retouches incluses",
+         "then": "Elle peut répondre : « deux sont incluses, la suivante coûte 1 000 DA. »",
+         "why": "Sans limite écrite, le client peut en demander sans fin.",
+         "ok": 1
+        },
+        {
+         "t": "Une photo d’elle et un logo sur le devis",
+         "then": "Le devis a l’air plus aimable mais le litige reste entier.",
+         "why": "Une photo ne limite aucune retouche."
+        },
+        {
+         "t": "Un prix plus bas pour que le client accepte",
+         "then": "Elle gagne moins et le client demande quand même une 7e version.",
+         "why": "Le prix ne limite pas les retouches."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Sami · exemple inventé",
+     "body": "Sami facture un projet de 20 000 DA. Le client propose : « je paie tout à la livraison ».",
+     "clue": "je paie tout à la livraison",
+     "qs": [
+      {
+       "ask": "Quel acompte demande-t-il ?",
+       "o": [
+        {
+         "t": "2 000 DA, 10 %",
+         "then": "Il travaille en ayant peu reçu : si le client part, il a perdu presque tout.",
+         "why": "10 % ne couvre pas son temps."
+        },
+        {
+         "t": "10 000 DA, la moitié",
+         "then": "Le client est engagé et Sami est payé pour la moitié de son travail.",
+         "why": "La moitié avant, le solde avant de remettre les fichiers.",
+         "ok": 1
+        },
+        {
+         "t": "Rien : il fait confiance",
+         "then": "Le client reçoit tout et peut ne plus répondre.",
+         "why": "La confiance ne remplace pas l’acompte."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Rania · exemple inventé",
+     "body": "Rania a livré le site. Le client demande les fichiers sources avant de payer le solde de 8 000 DA.",
+     "clue": "avant de payer le solde",
+     "qs": [
+      {
+       "ask": "Que dit son devis ?",
+       "o": [
+        {
+         "t": "Les fichiers sont remis une fois le solde payé",
+         "then": "Elle répond par la ligne du devis et le client paie, ou n’a pas les fichiers.",
+         "why": "La remise des fichiers est liée au paiement.",
+         "ok": 1
+        },
+        {
+         "t": "Les fichiers sont à lui dès le premier jour",
+         "then": "Il a tout et peut ne plus payer.",
+         "why": "Un devis ne cède pas les fichiers avant paiement."
+        },
+        {
+         "t": "Rien : le devis ne parle pas des fichiers",
+         "then": "Elle n’a aucune ligne à citer et cède par gêne.",
+         "why": "C’est la ligne qui manque."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Yacine · exemple inventé",
+     "body": "Yacine promet « 7 jours ». Le client envoie les textes après 3 semaines, puis dit que Yacine est en retard.",
+     "clue": "« 7 jours »",
+     "qs": [
+      {
+       "ask": "Quelle phrase aurait protégé Yacine ?",
+       "o": [
+        {
+         "t": "« Livraison rapide » sans durée précise ni date",
+         "then": "Le client juge « rapide » comme il veut.",
+         "why": "Un délai doit être un chiffre."
+        },
+        {
+         "t": "Un délai de 3 jours pour impressionner",
+         "then": "Le retard du client le met encore plus en faute.",
+         "why": "Raccourcir le délai ne règle pas le point de départ."
+        },
+        {
+         "t": "Un délai compté dès l’acompte et les textes",
+         "then": "Les 3 semaines d’attente ne comptent pas dans son délai.",
+         "why": "Le délai part quand le client a fait sa part.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Imène · exemple inventé",
+     "body": "Imène a fixé 5 000 DA par jour pour un projet de 4 jours, 2 retouches incluses, 1 000 DA la retouche en plus. Le client en veut 4 au total.",
+     "clue": "2 retouches incluses, 1 000 DA la retouche en plus",
+     "qs": [
+      {
+       "ask": "Quel total présente-t-elle ?",
+       "o": [
+        {
+         "t": "20 000 DA",
+         "then": "Elle offre deux retouches de son temps.",
+         "why": "Les 2 retouches en plus coûtent 2 000 DA."
+        },
+        {
+         "t": "22 000 DA",
+         "then": "Elle répond avec le chiffre du devis : 4 × 5 000 + 2 × 1 000.",
+         "why": "20 000 + 2 000 = 22 000.",
+         "ok": 1
+        },
+        {
+         "t": "24 000 DA",
+         "then": "Elle compte 4 retouches payantes alors que 2 sont incluses.",
+         "why": "Seules les 2 en plus se paient."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "note",
+      "from": "Un client · exemple inventé",
+      "body": "Un devis : « Site vitrine, 3 pages, 30 000 DA. Acompte de 15 000 DA avant de commencer. 2 retouches, la suivante 2 000 DA. Fichiers remis après paiement du solde. Délai : 14 jours après l’acompte. » Le client veut une 4e page (8 000 DA) et 3 retouches en tout.",
+      "clue": "4e page (8 000 DA)",
+      "qs": [
+       {
+        "ask": "Que réclame-t-on en plus du devis ?",
+        "o": [
+         {
+          "t": "Rien : tout est déjà compris dans les 30 000 DA",
+          "then": "Vous ne facturez ni la page ni la retouche en plus.",
+          "why": "Hors devis, chaque extra a son prix."
+         },
+         {
+          "t": "10 000 DA : page 8 000 + retouche 2 000",
+          "then": "Vous répondez avec les prix du devis : 8 000 + 2 000.",
+          "why": "Une page en plus à 8 000 et une 3e retouche à 2 000 : 10 000.",
+          "ok": 1
+         },
+         {
+          "t": "8 000 DA : la page seule",
+          "then": "Vous oubliez la retouche en plus.",
+          "why": "La 3e retouche est hors devis : 2 000 DA."
+         }
+        ]
+       },
+       {
+        "ask": "Quel total au final ?",
+        "o": [
+         {
+          "t": "38 000 DA",
+          "then": "Vous oubliez la retouche en plus.",
+          "why": "30 000 + 8 000 + 2 000 = 40 000, pas 38 000."
+         },
+         {
+          "t": "32 000 DA",
+          "then": "Vous oubliez la page en plus.",
+          "why": "Il y a 8 000 de plus pour la page."
+         },
+         {
+          "t": "40 000 DA",
+          "then": "Vous comptez 30 000 + 8 000 + 2 000.",
+          "why": "Le total est de 40 000 DA.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "from": "Walid · exemple inventé",
+      "body": "Le devis de Walid : « Logo, 8 000 DA, payé à la livraison. » Il n’y a rien d’autre.",
+      "clue": "payé à la livraison",
+      "qs": [
+       {
+        "ask": "Quel est le plus gros risque ?",
+        "o": [
+         {
+          "t": "Aucun acompte avant le travail",
+          "then": "Vous voyez que Walid ne reçoit rien avant d’avoir tout fait.",
+          "why": "Sans acompte, un client qui part ne lui laisse rien.",
+          "ok": 1
+         },
+         {
+          "t": "Le logo n’est pas assez détaillé pour le client",
+          "then": "Vous cherchez un problème de qualité qu’on ne voit pas dans le devis.",
+          "why": "Le devis ne parle pas de qualité mais de conditions."
+         },
+         {
+          "t": "Pas de nombre de retouches",
+          "then": "Vous voyez un vrai manque, mais moins grave que l’absence d’acompte.",
+          "why": "Les retouches manquent aussi ; le risque de ne pas être payé est plus grand.",
+          "def": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "body": "Sofia facture 36 000 DA pour une brochure. Elle demande 40 % d’acompte.",
+      "clue": "40 % d’acompte",
+      "qs": [
+       {
+        "ask": "Quel montant avant de commencer ?",
+        "o": [
+         {
+          "t": "18 000 DA",
+          "then": "Vous prenez la moitié, pas 40 %.",
+          "why": "La moitié serait 18 000."
+         },
+         {
+          "t": "36 400 DA",
+          "then": "Vous écrivez 36 000 puis 400 côte à côte.",
+          "why": "40 % de 36 000 vaut 14 400."
+         },
+         {
+          "t": "14 400 DA",
+          "then": "Vous calculez 36 000 × 40 % = 14 400.",
+          "why": "36 000 × 0,4 = 14 400.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "Avant de commencer j’écris cinq lignes : périmètre, prix et acompte, retouches et prix de la suivante, fichiers remis après le solde, délai compté depuis l’acompte. Chaque extra a son prix, et je fais confirmer par écrit."
+   }
+  }
+ }
+}
