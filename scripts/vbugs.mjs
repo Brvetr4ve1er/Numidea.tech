@@ -78,6 +78,8 @@ combos.forEach(([page,path,w,init,label],ci)=>{
  const p=await b.newPage({viewport:{width:w,height:w<600?800:900}});
  await p.addInitScript((init)=>{for(const k in init)localStorage.setItem(k,init[k])},init);
  await p.goto(srv.base+path,{waitUntil:'networkidle'});
+ // the home plays its intro on every load (hub/intro.js): the page is looked at once the overlay is gone
+ await p.waitForFunction(()=>!document.querySelector('.nx-intro:not([hidden])'),null,{timeout:20000}).catch(()=>{});
  // both pages scroll smoothly (html{scroll-behavior:smooth}): left on, each
  // scrollTo below only began a glide the next one cut short, the scan never
  // reached the foot of the page, and whatever reveals on scroll stayed at
