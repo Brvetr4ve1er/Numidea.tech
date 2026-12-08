@@ -957,6 +957,9 @@ ${scripts([...(A.app ? ['../app.js'] : []), '../radio.js', '../lanterne.js', ...
         d: A ? Object.fromEntries(ids.map((id) => [id, { ks: ksOf(A, id) ? up(ksSmall(ksOf(A, id)) || ksOf(A, id)) : null, ...(sealOf(A, id) ? { seal: sealOf(A, id) } : {}), name: dk(A, id, 'name'), keep: dk(A, id, 'keep') }])) : {} }; }) };
     holes['lant.shelf.data'] = dataBlock(client) + gameBlock('#passeport');
     let html = headFor('', 'lant.shelf', page, [['La Librairie Lanterne', '']]) + readFileSync(join(LS, 'shelf.html'), 'utf8');
+    /* the academy's intro (2026-12-06, hub/intro.js): <html data-intro> lets the head script cover the first paint, then its sheet */
+    html = swap(html, 'data-ui="lant.shelf"', 'data-ui="lant.shelf" data-intro="lanterne:session"', 1, "the intro's key");
+    html = swap(html, '<link rel="stylesheet" href="../css/lanterne.css?v={{stamp}}">', '<link rel="stylesheet" href="../css/lanterne.css?v={{stamp}}">\n<link rel="stylesheet" href="../css/intro.css?v={{stamp}}">', 1, "the intro's sheet");
     out.push({ file: 'hub/lanterne/index.html', name: 'lanterne/index.html', page, html });
     const named = new Set(client.books.flatMap((b) => Object.values(b.d).flatMap((x) => [x.name, x.keep])));
     runtime[page] = lantRuntime((k) => gameTitles.has(k) || k.startsWith('lant.shelf.') || named.has(k) || RUNTIME_OLD.test(k));

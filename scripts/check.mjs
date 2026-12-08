@@ -1443,6 +1443,7 @@ runtimeDeps.length
     'hub/img/lanterne/keys': 156 * kB,
     'hub/img/lanterne/cast': 60 * kB,
     'hub/img/lanterne/props': 21 * kB,
+    'hub/img/lanterne/intro': 613 * kB,  // 556,866 on 2026-12-08: the Librairie's intro, 8 s 1280x720 H.264 CRF 31, silent (poster 54,266), +10%
     // the owner's banking-course panels and two owner scenes on their cream mats (2026-11-24, lb2): measured, devis-folders.webp
     // 124,596 (the plan had guessed 64 kB; the owner's binder tower is a dense drawing at 960 px); the reward, the keepsake
     // and the twelve square panels are all under 77 kB

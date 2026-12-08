@@ -1,18 +1,7 @@
-/* hub/intro.js — the shared intro player (2026-12-06, threads "Add Lanterne Academy intro loading screen" and
-   "Add intro video before the home hero"). One overlay per page, in the markup:
-
-   <div class="nx-intro" data-intro="lanterne" data-once="session" data-max="10000" data-still="1500" hidden>
-     <img class="nx-intro__poster" loading="lazy" src="…poster.webp" alt="">
-     <video class="nx-intro__v" muted playsinline preload="none" aria-hidden="true" src="…clip.mp4"></video>
-     … a title, <span data-intro-bar></span>, <button data-intro-skip>…</button>
-   </div>
-
-   data-once: session (once a browser session), local (first visit on this device), always. The head script sets
-   html.nx-intro-pending from <html data-intro="key:once"> so the overlay covers the first paint, before this file runs.
-   The page loads underneath and is inert while the overlay is up. It ends on the clip's end, Skip, a tap, Esc, or
-   data-max ms (a stalled clip). Reduced motion: the poster for data-still ms, no clip fetched. Nothing is fetched for a
-   visitor who has already seen it (the overlay stays display:none, the clip is preload=none, the poster lazy). On its end: document dispatches "intro:done" {key, skipped}.
-   window.NumideaIntro.play(key) replays it (a « Revoir l'intro » link). */
+/* hub/intro.js: the shared intro overlay (markup: hub/src/lanterne/shelf.html). data-once session|local|always;
+   html.nx-intro-pending is set by the head script from <html data-intro="key:once">. Ends on the clip's end, Skip,
+   tap, Esc or data-max ms; reduced motion shows the poster for data-still ms. Fires "intro:done" {key, skipped};
+   window.NumideaIntro.play(key) replays. */
 (function () {
   'use strict';
   var d = document.documentElement;
