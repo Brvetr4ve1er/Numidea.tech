@@ -382,6 +382,9 @@
     el.root.addEventListener('focusin', function () { el.root.classList.remove('is-tucked'); });
     W.addEventListener('scroll', function () { fold(); lift(); clearTimeout(settle); settle = setTimeout(lift, 100); }, { passive: true });
     W.addEventListener('resize', function () { beside(); lift(); }, { passive: true });
+    // a card that arrives on its own (the cookie card, 25 s in or on the second page) is a child of the body: the launcher
+    // steps above it at once, with no scroll needed (2026-12-08: it sat on the card until the visitor scrolled)
+    if (W.MutationObserver && d.body) new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length || ms[i].removedNodes.length) return lift(); }).observe(d.body, { childList: true });
     var tick = function () {
       var q = playing();
       if (q !== el.root.classList.contains('is-quiet')) el.root.classList.toggle('is-quiet', q);

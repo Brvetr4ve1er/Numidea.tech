@@ -161,6 +161,30 @@ await run('quote', 'EUR e-commerce estimate → WhatsApp draft', async () => {
   } finally { await c.close(); }
 });
 
+/* 6. the cookie card (Kūro's register) and the chat never overlap, desktop and phone: the launcher rides above the card,
+   and the open panel stays on screen (2026-12-08: the two shared one class name, then the panel's top left the screen) */
+for (const [tag, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['phone', { width: 390, height: 844 }, true]]) {
+  await run('consent-chat-' + tag, `cookie card and chat do not overlap (${tag})`, async () => {
+    const c = await b.newContext({ locale: 'fr', viewport: vp, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce', bypassCSP: true });
+    try {
+      const p = await c.newPage();
+      await visit(p, '');
+      await p.addScriptTag({ path: join(ROOT, 'assets/consent.js') });
+      await p.waitForFunction(() => window.numideaConsent && window.NumideaChat);
+      await p.evaluate(() => window.numideaConsent.open());
+      await p.waitForFunction(() => { const c = document.querySelector('.consent'), q = document.querySelector('.nc-pill'); return c && q && (!q.getClientRects().length || q.getBoundingClientRect().bottom <= c.getBoundingClientRect().top + 1); }, null, { timeout: 5000 }).catch(() => {});
+      const box = (sel) => p.evaluate((s) => { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length && !x.hidden); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }, sel);
+      const hit = (a, z) => a && z && a[0] < z[2] && z[0] < a[2] && a[1] < z[3] && z[1] < a[3];
+      const card = await box('.consent'), pill = await box('.nc-pill');
+      await p.evaluate(() => window.NumideaChat.open());
+      await p.waitForTimeout(700);
+      const panel = await box('.nc-panel');
+      const ok = !!card && !!panel && !hit(card, pill) && (mobile || !hit(card, panel)) && panel[1] >= 0;
+      return [ok, { card, pill, panel }];
+    } finally { await c.close(); }
+  });
+}
+
 await b.close();
 if (srv) await srv.close();
 console.log(`\n${fails.length ? '✗' : '✓'} journeys against ${own ? 'the repository' : BASE}: ${fails.length} failed${known.length ? `, ${known.length} known and open (${known.join('; ')})` : ''}`);
