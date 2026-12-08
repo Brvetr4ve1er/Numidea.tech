@@ -198,9 +198,8 @@
 })();
 
 /* The home's hero motion (assets/hero/hero.js, 2026-12-05): the hero paints whole from hero.css; its script comes
-   right after this one, so the first paint never waits for it. The dawn studio (assets/dawn/dawn.js, 2026-11-30)
-   is the prologue under the hero since 2026-12-05: its sheet and script come when the stage is within a screen of
-   the viewport, and until then the stage shows its poster (framed by hero.css). */
+   right after this one, so the first paint never waits for it. (The dawn studio prologue, assets/dawn/, was removed
+   from the site on 2026-12-08 at the owner's ask; git history keeps it.) */
 (function () {
   var me = document.currentScript;
   if (!me || !me.src || !document.querySelector) return;
@@ -209,19 +208,6 @@
     window.__numideaHero = 1;
     var h = document.createElement('script'); h.src = url('hero/hero.js'); h.async = true; document.head.appendChild(h);
   }
-  var stage = document.querySelector('.dawn');
-  if (!stage || window.__numideaDawn) return;
-  var go = function () {
-    if (go.done) return; go.done = 1;
-    var run = function () { var s = document.createElement('script'); s.src = url('dawn/dawn.js'); s.async = true; document.head.appendChild(s); };
-    if (document.querySelector('link[href*="dawn/dawn.css"]')) return run();
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = url('dawn/dawn.css');
-    l.onload = l.onerror = run; document.head.appendChild(l);   // the scene's buttons are placed by its sheet: script after sheet
-  };
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: '100% 0px' });
-    io.observe(stage);
-  } else if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
 
 /* Réalisations as a case stack (assets/work-stack.css + .js, owner 2026-12-07): until they come the dossiers are a

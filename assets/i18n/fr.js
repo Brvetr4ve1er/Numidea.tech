@@ -377,7 +377,6 @@ var I18N = {
   'hero.invFx': 'Si c’est oui : la formule de votre choix, dès {p} (prix de base : {base}, facturé en dinars).',
   'hero.invP': 'Gratuit',
   'hero.sign': '— Yasser, <span lang="ar" dir="rtl">نوميديا</span>',
-  'hero.prologue': 'Prologue · avant l’aube',
   /* Réalisations as a case stack (2026-12-07, owner): index, dossier, CRT HUD; facts from each project's sheet (scene/) */
   'ws.index': 'Index',
   'ws.dossier': 'Dossier',
