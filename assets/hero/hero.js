@@ -133,7 +133,11 @@
   var letter = hero.querySelector('.nh-letter');
   if (letter) {
     var seal = letter.querySelector('.nh-seal'), invB = letter.querySelector('.nh-inv-b');
-    var setInv = function (on) { letter.classList.toggle('is-inv', on); invB.setAttribute('aria-expanded', String(on)); };
+    var invShut = invB.textContent;   // the button names what it does: « Voir les conditions » / « Masquer les conditions » (hero.invBx)
+    var setInv = function (on) {
+      letter.classList.toggle('is-inv', on); invB.setAttribute('aria-expanded', String(on));
+      var L = window.I18N || {}; invB.textContent = on ? (L['hero.invBx'] || invShut) : (L['hero.invB'] || invShut);
+    };
     invB.addEventListener('click', function () { setInv(!letter.classList.contains('is-inv')); });
     letter.addEventListener('keydown', function (e) { if (e.key === 'Escape' && letter.classList.contains('is-inv')) { setInv(false); invB.focus(); } });
     document.addEventListener('pointerdown', function (e) { if (letter.classList.contains('is-inv') && !letter.contains(e.target)) setInv(false); }, { passive: true });

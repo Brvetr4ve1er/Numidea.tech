@@ -56,7 +56,12 @@ const srv = own ? await serve(undefined, { fallback404: true }) : null;
 const BASE = (process.env.BASE_URL || srv.base).replace(/\/?$/, '/');
 const b = await launch();
 const ctx = (lang = 'en', js = true) => b.newContext({ locale: lang, javaScriptEnabled: js, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
-const visit = async (p, path) => { await p.goto(new URL(path, BASE).href, { waitUntil: 'domcontentloaded', timeout: 20000 }); p.setDefaultTimeout(6000); };
+const visit = async (p, path) => {
+  await p.goto(new URL(path, BASE).href, { waitUntil: 'domcontentloaded', timeout: 20000 });
+  // the home plays its intro on load (hub/intro.js) and the page stays inert under it: act once the overlay is gone (as vbugs does)
+  await p.waitForFunction(() => !document.querySelector('.nx-intro:not([hidden])'), null, { timeout: 20000 }).catch(() => {});
+  p.setDefaultTimeout(6000);
+};
 
 /* 2. lesson → counter, same language, survives a reload */
 for (const lang of ['en', 'ar']) {
