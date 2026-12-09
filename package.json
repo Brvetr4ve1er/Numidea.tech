@@ -48,9 +48,9 @@
     "tokens": "node scripts/build-tokens.mjs"
   },
   "devDependencies": {
-    "axe-core": "~4.13.0",
-    "html-validate": "^11.21.1",
+    "axe-core": "~4.14.1",
+    "html-validate": "^11.24.0",
     "playwright": "^1.63.0",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.6"
   }
 }
