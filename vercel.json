@@ -78,6 +78,40 @@
       ],
       "destination": "/ar/hub/:path*",
       "permanent": true
+    },
+    {
+      "source": "/en/comptoir/",
+      "destination": "/comptoir/?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/ar/comptoir/",
+      "destination": "/comptoir/?lang=ar",
+      "permanent": true
+    },
+    {
+      "source": "/tarifs/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/tarifs/",
+      "permanent": true
+    },
+    {
+      "source": "/tarifs/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ar"
+        }
+      ],
+      "destination": "/ar/tarifs/",
+      "permanent": true
     }
   ],
   "rewrites": [

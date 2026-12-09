@@ -68,6 +68,15 @@
   var FR = {};
   try { FR = JSON.parse($('#hub-fr').textContent); } catch (e) {}
   var lang = root.getAttribute('lang') || 'fr';
+  // The HTML already links to the Counter at the correct depth, including on the Pages mirror.
+  // Change the order and language, not the destination path or any referral parameters.
+  var setBagLink = function (anchor, items) {
+    var dest = new URL(anchor.href);
+    dest.searchParams.set('add', items);
+    if (lang === 'fr') dest.searchParams.delete('lang');
+    else dest.searchParams.set('lang', lang);
+    anchor.href = dest.href;
+  };
   var LOCALE = { fr: 'fr_FR', en: 'en_US', ar: 'ar_DZ' };
   var dict = function () { return (window.HUB_I18N && window.HUB_I18N[lang]) || FR; };
   var t = function (k) { var d = dict(); return d[k] != null ? d[k] : (FR[k] != null ? FR[k] : ''); };
@@ -972,7 +981,7 @@
       if (bagP) {
         bagP.hidden = m.fam !== 'argent';
         var ids = ['appel' + (st.n > 1 ? '*' + st.n : '')].concat(picked().filter(function (x) { return ['setup', 'pack', 'guides'].indexOf(x) > -1; }));
-        $('a', bagP).href = '../comptoir/?add=' + ids.join(',') + (lang === 'fr' ? '' : '&lang=' + lang);
+        setBagLink($('a', bagP), ids.join(','));
       }
       if (!touched) return;
       if (waC) waC.href = wa;
@@ -3126,7 +3135,7 @@
     };
     // the counter's links keep the page's language
     var shop = function () {
-      $$('[data-shop-add]', root).forEach(function (a) { a.href = '../comptoir/?add=' + encodeURIComponent(a.getAttribute('data-shop-add')) + (lang === 'fr' ? '' : '&lang=' + lang); });
+      $$('[data-shop-add]', root).forEach(function (a) { setBagLink(a, a.getAttribute('data-shop-add')); });
     };
     if (lang !== 'fr') { wa(); shop(); }
     onLang.push(wa, shop);
