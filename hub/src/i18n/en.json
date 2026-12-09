@@ -761,7 +761,9 @@
       "d": "What happens once the workshop shuts its door: the character bible, MERCURY, tr4veler.exe, and the codex that names it all.",
       "go": "Enter the world",
       "bible": "The bible",
-      "story": "The Last Page"
+      "story": "The Last Page",
+      "map": "The world map",
+      "shops": "The Tr4velerz stores ↗"
     },
     "c": {
       "k": "03 · THE BOOKSHOP",

@@ -60,7 +60,16 @@
     stage.appendChild(c);
     return c;
   });
+  // the index in two groups (sales page audit, 2026-12-09): client work first, then the studio's own
+  // products and demos (data-st own|demo), each under a label (.ws-grp's two spans, baked per language)
+  var grp = root.querySelector('.ws-grp'), grpSeen = {};
   var items = arts.map(function (a, i) {
+    var g = /^(own|demo)$/.test(a.getAttribute('data-st') || '') ? 1 : 0;
+    if (grp && !grpSeen[g] && grp.children[g]) {
+      grpSeen[g] = 1;
+      var h = document.createElement('li'); h.className = 'ws-ix-h'; h.setAttribute('aria-hidden', 'true');
+      h.textContent = grp.children[g].textContent; ix.appendChild(h);
+    }
     var li = document.createElement('li');
     var b = document.createElement('button');
     b.type = 'button';

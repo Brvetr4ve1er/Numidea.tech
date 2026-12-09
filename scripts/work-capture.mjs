@@ -89,6 +89,9 @@ for(const [k,s] of Object.entries(P)){ if(only&&k!==only)continue;
     let nb=0;for(const e of document.querySelectorAll('body *')){const c=getComputedStyle(e);if(c.position==='fixed'||c.position==='sticky'){const r=e.getBoundingClientRect();if(r.height>20&&r.height<=200&&r.width>300&&r.top<=100&&r.bottom>0)nb=Math.max(nb,r.bottom)}}
     window.scrollBy({top:h.getBoundingClientRect().top-nb-12,behavior:'instant'})});
     await p.waitForTimeout(1200);await p.evaluate(()=>Promise.race([Promise.all([...document.images].filter(i=>i.complete).map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]))}
+   // the studio's own site: no floating chat launcher in its plates, and none of the two top bars the owner took off
+   // the home on 2026-12-07 (« Aussi en », LEGACY THEME: restored by draft PR #118 after a merge dropped that change)
+   if(k==='numidea'){await p.addStyleTag({content:'.nc,.idbar,.lang-offer{display:none!important}'});await p.waitForTimeout(400)}
    const title=await p.title();
    const buf=await p.screenshot({type:'png'});
    const out=`assets/work/${k}/${kind}${i}.webp`,small=kind==='m'?416:720;

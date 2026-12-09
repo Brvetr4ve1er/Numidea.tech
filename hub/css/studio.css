@@ -1170,3 +1170,21 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
 @media (max-width:959.98px) {
   .nl-menu.st-menu-hero,.st-menu-hero .nl-stage{min-height:0}
 }
+/* ---- the intro on the desktop too: no second large Yasser (owner, sales page audit 2026-12-09: « the hero section is
+   repeated »). The game menu above already shows him full length, so from 960 px the intro is the phone's layout
+   turned sideways: the words, and beside them the short red stage with Kūro (he still answers a click), the day's
+   mood and its replay. The rig's Yasser stays in the markup, hidden, so the script and its frames are untouched
+   (his eighteen frames only load on a touch, which can't happen now). ---- */
+@media (min-width:960px) {
+  .st-intro .st-rig{display:none}
+  .st-intro .st-hero__in{align-items:center}
+  .st-intro .st-hero__stage{flex:0 1 520px;height:clamp(300px,26vw,380px)}
+  .st-intro .st-hero__block{left:0;right:0;top:10%;bottom:12%}
+  .st-intro .st-hero__line,.st-intro .st-hero__floor{left:0}
+  .st-intro .st-rig__k{inset-inline-start:auto;inset-inline-end:max(124px,26%);bottom:calc(6% - 6px);width:clamp(130px,12vw,170px)}
+  .st-intro .st-hero__kana{top:14%;inset-inline-end:5%;font-size:var(--fs-lead);letter-spacing:.16em}
+  .st-intro .st-hero__stamp{bottom:2%}
+  .st-intro .st-hero__stamp{inset-inline-end:5%}
+  [dir="rtl"] .st-intro .st-hero__kana{right:auto}
+  .st-intro .st-mood{display:flex;top:18%;inset-inline-start:5%;width:auto;max-width:min(52%,260px)}
+}

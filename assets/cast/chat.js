@@ -41,6 +41,7 @@
      French spaces per BRAND.md: U+00A0 before « : », U+202F before ; ! ?) ---------- */
   var S = {
     fr: {
+      here: 'Vous êtes sur : ',
       pill: 'Parler à Yasser', name: 'Yasser', fresh: 'Nouvelle conversation', close: 'Fermer',
       ph: 'Posez votre question…', send: 'Envoyer', think: 'Yasser réfléchit…',
       hello: 'Salut. Une question sur cette page, un cours, un jeu ou ton projet ? Vas-y.',
@@ -60,6 +61,7 @@
       }
     },
     en: {
+      here: 'You are on: ',
       pill: 'Talk to Yasser', name: 'Yasser', fresh: 'New conversation', close: 'Close',
       ph: 'Ask your question…', send: 'Send', think: 'Yasser is thinking…',
       hello: 'Hey. A question about this page, a lesson, a game or your project? Go ahead.',
@@ -79,6 +81,7 @@
       }
     },
     ar: {
+      here: 'أنت الآن في: ',
       pill: 'كلّم ياسر', name: 'ياسر', fresh: 'محادثة جديدة', close: 'إغلاق',
       ph: 'اكتب سؤالك…', send: 'إرسال', think: 'ياسر يفكّر…',
       hello: 'أهلاً. عندك سؤال عن هذه الصفحة أو درس أو لعبة أو مشروعك؟ تفضّل.',
@@ -153,7 +156,7 @@
   // the turns the route gets: the last ones, answered or not, alternating, ending on the visitor's
   function history() {
     var out = [];
-    mem.m.forEach(function (x) { var role = x.r === 'u' ? 'user' : 'assistant'; if (out.length && out[out.length - 1].role === role) out[out.length - 1].content = x.c; else out.push({ role: role, content: x.c }); });
+    mem.m.forEach(function (x) { if (x.r === 'p') return; var role = x.r === 'u' ? 'user' : 'assistant'; if (out.length && out[out.length - 1].role === role) out[out.length - 1].content = x.c; else out.push({ role: role, content: x.c }); });
     out = out.slice(-SEND); while (out.length && out[0].role !== 'user') out.shift();
     return out;
   }
@@ -228,7 +231,10 @@
   function render() {
     el.log.textContent = '';
     if (!mem.m.length) bubble('y', s('hello'));
-    mem.m.forEach(function (x) { bubble(x.r, x.c); });
+    mem.m.forEach(function (x) {
+      if (x.r !== 'p') { bubble(x.r, x.c); return; }
+      var hr = mk('p', 'nc-page', el.log); hr.appendChild(d.createTextNode(s('here'))); mk('bdi', '', hr, x.c);
+    });
     if (busy) bubble('y is-think', s('think'));
     else if (pending()) errRow(lastErr || 'err');
     chips();
@@ -276,6 +282,12 @@
     q = String(q || '').replace(/\s+/g, ' ').trim().slice(0, 280);
     if (!q || busy) return;
     if (pending()) mem.m.pop();   // a new question replaces the one that never got its answer
+    /* the conversation follows the visitor across pages (owner, 2026-11-30), so a question asked on another page than
+       the last one gets a page mark first (« Vous êtes sur : Tarifs »): the visitor sees where the talk moved, and the
+       route answers about the page now on screen (sales page audit, 2026-12-09: a Bible answer came back on the home).
+       Marks are never sent as turns. */
+    var here = title(), marks = mem.m.filter(function (x) { return x.r === 'p'; });
+    if (here && mem.m.some(function (x) { return x.r !== 'p'; }) && (!marks.length || marks[marks.length - 1].c !== here)) mem.m.push({ r: 'p', c: here });
     mem.m.push({ r: 'u', c: q }); save();
     send();
   }

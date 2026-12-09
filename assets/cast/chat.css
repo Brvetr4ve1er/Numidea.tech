@@ -69,6 +69,9 @@
 .nc-m{max-width:88%;margin:0;padding:9px 12px;font-size:15px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
 .nc-m.y{align-self:flex-start;background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--red);border-radius:2px 12px 12px 12px}
 .nc-m.u{align-self:flex-end;background:#fff;border:2px solid var(--ink);border-radius:12px 2px 12px 12px}
+/* a page mark: where the conversation moved to (sales page audit, 2026-12-09) */
+.nc-page{align-self:stretch;margin:4px 0;display:flex;align-items:center;gap:8px;font:600 12px/1.3 var(--mono,ui-monospace,monospace);letter-spacing:.04em;color:var(--mute);text-align:center}
+.nc-page::before,.nc-page::after{content:"";flex:1 1 0;height:1px;background:currentColor;opacity:.5}
 .nc[dir=rtl] .nc-m.y{box-shadow:-3px 3px 0 var(--red);border-radius:12px 2px 12px 12px}
 .nc[dir=rtl] .nc-m.u{border-radius:2px 12px 12px 12px}
 .nc-m.is-think{opacity:.75;font-style:italic}
