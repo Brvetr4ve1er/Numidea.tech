@@ -664,16 +664,17 @@ export const PROJECTS = [
     ],
     pageCount: null,
     langs: 'FR · EN · AR',
-    // the home's night (Arcanum, assets/themes.css) and the Studio's cream day (hub/style.css)
+    // the home's ink night and the Studio's kraft day (assets/tokens.css), refreshed 2026-12-09 (sales page
+    // audit: the sheet still showed the retired navy/gold look and Cinzel, which is the Lanterne's alone)
     palette: [
-      { hex: '#0A1420', role: 'ground' },
-      { hex: '#EAF1F8', role: 'ink' },
-      { hex: '#E6B450', role: 'accent' },
-      { hex: '#34D0E8', role: 'highlight' },
-      { hex: '#F3ECE1', role: 'surface' },
-      { hex: '#A34135', role: 'cta' },
+      { hex: '#211E1B', role: 'ground' },
+      { hex: '#F3ECE1', role: 'ink' },
+      { hex: '#A34135', role: 'accent' },
+      { hex: '#E8806E', role: 'highlight' },
+      { hex: '#D8CBB8', role: 'surface' },
+      { hex: '#7E2F26', role: 'cta' },
     ],
-    type: ['Cinzel', 'Geist', 'IBM Plex Sans Arabic'],
+    type: ['Archivo', 'Geist', 'IBM Plex Sans Arabic'],
     context: {
       fr: "Notre propre site, celui que vous lisez : le studio y présente ses prix et ses travaux, et y tient ses leçons gratuites.",
       en: "Our own site, the one you are reading: the studio shows its prices and its work there, and keeps its free lessons.",

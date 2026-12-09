@@ -500,7 +500,9 @@ const site = new Map();
     return text.slice(0, i) + body + text.slice(j + b.length);
   };
   const idx = readFileSync(join(SITE, 'index.html'), 'utf8');
-  site.set('index.html', between(idx, '<!-- tr4-window:start', '<!-- tr4-window:end -->', windowHtml(), 'index.html'));
+  // the home's shop window was retired on 2026-12-09 (owner, sales page audit): the markers are gone from
+  // index.html, so the window is written only if they come back; the dictionaries keep its keys
+  if (idx.includes('<!-- tr4-window:start')) site.set('index.html', between(idx, '<!-- tr4-window:start', '<!-- tr4-window:end -->', windowHtml(), 'index.html'));
   for (const l of LANGS) {
     const f = `assets/i18n/${l}.js`;
     const keys = Object.entries(windowKeys(l)).map(([k, v]) => `  '${k}': ${JSON.stringify(v)},`).join('\n');

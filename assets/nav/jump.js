@@ -208,6 +208,10 @@
       var s = C.load(raw, D.ranks.length).s;
       P = C.compute(D, get, s);
       if (!(P.encre > 0)) { P = null; return null; }
+      /* the sales pages (the home and the price guide, in FR, EN and AR): no rank and no seal until the visitor
+         has really played (sales page audit, 2026-12-09: a cold buyer read « Copiste · 500 Encre » and a « 3 » on
+         the search button as noise). Kūro's traces alone, often clicked by chance, don't count. */
+      if (/^\/(?:(?:en|ar)\/)?(?:tarifs\/)?(?:index\.html)?$/.test(location.pathname) && !(P.encre - P.parts.seal * (D.pts.seal || 0) > 0)) { P = null; return null; }
       return style().then(paintChips);
     }).catch(function () { return null; });
   }

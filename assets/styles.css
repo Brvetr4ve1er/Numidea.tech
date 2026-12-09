@@ -4288,8 +4288,10 @@ html[dir="rtl"] .mobile-menu .menu-kuro{--kuro-x:right}
   /* a flex row, not a grid: the lede and the door side by side, the channels under both (280: at 200 the door read
      as a stamp, H-17); as a grid, the section bands' gutter check read its wrapped row as a second column */
   .contact-side{display:flex;flex-wrap:wrap;column-gap:var(--s-5);align-items:flex-start}
-  .contact-side>.sub{flex:1 1 0;min-width:0;order:1;margin:0}
-  .contact-side>.ct-door{flex:0 0 280px;order:2;margin:var(--s-1) 0 0;max-width:none}
+  /* 18em floor (sales page audit, 2026-12-09): at 1100-1300px the side column was too narrow for both, and the lede
+     shrank to 77-136px, one word a line; now the door drops under the lede whenever they don't both fit */
+  .contact-side>.sub{flex:1 1 18em;min-width:0;order:1;margin:0}
+  .contact-side>.ct-door{flex:0 0 280px;order:2;margin:var(--s-4) 0 0;max-width:none}
   .contact-side>.channels{flex:1 1 100%;order:3}
 }
 
@@ -4992,6 +4994,10 @@ html[dir="rtl"] .channels dt{letter-spacing:0;text-transform:none}
 /* the menu's watermark returning once: the kana, vertical, at the inline end (kept out of the accessibility tree by its empty alt) */
 .footer .meta::after{content:"ヌミディア・ラボ";content:"ヌミディア・ラボ" / "";position:absolute;z-index:-1;top:calc(38px + var(--s-5));inset-inline-end:max(var(--gutter),calc(50vw - var(--max) / 2));writing-mode:vertical-rl;
   font-family:var(--f-seal);font-weight:900;font-size:var(--fs-h2);line-height:1;color:var(--mr-paper);opacity:.05;pointer-events:none;user-select:none}
+/* the kana is vertical, so its own inline axis runs top to bottom: inset-inline-end set its bottom, and it fell back to
+   the left edge, over the logo and the tagline (sales page audit, 2026-12-09). Placed by the page's sides instead. */
+.footer .meta::after{inset-inline-end:auto;right:max(var(--gutter),calc(50vw - var(--max) / 2))}
+html[dir="rtl"] .footer .meta::after{right:auto;left:max(var(--gutter),calc(50vw - var(--max) / 2))}
 @media (max-width:959px){.footer .meta::after{display:none}}
 .footer .logo{color:var(--mr-paper)}
 .footer nav a{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;color:var(--mr-paper);min-height:44px;display:inline-flex;align-items:center}
@@ -5368,7 +5374,10 @@ html[data-text] .form-acts{flex-wrap:wrap}
   html[dir="rtl"] .m-tabs .m-tab{font-family:var(--font-ar-body)}
   .m-tabs .m-tab .di{width:24px;height:24px}
   .m-tabs .m-tab[aria-current]{color:var(--ice);box-shadow:inset 0 3px 0 var(--crimson)}
-  .m-tabs .m-tab--go{color:var(--on-crimson);background:var(--crimson)}
+  .m-tabs .m-tab--go{color:var(--on-crimson);background:var(--crimson);margin-inline-start:3px}
+  /* a touch of air before the red Contact tab, and labels drawn a hair tighter (sales page audit, 2026-12-09: in
+     English « Workshop » filled its tab up to the red block) */
+  .m-tabs .m-tab:not(.m-tab--go){letter-spacing:-.01em}
   .m-tabs .m-tab:focus-visible{outline:3px solid var(--crimson);outline-offset:-3px}
   .m-tabs .m-tab--go:focus-visible{outline-color:var(--ice)}
   .m-contact.m-tabs.est .m-tab{display:none}

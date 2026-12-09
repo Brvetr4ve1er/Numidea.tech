@@ -761,7 +761,9 @@
       "d": "Ce qui se passe quand l’atelier ferme sa porte : la bible des personnages, MERCURY, tr4veler.exe, et le codex qui nomme tout cela.",
       "go": "Entrer dans le monde",
       "bible": "La bible",
-      "story": "La dernière page"
+      "story": "La dernière page",
+      "map": "La Carte du monde",
+      "shops": "Les boutiques Tr4velerz ↗"
     },
     "c": {
       "k": "03 · LA LIBRAIRIE",

@@ -43,7 +43,10 @@ export const DIR = 'classique';
 export const LEGACY_SRC = ['index.html', 'en/index.html', 'ar/index.html', 'tarifs/index.html', 'en/tarifs/index.html', 'ar/tarifs/index.html', 'scene/index.html'];
 // the files that differ today (or are gone) and are frozen beside them
 export const FROZEN = ['assets/app.js', 'assets/fonts.css', 'assets/themes.css', 'assets/styles.css', 'assets/i18n/fr.js', 'assets/i18n/en.js', 'assets/i18n/ar.js',
-  'tarifs/style.css', 'scene/style.css', 'scene/app.js', 'assets/illus/vista-far.webp', 'assets/illus/vista-mid.webp', 'assets/illus/vista-near.webp', 'assets/illus/dunes.webp'];
+  'tarifs/style.css', 'scene/style.css', 'scene/app.js', 'assets/illus/vista-far.webp', 'assets/illus/vista-mid.webp', 'assets/illus/vista-near.webp', 'assets/illus/dunes.webp',
+  // the studio's own captures, refreshed on the main site on 2026-12-09 (sales page audit: case 09 still showed the navy/gold look)
+  ...['d1', 'd2', 'd3', 'd4'].flatMap((n) => [`assets/work/numidea/${n}.webp`, `assets/work/numidea/${n}-720.webp`]),
+  ...['m1', 'm2'].flatMap((n) => [`assets/work/numidea/${n}.webp`, `assets/work/numidea/${n}-416.webp`])];
 const PAGE_DIRS = new Set(LEGACY_SRC.map((p) => p.replace(/index\.html$/, '')));
 
 const git = (p) => execFileSync('git', ['show', `${FREEZE}:${p}`], { cwd: ROOT, maxBuffer: 1 << 28 });
