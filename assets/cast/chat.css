@@ -43,7 +43,7 @@
 .nc.is-tucked:not(.is-open){opacity:0;pointer-events:none}
 
 /* the panel */
-.nc-panel{position:absolute;bottom:calc(100% + 14px);inset-inline-end:0;width:min(392px,calc(100vw - 32px));height:min(580px,calc(100vh - 120px));height:min(580px,calc(100svh - 120px));
+.nc-panel{position:absolute;bottom:calc(100% + 14px);inset-inline-end:0;width:min(392px,calc(100vw - 32px));height:min(580px,calc(100vh - 120px - var(--nc-lift,0px)));height:min(580px,calc(100svh - 120px - var(--nc-lift,0px)));
   display:flex;flex-direction:column;margin:0;padding:0;background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);transform-origin:100% 100%}
 .nc[dir=rtl] .nc-panel{transform-origin:0 100%;box-shadow:-8px 8px 0 var(--red)}
 .nc-panel[hidden]{display:none}

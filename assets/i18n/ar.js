@@ -378,7 +378,6 @@ var I18N = {
   'hero.invFx': 'وإن كان نعم: الباقة التي تختارها، ابتداءً من {p} (السعر الأساسي: {base}، والفوترة بالدينار).',
   'hero.invP': 'مجّاناً',
   'hero.sign': '— ياسر، نوميديا',
-  'hero.prologue': 'تمهيد · قبل الفجر',
   /* Réalisations as a case stack (2026-12-07, owner): index, dossier, CRT HUD; facts from each project's sheet (scene/) */
   'ws.index': 'الفهرس',
   'ws.dossier': 'الملف',
