@@ -1,8 +1,7 @@
 /* hub/css/intro.css — the shared intro overlay (hub/intro.js). Covers the first paint when the head script set
    html.nx-intro-pending; the page loads under it. The clip is 16:9 with its left third left empty for the title
-   (the Lanterne clip's own composition), so the title sits on the physical left in every language, and the clip
-   is cropped from the right on narrow screens. It sits above the chat dock (assets/cast/chat.css, 2147483100). */
-.nx-intro{position:fixed;inset:0;z-index:2147483200;display:grid;background:#EFE3CC;color:var(--ink);overflow:hidden;cursor:pointer;opacity:1;transition:opacity .4s ease}
+   (the Lanterne clip's own composition), so the title sits on the physical left in every language. It sits above the chat dock (assets/cast/chat.css, 2147483100). */
+.nx-intro{position:fixed;inset:0;z-index:2147483200;display:grid;background:#E9D5BF;color:var(--ink);overflow:hidden;cursor:pointer;opacity:1;transition:opacity .4s ease}
 .nx-intro[hidden]{display:none}
 .nx-intro-pending .nx-intro[hidden]{display:grid}
 .nx-intro-on,.nx-intro-pending{overflow:hidden}
@@ -21,10 +20,11 @@
 .nx-intro__skip:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 :lang(ar) .nx-intro__k,:lang(ar) .nx-intro__skip{letter-spacing:0;text-transform:none;font-family:var(--f-body)}
 :lang(ar) .nx-intro__h{text-transform:none;line-height:1.2}
-/* phones in portrait: the pair fills the screen, the title moves to the foot on a paper band */
+/* phones in portrait: the whole frame, nothing cut (the owner's rule for the home intro too), on the clip's own paper
+   so the letterbox doesn't show; the title moves to the foot */
 @media (max-aspect-ratio:1/1){
-  .nx-intro__poster,.nx-intro__v{object-position:66% 50%}
-  .nx-intro__card{align-self:end;justify-self:stretch;width:auto;margin:0;padding:20px 16px 84px;background:linear-gradient(to top,#EFE3CC 70%,rgba(239,227,204,0))}
+  .nx-intro__poster,.nx-intro__v{object-fit:contain;object-position:50% 38%}
+  .nx-intro__card{align-self:end;justify-self:stretch;width:auto;margin:0;padding:20px 16px 88px}
 }
 @media (prefers-reduced-motion:reduce){.nx-intro,.nx-intro__v{transition:none}}
 [dir="rtl"] .nx-intro__bar{transform-origin:right}

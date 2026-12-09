@@ -1,5 +1,18 @@
 <body class="lt lt-shelf" data-lanterne-shelf>
 
+<!-- the academy's intro (hub/intro.js, hub/css/intro.css; 2026-12-06): Yasser writes, Kūro misses a sheet. Once a visit,
+     skippable from the first frame, the page loads underneath; reduced motion shows the still only. -->
+<div class="nx-intro" data-intro="lanterne" data-once="session" data-max="10000" data-still="1500" hidden>
+  <img class="nx-intro__poster" loading="lazy" src="../img/lanterne/intro/yasser-kuro-poster.webp" alt="" width="1280" height="720" decoding="async">
+  <video class="nx-intro__v" muted playsinline preload="none" aria-hidden="true" tabindex="-1" width="1280" height="720" src="../img/lanterne/intro/yasser-kuro.mp4"></video>
+  <div class="nx-intro__card" role="status">
+    <p class="nx-intro__k" data-i18n="lant.shelf.heroK"></p>
+    <p class="nx-intro__h"><span data-i18n="lant.shelf.heroT1"></span> <em data-i18n="lant.shelf.heroT2"></em></p>
+    <span class="nx-intro__track" aria-hidden="true"><span class="nx-intro__bar" data-intro-bar></span></span>
+  </div>
+  <button type="button" class="nx-intro__skip" data-intro-skip data-i18n-aria="sting.skipL"><span data-i18n="sting.skip"></span> <span aria-hidden="true">→</span></button>
+</div>
+
 <a class="skip" href="#rayons" data-i18n="lant.shelf.navAtlases"></a>
 
 <!-- ============================== LA LIBRAIRIE LANTERNE ==============================
@@ -283,6 +296,7 @@
 </dialog>
 
 {{lant.shelf.data}}
+<script src="../intro.js?v={{stamp}}" defer></script>
 <script src="../app.js?v={{stamp}}" defer></script>
 <script src="../radio.js?v={{stamp}}" defer></script>
 <script src="../lanterne.js?v={{stamp}}" defer></script>
