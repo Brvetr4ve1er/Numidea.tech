@@ -23,7 +23,10 @@ async function visitor(name, viewport) {
   await ctx.route('**/api/yasser', async (r) => {
     bodies.push(JSON.parse(r.request().postData() || '{}'));
     const step = plan.shift() || { status: 200, line: 'Réponse de test.' };
-    await r.fulfill({ status: step.status, contentType: 'application/json', body: JSON.stringify(step.status === 200 ? { line: step.line, emotion: 'joy', act: 'none', kuro: 'loaf' } : { error: 'x' }) });
+    const out = { line: step.line, emotion: 'joy', act: 'none', kuro: 'loaf', ...(step.extra || {}) };
+    // the route's streamed form (api/yasser.js, chat: true + stream: true): pieces of the line, then the whole reply
+    if (step.stream && step.status === 200) return r.fulfill({ status: 200, contentType: 'application/x-ndjson; charset=utf-8', body: [step.line.slice(0, 20), step.line.slice(20)].map((d) => JSON.stringify({ d }) + '\n').join('') + JSON.stringify({ end: out }) + '\n' });
+    await r.fulfill({ status: step.status, contentType: 'application/json', body: JSON.stringify(step.status === 200 ? out : { error: 'x' }) });
   });
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
@@ -55,6 +58,17 @@ async function visitor(name, viewport) {
   ok(bodies[0] && bodies[0].page === 'home' && bodies[0].lang === 'fr' && bodies[0].title, `${name}: the route got page kind, language and title`);
   await shot('3-home-answer');
 
+  // 2b. a real conversation (2026-12-06): streamed, with buttons, follow-ups and his memo, which goes back next turn
+  plan.push({ status: 200, stream: true, line: 'Pour un restaurant, la formule Essentiel suffit :\n1. Décrivez le projet\n2. Demandez l’Aperçu gratuit', extra: { memo: 'Restaurant à BBA, site vitrine.', next: ['Et le menu en arabe ?', 'Combien de temps ?'], go: ['apercu', 'whatsapp'] } });
+  await p.fill('.nc-in', 'Laquelle pour moi ?'); await p.press('.nc-in', 'Enter');
+  await p.locator('.nc-gobtn').first().waitFor({ timeout: 5000 }).catch(() => {});
+  const conv = await p.evaluate(() => ({ go: [...document.querySelectorAll('.nc-gobtn')].map((a) => a.getAttribute('href')), chips: [...document.querySelectorAll('.nc-chip')].map((c) => c.textContent), steps: (document.querySelectorAll('.nc-m.y')[document.querySelectorAll('.nc-m.y').length - 1] || {}).textContent, memo: JSON.parse(localStorage.getItem('numidea-chat')).memo }));
+  ok(bodies[bodies.length - 1].chat === true && bodies[bodies.length - 1].stream === true, `${name}: the panel asks for the chat mode, streamed`);
+  ok(/\n1\. Décrivez/.test(conv.steps || ''), `${name}: a streamed answer lands whole, its steps on their own lines`);
+  ok(conv.go[0] === '/#contact' && /wa\.me\/213672412578\?text=.*Restaurant%20%C3%A0%20BBA/.test(conv.go[1] || ''), `${name}: his buttons: the Aperçu form, WhatsApp with his notes as the brief`);
+  ok(conv.chips[0] === 'Et le menu en arabe ?' && conv.memo === 'Restaurant à BBA, site vitrine.', `${name}: his follow-ups take the chips' place; the memo is kept`);
+  await shot('3b-home-conversation');
+
   // 3. another page: the conversation is there; the next answer follows it
   await p.goto(base + '/hub/lanterne/marque.html', { waitUntil: 'load' });
   await pill.waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
@@ -69,6 +83,7 @@ async function visitor(name, viewport) {
   await p.locator('.nc-err').waitFor({ timeout: 5000 }).catch(() => {});
   ok(await p.locator('.nc-err').count() === 1 && await p.locator('.nc-m.u', { hasText: 'cette leçon' }).count() === 1, `${name}: a failure keeps the question and says so`);
   const b2 = bodies[bodies.length - 1];
+  ok(b2.memo === 'Restaurant à BBA, site vitrine.', `${name}: the memo goes back with the next question, on another page`);
   ok(b2.page === 'course' && /logo/i.test(b2.title) && b2.note && b2.history.length >= 3, `${name}: the course question carries kind, title, note and the home's turns`);
   await shot('4-course-fail');
   await p.click('.nc-retry');

@@ -406,6 +406,8 @@ for (const f of [...PAGES, ...LEGACY_PAGES]) {
 if (lf(read('sitemap.xml')) !== lf(renderSitemap())) problems.push('sitemap.xml is stale (run: npm run build)');
 // the jump list's index and the chip's game data (scripts/build-jump.mjs, 2026-12-05): written from the built pages
 try { execFileSync(process.execPath, [join(ROOT, 'scripts/build-jump.mjs'), '--check'], { stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { problems.push('assets/nav/ is stale: ' + String(e.stderr || e.message).trim() + ' (run: npm run build)'); }
+// the chat's knowledge pack (scripts/build-chat-kb.mjs, 2026-12-06): the site's own text, as Yasser reads it
+try { execFileSync(process.execPath, [join(ROOT, 'scripts/build-chat-kb.mjs'), '--check'], { stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { problems.push('api/_kb.js is stale: ' + String(e.stderr || e.message).trim() + ' (run: npm run build)'); }
 problems.length ? problems.forEach(bad) : ok(`deploy set covers every page and link (${DEPLOY.length} entries); sitemap current`);
 // 404.html is served at any depth. Staging gives the published copy its
 // JavaScript-off links (the <noscript> copy, the home links) from the site

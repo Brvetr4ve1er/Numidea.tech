@@ -72,6 +72,15 @@
 .nc[dir=rtl] .nc-m.y{box-shadow:-3px 3px 0 var(--red);border-radius:12px 2px 12px 12px}
 .nc[dir=rtl] .nc-m.u{border-radius:2px 12px 12px 12px}
 .nc-m.is-think{opacity:.75;font-style:italic}
+/* his reply's buttons (chat.js, api/yasser.js GO): places on the site, under his last line, in his ink */
+.nc-go{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:92%}
+.nc-gobtn{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:2px solid var(--ink);background:var(--red);color:var(--paper);font:700 13px/1.2 Archivo,'Arial Black',system-ui,sans-serif;text-decoration:none;border-radius:4px;box-shadow:2px 2px 0 var(--ink)}
+.nc[dir=rtl] .nc-gobtn{font:700 14px/1.2 'NL Arabic',var(--font-ar-body,system-ui),system-ui,sans-serif;box-shadow:-2px 2px 0 var(--ink)}
+.nc-gobtn--wa{background:var(--paper);color:var(--ink)}
+.nc-gobtn::after{content:' →';white-space:pre}
+.nc[dir=rtl] .nc-gobtn::after{content:' ←'}
+@media (hover:hover){.nc-gobtn:hover{background:var(--ink);color:var(--paper)}}
+.nc-gobtn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .nc[dir=rtl] .nc-m{unicode-bidi:plaintext;text-align:start}
 .nc-err{align-self:stretch;padding:10px 12px;border:2px dashed var(--red);background:#fff6f3;color:var(--ink)}
 .nc-err p{margin:0 0 8px;font-size:14px;line-height:1.4}
