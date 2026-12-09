@@ -200,7 +200,8 @@ const GUARD = {
 };
 // a reply the site cannot stand behind: replaced by a written line
 const STUDIO_PHONE = /\+?\s*213[\s.]*672[\s.]*41[\s.]*25[\s.]*78/g;
-const MONEY = /(\d[\d\s.,]*\s*(€|\$|eur\b|euros?\b|usd\b|da\b|dzd\b|dinars?\b|دج|دينار))|((€|\$)\s*\d)/i;
+// a range (« 50 000 – 90 000 DA », « 50 000 à 90 000 DA ») is one match, so its first end is checked too
+const MONEY = /(\d[\d\s.,]*(\s*(-|–|—|à|to|إلى)\s*\d[\d\s.,]*)?\s*(€|\$|eur\b|euros?\b|usd\b|da\b|dzd\b|dinars?\b|دج|دينار))|((€|\$)\s*\d[\d\s.,]*(\s*(-|–|—|à|to|إلى)\s*\d[\d\s.,]*)?)/i;
 const CONTACT = /https?:\/\/|www\.|[\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d\s.-]{7,}\d/i;
 const SAFE = {
   fr: ['Les prix sont écrits sur la page Tarifs. Pour le reste, écris-moi sur WhatsApp.', 'decisive', 'price', 'stamp'],
@@ -216,7 +217,8 @@ const unsafe = (line, where, chat) => {
   if (CONTACT.test(bare)) return true;
   if (MONEY_OK.has(where)) return false;
   const all = [...bare.matchAll(new RegExp(MONEY.source, 'gi'))];
-  return all.some((m) => !chat || !KNOWN.has(m[0].replace(/[^\d]/g, '')));
+  // every figure in the match, each end of a range on its own, must be one the pack holds
+  return all.some((m) => !chat || (m[0].match(/\d(?:[\d\s.,]*\d)?/g) || []).some((n) => !KNOWN.has(n.replace(/[^\d]/g, ''))));
 };
 
 const allowedOrigin = (o) => {
