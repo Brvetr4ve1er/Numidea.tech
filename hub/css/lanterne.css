@@ -926,7 +926,9 @@ html.motion-off .lt-panel--wait{opacity:1;translate:none}
   .rayon__head{grid-column:1;flex-direction:column;align-items:flex-start;gap:6px;position:sticky;top:110px;margin:28px 0 0}
   .rayon__head::after{width:100%;flex:none}
   .rayon>.books{grid-column:2}
-  .rayon>.plank,.rayon>.legal{grid-column:1/-1}
+  .rayon>.plank{grid-column:1/-1}
+  /* the note sits under the books, not under the sticky head: the host (300px tall) slid down over its first words (visual sweep 2026-12-08) */
+  .rayon>.legal{grid-column:2}
   .rayon__host{position:static;height:min(300px,24vw);max-width:100%;object-fit:contain;object-position:50% 100%;margin:18px 0 -40px;align-self:center}/* clamped by its column: keeps its ratio */
 }
 /* the head on top (under 1100): the host turns to point back along the head, never off the screen's edge; on a phone the
