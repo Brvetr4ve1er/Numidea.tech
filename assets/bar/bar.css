@@ -22,5 +22,11 @@
    the word stays for assistive tech */
 @media (max-width:440px){
   .nlb[data-nlb-tight] .nlb-btn{width:44px;padding:0;justify-content:center}
-  .nlb[data-nlb-tight] .nlb-btn>span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .nlb[data-nlb-tight] .nlb-btn>span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
 }
+
+/* the bar is built by bar.js after load (deferred): its room is kept from the first paint, at the size it ends up (Menu alone 88 px,
+   the icon alone 44 px at phone width, the switch and Menu 223 px), so the header does not shift when it arrives (the audit's cls) */
+.nlb[data-nlb]:not([data-on]){min-height:44px;min-width:88px}
+.nlb[data-nlb="query"]:not([data-on]){min-width:223px}
+@media (max-width:440px){.nlb[data-nlb-tight]:not([data-on]){min-width:44px}}

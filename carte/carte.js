@@ -285,12 +285,18 @@
      bubble, then folds into Kūro's head in the start corner when the visitor scrolls or says « Plus tard »; the head
      opens it again where it was. A browser that folded it once comes back to the head, not the bubble. */
   const head = box && document.createElement('button');
-  const fold = () => { if (!box || box.hidden || box.classList.contains('is-folded')) return; box.classList.add('is-folded'); head.setAttribute('aria-expanded', 'false'); if (quest.at >= 0) mem(QKEY, 'folded'); };
-  function unfold() { if (!box || !box.classList.contains('is-folded')) return; box.classList.remove('is-folded'); head.setAttribute('aria-expanded', 'true'); }
+  // The folded head is its own button (a sibling of the box, fixed in the start corner), shown as the box goes invisible: the box
+  // itself never changes size in view, which the layout-shift metric would count (0.024 on a desktop, 0.11 at 320 wide, ceiling 0.01).
+  const pill = box && document.createElement('button');
+  const fold = () => { if (!box || box.hidden || box.classList.contains('is-folded')) return; box.classList.add('is-folded'); head.setAttribute('aria-expanded', 'false'); pill.hidden = false; if (quest.at >= 0) mem(QKEY, 'folded'); };
+  function unfold() { if (!box || !box.classList.contains('is-folded')) return; box.classList.remove('is-folded'); head.setAttribute('aria-expanded', 'true'); pill.hidden = true; }
   if (box) {
     const face = box.querySelector('.ct-quest__face');
     head.type = 'button'; head.className = 'ct-quest__head'; head.setAttribute('aria-label', t.q.reopen); head.setAttribute('aria-expanded', 'true'); head.setAttribute('aria-controls', 'ct-quest');
     face.replaceWith(head); head.appendChild(face);
+    pill.type = 'button'; pill.className = 'ct-quest__pill'; pill.hidden = true; pill.setAttribute('aria-label', t.q.reopen); pill.setAttribute('aria-controls', 'ct-quest'); pill.setAttribute('aria-expanded', 'false');
+    pill.appendChild(face.cloneNode(true)); document.body.appendChild(pill);
+    pill.addEventListener('click', () => { unfold(); land(box); scrollMark = scrollY; });
     head.addEventListener('click', () => { if (box.classList.contains('is-folded')) { unfold(); land(box); scrollMark = scrollY; } else fold(); });
     let scrollMark = scrollY;
     addEventListener('scroll', () => { if (!box.hidden && !box.classList.contains('is-folded') && Math.abs(scrollY - scrollMark) > 160) fold(); if (box.classList.contains('is-folded')) scrollMark = scrollY; }, { passive: true });
