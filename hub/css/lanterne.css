@@ -97,6 +97,8 @@ html.js .note-nojs,html.js .board__nojs{display:none}
 .hero__start::after{content:"→";margin-inline-start:8px;color:var(--amber)}.hero__start:dir(rtl)::after{content:"←"}
 .hero__start:hover{color:var(--amber)}
 .hero--shelf{grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr)}
+/* the art had the copy's margin on three sides and none on the end (visual sweep, 2026-12-08); from 960px, side by side */
+@media (min-width:960px){.hero--shelf .hero__stage{padding-inline-end:clamp(24px,4vw,56px)}}
 .hero--shelf .hero__pitch{max-width:58ch;font-size:var(--fs-body)}
 
 /* sections */
@@ -325,7 +327,8 @@ html:not(.js) .ks img,html:not(.js) .ks__d,html:not(.js) .ks__n{display:none}
 .mini{display:none}
 
 /* the Menu (dialog) */
-.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 12px;background:var(--cream);border:1px solid var(--ink);font-weight:800;font-size:var(--fs-small)}
+/* shown at every width (visual sweep, 2026-12-08: the same Menu on every section; it was phone and tablet only) */
+.menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 12px;background:var(--cream);border:1px solid var(--ink);font-weight:800;font-size:var(--fs-small)}
 .menu-btn__bars{width:16px;height:12px;border-block:2px solid currentColor;position:relative}
 .menu-btn__bars::after{content:"";position:absolute;inset-inline:0;top:3px;border-top:2px solid currentColor}
 .menu{border:3px solid var(--ink);padding:16px;background:var(--cream);color:var(--ink);width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 32px);box-shadow:var(--shadow);margin-inline-end:16px;margin-top:16px}

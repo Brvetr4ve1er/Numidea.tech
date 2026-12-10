@@ -33,6 +33,7 @@
 <!-- scripts run: the loops may play (style.css stops them without JS: no switch to pause them then) -->
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="style.css?v=202612101655">
+<link rel="stylesheet" href="../assets/bar/bar.css?v=202612101655">
 <!-- the live demo on standby is a 16:10 screen, not an 870px empty one
      (E19); it takes its full height once the console boots (app.js replaces
      the coin with the console's frame) -->
@@ -58,7 +59,7 @@
 <header class="nav" id="nav">
   <a class="brand" href="#top">WORKSPACE<span>HQ</span></a>
   <nav class="nav-links" aria-label="Sections">
-    <a href="#reel">REEL</a><a href="#features">FEATURES</a><a href="#walkthrough">WALKTHROUGH</a><a href="#demo">DEMO</a><a href="#bit">BIT</a><a href="#v3">WHAT'S NEW</a><a href="#faq">FAQ</a>
+    <a href="#reel">REEL</a><a href="#features">FEATURES</a><a href="#walkthrough">WALKTHROUGH</a><a href="#demo">DEMO</a><a href="#bit">BIT</a><a href="#v3">WHAT'S NEW</a><a href="#faq">FAQ</a><span class="nav-more" aria-hidden="true">›</span>
   </nav>
   <div class="nav-end">
     <!-- stops every loop on the page and in the players (WCAG 2.2.2); app.js
@@ -66,6 +67,8 @@
     <button type="button" class="btn btn--ghost btn--sm motion-btn" id="motionBtn" aria-pressed="false" hidden><svg viewBox="0 0 10 10" aria-hidden="true"><path class="ic-pause" d="M2 1h2v8H2zM6 1h2v8H6z"/><path class="ic-play" d="M2 1v8l7-4z"/></svg><span class="motion-tx"><span class="mo-on">MOTION ON</span><span class="mo-off">MOTION OFF</span></span></button>
     <!-- "get the code", not "install": the clone is a bare repository, not a build -->
     <a class="btn btn--primary btn--sm" href="#install">▶ GET THE CODE</a>
+    <!-- the site's Menu, the same on every section (assets/bar, visual sweep 2026-12-08); this page is English only -->
+    <div class="nlb" data-nlb="none" data-root="../"></div>
   </div>
 </header>
 
@@ -352,6 +355,7 @@
 </footer>
 
 <script src="app.js?v=202612101655" defer></script>
+<script src="../assets/bar/bar.js?v=202612101655" defer></script>
 <script src="../assets/carry.js?v=202612101655" defer></script>
 </body>
 </html>

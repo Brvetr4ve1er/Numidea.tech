@@ -100,6 +100,11 @@ html:not(.js) *:not(.pops>span),html:not(.js) *::before,html:not(.js) *::after{a
 .nav{position:fixed;top:4px;left:0;right:0;z-index:75;display:flex;align-items:center;justify-content:space-between;gap:24px;
   padding:8px var(--pad);border-bottom:2px solid transparent;transition:background .6s,border-color .6s}
 .nav.stuck{background:rgba(7,6,15,.9);border-bottom-color:var(--frame)}
+/* solid from the first paint (owner's visual-sweep pick, 2026-12-08): the clear bar let the hero's glitch and the
+   console show through the links; the section strip under it is solid too */
+.nav,.nav.stuck{background:var(--bg);border-bottom-color:var(--frame)}
+.nav{--nlb-on:var(--bg);color:var(--text)}
+.nav-more{display:none}
 .brand{display:inline-flex;align-items:center;font-family:var(--px);font-size:14px;letter-spacing:.06em;color:var(--text);white-space:nowrap}
 .brand span{color:var(--gold)}
 .nav-links{flex:1 1 auto;min-width:0;height:44px;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:center;column-gap:22px;
@@ -403,14 +408,18 @@ main:focus{outline:none}   /* focused by the skip link (tabindex=-1), not a cont
 .rv{opacity:0;translate:0 46px;transition:opacity .9s var(--ease),translate .9s var(--ease),transform .5s var(--ease),box-shadow .3s,background .2s}
 .rv.in{opacity:1;translate:0 0}
 
-/* Below 1100px the section links leave the bar (the motion switch keeps its
-   words) and hang under it as one strip that slides sideways (walk-desk-07:
-   they were hidden, so a 768px screen had no way to the sections). */
-@media (max-width:1100px){
+/* Below 1420px (1100 until the site's Menu joined the bar, 2026-12-08) the section links leave the bar and hang under
+   it as one strip that slides sideways (walk-desk-07: they were hidden, so a 768px screen had no way to the sections). */
+@media (max-width:1420px){
   .nav-links{position:absolute;top:100%;left:0;right:0;height:auto;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;
     scrollbar-width:thin;scrollbar-color:var(--frame-hi) transparent;padding:0 max(var(--pad),env(safe-area-inset-left));
     background:rgba(7,6,15,.92);border-bottom:2px solid var(--frame);line-height:40px}
   .nav-links a{flex:none;display:inline-flex;align-items:center;min-height:40px}
+  .nav-links{background:var(--bg);scrollbar-width:none;padding-right:0}
+  .nav-links::-webkit-scrollbar{display:none}
+  /* more links to the right: a fade and an arrow pinned at the strip's end (visual sweep, 2026-12-08) */
+  .nav-more{display:inline-flex;align-items:center;justify-content:flex-end;position:sticky;right:0;flex:none;min-width:44px;margin-left:auto;
+    padding-left:20px;background:linear-gradient(90deg,transparent,var(--bg) 55%);color:var(--gold);font-size:22px;line-height:40px;pointer-events:none}
   html{scroll-padding-top:112px}
   .hero{padding-top:190px}
 }
@@ -561,3 +570,9 @@ main:focus{outline:none}   /* focused by the skip link (tabindex=-1), not a cont
 .studio-strip{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;padding:14px var(--pad);
   border-top:2px solid var(--frame);background:var(--panel);font-family:var(--mono);font-size:15px;line-height:1.6;color:var(--muted);text-align:center}
 .studio-strip a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--px);font-size:var(--fs-px-min);letter-spacing:.06em;color:var(--gold-2)}
+/* the site's Menu joined the bar (2026-12-08): from 1421 to 1600px the motion switch is its 44px icon, as on phones, so
+   the seven section links still fit the bar in one line */
+@media (min-width:1421px) and (max-width:1600px){
+  .motion-btn{padding:0;width:44px;justify-content:center}
+  .motion-tx{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}

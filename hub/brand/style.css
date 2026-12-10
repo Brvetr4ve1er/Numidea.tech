@@ -113,7 +113,8 @@ ol,ul{padding:0;list-style:none}
 }
 
 /* ---------------- the page around the book ---------------- */
-.bar{display:flex;align-items:center;min-height:56px}
+.bar{display:flex;align-items:center;min-height:56px;gap:12px}
+.bar>.nlb{margin-inline-start:auto}
 .bc{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .bc li{display:flex;align-items:center;min-height:44px}
 .bc li:not(:last-child)::after{content:"/";margin-left:12px}

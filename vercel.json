@@ -80,6 +80,16 @@
       "permanent": true
     },
     {
+      "source": "/shop",
+      "destination": "https://tr4velerz.studio/?from=numidea",
+      "permanent": false
+    },
+    {
+      "source": "/shop/:path*",
+      "destination": "https://tr4velerz.studio/?from=numidea",
+      "permanent": false
+    },
+    {
       "source": "/en/comptoir/",
       "destination": "/comptoir/?lang=en",
       "permanent": true

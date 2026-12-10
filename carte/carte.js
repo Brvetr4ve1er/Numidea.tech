@@ -41,7 +41,7 @@
       lKuro: 'Le dernier départ, avec Kūro', lBible: 'La bible des personnages',
       q: {
         hi: 'Yo, voyageur. Moi c’est Kūro, le gardien de cette carte. Tout ce que le studio a fabriqué est rangé ici, ville par ville. Je te fais le tour ?',
-        hiGo: 'On y va ▸', later: 'Plus tard', skip: 'Passer la visite', end: 'Fermer',
+        hiGo: 'On y va ▸', later: 'Plus tard', skip: 'Passer la visite', end: 'Fermer', reopen: 'Kūro : reprendre la visite',
         toG: (n) => `Le chiffre sur un sceau, c’est le nombre de trucs à voir dans la ville. Ghardaïa en a ${n}. Touche son sceau, je t’attends.`,
         atG: 'Les livres de la Lanterne, les outils, WorkspaceHQ : tout est là, et presque tout est gratuit. Prochaine étape : Oran, le Vestiaire. Touche son sceau.',
         atO: 'Le Vestiaire. Fringues, mangas, stickers. Passe la porte rouge et ton passeport prend un tampon. Dernière étape : Tamanrasset, tout au sud.',
@@ -85,7 +85,7 @@
       lKuro: 'The last departure, with Kūro', lBible: 'The character bible',
       q: {
         hi: 'Yo, traveller. I’m Kūro, keeper of this map. Everything the studio has made is filed here, city by city. Want the tour?',
-        hiGo: 'Let’s go ▸', later: 'Later', skip: 'Skip the tour', end: 'Close',
+        hiGo: 'Let’s go ▸', later: 'Later', skip: 'Skip the tour', end: 'Close', reopen: 'Kūro: resume the tour',
         toG: (n) => `The number on a seal is how many things there are to see in that city. Ghardaïa has ${n}. Tap its seal, I’ll wait.`,
         atG: 'The Lanterne’s books, the tools, WorkspaceHQ: it’s all here, and nearly all of it is free. Next stop: Oran, the Wardrobe. Tap its seal.',
         atO: 'The Wardrobe. Clothes, mangas, stickers. Walk through the red door and your passport gets a stamp. Last stop: Tamanrasset, all the way south.',
@@ -129,7 +129,7 @@
       lKuro: 'الرحلة الأخيرة، مع كورو', lBible: 'دليل الشخصيات',
       q: {
         hi: 'أهلًا يا مسافر. أنا كورو، حارس هذه الخريطة. كل ما صنعه الاستوديو مرتب هنا، مدينةً مدينة. أأخذك في جولة؟',
-        hiGo: 'هيا بنا ◂', later: 'لاحقًا', skip: 'تخطَّ الجولة', end: 'إغلاق',
+        hiGo: 'هيا بنا ◂', later: 'لاحقًا', skip: 'تخطَّ الجولة', end: 'إغلاق', reopen: 'كورو: تابع الجولة',
         toG: (n) => `الرقم على الختم هو عدد ما يمكن رؤيته في المدينة. في غرداية ${n}. المس ختمها، سأنتظرك.`,
         atG: 'كتب الفانوس، والأدوات، وWorkspaceHQ: كلها هنا، وأغلبها مجاني. المحطة التالية: وهران، غرفة الملابس. المس ختمها.',
         atO: 'غرفة الملابس. ملابس، مانغا، ملصقات. ادخل من الباب الأحمر وسيُختم جوازك. المحطة الأخيرة: تمنراست، في أقصى الجنوب.',
@@ -269,11 +269,11 @@
       skip.hidden = !st.skip; if (st.skip) skip.textContent = t.q[st.skip];
       ring(st.want); box.hidden = false; document.body.classList.add('is-quest'); land(box);
     },
-    start(focus) { if (!box) return; this.at = 0; this.draw(); if (focus) $('ct-q-go').focus({ preventScroll: true }); },   // never steals focus on load
-    stop() { this.at = -1; box.hidden = true; ring(null); document.body.classList.remove('is-quest'); mem(QKEY, 'done'); },
+    start(focus) { if (!box) return; this.at = 0; unfold(); this.draw(); if (focus) $('ct-q-go').focus({ preventScroll: true }); },   // never steals focus on load
+    stop() { this.at = -1; unfold(); box.hidden = true; ring(null); document.body.classList.remove('is-quest'); mem(QKEY, 'done'); },
     next() { if (this.at < 0) return; if (STEPS[this.at].last) { this.stop(); return; } this.at += 1; this.draw(); },
     on(city) { if (this.at > 0 && STEPS[this.at].want === city) this.next(); },
-    first() { if (box && mem(QKEY) !== 'done') this.start(); },
+    first() { if (!box) return; const m = mem(QKEY); if (m === 'done') return; this.start(); if (m === 'folded') fold(); },
     found() {   // the den is open: Kūro says so once
       if (!box || mem('numidea-carte-den') === 'seen') return; mem('numidea-carte-den', 'seen');
       this.at = -1; $('ct-q-say').textContent = t.q.found; $('ct-q-n').textContent = '秘';
@@ -281,12 +281,25 @@
       ring('djanet'); box.hidden = false; document.body.classList.add('is-quest'); land(box); box.dataset.den = '1';
     },
   };
+  /* Folded (owner's visual-sweep pick, 2026-12-08): the box sat over the bottom third of the map. It opens once as a
+     bubble, then folds into Kūro's head in the start corner when the visitor scrolls or says « Plus tard »; the head
+     opens it again where it was. A browser that folded it once comes back to the head, not the bubble. */
+  const head = box && document.createElement('button');
+  const fold = () => { if (!box || box.hidden || box.classList.contains('is-folded')) return; box.classList.add('is-folded'); head.setAttribute('aria-expanded', 'false'); if (quest.at >= 0) mem(QKEY, 'folded'); };
+  function unfold() { if (!box || !box.classList.contains('is-folded')) return; box.classList.remove('is-folded'); head.setAttribute('aria-expanded', 'true'); }
   if (box) {
+    const face = box.querySelector('.ct-quest__face');
+    head.type = 'button'; head.className = 'ct-quest__head'; head.setAttribute('aria-label', t.q.reopen); head.setAttribute('aria-expanded', 'true'); head.setAttribute('aria-controls', 'ct-quest');
+    face.replaceWith(head); head.appendChild(face);
+    head.addEventListener('click', () => { if (box.classList.contains('is-folded')) { unfold(); land(box); scrollMark = scrollY; } else fold(); });
+    let scrollMark = scrollY;
+    addEventListener('scroll', () => { if (!box.hidden && !box.classList.contains('is-folded') && Math.abs(scrollY - scrollMark) > 160) fold(); if (box.classList.contains('is-folded')) scrollMark = scrollY; }, { passive: true });
+    const drawn = quest.draw; quest.draw = function () { drawn.call(this); scrollMark = scrollY; };
     $('ct-q-go').addEventListener('click', () => {
       if (box.dataset.den) { delete box.dataset.den; box.hidden = true; ring(null); document.body.classList.remove('is-quest'); show('djanet', true); return; }
       quest.next();
     });
-    $('ct-q-skip').addEventListener('click', () => quest.stop());
+    $('ct-q-skip').addEventListener('click', () => { if (quest.at === 0) fold(); else quest.stop(); });
   }
 
   /* ---------- the dossier ---------- */

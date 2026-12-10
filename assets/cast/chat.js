@@ -455,9 +455,18 @@
       else if (show && el.root.classList.contains('is-tucked')) el.root.classList.remove('is-tucked');
       y0 = y;
     };
-    el.root.addEventListener('focusin', function () { el.root.classList.remove('is-tucked'); });
-    W.addEventListener('scroll', function () { fold(); lift(); clearTimeout(settle); settle = setTimeout(lift, 100); }, { passive: true });
-    W.addEventListener('resize', function () { beside(); lift(); }, { passive: true });
+    el.root.addEventListener('focusin', function () { el.root.classList.remove('is-tucked'); el.root.classList.remove('is-rolling'); });
+    // its own lane (owner's visual-sweep pick, 2026-12-08): while the page scrolls the pill folds to the round face, so
+    // the words it passes over stay readable, and opens again 700 ms after the scroll stops
+    var roll = 0;
+    var rolling = function () {
+      if (open || RM) return;
+      if (!el.root.classList.contains('is-rolling')) el.root.classList.add('is-rolling');
+      clearTimeout(roll); roll = setTimeout(function () { el.root.classList.remove('is-rolling'); }, 700);
+    };
+    W.addEventListener('scroll', function () { fold(); rolling(); lift(); clearTimeout(settle); settle = setTimeout(lift, 100); }, { passive: true });
+    W.addEventListener('resize', function () { beside(); lift(); room(); }, { passive: true });
+    room(); W.addEventListener('load', room);
     // a card that arrives on its own (the cookie card, 25 s in or on the second page) is a child of the body: the launcher
     // steps above it at once, with no scroll needed (2026-12-08: it sat on the card until the visitor scrolled)
     if (W.MutationObserver && d.body) new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length || ms[i].removedNodes.length) return lift(); }).observe(d.body, { childList: true });
@@ -502,9 +511,25 @@
     if (on !== el.root.classList.contains('is-beside')) el.root.classList.toggle('is-beside', on);
     if (on && el.root.style.getPropertyValue('--nc-beside') !== v) el.root.style.setProperty('--nc-beside', v);
   }
+  // and room at the foot of the page (same pick): on a page with no bottom bar, the last block of the page grows by the
+  // launcher's height, in its own colour, so the last line, a counter or a footer link is never left under it
+  var roomed = null;
+  function room() {
+    if (!el.root || !d.body) return;
+    var tb = tabOn(), last = null, k = d.body.children;
+    for (var i = k.length - 1; i >= 0; i--) {
+      var e = k[i]; if (el.root.contains(e) || e === el.root || e.hidden || /^(SCRIPT|STYLE|TEMPLATE|DIALOG|NOSCRIPT)$/.test(e.tagName)) continue;
+      var cs = getComputedStyle(e); if (cs.display === 'none' || cs.position === 'fixed' || cs.position === 'absolute') continue;
+      last = e; break;
+    }
+    if (roomed && (roomed !== last || tb)) { roomed.style.removeProperty('padding-bottom'); roomed.removeAttribute('data-nc-room'); roomed = null; }
+    if (!last || tb || roomed === last || last.hasAttribute('data-chat-noroom')) return;
+    var pb = parseFloat(getComputedStyle(last).paddingBottom) || 0;
+    last.style.setProperty('padding-bottom', (pb + 76) + 'px'); last.setAttribute('data-nc-room', ''); roomed = last;
+  }
   function measure() {
     var tb = tabOn();
-    if (tb !== el.root.classList.contains('is-tabbed')) el.root.classList.toggle('is-tabbed', tb);
+    if (tb !== el.root.classList.contains('is-tabbed')) { el.root.classList.toggle('is-tabbed', tb); room(); }
     var up = 0, vw = innerWidth, vh = innerHeight, w = Math.min(230, vw - 32), x0 = rtl() ? 16 : vw - 16 - w, x1 = x0 + w;
     if (el.root.classList.contains('is-beside')) { var pr = el.pill.getBoundingClientRect(); if (pr.width) { x0 = pr.left; x1 = pr.right; } }
     var seen = [];

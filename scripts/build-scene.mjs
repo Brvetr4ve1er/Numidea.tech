@@ -506,6 +506,7 @@ if(!i||!i.complete||!i.naturalWidth)return;i.style.viewTransitionName='case-shot
 <link rel="stylesheet" href="../assets/fonts.css?v=${stamp}">
 <link rel="stylesheet" href="../assets/themes.css?v=${stamp}">
 <link rel="stylesheet" href="style.css?v=${stamp}">
+<link rel="stylesheet" href="../assets/bar/bar.css?v=${stamp}">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Numidea Labs","item":"${BASE}"},{"@type":"ListItem","position":2,"name":"${esc(UI.fr.crumb)}","item":"${BASE}scene/"}]}</script>
 </head>
 <body>
@@ -536,6 +537,8 @@ if(!i||!i.complete||!i.naturalWidth)return;i.style.viewTransitionName='case-shot
       <button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية (ع)">${AYN}</button>
     </div>
     <a class="btn btn-primary hud-cta" href="../#contact" data-prefill ${T('mbar.cta')}>${esc(home('mbar.cta'))}</a>
+    <!-- the site's Menu, the same on every section (assets/bar, visual sweep 2026-12-08) -->
+    <div class="nlb" data-nlb="none" data-nlb-tight data-root="../"></div>
   </div>
   </div>
   <!-- the home's other sections, kept reachable under the doors (2026-11-29, owner's decision on the command bar:
@@ -604,6 +607,7 @@ ${sheets}
 <script src="../assets/page-i18n.js?v=${stamp}" defer></script>
 <script src="../assets/carry.js?v=${stamp}" defer></script>
 <script src="app.js?v=${stamp}" defer></script>
+<script src="../assets/bar/bar.js?v=${stamp}" defer></script>
 </body>
 </html>
 `), 'page');

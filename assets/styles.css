@@ -1903,7 +1903,7 @@ html[dir="rtl"] .mk-table tbody th{font-family:var(--font-ar-display)}
 @media (max-width:599px){
   .mk-scroll{overflow:visible;border:0;background:none}
   .mk-table{min-width:0;display:block}
-  .mk-table caption{display:block;padding-inline:0}
+  .mk-table caption{display:block;padding-inline:var(--s-3)}   /* it sits in the table's frame: off its edge (visual sweep, 2026-12-08) */
   .mk-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .mk-table tbody{display:grid;gap:var(--s-3)}
   .mk-table tbody tr{display:flex;flex-direction:column;border:1px solid var(--hairline);border-radius:var(--r-md);background:color-mix(in srgb,var(--void) 40%,transparent);overflow:hidden}
@@ -3694,7 +3694,7 @@ html.menu-open{overscroll-behavior:none}   /* (set with the menu, app.js: a :has
   .m-contact.est .m-main,.m-contact.est .wa-link{display:none}
   /* the figure keeps its width ("180 000–420 000 DA", the unit was cut at 390); the button, its short label, takes what is left (craft-03) */
   .m-contact.est .m-price{display:flex;flex-direction:column;justify-content:center;flex:0 0 auto;margin:0;gap:1px}
-  .m-contact.est .m-estgo{display:inline-flex;flex:1 1 auto;min-width:0;justify-content:center;font-size:var(--fs-small);padding-inline:var(--s-3);white-space:nowrap}
+  .m-contact.est .m-estgo{display:inline-flex;flex:1 1 auto;min-width:0;justify-content:center;font-size:var(--fs-small);padding-inline:var(--s-3);white-space:nowrap;margin-inline-start:var(--s-3)}   /* the figure's « DA » touched the button (visual sweep, 2026-12-08) */
   /* the bar's two contents (the ways in; the estimate) swap in place: what
      arrives fades in over 250 (what leaves goes at once, as the two cannot
      share the row while one fades) */

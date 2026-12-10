@@ -21,7 +21,8 @@
   /* the chip stays laid out and is hidden by opacity and visibility, so it
      can rise in (half a beat) and sink out (three eighths, its visibility
      let go only once it has gone); it is fixed, so it never moves the page */
-  .pi-chip{position:fixed;z-index:60;inset-inline-end:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));
+  /* the counter sits in the start corner: the end corner is the chat launcher's lane (visual sweep, 2026-12-08) */
+  .pi-chip{position:fixed;z-index:60;inset-inline-start:max(12px,env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));
     display:inline-flex;align-items:center;gap:10px;min-height:48px;min-width:48px;padding:0 16px;border:2px solid var(--ink);background:var(--ink);color:var(--cream);
     box-shadow:3px 3px 0 var(--red);font:500 12px/1 var(--f-mono,var(--mono));letter-spacing:.14em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;
     opacity:0;transform:translateY(12px);visibility:hidden}

@@ -32,21 +32,23 @@
   var seen = store('numidea-pages'); if (!seen || seen.v !== 1 || typeof seen.p !== 'object') seen = { v: 1, p: {} };
   if (!seen.p[path]) { seen.p[path] = 1; store('numidea-pages', seen); }
 
-  /* the marks: page (path), anchor (a selector on that page), where on the anchor's box (x, y as fractions), kind, tilt */
+  /* the marks: page (path), anchor (a selector on that page), where on the anchor's box (x, y as fractions), kind, tilt.
+     Re-seated 2026-12-08 (owner's visual-sweep pick): each spot is clear of every line of text and every link at 390,
+     1440 and Arabic 360, so a trace sits in a margin or on a section's seam, never on words or a footer's link grid. */
   var MARKS = [
-    { id: 'home-founder', page: '/', sel: '#founder', x: .96, y: .06, k: 'paw', r: 18 },
-    { id: 'home-faq', page: '/', sel: '#faq', x: .03, y: .97, k: 'stamp', r: -9 },
+    { id: 'home-founder', page: '/', sel: '#founder', x: .96, y: .04, k: 'paw', r: 18 },
+    { id: 'home-faq', page: '/', sel: '#faq', x: .98, y: .04, k: 'stamp', r: -9 },
     { id: 'home-portals', page: '/', sel: '.portals', x: .985, y: .92, k: 'paw', r: -24 },
     { id: 'tarifs-top', page: '/tarifs/', sel: '#pricing', x: .995, y: .5, k: 'paw', r: 32 },
-    { id: 'tarifs-foot', page: '/tarifs/', sel: 'footer.footer', x: .5, y: .22, k: 'lamp', r: 0 },
-    { id: 'studio-wedge', page: '/hub/', sel: '#wedge', x: .975, y: .05, k: 'paw', r: -14 },
-    { id: 'studio-preview', page: '/hub/', sel: '#preview', x: .025, y: .95, k: 'stamp', r: 7 },
-    { id: 'scene-index', page: '/scene/', sel: 'nav.index', x: 1.03, y: .5, k: 'paw', r: 40 },
-    { id: 'comptoir-sign', page: '/comptoir/', sel: 'header.c-sign', x: .97, y: .88, k: 'paw', r: -30 },
-    { id: 'shelf-passport', page: '/hub/lanterne/', sel: '#passeport', x: .97, y: .06, k: 'paw', r: 12 },
-    { id: 'shelf-foot', page: '/hub/lanterne/', sel: 'footer.st-foot', x: .04, y: .3, k: 'lamp', r: -6 },
-    { id: 'bible-kuro', page: '/hub/bible/', sel: '#kuro', x: .97, y: .05, k: 'paw', r: 22 },
-    { id: 'bible-day', page: '/hub/bible/', sel: '#day', x: .03, y: .96, k: 'stamp', r: -12 }
+    { id: 'tarifs-foot', page: '/tarifs/', sel: 'footer.footer', x: .84, y: .02, k: 'lamp', r: 0 },
+    { id: 'studio-wedge', page: '/hub/', sel: '#wedge', x: .98, y: 0, k: 'paw', r: -14 },
+    { id: 'studio-preview', page: '/hub/', sel: '#preview', x: .02, y: 1, k: 'stamp', r: 7 },
+    { id: 'scene-index', page: '/scene/', sel: '#others', x: 1, y: .5, k: 'paw', r: 40 },
+    { id: 'comptoir-sign', page: '/comptoir/', sel: 'header.c-sign', x: .12, y: .88, k: 'paw', r: -30 },
+    { id: 'shelf-passport', page: '/hub/lanterne/', sel: '#passeport', x: .96, y: 0, k: 'paw', r: 12 },
+    { id: 'shelf-foot', page: '/hub/lanterne/', sel: 'footer.st-foot', x: .04, y: .96, k: 'lamp', r: -6 },
+    { id: 'bible-kuro', page: '/hub/bible/', sel: '#kuro', x: .96, y: .04, k: 'paw', r: 22 },
+    { id: 'bible-day', page: '/hub/bible/', sel: '#day', x: .3, y: 1, k: 'stamp', r: -12 }
   ];
   var WORDS = {
     fr: { mark: 'Une trace de Kūro', found: 'Trouvé. Kūro fait semblant de rien.', all: 'Toutes les traces. Kūro s’est endormi sur votre passeport.', tally: 'Traces de Kūro trouvées : {n}' },
