@@ -1280,6 +1280,10 @@ for (const f of pages) {
     // watch still outlasts anything else a first input starts).
     await p.waitForLoadState('networkidle');
     await p.keyboard.press('Shift');
+    // the dock (Yasser · Kūro) steps in once, as soon as its script has run: wait for that one arrival, then watch. On a cold load it lands
+    // after the network is idle, and counting it as 'script still moving things' would fail a page for arriving, not for moving.
+    await p.waitForFunction(() => { const k = document.querySelector('.cast-dock'); return !k || !k.classList.contains('is-away'); }, null, { timeout: 4000 }).catch(() => {});
+    await wait(300);
     await p.evaluate(() => { window.__mut = {}; });
     await wait(6000);
     const anim = await running(p.mainFrame());

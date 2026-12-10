@@ -62,7 +62,7 @@ main.wrap>section.nh .offer-cta .wa-link{background:none;border:0;box-shadow:non
 main.wrap>section.nh .offer-cta .wa-link .wa-i{display:none}
 main.wrap>section.nh .offer-terms{margin-top:var(--s-2);font-size:var(--t-body);line-height:1.4;color:var(--nl-ink);display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-4)}
 /* the Preview's three conditions as three checks, body size (sales page audit, 2026-12-09: they were small grey label text under the button) */
-main.wrap>section.nh .offer-terms>span{display:inline-flex;align-items:baseline;gap:.4em;white-space:nowrap}
+main.wrap>section.nh .offer-terms>span{display:inline-flex;align-items:baseline;gap:var(--s-1);white-space:nowrap}
 main.wrap>section.nh .offer-terms>span::before{content:"✓";content:"✓" / "";color:var(--nl-red);font-weight:700}
 html main.wrap>section.nh .hp-proof{margin-top:var(--s-2);gap:4px 12px}
 main.wrap>section.nh .hp-proof{color:var(--nl-muted)}
@@ -211,3 +211,8 @@ html[lang="ar"] main.wrap>section.nh{--nh-cond:"Archivo Condensed Hero","Archivo
 main.wrap>section.nh{--nh-wash:linear-gradient(to right,rgb(216 203 184/.9),rgb(216 203 184/.8) 34%,rgb(216 203 184/.4) 56%,rgb(216 203 184/0) 74%),linear-gradient(to top,rgb(216 203 184/.86),rgb(216 203 184/.55) 26%,rgb(216 203 184/0) 52%)}
 @media (max-width:959.98px){main.wrap>section.nh{--nh-wash:linear-gradient(rgb(216 203 184/.86),rgb(216 203 184/.86))}}
 .nh-n1{color:var(--nl-red-deep)}
+
+/* The Arabic brand name in the hero (the signature and the strip) is 14 letters on a French or English page: it takes the
+   system Arabic face, like the language offer did (styles.css), so no page in another language fetches the Arabic web font
+   (the audit's 'arfont' rule: under 20 letters of marked copy is a stray glyph, not content). The Arabic page keeps its own face. */
+html[dir="ltr"] .nh-is [lang="ar"],html[dir="ltr"] .nh-strip [lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}

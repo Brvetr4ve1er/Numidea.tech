@@ -171,6 +171,10 @@ const runNow=async(label,path,o={})=>{
     new PerformanceObserver(x=>{for(const e of x.getEntries())if(!e.hadRecentInput)window.__cls+=e.value}).observe({type:'layout-shift',buffered:true});
     new PerformanceObserver(x=>{for(const e of x.getEntries())window.__lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true});},[theme,lang,init]);
   await p.goto(B+path,{waitUntil:'networkidle'});
+  // the home intro covers the page for its first seconds and fades out over it (hub/intro.js, .4s): the tap targets behind it and the skip
+  // button read through that fade (half transparent over the hero, 2.8:1) are not what a visitor meets, so the checks wait for the overlay
+  // to be gone, like keys, design and vbugs do.
+  await p.waitForFunction(()=>!document.querySelector('.nx-intro:not([hidden])'),null,{timeout:20000}).catch(()=>{});
   // LCP at load, before a click or the scroll below can add a candidate
   const lcp=await p.evaluate(()=>window.__lcp);
   if(click){await p.click(click);await p.waitForTimeout(500);}

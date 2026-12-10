@@ -460,7 +460,9 @@
     // the words it passes over stay readable, and opens again 700 ms after the scroll stops
     var roll = 0;
     var rolling = function () {
-      if (open || RM) return;
+      // phones held upright only (under 700 px wide): on a landscape phone or a tablet the pill is not over the words, and its
+      // fold to the round face and back is a shift of a fixed box that the audit counts (cls 0.0106 at 844x390, ceiling 0.01)
+      if (open || RM || W.innerWidth >= 700) return;
       if (!el.root.classList.contains('is-rolling')) el.root.classList.add('is-rolling');
       clearTimeout(roll); roll = setTimeout(function () { el.root.classList.remove('is-rolling'); }, 700);
     };
