@@ -192,3 +192,20 @@
 
 /* after « Fin. » the page ends: no skyline in the colophon, only its links (2026-12-05) */
 .st-story-page .st-foot__sky{display:none}
+
+/* desktop: each act is a comic page (2026-12-10, after the visual sweep: at 1440 px the one-column scroll left
+   screens with a single small panel and wide dark gutters). Six columns, 18 px gutters; every panel says where it
+   sits with --gc in the page (hub/src/histoire.html), in reading order. Phones and tablets keep the scroll column. */
+@media (min-width:1100px){
+  .ht{--col:1180px;--wide:1180px}
+  .ht-head{max-width:1180px;margin-bottom:48px}
+  .ht-act{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;max-width:1180px;margin-inline:auto;align-items:start}
+  .ht-act + .ht-act{margin-top:72px}
+  .ht-act__t{grid-column:1/-1;max-width:none;margin-bottom:12px}
+  .ht-act > .ht-p{grid-column:var(--gc,1/-1);width:auto;max-width:none;margin:0}
+  .ht-act > .ht-p--over{align-self:end}
+  .ht-act > .ht-p--tall{margin-inline-end:0}
+  .ht-act .ht-b:not(.ht-b--k){min-width:16ch}
+  .ht-night{margin-block:56px}
+  .ht-end{margin-top:72px}
+}
