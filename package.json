@@ -44,6 +44,8 @@
     "cast:anim": "node scripts/cast-anim-test.mjs",
     "chat:face": "node scripts/chat-face-test.mjs",
     "pay:test": "node scripts/pay-test.mjs",
+    "cloudflare": "node scripts/build-cloudflare.mjs",
+    "cloudflare:test": "node scripts/cloudflare/test.mjs",
     "pay:link": "node scripts/pay-link.mjs",
     "tokens": "node scripts/build-tokens.mjs"
   },

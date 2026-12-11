@@ -7,6 +7,13 @@ file is not deployed (`scripts/site.mjs` `NOT_DEPLOYED`). Status as of
 2026-10-31: nothing has deployed since 2026-10-25 (GitHub Actions is blocked
 on billing; [section 9](#9-outage-and-fallback) says what to do meanwhile).
 
+**Host (owner decision 2026-12-11): from now on the site deploys on
+Cloudflare** ([section 3A](#3a-publishing-on-cloudflare), runbook
+[CLOUDFLARE.md](CLOUDFLARE.md)). Vercel is the previous host: its projects,
+`vercel.json`, `netlify.toml` and `api/*.js` are kept and still work, and
+every mention of Vercel below describes how releases went until that
+decision. Nothing was deleted.
+
 ## 0. The one rule (owner decision 2026-11-25)
 
 - **One trunk:** `claude/numidea-labs-landing-c4jokc`. Every change is a pull
@@ -188,6 +195,41 @@ The first speed pass shipped on 2026-10-31 (IMPROVEMENTS F17): the language pain
 Once branch protection is on ([section 7](#7-settings-only-the-owner-can-change)),
 step 1 is required: the working branch accepts only a commit that has
 already passed `check`.
+
+## 3A. Publishing on Cloudflare
+
+Added 2026-12-11. This replaces the publishing step of the Vercel flow
+(section 0: "a push builds a Vercel preview; production is the trunk
+preview whose commit passed `npm run verify`"); the rest of section 3, the
+gates, stays as it is.
+
+1. Steps 1 to 4 of section 3 do not change: push, `npm run verify` and
+   `npm run links` locally, the browser gates on a runner, then
+   fast-forward the trunk.
+2. A push to the trunk starts `.github/workflows/cloudflare.yml`: it checks
+   that `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` exist (it fails
+   with a message if not), runs `check.mjs` and `themes-check.mjs`, stages
+   `_site/` with `node scripts/stage-site.mjs`, adds the worker with
+   `node scripts/build-cloudflare.mjs`, and uploads the same `_site/` to
+   the site project (`CF_PROJECT_SITE`) and the store project
+   (`CF_PROJECT_STORE`) with `wrangler pages deploy`.
+3. Production is the push to `CF_PRODUCTION_BRANCH` (default: the trunk).
+   Any other branch, started by hand (Actions, Cloudflare, Run workflow), is
+   a preview at `<branch>.<project>.pages.dev`. The Pages project's own
+   production branch must be the same branch, or the deploy is a preview.
+4. Confirm on the canonical address, then run the checks in
+   [CLOUDFLARE.md](CLOUDFLARE.md) section 6 (headers, redirects, the API).
+   Prove the candidate contains the live commit before a release, as in
+   section 0.
+5. Rollback: the dashboard's Rollback to this deployment, or revert and
+   push (section 4A), which redeploys. Until the domains move, the Vercel
+   projects are the undo of the whole cutover.
+
+The workflow does not run the browser gates (the throttled phone, desktop
+LCP): they stay a manual step before the fast-forward, as in section 3.
+The settings only the owner can change (accounts, domains, secrets, the
+production branch) are in CLOUDFLARE.md section 3, and a Cloudflare
+outage falls back to the Vercel projects, which still build from the trunk.
 
 ## 4. Rollback
 

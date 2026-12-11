@@ -225,7 +225,9 @@ const allowedOrigin = (o) => {
   if (!o) return false;
   try {
     const h = new URL(o).hostname;
-    return h === 'www.numedialab.dev' || h === 'numedialab.dev' || /^numidea-tech-[a-z0-9-]+\.vercel\.app$/.test(h) || h === 'localhost';
+    return h === 'www.numedialab.dev' || h === 'numedialab.dev' || /^numidea-tech-[a-z0-9-]+\.vercel\.app$/.test(h) || h === 'localhost'
+      // 2026-12-11: hosts named by the project (ORIGIN_HOSTS, comma-separated: a Cloudflare Pages name, the store); unset on Vercel, so nothing changes there
+      || (process.env.ORIGIN_HOSTS || '').split(',').some((x) => x.trim() && x.trim().toLowerCase() === h);
   } catch { return false; }
 };
 

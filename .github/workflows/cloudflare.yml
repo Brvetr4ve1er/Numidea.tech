@@ -1,0 +1,136 @@
+name: Cloudflare
+
+# Deploys the staged site to the two Cloudflare Pages projects, by direct
+# upload (wrangler). Added 2026-12-11 (owner decision: from now on deploy on
+# Cloudflare). vercel.json, netlify.toml and api/*.js stay and keep working;
+# this workflow adds a host, it replaces nothing. CLOUDFLARE.md is the
+# runbook (one-time setup, secrets, checks, rollback).
+#
+# Why direct upload and not Cloudflare's Git integration: the build is ours
+# (scripts/stage-site.mjs, then scripts/build-cloudflare.mjs, which writes the
+# worker next to the pages), and the gates below run before anything is sent.
+# A direct-upload project cannot be switched to Git integration later.
+#
+# Two projects, one build. The site (www.numedialab.dev) and the store
+# (tr4velerz.studio) deploy the same _site/, as the two Vercel projects did.
+# Their names are repository variables, not code:
+#   CF_PROJECT_SITE   project that serves www.numedialab.dev
+#   CF_PROJECT_STORE  project that serves tr4velerz.studio
+# Until the owner sets them the placeholders below apply (numedialab-site,
+# tr4velerz-store), and a deploy to a project that does not exist fails.
+# To adopt the first instance (already deployed by another tool), set the
+# variables to its project name (CLOUDFLARE.md, "Catching up").
+#
+# Production or preview: a push to CF_PRODUCTION_BRANCH (repository variable,
+# default the trunk, claude/numidea-labs-landing-c4jokc) deploys production;
+# any other branch started by hand deploys a preview. Pages treats a deploy
+# as production only when its --branch equals the project's production
+# branch, so that setting must match CF_PRODUCTION_BRANCH (CLOUDFLARE.md).
+#
+# Secrets (names only): CLOUDFLARE_API_TOKEN (an account token with
+# Account > Cloudflare Pages > Edit, nothing else) and CLOUDFLARE_ACCOUNT_ID.
+# The job fails with a message, on purpose, when either is missing: a deploy
+# that skips itself in silence looks like a deploy that worked. The payment and
+# assistant secrets (PAYPAL_*, PAY_LINK_SECRET, ANTHROPIC_API_KEY) are not
+# here: they live in each Cloudflare project (CLOUDFLARE.md).
+#
+# Wrangler is run with npx at an exact version and is not a dependency of
+# package.json (scripts/check.mjs 15c fails when one is declared). Bump
+# WRANGLER_VERSION by hand; Dependabot only moves the actions.
+# Every action is pinned to a commit SHA, its version in the comment.
+#
+# Only the cheap gates run here (the two the Vercel and Netlify builds ran:
+# check and themes-check). The browser gates stay in check.yml and in
+# npm run verify (RELEASE.md section 3).
+
+on:
+  push:
+    branches:
+      - claude/numidea-labs-landing-c4jokc
+    paths-ignore:
+      - "**.md"
+      - "knowledge-base/**"
+      - "audit/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  WRANGLER_VERSION: "4.173.1"
+  CF_PROJECT_SITE: ${{ vars.CF_PROJECT_SITE || 'numedialab-site' }}
+  CF_PROJECT_STORE: ${{ vars.CF_PROJECT_STORE || 'tr4velerz-store' }}
+  CF_PRODUCTION_BRANCH: ${{ vars.CF_PRODUCTION_BRANCH || 'claude/numidea-labs-landing-c4jokc' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Require the Cloudflare secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=""
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          if [ -n "$missing" ]; then
+            echo "::error title=Cloudflare secrets missing::Not set as GitHub Actions secrets:$missing. Nothing was deployed. Add them in Settings > Secrets and variables > Actions (CLOUDFLARE.md, section 2)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Gates (check, themes-check)
+        run: node scripts/check.mjs && node scripts/themes-check.mjs
+
+      - name: Stage the site, then add the worker
+        id: stage
+        run: node scripts/stage-site.mjs && node scripts/build-cloudflare.mjs
+
+      - name: Say what this run is
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if [ "$BRANCH" = "$CF_PRODUCTION_BRANCH" ]; then
+            echo "::notice::Production deploy: branch $BRANCH equals CF_PRODUCTION_BRANCH. It is live only if the Pages project's production branch is the same."
+          else
+            echo "::notice::Preview deploy: branch $BRANCH is not CF_PRODUCTION_BRANCH ($CF_PRODUCTION_BRANCH)."
+          fi
+
+      - name: Deploy the site project
+        id: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BRANCH: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: >-
+          npx --yes "wrangler@$WRANGLER_VERSION" pages deploy _site
+          --project-name="$CF_PROJECT_SITE" --branch="$BRANCH"
+          --commit-hash="$SHA" --commit-message="deploy $SHA" --commit-dirty=true
+
+      # The store gets the same _site/ even when the site step failed (never when staging failed), so one
+      # red run shows both results.
+      - name: Deploy the store project
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BRANCH: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: >-
+          npx --yes "wrangler@$WRANGLER_VERSION" pages deploy _site
+          --project-name="$CF_PROJECT_STORE" --branch="$BRANCH"
+          --commit-hash="$SHA" --commit-message="deploy $SHA" --commit-dirty=true

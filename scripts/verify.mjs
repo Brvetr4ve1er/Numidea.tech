@@ -7,6 +7,8 @@
  *   check      repository invariants (check.mjs + themes-check.mjs)
  *   pay        the money code: signing, the brake, the webhook and the checkout
  *              route itself with PayPal mocked (scripts/pay-test.mjs)
+ *   cloudflare the Cloudflare worker built from vercel.json and api/*.js: redirects, rewrite, headers, the four
+ *              handlers through the adapter against the same handlers under (req, res) (scripts/cloudflare/test.mjs)
  *   validate   html-validate on every page
  *   first      assets/home-first.css is current with styles.css, and the home
  *              above <main> computes the same without styles.css as with it
@@ -40,6 +42,7 @@ const STEPS = [
   ['check', ['scripts/check.mjs']],
   ['themes', ['scripts/themes-check.mjs']],
   ['pay', ['scripts/pay-test.mjs']],
+  ['cloudflare', ['scripts/cloudflare/test.mjs']],
   ['hub', ['scripts/build-hub.mjs', '--check']],
   ['validate', ['scripts/validate.mjs']],
   ['first', ['scripts/build-first.mjs', '--check']],
