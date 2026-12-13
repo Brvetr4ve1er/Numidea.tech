@@ -1674,6 +1674,7 @@ for (const spec of [
   { page: 'hub/brand/traveler/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/traveler', DIRS: ['hub/brand/traveler/img'], extra: ['hub/brand/traveler/social.css'], name: 'the Traveler codex' },
   { page: 'hub/brand/numidea/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/numidea', DIRS: [], extra: ['hub/brand/numidea/social.css'], name: 'the Numidea brand identity' },
   { page: 'hub/brand/exploration/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/exploration', DIRS: [], name: 'the labelled brand exploration' },
+  { page: 'hub/brand/exploration/en/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/exploration/en', DIRS: [], name: 'the labelled brand exploration (EN)' },
 ]) {
   const { MOTION_MS } = await import('./hub-art-data.mjs');
   const hubErr = [];
