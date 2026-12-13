@@ -216,3 +216,32 @@ main.wrap>section.nh{--nh-wash:linear-gradient(to right,rgb(216 203 184/.9),rgb(
    system Arabic face, like the language offer did (styles.css), so no page in another language fetches the Arabic web font
    (the audit's 'arfont' rule: under 20 letters of marked copy is a stray glyph, not content). The Arabic page keeps its own face. */
 html[dir="ltr"] .nh-is [lang="ar"],html[dir="ltr"] .nh-strip [lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+
+/* ============================================================
+   Restraint pass (owner, 2026-12-13): the work is the biggest thing after
+   Yasser. The name shrinks to one line across the top, the dot rain goes,
+   the project terminal becomes a flat frame around a real screenshot
+   (no scanlines, glow, screws or level meter), Kūro sits on that frame,
+   and the letter moved down into the contact section.
+   ============================================================ */
+.nh-ascii{display:none}
+.nt-ch{border-radius:0;background:var(--nl-ink);box-shadow:var(--drop-8) var(--drop-8) 0 color-mix(in srgb,var(--nl-ink) 28%,transparent)}
+.nt-ch::before,.nt-ch::after,.nt-crt::before,.nt-crt::after{display:none}
+.nt-crt{border:0;border-radius:0;box-shadow:none;background:var(--nl-ink);aspect-ratio:16/11}
+.nt-boot{color:var(--nl-cream);text-shadow:none;font:600 12px/1 var(--font-mono);letter-spacing:.08em}
+html[lang="ar"] .nt-boot{font-size:13px}
+.nt-line{height:1px;background:color-mix(in srgb,var(--nl-cream) 30%,transparent);box-shadow:none;opacity:1}
+.nt-projet{border:0;box-shadow:none}
+.nt-open,.nt-go,.nt-bot button[aria-pressed=true]{background:var(--nl-cream);color:var(--nl-ink)}
+.nt-eq{display:none}
+@media (min-width:961px){
+  .nh-n1,.nh-n2{top:calc(-8*var(--u));font-size:calc(112*var(--u))}
+  .nh-n2{right:-.03em}
+  .nt{top:calc(var(--nav-h) + 150*var(--u));width:max(calc(460*var(--u)),300px)}
+  .nh-kuro{top:calc(150*var(--u));right:calc(70*var(--u));width:calc(76*var(--u))}
+}
+/* the letter in the contact section: on the page's own flow, under the form and the ways to reach us */
+.contact .nh-letter{position:relative;inset:auto;z-index:1;max-width:520px;margin:var(--s-7) 0 0;padding:var(--s-4);transform:rotate(-1deg);--seal-room:112px;color:var(--nl-ink);animation:none}
+.contact .nh-letter .nh-seal{width:88px}
+.contact .nh-letter .nh-seal{inset-inline-end:16px;width:84px}
+@media (min-width:961px){.nh-kuro{right:calc(300*var(--u))}}
