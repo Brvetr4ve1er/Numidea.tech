@@ -76,7 +76,7 @@
     if (me) { var cs = document.createElement('script'); cs.defer = true; cs.src = me.src.replace(/carry\.js(\?.*)?$/, 'consent.js$1'); document.head.appendChild(cs); }
   }
   var SLUG = /^[a-z0-9-]{1,24}$/;
-  // what gtag('event', …) does: the Google tag GTM loads (G-KBXP8LQJ5K) reads it from dataLayer
+  // what gtag('event', …) does: the Google tag GTM loads (G-9Q71YC80WG) reads it from dataLayer
   function gtagEvent(kind, what) {
     try { window.dataLayer = window.dataLayer || []; (function () { window.dataLayer.push(arguments); })('event', 'numidea_' + kind.replace(/-/g, '_'), { numidea_what: what }); } catch (x) {}
   }
