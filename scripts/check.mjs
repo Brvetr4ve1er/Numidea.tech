@@ -1342,7 +1342,7 @@ runtimeDeps.length
 }
 
 /* 16b — the Google tag */
-// Container GTM-NM5R2P76 (GA4 G-KBXP8LQJ5K). Owner decision 2026-11-14:
+// Container GTM-NM5R2P76 (GA4 G-9Q71YC80WG). Owner decision 2026-11-14:
 // Consent Mode denied, no cookie bar; since 2026-11-27 the consent card
 // (assets/consent.js) may grant analytics_storage and nothing else. Each page of PAGES (the legal page once published; its
 // preview render stands in for it until then) holds exactly one copy of the

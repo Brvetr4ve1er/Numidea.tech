@@ -3758,7 +3758,7 @@ redirects to it, page for page, since 2026-11-18: `vercel.json`), GitHub Pages
 
 Every page of `scripts/site.mjs` PAGES carries the owner's Google tag, Tag Manager
 container **GTM-NM5R2P76** (owner decision 2026-11-14), and nothing else of
-Google's. The container holds one GA4 property, **G-KBXP8LQJ5K** (Google tag
+Google's. The container holds one GA4 property, **G-9Q71YC80WG** (Google tag
 plus enhanced measurement: page views, scroll, outbound clicks, forms, downloads).
 Consent Mode starts **denied**: the inline script pushes
 `gtag('consent','default', …)` with `ad_storage`, `analytics_storage`,

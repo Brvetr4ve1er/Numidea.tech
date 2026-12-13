@@ -1,7 +1,7 @@
 /**
  * The Google tag — one source of truth: `withGtag(html)`.
  *
- * Container GTM-NM5R2P76 (owner's new container, 2026-12-13; it replaced GTM-PMF7RWVK; the GA4 property inside it is set in Tag Manager). Owner decision 2026-11-14 was
+ * Container GTM-NM5R2P76 (GA4 G-9Q71YC80WG; the owner's container since 2026-12-13, it replaced GTM-PMF7RWVK and its property G-KBXP8LQJ5K). Owner decision 2026-11-14 was
  * Consent Mode denied for good with no cookie bar; since 2026-11-27 the
  * consent card (assets/consent.js) may grant analytics_storage, and only
  * that (see BRAND.md "Google tag"). The consent default is pushed to
