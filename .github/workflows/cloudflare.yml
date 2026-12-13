@@ -11,8 +11,10 @@ name: Cloudflare
 # worker next to the pages), and the gates below run before anything is sent.
 # A direct-upload project cannot be switched to Git integration later.
 #
-# Two projects, one build. The site (www.numedialab.dev) and the store
-# (tr4velerz.studio) deploy the same _site/, as the two Vercel projects did.
+# Two projects, two folders. The site (www.numedialab.dev) gets _site/; the store
+# (tr4velerz.studio) gets _store/, the shop/ folder (the Vercel store project's root
+# directory) staged by scripts/cloudflare/stage-store.mjs. _site/ leaves shop/ out, so
+# deploying it to the store would have served the Numidea site at tr4velerz.studio.
 # Their names are repository variables, not code:
 #   CF_PROJECT_SITE   project that serves www.numedialab.dev
 #   CF_PROJECT_STORE  project that serves tr4velerz.studio
@@ -95,9 +97,9 @@ jobs:
       - name: Gates (check, themes-check)
         run: node scripts/check.mjs && node scripts/themes-check.mjs
 
-      - name: Stage the site, then add the worker
+      - name: Stage the site, then add the worker; stage the store
         id: stage
-        run: node scripts/stage-site.mjs && node scripts/build-cloudflare.mjs
+        run: node scripts/stage-site.mjs && node scripts/build-cloudflare.mjs && node scripts/cloudflare/stage-store.mjs _store
 
       - name: Say what this run is
         env:
@@ -121,7 +123,7 @@ jobs:
           --project-name="$CF_PROJECT_SITE" --branch="$BRANCH"
           --commit-hash="$SHA" --commit-message="deploy $SHA" --commit-dirty=true
 
-      # The store gets the same _site/ even when the site step failed (never when staging failed), so one
+      # The store deploys even when the site step failed (never when staging failed), so one
       # red run shows both results.
       - name: Deploy the store project
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
@@ -131,6 +133,6 @@ jobs:
           BRANCH: ${{ github.ref_name }}
           SHA: ${{ github.sha }}
         run: >-
-          npx --yes "wrangler@$WRANGLER_VERSION" pages deploy _site
+          npx --yes "wrangler@$WRANGLER_VERSION" pages deploy _store
           --project-name="$CF_PROJECT_STORE" --branch="$BRANCH"
           --commit-hash="$SHA" --commit-message="deploy $SHA" --commit-dirty=true

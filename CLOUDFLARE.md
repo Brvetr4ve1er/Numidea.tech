@@ -12,11 +12,14 @@ a page that could be read and must be checked on a preview deploy.
 | Project (variable) | Default name | Serves | Source |
 | --- | --- | --- | --- |
 | `CF_PROJECT_SITE` | `numedialab-site` | www.numedialab.dev | the same `_site/` |
-| `CF_PROJECT_STORE` | `tr4velerz-store` | tr4velerz.studio | the same `_site/` |
+| `CF_PROJECT_STORE` | `tr4velerz-store` | tr4velerz.studio | `_store/`: `shop/` staged by `scripts/cloudflare/stage-store.mjs` |
 
 - Both are Cloudflare Pages projects fed by direct upload
-  (`wrangler pages deploy`), as the two Vercel projects were fed by one
-  build. The default names are placeholders; the owner's real names go in
+  (`wrangler pages deploy`). The store is `shop/` (the Vercel store
+  project's root directory), not `_site/`: `_site/` leaves `shop/` out, so it
+  would serve the Numidea site at tr4velerz.studio. `stage-store.mjs` copies
+  `shop/` and turns `shop/vercel.json` into `_headers` and `_redirects`; the
+  store needs no worker. The default names are placeholders; the owner's real names go in
   the repository variables (section 2).
 - `_site/` is `node scripts/stage-site.mjs` followed by
   `node scripts/build-cloudflare.mjs`, which writes the worker (and its
