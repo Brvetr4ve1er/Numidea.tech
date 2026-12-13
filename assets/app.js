@@ -897,7 +897,10 @@
        a phone's keyboard would cover the message. */
     var stacked = window.matchMedia('(max-width: 959px)');
     function toForm() {
-      var f = document.getElementById('contact-form');
+      // the heading, not the form: stacked, the form comes right under the
+      // heading and its line, so both show and the visitor knows where they
+      // landed (it used to stop ~100px past the heading; restraint pass 2026-12-13)
+      var f = document.getElementById('contact-h') || document.getElementById('contact-form');
       if (f && stacked.matches) requestAnimationFrame(function () { f.scrollIntoView(); });
     }
 
