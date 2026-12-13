@@ -1355,3 +1355,6 @@ html[dir="rtl"] .st-here__in li+li::before{content:"‹"}
 @media (min-width:1500px){.jump-btn__w{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}}
 @media (min-width:1500px) and (pointer:fine){.jump-btn__k{display:inline}}
 .jump-row{display:flex;align-items:center;gap:var(--s-3);width:100%;min-height:52px;margin:var(--s-1) 0 var(--s-3);padding:0 var(--s-4);border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--f-body);font-size:var(--fs-body);font-weight:700;text-align:start;cursor:pointer}
+
+/* the paid help's one plain term line under the four services (restraint pass, 2026-12-13) */
+.st-mny__terms{margin:18px 0 22px;max-width:62ch;font-size:15px;line-height:1.5;color:var(--nl-muted)}
