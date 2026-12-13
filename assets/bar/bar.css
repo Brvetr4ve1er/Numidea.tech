@@ -30,3 +30,31 @@
 .nlb[data-nlb]:not([data-on]){min-height:44px;min-width:88px}
 .nlb[data-nlb="query"]:not([data-on]){min-width:223px}
 @media (max-width:440px){.nlb[data-nlb-tight]:not([data-on]){min-width:44px}}
+
+/* ---- the logo (design sweep 2026-12-13, owner: « we're going to use the real logo soon ») ----
+   One wordmark on every header that uses this file: Archivo 900, LABS in red, the same as the Studio and the Lanterne
+   (.st-wm). The words stay in the markup as the link's name. To put the real logo in, change this block only: give
+   .nl-logo__t a background or mask of the logo file at its ratio and hide its text (color:transparent); no page changes. */
+.nl-logo{display:inline-flex;align-items:center;min-height:44px;color:var(--ink,#211E1B);text-decoration:none!important}
+.nl-logo__t{font:900 19px/1 "Archivo","Arial Black",sans-serif;letter-spacing:-.01em;white-space:nowrap;text-transform:none}
+.nl-logo__l{color:var(--red-text,#A34135)}
+.nl-logo:focus-visible{outline:3px solid var(--red-text,#A34135);outline-offset:3px}
+
+/* ---- the phone tabs on pages without the Studio's stylesheet (the Bible, the brand books): the same rules as
+   hub/style.css .m-tabs, with the palette written out where the page has no tokens ---- */
+.m-tabs{display:none}
+@media (max-width:599.98px){
+  .m-tabs{position:fixed;inset-inline:0;bottom:0;z-index:46;display:flex;padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
+    background:var(--paper,#F3ECE1);border-top:2px solid var(--ink,#211E1B)}
+  .m-tab{flex:1 1 0;min-width:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px;
+    color:var(--ink,#211E1B);text-decoration:none;text-align:center;font:700 13px/1.15 var(--f-body,"Geist",system-ui,sans-serif);letter-spacing:0;text-transform:none}
+  .m-tab .di{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .m-tab[aria-current]{box-shadow:inset 0 3px 0 var(--red,#A34135)}
+  .m-tab--go{background:var(--red,#A34135);color:var(--cream,#F3ECE1)}
+  .m-tab:focus-visible{outline:3px solid var(--red,#A34135);outline-offset:-3px}
+  .m-tab--go:focus-visible{outline-color:var(--ink,#211E1B)}
+  body:has(>.m-tabs){padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  html:has(body>.m-tabs){scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  /* the books' plate chip (hub/brand/book.css) sits on the bottom edge: it rides above the tabs */
+  body:has(>.m-tabs) .pi-chip{bottom:calc(86px + env(safe-area-inset-bottom))}
+}
