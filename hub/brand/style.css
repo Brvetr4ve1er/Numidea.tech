@@ -503,3 +503,6 @@ ul.dots li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;w
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 @media print{.skip{display:none}}
+
+/* hidden wordmark sprite (was an inline style) */
+.wm-sprite{position:absolute}
