@@ -1,7 +1,7 @@
 /**
  * The Google tag — one source of truth: `withGtag(html)`.
  *
- * Container GTM-PMF7RWVK (GA4 G-KBXP8LQJ5K). Owner decision 2026-11-14 was
+ * Container GTM-NM5R2P76 (owner's new container, 2026-12-13; it replaced GTM-PMF7RWVK; the GA4 property inside it is set in Tag Manager). Owner decision 2026-11-14 was
  * Consent Mode denied for good with no cookie bar; since 2026-11-27 the
  * consent card (assets/consent.js) may grant analytics_storage, and only
  * that (see BRAND.md "Google tag"). The consent default is pushed to
@@ -24,7 +24,7 @@
  * design): csp.mjs and check.mjs 16 let exactly these two scripts through
  * that rule; GTM's own requests are made after the meta and are governed.
  */
-export const GTAG_ID = 'GTM-PMF7RWVK';
+export const GTAG_ID = 'GTM-NM5R2P76';
 export const GTAG_SRC = `https://www.googletagmanager.com/gtm.js?id=${GTAG_ID}`;
 export const GTAG_INLINE = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var nc;try{nc=localStorage.getItem('numidea.consent')}catch(e){}gtag('consent','default',{ad_storage:'denied',analytics_storage:nc==='granted'?'granted':'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted'});gtag('js',new Date());";
 export const GTAG_INLINE_TAG = `<script>${GTAG_INLINE}</script>`;
@@ -34,7 +34,9 @@ export const GTAG_SNIPPET = `${GTAG_INLINE_TAG}\n${GTAG_LOADER_TAG}`;
 const HEAD_RE = /<head(?=[\s>])[^>]*>/i;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // a copy of the snippet, with the line break that follows it
-const COPY_RE = new RegExp(`${esc(GTAG_INLINE_TAG)}\\r?\\n?${esc(GTAG_LOADER_TAG)}\\r?\\n?`, 'g');
+// (a copy with ANY container id: when the owner changes the container, the old snippet is replaced, not left beside the new one)
+const LOADER_ANY = esc('<script async src="https://www.googletagmanager.com/gtm.js?id=') + 'GTM-[A-Z0-9]+' + esc('"></script>');
+const COPY_RE = new RegExp(`${esc(GTAG_INLINE_TAG)}\\r?\\n?${LOADER_ANY}\\r?\\n?`, 'g');
 
 /** The page with the Google tag right after its opening <head> tag, once. */
 export function withGtag(html) {

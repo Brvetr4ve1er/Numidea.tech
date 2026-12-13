@@ -927,7 +927,7 @@ In `404.html` (written in the page, three languages side by side):
 - the two new links under the buttons: « المكتبة » (French: « La Librairie ») and « العالم » (French: « Le monde »).
 
 ## 8b. The Google tag and consent (2026-11-14)
-The site loads the owner's Google Tag Manager container (GTM-PMF7RWVK) on every
+The site loads the owner's Google Tag Manager container (GTM-NM5R2P76) on every
 page with Google Consent Mode **denied for good** and no cookie bar: Google gets
 cookieless, anonymous pings only, which is what the privacy page promises (no
 cookie is set). That promise holds only while the container itself stays quiet:

@@ -239,7 +239,7 @@ export function fixtureErrors() {
   expect(!throws(() => withCsp(tagged)) && withCsp(withCsp(tagged)) === withCsp(tagged), 'the Google tag before the viewport meta must pass withCsp, idempotently');
   expect(directive(cspPolicy(tagged), 'script-src').length === directive(cspPolicy(FIX), 'script-src').length + 1, 'the Google tag adds exactly its inline script hash to script-src');
   expect(throws(() => withCsp(tagged.replace('gtag(\'js\'', 'gtag(\'js2\''))), 'an edited Google tag before the viewport meta must throw');
-  expect(throws(() => withCsp(tagged.replace('async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMF7RWVK"', 'async src="https://evil.example/gtm.js"'))), 'another loader before the viewport meta must throw');
+  expect(throws(() => withCsp(tagged.replace('async src="https://www.googletagmanager.com/gtm.js?id=GTM-NM5R2P76"', 'async src="https://evil.example/gtm.js"'))), 'another loader before the viewport meta must throw');
   expect(throws(() => scriptHashes(FIX.replace('boot()', 'var s = "<!--<script>"; boot()'))), '"<!--" then "<script" inside a script must throw');
   // a script in foreign content (<svg>, <math>) is hashed by the browser after
   // "&…;" and CDATA are decoded, so it is refused; markup around it is not

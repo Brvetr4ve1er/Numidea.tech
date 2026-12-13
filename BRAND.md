@@ -3757,7 +3757,7 @@ redirects to it, page for page, since 2026-11-18: `vercel.json`), GitHub Pages
 ## Google tag
 
 Every page of `scripts/site.mjs` PAGES carries the owner's Google tag, Tag Manager
-container **GTM-PMF7RWVK** (owner decision 2026-11-14), and nothing else of
+container **GTM-NM5R2P76** (owner decision 2026-11-14), and nothing else of
 Google's. The container holds one GA4 property, **G-KBXP8LQJ5K** (Google tag
 plus enhanced measurement: page views, scroll, outbound clicks, forms, downloads).
 Consent Mode starts **denied**: the inline script pushes
@@ -3813,7 +3813,7 @@ the three languages.
   the "nothing governed comes first" rule, and the requests Tag Manager makes
   itself come after the meta and are governed.
 - **Gates.** check.mjs 16b: every page has exactly one copy of the snippet, ID
-  GTM-PMF7RWVK, right after `<head>`; run in a sandbox it pushes the denied consent
+  GTM-NM5R2P76, right after `<head>`; run in a sandbox it pushes the denied consent
   default and `js` only; no page updates consent; the embeds carry none. The
   browser gates must not depend on the network: `launch()` in
   `scripts/lib/serve.mjs` answers googletagmanager.com, google-analytics.com and

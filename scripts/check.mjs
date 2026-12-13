@@ -65,7 +65,7 @@
  *                        every meta of its kind, reports to /api/csp-report; HSTS two
  *                        years + includeSubDomains + preload; .well-known/security.txt
  *  16b. Google tag    — every page (PAGES, not the WorkspaceHQ embeds) carries exactly one
- *                        copy of scripts/lib/gtag.mjs's snippet, container GTM-PMF7RWVK, right
+ *                        copy of scripts/lib/gtag.mjs's snippet, container GTM-NM5R2P76, right
  *                        after <head>; run in a sandbox it pushes the consent default with
  *                        everything denied (security_storage aside) and nothing else but
  *                        'js'; no page ever updates consent
@@ -1342,7 +1342,7 @@ runtimeDeps.length
 }
 
 /* 16b — the Google tag */
-// Container GTM-PMF7RWVK (GA4 G-KBXP8LQJ5K). Owner decision 2026-11-14:
+// Container GTM-NM5R2P76 (GA4 G-KBXP8LQJ5K). Owner decision 2026-11-14:
 // Consent Mode denied, no cookie bar; since 2026-11-27 the consent card
 // (assets/consent.js) may grant analytics_storage and nothing else. Each page of PAGES (the legal page once published; its
 // preview render stands in for it until then) holds exactly one copy of the

@@ -58,7 +58,8 @@
      that hands off by script rather than by a link. */
   var LIVE = location.hostname === 'www.numedialab.dev';
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  if (LIVE && !document.querySelector('script[src="/_vercel/insights/script.js"]')) {
+  // Vercel Web Analytics only where Vercel serves the page (its previews): the live host is on Cloudflare since 2026-12-11, where this path is a 404 on every load
+  if (/\.vercel\.app$/.test(location.hostname) && !document.querySelector('script[src="/_vercel/insights/script.js"]')) {
     var vs = document.createElement('script');
     vs.defer = true;
     vs.src = '/_vercel/insights/script.js';
