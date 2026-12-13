@@ -36,6 +36,22 @@ a page that could be read and must be checked on a preview deploy.
   Another branch started with Actions, Cloudflare, Run workflow is a preview
   at `<branch>.<project>.pages.dev`.
 
+## 1a. What the owner's Cloudflare account already holds (read 2026-12-13)
+
+Read only, through the Cloudflare connector and Vercel's domain check. Nothing was changed.
+
+| Thing | State |
+| --- | --- |
+| Worker `numidea-tech` | Git-connected with Workers Builds; builds every push and PR (red until `wrangler.jsonc` and its build settings are in) |
+| Pages `numidea-labs-studio` | production branch `main` (the retired ancestor); does not answer publicly from the cloud session |
+| Pages `tr4velerz-shop` | production branch `main`; custom domains tr4velerz.studio and www.tr4velerz.studio |
+| Pages `buds-2a-dz-preview` | earbuds preview |
+| Pages `alliancetravel34` | the client's site, on Cloudflare too |
+| `numedialab-site`, `tr4velerz-store` | do not exist (the workflow's placeholder names) |
+
+- **tr4velerz.studio is already on Cloudflare**: its nameservers are Cloudflare's and it answers from Cloudflare addresses; Vercel marks the domain misconfigured. Its live store (six doors, with « La Classe ») is **not** in any branch of this repository, so its source is outside the repo. The store deploy is therefore opt-in (`CF_DEPLOY_STORE=true`), so as not to replace it with `shop/`.
+- **www.numedialab.dev** resolves to Cloudflare addresses but Vercel still validates it over HTTP: Cloudflare proxies it to Vercel. The cutover is a DNS record change in the Cloudflare zone.
+
 ## 1b. The Workers variant (wrangler.jsonc)
 
 The owner's account already has a **Workers** project, `numidea-tech`, connected to this repository with

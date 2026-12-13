@@ -125,8 +125,11 @@ jobs:
 
       # The store deploys even when the site step failed (never when staging failed), so one
       # red run shows both results.
+      # Opt-in (2026-12-13): tr4velerz.studio is already live on the owner's Pages project tr4velerz-shop, with a store
+      # that is not this repository's shop/ (six doors, La Classe). Deploying shop/ there would replace it with an older
+      # one. Runs only when the repository variable CF_DEPLOY_STORE is "true".
       - name: Deploy the store project
-        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' && vars.CF_DEPLOY_STORE == 'true' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
