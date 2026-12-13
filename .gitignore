@@ -41,3 +41,4 @@ lighthouse/
 graphify-out/
 knowledge-base/graphify/cache/
 _store/
+.wrangler/

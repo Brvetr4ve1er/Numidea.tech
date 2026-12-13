@@ -36,6 +36,15 @@ a page that could be read and must be checked on a preview deploy.
   Another branch started with Actions, Cloudflare, Run workflow is a preview
   at `<branch>.<project>.pages.dev`.
 
+## 1b. The Workers variant (wrangler.jsonc)
+
+The owner's account already has a **Workers** project, `numidea-tech`, connected to this repository with
+Workers Builds; it builds every push and pull request. `wrangler.jsonc` lets that project deploy the same
+`_site/_worker.js` on Workers static assets (`run_worker_first` skips the folders `_routes.json` excludes;
+`build-cloudflare.mjs` stops when the two differ, and writes `_site/.assetsignore`). Its build settings are
+in the header of `wrangler.jsonc`. Checked with `wrangler deploy --dry-run` only. Pages and Workers are two
+pipelines for one site: keep one (owner's call) and remove the other.
+
 ## 2. Secrets and variables (names only, never values)
 
 **GitHub Actions secrets** (Settings, Secrets and variables, Actions):
