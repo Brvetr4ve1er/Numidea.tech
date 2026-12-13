@@ -7,7 +7,11 @@
 //   Build command:  node scripts/stage-site.mjs && node scripts/build-cloudflare.mjs
 //   Deploy command: npx wrangler deploy
 //   Non-production branch deploy command: npx wrangler versions upload
-// Secret (Worker → Settings → Variables and Secrets): ANTHROPIC_API_KEY.
+// Secret (Worker → Settings → Variables and Secrets): ANTHROPIC_API_KEY. Without it /api/yasser answers 503 and the chat
+// shows its « en pause » line.
+// vars.ORIGIN_HOSTS (2026-12-13): api/yasser.js and api/pay.js refuse (403) any Origin outside numedialab.dev and the
+// Vercel previews, so the chat on the workers.dev address got « La réponse n'est pas arrivée » on every turn. The
+// workers.dev host is named here; numedialab.dev passes on its own once the domains point at this Worker.
 //
 // html_handling and not_found_handling are the Pages defaults, which the worker was written against.
 // run_worker_first must exclude exactly the folders _routes.json excludes on Pages (the ones _headers serves);
@@ -27,5 +31,6 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/*", "!/hub/bible/art/*", "!/hub/img/*", "!/workspacehq/embed/*"]
   },
+  "vars": { "ORIGIN_HOSTS": "numidea-tech.brvetr4veler.workers.dev" },
   "observability": { "enabled": true }
 }
