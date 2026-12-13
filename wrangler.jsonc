@@ -1,0 +1,31 @@
+// Cloudflare Workers config for www.numedialab.dev (2026-12-13), for the Workers project "numidea-tech"
+// that the owner connected to this repository with Workers Builds (Git integration).
+// It runs the same worker as the Pages path (.github/workflows/cloudflare.yml): _site/_worker.js, written by
+// scripts/build-cloudflare.mjs, on Workers static assets instead of Pages. Nothing here changes the Pages path.
+//
+// Workers Builds settings (dashboard, the Worker → Settings → Build):
+//   Build command:  node scripts/stage-site.mjs && node scripts/build-cloudflare.mjs
+//   Deploy command: npx wrangler deploy
+//   Non-production branch deploy command: npx wrangler versions upload
+// Secret (Worker → Settings → Variables and Secrets): ANTHROPIC_API_KEY.
+//
+// html_handling and not_found_handling are the Pages defaults, which the worker was written against.
+// run_worker_first must exclude exactly the folders _routes.json excludes on Pages (the ones _headers serves);
+// scripts/build-cloudflare.mjs stops the build when the two differ.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "numidea-tech",
+  "main": "_site/_worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "_site",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/*", "!/hub/bible/art/*", "!/hub/img/*", "!/workspacehq/embed/*"]
+  },
+  "observability": { "enabled": true }
+}

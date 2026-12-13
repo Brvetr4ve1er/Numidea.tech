@@ -12,11 +12,14 @@ a page that could be read and must be checked on a preview deploy.
 | Project (variable) | Default name | Serves | Source |
 | --- | --- | --- | --- |
 | `CF_PROJECT_SITE` | `numedialab-site` | www.numedialab.dev | the same `_site/` |
-| `CF_PROJECT_STORE` | `tr4velerz-store` | tr4velerz.studio | the same `_site/` |
+| `CF_PROJECT_STORE` | `tr4velerz-store` | tr4velerz.studio | `_store/`: `shop/` staged by `scripts/cloudflare/stage-store.mjs` |
 
 - Both are Cloudflare Pages projects fed by direct upload
-  (`wrangler pages deploy`), as the two Vercel projects were fed by one
-  build. The default names are placeholders; the owner's real names go in
+  (`wrangler pages deploy`). The store is `shop/` (the Vercel store
+  project's root directory), not `_site/`: `_site/` leaves `shop/` out, so it
+  would serve the Numidea site at tr4velerz.studio. `stage-store.mjs` copies
+  `shop/` and turns `shop/vercel.json` into `_headers` and `_redirects`; the
+  store needs no worker. The default names are placeholders; the owner's real names go in
   the repository variables (section 2).
 - `_site/` is `node scripts/stage-site.mjs` followed by
   `node scripts/build-cloudflare.mjs`, which writes the worker (and its
@@ -32,6 +35,31 @@ a page that could be read and must be checked on a preview deploy.
 - Production is the push to `CF_PRODUCTION_BRANCH` (default the trunk).
   Another branch started with Actions, Cloudflare, Run workflow is a preview
   at `<branch>.<project>.pages.dev`.
+
+## 1a. What the owner's Cloudflare account already holds (read 2026-12-13)
+
+Read only, through the Cloudflare connector and Vercel's domain check. Nothing was changed.
+
+| Thing | State |
+| --- | --- |
+| Worker `numidea-tech` | Git-connected with Workers Builds; builds every push and PR (red until `wrangler.jsonc` and its build settings are in) |
+| Pages `numidea-labs-studio` | production branch `main` (the retired ancestor); does not answer publicly from the cloud session |
+| Pages `tr4velerz-shop` | production branch `main`; custom domains tr4velerz.studio and www.tr4velerz.studio |
+| Pages `buds-2a-dz-preview` | earbuds preview |
+| Pages `alliancetravel34` | the client's site, on Cloudflare too |
+| `numedialab-site`, `tr4velerz-store` | do not exist (the workflow's placeholder names) |
+
+- **tr4velerz.studio is already on Cloudflare**: its nameservers are Cloudflare's and it answers from Cloudflare addresses; Vercel marks the domain misconfigured. Its live store (six doors, with « La Classe ») is **not** in any branch of this repository, so its source is outside the repo. The store deploy is therefore opt-in (`CF_DEPLOY_STORE=true`), so as not to replace it with `shop/`.
+- **www.numedialab.dev** resolves to Cloudflare addresses but Vercel still validates it over HTTP: Cloudflare proxies it to Vercel. The cutover is a DNS record change in the Cloudflare zone.
+
+## 1b. The Workers variant (wrangler.jsonc)
+
+The owner's account already has a **Workers** project, `numidea-tech`, connected to this repository with
+Workers Builds; it builds every push and pull request. `wrangler.jsonc` lets that project deploy the same
+`_site/_worker.js` on Workers static assets (`run_worker_first` skips the folders `_routes.json` excludes;
+`build-cloudflare.mjs` stops when the two differ, and writes `_site/.assetsignore`). Its build settings are
+in the header of `wrangler.jsonc`. Checked with `wrangler deploy --dry-run` only. Pages and Workers are two
+pipelines for one site: keep one (owner's call) and remove the other.
 
 ## 2. Secrets and variables (names only, never values)
 
