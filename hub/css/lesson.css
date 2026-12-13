@@ -1,6 +1,13 @@
 /* The Lanterne's missions (hub/lesson.js, 2026-12-04): one per act, in the act's head. After lanterne.css, whose tokens and
    blocks (.btn, .k) it uses. Hard ink lines, offset shadows, no radius. RTL: logical properties only. Motion: none. */
 .ms{min-height:9rem}
+/* before the mission's words arrive (lesson.js fetches them as the act nears the screen), the slot shows the card's
+   outline, not an empty frame (design sweep 08, 2026-12-13): kicker, title, two lines, the button */
+.ms:not(:has(>.ms-card)){--x:left;--l:color-mix(in srgb,var(--ink) 12%,transparent);background:
+  linear-gradient(var(--l) 0 0) var(--x) 2px/9rem 10px,linear-gradient(var(--l) 0 0) var(--x) 22px/min(60%,22rem) 26px,
+  linear-gradient(var(--l) 0 0) var(--x) 62px/min(92%,40rem) 12px,linear-gradient(var(--l) 0 0) var(--x) 82px/min(74%,32rem) 12px,
+  linear-gradient(color-mix(in srgb,var(--amber) 45%,transparent) 0 0) var(--x) 108px/12rem 36px;background-repeat:no-repeat}
+.ms:not(:has(>.ms-card)):dir(rtl){--x:right}
 /* two missions in one act head sat flush: the first card's button shadow touched the next card's label (visual sweep, 2026-12-08) */
 .ms+.ms{margin-block-start:28px}
 .ms-card{display:grid;gap:8px}
