@@ -105,7 +105,8 @@ function ownAnswer(item) {
   return item;
 }
 /* the menu's "Tarifs", to the home page's #pricing (bakeLang moves ./ for each page) */
-const menuPricing = (s) => swap(s, /href="#pricing"( data-i18n="nav\.pricing"| class="menu-door")/g, 'href="./#pricing"$1', 1, 'the menu\'s Tarifs link');
+// since the restraint pass (2026-12-13) every « Tarifs » leads to this guide: the menu's door is this page too
+const menuPricing = (s) => swap(s, /href="tarifs\/"( data-i18n="nav\.pricing"| class="menu-door")/g, 'href="tarifs/"$1 aria-current="page"', 1, 'the menu\'s Tarifs link');
 /* `s` with every match of `re` replaced, at least `min` of them */
 function swap(s, re, to, min, what) {
   const n = (s.match(re) || []).length;
@@ -133,7 +134,7 @@ const ids = (html) => new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m
    in index.html: bakeLang moves them for each page. */
 function chrome(s, { logo = 0, pricing = 0, guide = 0, lang = 0 } = {}) {
   s = swap(s, /(\sclass="logo") href="#top"/g, '$1 href="./"', logo, 'the logo link');
-  s = swap(s, /href="#pricing"( data-i18n="nav\.pricing"| data-tab="pricing")/g, 'href="tarifs/"$1 aria-current="page"', pricing, 'the Tarifs link');   // data-tab: the bar's slab and the phone tab (2026-11-30)
+  s = swap(s, /href="tarifs\/"( data-i18n="nav\.pricing"| data-tab="pricing")(?! aria-current)/g, 'href="tarifs/"$1 aria-current="page"', pricing, 'the Tarifs link');   // data-tab: the bar's slab and the phone tab (2026-11-30)
   s = swap(s, /[ \t]*<a href="tarifs\/" data-i18n="tarifs\.navLink">[^<]*<\/a>\r?\n/g, '', guide, 'the link to the price guide');
   for (const l of LANGS) s = swap(s, new RegExp(`href="${l === 'fr' ? '\\./' : l + '/'}" hreflang="${l}"`, 'g'), `href="${versions('index.html')[l].replace(/index\.html$/, '')}tarifs/" hreflang="${l}"`, lang, `the ${l} switch link`);
   return s;
