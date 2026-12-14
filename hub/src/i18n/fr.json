@@ -157,7 +157,7 @@
     "actor": "Yasser montre les services",
     "items": [
       {
-        "fam": "THE BUILD",
+        "fam": "LE CHANTIER",
         "name": "Sites & applications",
         "line": "Sites vitrines, e-commerce et applications web sur mesure, du front-end au cloud. Écrits à la main, ligne après ligne. Ce qui est lent ne sort pas de l’atelier.",
         "gets": [
@@ -170,7 +170,7 @@
         "alt": "Yasser à son bureau, dans un loft baigné de lumière, Kūro au fond"
       },
       {
-        "fam": "THE ENGINE",
+        "fam": "LA MÉCANIQUE",
         "name": "Automatisation & data",
         "line": "Scrapers, pipelines de leads, outils internes. Des machines discrètes qui font, la nuit, ce que personne ne veut faire le jour. Elles ne demandent ni café ni congé.",
         "gets": [
@@ -183,7 +183,7 @@
         "alt": "Yasser devant un mur de notes reliées par des fils, Kūro endormi sur un bureau"
       },
       {
-        "fam": "THE MARK",
+        "fam": "LA MARQUE",
         "name": "Marque & design system",
         "line": "Identité, système visuel, motion. Un signe, puis les règles qui le tiennent debout. Une marque qu’on reconnaît avant d’avoir lu le nom.",
         "gets": [
@@ -197,7 +197,7 @@
         "prep": "Préparer sa fiche de marque"
       },
       {
-        "fam": "THE MIND",
+        "fam": "LE PLAN",
         "name": "Stratégie & conseil",
         "line": "Audit de marché, analyse de funnel, veille concurrentielle. La carte avant le chantier : on lit les chiffres d’abord, le code attend son tour.",
         "gets": [
