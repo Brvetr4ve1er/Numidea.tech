@@ -65,6 +65,31 @@
     if (on) { var f = panel.querySelector('a'); if (f) f.focus({ preventScroll: true }); }
   };
   btn.addEventListener('click', function () { set(panel.hidden); });
+  /* the phone tabs (decision board, round 2, 2026-12-14: Le Comptoir and La Carte lost them): a page whose host says
+     data-nlb-tabs gets the site's five doors at the thumb under 600 px, in its language, the same markup as the
+     Studio's (scripts/lib/doors.mjs) and styled by bar.css .m-tabs. The red Contact tab is the chat's (chat.js tab()). */
+  if (host.hasAttribute('data-nlb-tabs') && !d.querySelector('body>.m-tabs')) {
+    var TW = {
+      fr: { work: 'Travaux', price: 'Tarifs', lant: 'Lanterne', atel: 'Atelier', contact: 'Contact', aria: 'Accès rapide' },
+      en: { work: 'Work', price: 'Pricing', lant: 'Lantern', atel: 'Studio', contact: 'Contact', aria: 'Quick access' },
+      ar: { work: 'الأعمال', price: 'الأسعار', lant: 'الفانوس', atel: 'الورشة', contact: 'تواصل', aria: 'وصول سريع' }
+    }[lang];
+    var IC = {
+      work: '<rect x="3" y="4.5" width="18" height="15" rx="1"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01"/>',
+      price: '<path d="M3.5 12.5 12 4h7.5v7.5L11 20Z"/><circle cx="15.5" cy="8" r="1.4"/>',
+      lant: '<path d="M9.5 2.5h5M12 2.5V5M7.5 5h9l-1.2 13H8.7Z"/><path d="M12 9.5c1.3 1.2 1.3 2.8 0 4-1.3-1.2-1.3-2.8 0-4Z"/><path d="M8 21h8"/>',
+      atel: '<path d="M15 4.5 19.5 9 9 19.5H4.5V15Z"/><path d="m12.5 7 4.5 4.5"/>',
+      contact: '<path d="M4 5h16v11H10l-5 4v-4H4Z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/>'
+    };
+    var tabs = mk('nav', 'm-tabs'); tabs.setAttribute('aria-label', TW.aria);
+    if (lang === 'ar') tabs.dir = 'rtl';
+    [['work', '#work'], ['price', 'tarifs/'], ['lant', 'hub/lanterne/'], ['atel', 'hub/'], ['contact', '#contact']].forEach(function (k) {
+      var a = mk('a', 'm-tab' + (k[0] === 'contact' ? ' m-tab--go' : '')); a.href = root + pre + k[1];
+      a.innerHTML = '<svg class="di" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + IC[k[0]] + '</svg>';
+      a.appendChild(mk('span', null, TW[k[0]])); tabs.appendChild(a);
+    });
+    d.body.appendChild(tabs);
+  }
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
   d.addEventListener('click', function (e) { if (!panel.hidden && !host.contains(e.target)) set(false); });
   panel.addEventListener('focusout', function (e) { if (!panel.hidden && e.relatedTarget && !host.contains(e.relatedTarget)) set(false); });
