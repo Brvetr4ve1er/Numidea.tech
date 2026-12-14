@@ -602,3 +602,7 @@ ul.dots li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;w
 
 /* hidden wordmark sprite (was an inline style) */
 .wm-sprite{position:absolute}
+
+/* round 2 (2026-12-14): on a phone the page's own name is the title just below, so the breadcrumb keeps only the
+   way back and the language + Menu group wraps under it instead of squeezing it to three lines */
+@media (max-width:599px){.bar{flex-wrap:wrap;row-gap:4px}.bc{flex:1 1 auto}.bc>li[aria-current]{display:none}.bc>li:nth-last-child(2)::after{content:none}}

@@ -785,3 +785,12 @@ html:not(.js) .ctrls{display:none}
   html.pv #feed .pgrid.pv-set--grid.pv-on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;scroll-snap-type:none;padding:0}
   html.pv #feed .pgrid.pv-set--grid.pv-on>.pv-cell{flex:none}
 }
+
+/* round 2 (2026-12-14): the header row had two wordmarks and wrapped inside the left column; on a phone the Menu
+   button ran off the screen. One wordmark now (index.html), the row runs the cover's full width from 960 px, and
+   below that the language + Menu group drops under the breadcrumb instead of overflowing. */
+.bar{flex-wrap:wrap;row-gap:4px}
+.bc{flex:1 1 auto}
+@media (min-width:960px){.cover-copy>.bar{width:calc(200% + 32px)}}
+/* on a phone the page's own name is the title just below: the breadcrumb keeps only the way back */
+@media (max-width:599px){.bc>li:has(>[aria-current]),.bc>li[aria-current]{display:none}.bc>li:nth-last-child(2)::after{content:none}}
