@@ -1668,12 +1668,14 @@ for (const spec of [
   { page: 'hub/fabrique.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: studioPieces('hub/fabrique.html'), name: 'the making page' },
   { page: 'hub/histoire.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: [...studioPieces('hub/histoire.html'), 'hub/css/histoire.css'], name: 'the story (La dernière page)' },
   { page: 'hub/bible/index.html', sheet: 'hub/bible/style.css', base: 'hub/bible', DIRS: ['hub/bible/art'], name: 'the bible' },
+  { page: 'hub/bible/en/index.html', sheet: 'hub/bible/style.css', base: 'hub/bible/en', DIRS: ['hub/bible/art'], name: 'the bible (EN)' },
   // the three brand books (R09): one sheet, each page's own img folder
   { page: 'hub/brand/almaflow/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/almaflow', DIRS: ['hub/brand/almaflow/img'], extra: ['hub/brand/almaflow/social.css'], name: 'the AlmaFlow brand book' },
   { page: 'hub/brand/alliance/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/alliance', DIRS: ['hub/brand/alliance/img'], extra: ['hub/brand/alliance/alliance.css'], name: 'the Alliance Travel brand book' },
   { page: 'hub/brand/traveler/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/traveler', DIRS: ['hub/brand/traveler/img'], extra: ['hub/brand/traveler/social.css'], name: 'the Traveler codex' },
   { page: 'hub/brand/numidea/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/numidea', DIRS: [], extra: ['hub/brand/numidea/social.css'], name: 'the Numidea brand identity' },
   { page: 'hub/brand/exploration/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/exploration', DIRS: [], name: 'the labelled brand exploration' },
+  { page: 'hub/brand/exploration/en/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/exploration/en', DIRS: [], name: 'the labelled brand exploration (EN)' },
 ]) {
   const { MOTION_MS } = await import('./hub-art-data.mjs');
   const hubErr = [];

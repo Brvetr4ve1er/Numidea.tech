@@ -22,7 +22,7 @@
   var AYN = '<svg class="nlb-ayn" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M16.2 6.2C14.4 4.2 9.8 4.4 9.2 7.8C8.7 10.6 11.6 12 15.2 11.3C9.4 12.4 4.8 15 5.6 18.6C6.4 22.2 13.6 22.6 18.6 18.6"/></svg>';
   if (mode === 'book') {
     var docl = (d.documentElement.lang || 'fr').slice(0, 2), alt = {};
-    [].forEach.call(d.querySelectorAll('link[rel="alternate"][hreflang]'), function (l) { alt[l.hreflang.slice(0, 2)] = l.getAttribute('href'); });
+    [].forEach.call(d.querySelectorAll('link[rel="alternate"][hreflang]'), function (l) { alt[l.hreflang.slice(0, 2)] = new URL(l.href).pathname; });
     var card = d.getElementById('ar');
     if (T[docl]) { lang = docl; t = T[lang]; pre = lang === 'fr' ? '' : lang + '/'; }
     var gb = mk('div', 'nlb-lang'); gb.setAttribute('role', 'group'); gb.setAttribute('aria-label', t.langs);

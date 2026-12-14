@@ -63,7 +63,9 @@ for(const w of [360]){
 }
 // the brand books (hub/brand/) on a tablet and two phone widths, and the bible at 360 (2026-11-14, the mobile pass)
 for(const w of [768,390,360])for(const b of ['almaflow','alliance','traveler','numidea','exploration'])combos.push(['brand','/hub/brand/'+b+'/',w,{},`${b} ${w}`]);
+for(const w of [390])combos.push(['brand','/hub/brand/exploration/en/',w,{},`exploration-en ${w}`]);
 combos.push(['bible','/hub/bible/',360,{},'bible 360']);
+combos.push(['bible','/hub/bible/en/',360,{},'bible-en 360']);
 // VBUGS_ONLY=<regexp>: only the rows whose "page label" match (VBUGS_ONLY='^(hub|bible) ' for the Studio and the bible)
 const ONLY=process.env.VBUGS_ONLY?new RegExp(process.env.VBUGS_ONLY):null;
 const b = await launch();

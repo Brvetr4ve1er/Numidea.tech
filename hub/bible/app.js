@@ -21,6 +21,8 @@
    ============================================================ */
 (function () {
   'use strict';
+  // the drawings sit beside this file: hub/bible/art/, for the French page and for en/ (design sweep 04)
+  var ART = new URL('art/', (document.currentScript && document.currentScript.src) || location.href).href;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
@@ -81,7 +83,9 @@
     var ready = function (img) { return !!(img && img.__ok); };
 
     var LINES = ['Tu parles à celui qui code.', 'Démo d’abord. Le prix après.', 'Prix fixe. Écrit avant.', 'Il est 2 h. Oui, je réponds.', 'Kūro valide. Ou pas.', 'Ok. On le construit ?'];
-    var LBL = { base: 'Idle · coffee no.1', glance: 'Glance ← reading you', 'glance-r': 'Glance → following', up: 'Look up · thinking', smirk: 'Smirk · it works', sip: 'Sip', half: 'Night · tired', talk: 'Talking', drowsy: 'Drowsy', yawn: 'Yawn', laugh: 'Laugh', glasses: 'Glasses up · "ok, watch this"', blink: 'Blink' };
+    var FR = document.documentElement.lang === 'fr';  // the French page (design sweep 04, 2026-12-13); English at en/
+    var LBL = FR ? { base: 'Au repos · café n°1', glance: 'Regard ← il vous lit', 'glance-r': 'Regard → il suit', up: 'Lève les yeux · réfléchit', smirk: 'Sourire en coin · ça marche', sip: 'Gorgée', half: 'Nuit · fatigué', talk: 'Parle', drowsy: 'Somnolent', yawn: 'Bâillement', laugh: 'Rire', glasses: 'Lunettes · « ok, regarde »', blink: 'Clin d’œil' }
+      : { base: 'Idle · coffee no.1', glance: 'Glance ← reading you', 'glance-r': 'Glance → following', up: 'Look up · thinking', smirk: 'Smirk · it works', sip: 'Sip', half: 'Night · tired', talk: 'Talking', drowsy: 'Drowsy', yawn: 'Yawn', laugh: 'Laugh', glasses: 'Glasses up · "ok, watch this"', blink: 'Blink' };
 
     var t0 = now();
     var S = {
@@ -154,7 +158,7 @@
       if (!saidEl || saidEl.textContent === text) return;
       saidEl.textContent = '';
       var q = document.createElement('q'); q.setAttribute('lang', 'fr'); q.textContent = text;
-      saidEl.appendChild(document.createTextNode('He said: ')); saidEl.appendChild(q);
+      saidEl.appendChild(document.createTextNode(FR ? 'Il a dit\u00a0: ' : 'He said: ')); saidEl.appendChild(q);
     };
 
     function tick(n) {
@@ -369,7 +373,7 @@
       };
       var RIGMS = { laugh: M(12), smirk: M(10), up: M(8), glasses: M(9), glance: M(8), sip: M(16), yawn: M(14), half: M(10) };
       // act -> the cut-in's frames (a list plays once, a frame an eighth; pairs are the actors' two frames)
-      var A = function (n, w, h) { return ['art/' + n + '.webp', w, h]; };
+      var A = function (n, w, h) { return [ART + n + '.webp', w, h]; };
       var ACT = {
         wave: [[A('actor-wave-a', 238, 540), A('actor-wave-b', 238, 540)]],
         build: [[A('pose-laptop', 495, 440)]],
@@ -411,16 +415,16 @@
       var warmed = false;
       var warm = function () {
         if (warmed) return; warmed = true;
-        Object.keys(EMO).forEach(function (k) { preload('art/face-' + EMO[k].face[0] + '.webp'); });
+        Object.keys(EMO).forEach(function (k) { preload(ART + 'face-' + EMO[k].face[0] + '.webp'); });
       };
       var setFace = function (emo) {
         var f = EMO[emo].face;
-        cFace.src = 'art/face-' + f[0] + '.webp'; cFace.width = f[1]; cFace.height = f[2];
+        cFace.src = ART + 'face-' + f[0] + '.webp'; cFace.width = f[1]; cFace.height = f[2];
         cMood.textContent = EMO[emo].label;
       };
       var setKuro = function (k) {
         if (!k || k === 'none' || !KCARD[k]) { cKuro.classList.remove('on'); return; }
-        cKimg.src = 'art/kuro-' + k + '.webp'; cKimg.height = KCARD[k][0];
+        cKimg.src = ART + 'kuro-' + k + '.webp'; cKimg.height = KCARD[k][0];
         cKuro.classList.add('on');
         rig.kHold(KCARD[k][1], k === 'shook' || k === 'hiss' ? M(10) : M(6));
       };
