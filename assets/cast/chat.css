@@ -62,6 +62,8 @@
 .nc-ctx{margin:2px 0 0;font:500 12px/1.3 Geist,system-ui,sans-serif;color:#D8CBB8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nc[dir=rtl] .nc-ctx{font-family:inherit;font-size:13px}
 .nc-ctx[hidden]{display:none}
+.nc-real{margin:1px 0 0;font:600 12px/1.3 Geist,system-ui,sans-serif;color:#F0B05A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nc[dir=rtl] .nc-real{font-family:inherit;font-size:13px}
 .nc-hbtn{flex:none;display:grid;place-items:center;min-height:44px;min-width:44px;padding:0;border:2px solid var(--paper);background:var(--ink);color:var(--paper);font:600 12px/1.1 Geist,system-ui,sans-serif;cursor:pointer;border-radius:4px}
 .nc[dir=rtl] .nc-hbtn{font-family:inherit;font-size:13px}
 .nc-x{font-size:24px}
@@ -89,6 +91,26 @@
 @media (hover:hover){.nc-gobtn:hover{background:var(--ink);color:var(--paper)}}
 .nc-gobtn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .nc[dir=rtl] .nc-m{unicode-bidi:plaintext;text-align:start}
+/* the handoff card (architect pass, 2026-12-14): what goes to the real Yasser, editable, then WhatsApp or the form */
+.nc-hand{align-self:stretch;padding:12px;border:2px solid var(--red);background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--red)}
+.nc[dir=rtl] .nc-hand{box-shadow:-3px 3px 0 var(--red)}
+.nc-hand-t{margin:0 0 2px;font:800 15px/1.2 Archivo,'Arial Black',system-ui,sans-serif}
+.nc[dir=rtl] .nc-hand-t{font:700 16px/1.3 'NL Arabic',var(--font-ar-body,system-ui),system-ui,sans-serif}
+.nc-hand-lead,.nc-hand-wait{margin:0 0 6px;font-size:13px;line-height:1.4;color:var(--mute)}
+.nc-hand-wait{margin:8px 0 0}
+.nc-hand-in{display:block;width:100%;min-height:96px;margin:0 0 8px;padding:8px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font-weight:500;font-size:16px;line-height:1.4;font-family:inherit;resize:vertical}
+.nc-hand-in:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.nc-hand-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nc-gobtn--alt{background:var(--paper);color:var(--ink)}
+.nc-hand-stay{min-height:40px;padding:6px 8px;border:0;background:none;color:var(--ink);font-weight:600;font-size:13px;line-height:1.2;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nc-hand-stay:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* was it useful? two quiet buttons under his last reply */
+.nc-rate{display:flex;gap:6px;align-items:center;align-self:flex-start;font-size:12.5px;color:var(--mute)}
+.nc-rate-b{min-height:32px;padding:4px 10px;border:1.5px solid var(--mute);border-radius:16px;background:none;color:var(--ink);font-weight:600;font-size:12.5px;line-height:1;font-family:inherit;cursor:pointer}
+@media (hover:hover){.nc-rate-b:hover{border-color:var(--ink)}}
+.nc-rate-b:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* the two readings of a question he was not sure about: chips with a red edge, a choice to tap */
+.nc-chip--pick{border-color:var(--red)}
 .nc-err{align-self:stretch;padding:10px 12px;border:2px dashed var(--red);background:#fff6f3;color:var(--ink)}
 .nc-err p{margin:0 0 8px;font-size:14px;line-height:1.4}
 .nc-err-row{display:flex;flex-wrap:wrap;gap:8px}

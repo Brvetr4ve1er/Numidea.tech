@@ -7,6 +7,12 @@
  * to the statuses chat.js reads (503 off, 429 slow, 502/504 retry).
  */
 import handler, { partialLine } from '../api/yasser.js';
+import { preCheck, looping, readState, beforeModel, decide, scrub } from '../api/_chatflow.js';
+
+// the route's log lines (one per turn, api/_chatflow.js logTurn) are caught here, not printed
+const logs = [];
+const log0 = console.log;
+console.log = (...a) => { if (typeof a[0] === 'string' && a[0].startsWith('chat {')) logs.push(JSON.parse(a[0].slice(5))); else log0(...a); };
 
 let sent = null, reply = null, status = 200, pieces = null;
 // a streamed answer: the reply's JSON cut into pieces, as server-sent events
@@ -99,6 +105,56 @@ reply = { ...reply, line: 'Écrivez-moi au 0555 12 34 56 et on en parle, je rép
 r = await call(chatAsk('Ton numéro ?', { stream: true }));
 const ds2 = (r.rows || []).filter((x) => x.d).map((x) => x.d).join(''), end2 = (r.rows || []).find((x) => x.end);
 ok(!/0555 12 34 56/.test(ds2) && end2 && end2.replace && /WhatsApp/.test(end2.end.line), 'stream: a phone number never streams out, the reply is replaced');
+
+/* ---------- the router (2026-12-14, owner's « Full architect rebuild »; api/_chatflow.js) ---------- */
+// the free checks: a person asked for, frustration; questions that only look like them stay questions
+ok(preCheck('Je veux parler à un humain') === 'wants_human' && preCheck('talk to a real person') === 'wants_human' && preCheck('بغيت نهدر مع ياسر') === 'wants_human', 'router: « a person » heard in French, English and Darija');
+ok(preCheck('tu peux me conseiller un pack ?') === null && preCheck('un site pour une personne seule') === null, 'router: « conseiller », « une personne » in a question are not a handoff');
+ok(preCheck('tu comprends rien') === 'frustrated' && preCheck('ça sert à rien ton truc') === 'frustrated' && preCheck('ما فهمت والو') === 'frustrated', 'router: plain frustration heard');
+ok(preCheck('est-ce inutile d’avoir un logo avant le site ?') === null, 'router: « inutile » inside a real question is not frustration');
+ok(looping([{ role: 'user', content: 'Combien coûte un site vitrine ?' }, { role: 'assistant', content: 'x' }, { role: 'user', content: 'combien coute un site vitrine' }]), 'router: the same question twice is a loop');
+ok(!looping([{ role: 'user', content: 'Combien coûte un site ?' }, { role: 'assistant', content: 'x' }, { role: 'user', content: 'Et un logo, en combien de temps ?' }]), 'router: a new question is not a loop');
+ok(JSON.stringify(readState({ job: 'hack', hint: 99, unsure: -4, off: '1' })) === '{"job":"","hint":3,"unsure":0,"off":1}', 'router: the device’s state is re-checked');
+// the hint ladder moves on a request for help in a game, and only there
+const s0 = readState({});
+ok(beforeModel(s0, 'un indice svp', 'game').hint === 1 && beforeModel({ ...s0, hint: 3 }, 'encore un indice', 'game').hint === 3 && beforeModel(s0, 'un indice', 'home').hint === 0, 'router: the hint ladder climbs in a game, stops at 3, stays put elsewhere');
+// decide: signals, unsure twice, loops, off-topic steering
+ok(decide({ job: 'project', sure: true, signal: 'complaint' }, s0).now && decide({ job: 'project', sure: true, signal: 'complaint' }, s0).outcome === 'handoff', 'router: a complaint hands off at once');
+const rd = decide({ job: 'project', sure: true, signal: 'ready' }, s0);
+ok(rd.outcome === 'handoff' && rd.why === 'ready' && !rd.now, 'router: ready to start offers the handoff under the reply');
+const u1 = decide({ job: 'site', sure: false, signal: 'none' }, s0), u2 = decide({ job: 'site', sure: false, signal: 'none' }, u1.state);
+ok(u1.outcome === 'clarify' && u2.outcome === 'handoff' && u2.why === 'unsure' && u2.state.unsure === 0, 'router: unsure once clarifies, twice offers the real Yasser');
+ok(decide({ job: 'site', sure: true, signal: 'none' }, s0, { loop: true }).why === 'loop', 'router: a loop offers the real Yasser');
+const o1 = decide({ job: 'other', sure: true, signal: 'none' }, s0), o2 = decide({ job: 'other', sure: true, signal: 'none' }, o1.state);
+ok(!o1.steer && o2.steer && o2.state.off === 0, 'router: two off-job turns in a row steer back to the three jobs');
+ok(decide({ job: 'lesson', sure: true, signal: 'none' }, { ...s0, hint: 2 }).state.hint === 0, 'router: leaving a game resets the hint ladder');
+ok(scrub('Je m’appelle Amine, 0555 12 34 56, amine@x.dz, https://a.b budget 50 000 DA') === 'Je m’appelle [nom] #[email], [lien] budget #DA', 'router: a kept question loses names, numbers, emails and links');
+
+// through the route: a free handoff costs no call; the reply carries outcome, state, handoff
+sent = null; logs.length = 0;
+r = await call(chatAsk('Je veux parler à un humain', { state: { job: 'project' } }));
+ok(sent === null && r.body.outcome === 'handoff' && r.body.handoff.why === 'wants_human' && r.body.handoff.now && /vrai Yasser/.test(r.body.line), 'route: « a person » opens the handoff with no model call');
+ok(logs.length === 1 && logs[0].out === 'handoff' && logs[0].free === true && !('gap' in logs[0]), 'route: and logs one line, without the text');
+reply = { line: 'Vous voulez dire le site vitrine ou la boutique ?', emotion: 'thinking', act: 'none', kuro: 'peek', memo: '', next: ['Le site vitrine', 'La boutique en ligne'], go: [], job: 'project', sure: false, signal: 'none' };
+logs.length = 0;
+r = await call(chatAsk('Et le truc avec le panier, 0555 12 34 56 ?'));
+ok(r.body.outcome === 'clarify' && r.body.next.length === 2 && r.body.state.unsure === 1, 'route: not sure gives a question and two readings to tap');
+ok(logs[0].sure === false && logs[0].gap && !/0555/.test(logs[0].gap), 'route: the unanswered question is logged, scrubbed');
+r = await call(chatAsk('Et le panier ?', { state: r.body.state }));
+ok(r.body.outcome === 'handoff' && r.body.handoff.why === 'unsure' && !r.body.handoff.now, 'route: unsure twice offers the real Yasser');
+reply = { ...reply, line: 'Indice : regarde le registre.', job: 'game', sure: true, next: [] };
+await call(chatAsk('un indice ?', { page: 'game', state: { job: 'game', hint: 1 } }));
+ok(/Hint level 2/.test(sent.system[2].text), 'route: the hint ladder’s step reaches the page block');
+reply = { ...reply, job: 'project', signal: 'ready', line: 'Parfait, on lance votre Aperçu.' };
+r = await call(chatAsk('On commence quand ?', { stream: true }));
+const end3 = (r.rows || []).find((x) => x.end);
+ok(end3 && end3.end.outcome === 'handoff' && end3.end.handoff.why === 'ready', 'stream: the outcome comes with the whole reply');
+// events: a rating or a tap, logged with no model and with the chat off
+delete process.env.ANTHROPIC_API_KEY; sent = null; logs.length = 0;
+r = await call({ event: 'rate', val: 'down', job: 'project', page: 'tarifs', lang: 'fr' });
+ok(r.code === 204 && sent === null && logs[0].ev === 'rate' && logs[0].val === 'down', 'events: a rating is one log line, even with the chat off');
+ok((await call({ event: 'drop_tables' })).code === 400, 'events: an unknown event is refused');
+process.env.ANTHROPIC_API_KEY = 'test-not-a-key';
 
 if (fails.length) { console.error(`\n${fails.length} failed`); process.exit(1); }
 console.log('\nchat route: all checks pass');
