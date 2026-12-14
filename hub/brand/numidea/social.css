@@ -8,21 +8,22 @@
    the cast's drawings and the two client captures the page already uses.
 
    Contrast, measured on the painted pairs (WCAG AA, 4.5:1 text, 3:1 large):
-     void #0A1420: ice #EAF1F8 15.6, body #C7D5E2 12.4, muted #9DB2C6 8.1,
-       arcane #34D0E8 10.3, brass #E6B450 9.8
-     navy #0F1E30: ice 14.4, body 11.4, muted 7.4, arcane 9.5, brass 9.0
+     ink #211E1B (v1.0, 2026-12-13, was the retired void): cream #F3ECE1 15.1,
+       on-dark #E4DACB 12.7, floor #CFBFAB 10.2, red-on-ink #E8806E 6.3,
+       amber #F0B05A 9.6
+     navy #0F1E30: cream 15.5, on-dark 13.0, floor 10.5, red-on-ink 6.5, amber 9.8
      paper #D8CBB8: ink #211E1B 10.4, muted #4F4238 6.1, sumi text #8A3127
        5.2 (the bright sumi #A34135 is a fill, never small text)
-     brass fill #E6B450: void text 9.8; arcane fill #34D0E8: void text 10.3
+     amber fill #F0B05A: ink text 9.6; red-on-ink fill #E8806E: ink text 6.3
    Labels never go under 12 px on screen (max(12px, ...)).
    ============================================================ */
 
-.bk-nu{--nv:#0A1420;--nn:#0F1E30;--nplum:#13283E;--ni:#EAF1F8;--nbody:#C7D5E2;--nmut:#9DB2C6;--nhair:#27496B;
-  --na:#34D0E8;--ng:#E6B450;--npaper:#D8CBB8;--nink:#211E1B;--nsumi:#A34135;--nsumi-t:#8A3127;--nteal:#236660}
+.bk-nu{--nv:#211E1B;--nn:#0F1E30;--nplum:#1A2D45;--ni:#F3ECE1;--nbody:#E4DACB;--nmut:#CFBFAB;--nhair:#5C5047;
+  --na:#E8806E;--ng:#F0B05A;--npaper:#D8CBB8;--nink:#211E1B;--nsumi:#A34135;--nsumi-t:#8A3127;--nteal:#236660}
 .bk-nu .sk{display:grid;gap:clamp(34px,5vw,64px);min-width:0}
 .bk-nu .sk > *{min-width:0}
 .bk-nu .sk-part{display:grid;gap:clamp(16px,2.4vw,26px)}
-.bk-nu .sk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-bottom:10px;border-bottom:1.5px solid var(--line);font:700 clamp(19px,2.2vw,26px)/1.15 "Cinzel",serif;letter-spacing:.01em;color:var(--fg)}
+.bk-nu .sk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-bottom:10px;border-bottom:1.5px solid var(--line);font:900 clamp(19px,2.2vw,26px)/1.1 "Archivo","Arial Black",sans-serif;letter-spacing:0;text-transform:uppercase;color:var(--fg)}
 .bk-nu .sk-h .lab{margin-inline-start:auto}
 .bk-nu .nsprite{position:absolute;width:0;height:0;overflow:hidden}
 
@@ -33,7 +34,9 @@
 .bk-nu .np{--g:var(--nv);--t:var(--ni);--sub:var(--nbody);--band:var(--nn);--teal-text:var(--na);
   position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;display:grid;grid-template-rows:minmax(0,1fr) auto;
   background-color:var(--g);color:var(--t);font-family:"Geist",system-ui,sans-serif;border:1.5px solid var(--line)}
-.bk-nu .np--v,.bk-nu .np--n{background-image:linear-gradient(rgba(52,208,232,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(52,208,232,.06) 1px,transparent 1px);background-size:6.2cqw 6.2cqw}
+/* v1.0: flat grounds with the paper grain (multiplied, so ink stays ink), no drafting grid */
+.bk-nu .np--v,.bk-nu .np--n,.bk-nu .ns--d{background-image:url("../../img/mascot/v2/grain.webp");background-blend-mode:multiply}
+.bk-nu .np--p{background-image:url("../../img/mascot/v2/grain.webp")}
 .bk-nu .np--n{--g:var(--nn);--band:var(--nv)}
 .bk-nu .np--p{--g:var(--npaper);--t:var(--nink);--sub:#2E2822;--band:var(--nn)}
 .bk-nu .np--top{grid-template-rows:auto minmax(0,1fr)}
@@ -41,15 +44,18 @@
 .bk-nu .np__body{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:3cqw;min-width:0;padding:7.4cqw}
 .bk-nu .np__band{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:3cqw;min-width:0;padding:2.6cqw 7.4cqw;background:var(--band);color:var(--ni);border-top:1px solid var(--nhair)}
 .bk-nu .nw{fill:currentColor;display:block;flex:none;height:4.6cqw;width:auto;color:var(--ni);--teal-text:var(--na);overflow:visible}
+/* v1.0: the name in the band is live type, like the site header (swap with the logo) */
+.bk-nu .nwt{height:auto;font:900 4.4cqw/1 "Archivo","Arial Black",sans-serif;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.bk-nu .nwt b{color:var(--na)}
 .bk-nu .np__band .nk{color:var(--nmut);text-align:end;white-space:nowrap;letter-spacing:.12em}
 
-/* type, at 1080: kicker 26 mono, headline 84 Cinzel, lede 44, floor 24 */
+/* type, at 1080: kicker 26 mono, headline 76 Archivo 900, lede 44, floor 24 */
 .bk-nu .nk{font:500 max(12px,2.4cqw)/1.35 "Geist Mono",ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;overflow-wrap:anywhere}
 .bk-nu .nk--k{color:var(--ng)}
 .bk-nu .nk--m{color:var(--nmut)}
 .bk-nu .np--p .nk--k{color:var(--nsumi-t)}
 .bk-nu .np--p .nk--m{color:#4F4238}
-.bk-nu .nh{font:700 7.6cqw/1.06 "Cinzel","Times New Roman",serif;letter-spacing:.01em;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+.bk-nu .nh{font:900 7cqw/.98 "Archivo","Arial Black",sans-serif;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
 .bk-nu .nh b{font-weight:inherit;color:var(--na)}
 .bk-nu .nh--xl{font-size:15cqw;line-height:1}
 .bk-nu .nh--s{font-size:6.6cqw}
@@ -58,9 +64,10 @@
 .bk-nu .nhp b{font-weight:inherit;color:var(--nsumi-t)}
 .bk-nu .nl{font:400 max(12px,4.1cqw)/1.42 "Geist",system-ui,sans-serif;color:var(--sub);text-wrap:pretty;max-width:34em}
 .bk-nu .nm{display:inline-block;font:400 max(14px,5cqw)/1.15 "Permanent Marker","Comic Sans MS",cursive;color:var(--nsumi-t);transform:rotate(-3deg);transform-origin:left center}
-.bk-nu .ncta{display:inline-flex;align-items:center;gap:1.6cqw;justify-self:start;align-self:start;padding:2.4cqw 3.8cqw;border-radius:.7cqw;background:var(--ng);color:var(--nv);font:600 max(12px,3.8cqw)/1.1 "Geist",sans-serif;box-shadow:0 0 0 .4cqw rgba(230,180,80,.28),0 0 4cqw rgba(230,180,80,.32)}
-.bk-nu .ncap{white-space:nowrap;display:inline-flex;align-items:center;gap:1.6cqw;padding:1.3cqw 2.6cqw;border-radius:.7cqw;background:var(--nn);color:var(--ni);font:500 max(12px,2.4cqw)/1.3 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 0 1px var(--nhair)}
-.bk-nu .ncap i{width:1.6cqw;height:1.6cqw;border-radius:50%;background:var(--na);box-shadow:0 0 1.6cqw var(--na)}
+.bk-nu .ncta{display:inline-flex;align-items:center;gap:1.6cqw;justify-self:start;align-self:start;padding:2.4cqw 3.8cqw;border-radius:0;background:var(--nsumi);color:var(--ni);font:600 max(12px,3.8cqw)/1.1 "Geist",sans-serif;border:.3cqw solid var(--ni);box-shadow:.9cqw .9cqw 0 var(--ni)}
+.bk-nu .np--p .ncta,.bk-nu .ns:not(.ns--d) .ncta{border-color:var(--nink);box-shadow:.9cqw .9cqw 0 var(--nink)}
+.bk-nu .ncap{white-space:nowrap;display:inline-flex;align-items:center;gap:1.6cqw;padding:1.3cqw 2.6cqw;border-radius:0;background:var(--nn);color:var(--ni);font:500 max(12px,2.4cqw)/1.3 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 0 1px var(--nhair)}
+.bk-nu .ncap i{width:1.6cqw;height:1.6cqw;border-radius:50%;background:var(--na)}
 .bk-nu .ph{text-transform:none;display:inline-block;padding:0 .45em;border:1px dashed currentColor;border-radius:3px;font-family:"Geist Mono",monospace;font-weight:500;font-size:max(12px,.92em);letter-spacing:.02em;white-space:nowrap}
 /* the studio's Instagram (@stick_itty, 2026-11-15) where a dashed [@account] stood: the same mono face, no dashed box */
 .bk-nu .at{text-transform:none;display:inline-block;font-family:"Geist Mono",monospace;font-weight:500;font-size:max(12px,.92em);letter-spacing:.02em;white-space:nowrap}
@@ -95,7 +102,7 @@
 .bk-nu .nlang li{display:flex;align-items:baseline;justify-content:space-between;gap:3cqw;padding:1.6cqw 0;border-top:1px solid var(--nhair)}
 .bk-nu .nlang li:last-child{border-bottom:1px solid var(--nhair)}
 .bk-nu .nlang .nk{color:var(--na)}
-.bk-nu .nlang .g1{font:700 6.6cqw/1.1 "Cinzel",serif;letter-spacing:.02em;color:var(--ni)}
+.bk-nu .nlang .g1{font:900 6cqw/1 "Archivo","Arial Black",sans-serif;letter-spacing:0;color:var(--ni)}
 .bk-nu .nlang .g1--ar{font:600 7.2cqw/1.2 "IBM Plex Sans Arabic","Geist",sans-serif;letter-spacing:0}
 .bk-nu .nlang [dir="rtl"]{flex-direction:row-reverse}
 
@@ -114,7 +121,7 @@
 .bk-nu .ig-av{width:76px;height:76px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px var(--nn),0 0 0 5px var(--na)}
 .bk-nu .ig-av img{width:100%;height:100%;border:0}
 .bk-nu .ig-id{display:grid;gap:4px;min-width:0}
-.bk-nu .ig-id b{font:700 clamp(18px,2vw,22px)/1.2 "Cinzel",serif;letter-spacing:.02em;color:var(--ni);overflow-wrap:anywhere}
+.bk-nu .ig-id b{font:900 clamp(17px,1.9vw,21px)/1.15 "Archivo","Arial Black",sans-serif;letter-spacing:0;text-transform:uppercase;color:var(--ni);overflow-wrap:anywhere}
 .bk-nu .ig-id span{font-size:15px;line-height:1.45;color:var(--nbody)}
 .bk-nu .ig-hl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 22px;padding-top:6px}
 .bk-nu .ig-hl li{display:grid;justify-items:center;gap:7px;width:76px;font:500 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--nbody);text-align:center}
@@ -142,10 +149,10 @@
 .bk-nu .nstk{display:grid;gap:2.2cqw;padding:4.4cqw;border-radius:2.4cqw;background:var(--ni);color:var(--nv);box-shadow:0 1cqw 4cqw rgba(0,0,0,.35)}
 .bk-nu .nstk__q{font:700 max(12px,5cqw)/1.15 "Geist",sans-serif}
 .bk-nu .nstk__opts{display:grid;gap:1.8cqw}
-.bk-nu .nstk__o{display:flex;align-items:center;justify-content:space-between;gap:2cqw;min-height:9cqw;padding:1.4cqw 3cqw;border-radius:1.2cqw;background:#CFDCE8;font:600 max(12px,4.2cqw)/1.1 "Geist",sans-serif}
+.bk-nu .nstk__o{display:flex;align-items:center;justify-content:space-between;gap:2cqw;min-height:9cqw;padding:1.4cqw 3cqw;border-radius:1.2cqw;background:#E4DACB;font:600 max(12px,4.2cqw)/1.1 "Geist",sans-serif}
 .bk-nu .nstk__o--ok{background:var(--na);box-shadow:inset 0 0 0 .4cqw var(--nv)}
 .bk-nu .nstk__head{margin:-4.4cqw -4.4cqw 0;padding:2.6cqw 4.4cqw;border-radius:2.4cqw 2.4cqw 0 0;background:var(--nv);color:var(--ni);font:500 max(12px,3.2cqw)/1.2 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
-.bk-nu .nstk__field{padding:3cqw 3.4cqw;border-radius:1.2cqw;background:#CFDCE8;color:#243448;font:500 max(12px,4.2cqw)/1.2 "Geist",sans-serif}
+.bk-nu .nstk__field{padding:3cqw 3.4cqw;border-radius:1.2cqw;background:#E4DACB;color:#3B332C;font:500 max(12px,4.2cqw)/1.2 "Geist",sans-serif}
 .bk-nu .nstk--link{grid-auto-flow:column;justify-content:start;align-items:center;gap:2cqw;padding:3cqw 5cqw;font:600 max(12px,4.4cqw)/1.1 "Geist",sans-serif}
 .bk-nu .nstk--link .nic{width:1.2em;height:1.2em}
 .bk-nu .nst .ncast{height:48%;width:56%}
@@ -175,13 +182,13 @@
 .bk-nu .tl em{display:block;font-style:normal;font-weight:400;color:var(--nmut)}
 .bk-nu .nmetrics{display:flex;gap:3cqw}
 .bk-nu .nmetrics li{display:grid;gap:.4cqw;min-width:0}
-.bk-nu .nmetrics b{font:700 4.6cqw/1 "Cinzel",serif;color:var(--na)}
+.bk-nu .nmetrics b{font:900 4.6cqw/.95 "Archivo","Arial Black",sans-serif;color:var(--na)}
 .bk-nu .nmetrics span{font:500 max(12px,1.9cqw)/1.25 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--nbody)}
 
 /* ---------------- carousels (4:5 on paper, plate 17's six layouts) ---------------- */
 .bk-nu .nsl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)}
 .bk-nu .ns{--g:var(--npaper);--t:var(--nink);--sub:#2E2822;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;background:var(--g);color:var(--t);font-family:"Geist",system-ui,sans-serif;border:1.5px solid var(--line)}
-.bk-nu .ns--d{--g:var(--nv);--t:var(--ni);--sub:var(--nbody);--teal-text:var(--na);background-image:linear-gradient(rgba(52,208,232,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(52,208,232,.06) 1px,transparent 1px);background-size:6.2cqw 6.2cqw}
+.bk-nu .ns--d{--g:var(--nv);--t:var(--ni);--sub:var(--nbody);--teal-text:var(--na)}
 .bk-nu .ns__bar span{white-space:nowrap}
 .bk-nu .ns__bar{position:absolute;z-index:2;inset:5.2cqw 7.4cqw auto;display:flex;justify-content:space-between;gap:2cqw;font:500 max(12px,2.2cqw)/1.2 "Geist Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#4F4238}
 .bk-nu .ns--d .ns__bar{color:var(--nmut)}
@@ -229,7 +236,7 @@
 /* ---------------- the rules ---------------- */
 .bk-nu .nrules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
 .bk-nu .nrule{display:grid;gap:12px;align-content:start;padding:clamp(16px,2vw,24px);border:1.5px solid var(--line);background:rgba(255,255,255,.03)}
-.bk-nu .nrule h4{font:700 18px/1.2 "Cinzel",serif;letter-spacing:.01em;color:var(--fg)}
+.bk-nu .nrule h4{font:900 17px/1.15 "Archivo","Arial Black",sans-serif;letter-spacing:.01em;text-transform:uppercase;color:var(--fg)}
 .bk-nu .nrule p,.bk-nu .nrule li{font-size:15px;line-height:1.5;color:var(--sub)}
 .bk-nu .nrule ul{display:grid;gap:7px}
 .bk-nu .nrule li{padding-inline-start:16px;position:relative}
@@ -326,3 +333,10 @@
 .bk-nu .nst .np__in--top{justify-content:flex-start}
 .bk-nu .nst .nhp--st{font-size:10cqw}
 .bk-nu .nld .np__l--w{max-width:56%}
+/* v1.0 live-type name: the sizes the drawn wordmark had as heights, as type sizes */
+.bk-nu .np__band .nwt,.bk-nu span.nwt{height:auto}
+.bk-nu .nst__top span.nwt{font-size:3.4cqw}
+.bk-nu .nld span.nwt{font-size:2.9cqw}
+.bk-nu .ns__foot span.nwt,.bk-nu .ns__chip span.nwt{font-size:2.7cqw}
+.bk-nu .ns--d span.nwt{font-size:4.2cqw}
+@container (max-width:560px){.bk-nu .nld span.nwt{font-size:4.4cqw}}
