@@ -556,7 +556,6 @@ if(!i||!i.complete||!i.naturalWidth)return;i.style.viewTransitionName='case-shot
   <header class="intro">
     <p class="kicker" ${T('ui.kicker')}>${esc(ui('kicker'))}</p>
     <h1 ${T('ui.h1', '-html')}>${ui('h1')}</h1>
-    <p class="lead" ${T('ui.lead')}>${esc(ui('lead'))}</p>
     <nav class="index" ${T('ui.index', '-aria')} aria-label="${esc(ui('index'))}">
       <ol>
         ${index}

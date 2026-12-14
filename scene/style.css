@@ -856,3 +856,9 @@ html[dir="rtl"] .sh-facts>summary{font-family:var(--ar);font-size:13px;letter-sp
 .index .ix-name{font-weight:500;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
 @media (hover:hover){.index a:hover .ix-name{text-decoration-color:var(--gold)}}
 @media (max-width:599px){.index ol{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.index a{white-space:nowrap}}
+
+/* decision board 2026-12-14 (owner picked B): a shorter top, so a client site is on the first screen at 1440x900:
+   a smaller title and no paragraph under it */
+.intro{padding:clamp(20px,2vw,28px) 0 clamp(16px,1.6vw,22px)}
+.intro h1{font-size:clamp(32px,3.4vw,48px);margin-bottom:6px}
+.intro .index{margin-top:10px}
