@@ -1113,6 +1113,348 @@
     ],
     "model": "I count the signs before clicking: urgency, guaranteed gain, recovery phrase, upfront or crypto-only payment, a link that imitates the real one. I check by a path I chose, never pay to receive, and if I have already paid I stop. For a project with users, their countries’ law comes before the code."
    }
+  },
+  "a3-mimic": {
+   "title": "Unmask the imitation",
+   "goal": "A voice, a face or a logo can be copied in minutes. Recognise a request made by an imitation (money, a code, a secret, a click) and check it through a path you already know, not the one in the message.",
+   "min": 10,
+   "method": [
+    {
+     "h": "1. What no longer proves anything",
+     "t": "A familiar voice, a profile photo, a video of a public figure, an official logo. All of it can be copied from a few seconds of audio or a public picture."
+    },
+    {
+     "h": "2. What counts: the request",
+     "t": "Money right now, a code received by SMS, a secret to keep, a new number or a new bank account. As soon as one of these arrives, you check before acting."
+    },
+    {
+     "h": "3. Check through your own path",
+     "t": "Call back on the number you already have, ask a relative you share, open the official site yourself. Never through the number, link or call of whoever is asking."
+    },
+    {
+     "h": "What I do",
+     "t": "I don’t judge the voice or the picture: I look at what is being asked, and I check through a path I chose before paying, giving a code or clicking."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "wa",
+      "from": "Voice note · invented example",
+      "body": "Yasser gets a voice note from « Kūro Studio », his partner’s voice, from a new number: « Pay the supplier tonight to this new account, I’ll explain tomorrow. »",
+      "clue": "new account",
+      "qs": []
+     },
+     "steps": [
+      {
+       "h": "The voice",
+       "t": "It really is his partner’s voice. But his partner often speaks in videos online: a few seconds are enough to copy it."
+      },
+      {
+       "h": "The request",
+       "t": "Two signs: a new number and a new bank account, with a deadline of « tonight »."
+      },
+      {
+       "h": "The move",
+       "t": "Yasser calls his partner on the number he has had for years. His partner never sent that voice note."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "wa",
+     "from": "Voice note · invented example",
+     "body": "A voice note from « Mum » on a new number, her voice and her tone: « My phone is broken, send me 20,000 DA on this number, it’s urgent. »",
+     "clue": "new number",
+     "qs": [
+      {
+       "ask": "What do you do?",
+       "o": [
+        {
+         "t": "I send the money, it’s her voice",
+         "then": "The money goes to a stranger who copied her voice.",
+         "why": "A voice can be copied from a few seconds of audio."
+        },
+        {
+         "t": "I call Mum back on her usual number",
+         "then": "She answers: her phone works perfectly.",
+         "why": "You check through a number you already know.",
+         "ok": 1
+        },
+        {
+         "t": "I ask her a question by voice note here",
+         "then": "An answer comes, imitated too, or lifted from her old messages.",
+         "why": "Better than paying, but the check still goes through the stranger.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ad",
+     "from": "Video · invented example",
+     "body": "A video shows a well-known TV presenter: a platform « doubles your money in 7 days, guaranteed by the State ». The comments are all positive.",
+     "clue": "doubles your money in 7 days",
+     "qs": [
+      {
+       "ask": "What gives the imitation away?",
+       "o": [
+        {
+         "t": "The presenter talks a little fast",
+         "then": "You look for a flaw in the picture, and the next video won’t have one.",
+         "why": "Speaking speed proves nothing."
+        },
+        {
+         "t": "A guaranteed gain in one week",
+         "then": "You drop the offer, however good the video looks.",
+         "why": "A fast, guaranteed gain is the surest sign.",
+         "ok": 1
+        },
+        {
+         "t": "The video’s picture is a bit blurry",
+         "then": "Sometimes, but a sharp video can be fake too.",
+         "why": "Picture quality is not proof.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "call",
+     "from": "Video call · invented example",
+     "body": "A video call from your cousin Karim. The picture stutters, he barely moves. He asks for the code you are about to receive by SMS « to recover his account ».",
+     "clue": "the code you are about to receive by SMS",
+     "qs": [
+      {
+       "ask": "What do you do?",
+       "o": [
+        {
+         "t": "I give the code, I can see him",
+         "then": "The code opens your account to someone else.",
+         "why": "A code received by SMS is never given."
+        },
+        {
+         "t": "I ask him to turn his head",
+         "then": "Some fakes fail this, others don’t, and he still wants the code.",
+         "why": "The test helps, but a code is never given.",
+         "def": 1
+        },
+        {
+         "t": "I hang up and call his number",
+         "then": "Karim answers, surprised: he never called.",
+         "why": "You check through the number you already have.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "sms",
+     "from": "SMS · invented example",
+     "body": "Your sister writes from her usual number: « I’ll drop by tonight to return the book. » She asks for nothing else.",
+     "clue": "She asks for nothing else",
+     "qs": [
+      {
+       "ask": "Should you be wary?",
+       "o": [
+        {
+         "t": "Yes, I block the number to be safe",
+         "then": "Your sister can’t understand why you stopped answering.",
+         "why": "With no request, there is nothing to check."
+        },
+        {
+         "t": "No: her number, and no request",
+         "then": "You reply as usual, and the evening goes fine.",
+         "why": "You check when asked for money, a code or a click.",
+         "ok": 1
+        },
+        {
+         "t": "I call her to check that it’s her",
+         "then": "She confirms, a little surprised. It wasn’t needed.",
+         "why": "No harm, but nothing was asked.",
+         "def": 1
+        }
+       ]
+      }
+     ],
+     "fiable": 1
+    },
+    {
+     "kind": "app",
+     "from": "Social network · invented example",
+     "body": "An « Official customer service » account with your phone operator’s logo answers your complaint in the comments and offers to « continue in private to refund you ».",
+     "clue": "continue in private",
+     "qs": [
+      {
+       "ask": "Which sign matters most?",
+       "o": [
+        {
+         "t": "It answers your complaint in two minutes",
+         "then": "You distrust the speed, not the request.",
+         "why": "Speed says nothing."
+        },
+        {
+         "t": "The logo looks slightly pixelated",
+         "then": "It’s a clue, but a fake logo can be perfect.",
+         "why": "A logo copies very well.",
+         "def": 1
+        },
+        {
+         "t": "Moving to private for a refund",
+         "then": "You stay in the official app, and the fake account disappears.",
+         "why": "A real service does not refund in private.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "wa",
+     "from": "Voice note · invented example",
+     "body": "Your boss, in a voice note: « Pay the supplier’s invoice today, but to a new account, the old one is closed. » The number really is his.",
+     "clue": "a new account",
+     "qs": [
+      {
+       "ask": "What do you do?",
+       "o": [
+        {
+         "t": "I pay: it’s his number and his voice",
+         "then": "The account belongs to a scammer who hacked the phone.",
+         "why": "A number can be hacked and a voice copied."
+        },
+        {
+         "t": "I confirm with him in person",
+         "then": "He never changed accounts: the payment did not go out.",
+         "why": "A change of account is checked live.",
+         "ok": 1
+        },
+        {
+         "t": "I ask for the invoice in writing first",
+         "then": "A fake invoice arrives two minutes later.",
+         "why": "Better than nothing, but a document can be faked too.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "wa",
+      "from": "Voice note · invented example",
+      "body": "« Uncle Rachid », his profile photo, a new number: he is stuck at the airport and needs 35,000 DA right away. « Don’t tell the family, I’m ashamed. »",
+      "clue": "Don’t tell the family",
+      "qs": [
+       {
+        "ask": "What is the strongest sign?",
+        "o": [
+         {
+          "t": "You are asked to keep a secret",
+          "then": "You see that the call is meant to isolate you.",
+          "why": "A secret stops you from checking.",
+          "ok": 1
+         },
+         {
+          "t": "He writes from a new number",
+          "then": "It’s a sign, but many people really do change numbers.",
+          "why": "True, but the secret weighs more.",
+          "def": 1
+         },
+         {
+          "t": "The profile photo really is his",
+          "then": "You trust the photo, which can be copied in one click.",
+          "why": "A public photo proves nothing."
+         }
+        ]
+       },
+       {
+        "ask": "What do you do?",
+        "o": [
+         {
+          "t": "I send part of it, to help a little",
+          "then": "Part of it is already lost, and they ask for more.",
+          "why": "Paying a little is still paying."
+         },
+         {
+          "t": "I call a relative who can reach him",
+          "then": "He is reached at home: he never left Algiers.",
+          "why": "You check through someone you know.",
+          "ok": 1
+         },
+         {
+          "t": "I ask him for a photo of the airport",
+          "then": "An airport photo can be found online in ten seconds.",
+          "why": "The proof still comes from the stranger.",
+          "def": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "ad",
+      "from": "Video · invented example",
+      "body": "A video of a minister « announces » a 50,000 DA grant for young people. You just pay a 1,000 DA application fee on a website.",
+      "clue": "pay a 1,000 DA application fee",
+      "qs": [
+       {
+        "ask": "What gives the scam away?",
+        "o": [
+         {
+          "t": "The video already has lots of views",
+          "then": "Views can be bought, and many people are fooled together.",
+          "why": "A view count proves nothing."
+         },
+         {
+          "t": "The site’s address isn’t official",
+          "then": "True, but the worst part is elsewhere.",
+          "why": "A real sign, not the strongest.",
+          "def": 1
+         },
+         {
+          "t": "Paying to receive a grant",
+          "then": "You pay nothing, whatever the video shows.",
+          "why": "You never pay to receive.",
+          "ok": 1
+         }
+        ]
+       },
+       {
+        "ask": "Where do you check?",
+        "o": [
+         {
+          "t": "On the official site, which I type myself",
+          "then": "No such grant is announced there.",
+          "why": "You check through a path you chose.",
+          "ok": 1
+         },
+         {
+          "t": "In the comments under the video",
+          "then": "The comments are written by the same scammers.",
+          "why": "A message cannot check itself."
+         },
+         {
+          "t": "With the friend who sent it to me",
+          "then": "They believed it too; they know nothing more.",
+          "why": "Better than nothing, but they don’t check.",
+          "def": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "A familiar voice or face no longer proves anything: I look at what is being asked (money, a code, a secret, a new account) and I check through a number or a site I already have, never the one in the message."
+   }
   }
  }
 }

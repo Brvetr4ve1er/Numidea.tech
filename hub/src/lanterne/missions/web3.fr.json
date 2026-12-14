@@ -1113,6 +1113,348 @@
     ],
     "model": "Je compte les signes avant de cliquer : urgence, gain garanti, phrase de récupération, paiement d’avance ou en crypto seulement, lien qui imite le vrai. Je vérifie par un chemin que j’ai choisi, je ne paie jamais pour recevoir, et si j’ai déjà payé je m’arrête. Pour un projet avec des utilisateurs, la loi de leurs pays passe avant le code."
    }
+  },
+  "a3-mimic": {
+   "title": "Démasquer l’imitation",
+   "goal": "Une voix, un visage ou un logo peuvent être copiés en quelques minutes. Reconnaître une demande faite par une imitation (argent, code, secret, clic) et la vérifier par un chemin que vous connaissez déjà, pas par celui du message.",
+   "min": 10,
+   "method": [
+    {
+     "h": "1. Ce qui ne prouve plus rien",
+     "t": "Une voix connue, une photo de profil, une vidéo d’une personnalité, un logo officiel. Tout cela se copie à partir de quelques secondes d’audio ou d’une image publique."
+    },
+    {
+     "h": "2. Ce qui compte : la demande",
+     "t": "Argent tout de suite, code reçu par SMS, secret à garder, nouveau numéro ou nouveau compte bancaire. Dès qu’une de ces demandes arrive, on vérifie avant d’agir."
+    },
+    {
+     "h": "3. Vérifier par son propre chemin",
+     "t": "On rappelle sur le numéro qu’on a déjà, on demande à un proche commun, on ouvre soi-même le site officiel. Jamais par le numéro, le lien ou l’appel de celui qui demande."
+    },
+    {
+     "h": "Ce que je fais",
+     "t": "Je ne juge pas la voix ou l’image : je regarde ce qu’on me demande, et je vérifie par un chemin que j’ai choisi avant de payer, de donner un code ou de cliquer."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "wa",
+      "from": "Vocal · exemple inventé",
+      "body": "Yasser reçoit un vocal de « Kūro Studio », la voix de son associé, depuis un nouveau numéro : « Paie le fournisseur ce soir sur ce nouveau compte, je t’explique demain. »",
+      "clue": "nouveau compte",
+      "qs": []
+     },
+     "steps": [
+      {
+       "h": "La voix",
+       "t": "C’est bien la voix de son associé. Mais il parle souvent en vidéo en ligne : quelques secondes suffisent pour la copier."
+      },
+      {
+       "h": "La demande",
+       "t": "Deux signes : un nouveau numéro et un nouveau compte bancaire, avec une échéance « ce soir »."
+      },
+      {
+       "h": "Le geste",
+       "t": "Yasser appelle son associé sur le numéro qu’il a depuis des années. L’associé n’a jamais envoyé ce vocal."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "wa",
+     "from": "Vocal · exemple inventé",
+     "body": "Vocal de « Maman » depuis un nouveau numéro, sa voix et son ton : « Mon téléphone est cassé, envoie-moi 20 000 DA sur ce numéro, c’est urgent. »",
+     "clue": "nouveau numéro",
+     "qs": [
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "J’envoie l’argent, c’est bien sa voix",
+         "then": "L’argent part chez un inconnu qui a copié sa voix.",
+         "why": "Une voix se copie avec quelques secondes d’audio."
+        },
+        {
+         "t": "Je rappelle Maman sur son numéro habituel",
+         "then": "Elle répond : son téléphone marche très bien.",
+         "why": "On vérifie par un numéro qu’on connaît déjà.",
+         "ok": 1
+        },
+        {
+         "t": "Je lui pose une question par vocal ici",
+         "then": "La réponse arrive, imitée elle aussi, ou tirée de ses vieux messages.",
+         "why": "Mieux que payer, mais la vérification passe encore par l’inconnu.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ad",
+     "from": "Vidéo · exemple inventé",
+     "body": "Une vidéo montre un présentateur télé connu : une plateforme « double votre argent en 7 jours, garanti par l’État ». Les commentaires sont tous positifs.",
+     "clue": "double votre argent en 7 jours",
+     "qs": [
+      {
+       "ask": "Qu’est-ce qui trahit l’imitation ?",
+       "o": [
+        {
+         "t": "Le présentateur parle un peu vite",
+         "then": "Vous cherchez un défaut d’image, et la prochaine vidéo n’en aura pas.",
+         "why": "Le débit ne prouve rien."
+        },
+        {
+         "t": "Un gain garanti en une semaine",
+         "then": "Vous écartez l’offre, quelle que soit la qualité de la vidéo.",
+         "why": "Un gain garanti et rapide est le signe le plus sûr.",
+         "ok": 1
+        },
+        {
+         "t": "L’image de la vidéo est un peu floue",
+         "then": "Parfois oui, mais une vidéo nette peut être fausse aussi.",
+         "why": "La qualité de l’image n’est pas une preuve.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "call",
+     "from": "Appel vidéo · exemple inventé",
+     "body": "Appel vidéo de votre cousin Karim. L’image saccade, il bouge à peine. Il demande le code que vous allez recevoir par SMS « pour récupérer son compte ».",
+     "clue": "le code que vous allez recevoir par SMS",
+     "qs": [
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "Je donne le code, je le vois à l’écran",
+         "then": "Le code ouvre votre compte à quelqu’un d’autre.",
+         "why": "Un code reçu par SMS ne se donne jamais."
+        },
+        {
+         "t": "Je lui demande de tourner la tête",
+         "then": "Certains trucages échouent, d’autres non, et il réclame toujours le code.",
+         "why": "Le test aide, mais un code ne se donne pas.",
+         "def": 1
+        },
+        {
+         "t": "Je raccroche et j’appelle son numéro",
+         "then": "Karim répond, surpris : il n’a jamais appelé.",
+         "why": "On vérifie par le numéro qu’on a déjà.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "sms",
+     "from": "SMS · exemple inventé",
+     "body": "Votre sœur vous écrit depuis son numéro habituel : « Je passe ce soir te rendre le livre. » Elle ne demande rien d’autre.",
+     "clue": "Elle ne demande rien d’autre",
+     "qs": [
+      {
+       "ask": "Faut-il se méfier ?",
+       "o": [
+        {
+         "t": "Oui, je bloque le numéro par précaution",
+         "then": "Votre sœur ne comprend pas pourquoi vous ne répondez plus.",
+         "why": "Sans demande, il n’y a rien à vérifier."
+        },
+        {
+         "t": "Non : son numéro, et aucune demande",
+         "then": "Vous répondez normalement, et la soirée se passe bien.",
+         "why": "On vérifie quand on demande argent, code ou clic.",
+         "ok": 1
+        },
+        {
+         "t": "Je l’appelle pour vérifier que c’est elle",
+         "then": "Elle confirme, un peu surprise. Ce n’était pas utile.",
+         "why": "Pas grave, mais rien n’était demandé.",
+         "def": 1
+        }
+       ]
+      }
+     ],
+     "fiable": 1
+    },
+    {
+     "kind": "app",
+     "from": "Réseau social · exemple inventé",
+     "body": "Un compte « Service client officiel » avec le logo de votre opérateur répond à votre plainte en commentaire et propose de « continuer en privé pour vous rembourser ».",
+     "clue": "continuer en privé",
+     "qs": [
+      {
+       "ask": "Quel signe compte le plus ?",
+       "o": [
+        {
+         "t": "Il répond à votre plainte en deux minutes",
+         "then": "Vous vous méfiez de la vitesse, pas de la demande.",
+         "why": "La rapidité ne dit rien."
+        },
+        {
+         "t": "Le logo semble un peu pixelisé",
+         "then": "C’est un indice, mais un faux logo peut être parfait.",
+         "why": "Un logo se copie très bien.",
+         "def": 1
+        },
+        {
+         "t": "Le passage en privé pour rembourser",
+         "then": "Vous restez sur l’appli officielle, et le faux compte disparaît.",
+         "why": "Un vrai service ne rembourse pas en privé.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "wa",
+     "from": "Vocal · exemple inventé",
+     "body": "Votre patron, dans un vocal : « Règle la facture du fournisseur aujourd’hui, mais sur un nouveau compte, l’ancien est fermé. » Le numéro est bien le sien.",
+     "clue": "un nouveau compte",
+     "qs": [
+      {
+       "ask": "Que faites-vous ?",
+       "o": [
+        {
+         "t": "Je paie : c’est son numéro et sa voix",
+         "then": "Le compte appartient à un escroc qui a piraté le téléphone.",
+         "why": "Un numéro peut être piraté et une voix copiée."
+        },
+        {
+         "t": "Je confirme avec lui de vive voix",
+         "then": "Il n’a jamais changé de compte : le paiement n’est pas parti.",
+         "why": "Un changement de compte se vérifie en direct.",
+         "ok": 1
+        },
+        {
+         "t": "Je demande la facture par écrit d’abord",
+         "then": "Une fausse facture arrive en deux minutes.",
+         "why": "Mieux que rien, mais un document s’imite aussi.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "wa",
+      "from": "Vocal · exemple inventé",
+      "body": "« Tonton Rachid », sa photo de profil, un nouveau numéro : il est bloqué à l’aéroport, il lui faut 35 000 DA tout de suite. « Ne dis rien à la famille, j’ai honte. »",
+      "clue": "Ne dis rien à la famille",
+      "qs": [
+       {
+        "ask": "Quel est le signe le plus fort ?",
+        "o": [
+         {
+          "t": "On vous demande de garder le secret",
+          "then": "Vous voyez que l’appel vise à vous isoler.",
+          "why": "Le secret empêche de vérifier.",
+          "ok": 1
+         },
+         {
+          "t": "Il écrit depuis un nouveau numéro",
+          "then": "C’est un signe, mais beaucoup changent vraiment de numéro.",
+          "why": "Vrai, mais le secret pèse plus.",
+          "def": 1
+         },
+         {
+          "t": "La photo de profil est bien la sienne",
+          "then": "Vous croyez la photo, qui se copie en un clic.",
+          "why": "Une photo publique ne prouve rien."
+         }
+        ]
+       },
+       {
+        "ask": "Que faites-vous ?",
+        "o": [
+         {
+          "t": "J’envoie une partie, pour l’aider un peu",
+          "then": "Une partie, c’est déjà perdu, et on vous en redemande.",
+          "why": "Payer un peu, c’est payer."
+         },
+         {
+          "t": "J’appelle un proche qui peut le joindre",
+          "then": "On le joint chez lui : il n’a jamais quitté Alger.",
+          "why": "On vérifie par quelqu’un qu’on connaît.",
+          "ok": 1
+         },
+         {
+          "t": "Je lui demande une photo de l’aéroport",
+          "then": "Une photo d’aéroport se trouve en ligne en dix secondes.",
+          "why": "La preuve vient encore de l’inconnu.",
+          "def": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "ad",
+      "from": "Vidéo · exemple inventé",
+      "body": "Une vidéo d’un ministre « annonce » une aide de 50 000 DA pour les jeunes. Il suffit de payer 1 000 DA de frais de dossier sur un site.",
+      "clue": "payer 1 000 DA de frais de dossier",
+      "qs": [
+       {
+        "ask": "Qu’est-ce qui trahit l’arnaque ?",
+        "o": [
+         {
+          "t": "La vidéo a déjà beaucoup de vues",
+          "then": "Les vues s’achètent, et beaucoup de gens se trompent ensemble.",
+          "why": "Le nombre de vues ne prouve rien."
+         },
+         {
+          "t": "L’adresse du site n’est pas officielle",
+          "then": "Vrai, mais le plus grave est ailleurs.",
+          "why": "Un vrai signe, pas le plus fort.",
+          "def": 1
+         },
+         {
+          "t": "Payer pour recevoir une aide",
+          "then": "Vous ne payez rien, quelle que soit la vidéo.",
+          "why": "On ne paie jamais pour recevoir.",
+          "ok": 1
+         }
+        ]
+       },
+       {
+        "ask": "Où vérifiez-vous ?",
+        "o": [
+         {
+          "t": "Sur le site officiel, que je tape moi-même",
+          "then": "Aucune aide de ce genre n’y est annoncée.",
+          "why": "On vérifie par un chemin qu’on a choisi.",
+          "ok": 1
+         },
+         {
+          "t": "Dans les commentaires sous la vidéo",
+          "then": "Les commentaires sont écrits par les mêmes escrocs.",
+          "why": "Le message ne se vérifie pas lui-même."
+         },
+         {
+          "t": "Auprès de l’ami qui me l’a envoyée",
+          "then": "Il l’a crue aussi ; il n’en sait pas plus.",
+          "why": "Mieux que rien, mais il ne vérifie pas.",
+          "def": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "Une voix ou un visage connu ne prouve plus rien : je regarde ce qu’on me demande (argent, code, secret, nouveau compte) et je vérifie par un numéro ou un site que j’ai déjà, jamais par celui du message."
+   }
   }
  }
 }

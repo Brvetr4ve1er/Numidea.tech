@@ -1,0 +1,29 @@
+{
+  "id": "s01",
+  "note": "Season 01 « CRYPTO / NEW GAME+ » (owner's brief « Lantern — Playable Knowledge », 2026-12-14). Ship order picked 2026-12-14: 00 and 06 first; 04, 01, 03, 07 next; 02 and 05 wait on a lawyer's read of Law 25-10. A page is an existing mission (book + id, its progress is the book's own) or one of the page's own kinds: intro, cal, pass.",
+  "eps": [
+    { "n": "00", "title": "PRESS START", "pages": [
+      { "title": "Welcome to Lantern", "kind": "intro" },
+      { "title": "The Trust Problem", "kind": "ms", "book": "banque", "ms": "b1-pay" },
+      { "title": "Player Calibration", "kind": "cal" },
+      { "title": "Field Pass", "kind": "pass" }
+    ], "card": { "book": "banque", "ms": "b1-pay", "art": "kuro-stamp" } },
+    { "n": "01", "title": "CHAIN REACTION" },
+    { "n": "02", "title": "BLOCK ZERO" },
+    { "n": "03", "title": "GAS RUSH" },
+    { "n": "04", "title": "KEYKEEPER" },
+    { "n": "05", "title": "MARKET MAYHEM" },
+    { "n": "06", "title": "GHOST SIGNAL", "law": 1, "pages": [
+      { "title": "Unknown Caller", "kind": "ms", "book": "banque", "ms": "b2" },
+      { "title": "Trust Nobody", "kind": "ms", "book": "web3", "ms": "a3" },
+      { "title": "The Mimic", "kind": "ms", "book": "web3", "ms": "a3-mimic" },
+      { "title": "Phantom Hunt", "kind": "ms", "book": "banque", "ms": "b3" }
+    ], "card": { "book": "banque", "ms": "b3", "art": "kuro-judge" } },
+    { "n": "07", "title": "LAST SAVE" }
+  ],
+  "cal": { "ok": [1, 2, 0, 1, 2], "tag": ["00", "00", "00", "06", "06"] },
+  "law": { "src": [
+    { "t": "Algérie360", "u": "https://www.algerie360.com/lalgerie-interdit-officiellement-les-cryptomonnaies-voici-les-risques-encourus/", "d": "2025-07-29" },
+    { "t": "Observ’Algérie", "u": "https://observalgerie.com/2025/07/29/misc/les-cryptomonnaies-officiellement-interdites-en-algerie/", "d": "2025-07-29" }
+  ] }
+}

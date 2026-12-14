@@ -23,7 +23,12 @@
   var DATA = {}; try { DATA = JSON.parse(d.getElementById('lant-data').textContent); } catch (e) { return; }
   var lang = window.NUMIDEA_LANG || root.getAttribute('lang') || 'fr';
   if (['fr', 'en', 'ar'].indexOf(lang) < 0) lang = 'fr';
-  var KEY = (DATA.store || 'numidea-lanterne-' + DATA.slug) + '-ms';
+  /* a slot may name another book (data-ms-book, 2026-12-14: the season pages, hub/lanterne/saison-01.html, play missions of
+     several books): its words come from that book's file and its progress is that book's own key, so a test passed in a
+     season is passed in the book's atlas too, and pays once */
+  var bookOf = function (s) { return s.getAttribute('data-ms-book') || DATA.slug; };
+  var keyOf = function (b) { return (b === DATA.slug && DATA.store ? DATA.store : 'numidea-lanterne-' + b) + '-ms'; };
+  var KEY = keyOf(DATA.slug), BOOK = DATA.slug;
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var el = function (tag, cls, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   var fill = function (s, v) { return String(s == null ? '' : s).replace(/\{(\w+)\}/g, function (m, k) { return v && v[k] != null ? v[k] : m; }); };
@@ -39,8 +44,7 @@
     if (best && v !== 'right') { var ra = el('span', 'ms-q__ans'); ra.appendChild(el('b', null, U.better + ' ')); ra.appendChild(d.createTextNode(best.t + (best.then ? '. ' + best.then : '') + ' ' + best.why)); fb.appendChild(ra); }
     return fb;
   }
-  var load = function () { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
-  var keep = function (S) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  var load = function (k) { try { var v = JSON.parse(localStorage.getItem(k || KEY) || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
   var emit = function (name, detail) { try { d.dispatchEvent(new CustomEvent(name, { detail: detail })); } catch (e) {} };
   var U = null, M = null;
 
@@ -140,7 +144,9 @@
 
   function mount(slot) {
     var id = slot.getAttribute('data-ms'), m = M[id]; if (!m) return;
-    var S = load(), R = function () { return S[id] || (S[id] = {}); };
+    var S = load(), R = function () { return S[id] || (S[id] = {}); }, book = BOOK, KEY_ = KEY;
+    /* only this mission's entry is written back, over what the key holds now: two missions of one book on a page never undo each other */
+    var keep = function (x) { var now = load(KEY_); now[id] = x[id]; try { localStorage.setItem(KEY_, JSON.stringify(now)); } catch (e) {} };
     var lab = $('[data-ms-label]', slot), act = lab ? lab.textContent.trim() : '';
     slot.textContent = '';
     /* the card, always on show in the act's head */
@@ -273,7 +279,7 @@
         var on = el('button', 'btn' + (pass ? ' btn--amber' : ''), pass ? U.toTransfer : U.toTransferAnyway); on.type = 'button'; on.addEventListener('click', function () { open(2); });
         if (pass) { row.appendChild(on); row.appendChild(again); } else { row.appendChild(again); row.appendChild(on); }
         area.appendChild(row);
-        emit('numidea:mission', { atlas: DATA.slug, id: id, step: 'practice', score: score, of: run.length });
+        emit('numidea:mission', { atlas: book, id: id, step: 'practice', score: score, of: run.length });
       };
       next();
     }
@@ -318,7 +324,7 @@
         res.appendChild(row);
         body.appendChild(res);
         var hh = $('.ms-step__h', res); hh.tabIndex = -1; hh.focus({ preventScroll: false });
-        emit('numidea:mission', { atlas: DATA.slug, id: id, step: 'transfer', score: n, of: N });
+        emit('numidea:mission', { atlas: book, id: id, step: 'transfer', score: n, of: N });
       });
     }
     paint();
@@ -329,11 +335,28 @@
   function start() {
     if (started) return; started = true;
     var me = $('script[src*="lesson.js"]'), ver = ((me && /\?v=\d+/.exec(me.getAttribute('src'))) || [''])[0];
-    var x = d.createElement('script'); x.src = 'missions/' + DATA.slug + '.' + lang + '.js' + ver;
-    x.onload = function () { var L = window.LANT_MS; if (!L || !L.ui || !L.missions) return; U = L.ui; M = L.missions; slots.forEach(mount); };
-    d.head.appendChild(x);
+    /* one book's file at a time: each sets window.LANT_MS, kept per book before the next one loads */
+    var books = []; slots.forEach(function (s) { var b = bookOf(s); if (b && books.indexOf(b) < 0) books.push(b); });
+    var all = window.LANT_MSB = window.LANT_MSB || {};
+    var next = function (i) {
+      if (i >= books.length) { emit('numidea:ms-ready', { books: books }); return; }
+      var b = books[i], x = d.createElement('script'); x.src = 'missions/' + b + '.' + lang + '.js' + ver;
+      x.onload = function () {
+        var L = window.LANT_MS;
+        if (L && L.ui && L.missions) {
+          all[b] = L; U = L.ui; M = L.missions; BOOK = b; KEY = keyOf(b);
+          slots.forEach(function (s) { if (bookOf(s) === b) mount(s); });
+        }
+        next(i + 1);
+      };
+      x.onerror = function () { next(i + 1); };
+      d.head.appendChild(x);
+    };
+    next(0);
   }
-  if ('IntersectionObserver' in window) {
+  /* a page that is all missions (a season) loads them at once */
+  if (DATA.msNow) start();
+  else if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); } }, { rootMargin: '400px 0px' });
     slots.forEach(function (s) { io.observe(s.closest('.acthead') || s); });
     /* a hidden act head has no box: watch the districts' view too */
