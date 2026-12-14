@@ -1523,7 +1523,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 76.1 * MB; // declared cap; 2026-12-05: 76 -> 76.1 MB, the home hero back in round 35 (owner: raise slightly); before: 76 MB
+  const TOTAL = 77.8 * MB; // 2026-12-14: 76.1 -> 77.8 MB, the banking course page and its games (owner's choice)
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
@@ -1600,7 +1600,7 @@ runtimeDeps.length
     [/^(classique\/)?(en\/|ar\/)?index\.html$/, 238 * kB, 'home'],            // 237.3 kB (fr) on 2026-12-06, the home intro (hub/intro.js + hub/css/intro.css, owner's call on PR); 233 kB before; 232.4 kB (fr) on 2026-12-05, the home hero (round 35; owner: raise slightly); 232 kB before
     [/^(classique\/)?(en\/|ar\/)?tarifs\//, 213 * kB, 'price guide'],          // 212.6 kB (ar) on 2026-12-05, comfort switches (owner: raise the small ones); 212 kB before
     [/^404\.html$/, 125 * kB, '404'],                            // 124.2 kB on 2026-12-05: the comfort rules in styles.css (9tf75d); the chat stays off this page (owner, 2026-12-05); 123,800 B before
-    [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire)\.html$|^((en|ar)\/)?hub\/lanterne\//, 345 * kB, 'Studio and Librairie'], // 333 kB (ar web3-modules) on 2026-11-30 after the Studio sheet's split (scripts/lib/studio-sheets.mjs); 380 before, at 372 (ar hub/index.html)
+    [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire|banque)\.html$|^((en|ar)\/)?hub\/lanterne\//, 345 * kB, 'Studio and Librairie'], // 333 kB (ar web3-modules) on 2026-11-30 after the Studio sheet's split (scripts/lib/studio-sheets.mjs); 380 before, at 372 (ar hub/index.html)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];
   const cache = new Map();
