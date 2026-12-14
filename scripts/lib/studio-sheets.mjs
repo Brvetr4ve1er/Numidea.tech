@@ -26,6 +26,7 @@ export const PAGES = {
   'monde.html': ['monde'],
   'fabrique.html': ['monde'],
   'histoire.html': [],
+  'banque.html': ['monde'],
   'lanterne/web3-modules.html': ['manuel', 'web3-labs'],
   'lanterne/*': ['manuel'],
 };

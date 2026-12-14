@@ -568,6 +568,9 @@ await run('hub world fr','/hub/monde.html',{...D,lang:'fr'});
 await run('hub world ar','/hub/monde.html',{...D,lang:'ar'});
 // la fabrique (hub/fabrique.html, 2026-11-19): the four scenes and the two lesson sets; same sheet and script
 await run('hub fabrique fr','/hub/fabrique.html',{...D,lang:'fr'});
+// the banking course (hub/banque.html, merged 2026-12-14): modules 1, 3, 5, 7 and 8 as step-by-step games; same sheet, its own two and script
+await run('hub course banque fr','/hub/banque.html',{...D,lang:'fr'});
+await run('hub course banque ar','/hub/banque.html',{...D,lang:'ar'});
 await run('hub fabrique ar','/hub/fabrique.html',{...D,lang:'ar'});
 await run('hub bible','/hub/bible/index.html',D);
 // the three brand books (hub/brand/): static plate sets, one paper page each

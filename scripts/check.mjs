@@ -1667,6 +1667,7 @@ for (const spec of [
   { page: 'hub/monde.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: studioPieces('hub/monde.html'), name: 'the world' },
   { page: 'hub/fabrique.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: studioPieces('hub/fabrique.html'), name: 'the making page' },
   { page: 'hub/histoire.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: [...studioPieces('hub/histoire.html'), 'hub/css/histoire.css'], name: 'the story (La dernière page)' },
+  { page: 'hub/banque.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: [...studioPieces('hub/banque.html'), 'hub/css/banque.css', 'hub/css/banque-run.css'], name: 'the banking course' },
   { page: 'hub/bible/index.html', sheet: 'hub/bible/style.css', base: 'hub/bible', DIRS: ['hub/bible/art'], name: 'the bible' },
   // the three brand books (R09): one sheet, each page's own img folder
   { page: 'hub/brand/almaflow/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/almaflow', DIRS: ['hub/brand/almaflow/img'], extra: ['hub/brand/almaflow/social.css'], name: 'the AlmaFlow brand book' },
