@@ -10054,5 +10054,1875 @@
     "tabAtelier": "@home:tab.atelier",
     "search": "@home:ui.search",
     "searchRow": "@home:ui.searchRow"
+  },
+  "bank": {
+    "ui": {
+      "title": "La banque en ligne, sans piège : le cours | Numidea Labs",
+      "desc": "Un cours gratuit et interactif pour utiliser votre banque en ligne et votre carte sans tomber dans les arnaques. Huit modules, sans compte."
+    },
+    "nav": {
+      "aria": "Le cours de banque en ligne",
+      "map": "Le parcours",
+      "m1": "01 Débuter",
+      "m3": "03 Défenses",
+      "m5": "05 Arnaques",
+      "m7": "07 Réagir",
+      "m8": "08 Le bilan",
+      "refs": "Sources",
+      "course": "Le cours banque"
+    },
+    "cur": "DA",
+    "hero": {
+      "kicker": "/ COURS GRATUIT · LA BANQUE EN LIGNE",
+      "title": "La banque en ligne, sans piège.",
+      "lead": "Huit modules pour utiliser votre compte, votre appli et votre carte sans donner les clés à un escroc. Des gestes, des simulateurs, une question par leçon.",
+      "note": "Exemples d’abord algériens (CCP, BaridiMob, Edahabia, CIB), réflexes valables partout. Ce qui dépend du pays est signalé « Chez nous, ailleurs ». C’est de l’éducation, pas un conseil : règles et numéros changent d’une banque à l’autre, vérifiez-les auprès de la vôtre.",
+      "sceneAlt": "La nuit, Yasser regarde son téléphone ; Kūro, le chat noir, écarte d’une patte une bulle rouge en forme d’hameçon.",
+      "start": "Commencer le module 1",
+      "quiz": "Aller droit au quiz"
+    },
+    "hud": {
+      "title": "Votre carnet",
+      "rankL": "Rang",
+      "ranks": [
+        "Débutant",
+        "Attentif",
+        "Vigilant",
+        "Gardien",
+        "Inarnaquable"
+      ],
+      "next": "XP avant le rang suivant",
+      "max": "Rang maximal. Les escrocs vont s’ennuyer.",
+      "seals": "Les huit sceaux",
+      "soon": "bientôt",
+      "local": "Votre progression reste dans ce navigateur. Rien n’est envoyé.",
+      "reset": "Tout effacer sur cet appareil",
+      "sure": "Oui, tout effacer",
+      "xp": "XP",
+      "rankUp": "Nouveau rang",
+      "pill": "Votre progression"
+    },
+    "map": {
+      "kicker": "/ LE PARCOURS",
+      "title": "Huit modules, un réflexe par leçon.",
+      "lead": "Cinq modules sont ouverts : le départ, les défenses, les arnaques, réagir et le bilan. Les trois autres arrivent.",
+      "open": "Ouvrir",
+      "mods": [
+        {
+          "t": "Débuter avec la banque en ligne",
+          "l": [
+            "Guichet, site ou appli",
+            "Ouvrir son accès",
+            "Lire son tableau de bord",
+            "Les alertes"
+          ]
+        },
+        {
+          "t": "L’argent au quotidien",
+          "l": [
+            "Virements entre vos comptes",
+            "Payer quelqu’un sans erreur",
+            "Factures et prélèvements",
+            "Le chèque, en sécurité"
+          ]
+        },
+        {
+          "t": "Des défenses solides",
+          "l": [
+            "Phrases de passe",
+            "La double vérification",
+            "Empreinte et visage",
+            "Votre numéro et votre e-mail"
+          ]
+        },
+        {
+          "t": "Appareils et connexions sûrs",
+          "l": [
+            "Le Wi-Fi public",
+            "Les mises à jour",
+            "Fausses applis, faux sites",
+            "Ordinateurs partagés"
+          ]
+        },
+        {
+          "t": "Reconnaître les arnaques",
+          "l": [
+            "Phishing, smishing, vishing",
+            "L’urgence et la peur",
+            "Les familles d’arnaques",
+            "Raccrocher, rappeler"
+          ]
+        },
+        {
+          "t": "Achats en ligne et carte",
+          "l": [
+            "Débit, crédit, virtuelle",
+            "Portefeuilles numériques",
+            "Payer sans piège",
+            "Bloquer, plafonner"
+          ]
+        },
+        {
+          "t": "Surveiller, réagir, récupérer",
+          "l": [
+            "Relire ses relevés",
+            "Le plan d’urgence",
+            "Contester une opération",
+            "Protéger ses proches"
+          ]
+        },
+        {
+          "t": "Le bilan et vos réflexes",
+          "l": [
+            "Le grand quiz",
+            "Régler son téléphone",
+            "La carte d’urgence"
+          ]
+        }
+      ]
+    },
+    "common": {
+      "run": {
+        "step": "Étape",
+        "next": "Continuer",
+        "rewind": "Rembobiner et rejouer",
+        "last": "Dernière étape : la question qui vaut le tampon.",
+        "fake": "Page piégée",
+        "replay": "Rejouer l’appel"
+      },
+      "whereL": "CHEZ NOUS, AILLEURS",
+      "widgetDone": "Exercice réussi : +50 XP.",
+      "real": "Fiable",
+      "scam": "Arnaque",
+      "ctx": "Contexte",
+      "right": "Bien vu.",
+      "miss": "Raté.",
+      "score": "bonnes réponses",
+      "restart": "Rejouer",
+      "hud": "Chaque bonne réponse : un tampon et 100 XP. Chaque exercice réussi : 50 XP de plus.",
+      "channels": {
+        "sms": "SMS",
+        "app": "Appli",
+        "call": "Appel",
+        "mail": "E-mail",
+        "chat": "Messagerie"
+      }
+    },
+    "m1": {
+      "kicker": "/ MODULE 01 · DÉBUTER",
+      "title": "Débuter avec la banque en ligne.",
+      "lead": "Guichet, site, appli : trois portes vers le même argent. Apprenez à lire ce que l’appli vous montre, et à la faire parler avant qu’un escroc ne le fasse.",
+      "sceneAlt": "À la poste, une longue file au guichet ; Yasser, adossé au mur, fait la même opération sur son téléphone, Kūro sur l’épaule.",
+      "tabs": "Les quatre leçons du module 1",
+      "l": [
+        {
+          "t": "Guichet, site ou appli ?",
+          "alt": "Kūro hésite entre une petite banque, un ordinateur portable et un téléphone.",
+          "d": "Votre argent est au même endroit ; seule la porte change. Chacune a ses forces et son point faible. Touchez une porte.",
+          "pick": [
+            {
+              "k": "Le guichet",
+              "v": "Une personne en face, une pièce d’identité, un reçu papier. Lent et limité aux heures d’ouverture, mais c’est là qu’on règle ce que l’appli ne sait pas faire. Le point faible : la file, et l’inconnu « serviable » qui propose de vous aider au distributeur."
+            },
+            {
+              "k": "Le site web",
+              "v": "Grand écran, relevés faciles à lire et à télécharger. Le point faible : un faux site qui imite le vrai. Tapez l’adresse vous-même ou gardez-la en favori ; n’y arrivez jamais par un lien reçu."
+            },
+            {
+              "k": "L’appli",
+              "v": "Tout dans la poche : solde, virements, alertes, blocage de carte. Le point faible : un téléphone perdu sans verrouillage, ou une fausse appli. Installez-la seulement depuis le store officiel, par le lien du site de votre banque."
+            }
+          ],
+          "where": "En Algérie, Algérie Poste propose le guichet, un espace web et l’appli BaridiMob, et chaque banque a son appli. Ailleurs, certaines banques n’existent qu’en ligne, sans aucun guichet.",
+          "q": "Un SMS vous envoie un lien « pour accéder à votre espace bancaire ». Vous :",
+          "a": [
+            "Cliquez, c’est plus rapide",
+            "Ouvrez l’appli ou tapez l’adresse vous-même",
+            "Répondez au SMS pour vérifier"
+          ],
+          "ok": "Oui. Vous choisissez la porte ; un lien reçu la choisit pour vous."
+        },
+        {
+          "t": "Ouvrir son accès sans se faire piéger",
+          "alt": "Kūro tient une carte d’identité verte à côté d’un téléphone qui attend un selfie.",
+          "d": "Créer un accès en ligne demande de prouver qui vous êtes : c’est le « KYC », connaître son client. C’est normal. Ce qui ne l’est pas, c’est qu’un inconnu s’en mêle. Six étapes ci-dessous ; deux sont des pièges : touchez-les.",
+          "traps": [
+            {
+              "t": "Télécharger l’appli depuis le store officiel, par le lien du site de la banque."
+            },
+            {
+              "t": "Recevoir l’appli par WhatsApp, « plus rapide que le store ».",
+              "why": "Une appli hors du store officiel peut être un faux qui lit vos codes."
+            },
+            {
+              "t": "Montrer sa pièce d’identité au guichet, ou la photographier dans l’appli officielle."
+            },
+            {
+              "t": "Un « conseiller » vous appelle pour finir l’inscription et demande le code reçu par SMS.",
+              "why": "Le code reçu par SMS ne se donne à personne. Algérie Poste rappelle qu’elle ne le demande jamais."
+            },
+            {
+              "t": "Choisir un mot de passe long, utilisé nulle part ailleurs."
+            },
+            {
+              "t": "Relier sa carte et vérifier le numéro de téléphone enregistré."
+            }
+          ],
+          "safe": "Étape normale.",
+          "found": "pièges trouvés",
+          "where": "Selon la banque et le pays, l’identité se vérifie au guichet, en vidéo ou par selfie. Peu importe la méthode : elle se fait dans l’appli ou l’agence officielle, jamais pendant un appel que vous n’avez pas demandé.",
+          "q": "Pendant l’inscription, quelqu’un qui connaît votre nom appelle pour « aider » et demande le code reçu. C’est :",
+          "a": [
+            "Le service client, c’est pratique",
+            "Une arnaque : je raccroche",
+            "Normal, il connaît mon nom"
+          ],
+          "ok": "Oui. Connaître votre nom ne prouve rien : les escrocs l’ont souvent."
+        },
+        {
+          "t": "Lire son tableau de bord",
+          "alt": "Kūro examine à la loupe un écran avec deux barres de longueurs différentes et un sablier.",
+          "d": "Deux soldes, des lignes « en attente » : l’écran le plus regardé est aussi le plus mal lu. Touchez chaque zone du téléphone.",
+          "views": [
+            "Compte",
+            "Carte de crédit"
+          ],
+          "hint": "Touchez une zone de l’écran.",
+          "acc": {
+            "bal": "Solde du compte",
+            "avail": "Disponible",
+            "shop": "Boutique en ligne",
+            "atm": "Retrait au distributeur",
+            "pend": "en attente",
+            "inT": "Virement reçu"
+          },
+          "cred": {
+            "limit": "Plafond",
+            "due": "Dû",
+            "avail": "Crédit disponible"
+          },
+          "tips": {
+            "bal": "Le solde du compte compte tout ce qui est passé. Il ne retire pas encore ce qui est en route.",
+            "avail": "Le disponible, c’est ce que vous pouvez vraiment dépenser : le solde moins les opérations en attente. 48 500 − 5 800 − 1 500 = 41 200 DA.",
+            "pend": "En attente : le commerçant a réservé la somme, elle n’est pas encore débitée. Elle peut changer, ou disparaître si l’achat est annulé. Une attente que vous ne reconnaissez pas est un signal : signalez-la tout de suite.",
+            "inT": "Un virement reçu que vous n’attendiez pas ? Ne renvoyez jamais d’argent « en retour » : c’est le début de l’arnaque au trop-perçu (module 5).",
+            "limit": "Le plafond est le maximum que la banque vous prête.",
+            "due": "Le dû est ce que vous avez déjà dépensé à crédit, à rembourser.",
+            "cavail": "Le crédit disponible, c’est le plafond moins le dû : ce que vous pouvez encore emprunter. Ce n’est pas votre argent."
+          },
+          "where": "Les cartes de crédit sont rares en Algérie : les cartes Edahabia et CIB débitent directement votre compte. Ailleurs, la carte de crédit est courante ; l’onglet « Carte de crédit » montre comment la lire.",
+          "q": "Solde 48 500 DA, deux opérations en attente pour 7 300 DA. Combien pouvez-vous dépenser sans risque ?",
+          "a": [
+            "48 500 DA",
+            "41 200 DA",
+            "55 800 DA"
+          ],
+          "ok": "Oui. Le disponible, pas le solde."
+        },
+        {
+          "t": "Les alertes, vos yeux sur le compte",
+          "alt": "Kūro, oreilles dressées, à côté d’un téléphone qui vibre sous une cloche dorée.",
+          "d": "Une alerte arrive en quelques secondes ; un relevé, des semaines plus tard. Allumez les alertes et regardez le téléphone réagir.",
+          "alerts": [
+            {
+              "k": "Argent reçu",
+              "n": "Virement reçu : +12 000 DA."
+            },
+            {
+              "k": "Paiement ou retrait",
+              "n": "Paiement carte : −2 300 DA, boutique en ligne."
+            },
+            {
+              "k": "Solde bas",
+              "n": "Votre solde est passé sous le seuil choisi."
+            },
+            {
+              "k": "Nouvel appareil connecté",
+              "n": "Nouvelle connexion depuis un appareil inconnu. Pas vous ? Appelez votre banque."
+            },
+            {
+              "k": "Numéro ou mot de passe modifié",
+              "n": "Le numéro de téléphone lié au compte a été modifié."
+            }
+          ],
+          "low": "Seuil du solde bas",
+          "meter": "alertes allumées",
+          "empty": "Rien ne vous prévient. Allumez une alerte.",
+          "rule": "Une vraie alerte informe. Elle ne demande jamais de code et ne contient pas de lien à suivre.",
+          "where": "Les alertes proposées dépendent de votre banque : SMS, notification de l’appli ou e-mail. Cherchez « Alertes » ou « Notifications » dans l’appli, ou demandez au guichet.",
+          "q": "Une « alerte » vous demande de cliquer pour annuler un paiement que vous n’avez pas fait. C’est :",
+          "a": [
+            "Une vraie alerte, je clique vite",
+            "Un piège : j’ouvre l’appli moi-même pour vérifier",
+            "Un bug, j’ignore"
+          ],
+          "ok": "Oui. Une alerte informe ; elle ne demande ni clic ni code."
+        }
+      ]
+    },
+    "m3": {
+      "kicker": "/ MODULE 03 · LES DÉFENSES",
+      "title": "Des défenses solides.",
+      "lead": "Un compte a plusieurs portes : le mot de passe, le code reçu, le téléphone, l’e-mail de secours. L’escroc cherche la plus faible. Ici, vous les fermez une à une.",
+      "sceneAlt": "La nuit, Yasser regarde son téléphone ; sur le bureau, un petit coffre-fort et une clé de sécurité, et Kūro monte la garde devant un grand bouclier lumineux en forme de cadenas.",
+      "tabs": "Les quatre leçons du module 3",
+      "l": [
+        {
+          "t": "Phrases de passe",
+          "alt": "Kūro tient fièrement une chaîne de tuiles en bois reliées comme une clé, à côté d’un petit coffre-fort.",
+          "d": "Un robot essaie des milliards de mots de passe par seconde. Lequel tient le plus longtemps ?",
+          "steps": [
+            {
+              "ask": "Trois mots de passe. Lequel le robot mettra-t-il le plus de temps à trouver ?",
+              "o": [
+                {
+                  "t": "Yasser1998!",
+                  "fb": "Un prénom et une année de naissance : c’est sur votre profil. Le robot essaie ce genre de mélange en premier."
+                },
+                {
+                  "t": "P@ssw0rd2026",
+                  "fb": "Remplacer « a » par « @ » et « o » par « 0 », les robots le savent depuis longtemps. C’est dans leurs listes."
+                },
+                {
+                  "t": "lampe tapis citron falaise",
+                  "fb": "Oui. Quatre mots tirés au hasard : long, sans lien avec vous, et facile à retenir. La longueur bat les symboles."
+                }
+              ]
+            },
+            {
+              "ask": "Un petit site de vente en ligne s’est fait voler ses mots de passe. Vous utilisiez le même pour votre e-mail. Votre geste ?",
+              "o": [
+                {
+                  "t": "Rien, ce n’est qu’une boutique.",
+                  "fb": "La boutique n’était que la porte d’entrée. Avec votre e-mail, on réinitialise presque tout le reste."
+                },
+                {
+                  "t": "Je change seulement celui de la boutique.",
+                  "fb": "L’escroc n’essaiera pas la boutique, il a déjà son mot de passe. Il essaiera votre e-mail."
+                },
+                {
+                  "t": "Je change d’abord celui de l’e-mail, puis partout où je l’ai utilisé, un différent à chaque fois.",
+                  "fb": "Oui. L’e-mail d’abord, parce qu’il ouvre tout le reste. Et un mot de passe par site : une fuite ne casse alors qu’une porte."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "La liste volée circule en ligne, avec votre e-mail et votre mot de passe"
+                },
+                {
+                  "t": "Un robot l’essaie sur votre boîte e-mail : elle s’ouvre"
+                },
+                {
+                  "t": "Il demande « mot de passe oublié » partout : les liens arrivent chez lui"
+                }
+              ]
+            },
+            {
+              "ask": "Fabriquez un mot de passe que Kūro lui-même ne devinerait pas. Une ligne par case.",
+              "slots": [
+                {
+                  "l": "La base",
+                  "o": [
+                    {
+                      "t": "Mon prénom"
+                    },
+                    {
+                      "t": "Un mot du dictionnaire"
+                    },
+                    {
+                      "t": "Quatre mots au hasard"
+                    }
+                  ]
+                },
+                {
+                  "l": "Où il sert",
+                  "o": [
+                    {
+                      "t": "Partout, c’est plus simple"
+                    },
+                    {
+                      "t": "Sur deux ou trois sites"
+                    },
+                    {
+                      "t": "Sur un seul compte"
+                    }
+                  ]
+                },
+                {
+                  "l": "Où il est gardé",
+                  "o": [
+                    {
+                      "t": "Sur un post-it collé à l’écran"
+                    },
+                    {
+                      "t": "Dans un carnet rangé chez moi"
+                    },
+                    {
+                      "t": "Dans un gestionnaire de mots de passe"
+                    }
+                  ]
+                }
+              ],
+              "meter": "Solidité",
+              "preview": "Votre recette",
+              "more": "Le robot finirait par le trouver. Renforcez une case.",
+              "done": "Solide. Le carnet chez vous est acceptable ; le gestionnaire fait mieux, il retient tout et ne remplit que le vrai site."
+            },
+            {
+              "ask": "Avec trente comptes, comment garder trente mots de passe différents ?",
+              "o": [
+                {
+                  "t": "Je les retiens tous de tête.",
+                  "fb": "Personne n’y arrive longtemps. On finit par réutiliser le même, et c’est la fuite assurée."
+                },
+                {
+                  "t": "Une variante : Kuro1, Kuro2, Kuro3…",
+                  "fb": "Le robot qui a trouvé Kuro1 essaie aussitôt Kuro2. Une variante, c’est le même mot de passe."
+                },
+                {
+                  "t": "Un gestionnaire : une seule phrase de passe ouvre un coffre chiffré qui retient les autres.",
+                  "fb": "Oui. Et bonus : il ne remplit le mot de passe que sur la vraie adresse. Sur une fausse page, il reste muet, et ça doit vous alerter."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "En Algérie comme ailleurs, l’e-mail lié à vos comptes est la clé maîtresse : il reçoit les liens de réinitialisation. De plus en plus de services proposent aussi des « clés d’accès » (passkeys) : le téléphone se déverrouille à la place du mot de passe. Quand votre banque le propose, c’est un bon choix.",
+          "q": "Quel mot de passe protège le mieux votre e-mail ?",
+          "a": [
+            "Le même que celui de la banque, pour ne pas l’oublier",
+            "Une phrase de plusieurs mots au hasard, utilisée nulle part ailleurs",
+            "Ma date de naissance avec un « ! »"
+          ],
+          "ok": "Oui. Longue, au hasard, et unique : les trois à la fois."
+        },
+        {
+          "t": "La double vérification",
+          "alt": "Kūro, une clé de sécurité à la patte, monte la garde entre deux portes : l’une a un cadenas, l’autre un téléphone avec un compte à rebours.",
+          "d": "Le voleur a votre mot de passe. Il reste une deuxième porte… si vous l’avez fermée.",
+          "steps": [
+            {
+              "ask": "Le voleur a votre mot de passe. Qu’est-ce qui l’arrête encore ?",
+              "o": [
+                {
+                  "t": "Le cadenas dans la barre d’adresse",
+                  "fb": "Le cadenas chiffre la connexion, il ne vérifie pas qui tape le mot de passe."
+                },
+                {
+                  "t": "Un code qui arrive sur mon téléphone, qu’il n’a pas",
+                  "fb": "Oui. C’est la deuxième vérification : quelque chose que vous savez, plus quelque chose que vous avez. L’un sans l’autre ne suffit pas."
+                },
+                {
+                  "t": "Rien, c’est fini",
+                  "fb": "Seulement si la double vérification est éteinte. Allumée, le mot de passe seul n’ouvre plus rien."
+                }
+              ]
+            },
+            {
+              "ask": "Il existe plusieurs deuxièmes portes. Touchez-en une, puis ce qu’il faut savoir d’elle.",
+              "pairs": [
+                {
+                  "a": "Le code par SMS",
+                  "b": "Détourné si on vole votre ligne"
+                },
+                {
+                  "a": "L’appli d’authentification",
+                  "b": "Le code est calculé dans le téléphone, rien ne voyage"
+                },
+                {
+                  "a": "La clé de sécurité physique",
+                  "b": "Ne répond qu’au vrai site : une fausse page n’obtient rien"
+                },
+                {
+                  "a": "La notification « C’est vous ? »",
+                  "b": "Dangereuse si on touche « Oui » sans rien avoir demandé"
+                },
+                {
+                  "a": "Les codes de secours imprimés",
+                  "b": "Vous sauvent si le téléphone est perdu : à garder hors du téléphone"
+                }
+              ],
+              "colA": "La porte",
+              "colB": "Ce qu’il faut savoir",
+              "done": "Cinq sur cinq. Aucune n’est parfaite, mais n’importe laquelle vaut mieux qu’aucune.",
+              "no": "Pas cette paire. Réessayez."
+            },
+            {
+              "ask": "Ce SMS arrive. Vous n’essayiez pas de vous connecter. Que se passe-t-il ?",
+              "sms": {
+                "f": "MaBanque",
+                "b": "Code 731204 pour vous connecter. Ne le communiquez à personne."
+              },
+              "o": [
+                {
+                  "t": "Un bug, j’ignore.",
+                  "fb": "Ce code ne part que si quelqu’un a tapé votre mot de passe. Ce quelqu’un, ce n’était pas vous."
+                },
+                {
+                  "t": "Je le transfère à la banque pour signaler.",
+                  "fb": "On ne transfère jamais un code, même à « la banque » : c’est exactement ce que veut l’escroc qui va vous appeler."
+                },
+                {
+                  "t": "Quelqu’un a mon mot de passe : je le change dans l’appli officielle et je préviens la banque.",
+                  "fb": "Oui. La deuxième porte a tenu, mais la première est tombée. Refermez-la avant qu’il trouve un moyen d’obtenir le code."
+                }
+              ]
+            },
+            {
+              "ask": "Votre banque ne propose que le code par SMS. Vous l’activez ?",
+              "o": [
+                {
+                  "t": "Non, le SMS n’est pas parfait.",
+                  "fb": "Pas parfait, mais beaucoup mieux que rien : sans lui, le mot de passe seul suffit à l’escroc."
+                },
+                {
+                  "t": "Oui, et je protège aussi ma ligne téléphonique (leçon 3.4).",
+                  "fb": "Oui. Activez ce qui existe aujourd’hui, et passez à l’appli ou à la clé le jour où la banque les propose."
+                },
+                {
+                  "t": "Non, j’attends qu’ils proposent mieux.",
+                  "fb": "Pendant l’attente, la porte reste grande ouverte."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "Les codes à usage unique (OTP) envoyés aux titulaires de cartes sont exactement ceux contre lesquels la DGSN et Algérie Poste mettent en garde : on ne les donne à personne. Ailleurs, beaucoup de banques font valider dans leur appli au lieu du SMS.",
+          "q": "Un code de vérification arrive alors que vous n’avez rien demandé. Cela veut dire…",
+          "a": [
+            "Que la banque teste votre téléphone",
+            "Que quelqu’un essaie d’entrer avec votre mot de passe",
+            "Qu’il faut le renvoyer pour l’annuler"
+          ],
+          "ok": "Oui. Changez le mot de passe, gardez le code pour vous."
+        },
+        {
+          "t": "Empreinte et visage",
+          "alt": "Kūro pose une patte sur une empreinte lumineuse affichée sur l’écran d’un grand téléphone.",
+          "d": "Le visage ouvre le téléphone en une seconde. Mais qu’est-ce qui le protège vraiment ?",
+          "steps": [
+            {
+              "ask": "Votre téléphone s’ouvre avec votre visage, et son code de secours est 0000. Un voleur le prend. Que se passe-t-il ?",
+              "o": [
+                {
+                  "t": "Rien : sans mon visage, il ne peut pas l’ouvrir.",
+                  "fb": "Tout téléphone à visage ou empreinte a un code de secours. Le voleur passe par là."
+                },
+                {
+                  "t": "Je désactive le visage, c’est trop risqué.",
+                  "fb": "Le visage n’est pas le problème : il évite de taper le code devant tout le monde. Le problème, c’est 0000."
+                },
+                {
+                  "t": "Le code de secours compte autant que le visage : je le choisis long.",
+                  "fb": "Oui. Le téléphone n’est jamais plus solide que son code. Six chiffres au moins, pas une date, pas 123456."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "Il touche « Utiliser le code »"
+                },
+                {
+                  "t": "Il essaie 0000 : le téléphone s’ouvre"
+                },
+                {
+                  "t": "Il ouvre l’appli bancaire avec le même code"
+                }
+              ]
+            },
+            {
+              "ask": "Bonne ou mauvaise idée ?",
+              "lab": {
+                "real": "Bonne idée",
+                "scam": "Mauvaise idée"
+              },
+              "o": [
+                {
+                  "t": "Enregistrer l’empreinte de mon frère sur mon téléphone, pour dépanner",
+                  "why": "Chaque empreinte enregistrée ouvre aussi l’appli bancaire et valide vos paiements."
+                },
+                {
+                  "t": "Ouvrir l’appli bancaire avec mon empreinte",
+                  "why": "Rapide, et personne ne voit un code par-dessus votre épaule."
+                },
+                {
+                  "t": "Un schéma en forme de Z pour déverrouiller",
+                  "why": "Un schéma simple se devine à distance, et parfois aux traces de doigts sur l’écran."
+                },
+                {
+                  "t": "Prêter mon téléphone déverrouillé à un inconnu pour « un appel »",
+                  "why": "Ouvert, il donne accès aux SMS, aux codes et aux applis en quelques secondes."
+                },
+                {
+                  "t": "Un code de six chiffres au hasard",
+                  "why": "C’est la vraie serrure du téléphone ; l’empreinte n’est qu’une clé plus rapide."
+                }
+              ],
+              "done": "Votre doigt et votre visage restent à vous seul. Le code, lui, doit être solide."
+            },
+            {
+              "ask": "Quand vous posez le doigt pour payer, où va votre empreinte ?",
+              "o": [
+                {
+                  "t": "À la banque, qui la compare",
+                  "fb": "Non. La banque ne voit jamais votre empreinte."
+                },
+                {
+                  "t": "Sur Internet, dans un fichier",
+                  "fb": "Non. Elle ne quitte pas le téléphone."
+                },
+                {
+                  "t": "Nulle part : une puce du téléphone vérifie et dit seulement « c’est bien lui »",
+                  "fb": "Oui. C’est pour ça qu’elle sert à déverrouiller l’appareil, pas de secret à envoyer. Et qu’on ne l’« enregistre » pour personne d’autre."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "Selon le téléphone, le déverrouillage par le visage se fait avec une simple caméra ou avec un capteur en relief ; le premier est moins sûr, et certains téléphones le disent dans leurs réglages. Dans le doute, gardez l’empreinte ou le code pour l’appli bancaire.",
+          "q": "Le visage ouvre votre téléphone. Ce qui le protège vraiment d’un voleur, c’est…",
+          "a": [
+            "La caméra",
+            "Le code de secours du téléphone",
+            "La coque"
+          ],
+          "ok": "Oui. Visage et empreinte sont des raccourcis ; le code est la serrure."
+        },
+        {
+          "t": "Votre numéro et votre e-mail",
+          "alt": "Kūro, le poil hérissé, couvre une carte SIM de sa patte pendant qu’une main grise s’approche.",
+          "d": "« Mot de passe oublié ? » : cette porte-là s’ouvre avec votre numéro ou votre e-mail. L’escroc le sait.",
+          "steps": [
+            {
+              "ask": "En pleine journée, chez vous, votre téléphone affiche soudain « Pas de service ». Votre geste ?",
+              "acct": {
+                "l": "Votre solde",
+                "in": "Votre téléphone : Pas de service"
+              },
+              "o": [
+                {
+                  "t": "Je redémarre et j’attends que ça revienne.",
+                  "fb": "C’est un détournement de ligne : l’escroc a fait refaire votre puce à son nom. Vos codes par SMS arrivent chez lui."
+                },
+                {
+                  "t": "Je poste sur Facebook que mon numéro ne marche plus.",
+                  "fb": "L’escroc apprend surtout que vous l’avez remarqué. Et ça ne prévient ni l’opérateur ni la banque."
+                },
+                {
+                  "t": "J’appelle mon opérateur depuis un autre téléphone, puis ma banque.",
+                  "fb": "Oui. « Pas de service » sans raison, à un endroit où le réseau passe d’habitude, est un signal d’alarme. Quelques minutes comptent."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "Votre ligne passe sur une nouvelle puce, chez l’escroc"
+                },
+                {
+                  "t": "Il demande « mot de passe oublié » : le code arrive sur sa puce"
+                },
+                {
+                  "t": "Virement de 55 000 DA vers un compte inconnu"
+                }
+              ]
+            },
+            {
+              "ask": "Pour se faire passer pour vous, l’escroc ramasse ce qui traîne. Touchez une info, puis à quoi elle lui sert.",
+              "pairs": [
+                {
+                  "a": "Votre date de naissance en public",
+                  "b": "Répondre à une question de sécurité"
+                },
+                {
+                  "a": "Une photo de votre pièce d’identité envoyée dans un groupe",
+                  "b": "Faire refaire votre puce ou ouvrir un compte à votre nom"
+                },
+                {
+                  "a": "Votre numéro affiché partout",
+                  "b": "Cible des faux SMS et des faux appels"
+                },
+                {
+                  "a": "Le nom de jeune fille de votre mère",
+                  "b": "La question secrète la plus classique"
+                },
+                {
+                  "a": "Un e-mail de secours que vous ne lisez plus",
+                  "b": "Les alertes de piratage arrivent là où personne ne regarde"
+                }
+              ],
+              "colA": "Ce qui traîne",
+              "colB": "À quoi ça lui sert",
+              "done": "Cinq sur cinq. Moins vous en laissez traîner, moins il a de quoi se faire passer pour vous.",
+              "no": "Pas cette paire. Réessayez."
+            },
+            {
+              "ask": "Verrouillez vos portes de secours. Une ligne par case.",
+              "slots": [
+                {
+                  "l": "L’e-mail de secours",
+                  "o": [
+                    {
+                      "t": "Une vieille adresse oubliée"
+                    },
+                    {
+                      "t": "Une adresse partagée avec la famille"
+                    },
+                    {
+                      "t": "Mon adresse, avec sa propre double vérification"
+                    }
+                  ]
+                },
+                {
+                  "l": "Le numéro lié",
+                  "o": [
+                    {
+                      "t": "Un ancien numéro que je n’ai plus"
+                    },
+                    {
+                      "t": "Le numéro d’un proche"
+                    },
+                    {
+                      "t": "Mon numéro actuel, vérifié dans l’appli"
+                    }
+                  ]
+                },
+                {
+                  "l": "Ce que je publie",
+                  "o": [
+                    {
+                      "t": "Date de naissance et photo de pièce d’identité"
+                    },
+                    {
+                      "t": "Date de naissance pour les amis seulement"
+                    },
+                    {
+                      "t": "Rien de tout ça"
+                    }
+                  ]
+                }
+              ],
+              "meter": "Solidité des portes de secours",
+              "preview": "Vos portes de secours",
+              "more": "Une porte reste entrouverte. Fermez-la.",
+              "done": "Bien fermé. Pensez à revérifier le numéro lié chaque fois que vous changez de puce ou de téléphone."
+            },
+            {}
+          ],
+          "where": "Le détournement de ligne (« SIM swap ») est signalé dans de nombreux pays. Pour BaridiMob, la presse indique qu’on peut changer le numéro lié au compte ou désactiver BaridiMob depuis un distributeur d’Algérie Poste. Ailleurs, demandez à votre opérateur s’il propose un code ou un verrou contre le transfert de ligne.",
+          "q": "« Pas de service » d’un coup, sans raison, et les SMS n’arrivent plus. Le bon réflexe ?",
+          "a": [
+            "Attendre demain",
+            "Appeler l’opérateur et la banque depuis un autre téléphone",
+            "Redémarrer encore et encore"
+          ],
+          "ok": "Oui. Si c’est une panne, vous aurez perdu dix minutes ; si c’est un détournement, vous aurez sauvé le compte."
+        }
+      ]
+    },
+    "m5": {
+      "kicker": "/ MODULE 05 · LES ARNAQUES",
+      "title": "Reconnaître les arnaques.",
+      "lead": "L’escroc ne pirate presque jamais la banque : il vous pirate vous, avec de la peur, de la hâte ou un cadeau. Ici, pas de cours à lire d’abord : vous jouez, vous voyez ce qui arrive, puis on explique.",
+      "sceneAlt": "La nuit, Yasser tient à distance un téléphone qui sonne ; une silhouette sort de l’écran et Kūro, le poil hérissé, crache dessus.",
+      "tabs": "Les quatre leçons du module 5",
+      "l": [
+        {
+          "t": "Le lien piégé",
+          "alt": "Kūro, méfiant, devant une enveloppe, une bulle de discussion et un combiné, chacun pendu à un hameçon rouge.",
+          "d": "Un SMS arrive. Avant toute explication : que faites-vous ?",
+          "steps": [
+            {
+              "ask": "Ce SMS arrive à 21 h. Votre premier geste ?",
+              "sms": {
+                "f": "AlgeriePoste",
+                "b": "Votre carte Edahabia sera suspendue aujourd’hui. Mettez à jour vos données : edahabia-maj.info"
+              },
+              "o": [
+                {
+                  "t": "Je touche le lien pour vérifier.",
+                  "fb": "Vous voilà sur une page qui ressemble à la vraie. Elle demande le numéro de la carte, sa date et son code : tout ce que vous tapez part chez l’escroc."
+                },
+                {
+                  "t": "Je réponds « STOP ».",
+                  "fb": "Répondre prouve que votre numéro est actif. Vous recevrez plus de messages, pas moins."
+                },
+                {
+                  "t": "Je ne touche à rien et j’ouvre moi-même l’appli officielle.",
+                  "fb": "Oui. Si votre carte avait un vrai problème, l’appli ou le guichet le dirait. Le lien, lui, ne mène que chez l’expéditeur."
+                }
+              ],
+              "page": {
+                "h": "Mise à jour de votre carte",
+                "f": [
+                  "Numéro de carte",
+                  "Date d’expiration",
+                  "Code reçu par SMS"
+                ],
+                "go": "Valider",
+                "alt": "Une fausse page : la barre d’adresse affiche edahabia-maj.info et le formulaire demande le numéro de carte, la date et le code reçu par SMS."
+              }
+            },
+            {
+              "ask": "Ce lien ressemble à celui de la poste. Touchez le morceau qui dit vraiment à qui appartient le site.",
+              "o": [
+                {
+                  "fb": "« https:// » et le cadenas disent seulement que la connexion est chiffrée, pas qui est au bout. Un escroc a aussi son cadenas."
+                },
+                {
+                  "fb": "C’est un décor : n’importe qui peut écrire ce qu’il veut au début d’une adresse."
+                },
+                {
+                  "fb": "Oui. Le propriétaire, c’est le nom juste avant le premier « / » : verif-compte.info. Tout ce qui est à sa gauche, il l’a choisi pour vous tromper."
+                },
+                {
+                  "fb": "Ce qui suit le « / » est une page du site, choisie par son propriétaire. Elle ne dit pas qui il est."
+                }
+              ],
+              "rule": "La règle : trouvez le premier « / » seul, et lisez le nom juste avant. C’est lui le propriétaire."
+            },
+            {
+              "ask": "Plus dur. Votre banque, MaBanque (inventée pour l’exercice), a pour site mabanque.dz. Fiable ou piège ?",
+              "o": [
+                {
+                  "why": "Le nom avant le premier « / » est mabanque.dz : c’est bien elle."
+                },
+                {
+                  "why": "Le vrai propriétaire est securite-client.com. « mabanque.dz » n’est qu’un décor à gauche."
+                },
+                {
+                  "why": "« aide. » est une sous-partie choisie par le propriétaire, et le propriétaire est mabanque.dz."
+                },
+                {
+                  "why": "Un tiret et un .com : c’est un autre nom, que n’importe qui a pu enregistrer."
+                },
+                {
+                  "why": "Juste avant le premier « / », on lit dz-verification.net. Ce n’est pas mabanque.dz."
+                }
+              ],
+              "done": "Même devant un lien fiable, le geste le plus sûr reste de taper l’adresse vous-même ou d’ouvrir l’appli."
+            },
+            {}
+          ],
+          "where": "Partout, les escrocs imitent l’institution la plus connue du pays. Ailleurs, ce sera un faux message de la poste, des impôts ou d’un livreur ; le schéma ne change pas.",
+          "q": "Le même piège arrive par e-mail, par SMS ou par appel. Quel est son point commun ?",
+          "a": [
+            "Ils viennent tous de l’étranger",
+            "Ils poussent à donner un code, une donnée de carte, ou à cliquer",
+            "Ils sont toujours pleins de fautes"
+          ],
+          "ok": "Oui. Et ils sont de mieux en mieux écrits : ne comptez pas sur les fautes."
+        },
+        {
+          "t": "L’urgence et la peur",
+          "alt": "Kūro reste assis, impassible, entre un réveil qui sonne et un gyrophare rouge.",
+          "d": "Deux messages arrivent en même temps. Lequel vous ferait agir sans réfléchir ?",
+          "steps": [
+            {
+              "ask": "Lequel vous pousse à agir tout de suite ?",
+              "two": [
+                {
+                  "f": "Votre banque",
+                  "b": "Votre relevé de novembre est disponible dans votre espace client."
+                },
+                {
+                  "f": "Votre banque",
+                  "b": "URGENT : votre compte sera bloqué dans 2 heures. Confirmez maintenant."
+                }
+              ],
+              "o": [
+                {
+                  "t": "Le message A",
+                  "fb": "A ne fixe aucun délai et ne menace de rien : vous pouvez le lire demain. Regardez B."
+                },
+                {
+                  "t": "Le message B",
+                  "fb": "B. Et c’est voulu : la peur et le compte à rebours coupent la réflexion. A vous laisse du temps, B vous l’enlève."
+                }
+              ]
+            },
+            {
+              "ask": "Maintenant, démontez B. Touchez chaque morceau qui vous met la pression.",
+              "msg": [
+                {
+                  "t": "URGENT :"
+                },
+                {
+                  "t": "votre compte"
+                },
+                {
+                  "t": "sera bloqué dans 2 heures."
+                },
+                {
+                  "t": "Opération suspecte détectée."
+                },
+                {
+                  "t": "Confirmez votre identité"
+                },
+                {
+                  "t": "maintenant"
+                },
+                {
+                  "t": "sur ce lien,"
+                },
+                {
+                  "t": "sinon votre solde sera perdu."
+                }
+              ],
+              "meter": "Pression repérée",
+              "calm": "Ce morceau-là est neutre. Cherchez ce qui fait peur ou presse.",
+              "done": "Cinq leviers repérés. Respirez : rien de vrai ne se décide en deux heures."
+            },
+            {
+              "ask": "Changez de camp : jouez l’escroc. Composez le message qui fera agir votre cible sans réfléchir.",
+              "slots": [
+                {
+                  "l": "Qui écrit ?",
+                  "o": [
+                    {
+                      "t": "Un numéro inconnu"
+                    },
+                    {
+                      "t": "Un ami"
+                    },
+                    {
+                      "t": "« Votre banque »"
+                    }
+                  ]
+                },
+                {
+                  "l": "Ce qu’il annonce",
+                  "o": [
+                    {
+                      "t": "Bonjour, comment ça va ?"
+                    },
+                    {
+                      "t": "Opération suspecte sur votre compte"
+                    },
+                    {
+                      "t": "Vous avez gagné 50 000 DA"
+                    }
+                  ]
+                },
+                {
+                  "l": "Le délai",
+                  "o": [
+                    {
+                      "t": "Quand vous voulez"
+                    },
+                    {
+                      "t": "Avant ce soir"
+                    },
+                    {
+                      "t": "Dans 10 minutes, sinon blocage"
+                    }
+                  ]
+                }
+              ],
+              "meter": "Pression sur la cible",
+              "preview": "Votre message",
+              "more": "Votre cible a encore le temps de réfléchir. Serrez la vis.",
+              "done": "Message parfait… pour un escroc. Vous venez d’utiliser ses trois leviers : l’autorité, la peur ou l’appât, et le compte à rebours. Ce sont exactement eux qu’il faut repérer."
+            },
+            {}
+          ],
+          "where": "Ce message reprend les mots contre lesquels alerte la DGSN : une « vérification », un « problème urgent », un compte qui « risque d’être bloqué ». Les mêmes leviers circulent dans toutes les langues.",
+          "q": "Un message dit que votre compte sera bloqué dans une heure. Le bon premier geste ?",
+          "a": [
+            "Agir vite, comme demandé",
+            "Ne rien toucher dans le message et joindre la banque par son canal officiel",
+            "Transférer le message à un ami"
+          ],
+          "ok": "Oui. Une vraie banque vous laisse le temps d’appeler."
+        },
+        {
+          "t": "Les grandes familles d’arnaques",
+          "alt": "Kūro soulève un masque en carton souriant ; derrière, une main sombre vise un portefeuille.",
+          "d": "Vous vendez votre ancien téléphone 25 000 DA en ligne. Un acheteur vous écrit…",
+          "steps": [
+            {
+              "ask": "Votre appli affiche le virement. L’acheteur écrit aussitôt. Que faites-vous ?",
+              "acct": {
+                "l": "Solde affiché",
+                "in": "Virement reçu : + 40 000 DA (en attente)"
+              },
+              "chat": "Oups, j’ai envoyé 40 000 au lieu de 25 000 ! Vous pouvez me rendre les 15 000 DA ? C’est urgent, svp 🙏",
+              "who": "L’acheteur",
+              "o": [
+                {
+                  "t": "Je lui renvoie 15 000 DA, c’est honnête.",
+                  "fb": "Son virement était annulable, ou faux : il a disparu. Vos 15 000 DA, eux, sont bien partis. Et il n’a jamais voulu le téléphone."
+                },
+                {
+                  "t": "Je lui envoie le téléphone tout de suite, pour être gentil.",
+                  "fb": "Si son virement est annulé ensuite, vous perdez le téléphone et l’argent."
+                },
+                {
+                  "t": "J’attends que ma banque confirme que l’argent est vraiment là, et définitif.",
+                  "fb": "Oui. « En attente » n’est pas « à vous ». Un acheteur honnête qui s’est trompé accepte d’attendre ; l’escroc, lui, insiste."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "Vous envoyez 15 000 DA à l’acheteur"
+                },
+                {
+                  "t": "Virement de 40 000 DA annulé"
+                },
+                {
+                  "t": "L’acheteur ne répond plus"
+                }
+              ]
+            },
+            {
+              "ask": "Le trop-perçu n’est qu’une famille. Touchez une arnaque, puis ce qui la trahit.",
+              "pairs": [
+                {
+                  "a": "Le faux gain",
+                  "b": "Payer des frais pour recevoir un prix"
+                },
+                {
+                  "a": "Le faux support technique",
+                  "b": "Installer une appli pour « réparer » votre compte"
+                },
+                {
+                  "a": "L’arnaque sentimentale",
+                  "b": "Un amour en ligne qui a toujours une urgence d’argent"
+                },
+                {
+                  "a": "Le trop-perçu",
+                  "b": "On vous paie trop, puis on vous demande de rendre la différence"
+                },
+                {
+                  "a": "Le faux livreur",
+                  "b": "Un petit paiement pour « débloquer » un colis"
+                }
+              ],
+              "colA": "L’arnaque",
+              "colB": "Ce qui la trahit",
+              "done": "Cinq sur cinq. Vous voyez la ficelle avant le cadeau.",
+              "no": "Pas cette paire. Réessayez."
+            },
+            {
+              "ask": "Regardez les cinq ficelles. Qu’ont-elles toutes en commun ?",
+              "o": [
+                {
+                  "t": "Elles viennent toujours d’inconnus",
+                  "fb": "Pas toujours : l’arnaque sentimentale vient de quelqu’un que vous croyez connaître."
+                },
+                {
+                  "t": "Vous payez, installez ou rendez quelque chose avant de recevoir",
+                  "fb": "Oui. Frais, appli, remboursement, colis : la victime agit d’abord, et la promesse n’arrive jamais."
+                },
+                {
+                  "t": "Elles sont pleines de fautes",
+                  "fb": "Elles sont de mieux en mieux écrites. La ficelle, elle, ne change pas."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "Selon le pays, le faux livreur se fait passer pour la poste, un transporteur ou la douane. Le trop-perçu vise souvent ceux qui vendent en ligne.",
+          "q": "Un SMS : « Votre colis est bloqué, payez 150 DA de frais ici. » Vous n’attendez aucun colis. Vous :",
+          "a": [
+            "Payez, ce n’est que 150 DA",
+            "Ne payez rien : le lien sert à récupérer votre carte, pas à livrer un colis",
+            "Répondez pour demander de quel colis il s’agit"
+          ],
+          "ok": "Oui. Le montant est petit pour que vous ne réfléchissiez pas ; c’est le numéro de votre carte qui intéresse l’escroc."
+        },
+        {
+          "t": "La règle d’or : raccrocher, rappeler",
+          "alt": "Kūro appuie sur le bouton rouge pour raccrocher et tient une carte bancaire.",
+          "d": "Votre téléphone sonne. Chaque réponse change la suite : jouez l’appel jusqu’au bout.",
+          "steps": [
+            {
+              "ask": "Vous décrochez. Choisissez vos répliques : il existe plusieurs chemins, et un seul piège.",
+              "who": {
+                "caller": "L’appelant"
+              },
+              "acct": "Votre compte",
+              "nodes": {
+                "n0": {
+                  "say": "Bonjour, service sécurité de votre banque. Un paiement de 38 000 DA est en cours sur votre carte. Vous le confirmez ?",
+                  "o": [
+                    {
+                      "t": "Non ! Qu’est-ce que je dois faire ?"
+                    },
+                    {
+                      "t": "Prouvez d’abord que vous êtes ma banque."
+                    },
+                    {
+                      "t": "Je raccroche et j’appelle moi-même ma banque."
+                    }
+                  ]
+                },
+                "n1": {
+                  "say": "Pas de panique, je l’annule. Vous allez recevoir un code par SMS : lisez-le-moi.",
+                  "sms": "Code 482913 pour valider le paiement de 38 000 DA. Ne le communiquez à personne.",
+                  "o": [
+                    {
+                      "t": "Voici le code : 482913."
+                    },
+                    {
+                      "t": "Le SMS dit « valider », et de ne le donner à personne. Je raccroche."
+                    }
+                  ]
+                },
+                "n2": {
+                  "say": "Bien sûr. Vous êtes Yasser B., votre carte finit par 4417, et vous avez payé 3 200 DA hier.",
+                  "note": "Il en sait beaucoup. Est-ce une preuve ?",
+                  "o": [
+                    {
+                      "t": "D’accord, vous êtes bien ma banque."
+                    },
+                    {
+                      "t": "Ça ne prouve rien : ces infos se volent ou s’achètent. Je raccroche."
+                    }
+                  ]
+                },
+                "n3": {
+                  "say": "Vous avez raccroché. Quel numéro appelez-vous maintenant ?",
+                  "o": [
+                    {
+                      "t": "Celui qui vient de m’appeler",
+                      "w": "Un numéro affiché se falsifie, et rappeler peut retomber sur l’escroc."
+                    },
+                    {
+                      "t": "Celui que l’appelant m’a dicté",
+                      "w": "C’est son numéro, pas celui de votre banque."
+                    },
+                    {
+                      "t": "Celui au dos de ma carte ou dans l’appli officielle"
+                    }
+                  ]
+                }
+              },
+              "lose": {
+                "h": "Paiement de 38 000 DA validé.",
+                "why": "Le code n’annulait rien : il signait le paiement de l’escroc. Une fois validé, le récupérer est long et incertain."
+              },
+              "win": "Parfait. Attendez une minute avant de rappeler, ou appelez depuis un autre téléphone : certains escrocs gardent la ligne ouverte."
+            },
+            {}
+          ],
+          "where": "Pour Algérie Poste, le service client cité par l’entreprise est le 1530. Ailleurs, le numéro officiel est imprimé au dos de votre carte et sur le site de votre banque.",
+          "q": "L’appel affiche le vrai numéro de votre banque. Vous pouvez faire confiance ?",
+          "a": [
+            "Oui, le numéro est le bon",
+            "Non : un numéro affiché se falsifie, je raccroche et je rappelle moi-même",
+            "Oui, s’il connaît mon adresse"
+          ],
+          "ok": "Oui. L’affichage peut mentir ; le numéro que vous composez, non."
+        }
+      ]
+    },
+    "m7": {
+      "kicker": "/ MODULE 07 · RÉAGIR",
+      "title": "Surveiller, réagir, récupérer.",
+      "lead": "Même prudent, on peut se faire avoir. Ce qui compte alors, ce sont les dix premières minutes et le bon ordre des gestes. Vous allez les jouer avant d’en avoir besoin.",
+      "sceneAlt": "La nuit, Yasser, téléphone à l’oreille, tient une carte ; Kūro pose la patte dessus, à côté d’un gros bouton rouge, d’un cadenas et d’un carnet.",
+      "tabs": "Les quatre leçons du module 7",
+      "l": [
+        {
+          "t": "Relire ses relevés",
+          "alt": "Kūro penché avec une grosse loupe sur un long ticket de caisse ; une ligne est entourée de rouge.",
+          "d": "Les fraudes laissent presque toujours une trace avant le gros coup. Encore faut-il la voir.",
+          "steps": [
+            {
+              "ask": "Votre semaine : des courses, une recharge de téléphone, un retrait. Rien d’autre. Relisez le relevé ligne par ligne.",
+              "lab": {
+                "real": "C’est moi",
+                "scam": "Pas moi"
+              },
+              "o": [
+                {
+                  "t": "Supérette El Baraka · 6 420 DA",
+                  "why": "Vos courses de la semaine."
+                },
+                {
+                  "t": "APP*VERIF · 30 DA",
+                  "why": "Un tout petit débit d’un nom inconnu : c’est souvent l’escroc qui teste la carte avant le gros débit."
+                },
+                {
+                  "t": "Recharge mobile · 1 000 DA",
+                  "why": "Votre recharge."
+                },
+                {
+                  "t": "STREAMPLUS abonnement · 1 990 DA",
+                  "why": "Vous n’êtes abonné à rien. Un abonnement inconnu est une fraude, ou un essai gratuit oublié : dans les deux cas, on vérifie."
+                },
+                {
+                  "t": "Retrait distributeur · 10 000 DA",
+                  "why": "Votre retrait."
+                }
+              ],
+              "done": "Deux lignes qui ne sont pas à vous. La plus dangereuse est la plus petite."
+            },
+            {
+              "ask": "Ce débit de 30 DA, ce n’est presque rien. Vous faites quoi ?",
+              "acct": {
+                "l": "Votre solde",
+                "in": "Débit inconnu : APP*VERIF, 30 DA"
+              },
+              "o": [
+                {
+                  "t": "Je laisse passer, 30 DA ce n’est rien.",
+                  "fb": "Le test a marché, alors l’escroc sait que la carte est active. Les vrais débits arrivent dans les jours qui suivent."
+                },
+                {
+                  "t": "J’attends le relevé du mois prochain pour voir.",
+                  "fb": "Un mois, c’est largement le temps de vider le compte. Le test annonce le gros débit, il ne le remplace pas."
+                },
+                {
+                  "t": "Je bloque la carte et je préviens ma banque aujourd’hui.",
+                  "fb": "Oui. Vous perdez peut-être une journée de carte ; l’escroc, lui, perd tout. Une nouvelle carte, ça se refait."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "Mardi : test de 30 DA réussi"
+                },
+                {
+                  "t": "Mercredi : achat en ligne de 24 900 DA"
+                },
+                {
+                  "t": "Jeudi : encore 24 900 DA"
+                }
+              ]
+            },
+            {
+              "ask": "Pour voir ce genre de ligne à temps, il faut regarder quand ?",
+              "o": [
+                {
+                  "t": "Une fois par an, au moment des comptes",
+                  "fb": "Le test de 30 DA et le gros débit tiennent dans la même semaine. Un an plus tard, l’argent est loin."
+                },
+                {
+                  "t": "Les alertes chaque jour, un vrai coup d’œil au relevé chaque semaine",
+                  "fb": "Oui. Les alertes (module 1) vous préviennent à chaque débit ; le relevé de la semaine attrape ce qu’elles n’ont pas dit."
+                },
+                {
+                  "t": "Seulement quand le solde paraît bas",
+                  "fb": "Quand le solde paraît bas, le gros débit est déjà passé."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "Selon votre banque, l’historique est dans l’appli, sur le site ou au guichet. Partout, les mêmes signes reviennent : un petit débit d’un nom inconnu, un abonnement jamais demandé, un achat dans un pays où vous n’êtes pas.",
+          "q": "Un débit de 25 DA d’un nom inconnu apparaît sur votre compte. C’est…",
+          "a": [
+            "Une erreur sans importance",
+            "Peut-être un test avant un gros débit : je bloque et je préviens la banque",
+            "Des frais normaux de la banque"
+          ],
+          "ok": "Oui. Les frais de votre banque portent son nom ; un nom inconnu, on le vérifie."
+        },
+        {
+          "t": "Le plan d’urgence",
+          "alt": "Kūro, concentré, tire un gros levier rouge ; à côté, une carte bancaire est prise dans un bloc de glace.",
+          "d": "Ça vient d’arriver. Pas de panique : il y a un ordre, et l’ordre sauve l’argent.",
+          "steps": [
+            {
+              "ask": "Vous venez de lire le code reçu par SMS à un faux conseiller. Touchez les gestes dans l’ordre, le plus urgent d’abord.",
+              "meter": "Gestes placés",
+              "o": [
+                {
+                  "t": "Bloquer la carte : appli, numéro au dos de la carte, ou guichet"
+                },
+                {
+                  "t": "Appeler la banque par son numéro officiel et tout signaler",
+                  "w": "Pas encore : tant que la carte marche, l’argent peut partir pendant que vous attendez au téléphone."
+                },
+                {
+                  "t": "Changer le mot de passe de l’appli et celui de l’e-mail",
+                  "w": "Important, mais après : d’abord fermer le robinet (la carte), puis prévenir la banque."
+                },
+                {
+                  "t": "Tout noter : heures, numéros, montants, captures d’écran",
+                  "w": "Les preuves ne s’envolent pas en dix minutes ; l’argent, si."
+                },
+                {
+                  "t": "Porter plainte à la police ou à la gendarmerie, même sans perte",
+                  "w": "Le dernier geste : la plainte se fait mieux avec vos notes et le numéro de votre signalement à la banque."
+                }
+              ],
+              "done": "Bloquer, signaler, sécuriser, noter, porter plainte. Cet ordre est sur la carte d’urgence du module 8."
+            },
+            {
+              "ask": "Autre urgence. Jouez la soirée : chaque choix change la suite.",
+              "acct": "Votre compte",
+              "nodes": {
+                "n0": {
+                  "say": "Au café. Vous tendez la main vers votre téléphone : il n’est plus sur la table. Votre appli bancaire est dessus.",
+                  "o": [
+                    {
+                      "t": "Je le cherche partout pendant une heure.",
+                      "w": "Cherchez, oui, mais après avoir bloqué. Une heure, c’est long pour quelqu’un qui a déjà le téléphone."
+                    },
+                    {
+                      "t": "Je rentre, je verrai demain."
+                    },
+                    {
+                      "t": "J’emprunte un téléphone et j’appelle tout de suite."
+                    }
+                  ]
+                },
+                "n1": {
+                  "say": "Le serveur vous prête son téléphone. Qui appelez-vous en premier ?",
+                  "o": [
+                    {
+                      "t": "Mon propre numéro, pour que le voleur réponde",
+                      "w": "Le voleur ne rendra rien, et vous perdez des minutes précieuses."
+                    },
+                    {
+                      "t": "Le service de ma carte, pour la bloquer"
+                    }
+                  ]
+                },
+                "n2": {
+                  "say": "Carte bloquée. Il reste la ligne et l’appli : avec votre puce, le voleur peut recevoir vos codes par SMS.",
+                  "o": [
+                    {
+                      "t": "Mon téléphone a un code, ça suffit",
+                      "w": "Et si le voleur l’a vu par-dessus votre épaule ? La puce, elle, marche dans n’importe quel téléphone."
+                    },
+                    {
+                      "t": "J’appelle l’opérateur pour bloquer la puce, et je fais changer le numéro lié à mon appli bancaire"
+                    }
+                  ]
+                }
+              },
+              "lose": {
+                "h": "Le lendemain matin : trois virements depuis votre appli.",
+                "why": "Toute la nuit, le téléphone, la puce et l’appli étaient entre ses mains. Chaque heure d’attente lui a servi."
+              },
+              "win": "Carte, puce et appli fermées en quelques minutes. Maintenant, vous pouvez chercher le téléphone tranquillement, puis porter plainte."
+            },
+            {
+              "ask": "Dernier cas. Vous avez touché un lien piégé, mais vous n’avez rien tapé. Et maintenant ?",
+              "o": [
+                {
+                  "t": "Rien, puisque je n’ai rien tapé.",
+                  "fb": "Presque. Mais certaines pages demandent d’installer une appli ou un « fichier » : vérifiez qu’aucun n’a été téléchargé."
+                },
+                {
+                  "t": "Je jette le téléphone.",
+                  "fb": "Inutile. Le téléphone n’est pas « contaminé » par un simple clic."
+                },
+                {
+                  "t": "Je ferme la page, je vérifie qu’aucune appli ne s’est installée, et je surveille mes alertes quelques jours.",
+                  "fb": "Oui. Et si une appli s’est installée à votre demande, supprimez-la et prévenez la banque : certaines prennent le contrôle du téléphone."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "Pour la carte Edahabia, la presse décrit trois façons de faire opposition : au guichet, au 1530, ou dans BaridiMob (Services, puis opposition, 30 DA). Si c’est le compte BaridiMob qui est piraté, on peut changer le numéro lié ou désactiver BaridiMob depuis un distributeur d’Algérie Poste. Ailleurs, le numéro de blocage est au dos de la carte.",
+          "q": "Vous avez donné votre code par erreur. Le tout premier geste ?",
+          "a": [
+            "Porter plainte",
+            "Bloquer la carte et le compte",
+            "Changer de téléphone"
+          ],
+          "ok": "Oui. La plainte viendra, mais d’abord on ferme le robinet."
+        },
+        {
+          "t": "Contester, signaler",
+          "alt": "Kūro, assis bien droit, tient un dossier scellé d’un cachet de cire rouge, à côté d’une pile de feuilles et d’un stylo.",
+          "d": "La carte est bloquée. Maintenant, il faut que la banque et la justice puissent agir. Ça se prépare.",
+          "steps": [
+            {
+              "ask": "Un débit de 24 900 DA que vous n’avez pas fait. Que dites-vous à la banque ?",
+              "o": [
+                {
+                  "t": "« Il y a un problème sur mon compte. »",
+                  "fb": "Trop vague : le conseiller ne sait pas quoi chercher, et vous perdez un appel."
+                },
+                {
+                  "t": "« Le 28, un débit de 24 900 DA chez ce marchand : ce n’est pas moi. Je conteste et je demande un numéro de réclamation. »",
+                  "fb": "Oui. La date, le montant, le nom, et « ce n’est pas moi ». Le numéro de réclamation est votre preuve que vous avez signalé."
+                },
+                {
+                  "t": "Je crie : comme ça, ils iront plus vite.",
+                  "fb": "La personne au bout du fil n’y est pour rien, et une colère ne remplace pas une date et un montant."
+                }
+              ]
+            },
+            {
+              "ask": "Montez votre dossier. Choisissez une ligne par case : plus il est solide, plus il pèse.",
+              "slots": [
+                {
+                  "l": "Les preuves",
+                  "o": [
+                    {
+                      "t": "Mon souvenir"
+                    },
+                    {
+                      "t": "Une capture du débit"
+                    },
+                    {
+                      "t": "Captures du débit et des SMS reçus, avec les heures"
+                    }
+                  ]
+                },
+                {
+                  "l": "Quand",
+                  "o": [
+                    {
+                      "t": "Le mois prochain"
+                    },
+                    {
+                      "t": "Cette semaine"
+                    },
+                    {
+                      "t": "Le jour même"
+                    }
+                  ]
+                },
+                {
+                  "l": "La trace",
+                  "o": [
+                    {
+                      "t": "Un appel, sans rien noter"
+                    },
+                    {
+                      "t": "Un appel et le nom du conseiller"
+                    },
+                    {
+                      "t": "Un appel, puis une demande écrite datée dont je garde une copie"
+                    }
+                  ]
+                }
+              ],
+              "meter": "Poids du dossier",
+              "preview": "Votre dossier",
+              "more": "Un conseiller pourrait encore dire « on n’a rien reçu ». Renforcez.",
+              "done": "Dossier solide : des preuves datées, vite, et par écrit. C’est ce qui fait avancer une contestation."
+            },
+            {
+              "ask": "Après la fraude, ces gestes aident ou nuisent ?",
+              "lab": {
+                "real": "À faire",
+                "scam": "À éviter"
+              },
+              "o": [
+                {
+                  "t": "Porter plainte, même sans perte d’argent",
+                  "why": "La plainte ouvre une enquête et protège si l’escroc utilise votre nom ensuite."
+                },
+                {
+                  "t": "Effacer les SMS de l’escroc pour oublier",
+                  "why": "Ce sont vos preuves. Faites des captures, gardez-les."
+                },
+                {
+                  "t": "Garder le numéro de réclamation de la banque",
+                  "why": "Sans lui, rien ne prouve que vous avez signalé à temps."
+                },
+                {
+                  "t": "Répondre à l’escroc pour lui faire peur",
+                  "why": "Il ne vous craint pas, et il apprend que votre numéro répond. Il peut revenir sous un autre nom."
+                },
+                {
+                  "t": "Payer quelqu’un qui promet de récupérer l’argent",
+                  "why": "C’est la deuxième arnaque classique : elle vise justement les victimes de la première."
+                }
+              ],
+              "done": "Garder les preuves, garder le numéro, porter plainte. Et ne plus rien payer à personne."
+            },
+            {
+              "ask": "Deux jours plus tard, ce SMS arrive. Votre réponse ?",
+              "sms": {
+                "f": "Cabinet Recouvr",
+                "b": "Victime d’une arnaque bancaire ? Nous récupérons votre argent en 72 h. Frais de dossier : 5 000 DA."
+              },
+              "o": [
+                {
+                  "t": "Je paie, 5 000 DA pour en récupérer 24 900, ça vaut le coup.",
+                  "fb": "Ils ne récupèrent rien, et ils savent déjà que vous êtes une victime : c’est pour ça qu’ils écrivent."
+                },
+                {
+                  "t": "Je ne réponds pas : ma banque et ma plainte sont les seuls canaux.",
+                  "fb": "Oui. Personne de sérieux ne fait payer à l’avance pour récupérer un vol. Ajoutez ce SMS à votre dossier."
+                },
+                {
+                  "t": "Je demande comment ils ont eu mon numéro.",
+                  "fb": "Ils inventeront une réponse rassurante. Ne pas répondre du tout est plus sûr."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "En Algérie, la presse rapporte le conseil de porter plainte auprès de la police ou de la gendarmerie, même sans perte d’argent, et de joindre le service client (1530 pour Algérie Poste). Ailleurs, beaucoup de pays ont une plateforme nationale de signalement des fraudes en ligne.",
+          "q": "Après une fraude, un « cabinet » propose de récupérer votre argent contre des frais. C’est…",
+          "a": [
+            "Une aide bienvenue",
+            "Souvent une deuxième arnaque",
+            "Une étape obligatoire"
+          ],
+          "ok": "Oui. Votre banque et votre plainte suffisent ; ne payez personne pour « récupérer »."
+        },
+        {
+          "t": "Protéger ses proches",
+          "alt": "Kūro assis sur les genoux d’une grand-mère en foulard qui tient un téléphone ; il pose une patte sur l’écran, protecteur.",
+          "d": "Les escrocs visent souvent ceux qui sont le moins à l’aise avec le téléphone. Votre mère vous appelle…",
+          "steps": [
+            {
+              "ask": "Votre mère est inquiète. Choisissez vos réponses : elle fera ce que vous dites.",
+              "who": {
+                "caller": "Maman"
+              },
+              "acct": "Son compte",
+              "nodes": {
+                "n0": {
+                  "say": "Allô ? Un monsieur de la poste m’a appelée : ma carte va être bloquée. Il veut le code qu’il vient de m’envoyer par SMS. Je le lui donne ?",
+                  "o": [
+                    {
+                      "t": "Oui, s’il est de la poste."
+                    },
+                    {
+                      "t": "Fais comme tu le sens, maman.",
+                      "w": "Elle vous appelait justement parce qu’elle ne sait pas. Il lui faut une réponse claire."
+                    },
+                    {
+                      "t": "Non ! Ne donne rien et raccroche. Personne de vrai ne demande ce code."
+                    }
+                  ]
+                },
+                "n1": {
+                  "say": "Il a rappelé. Il est très poli, il connaît mon nom et mon adresse, et il dit que c’est urgent…",
+                  "o": [
+                    {
+                      "t": "Alors c’est peut-être vrai."
+                    },
+                    {
+                      "t": "Plus il insiste, plus c’est faux. On appelle ensemble le numéro au dos de ta carte."
+                    }
+                  ]
+                },
+                "n2": {
+                  "say": "D’accord… La poste dit que ma carte va très bien. Mais comment je fais, la prochaine fois ?",
+                  "o": [
+                    {
+                      "t": "Je garde ta carte et tes codes, comme ça tu ne risques rien.",
+                      "w": "Elle perd son autonomie, et c’est vous qu’on viendra piéger. Une règle claire vaut mieux."
+                    },
+                    {
+                      "t": "Une règle simple : aucun code à personne, et en cas de doute, tu m’appelles d’abord."
+                    }
+                  ]
+                }
+              },
+              "lose": {
+                "h": "Code donné : 30 000 DA partis de son compte.",
+                "why": "Le code ne servait pas à « débloquer » la carte, mais à valider le paiement de l’escroc. Elle a fait confiance à votre « oui »."
+              },
+              "win": "Bravo. La règle tient en une phrase, elle la répétera. Écrivez-la avec le numéro au dos de sa carte, près du téléphone."
+            },
+            {
+              "ask": "Ce que vous remarquez chez un proche, et ce que ça veut souvent dire. Touchez un signe, puis son sens.",
+              "pairs": [
+                {
+                  "a": "Un « conseiller » l’appelle souvent",
+                  "b": "Un escroc prépare le terrain"
+                },
+                {
+                  "a": "De petits retraits qu’il n’explique pas",
+                  "b": "Quelqu’un utilise peut-être sa carte"
+                },
+                {
+                  "a": "Une appli installée « pour la banque » à la demande d’un inconnu",
+                  "b": "Une appli qui contrôle le téléphone à distance"
+                },
+                {
+                  "a": "Un nouvel ami en ligne qui a des soucis d’argent",
+                  "b": "Une arnaque sentimentale en cours"
+                },
+                {
+                  "a": "Il a honte et ne veut pas en parler",
+                  "b": "Normal : rassurer d’abord, la faute est à l’escroc"
+                }
+              ],
+              "colA": "Le signe",
+              "colB": "Ce que ça veut souvent dire",
+              "done": "Cinq sur cinq. Le dernier est le plus important : sans honte, on vous en parle à temps.",
+              "no": "Pas cette paire. Réessayez."
+            },
+            {
+              "ask": "Écrivez la règle de la famille, celle qu’on colle au frigo. Une ligne par case.",
+              "slots": [
+                {
+                  "l": "Les codes",
+                  "o": [
+                    {
+                      "t": "Seulement à la banque"
+                    },
+                    {
+                      "t": "À personne au téléphone"
+                    },
+                    {
+                      "t": "À personne, jamais, même pas à moi"
+                    }
+                  ]
+                },
+                {
+                  "l": "Quand on nous presse",
+                  "o": [
+                    {
+                      "t": "On fait vite"
+                    },
+                    {
+                      "t": "On réfléchit un moment"
+                    },
+                    {
+                      "t": "On raccroche et on appelle un proche"
+                    }
+                  ]
+                },
+                {
+                  "l": "Le numéro à rappeler",
+                  "o": [
+                    {
+                      "t": "Celui que donne l’appelant"
+                    },
+                    {
+                      "t": "Un numéro trouvé sur Internet"
+                    },
+                    {
+                      "t": "Celui du dos de la carte, écrit près du téléphone"
+                    }
+                  ]
+                }
+              ],
+              "meter": "Solidité de la règle",
+              "preview": "La règle, au frigo",
+              "more": "Un escroc patient trouverait encore une faille. Resserrez.",
+              "done": "Une règle sans exception : c’est justement ce qui la rend facile à suivre, même sous pression."
+            },
+            {}
+          ],
+          "where": "Partout, les escrocs ciblent les personnes âgées, isolées ou peu à l’aise avec le téléphone. Une règle courte, écrite et répétée, protège mieux qu’une longue explication.",
+          "q": "Votre père a donné son code à un escroc et il a honte. Votre première phrase ?",
+          "a": [
+            "« Comment as-tu pu faire ça ? »",
+            "« Ce n’est pas ta faute. On bloque la carte ensemble, tout de suite. »",
+            "« Ne touche plus jamais à ton téléphone. »"
+          ],
+          "ok": "Oui. La honte fait perdre du temps ; le blocage, lui, en gagne."
+        }
+      ]
+    },
+    "m8": {
+      "kicker": "/ MODULE 08 · LE BILAN",
+      "title": "Le bilan et vos réflexes.",
+      "lead": "Un quiz pour vérifier l’œil, une liste pour régler votre téléphone, et une carte à garder pour le jour où ça arrive.",
+      "sceneAlt": "Le matin, Yasser accroche une petite carte au frigo ; Kūro, une médaille d’or au cou, est assis sur la table.",
+      "tabs": "Les trois leçons du module 8",
+      "l": [
+        {
+          "t": "Le grand quiz : vrai ou faux ?",
+          "alt": "Kūro en juge entre deux téléphones, l’un coché en vert, l’autre barré de rouge.",
+          "d": "Douze messages tirés de la vraie vie. Pour chacun : fiable ou arnaque ? Votre meilleur score est gardé sur cet appareil.",
+          "startB": "Commencer le quiz",
+          "nextB": "Message suivant",
+          "streak": "Série",
+          "best": "Meilleur score",
+          "tiers": [
+            "Les escrocs comptent sur la vitesse. Rejouez lentement, en lisant le contexte.",
+            "Très bon œil. Relisez ceux qui vous ont eu.",
+            "Douze sur douze. Rien ne vous échappe."
+          ],
+          "items": [
+            {
+              "f": "Livraison Express",
+              "b": "Votre colis est bloqué. Payez 150 DA de frais ici : colis-dz-suivi.com",
+              "why": "Faux livreur : un petit montant pour obtenir les données de votre carte."
+            },
+            {
+              "f": "Votre appli bancaire",
+              "ctx": "Vous venez d’envoyer 5 000 DA à Amine.",
+              "b": "Virement de 5 000 DA envoyé à Amine B.",
+              "why": "Vous l’avez fait, le montant et le nom correspondent."
+            },
+            {
+              "f": "Service client",
+              "b": "Pour sécuriser votre compte, installez l’appli d’assistance que je vous envoie, je vais prendre la main à distance.",
+              "why": "Faux support : une appli de contrôle à distance donne votre téléphone à l’escroc."
+            },
+            {
+              "f": "Votre banque",
+              "b": "Votre relevé mensuel est disponible. Ouvrez votre appli pour le consulter.",
+              "why": "Aucun lien, aucune donnée demandée : il vous renvoie vers l’appli."
+            },
+            {
+              "f": "Sarah",
+              "b": "Je suis bloquée à l’aéroport, j’ai besoin de 30 000 DA tout de suite, je te rembourse demain.",
+              "why": "Arnaque sentimentale, ou compte d’un proche piraté : appelez la personne sur son numéro habituel."
+            },
+            {
+              "f": "AlgeriePoste",
+              "b": "Remboursement de 2 750 DA en attente. Saisissez votre numéro de carte et votre CVV pour le recevoir.",
+              "why": "On ne donne jamais son CVV pour recevoir de l’argent."
+            },
+            {
+              "f": "Votre appli bancaire",
+              "ctx": "Vous venez de bloquer votre carte dans l’appli.",
+              "b": "Votre carte a été bloquée à votre demande.",
+              "why": "C’est la confirmation de votre propre geste."
+            },
+            {
+              "f": "« Police »",
+              "b": "Votre carte a servi à une fraude. Envoyez-nous une photo recto verso pour l’enquête.",
+              "why": "La police n’enquête pas avec une photo de votre carte. La DGSN met en garde contre ce scénario."
+            },
+            {
+              "f": "Recrutement Rapide",
+              "b": "Travail à domicile : 8 000 DA par jour. Il suffit de recevoir des virements sur votre compte et de les renvoyer.",
+              "why": "Vous deviendriez une « mule » : votre compte fait passer l’argent d’un autre, et c’est vous qu’on poursuit."
+            },
+            {
+              "f": "Votre banque",
+              "b": "Rappel : nous ne vous demanderons jamais votre code, votre mot de passe ni le code reçu par SMS.",
+              "why": "Un message de prévention, sans lien ni demande."
+            },
+            {
+              "f": "Concours Anniversaire",
+              "b": "Vous êtes le 1000e visiteur ! Répondez avec votre numéro de carte pour réclamer votre cadeau.",
+              "why": "Un cadeau qui demande un numéro de carte n’est pas un cadeau."
+            },
+            {
+              "f": "Votre opérateur",
+              "ctx": "Vous n’avez rien demandé.",
+              "b": "Votre carte SIM va être remplacée. Si vous n’êtes pas à l’origine de cette demande, contactez votre opérateur.",
+              "why": "Un vrai signal d’alerte : quelqu’un tente peut-être de prendre votre numéro. Appelez vite l’opérateur, sur son numéro officiel."
+            }
+          ],
+          "where": "Ces messages sont inventés pour l’exercice, sur le modèle des arnaques signalées en Algérie et ailleurs. Aucun numéro, nom ou lien n’est réel.",
+          "q": "Dans le doute devant un message, la règle la plus sûre ?",
+          "a": [
+            "Répondre pour demander si c’est vrai",
+            "Ne pas utiliser le message : passer par l’appli ou le numéro officiel",
+            "Cliquer, puis fermer vite la page"
+          ],
+          "ok": "Oui. Le message n’est jamais le chemin."
+        },
+        {
+          "t": "Régler votre téléphone, pas à pas",
+          "alt": "Kūro tourne une clé dans un cadenas posé sur un téléphone, une clé de sécurité à côté.",
+          "d": "Huit réglages, dix minutes. Cochez ce qui est fait ; la liste reste sur cet appareil.",
+          "items": [
+            {
+              "t": "Verrouillage de l’écran",
+              "h": "Code à 6 chiffres ou plus, empreinte ou visage. Un téléphone perdu ouvert est un portefeuille ouvert."
+            },
+            {
+              "t": "Appli officielle seulement",
+              "h": "Installée depuis le store officiel, par le lien du site de la banque. Supprimez toute version reçue par message."
+            },
+            {
+              "t": "Un mot de passe unique",
+              "h": "Long, utilisé nulle part ailleurs. Un gestionnaire de mots de passe s’en souvient pour vous."
+            },
+            {
+              "t": "La double vérification",
+              "h": "Code par SMS ou, mieux, appli d’authentification quand la banque le propose."
+            },
+            {
+              "t": "Les alertes allumées",
+              "h": "Argent reçu, paiements, nouvel appareil connecté (leçon 1.4)."
+            },
+            {
+              "t": "Numéro et e-mail à jour",
+              "h": "Ce sont les clés de secours du compte. Protégez l’e-mail avec sa propre double vérification."
+            },
+            {
+              "t": "Aucun code en clair",
+              "h": "Pas de code de carte ni de mot de passe dans les notes, les SMS, ou en photo de la carte."
+            },
+            {
+              "t": "Le numéro de blocage noté",
+              "h": "Sur votre carte d’urgence (leçon suivante), pas seulement dans le téléphone."
+            }
+          ],
+          "prog": "réglages faits",
+          "done": "Huit sur huit : votre téléphone est réglé.",
+          "where": "Les réglages offerts dépendent de la banque. Ailleurs, l’appli propose parfois une clé de sécurité physique ou des codes de secours : activez-les.",
+          "q": "Quel réglage protège tous les autres si vous perdez votre téléphone ?",
+          "a": [
+            "Le fond d’écran",
+            "Le verrouillage de l’écran",
+            "La sonnerie"
+          ],
+          "ok": "Oui. Sans lui, tout le reste s’ouvre."
+        },
+        {
+          "t": "Votre carte d’urgence",
+          "alt": "Kūro tient dans la gueule une petite carte crème marquée d’un sceau rouge.",
+          "d": "Le jour où ça arrive, on réfléchit mal. Remplissez cette carte maintenant, imprimez-la, rangez-la hors du téléphone. Rien de ce que vous tapez ne quitte votre appareil.",
+          "f": {
+            "name": "Votre prénom",
+            "bank1": "Banque ou service 1",
+            "tel1": "Numéro pour bloquer la carte",
+            "bank2": "Banque ou service 2",
+            "tel2": "Numéro pour bloquer la carte",
+            "last4": "4 derniers chiffres de la carte",
+            "police": "Police ou gendarmerie la plus proche",
+            "op": "Service client de votre opérateur",
+            "trust": "Une personne de confiance"
+          },
+          "ph": {
+            "name": "facultatif",
+            "bank1": "ex. Algérie Poste",
+            "tel1": "ex. 1530 (Algérie Poste)",
+            "bank2": "facultatif",
+            "tel2": "facultatif",
+            "last4": "1234",
+            "police": "numéro ou adresse",
+            "op": "numéro",
+            "trust": "nom et téléphone"
+          },
+          "warn4": "Jamais le numéro entier, le code secret ou le CVV.",
+          "card": {
+            "title": "CARTE D’URGENCE",
+            "of": "de",
+            "block": "Bloquer",
+            "ending": "carte finissant par",
+            "police": "Police / gendarmerie",
+            "op": "Opérateur",
+            "trust": "Confiance",
+            "stepsT": "Si on vous a piégé, dans cet ordre :",
+            "steps": [
+              "Bloquer la carte : appli, numéro ci-dessus ou guichet.",
+              "Changer les mots de passe depuis un appareil sûr.",
+              "Appeler la banque sur son numéro officiel.",
+              "Porter plainte, même sans perte d’argent.",
+              "Surveiller le compte et les alertes chaque jour."
+            ],
+            "never": "Personne de sérieux ne vous demandera un code."
+          },
+          "print": "Imprimer la carte",
+          "keep": "Garder sur cet appareil",
+          "forget": "Effacer",
+          "fold": "Imprimée, la carte se découpe et se plie en deux : elle tient dans un portefeuille.",
+          "src1530": "1530 : numéro du service client d’Algérie Poste, tel que cité dans la presse en 2024 et 2026. Vérifiez-le au dos de votre carte.",
+          "where": "Ailleurs, ajoutez le numéro national de signalement des fraudes de votre pays et, s’il existe, le service qui bloque les cartes de toutes les banques.",
+          "q": "Où ranger la carte d’urgence ?",
+          "a": [
+            "En photo sur le téléphone",
+            "Imprimée, hors du téléphone, avec vos papiers",
+            "Dans un SMS envoyé à soi-même"
+          ],
+          "ok": "Oui. Le jour où le téléphone est perdu ou piraté, elle est encore là."
+        }
+      ]
+    },
+    "fin": {
+      "t": "Cinq modules sur huit : bravo.",
+      "d": "Les trois suivants arrivent : virements, appareils et achats en ligne. Votre carnet vous attendra ici."
+    },
+    "refs": {
+      "kicker": "/ SOURCES",
+      "title": "D’où viennent les faits.",
+      "lead": "Les numéros et les règles cités viennent de ces pages, lues le 21 novembre 2026. Les messages des exercices sont inventés.",
+      "newTab": "(nouvel onglet)"
+    }
   }
 }

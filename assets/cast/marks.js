@@ -34,13 +34,10 @@
 
   /* the marks: page (path), anchor (a selector on that page), where on the anchor's box (x, y as fractions), kind, tilt.
      Re-seated 2026-12-08 (owner's visual-sweep pick): each spot is clear of every line of text and every link at 390,
-     1440 and Arabic 360, so a trace sits in a margin or on a section's seam, never on words or a footer's link grid. */
+     1440 and Arabic 360, so a trace sits in a margin or on a section's seam, never on words or a footer's link grid.
+     2026-12-15: the home's three and the price guide's two are gone with the cast there (carry.js no longer brings it to
+     those pages, owner approved); left in, « every trace » (found() === MARKS.length) could never be reached. */
   var MARKS = [
-    { id: 'home-founder', page: '/', sel: '#founder', x: .96, y: .04, k: 'paw', r: 18 },
-    { id: 'home-faq', page: '/', sel: '#faq', x: .98, y: .04, k: 'stamp', r: -9 },
-    { id: 'home-portals', page: '/', sel: '.portals', x: .985, y: .92, k: 'paw', r: -24 },
-    { id: 'tarifs-top', page: '/tarifs/', sel: '#pricing', x: .995, y: .5, k: 'paw', r: 32 },
-    { id: 'tarifs-foot', page: '/tarifs/', sel: 'footer.footer', x: .84, y: 0, k: 'lamp', r: 0 },
     { id: 'studio-wedge', page: '/hub/', sel: '#wedge', x: .98, y: 0, k: 'paw', r: -14 },
     { id: 'studio-preview', page: '/hub/', sel: '#preview', x: .02, y: 1, k: 'stamp', r: 7 },
     { id: 'scene-index', page: '/scene/', sel: '#others', x: 1, y: .5, k: 'paw', r: 40 },
