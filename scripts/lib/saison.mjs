@@ -66,6 +66,7 @@ export function saison(h) {
         if (!open.some((x) => x.n === S.cal.tag[q])) fail(`${at}: calibration question ${q + 1} points to EP.${S.cal.tag[q]}, not an open episode`);
         return `<li class="s1-cal__q" data-ok="${ok}" data-tag="${S.cal.tag[q]}"><fieldset><legend data-i18n="lant.season.cal.${q}.ask"></legend><div class="s1-cal__o">${[0, 1, 2].map((j) => `<button type="button" class="ms-opt" data-i18n="lant.season.cal.${q}.o.${j}"></button>`).join('')}</div><p class="s1-cal__why" hidden data-i18n="lant.season.cal.${q}.why"></p></fieldset></li>`;
       }).join('\n          ');
+      for (const [n, pg] of [['00', 2], ['06', 1]]) { const o = open.find((x) => x.n === n); if (!o || o.pages.length < pg) fail(`${at}: the result links to #ep${n}-p${pg}, not an open page`); }
       body += `\n        <ol class="s1-cal js-only" data-s1-cal>\n          ${qs}\n        </ol>\n        <div class="s1-cal__res" data-s1-res hidden aria-live="polite"><p><span data-i18n="${key}.score"></span> <b data-s1-score dir="ltr"></b></p><p data-go="00" hidden><a href="#ep00-p2" data-i18n="${key}.go00"></a></p><p data-go="06" hidden><a href="#ep06-p1" data-i18n="${key}.go06"></a></p><p data-go="all" hidden data-i18n="${key}.goAll"></p></div>`;
     } else if (p.kind === 'pass') {
       k(`p.${e.n}-${i + 1}.b1`);

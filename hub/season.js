@@ -34,7 +34,7 @@
   /* ---- one episode, one page ---- */
   var cur = null;
   function show(ep, pg, focus) {
-    if (ids.indexOf(ep) < 0) ep = ids[0];
+    if (ids.indexOf(ep) < 0) { ep = ids[0]; pg = 1; }
     var sec = d.getElementById('ep' + ep), pages = $$('.s1-page', sec);
     if (!(pg >= 1 && pg <= pages.length)) pg = 1;
     eps.forEach(function (e) { e.hidden = e !== sec; });

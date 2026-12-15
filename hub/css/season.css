@@ -18,8 +18,8 @@
 .s1-tab[aria-current="page"] b{color:var(--nl-red-text)}
 .s1-tab.is-soon{opacity:.55;font-weight:400}
 .s1-tab small{font-size:var(--fs-micro)}
-@media (max-width:959px){.s1-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:var(--s-1)}.s1-tab{white-space:nowrap;flex:none}.s1-tab.is-soon small{display:none}}
 .s1-tab:focus-visible{outline:2px solid var(--nl-amber);outline-offset:2px}
+@media (max-width:959px){.s1-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:var(--s-1)}.s1-tab{white-space:nowrap;flex:none}.s1-tab.is-soon small{display:none}.s1-tab:focus-visible{outline-offset:-2px}}
 
 .s1-ep{display:grid;gap:var(--s-4)}
 .s1-ep+.s1-ep{margin-top:var(--s-6)}
@@ -52,7 +52,7 @@
 
 /* a page: cream paper pinned in the book */
 .s1-page{position:relative;background:var(--nl-cream);color:var(--nl-ink);border-radius:var(--rad-1);padding:var(--s-5) var(--s-4) var(--s-4);display:grid;gap:var(--s-3);align-content:start;box-shadow:var(--lift-s)}
-.s1-page::before{content:"";position:absolute;top:calc(var(--s-2) * -1);inset-inline-start:50%;width:var(--s-4);height:var(--s-4);border-radius:50%;background:var(--nl-red);box-shadow:var(--drop-2) var(--drop-2) 0 var(--nl-ink)}
+.s1-page::before{content:"";position:absolute;top:calc(var(--s-2) * -1);inset-inline-start:50%;margin-inline-start:calc(var(--s-4) / -2);width:var(--s-4);height:var(--s-4);border-radius:50%;background:var(--nl-red);box-shadow:var(--drop-2) var(--drop-2) 0 var(--nl-ink)}
 .s1-page__n{margin:0;font-size:var(--fs-label);letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--nl-muted)}
 .s1-page__h{margin:0;font-size:var(--fs-lead);line-height:var(--lh-ui);letter-spacing:var(--tr-ui)}
 .s1-page__h:focus{outline:none}
