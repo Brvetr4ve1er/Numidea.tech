@@ -146,7 +146,7 @@
     var id = slot.getAttribute('data-ms'), m = M[id]; if (!m) return;
     var S = load(), R = function () { return S[id] || (S[id] = {}); }, book = BOOK, KEY_ = KEY;
     /* only this mission's entry is written back, over what the key holds now: two missions of one book on a page never undo each other */
-    var keep = function (x) { var now = load(KEY_), was = now[id] && now[id].tr, tr = x[id] && x[id].tr; if (was && tr && was.n === tr.n) tr.b = Math.max(tr.b || 0, was.b || 0, was.s || 0); now[id] = x[id]; try { localStorage.setItem(KEY_, JSON.stringify(now)); } catch (e) {} };
+    var keep = function (x) { var now = load(KEY_), was = now[id] && now[id].tr, tr = x[id] && x[id].tr; if (was && tr && was.n === tr.n) tr.b = Math.max(tr.b || 0, was.b || 0, was.s || 0); var wp = now[id] && now[id].pr, pr = x[id] && x[id].pr; if (wp && pr) pr.best = Math.max(pr.best || 0, wp.best || 0); now[id] = x[id]; try { localStorage.setItem(KEY_, JSON.stringify(now)); } catch (e) {} };
     var lab = $('[data-ms-label]', slot), act = lab ? lab.textContent.trim() : '';
     slot.textContent = '';
     /* the card, always on show in the act's head */
