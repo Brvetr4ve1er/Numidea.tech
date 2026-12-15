@@ -340,7 +340,6 @@
     "404.html": "the error page",
     "hub/manuel.html": "a forwarding stub to the Lanterne",
     "carte/index.html": "the map itself",
-    "hub/brand/exploration/index.html": "a brand direction the studio did not adopt",
     "legal/index.html": "the legal notice, linked from every footer (once published)",
     "comptoir/conditions/index.html": "the counter's terms of sale, linked from the counter (once published)"
   }

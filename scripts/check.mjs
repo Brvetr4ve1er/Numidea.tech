@@ -1523,7 +1523,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 77.8 * MB; // 2026-12-14: 76.1 -> 77.8 MB, the banking course page and its games (owner's choice)
+  const TOTAL = 77.7 * MB; // 2026-12-15: 77.8 -> 77.7 MB (measured 77.69), the dead brand exploration page and its sheet rules deleted; 2026-12-14: 76.1 -> 77.8 MB, the banking course page and its games (owner's choice)
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
@@ -1674,7 +1674,6 @@ for (const spec of [
   { page: 'hub/brand/alliance/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/alliance', DIRS: ['hub/brand/alliance/img'], extra: ['hub/brand/alliance/alliance.css'], name: 'the Alliance Travel brand book' },
   { page: 'hub/brand/traveler/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/traveler', DIRS: ['hub/brand/traveler/img'], extra: ['hub/brand/traveler/social.css'], name: 'the Traveler codex' },
   { page: 'hub/brand/numidea/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/numidea', DIRS: [], extra: ['hub/brand/numidea/social.css'], name: 'the Numidea brand identity' },
-  { page: 'hub/brand/exploration/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/exploration', DIRS: [], name: 'the labelled brand exploration' },
 ]) {
   const { MOTION_MS } = await import('./hub-art-data.mjs');
   const hubErr = [];
@@ -1964,7 +1963,7 @@ for (const spec of [
     for (const g of h1Gaps(src.replace(/<script\b[\s\S]*?<\/script>/gi, ''))) err(f, g);
     const noindex = noindexOf(meta);
     if (NOINDEX_PAGES.includes(f)) {
-      if (!noindex) err(f, f === 'hub/brand/exploration/index.html' ? 'is the brand exploration, kept for the record (W-15): it needs <meta name="robots" content="noindex">' : f === 'hub/brand/numidea/index.html' ? 'is the Numidea brand book, a draft unlinked until the owner signs it off (Q-04): it needs <meta name="robots" content="noindex">' : f === '404.html' ? 'is served for every missing URL: it needs <meta name="robots" content="noindex">' : 'forwards the old manual\'s addresses (2026-11-21): it needs <meta name="robots" content="noindex">');
+      if (!noindex) err(f, f === 'hub/brand/numidea/index.html' ? 'is the Numidea brand book, a draft unlinked until the owner signs it off (Q-04): it needs <meta name="robots" content="noindex">' : f === '404.html' ? 'is served for every missing URL: it needs <meta name="robots" content="noindex">' : 'forwards the old manual\'s addresses (2026-11-21): it needs <meta name="robots" content="noindex">');
       if (map.has(url)) err(f, 'is noindex but listed in sitemap.xml');
       return;
     }

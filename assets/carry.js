@@ -180,12 +180,20 @@
 /* The dock cast (assets/cast/cast.js: Yasser and Kūro in the corner of every page). carry.js is the one script every
    page that links to another already loads, so it brings the cast along instead of a tag on each page: once the page
    has loaded and the browser is idle, never before the first paint, and with this file's own ?v= stamp. The cast
-   decides by itself where it does not appear (WorkspaceHQ, the legal page, Kūro's episode). */
+   decides by itself where it does not appear (WorkspaceHQ, the legal page, Kūro's episode).
+   Not on the home and the price guide (fr, en/, ar/; owner, 2026-12-15: "stop loading hidden things"): the site chat
+   runs there, so the dock is display:none (cast.css html:has(.nc)), and the cast brought nothing else that shows (no
+   game door: arcade.js puts none on those pages, and never on the price guide). It cost about 189 KB (cast.js, cast.css,
+   lines.json, marks.js, arcade.js, arcade.css) fetched for nothing. Kūro's marks go with it there (owner approved).
+   The chat below still comes; its 'numidea:chat' events simply have no listener. */
 (function () {
   var me = document.currentScript;
   if (!me || !me.src || window.__numideaCast) return;
   var src = me.src.replace(/carry\.js(\?|$)/, 'cast/cast.js$1');
+  var path = location.pathname.replace(/^\/(en|ar)(\/|$)/, '/');
+  var bare = /^\/(index\.html)?$/.test(path) || /^\/tarifs(\/|$)/.test(path);
   var go = function () {
+    if (bare) return;
     var s = document.createElement('script'); s.src = src; s.async = true; document.head.appendChild(s);
   };
   // the chat launcher (cast/chat.js, « Parler à Yasser ») comes in at load, before the idle wait: it must be there from
