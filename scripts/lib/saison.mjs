@@ -30,13 +30,14 @@ export function saison(h) {
   if (!existsSync(F)) return null;
   const S = json(F); if (!S) return null;
   const at = `hub/src/lanterne/seasons/${SEASON}.json`;
-  const GAME = existsSync(join(LS, 'game.json')) ? json(join(LS, 'game.json')) : { missions: {} };
+  const GAME = existsSync(join(LS, 'game.json')) ? json(join(LS, 'game.json')) || {} : {};
   const books = {};
   const msOk = (book, id, where) => {
     if (!/^[a-z0-9-]+$/.test(book || '') || !/^[a-z0-9-]+$/.test(id || '')) return fail(`${at}: ${where} names no book and mission`);
     const f = join(LS, 'missions', `${book}.fr.json`);
     if (!existsSync(f)) return fail(`${at}: ${where}: the book « ${book} » has no missions file`);
     books[book] = books[book] || json(f);
+    if (!books[book] || !books[book].missions) return fail(`${at}: ${where}: ${book}.fr.json has no « missions »`);
     if (!books[book].missions[id]) fail(`${at}: ${where}: « ${id} » is not a mission of ${book}`);
     if (!((GAME.missions || {})[book] || []).includes(id)) fail(`${at}: ${where}: ${book} ${id} is not in game.json « missions » (its test would pay nothing)`);
   };
