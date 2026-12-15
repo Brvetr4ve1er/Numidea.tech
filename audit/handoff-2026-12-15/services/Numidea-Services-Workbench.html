@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e8decb">
+<title>Studio Services | Numidea Labs</title>
+<style>
+@font-face{font-family:Archivo;src:url("assets/archivo.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Geist;src:url("assets/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Geist Mono;src:url("assets/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--paper:#e9dfcc;--sheet:#f7efdf;--ink:#241d18;--mute:#5e5145;--rule:#b9ab95;--brick:#963a2d;--desk:#1a201f;--display:Archivo,Impact,"Arial Narrow",sans-serif;--body:Geist,system-ui,sans-serif;--mono:"Geist Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 var(--body)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#49351b07 3px 4px)}
+a{color:inherit;text-underline-offset:.25em}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #087267;outline-offset:4px}
+.wrap{width:min(1380px,calc(100% - 80px));margin-inline:auto;position:relative}
+.masthead{border-bottom:1px solid var(--ink)}
+.masthead .wrap{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.wordmark{text-decoration:none;font-weight:900;letter-spacing:-.06em;font-size:1.23rem;white-space:nowrap}
+.wordmark span{color:var(--brick);margin-left:3px}
+.counter{font-weight:700;font-size:.88rem;text-decoration:none;border-bottom:1px solid var(--brick)}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-block:42px 25px}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--display);font-weight:900;line-height:.98;text-transform:uppercase}
+h1{font-size:clamp(3.4rem,7.1vw,7.8rem);letter-spacing:-.04em;word-spacing:.08em}
+h1 em{font-style:normal;color:var(--brick)}
+.intro p{max-width:29ch;color:var(--mute);font-size:1rem;padding-bottom:6px}
+.bench{display:grid;grid-template-columns:minmax(245px,.92fr) minmax(310px,1.25fr) minmax(300px,1fr);border:1px solid var(--ink);background:var(--sheet);box-shadow:7px 7px 0 #30251c;isolation:isolate}
+.index{min-width:0;padding-block:8px 13px;background:#f2e8d3}
+.group-title{font:600 .73rem/1.25 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:17px 16px 6px}
+.index-group,.scope{list-style:none;margin:0;padding:0}
+.service-button{display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:0;border-left:4px solid transparent;padding:9px 14px 9px 12px;text-align:left;width:100%;min-height:42px;line-height:1.25;font-weight:680;cursor:pointer}
+.service-button:hover{background:#e9dbc1}
+.service-button[aria-expanded="true"]{background:#e8d4b2;border-left-color:var(--brick);font-weight:800}
+.selector{display:inline-block;flex:none;width:7px;height:7px;border:1px solid #7d6956;transform:rotate(45deg)}
+.service-button[aria-expanded="true"] .selector{background:var(--brick);border-color:var(--brick)}
+.inspector{display:grid;min-width:0;grid-template-columns:minmax(310px,1.25fr) minmax(300px,1fr);grid-column:2 / -1;border-left:1px solid var(--ink)}
+.offer{padding:clamp(20px,2.5vw,42px);display:flex;min-width:0;flex-direction:column;border-left:1px solid var(--ink)}
+.offer h2{font-size:clamp(2rem,3.23vw,3.75rem);letter-spacing:-.025em;word-spacing:.05em;text-wrap:balance;margin-bottom:13px}
+.pitch{font-size:1.02rem;line-height:1.48;color:var(--mute)}
+.scope{margin-top:19px}
+.scope li{display:flex;gap:10px;align-items:baseline;padding-block:8px;border-top:1px solid var(--rule);line-height:1.35}
+.scope li::before{content:"";width:6px;height:6px;flex:none;background:var(--brick);transform:rotate(45deg) translateY(-2px)}
+.example{margin-top:18px;line-height:1.4}
+.example-title{font-weight:800}
+.example-note,.terms{color:var(--mute);font-size:.88rem;margin-top:4px;line-height:1.4}
+.actions{margin-top:auto;padding-top:20px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 16px;background:var(--brick);color:#fff7ec;text-decoration:none;font-weight:800;border:1px solid #66291e}
+.cta:hover{background:#752b22}
+.terms{margin-top:8px}
+.status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+footer.wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px 38px;font-size:.88rem;color:var(--mute)}
+footer a{font-weight:650}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
+}
+:root{--paper:#eee5d4;--sheet:#f8f1e4;--ink:#271f1b;--mute:#65564d;--rule:#c9b9a2;--brick:#9b3928}
+.intro{padding-block:37px 26px}
+.bench{grid-template-columns:minmax(204px,.68fr) minmax(370px,1.65fr) minmax(285px,1fr)}
+.inspector{grid-template-columns:minmax(370px,1.65fr) minmax(285px,1fr)}
+.index{background:#f2e8d8;padding-top:13px}
+.group-title{padding-inline:19px}
+.service-button{padding-inline:15px 16px}
+.selector{border-radius:50%;transform:none;border-color:#a59380}
+.service-button[aria-expanded="true"]{background:#e9dac8}
+.service-button[aria-expanded="true"] .selector{background:var(--indicator);border-color:var(--indicator);box-shadow:0 0 0 2px #392c2485}
+.offer{padding:clamp(22px,2.8vw,42px)}
+.offer h2{font-size:clamp(1.9rem,3.1vw,3.5rem)}
+.stage{min-height:558px;position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch;background-color:#171515;background-size:cover;background-position:center 63%;color:#fff0da;--signal:#ff986b}
+.stage::after{z-index:-2;background:linear-gradient(180deg,#161417ef,#19171cce 42%,#171316f0),radial-gradient(ellipse at 51% 67%,color-mix(in srgb,var(--signal) 32%,transparent),transparent 68%)}
+.stage::before{position:absolute;content:"";inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#e1baa10e 1px,transparent 1px),linear-gradient(90deg,#e1baa10e 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(transparent,#000 35%,#000 76%,transparent)}
+.stage-head,.stage-foot{min-width:0;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-inline:17px;padding-block:11px;font:500 .66rem/1.4 var(--mono);letter-spacing:.04em}
+.stage-head{border-bottom:1px solid #c8ab904a;color:#e3c7aa}
+.stage-head strong{font-weight:500;color:var(--signal)}
+.stage-head strong::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 8px var(--signal);margin-right:6px;vertical-align:1px}
+.stage-foot{border-top:1px solid #c8ab904a;color:#e3c7aa}
+.stage-foot b{color:#fff0da;font-weight:550;display:block}
+.portal-replay{border:1px solid #b7a18a75;background:#171517d0;padding:7px 9px;min-height:38px;color:#fff0da;cursor:pointer;flex:none}
+.portal-replay:hover{border-color:var(--signal);color:var(--signal)}
+.portal-replay:focus-visible{outline-color:var(--signal)}
+.portal-art{position:relative;min-height:0;display:grid;place-items:center;overflow:hidden;container-type:size}
+.portal-frame{width:min(100cqw,calc(100cqh * 440 / 480));aspect-ratio:440/480;position:relative;isolation:isolate}
+.portal-frame canvas{display:block;width:100%;height:100%}
+.portal-cat-anchor{position:absolute;inset:0;pointer-events:none}
+.portal-cat{position:absolute;right:1%;bottom:11%;width:37%;height:44%;object-fit:contain;object-position:right bottom;transform-origin:24% 80%;filter:drop-shadow(0 10px 7px #090609c9) drop-shadow(-2px 0 3px color-mix(in srgb,var(--signal) 48%,transparent))}
+.portal-paw{position:absolute;right:-7%;bottom:12%;width:73%;z-index:3;opacity:0;pointer-events:none}
+.animation-running .portal-paw{animation:feed-module 940ms both}
+.animation-running .portal-cat{animation:cat-emerge 850ms 260ms both}
+@keyframes feed-module{0%{opacity:0;transform:translateX(35%)}15%{opacity:1}51%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(30%)}}
+@keyframes cat-emerge{0%{opacity:0;transform:translate(-34%,13%) scale(.5);clip-path:inset(0 0 0 70%)}48%{opacity:.92;clip-path:inset(0);transform:translate(-7%,-4%) scale(.95)}100%{opacity:1;transform:none}}
+@media(max-width:1120px) and (min-width:861px){
+ .wrap{width:calc(100% - 42px)}
+ .bench{grid-template-columns:minmax(177px,.8fr) minmax(315px,1.38fr) minmax(246px,1fr)}
+ .inspector{grid-template-columns:minmax(315px,1.38fr) minmax(246px,1fr)}
+ .stage{min-height:530px}
+}
+@media(max-width:860px){
+ .wrap{width:calc(100% - 32px)}
+ .masthead .wrap{min-height:58px}
+ .intro{display:block;padding-block:25px 20px}
+ .intro p{margin-top:10px;max-width:none}
+ .bench{display:block;box-shadow:4px 4px 0 #30251c}
+ .index{padding-block:0 11px}
+ .group-title{padding-top:14px}
+ .service-button{min-height:48px;scroll-margin-block-start:12px}
+ .service-slot .inspector{display:grid;grid-template-columns:minmax(0,1fr);border:0;border-block:1px solid var(--ink);background:var(--sheet)}
+ .stage{min-height:0;height:clamp(357px,99vw,480px)}
+ .offer{border-left:0;padding:20px}
+ .offer h2{font-size:clamp(2rem,7vw,3rem)}
+ .actions{padding-top:17px}
+ .cta{width:100%}
+}
+@media(max-width:360px){
+ h1{font-size:clamp(2.8rem,14.5vw,3.35rem)}
+ .stage-head,.stage-foot{margin-inline:10px}
+}
+
+.stage{background-image:url("assets/workshop.webp")}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+<a class="wordmark" href="https://www.numedialab.dev/en/">NUMIDEA<span>LABS</span></a>
+<a class="counter" href="https://www.numedialab.dev/comptoir/?lang=en">The Counter</a>
+</div></header>
+<main class="wrap">
+<header class="intro">
+<h1>Studio <em>services</em></h1>
+<p>Choose a service to open its portal and see what you get, an example, and how to get started.</p>
+</header>
+<div class="bench" id="bench">
+<nav class="index" id="service-index" aria-label="Studio services"></nav>
+<section class="inspector" id="service-inspector" aria-labelledby="offer-title">
+<div class="stage" id="stage">
+  <div class="stage-head"><strong>Portal online</strong><span id="portal-mode"></span></div>
+  <div class="portal-art" aria-hidden="true">
+    <div class="portal-frame">
+      <canvas id="portal-canvas"></canvas>
+      <div class="portal-cat-anchor">
+        <img id="portal-cat" class="portal-cat" alt="" draggable="false" src="assets/kuro-rest.webp">
+        <img class="portal-paw" alt="" draggable="false" src="assets/kuro-paw.webp">
+      </div>
+    </div>
+  </div>
+  <div class="stage-foot">
+    <span>Kūro skin<b id="skin-label"></b></span>
+    <button class="portal-replay" id="portal-replay" type="button">Pause motion</button>
+  </div>
+</div>
+<article class="offer">
+<h2 id="offer-title"></h2>
+<p class="pitch" id="offer-pitch"></p>
+<ul class="scope" id="offer-scope"></ul>
+<div class="example">
+<p class="example-title" id="example-title"><a id="example-link"></a><span id="example-label"></span></p>
+<p class="example-note" id="example-note"></p>
+</div>
+<div class="actions"><a class="cta" id="offer-action"></a><p class="terms" id="offer-terms"></p></div>
+</article>
+</section>
+</div>
+<p class="status" id="offer-status" role="status"></p>
+<noscript><p>Enable JavaScript to use the workbench, or <a href="https://www.numedialab.dev/en/#services">browse the live services section</a>.</p></noscript>
+</main>
+<footer class="wrap">
+<a href="https://www.numedialab.dev/en/#work">Selected work</a>
+<a href="https://www.numedialab.dev/en/#pricing">Website pricing</a>
+</footer>
+<script>
+const base = 'https://www.numedialab.dev';
+const work = slug => base + '/scene/?lang=en#' + slug;
+const ask = topic => 'https://wa.me/213672412578?text=' + encodeURIComponent('Hello Numidea Labs, I’d like to discuss ' + topic + '.');
+const groups = [
+  { label:'Sites & design', offers:[
+    { id:'web', name:'Sites & web applications', card:'Websites', art:'assets/art-web.webp',
+      pitch:'See your homepage before you pay. We build it with your own content, then you decide whether to go ahead.',
+      scope:['Custom website or web application','A clear path to an inquiry, quote, or booking'],
+      example:['See Alliance Travel','A trilingual travel site with a WhatsApp quote calculator.',work('alliance')],
+      action:['Request a free preview',base+'/en/#contact'], terms:'Free for registered businesses. Up to four previews a month. Homepage in five working days after you send your content.' },
+    { id:'brand', name:'Branding & visual systems', card:'Brand identity', art:'assets/art-brand.webp',
+      pitch:'Give your brand a visual system your team can use across the site, social posts, and sales material.',
+      scope:['Logo, color, typography, and motion direction','Documented guidelines and reusable components'],
+      example:['See AlmaFlowClim','An example of Numidea’s brand work for a heating and cooling business.',base+'/hub/brand/almaflow/'],
+      action:['Prepare your brand brief',base+'/en/hub/lanterne/marque.html'] },
+    { id:'commerce', name:'E-commerce & booking', card:'Orders & booking', art:'assets/art-commerce.webp',
+      pitch:'Give customers a catalog they can order or book from and get the details your team needs to follow through.',
+      scope:['Storefront or booking flow','WhatsApp orders, cash on delivery, or Shopify where appropriate'],
+      example:['See Nomara Voyages','A bilingual storefront where travelers compare trips and inquire on WhatsApp.',work('nomara')],
+      action:['Discuss a store or booking flow',ask('an online store or booking flow')] },
+    { id:'graphic', name:'Graphic & social design', card:'Social design', art:'assets/art-graphic.webp',
+      pitch:'Get a set of social posts, ads, or print pieces that look like they came from the same brand.',
+      scope:['Social packs, carousels, infographics, or print','Reusable design templates where the package includes them'],
+      example:['See Heetch creative','Campaign and social design shown in the Studio case study.',base+'/en/hub/#case-heetch'],
+      action:['Browse fixed-price design packs',base+'/comptoir/?lang=en'] },
+  ]},
+  { label:'Data & automation', offers:[
+    { id:'automation', name:'Automation & pipelines', card:'Automation', art:'assets/art-automation.webp',
+      pitch:'Connect the tools your team already uses so routine work can move through one reliable workflow.',
+      scope:['Lead routing, data pipelines, or internal tools','Scope and handover for the agreed workflow'],
+      example:['See WorkspaceHQ','A Numidea product example that scans repositories and organizes maintenance tasks.',work('workspacehq')],
+      action:['Describe your workflow',ask('an automation workflow')] },
+    { id:'market', name:'Market & product intelligence', card:'Market intelligence', art:'assets/art-market.webp',
+      pitch:'Track the public market information you check repeatedly and turn it into a searchable resource.',
+      scope:['Competitor, price, or catalog monitoring','Structured data your team can query'],
+      example:['See the industrial directory','An example of structured company information with filters for region and company type.',work('annuaire')],
+      action:['Discuss a market watch',ask('a market or product intelligence project')] },
+    { id:'analytics', name:'Data science & analytics', card:'Analytics', art:'assets/art-analytics.webp',
+      pitch:'Use your existing data to answer a question, monitor performance, or make a defensible forecast.',
+      scope:['Statistical analysis, forecasting, or dashboards','Checks and documentation for the chosen model'],
+      example:['Example use case','A seller tracks demand by product and estimates what to reorder over the next month.'],
+      action:['Discuss your data project',ask('a data science or analytics project')] },
+  ]},
+  { label:'Advisory & AI', offers:[
+    { id:'strategy', name:'Strategy & growth consulting', card:'Growth audit', art:'assets/art-strategy.webp',
+      pitch:'Follow the customer journey and find which changes are worth making first.',
+      scope:['Audit of the offer, funnel, and positioning','Prioritized action plan'],
+      example:['See the Journey audit','The Studio’s fixed-price UX and conversion audit package.',base+'/en/hub/#carte-audit'],
+      action:['Add Journey audit to bag',base+'/comptoir/?add=audit-p&lang=en'], terms:'The Journey audit is listed at 60,000 DZD. Broader consulting is quoted separately.' },
+    { id:'knowledge', name:'Knowledge systems', card:'Knowledge systems', art:'assets/art-knowledge.webp',
+      pitch:'Give your team one structured place to find procedures, notes, and reference material.',
+      scope:['Internal knowledge architecture and documentation','An organized source base that can support an assistant'],
+      example:['Example use case','A team organises onboarding and operating procedures so new hires can find the current version.'],
+      action:['Plan your knowledge system',ask('an internal knowledge system')] },
+    { id:'ai', name:'Custom AI tools & assistants', card:'Custom AI tools', art:'assets/art-ai.webp',
+      pitch:'Build an assistant, generator, or internal tool around a specific job your team repeats.',
+      scope:['One agreed use case and workflow','Integration and data handling scoped before the build'],
+      example:['Example use case','An internal assistant answers product questions using a company’s own catalog.'],
+      action:['Scope an AI tool',ask('a custom AI tool or assistant')] },
+  ]},
+];
+const offers = groups.flatMap(group => group.offers);
+const byId = new Map(offers.map(offer => [offer.id, offer]));
+const index = document.querySelector('#service-index');
+const bench = document.querySelector('#bench');
+const inspector = document.querySelector('#service-inspector');
+const stage = document.querySelector('#stage');
+const mobile = matchMedia('(max-width: 860px)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const buttons = new Map();
+let active = null;
+
+const kuroSkins = {
+  web: 'assets/kuro-web.webp',
+  brand: 'assets/kuro-brand.webp',
+  commerce: 'assets/kuro-commerce.webp',
+  graphic: 'assets/kuro-graphic.webp',
+  automation: 'assets/kuro-automation.webp',
+  market: 'assets/kuro-market.webp',
+  analytics: 'assets/kuro-analytics.webp',
+  strategy: 'assets/kuro-strategy.webp',
+  knowledge: 'assets/kuro-knowledge.webp',
+  ai: 'assets/kuro-ai.webp'
+};
+// Board geometry, aperture, and the projected symbol share a motif per service.
+const portalDesigns = {
+  web: {color:'#ff9361', plate:'#643a30', skin:'Copper Pilot', shape:'Window stack',
+    board:'M-86 -128 H69 L89 -106 V97 L61 129 H-70 L-91 108 V-122 Z',
+    gate:'M-55 -48 H54 V35 H-55 Z', etch:'M-44 -33 H43', symbol:'M-26 -19 H26 V19 H-26 Z M-26 -9 H26 M-18 -14 h2 m4 0 h2 M-7 -3 l-7 6 7 6 M7 -3 l7 6 -7 6', spread:41},
+  brand: {color:'#fda6dd', plate:'#67324e', skin:'Magenta Atelier', shape:'Facet chamber',
+    board:'M0 -141 L77 -88 94 24 65 107 0 137 -70 104 -95 24 -76 -88 Z',
+    gate:'M0 -66 L62 -10 0 56 -62 -10 Z', etch:'M0 -48 L44 -10 0 38 -44 -10 Z', symbol:'M0 -27 L26 -4 0 25 -26 -4 Z M-26 -4 H26 M0 -27 L-10 -4 0 25 10 -4 Z', spread:47},
+  commerce: {color:'#ffc66b', plate:'#59492c', skin:'Gold Parcel Runner', shape:'Twin cargo bays',
+    board:'M-91 -112 H91 V-74 H76 V-52 H91 V101 H67 V132 H28 V112 H-30 V132 H-68 V101 H-91 V-52 H-76 V-74 H-91 Z',
+    gate:'M-59 -53 H-4 V47 H-59 Z M4 -53 H59 V47 H4 Z', symbol:'M-24 -10 L0 -24 24 -10 V14 L0 28 -24 14 Z M-24 -10 L0 4 24 -10 M0 4 V28 M-12 -17 L12 -3', spread:56},
+  graphic: {color:'#ff8e86', plate:'#6b393e', skin:'Halftone Inker', shape:'Staggered print plates',
+    board:'M-67 -128 H89 V50 H70 V77 H52 V126 H-92 V-69 H-79 V-98 H-67 Z',
+    gate:'M-49 -50 H56 V36 H-49 Z', etch:'M-59 -36 H-49 M-59 -36 V49 H46 V36', symbol:'M-15 -27 H26 V14 H-15 Z M-22 -19 H-15 M-22 -19 V21 H19 V14 M-29 -12 V28 H12 V21 M-8 6 l8 -9 7 6 10 -11', spread:52},
+  automation: {color:'#63efdf', plate:'#23554f', skin:'Relay Mechanic', shape:'Relay chain',
+    board:'M-82 -129 H63 L87 -106 V-65 L65 -46 V34 L94 61 V105 L67 132 H-66 L-91 110 V67 L-59 36 V-45 L-82 -69 Z',
+    gate:'M-47 -58 H8 L35 -32 V31 L53 49 V65 H-9 L-36 38 V-25 L-47 -39 Z', symbol:'M-26 -20 H-9 V-4 H-26 Z M9 4 H26 V20 H9 Z M-9 -12 H3 V12 H9 M-2 -4 L3 1 8 -4', spread:43},
+  market: {color:'#c2abff', plate:'#4b3b6b', skin:'Violet Surveyor', shape:'Radar dish',
+    board:'M0 -135 A95 109 0 0 1 43 73 V120 L21 137 H-28 L-47 116 V72 A95 109 0 0 1 0 -135 Z',
+    gate:'M0 -60 A60 60 0 1 0 0 60 A60 60 0 1 0 0 -60 Z', etch:'M-48 0 H48 M0 -48 V48', symbol:'M23 1 A23 23 0 1 1 -23 1 A23 23 0 1 1 23 1 M12 1 A12 12 0 1 1 -12 1 A12 12 0 1 1 12 1 M0 1 L19 -17 M7 -11 h4 v4 h-4 Z', spread:63},
+  analytics: {color:'#8ad2ff', plate:'#2c4864', skin:'Glacier Analyst', shape:'Three-sided prism',
+    board:'M0 -144 L96 72 V103 L68 130 H-68 L-96 103 V72 Z',
+    gate:'M0 -72 L64 58 H-64 Z', etch:'M0 -51 L45 47 H-45 Z', symbol:'M-26 -22 V23 H27 M-17 13 V3 H-8 V13 Z M-3 13 V-6 H6 V13 Z M11 13 V-17 H20 V13 Z', spread:56},
+  strategy: {color:'#ffd58a', plate:'#684c30', skin:'Bronze Auditor', shape:'Cross-braced vault',
+    board:'M-58 -133 H58 V-106 H87 L96 -96 V-56 H78 V76 L59 99 V131 H-59 V99 L-78 76 V-56 H-96 V-96 L-87 -106 H-58 Z',
+    gate:'M-59 -31 L-33 -57 H34 L59 -31 V39 L34 58 H-34 L-59 39 Z', symbol:'M-20 -24 H20 V24 H-20 Z M-13 -12 l4 4 7 -8 M3 -11 H13 M-13 0 l4 4 7 -8 M3 1 H13 M-13 13 H13', spread:41},
+  knowledge: {color:'#c7df8d', plate:'#3f5430', skin:'Moss Archivist', shape:'Open folio',
+    board:'M-94 -129 Q-40 -143 0 -111 Q40 -143 94 -129 V102 Q41 95 0 132 Q-41 95 -94 102 Z',
+    gate:'M-64 -55 Q-25 -62 0 -39 Q25 -62 64 -55 V43 Q28 36 0 58 Q-28 36 -64 43 Z', etch:'M0 -39 V58', symbol:'M0 -15 Q-13 -24 -25 -19 V17 Q-12 12 0 22 Q12 12 25 17 V-19 Q13 -24 0 -15 V22 M-18 -8 L-7 -6 M7 -6 L18 -8', spread:48},
+  ai: {color:'#8cffa4', plate:'#275648', skin:'Jade Kernel', shape:'Neural core',
+    board:'M-48 -132 H48 L94 -85 V-28 L75 -10 V36 L91 56 V98 L55 134 H-55 L-91 98 V56 L-75 36 V-10 L-94 -28 V-85 Z',
+    gate:'M-27 -61 H27 L60 -23 V24 L27 62 H-27 L-60 24 V-23 Z', symbol:'M-14 -14 H14 V14 H-14 Z M-22 -8 H-14 M-22 8 H-14 M14 -8 H22 M14 8 H22 M-8 -22 V-14 M8 -22 V-14 M-8 14 V22 M8 14 V22 M0 -5 L5 0 0 5 -5 0 Z', spread:49},
+};
+
+const canvas = document.querySelector('#portal-canvas');
+const context = canvas.getContext('2d');
+const frame = canvas.parentElement;
+const cat = document.querySelector('#portal-cat');
+const portalMode = document.querySelector('#portal-mode');
+const skinLabel = document.querySelector('#skin-label');
+const replay = document.querySelector('#portal-replay');
+
+const center = {x:188, y:281};
+let currentPortal;
+let animationFrame = 0;
+let insertedAt = -Infinity;
+let poweredAt = performance.now();
+let pausedAt = poweredAt;
+let emitting = true;
+let portalVisible = true;
+
+function createPortal(offer, sprite) {
+  const design = portalDesigns[offer.id];
+  const board = new Path2D(design.board);
+  const gate = new Path2D(design.gate);
+  const mask = new Path2D(board);
+  mask.addPath(gate);
+  const backdrop = new Image();
+  backdrop.src = offer.art;
+  backdrop.addEventListener('load', () => {
+    if (currentPortal?.id === offer.id) paintPortal(performance.now());
+  });
+  return {...design, board, gate, mask, symbol:new Path2D(design.symbol),
+    etch:new Path2D(design.etch ?? ''), art:backdrop, sprite, title:offer.card, id:offer.id};
+}
+
+function drawContacts(portal, seconds) {
+  const ctx = context;
+  ctx.save();
+  ctx.clip(portal.mask, 'evenodd');
+  // Copper routes run from the perimeter toward the aperture.
+  for (let side of [-1, 1]) {
+    for (let track = 0; track < 7; track++) {
+      const y = -110 + track * 33 + (side > 0 ? 12 : 0);
+      const x = side * (87 - (track % 3) * 5);
+      const endX = side * (41 + (track % 2) * 6);
+      const bend = y + (track % 2 ? 15 : -15);
+      const route = new Path2D(`M${x} ${y} h${-side * 12} l${-side * 13} ${bend-y} H${endX}`);
+      ctx.strokeStyle = track % 3 ? '#d8ad715e' : portal.color + 'a0';
+      ctx.lineWidth = track % 3 ? .75 : 1.2;
+      ctx.stroke(route);
+      ctx.fillStyle = '#dab682';
+      for (const [px,py] of [[x,y],[endX,bend]]) {
+        ctx.beginPath();
+        ctx.arc(px,py,2.1,0,Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#261c20';
+        ctx.beginPath();
+        ctx.arc(px,py,.75,0,Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#dab682';
+      }
+      const phase = (seconds * .43 + track * .151 + side * .1) % 1;
+      ctx.fillStyle = portal.color;
+      ctx.fillRect(x + (endX-x) * phase,phase < .32 ? y : bend, 2,1.5);
+    }
+  }
+  for (const [x,y] of [[-23,-97],[36,73],[-57,77]]) {
+    ctx.fillStyle = '#110f15';
+    ctx.strokeStyle = '#d6ad795c';
+    ctx.lineWidth = .8;
+    ctx.fillRect(x,y,24,15);
+    ctx.strokeRect(x,y,24,15);
+    ctx.fillStyle = '#bc9261';
+    for (let pin = 2; pin < 24; pin += 4) {
+      ctx.fillRect(x + pin,y - 3,1.4,3);
+      ctx.fillRect(x + pin,y + 15,1.4,3);
+    }
+    ctx.fillStyle = '#e8d7b6';
+    ctx.fillRect(x+4,y+4,2,2);
+  }
+  ctx.restore();
+}
+
+function drawBoard(portal, seconds) {
+  const ctx = context;
+  ctx.save();
+  ctx.translate(4,9);
+  ctx.fillStyle = '#0c0a0e';
+  ctx.shadowColor = '#070507db';
+  ctx.shadowBlur = 24;
+  ctx.shadowOffsetY = 8;
+  ctx.fill(portal.board);
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = '#78624b';
+  ctx.lineWidth = 2;
+  ctx.stroke(portal.board);
+  ctx.restore();
+
+  ctx.fillStyle = '#17111b';
+  ctx.fill(portal.board);
+  ctx.save();
+  ctx.clip(portal.gate);
+  if (portal.art.complete && portal.art.naturalWidth) {
+    const image = portal.art;
+    const crop = Math.min(image.naturalWidth, image.naturalHeight) * .66;
+    ctx.globalAlpha = .68;
+    ctx.drawImage(image,(image.naturalWidth-crop)/2,(image.naturalHeight-crop)/2,crop,crop,-68,-69,136,136);
+  }
+  ctx.globalAlpha = 1;
+  const glass = ctx.createRadialGradient(0,-8,1,0,0,75);
+  glass.addColorStop(0,portal.color + 'ae');
+  glass.addColorStop(.28,portal.color + '4d');
+  glass.addColorStop(1,'#0b0716');
+  ctx.fillStyle = glass;
+  ctx.fillRect(-72,-78,144,151);
+  ctx.restore();
+
+  const surface = ctx.createLinearGradient(-65,-130,52,134);
+  surface.addColorStop(0,portal.plate);
+  surface.addColorStop(.46,'#252026');
+  surface.addColorStop(.74,portal.plate);
+  surface.addColorStop(1,'#211a21');
+  ctx.fillStyle = surface;
+  ctx.fill(portal.mask,'evenodd');
+  ctx.save();
+  ctx.clip(portal.mask,'evenodd');
+  ctx.fillStyle = '#fff3d414';
+  for (let y = -140; y < 140; y += 3) ctx.fillRect(-98,y,196,.65);
+  ctx.restore();
+  drawContacts(portal,seconds);
+  ctx.strokeStyle = '#c8a37a';
+  ctx.lineWidth = 1.35;
+  ctx.stroke(portal.board);
+  ctx.strokeStyle = '#2f242a';
+  ctx.save();
+  ctx.scale(.962,.97);
+  ctx.lineWidth = 1;
+  ctx.stroke(portal.board);
+  ctx.restore();
+  ctx.shadowColor = portal.color;
+  ctx.shadowBlur = 13;
+  ctx.strokeStyle = portal.color;
+  ctx.lineWidth = 1.65;
+  ctx.stroke(portal.gate);
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = portal.color + '60';
+  ctx.lineWidth = .8;
+  ctx.stroke(portal.etch);
+  ctx.fillStyle = '#181217';
+  ctx.fillRect(-67,96,134,21);
+  ctx.strokeStyle = '#b69a706e';
+  ctx.strokeRect(-67,96,134,21);
+  ctx.fillStyle = '#fff0d7';
+  ctx.font = '600 10px "Geist Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(portal.title.toUpperCase(),0,110,123);
+}
+
+function drawProjection(portal, seconds, power) {
+  const ctx = context;
+  const beam = ctx.createLinearGradient(0,-153,0,20);
+  beam.addColorStop(0,portal.color + '00');
+  beam.addColorStop(.64,portal.color + '22');
+  beam.addColorStop(1,portal.color + '08');
+  ctx.globalAlpha = power;
+  ctx.fillStyle = beam;
+  ctx.beginPath();
+  ctx.moveTo(-20,8);
+  ctx.lineTo(-portal.spread - 24,-150);
+  ctx.lineTo(portal.spread + 64,-150);
+  ctx.lineTo(20,8);
+  ctx.fill();
+
+  // All three projections start inside the aperture, expand and then dissolve.
+  for (let layer = 0; layer < 3; layer++) {
+    const phase = (seconds * .215 + layer / 3) % 1;
+    const lift = phase ** .84;
+    ctx.save();
+    ctx.translate(lift * (layer === 1 ? -portal.spread * .72 : portal.spread * .51),-148 * lift);
+    const size = .29 + lift * 1.24;
+    ctx.scale(size,size);
+    ctx.globalAlpha = power * Math.sin(Math.PI * phase) ** .76;
+    ctx.strokeStyle = portal.color;
+    ctx.fillStyle = '#17121c84';
+    ctx.lineWidth = 1.45;
+    ctx.shadowColor = portal.color;
+    ctx.shadowBlur = 11;
+    ctx.stroke(portal.symbol);
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha *= .53;
+    ctx.translate(1,-8);
+    ctx.scale(.72,.65);
+    ctx.lineWidth = .74;
+    ctx.stroke(portal.gate);
+    ctx.restore();
+  }
+
+  for (let mote = 0; mote < 17; mote++) {
+    const phase = (seconds * (.28 + (mote % 3) * .04) + mote * .179) % 1;
+    const direction = ((mote * 13) % 19 - 9) / 9;
+    const x = direction * (10 + phase * portal.spread * 1.19) + phase * 13;
+    const y = 7 - phase * (107 + (mote % 5) * 9);
+    ctx.globalAlpha = Math.sin(phase * Math.PI) * .64 * power;
+    ctx.fillStyle = portal.color;
+    ctx.fillRect(x,y,mote % 4 === 0 ? 5 : 2,mote % 4 === 0 ? 1 : 2);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function paintPortal(now) {
+  if (!currentPortal || !context || !canvas.width) return;
+  const portal = currentPortal;
+  const ctx = context;
+  const progress = Math.min(1, Math.max(0,(now-insertedAt)/730));
+  const displayTime = emitting ? now : pausedAt;
+  const seconds = reducedMotion.matches ? 1.8 : Math.max(0,(displayTime-poweredAt)/1000);
+  const seated = 1 - (1-progress) ** 3;
+  ctx.setTransform(canvas.width / 440,0,0,canvas.height / 480,0,0);
+  ctx.clearRect(0,0,440,480);
+  ctx.save();
+  ctx.translate(center.x + (1-seated)*140,center.y + (1-seated)*27);
+  ctx.rotate((-5 + (1-seated)*17) * Math.PI / 180);
+  ctx.globalAlpha = Math.min(progress*4,1);
+  drawBoard(portal,seconds);
+  drawProjection(portal,seconds,Math.max(0,(progress-.24)/.76));
+  ctx.restore();
+}
+
+function renderFrame(now) {
+  animationFrame = 0;
+  paintPortal(now);
+  if (emitting && portalVisible && !reducedMotion.matches) animationFrame = requestAnimationFrame(renderFrame);
+}
+
+function syncPlayback() {
+  if (animationFrame) cancelAnimationFrame(animationFrame);
+  const live = emitting && portalVisible && !reducedMotion.matches;
+  animationFrame = live ? requestAnimationFrame(renderFrame) : 0;
+  if (!live) paintPortal(performance.now());
+}
+
+function resizePortal() {
+  const rect = frame.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const density = Math.min(devicePixelRatio,2);
+  canvas.width = Math.round(rect.width * density);
+  canvas.height = Math.round(rect.height * density);
+  paintPortal(performance.now());
+}
+
+function feedPortal(animate) {
+  stage.classList.remove('animation-running');
+  if (animate && !reducedMotion.matches && emitting) {
+    insertedAt = performance.now();
+    void stage.offsetWidth;
+    stage.classList.add('animation-running');
+  } else {
+    insertedAt = -Infinity;
+  }
+  paintPortal(performance.now());
+}
+
+function setPortalMotion(allowMotion) {
+  const now = performance.now();
+  if (allowMotion) poweredAt += now - pausedAt;
+  else pausedAt = now;
+  emitting = allowMotion;
+  replay.textContent = allowMotion ? 'Pause motion' : 'Resume motion';
+  if (!allowMotion) feedPortal(false);
+  syncPlayback();
+}
+
+function displayPortal(offer, animate) {
+  currentPortal = portals.get(offer.id);
+  poweredAt = emitting ? performance.now() - (animate ? 0 : 1250) : pausedAt - 1250;
+  stage.style.setProperty('--signal',currentPortal.color);
+  portalMode.textContent = currentPortal.shape;
+  skinLabel.textContent = currentPortal.skin;
+  cat.src = currentPortal.sprite;
+  feedPortal(animate);
+}
+
+replay.addEventListener('click', () => setPortalMotion(!emitting));
+reducedMotion.addEventListener('change', () => {
+  replay.hidden = reducedMotion.matches;
+  if (reducedMotion.matches) feedPortal(false);
+  syncPlayback();
+});
+replay.hidden = reducedMotion.matches;
+new ResizeObserver(resizePortal).observe(frame);
+new IntersectionObserver(([entry]) => {
+  portalVisible = entry.isIntersecting;
+  syncPlayback();
+}).observe(stage);
+
+const portals = new Map(offers.map(offer => [offer.id, createPortal(offer, kuroSkins[offer.id])]));
+
+for (const group of groups) {
+  const heading = document.createElement('p');
+  heading.className = 'group-title';
+  heading.textContent = group.label;
+  index.append(heading);
+  const list = document.createElement('ul');
+  list.className = 'index-group';
+  for (const offer of group.offers) {
+    const item = document.createElement('li');
+    item.className = 'service-slot';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'service-button';
+    button.id = 'service-' + offer.id;
+    button.style.setProperty('--indicator', portalDesigns[offer.id].color);
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', inspector.id);
+    button.append(offer.name);
+    const selector = document.createElement('span');
+    selector.className = 'selector';
+    selector.setAttribute('aria-hidden', 'true');
+    button.append(selector);
+    button.addEventListener('click', () => select(offer.id, true));
+    buttons.set(offer.id, button);
+    item.append(button);
+    list.append(item);
+  }
+  index.append(list);
+}
+
+function moveInspector() {
+  if (mobile.matches) {
+    const slot = buttons.get(active).parentElement;
+    if (inspector.parentElement !== slot) slot.append(inspector);
+  } else if (inspector.parentElement !== bench) {
+    bench.append(inspector);
+  }
+}
+
+function select(id, userInitiated) {
+  if (!byId.has(id)) return;
+  const offer = byId.get(id);
+  if (active) buttons.get(active).setAttribute('aria-expanded', 'false');
+  active = id;
+  buttons.get(id).setAttribute('aria-expanded', 'true');
+  moveInspector();
+
+  document.querySelector('#offer-title').textContent = offer.name;
+  document.querySelector('#offer-pitch').textContent = offer.pitch;
+  displayPortal(offer, userInitiated);
+
+  const scopeItems = offer.scope.map(text => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    return item;
+  });
+  document.querySelector('#offer-scope').replaceChildren(...scopeItems);
+
+  const [exampleTitle, exampleNote, exampleUrl] = offer.example;
+  const exampleLink = document.querySelector('#example-link');
+  const exampleLabel = document.querySelector('#example-label');
+  exampleLink.hidden = !exampleUrl;
+  if (exampleUrl) exampleLink.href = exampleUrl;
+  else exampleLink.removeAttribute('href');
+  exampleLink.textContent = exampleUrl ? exampleTitle : '';
+  exampleLabel.textContent = exampleUrl ? '' : exampleTitle;
+  document.querySelector('#example-note').textContent = exampleNote;
+
+  const action = document.querySelector('#offer-action');
+  action.textContent = offer.action[0];
+  action.href = offer.action[1];
+  const terms = document.querySelector('#offer-terms');
+  terms.textContent = offer.terms || '';
+  terms.hidden = !offer.terms;
+
+  if (userInitiated) {
+    document.querySelector('#offer-status').textContent = offer.name + ' offer opened.';
+    try {history.replaceState(null, '', '#' + id);} catch {}
+    if (mobile.matches) buttons.get(id).scrollIntoView({block:'start',behavior:'instant'});
+  }
+}
+
+mobile.addEventListener('change', moveInspector);
+window.addEventListener('hashchange', () => {
+  const id = location.hash.slice(1);
+  if (byId.has(id)) select(id, false);
+});
+const requested = location.hash.slice(1);
+select(byId.has(requested) ? requested : 'web', false);
+</script>
+</body></html>
