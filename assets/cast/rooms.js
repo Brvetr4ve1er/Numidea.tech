@@ -1,5 +1,6 @@
 /* Numidea Labs · the game menu's "En scène" card as a live preview of the room you point at (2026-11-28).
-   cast.js loads this file where the game menu is (the Studio's first screen since 2b0f95e), once the page is idle.
+   assets/carry.js loads this file where the game menu is (the Studio's first screen since 2b0f95e), once the page is idle
+   (cast.js did before 2026-12-15); its rules are in npc.css, which it asks for if npc.js has not yet.
    The Studio's « L'Aperçu » card plays the atelier room. Each room moves for at most 5 s after a pick, then rests
    on its last frame (the site's motion cap); picking the card again plays it again. Until then (and without it) the card keeps
    the kit's pose and prop. Each room is built the first time it is picked, from art the site already has:
@@ -29,7 +30,16 @@
   if (!wide.matches) { var w8 = function () { if (!wide.matches) return; wide.removeEventListener ? wide.removeEventListener('change', w8) : wide.removeListener(w8); go(); }; wide.addEventListener ? wide.addEventListener('change', w8) : wide.addListener(w8); }
   else go();
   function go() {
-  fetch(BASE + 'lines.json' + Q).then(function (r) { return r.json(); }).then(function (L) {
+  // its look is npc.css (the NPC's and the rooms' rules, out of cast.css since 2026-12-15): one link for npc.js and rooms.js
+  var sheet = new Promise(function (ok) {
+    var l = d.querySelector('link[href*="cast/npc.css"]');
+    if (l && (l.sheet || l.__done)) return ok();   // already there, or already failed (then the parts come unstyled, as before)
+    if (!l) { l = d.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'npc.css' + Q; d.head.appendChild(l); }
+    var end = function () { l.__done = 1; ok(); };
+    l.addEventListener('load', end); l.addEventListener('error', end);
+  });
+  Promise.all([fetch(BASE + 'lines.json' + Q).then(function (r) { return r.json(); }), sheet]).then(function (a) {
+    var L = a[0];
     T = function () { return (L[lang()] || L.fr).rooms; };
     if (!T()) return;
     box = mk('div', 'nl-rooms', cut); box.setAttribute('aria-hidden', 'true');

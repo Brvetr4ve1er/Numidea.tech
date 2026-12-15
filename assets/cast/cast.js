@@ -2,6 +2,9 @@
    Numidea Labs — the dock cast: Yasser and Kūro live in the corner of every page.
    vanilla, no deps. Loaded by assets/carry.js once the page is idle (so no page pays for it before it paints);
    it fetches its own sheet (cast.css) and lines (lines.json) from this folder.
+   NOT LOADED since 2026-12-15 (owner: "trim the hidden dock on the Studio and Librairie too"): the site chat runs on
+   every page carry.js serves, and there the dock was display:none (cast.css html:has(.nc), 2026-12-07). carry.js now
+   brings marks.js, the arcade, npc.js and rooms.js itself; this file stays in the repo for the day the dock comes back.
 
    What they do:
    · idle life: Yasser breathes, blinks (now and then twice), follows the pointer with his eyes, sips, yawns after
