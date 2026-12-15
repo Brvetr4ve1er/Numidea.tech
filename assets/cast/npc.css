@@ -55,6 +55,8 @@
 .npc-x{width:44px;height:44px;margin:-10px -12px -10px 0;border:0;background:none;color:var(--paper);font:400 26px/1 var(--mono);cursor:pointer}
 .npc-x:focus-visible,.npc-more:focus-visible,.npc-o a:focus-visible,.npc-o button:focus-visible,.npc-send:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
 .npc-text{margin:0;min-height:2.6em;font:700 18px/1.35 var(--display);cursor:pointer}
+/* the untyped rest of a line (npc.js), laid out but unseen so the box never grows under the reader (was the dock's rule in cast.css) */
+.npc-text .cast-ghost{visibility:hidden}
 .npc-more{display:block;margin:2px 0 0 auto;width:44px;height:32px;border:0;background:none;color:var(--red);font:400 16px/1 var(--mono);cursor:pointer;animation:npcNudge 667ms ease-in-out 6 alternate}
 .npc-more[hidden]{display:none}
 @keyframes npcSheet{from{transform:translateY(24px);opacity:0}}

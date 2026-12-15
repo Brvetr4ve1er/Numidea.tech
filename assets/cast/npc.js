@@ -38,7 +38,7 @@
   var mk = function (tag, cls, parent) { var n = d.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; };
   var now = Date.now;
 
-  var N = null, el = {}, seen = store('numidea-npc-seen') || {}, pokes = 0, typeT = 0, flapT = 0, queue = [], line = null, busy = false;
+  var N = null, LL = function () { return null; }, el = {}, seen = store('numidea-npc-seen') || {}, pokes = 0, typeT = 0, flapT = 0, queue = [], line = null, busy = false;
   // its look is npc.css (the NPC's and the rooms' rules, out of cast.css since 2026-12-15): one link for npc.js and rooms.js
   var sheet = new Promise(function (ok) {
     var l = d.querySelector('link[href*="cast/npc.css"]');
@@ -50,6 +50,7 @@
   Promise.all([fetch(BASE + 'lines.json' + Q).then(function (r) { return r.json(); }), sheet]).then(function (a) {
     var L = a[0];
     N = function () { return (L[lang()] || L.fr).npc; };
+    LL = function (k) { return (L[lang()] || L.fr)[k]; };
     if (N()) build();
   }).catch(function () {});
 
@@ -139,7 +140,8 @@
     var cat = root.querySelector('.nl-cat'), say = root.querySelector('.nl-kuro-say');
     if (!k || !cat) return;
     cat.src = cat.src.replace(/kuro\/react\/[^\/]*$/, 'kuro/react/' + k + '.webp');
-    var L = W.__castKr && W.__castKr();
+    // Kūro's reaction words: the lines' own ui.kr (the dock's W.__castKr read the same table; the dock no longer loads, 2026-12-15)
+    var L = (LL('ui') || {}).kr || (W.__castKr && W.__castKr());
     if (say && L && L[k]) say.textContent = L[k];
     var card = root.querySelector('.nl-tarot');
     if (card && !RM) { card.classList.remove('npc-kr'); void card.offsetWidth; card.classList.add('npc-kr'); }
@@ -288,7 +290,8 @@
     var talk = store('numidea-cast-talk') || [];
     talk.push({ role: 'user', content: q }); talk = talk.slice(-12);
     el.form.hidden = true; el.text.textContent = '…'; face('glasses'); emote('dots', M(40));
-    var T = W.__castLine || function () { return null; };
+    // the slow / offline lines, from the lines this file already read (the dock's W.__castLine did the same before 2026-12-15)
+    var T = W.__castLine || function (k) { var x = LL(k); return x && x.length ? x[Math.floor(Math.random() * x.length)] : null; };
     fetch('/api/yasser', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ history: talk, page: /^\/(?:(?:en|ar)\/)?hub\//.test(location.pathname) ? 'studio' : 'home', lang: lang() }) })
       .then(function (r) {
         if (r.status === 429) { var s = T('slow'); return s ? { line: s[0], face: s[1], kuro: s[2], local: 1 } : null; }
