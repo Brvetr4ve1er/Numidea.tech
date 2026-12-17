@@ -162,6 +162,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/kuro.html"/>
   </url>
   <url>
+    <loc>https://www.numedialab.dev/en/hub/lanterne/saison-01.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/saison-01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/saison-01.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/saison-01.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/saison-01.html"/>
+  </url>
+  <url>
     <loc>https://www.numedialab.dev/ar/hub/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/"/>
@@ -281,6 +288,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/kuro.html"/>
   </url>
   <url>
+    <loc>https://www.numedialab.dev/ar/hub/lanterne/saison-01.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/saison-01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/saison-01.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/saison-01.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/saison-01.html"/>
+  </url>
+  <url>
     <loc>https://www.numedialab.dev/hub/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/"/>
@@ -370,6 +384,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/kuro.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/kuro.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/kuro.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/hub/lanterne/saison-01.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/saison-01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/saison-01.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/lanterne/saison-01.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/lanterne/saison-01.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/monde.html</loc>

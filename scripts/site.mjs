@@ -50,7 +50,9 @@ export const LANTERNE_TOOLS = existsSync(join(LANT_SRC, 'apps.json')) ? ['hub/la
 export const LANTERNE_GAMES = existsSync(join(LANT_SRC, 'enquetes.json')) ? ['hub/lanterne/enquetes.html'] : [];
 /* Kūro's episode « Le dernier départ » (2026-11-27): a Librairie page once its episode file exists (scripts/lib/kuro.mjs) */
 export const LANTERNE_EPISODES = existsSync(join(ROOT, 'hub/kuro/ep01-dernier-depart.json')) ? ['hub/lanterne/kuro.html'] : [];
-export const LANTERNE_PAGES = ['hub/lanterne/index.html', ...LANTERNE_ATLASES.map((s) => `hub/lanterne/${s}.html`), ...LANTERNE_TOOLS, ...LANTERNE_GAMES, ...LANTERNE_EPISODES];
+/* Season 01 « CRYPTO / NEW GAME+ » (2026-12-14): the casebook page once its season file exists (scripts/lib/saison.mjs) */
+export const LANTERNE_SEASONS = existsSync(join(LANT_SRC, 'seasons', 's01.json')) ? ['hub/lanterne/saison-01.html'] : [];
+export const LANTERNE_PAGES = ['hub/lanterne/index.html', ...LANTERNE_ATLASES.map((s) => `hub/lanterne/${s}.html`), ...LANTERNE_TOOLS, ...LANTERNE_GAMES, ...LANTERNE_EPISODES, ...LANTERNE_SEASONS];
 
 /* the landing page is three static pages, one per language: index.html
    (French, the template) and en/, ar/ written from it by build-lang.mjs;

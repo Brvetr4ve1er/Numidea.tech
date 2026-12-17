@@ -1477,7 +1477,7 @@ runtimeDeps.length
     'hub/lanterne.js': 63 * kB,        // 2026-12-05: 62,269, the Menu's comfort switches (9tf75d; owner: raise the small ones); before: 61 kB at 60,302
     'hub/css/lanterne.css': 98 * kB,   // 2026-12-05: 97,080, the comfort switches' rules (9tf75d; owner: raise the small ones); before: 97 kB at 96,269
     // the Studio's sheet cut in five (2026-11-30, scripts/lib/studio-sheets.mjs): hub/style.css (the shell, under 'hub') and its four pieces
-    'hub/css/studio.css': 98 * kB,  // 2026-12-17: 96 -> 98 kB, the owner's 21st picks (quest line + stats bento); 94,067 on 2026-11-30, cut from hub/style.css
+    'hub/css/studio.css': 99 * kB,  // 98,042 on 2026-12-17 merged (21st picks + Studio intro band): 98 -> 99 kB, owner's choice 2026-12-17
     'hub/css/monde.css': 76 * kB,   // 74,198 on 2026-11-30, cut from hub/style.css
     'hub/css/manuel.css': 54 * kB,  // 52,692 on 2026-11-30, cut from hub/style.css
     'hub/css/web3-labs.css': 88 * kB, // 86,483 on 2026-11-30, cut from hub/style.css
@@ -1523,7 +1523,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 78.0 * MB; // 2026-12-17: 77.7 -> 78.0 MB, the owner's 21st picks, la Galerie and Lanterne Season 01 (measured 77.92 on the season branch)
+  const TOTAL = 78.0 * MB; // 77.92 on 2026-12-17 merged (21st picks, la Galerie, Lanterne Season 01): 77.7 -> 78.0 MB, owner's choice 2026-12-17
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';

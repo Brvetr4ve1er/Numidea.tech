@@ -260,6 +260,17 @@
     },
     {
       "city": "ghardaia",
+      "kind": "page",
+      "page": "hub/banque.html",
+      "href": "../hub/banque.html",
+      "t": {
+        "fr": "La banque en ligne, sans piège : le cours",
+        "en": "Online banking without the traps: the course",
+        "ar": "البنك الإلكتروني بلا فخاخ: الدورة"
+      }
+    },
+    {
+      "city": "ghardaia",
       "kind": "book",
       "page": "hub/lanterne/route.html",
       "href": "../hub/lanterne/route.html",
@@ -300,6 +311,17 @@
         "fr": "Le dernier départ, avec Kūro",
         "en": "The last departure, with Kūro",
         "ar": "الرحلة الأخيرة، مع كورو"
+      }
+    },
+    {
+      "city": "tamanrasset",
+      "kind": "game",
+      "page": "hub/lanterne/saison-01.html",
+      "href": "../hub/lanterne/saison-01.html",
+      "t": {
+        "fr": "Saison 01, le savoir qui se joue",
+        "en": "Season 01, playable knowledge",
+        "ar": "الموسم 01، معرفة تُلعَب"
       }
     },
     {
