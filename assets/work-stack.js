@@ -129,17 +129,23 @@
   }
   var ch = root.querySelector('.ws-ch'), host = root.querySelector('.ws-host');
   function show() {
-    var i = S.hover >= 0 ? S.hover : Math.max(0, S.front);
+    // the dossier, the index and the HUD follow the front project only: a hovered card lifts but does not swap the dossier
+    // (it did: the panel changed height under the pointer and Préc./Suiv. jumped away from it, 2026-12-17)
+    var i = Math.max(0, S.front);
     ch.textContent = 'CH ' + pad(i) + '/' + N;
     host.textContent = arts[i].getAttribute('data-host') || titleOf(arts[i]);
     arts.forEach(function (a, k) { a.classList.toggle('ws-now', k === i); });
     items.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    crt.classList.toggle('ws-lifting', S.hover >= 0 && S.hover === S.front);
+    var w = want >= 0 ? want : i;
+    if (ctl) { ctlP.setAttribute('aria-disabled', w <= 0 ? 'true' : 'false'); ctlN.setAttribute('aria-disabled', w >= n - 1 ? 'true' : 'false'); }
   }
   function scrollTarget() {
     var r = root.getBoundingClientRect(), run = root.offsetHeight - window.innerHeight;
     return run > 0 ? Math.min(1, Math.max(0, -r.top / run)) * (n - 1) : 0;
   }
-  var raf = 0, onScreen = false;
+  var raf = 0, onScreen = false, want = -1;   // want: the project a click asked for while the page is still scrolling there
+  var ctlP = ctl && ctl.querySelector('.ws-prev'), ctlN = ctl && ctl.querySelector('.ws-next');
   function tick() {
     raf = 0;
     S.target = scrollTarget();
@@ -155,7 +161,9 @@
     var f = Math.min(n - 1, Math.max(0, Math.round(S.roll)));
     if (f !== S.front) {
       var first = S.front < 0;
-      S.front = f; show();
+      S.front = f;
+      if (f === want) want = -1;
+      show();
       if (!first && !reduced()) { crt.classList.remove('ws-blip'); void crt.offsetWidth; crt.classList.add('ws-blip'); }
     }
     place();
@@ -164,12 +172,18 @@
   var kick = function () { if (!raf && onScreen) raf = requestAnimationFrame(tick); };
   new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; kick(); }).observe(root);
   window.addEventListener('scroll', kick, { passive: true });
+  // the visitor's own wheel or swipe takes over from a click still scrolling to its project
+  var drop = function (e) { if (want >= 0 && !(e.target.closest && e.target.closest('.ws-ctl,.ws-ix,.ws-card'))) { want = -1; show(); } };   // a tap on the controls is not a swipe
+  window.addEventListener('wheel', drop, { passive: true });
+  window.addEventListener('touchstart', drop, { passive: true });
   window.addEventListener('resize', function () { size(); place(); kick(); });
   if ('ResizeObserver' in window) new ResizeObserver(function () { size(); place(); }).observe(stage);
 
   /* go to project k: scroll the page to its place in the run (the scroll rolls the stack) */
   function go(k, instant) {
     k = Math.min(n - 1, Math.max(0, k));
+    want = k === S.front ? -1 : k;
+    show();
     var run = root.offsetHeight - window.innerHeight;
     var top = root.getBoundingClientRect().top + window.pageYOffset + run * k / (n - 1);
     window.scrollTo({ top: Math.round(top), behavior: instant || reduced() ? 'auto' : 'smooth' });
@@ -185,21 +199,24 @@
     });
   });
   if (ctl) {
-    ctl.querySelector('.ws-prev').addEventListener('click', function () { go(S.front - 1); });
-    ctl.querySelector('.ws-next').addEventListener('click', function () { go(S.front + 1); });
+    // from the project already asked for, so two quick clicks move two projects (they moved one: S.front lags the smooth scroll)
+    var at = function () { return want >= 0 ? want : S.front; };
+    ctlP.addEventListener('click', function () { go(at() - 1); });
+    ctlN.addEventListener('click', function () { go(at() + 1); });
   }
 
   /* the mouse lifts a card out to face you; a click on a card behind brings it to the front, on the front one opens its sheet */
   var setLift = function (k) {
-    S.hover = k; crt.classList.toggle('ws-lifting', k >= 0);
+    S.hover = k; crt.classList.toggle('ws-lifting', k >= 0 && k === S.front);   // the « Voir le projet » bubble: only the front card opens its sheet
     cards.forEach(function (c, i) { c.classList.toggle('ws-on', i === k); });
-    show(); kick();
+    kick();
   };
   cards.forEach(function (c, k) {
     c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') setLift(k); });
     c.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && S.hover === k) setLift(-1); });
     c.addEventListener('click', function () {
-      if (k !== S.front && S.hover !== k) { go(k); return; }
+      // a card behind comes to the front (with a mouse too: the hover lifted it, so this test used to open its sheet instead)
+      if (k !== S.front) { go(k); return; }
       var a = arts[k].querySelector('h3 a'); if (a) a.click();
     });
   });
