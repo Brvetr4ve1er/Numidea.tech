@@ -5453,8 +5453,7 @@ html[dir="rtl"] #services .svc-bento>.capabilities>summary>span:not(.hint):not(.
   #services .svc-bento>.svc-row:not(:first-child) .brief{display:none}
 }
 @media (min-width:960px) and (hover:hover){
-  #services .svc-bento>.svc-row:not(:first-child):hover .brief{display:block}
-  #services .svc-bento>.svc-row:not(:first-child):hover::after{background:color-mix(in srgb,var(--navy) 92%,transparent)}
+  #services .svc-bento>.svc-row:not(:first-child):hover .brief{display:flex;align-items:end;position:absolute;inset:0;z-index:2;padding:var(--s-5);background:color-mix(in srgb,var(--navy) 94%,transparent)}
 }
 
 /* ---- FAQ B (theorcdev 8bit-faq2, its layout): the answers stand open, each on a card ---- */
@@ -5518,9 +5517,8 @@ html[dir="rtl"] #services .svc-bento>.capabilities>summary>span:not(.hint):not(.
 }
 /* footer (21st pick 6, B, droppable): the wordmark set huge across the foot,
    cut at the bottom edge; decoration only (aria-hidden), the logo above stays the link */
-.footer{overflow:hidden}
 .footer .foot-wm{margin:var(--s-6) 0 calc(var(--s-7) * -1);font-family:"Archivo","Archivo Fallback","Arial Black",sans-serif;font-weight:900;
-  font-size:var(--fs-index);line-height:.8;letter-spacing:-.03em;white-space:nowrap;text-align:center;grid-column:1/-1;color:var(--hairline);user-select:none;pointer-events:none}
+  font-size:var(--fs-index);line-height:.8;letter-spacing:-.03em;white-space:nowrap;text-align:center;grid-column:1/-1;color:var(--hairline);user-select:none;pointer-events:none;clip-path:inset(-1em -50vw 0)}
 .footer .foot-wm span{color:var(--crimson);opacity:.35}
 @media (min-width:1100px){.footer .foot-wm{font-size:calc(var(--fs-index) * 1.2)}}
 @media (max-width:599px){.footer .foot-wm{display:none}}   /* the phone tab bar sits over the foot */

@@ -13,6 +13,7 @@
   --fs-h3:clamp(1.75rem,1.45rem + .9vw,2.375rem);
   --glitch:1px 0 var(--cyan),-1px 0 var(--hot);
 }
+html[lang=ar]{--fs-micro:.8125rem}   /* Arabic micro type at 13 px, as the Studio's */
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--ink);color:var(--on);font:400 var(--fs-body)/1.55 var(--f-body);overflow:hidden}
 .gx-wait body{visibility:hidden}
@@ -40,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gx-brand b{font-weight:600;color:var(--on)}
 .gx-count{color:var(--amber)}
 .gx-seal{grid-column:2;width:44px;height:44px;transition:transform .25s,filter .25s}
-.gx-seal img{display:block;width:100%;height:100%}
+.gx-seal img{display:block;width:100%;height:100%;object-fit:contain}
 .gx-seal:hover{filter:drop-shadow(2px 0 0 var(--cyan)) drop-shadow(-2px 0 0 var(--hot))}
 .gx-seal.is-spin{animation:gx-spin .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes gx-spin{from{transform:rotate(0) scale(1)}40%{transform:rotate(200deg) scale(1.15)}to{transform:rotate(360deg) scale(1)}}
@@ -78,7 +79,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gx-read i{font-style:normal;color:var(--ink);background:var(--amber);padding:1px 5px}
 .gx-read b{font-weight:500;overflow:hidden;text-overflow:ellipsis}
 .gx-copy{justify-self:end;color:var(--on-2)}
-.gx-chips{display:flex;gap:.25rem;max-width:min(64vw,820px);overflow-x:auto;scrollbar-width:none;padding:.2rem}
+.gx-top .nlb-lang a{min-width:44px;min-height:44px}   /* the shared switch's 40 px, raised to the 44 px target here */
+.gx-chips{display:flex;gap:.25rem;width:min(64vw,820px);min-height:calc(44px + .4rem);justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:.2rem}   /* its box before galerie.js fills it: no shift */
 .gx-chip{position:relative;display:flex;align-items:baseline;gap:.3em;min-height:44px;padding:.5rem .7rem;color:var(--on-2);white-space:nowrap;letter-spacing:.14em;text-transform:uppercase;transition:color .15s}
 .gx-chip sup{font-size:var(--fs-micro);line-height:0;opacity:.7}
 .gx-chip::after{content:"";position:absolute;inset:auto .7rem .45rem;height:1px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform .25s}
@@ -91,13 +93,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gx-chip[aria-pressed=true] sup{opacity:1}
 
 /* the same gallery as a list: hidden until it holds focus; the whole page without WebGL */
-.gx-list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);list-style:none;padding:0}
-.gx-list:focus-within{z-index:4;inset:auto 1rem 5.5rem;width:auto;height:auto;max-height:40vh;overflow:auto;clip-path:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.5rem;padding:.5rem;background:var(--ink-2);border:1px solid var(--line)}
+.gx-list{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);list-style:none;padding:0}
+/* folded away for keyboards and screen readers, each button keeps a full target's size (it shows at full size on focus) */
+.gx:not(.is-nogl) .gx-list:not(:focus-within) .gx-li{width:120px;min-height:44px}
+.gx-list:focus-within{z-index:4;inset:auto 1rem 5.5rem;width:auto;height:auto;max-height:40vh;overflow:auto;clip:auto;clip-path:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.5rem;padding:.5rem;background:var(--ink-2);border:1px solid var(--line)}
 .is-nogl .gx-canvas,.is-nogl .gx-mode,.is-nogl .gx-seal,.is-nogl .gx-read{display:none}
 html:has(.is-nogl),.is-nogl{overflow:auto}
 .is-nogl{position:static}
 .is-nogl .gx-top{position:sticky;background:var(--ink)}
-.is-nogl .gx-list{position:static;width:auto;height:auto;clip-path:none;columns:5 180px;column-gap:1rem;padding:1rem clamp(1rem,3vw,2.25rem) 7rem}
+.is-nogl .gx-list{position:static;width:auto;height:auto;clip:auto;clip-path:none;columns:5 180px;column-gap:1rem;padding:1rem clamp(1rem,3vw,2.25rem) 7rem}
 .is-nogl .gx-list li{break-inside:avoid;margin-bottom:1rem}
 .is-nogl .gx-foot{position:fixed;background:var(--ink);grid-template-columns:1fr auto}
 @media (max-width:719px){.is-nogl .gx-foot{grid-template-columns:1fr}}
@@ -125,16 +129,16 @@ html:has(.is-nogl),.is-nogl{overflow:auto}
 .gx-btn:hover{border-color:var(--amber);color:var(--amber);text-shadow:var(--glitch)}
 .gx-close{position:absolute;top:1.1rem;inset-inline-end:clamp(1rem,3vw,2.25rem)}
 
-@media (max-width:1099px){.gx-brand-k{display:none}.gx-copy{display:none}.gx-foot{grid-template-columns:auto 1fr}.gx-chips{justify-self:end}}
+@media (max-width:1099px){.gx-brand-k{display:none}.gx-copy{display:none}.gx-foot{grid-template-columns:auto 1fr}.gx-chips{justify-self:end;justify-content:safe flex-end}}
 @media (max-width:719px){
   .gx-top{grid-template-columns:1fr auto;padding:.6rem .8rem}
   .gx-id{gap:.6rem}
   .gx-seal{display:none}
-  .gx-back-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .gx-back{font-size:var(--fs-lead);padding:0 .25rem}
+  .gx-back-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .gx-back{font-size:var(--fs-lead);padding:0 .25rem;min-width:44px;justify-content:center}
   .gx-foot{grid-template-columns:1fr;gap:.2rem;padding:.4rem .6rem .6rem}
   .gx-read{max-width:none;justify-self:start}
-  .gx-chips{justify-self:stretch;max-width:100%}
+  .gx-chips{justify-self:stretch;width:auto;max-width:100%;justify-content:flex-start}
   .gx-detail{grid-template-columns:1fr;align-content:center;padding:4.5rem 1rem 2rem;overflow:auto}
   .gx-frame img{max-height:58vh}
 }
