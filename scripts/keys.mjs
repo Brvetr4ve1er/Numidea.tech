@@ -1203,8 +1203,8 @@ for (const f of pages) {
    working until the visitor presses the toggle. */
 console.log('— theme on a first visit —');
 for (const f of pages) {
-  // hub/, workspacehq/, the counter (comptoir/) and the map (carte/, 2026-11-28) wear one fixed game skin and paint no theme
-  const spec = SPEC[f]; if (!spec || /^((en|ar)\/)?hub|^workspacehq|^comptoir|^carte/.test(f)) continue;   // en/hub/, ar/hub/: the same skin (PR #61)
+  // hub/, workspacehq/, the counter (comptoir/), the map (carte/, 2026-11-28) and la Galerie (galerie/, 2026-12-17, one dark skin) paint no theme
+  const spec = SPEC[f]; if (!spec || /^((en|ar)\/)?hub|^workspacehq|^comptoir|^carte|^galerie/.test(f)) continue;   // en/hub/, ar/hub/: the same skin (PR #61)
   const lang = spec.langs[0], bad = [];
   const probe = async (label, scheme, stored, want, wantStored) => {
     const { p, errs, csp, close } = await open(1280, 900, { colorScheme: scheme });
