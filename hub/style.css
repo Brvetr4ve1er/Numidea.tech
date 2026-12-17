@@ -1243,28 +1243,8 @@ html.js .st-pick[data-bf] .st-pick__ps:not(:has([data-pick-p]:not([hidden]))){di
 @media (max-width:599.98px) {
   .st-proj__lant,.st-proj__see{flex:1 1 100%;grid-column:1 / -1}
 }
-/* ---- Command bar on the Studio (2026-11-28, thread "navbar for all ages"; the home's is in assets/styles.css) ----
-   The site's five doors as slanted slabs, the shape of the game menu's cards: the plate is skewed, the
-   words are not; 20px condensed (16px Reem Kufi), 44px tall; the page you are on is the red plate.
-   Scoped to .cmd-bar: the other hub pages keep their own .st-nav__links. .cmd-slab becomes an alias of
-   the kit's .k-slab with the style-system PR. */
+/* the command bar's doors (the site's five doors, 2026-11-28): drawn by the HUD bar at the end of this sheet since 2026-12-17 */
 .st-nav__links.cmd-bar{gap:6px;margin-inline:auto 8px}
-.cmd-bar .cmd-slab{position:relative;isolation:isolate;padding:0 10px;font-family:var(--f-cond);font-weight:800;font-size:var(--fs-lead);line-height:1;letter-spacing:.02em;text-transform:none;color:var(--ink);white-space:nowrap}
-.cmd-bar .cmd-slab::before{content:"";position:absolute;inset:4px 0;z-index:-1;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--drop-3) var(--drop-3) 0 var(--ink);transform:skewX(-10deg);transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter)}
-:lang(ar) .cmd-bar .cmd-slab{font-size:var(--fs-body);font-weight:700;letter-spacing:0}
-[dir="rtl"] .cmd-bar .cmd-slab::before{transform:skewX(10deg);box-shadow:calc(var(--drop-3) * -1) var(--drop-3) 0 var(--ink)}
-.cmd-bar .cmd-slab[aria-current]{color:var(--cream)}
-.cmd-bar .cmd-slab[aria-current]::before{background:var(--red)}
-@media (hover:hover) {
-  .cmd-bar .cmd-slab:hover{color:var(--ink)}
-  .cmd-bar .cmd-slab[aria-current]:hover{color:var(--cream)}
-  .cmd-bar .cmd-slab:hover::before{transform:skewX(-10deg) translate(-1px,-2px);box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink)}
-  [dir="rtl"] .cmd-bar .cmd-slab:hover::before{transform:skewX(10deg) translate(1px,-2px);box-shadow:calc(var(--drop-6) * -1) var(--drop-6) 0 var(--ink)}
-}
-.cmd-bar .cmd-slab:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-@media (prefers-reduced-motion:reduce) {
-  .cmd-bar .cmd-slab::before{transition:none}
-}
 /* the Menu button says "Menu" where the bar has room for the word: from 960px, the desktop band (2026-11-29 merge,
    the owner's 600/960 scale: it came at 480, inside the phone band, and at 600 it pushed the tablet bar 26px over;
    under 960 the wordmark, the language switch and the action take the bar, and the three bars stay alone) */
@@ -1355,3 +1335,39 @@ html[dir="rtl"] .st-here__in li+li::before{content:"‹"}
 @media (min-width:1500px){.jump-btn__w{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}}
 @media (min-width:1500px) and (pointer:fine){.jump-btn__k{display:inline}}
 .jump-row{display:flex;align-items:center;gap:var(--s-3);width:100%;min-height:52px;margin:var(--s-1) 0 var(--s-3);padding:0 var(--s-4);border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--f-body);font-size:var(--fs-body);font-weight:700;text-align:start;cursor:pointer}
+
+/* ═══ HUD bar (owner, 2026-12-17: la Galerie's chrome on every top bar; « roll it out everywhere »): the Studio's .st-nav and the
+   Librairie's .mast. Night ink in every theme, full width, mono capitals, amber live mark with the cyan/magenta offset, corner
+   brackets drawn in the background (.mast keeps its ::after); words 14px, targets 44px. The home's is in assets/styles.css. ═══ */
+:is(.st-nav,.mast){--ha:#F0B05A;--hl:color-mix(in srgb,#E4DACB 22%,transparent);--hg:1px 0 #5FE3D6,-1px 0 #D9406E;color:#E4DACB;border-bottom:1px solid var(--hl);
+  background:linear-gradient(var(--ha),var(--ha)) left 6px bottom 0/14px 2px no-repeat,linear-gradient(var(--ha),var(--ha)) left 6px bottom 0/2px 14px no-repeat,
+  linear-gradient(var(--ha),var(--ha)) right 6px bottom 0/14px 2px no-repeat,linear-gradient(var(--ha),var(--ha)) right 6px bottom 0/2px 14px no-repeat,
+  repeating-linear-gradient(0deg,transparent 0 2px,#E4DACB08 2px 3px),#16141A;-webkit-backdrop-filter:none;backdrop-filter:none}
+.mast{box-shadow:0 0 0 100vmax #16141A;clip-path:inset(0 -100vmax)}
+:is(.st-nav,.mast) :is(.st-wm,.st-wm__t){color:#E4DACB}
+:is(.st-nav,.mast) .st-wm__l{color:var(--ha)}
+:is(.st-nav,.mast) .st-wm__kana{color:#5FE3D6}
+:is(.st-nav,.mast) :is(a,p,span,b){border-color:var(--hl)}
+:is(.st-nav__links,.mast__nav,.mast__title,.mast__back,.st-here) a,.mast__title,.mast__title *,.mast__back{color:#A89B8B}
+.cmd-bar .cmd-slab{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font:500 .875rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;
+  color:#A89B8B;white-space:nowrap;text-decoration:none;background:linear-gradient(var(--ha),var(--ha)) no-repeat 50% 100%/0 2px}
+:lang(ar) .cmd-bar .cmd-slab{font:600 var(--fs-body)/1 var(--f-body);letter-spacing:0;text-transform:none}
+.cmd-bar .cmd-slab::before,.cmd-bar .cmd-slab::after{content:"";position:absolute;inset:8px auto auto 2px;width:7px;height:7px;border:solid var(--ha);border-width:1px 0 0 1px;opacity:0;transition:opacity .2s,inset .2s}
+.cmd-bar .cmd-slab::after{inset:auto 2px 8px auto;border-width:0 1px 1px 0}
+.cmd-bar .cmd-slab[aria-current]{color:var(--ha);text-shadow:var(--hg);background-size:calc(100% - 20px) 2px}
+:lang(ar) .cmd-bar .cmd-slab[aria-current]{text-shadow:none}
+.cmd-bar .cmd-slab[aria-current]::before,.cmd-bar .cmd-slab[aria-current]::after{opacity:1}
+.cmd-bar .cmd-slab:focus-visible,:is(.st-nav,.mast) :is(a,button):focus-visible{outline:2px solid var(--ha);outline-offset:2px}
+:is(.st-nav,.mast) :is(button,.st-lang button,.lang a,.lang button,.st-nav__menu){background:transparent;color:#E4DACB;border:1px solid var(--hl);border-radius:0;box-shadow:none}
+:is(.st-nav,.mast) :is(button,.lang a)[aria-pressed=true],:is(.st-nav,.mast) .lang a[aria-current=true]{color:var(--ha);background:transparent;box-shadow:inset 0 -2px 0 var(--ha)}
+:is(.st-nav,.mast) :is(.st-nav__cta,.mast__cta){background:var(--ha);color:#16141A;border:1px solid var(--ha);box-shadow:none;font-family:var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.mast .gm-chip{background:transparent;color:#E4DACB;border:1px solid var(--hl)}
+.st-nav__word{font:500 .875rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+:lang(ar) .st-nav__word{font:600 var(--fs-body)/1 var(--f-body);letter-spacing:0}
+:lang(ar) :is(.st-nav,.mast) :is(.st-nav__cta,.mast__cta){font-family:var(--f-body);letter-spacing:0}
+@media (hover:hover){
+  .cmd-bar .cmd-slab:hover,.cmd-bar .cmd-slab[aria-current]:hover,:is(.st-nav__links,.mast__nav) a:hover{color:#E4DACB}
+  .cmd-bar .cmd-slab:hover::before{opacity:1;inset:5px auto auto 0}
+  .cmd-bar .cmd-slab:hover::after{opacity:1;inset:auto 0 5px auto}
+  :is(.st-nav,.mast) :is(button,.lang a,.st-nav__menu):hover,:is(.st-nav,.mast) :is(.st-nav__cta,.mast__cta):hover{border-color:var(--ha);color:var(--ha);background:transparent;text-shadow:var(--hg)}
+}
