@@ -64,6 +64,7 @@ html[lang="ar"] :is(.s1-head__k,.s1-side__h,.s1-page__n){font-size:var(--fs-micr
 .s1-intro p{margin:0 0 var(--s-2)}
 .s1-intro__k{width:var(--s-10);height:auto}
 @media (max-width:599px){.s1-intro{grid-template-columns:1fr}.s1-intro__k{width:var(--s-9)}}
+.s1-intro__go a{display:inline-block}   /* a wrapped link: its box, not the paragraph, under its centre */
 
 .s1-cal{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-4)}
 .s1-cal fieldset{border:0;margin:0;padding:0;display:grid;gap:var(--s-2)}
