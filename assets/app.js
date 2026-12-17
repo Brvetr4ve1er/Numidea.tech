@@ -1601,6 +1601,8 @@
         var lg = document.querySelector('.navbar .lang');
         var cur = lg && lg.querySelector('a[aria-current]');
         if (!cur) return;
+        // the button first, so Tab from it reaches the two it opens (on the Arabic page it came last and Tab left the list)
+        if (cur !== lg.firstElementChild) lg.insertBefore(cur, lg.firstElementChild);
         var one = window.matchMedia('all');   // every width since the owner's 21st pick (2026-12-17); it was under 1280
         var set = function (open) { lg.classList.toggle('open', open); cur.setAttribute('aria-expanded', open ? 'true' : 'false'); };
         var sync = function () {
