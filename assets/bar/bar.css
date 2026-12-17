@@ -30,3 +30,36 @@
 .nlb[data-nlb]:not([data-on]){min-height:44px;min-width:88px}
 .nlb[data-nlb="query"]:not([data-on]){min-width:223px}
 @media (max-width:440px){.nlb[data-nlb-tight]:not([data-on]){min-width:44px}}
+
+/* the HUD bar (owner, 2026-12-17: la Galerie's chrome on the navbar at the top of the pages). A header opts in with the class « hud »:
+   night ink and faint scanlines in every theme, mono capitals, amber for the live mark, cyan + magenta for the glitch offset, HUD
+   corner brackets drawn in the background (so the host's own ::before/::after stay free). Pilot: la Carte, le Comptoir. */
+.hud{--hud-ink:#16141A;--hud-ink-2:#26222A;--hud-on:#E4DACB;--hud-on-2:#A89B8B;--hud-amber:#F0B05A;--hud-cyan:#5FE3D6;--hud-hot:#D9406E;
+  --hud-line:color-mix(in srgb,var(--hud-on) 22%,transparent);--hud-glitch:1px 0 var(--hud-cyan),-1px 0 var(--hud-hot);--nlb-on:var(--hud-ink);
+  position:relative;padding-inline:max(12px,var(--hud-pad,0px));color:var(--hud-on);border-bottom:1px solid var(--hud-line);
+  background:
+    linear-gradient(var(--hud-amber),var(--hud-amber)) left 6px bottom 0/14px 2px no-repeat,
+    linear-gradient(var(--hud-amber),var(--hud-amber)) left 6px bottom 0/2px 14px no-repeat,
+    linear-gradient(var(--hud-amber),var(--hud-amber)) right 6px bottom 0/14px 2px no-repeat,
+    linear-gradient(var(--hud-amber),var(--hud-amber)) right 6px bottom 0/2px 14px no-repeat,
+    repeating-linear-gradient(0deg,transparent 0 2px,color-mix(in srgb,var(--hud-on) 3%,transparent) 2px 3px),
+    var(--hud-ink)}
+.hud>a:not(.nlb a),.hud .ct-read{font-family:var(--f-mono,var(--font-mono,ui-monospace,monospace));letter-spacing:.14em;text-transform:uppercase;color:var(--hud-on-2)}
+[dir=rtl] .hud>a:not(.nlb a),.hud:lang(ar)>a:not(.nlb a),[dir=rtl] .hud .ct-read{letter-spacing:0}
+@media (max-width:440px){.hud{padding-inline:6px}.hud>a:not(.nlb a){letter-spacing:.02em}}
+.hud .ct-read span+span::before{color:var(--hud-amber)}
+.hud .ct-cur{background:var(--hud-amber)}
+.hud :is(.nlb-lang,.ct-lang){border:0;gap:0}
+.hud :is(.nlb-lang a,.ct-lang a){border:1px solid var(--hud-line);background:transparent;color:var(--hud-on);-webkit-text-fill-color:currentColor}
+.hud .nlb-lang a+a,.hud .ct-lang a+a{border-inline-start:0}
+.hud :is(.nlb-lang a[aria-current],.ct-lang a[aria-current="true"]){background:transparent;color:var(--hud-amber);border-color:var(--hud-line);-webkit-text-fill-color:currentColor;box-shadow:inset 0 -2px 0 var(--hud-amber)}
+.hud .nlb-lang a[aria-current] .nlb-ayn{stroke:currentColor}
+.hud .nlb-btn{border:1px solid var(--hud-line);color:var(--hud-on);font-weight:500;letter-spacing:.14em}
+[dir=rtl] .hud .nlb-btn,.hud:lang(ar) .nlb-btn{letter-spacing:0}
+:is(.hud .nlb-lang a,.hud .ct-lang a,.hud .nlb-btn,.hud>a):focus-visible{outline:2px solid var(--hud-amber);outline-offset:3px}
+@media (hover:hover){
+  .hud>a:not(.nlb a):hover{color:var(--hud-amber);text-shadow:var(--hud-glitch);text-decoration:none}
+  :is(.hud .nlb-lang a,.hud .ct-lang a,.hud .nlb-btn):hover{border-color:var(--hud-amber);color:var(--hud-amber);background:transparent;text-shadow:var(--hud-glitch)}
+  .hud .nlb-btn:hover>*{color:inherit}
+}
+@media (forced-colors:active){.hud{background:Canvas}}
