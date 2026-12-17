@@ -254,7 +254,7 @@ export function lanterne(ctx) {
     <div class="lt-size" role="group" aria-labelledby="lt-size-l"><span class="lt-size__l" id="lt-size-l" data-i18n="door.textSize"></span><button type="button" class="ts-btn" data-ts="0" aria-pressed="true" data-i18n-aria="door.textSize0">A</button><button type="button" class="ts-btn" data-ts="1" aria-pressed="false" data-i18n-aria="door.textSize1">A+</button><button type="button" class="ts-btn" data-ts="2" aria-pressed="false" data-i18n-aria="door.textSize2">A++</button></div><div class="lt-size lt-comfort" role="group" data-i18n-aria="door.comfort"><button type="button" class="cmf-btn" data-cf="calm" aria-pressed="false" data-i18n="door.calm"></button><button type="button" class="cmf-btn" data-cf="contrast" aria-pressed="false" data-i18n="door.contrast"></button></div>
     <ul class="menu__list">${links.map(([href, key]) => `<li><a href="${href}"${href.startsWith('https:') ? ext : ''}><span data-i18n="${key}"></span>${href.startsWith('https:') ? '<span class="sr" data-i18n="case.newTab"></span>' : ''}</a></li>`).join('')}</ul>
   </dialog>`;
-  /* the Studio's wordmark (hub/src/page.html), to the site's root as its name says (« Numidea Labs, le site ») */
+  /* the Studio's wordmark (hub/src/page.html), to the site's root as its name says (« Numedia Labs, le site ») */
   /* the site's doors (2026-11-28, thread "navbar for all ages", owner's pick « doors on top, chapters below »): the
      Studio's command bar (hub/src/page.html, .cmd-bar in hub/style.css) on the masthead's first row beside the mark,
      the Lanterne's door lit; the page's own links (mast__back, mast__title, mast__nav) are the row under it. Under
@@ -262,7 +262,7 @@ export function lanterne(ctx) {
   const DOORS = [['../#work', 'travaux'], ['../#pricing', 'tarifs'], ['./', 'lanterne'], ['../', 'atelier'], ['../#contact', 'contact']];
   const doorBar = `<nav class="cmd-bar lt-doors" data-i18n-aria="door.aria">${DOORS.map(([href, k]) => `<a class="cmd-slab" href="${href}"${k === 'lanterne' ? ' aria-current="true"' : ''} data-i18n="door.${k}.label"></a>`).join('')}</nav>`;
   const doorList = `<ul class="menu__doors">${[...DOORS.slice(0, 4), ['../bible/', 'bible'], DOORS[4]].map(([href, k]) => `<li><a class="menu__door" href="${href}"${k === 'lanterne' ? ' aria-current="true"' : ''}><span data-i18n="door.${k}.label"></span><small data-i18n="door.${k}.sub"></small></a></li>`).join('')}</ul>`;
-  const WM = `<a class="st-wm mast__word" href="../../" data-i18n-aria="nav.home" dir="ltr"><span class="st-wm__t"><span>NUMIDEA</span> <span class="st-wm__l">LABS</span></span><span class="st-wm__kana" aria-hidden="true" lang="ja">ヌミディア・ラボ</span></a>
+  const WM = `<a class="st-wm mast__word" href="../../" data-i18n-aria="nav.home" dir="ltr"><span class="st-wm__t"><span>NUMEDIA</span> <span class="st-wm__l">LABS</span></span><span class="st-wm__kana" aria-hidden="true" lang="ja">ヌメディア・ラボ</span></a>
   ${doorBar}`;
   /* an atlas's and the toolbox's foot: the shelf's colophon (hub/src/lanterne/shelf.html) without its skyline; the way
      home, the Librairie, the Studio, the world, the prices and WhatsApp (L-16) */
@@ -278,7 +278,7 @@ export function lanterne(ctx) {
   <div class="st-wrap">${before || ''}
   <div class="st-foot__in">
     <span class="st-label st-foot__ok" aria-hidden="true" lang="ja">奥付</span>
-    <a class="st-wm st-wm--foot" href="../../" data-i18n-aria="nav.home" dir="ltr"><span class="st-wm__t"><span>NUMIDEA</span> <span class="st-wm__l">LABS</span></span><span class="st-wm__kana" aria-hidden="true" lang="ja">ヌミディア・ラボ</span></a>
+    <a class="st-wm st-wm--foot" href="../../" data-i18n-aria="nav.home" dir="ltr"><span class="st-wm__t"><span>NUMEDIA</span> <span class="st-wm__l">LABS</span></span><span class="st-wm__kana" aria-hidden="true" lang="ja">ヌメディア・ラボ</span></a>
     <p class="st-foot__line"><span data-i18n="footer.line"></span></p>
     ${footLinks(false)}
     <span class="st-seal st-seal--fill st-foot__seal" aria-hidden="true" lang="ja">印</span>

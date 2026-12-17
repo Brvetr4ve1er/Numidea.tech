@@ -1,5 +1,5 @@
 /* ============================================================
-   NUMIDEA LABS — the price guide (tarifs/, en/tarifs/, ar/tarifs/): the
+   NUMEDIA LABS — the price guide (tarifs/, en/tarifs/, ar/tarifs/): the
    rules this page alone needs. Everything it shares with the home page
    (the navbar, the tiers, the estimator, the market table, the FAQ
    entries) is styles.css's, loaded before this file; the themes are
@@ -97,7 +97,7 @@ html[dir="rtl"] .t-ans-n{letter-spacing:0;text-transform:none}
 /* their titles, an h3 under the part's h2 (h4 on the home's folded panel) */
 .md-card h3{font-family:var(--font-display);font-weight:600;font-size:var(--t-title);line-height:1.2;letter-spacing:-.01em;color:var(--ice);text-wrap:balance}
 html[dir="rtl"] .md-card h3{font-family:var(--font-ar-display)}
-/* the table's rows are cards on a phone (styles.css): Numidea's figure and
+/* the table's rows are cards on a phone (styles.css): Numedia's figure and
    Algeria's, the comparison that matters, come first */
 @media (max-width:959px){.mk-table tbody th{order:-3}.mk-table td.mk-nl{order:-2}.mk-table td[data-mk="dz"]{order:-1}}
 
@@ -290,7 +290,7 @@ html[dir="rtl"] .t-pl::after{text-align:start;
    gone here, and the table's four columns (a fourth of them cut off on every
    tablet) with it. Each figure carries a thin bar along the foot of its row on
    the chart's own logarithmic scale (the cell's --lo and --w, written by
-   scripts/build-tarifs.mjs from the cell's own range): Numidea's in teal, the
+   scripts/build-tarifs.mjs from the cell's own range): Numedia's in teal, the
    markets' faint, a range with no ceiling fading out. ---- */
 @media screen and (max-width:959px){
   #market .mkv{display:none}

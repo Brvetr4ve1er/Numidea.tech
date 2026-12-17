@@ -1,4 +1,4 @@
-/* Numidea Labs — the arcade: « La route de Kūro » (the 404's game, assets/arcade/arcade.js). Level 2, 2026-11-30.
+/* Numedia Labs — the arcade: « La route de Kūro » (the 404's game, assets/arcade/arcade.js). Level 2, 2026-11-30.
    The lost page ran off through the Casbah at night; Kūro runs after it, to the workshop that stayed open.
    The choice is the game (owner, 2026-11-30: « voir un joueur décider de monter sur les toits parce qu'il a compris ce
    qu'il pouvait y gagner »). Three times the street forks under a market awning: land on the awning and it throws Kūro
@@ -361,7 +361,7 @@
         var bx = END - s + 30;
         if (bx < LW + 220) { x.fillStyle = '#1a1510'; x.fillRect(bx, GY - 160, 200, 160); x.beginPath(); x.moveTo(bx - 10, GY - 160); x.lineTo(bx + 100, GY - 206); x.lineTo(bx + 210, GY - 160); x.fill();
           x.fillStyle = '#ffcf7a'; x.fillRect(bx + 24, GY - 118, 40, 34); x.fillRect(bx + 130, GY - 118, 40, 34); x.fillStyle = '#ffe2a6'; x.fillRect(bx + 80, GY - 80, 40, 80);
-          x.fillStyle = '#c0392b'; x.font = '900 18px "Archivo Condensed",sans-serif'; x.textAlign = 'center'; x.fillText('NUMIDEA', bx + 100, GY - 134); }
+          x.fillStyle = '#c0392b'; x.font = '900 18px "Archivo Condensed",sans-serif'; x.textAlign = 'center'; x.fillText('NUMEDIA', bx + 100, GY - 134); }
         x.fillStyle = 'rgba(14,16,48,' + (0.05 + 0.25 * nt) + ')'; x.fillRect(-10, -10, LW + 20, LH + 20);
         // particles, then the impact words
         parts = parts.filter(function (q) { q.life -= dt; q.vy += 900 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.r += dt * 8;

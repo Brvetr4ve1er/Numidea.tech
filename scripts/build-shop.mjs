@@ -15,7 +15,7 @@ import { copyFileSync } from 'node:fs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'shop');
 const BASE = 'https://tr4velerz.studio/';
-const NUMIDEA = 'https://www.numedialab.dev/';
+const NUMEDIA = 'https://www.numedialab.dev/';
 const LANGS = ['fr', 'en', 'ar'];
 const PRE = { fr: '', en: 'en/', ar: 'ar/' };
 const CHECK = process.argv.includes('--check');
@@ -38,9 +38,9 @@ function kwh(m) {
 
 const T = {
   fr: {
-    store: 'Tr4velerz Studio', tag: 'La boutique de l’univers Numidea',
+    store: 'Tr4velerz Studio', tag: 'La boutique de l’univers Numedia',
     heroK: 'Comptoir des voyageurs', heroH: 'Choisis ta porte',
-    heroSay: 'Salut, voyageur. Moi c’est Kūro. Ici on vend les objets de l’univers Numidea : vêtements, mangas, jeux, applis et gadgets. Choisis une porte, je te suis.',
+    heroSay: 'Salut, voyageur. Moi c’est Kūro. Ici on vend les objets de l’univers Numedia : vêtements, mangas, jeux, applis et gadgets. Choisis une porte, je te suis.',
     doors: 'Les portes', open: 'Ouvert', soon: 'Bientôt', enter: 'Entrer',
     showcase: 'En vitrine', how: 'Comment commander',
     steps: [
@@ -60,7 +60,7 @@ const T = {
     send: 'Envoyer la commande sur WhatsApp', sent: 'WhatsApp s’ouvre avec ta commande. Si rien ne s’ouvre, copie le message ci-dessous.',
     copy: 'Copier le message', copied: 'Copié',
     ref: 'Commande', msgHi: 'Bonjour Tr4velerz ! Je voudrais commander :',
-    need: 'Il manque :', from: 'Un projet de', numidea: 'Numidea Labs', map: 'La Carte du monde Numidea',
+    need: 'Il manque :', from: 'Un projet de', numidea: 'Numedia Labs', map: 'La Carte du monde Numedia',
     preview: 'Aperçu', previewNote: 'Aperçu dessiné à partir des illustrations de Kūro : la photo du vrai produit arrive avec le prix.',
     pSayReady: 'Ajoute-le au sac et envoie-le sur WhatsApp : on confirme tout avec toi, et tu paies à la livraison.',
     pSayTeaser: 'Pas encore en vente. Laisse-moi ton numéro sur WhatsApp et je te préviens le jour où il arrive.',
@@ -70,9 +70,9 @@ const T = {
     langName: 'Français', skip: 'Aller au contenu', da: 'DA',
   },
   en: {
-    store: 'Tr4velerz Studio', tag: 'The store of the Numidea world',
+    store: 'Tr4velerz Studio', tag: 'The store of the Numedia world',
     heroK: 'The travellers’ counter', heroH: 'Pick your door',
-    heroSay: 'Hi, traveller. I’m Kūro. This is where the objects of the Numidea world are sold: clothing, manga, games, apps and gadgets. Pick a door and I’ll follow you.',
+    heroSay: 'Hi, traveller. I’m Kūro. This is where the objects of the Numedia world are sold: clothing, manga, games, apps and gadgets. Pick a door and I’ll follow you.',
     doors: 'The doors', open: 'Open', soon: 'Soon', enter: 'Enter',
     showcase: 'In the window', how: 'How to order',
     steps: [
@@ -92,7 +92,7 @@ const T = {
     send: 'Send the order on WhatsApp', sent: 'WhatsApp opens with your order. If nothing opens, copy the message below.',
     copy: 'Copy the message', copied: 'Copied',
     ref: 'Order', msgHi: 'Hi Tr4velerz! I would like to order:',
-    need: 'Missing:', from: 'A project by', numidea: 'Numidea Labs', map: 'The Numidea world map',
+    need: 'Missing:', from: 'A project by', numidea: 'Numedia Labs', map: 'The Numedia world map',
     preview: 'Preview', previewNote: 'A preview drawn from Kūro’s illustrations: the photo of the real product comes with the price.',
     pSayReady: 'Add it to your bag and send it on WhatsApp: we confirm everything with you, and you pay on delivery.',
     pSayTeaser: 'Not on sale yet. Leave me your number on WhatsApp and I’ll tell you the day it arrives.',
@@ -124,7 +124,7 @@ const T = {
     send: 'أرسل الطلب على واتساب', sent: 'يُفتح واتساب مع طلبك. إن لم يُفتح شيء، انسخ الرسالة أدناه.',
     copy: 'انسخ الرسالة', copied: 'نُسخت',
     ref: 'الطلب', msgHi: 'مرحبًا Tr4velerz! أود أن أطلب:',
-    need: 'ينقص:', from: 'مشروع من', numidea: 'Numidea Labs', map: 'خريطة عالم نوميديا',
+    need: 'ينقص:', from: 'مشروع من', numidea: 'Numedia Labs', map: 'خريطة عالم نوميديا',
     preview: 'معاينة', previewNote: 'معاينة مرسومة من رسومات كورو: صورة المنتج الحقيقي تصل مع السعر.',
     pSayReady: 'أضفه إلى حقيبتك وأرسله على واتساب: نؤكد كل شيء معك، وتدفع عند الاستلام.',
     pSayTeaser: 'ليس للبيع بعد. اترك لي رقمك على واتساب وسأخبرك يوم وصوله.',
@@ -183,8 +183,8 @@ function foot(l) {
   const t = T[l];
   return `<footer class="foot">
   <img class="foot__cat" src="/assets/kuro/leave.webp" width="240" height="209" alt="" loading="lazy">
-  <p class="foot__from">${t.from} <a href="${NUMIDEA}${l === 'fr' ? '' : l + '/'}?from=tr4velerz">${t.numidea}</a></p>
-  <p class="foot__links"><a href="${NUMIDEA}carte/?from=tr4velerz">${t.map}</a> · <span dir="ltr">tr4velerz.studio</span></p>
+  <p class="foot__from">${t.from} <a href="${NUMEDIA}${l === 'fr' ? '' : l + '/'}?from=tr4velerz">${t.numidea}</a></p>
+  <p class="foot__links"><a href="${NUMEDIA}carte/?from=tr4velerz">${t.map}</a> · <span dir="ltr">tr4velerz.studio</span></p>
 </footer>
 </body>
 </html>
@@ -427,11 +427,11 @@ function sitemap() {
 }
 
 
-/* ---- Numidea's shop window (owner pick, survey round 2, 2026-11-29: peek a) ----
+/* ---- Numedia's shop window (owner pick, survey round 2, 2026-11-29: peek a) ----
    Three cards under the home portals of www.numedialab.dev, built from this catalogue: the showcase products
    first, then the next sections still in the works. Writes the French markup into index.html between the
    tr4-window markers, the three dictionaries' tr4win.* keys into assets/i18n/{fr,en,ar}.js between theirs, and
-   copies the pictures it needs to assets/tr4/ (Numidea's CSP serves images from its own origin only).
+   copies the pictures it needs to assets/tr4/ (Numedia's CSP serves images from its own origin only).
    en/ and ar/ are then baked by build-lang.mjs as usual. The links stay the French store paths, like the portals. */
 const SITE = join(ROOT, '..');
 const W = {

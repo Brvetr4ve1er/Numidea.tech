@@ -603,8 +603,8 @@ export const PROJECTS = [
     ],
     type: ['Space Grotesk', 'Space Mono'],
     context: {
-      fr: "Notre propre boutique : elle commence par un produit, payé à la livraison, et deviendra la maison des vêtements, des mangas, des stickers et des boutiques d’applications et de jeux de Numidea.",
-      en: "Our own store: it starts with one product, paid on delivery, and will become the home of Numidea’s clothing, mangas, stickers and app and game stores.",
+      fr: "Notre propre boutique : elle commence par un produit, payé à la livraison, et deviendra la maison des vêtements, des mangas, des stickers et des boutiques d’applications et de jeux de Numedia.",
+      en: "Our own store: it starts with one product, paid on delivery, and will become the home of Numedia’s clothing, mangas, stickers and app and game stores.",
       ar: "متجرنا الخاص: يبدأ بمنتج واحد يُدفع ثمنه عند الاستلام، وسيصبح بيت ملابس نوميديا ومانغاتها وملصقاتها ومتاجر تطبيقاتها وألعابها.",
     },
     gains: [
@@ -649,7 +649,7 @@ export const PROJECTS = [
     // never from the live host; its link is the home page, relative like
     // WorkspaceHQ's, so the browser bar shows the published address.
     slug: 'numidea',
-    name: 'Numidea Labs',
+    name: 'Numedia Labs',
     url: '../',
     status: 'own',
     pages: [
@@ -737,7 +737,7 @@ export const PROJECTS = [
 export const UI = {
   fr: {
     dir: 'ltr', studio: 'Dossier au Studio →', book: 'Livre de marque →',
-    title: 'Nos réalisations web, projet par projet — Numidea Labs',
+    title: 'Nos réalisations web, projet par projet — Numedia Labs',
     desc: "Sites livrés en Algérie et en France, captures à l'appui\u202f: pages, version mobile, système visuel et lien vers le site en ligne.",
     crumb: 'Réalisations', crumbNav: "Fil d’Ariane", langs: 'Langue', kicker: 'En détail',
     h1: 'Nos réalisations, <em>livrable par livrable.</em>',
@@ -754,11 +754,11 @@ export const UI = {
     role: { accent: 'Accent', ink: 'Texte', muted: 'Secondaire', surface: 'Surface', ground: 'Fond', highlight: 'Relief', night: 'Mode sombre', cta: 'Action' },
     viewer: 'Capture agrandie', close: 'Fermer', zoomIn: 'Toucher pour agrandir', zoomOut: 'Toucher pour ajuster à l’écran', tech: 'Fiche technique',
     altDesk: '{name}, page {label} ({path})\u202f: capture du site en\u00a0ligne sur un écran de 1440\u00a0px', altPhone: '{name}, page {label}\u202f: capture du site en\u00a0ligne sur un téléphone',
-    captured: 'Captures du site en\u00a0ligne', back: '← Retour à Numidea Labs', contact: 'Un projet à poser sur la table\u202f?', contactCta: 'Demander mon Aperçu gratuit →',
+    captured: 'Captures du site en\u00a0ligne', back: '← Retour à Numedia Labs', contact: 'Un projet à poser sur la table\u202f?', contactCta: 'Demander mon Aperçu gratuit →',
   },
   en: {
     dir: 'ltr', studio: 'The Studio’s case file →', book: 'Brand book →',
-    title: 'Our web projects, one by one — Numidea Labs',
+    title: 'Our web projects, one by one — Numedia Labs',
     desc: 'Sites delivered in Algeria and France, screenshots included: pages, mobile version, visual system and a link to the live site.',
     crumb: 'Work', crumbNav: 'Breadcrumb', langs: 'Language', kicker: 'In detail',
     h1: 'Our work, <em>piece by piece.</em>',
@@ -775,11 +775,11 @@ export const UI = {
     role: { accent: 'Accent', ink: 'Text', muted: 'Secondary', surface: 'Surface', ground: 'Ground', highlight: 'Highlight', night: 'Dark mode', cta: 'Action' },
     viewer: 'Enlarged screenshot', close: 'Close', zoomIn: 'Tap to zoom', zoomOut: 'Tap to fit the screen', tech: 'Technical sheet',
     altDesk: '{name}, {label} page ({path}): screenshot of the live site on a 1440\u00a0px screen', altPhone: '{name}, {label} page: screenshot of the live site on a phone',
-    captured: 'Captured from the live site', back: '← Back to Numidea Labs', contact: 'Have a project in mind?', contactCta: 'Request my free Preview →',
+    captured: 'Captured from the live site', back: '← Back to Numedia Labs', contact: 'Have a project in mind?', contactCta: 'Request my free Preview →',
   },
   ar: {
     dir: 'rtl', studio: 'الملف في الاستوديو ←', book: 'دليل الهوية ←', // AR review: ui.studio, ui.book (2026-11-23)
-    title: 'أعمالنا على الويب، مشروعاً بمشروع — Numidea Labs',
+    title: 'أعمالنا على الويب، مشروعاً بمشروع — Numedia Labs',
     desc: 'مواقع سُلِّمت في الجزائر وفرنسا، مع لقطات شاشة: الصفحات، ونسخة الهاتف، والنظام البصري، ورابط الموقع على الإنترنت.',
     crumb: 'الأعمال', crumbNav: 'مسار التنقّل', langs: 'اللغة', kicker: 'بالتفصيل',
     h1: 'الأعمال، <em>بنداً ببند.</em>',
@@ -796,6 +796,6 @@ export const UI = {
     role: { accent: 'لون مميّز', ink: 'النص', muted: 'ثانوي', surface: 'سطح', ground: 'خلفية', highlight: 'إبراز', night: 'الوضع الداكن', cta: 'إجراء' },
     viewer: 'لقطة مكبّرة', close: 'إغلاق', zoomIn: 'المس للتكبير', zoomOut: 'المس للملاءمة مع الشاشة', tech: 'البطاقة التقنية', // AR review: ui.zoomIn, ui.zoomOut, ui.tech
     altDesk: '{name}، صفحة {label} ({path}): لقطة من الموقع على\u00a0الإنترنت على شاشة بعرض 1440\u00a0بكسل', altPhone: '{name}، صفحة {label}: لقطة من الموقع على\u00a0الإنترنت على هاتف',
-    captured: 'لقطات من الموقع على\u00a0الإنترنت', back: '→ العودة إلى Numidea Labs', contact: 'مشروع تريد وضعه على الطاولة؟', contactCta: 'اطلب معاينتك المجانية ←',
+    captured: 'لقطات من الموقع على\u00a0الإنترنت', back: '→ العودة إلى Numedia Labs', contact: 'مشروع تريد وضعه على الطاولة؟', contactCta: 'اطلب معاينتك المجانية ←',
   },
 };

@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — links between the site's pages carry the visitor's
+   Numedia Labs — links between the site's pages carry the visitor's
    ad parameters (ref, utm_*, fbclid, gclid) and an explicit ?lang=, and
    the page a visitor is about to open is fetched while they reach for it.
    Loaded on every page that links to another (index and tarifs/ in each

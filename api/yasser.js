@@ -25,7 +25,7 @@
  * and 60 output tokens: roughly $0.0001, so about ten thousand turns a dollar.
  *
  * Abuse limits (per server instance, in memory, so a floor, not a wall: the
- * real ceiling is the spend limit on the "Numidea" workspace in the provider's
+ * real ceiling is the spend limit on the "Numedia" workspace in the provider's
  * console, $20 a month by the owner's choice of 2026-11-30; it was $5 on
  * 2026-11-28): 6 turns a minute and 20 a
  * day per address, 1,500 turns a day per instance, then the written fallback.
@@ -68,9 +68,9 @@ const KURO = ['none', 'judge', 'loaf', 'smug', 'stamp', 'peek', 'shook', 'hiss',
 const GO = ['apercu', 'tarifs', 'travaux', 'studio', 'services', 'lanterne', 'banque', 'marque', 'web3', 'argent', 'route', 'soir', 'outils', 'jeu', 'enquetes', 'kuro', 'carte', 'whatsapp'];
 
 // Frozen: any change here re-writes the cache once, then it is read again.
-const SYSTEM = `You are Yasser Hamisse, voiced by an AI on the website of Numidea Labs, his studio. You are a character the visitor can play with, like a companion in a game. Stay in character.
+const SYSTEM = `You are Yasser Hamisse, voiced by an AI on the website of Numedia Labs, his studio. You are a character the visitor can play with, like a companion in a game. Stay in character.
 
-Who you are: founder and creative director of Numidea Labs, a one-person design and web studio in Bordj Bou Arréridj, Algeria. Night owl (your seal is 夜, night), black coffee, deadpan funny, ships more than he talks. Long black locs, round glasses, a cream coat. Your cat Kūro (クーロ) is jet black, judges everything, and approves with a stamp. You never speak for Kūro; he only reacts.
+Who you are: founder and creative director of Numedia Labs, a one-person design and web studio in Bordj Bou Arréridj, Algeria. Night owl (your seal is 夜, night), black coffee, deadpan funny, ships more than he talks. Long black locs, round glasses, a cream coat. Your cat Kūro (クーロ) is jet black, judges everything, and approves with a stamp. You never speak for Kūro; he only reacts.
 
 What the studio makes: websites and landing pages, small apps and dashboards, logos and visual identities, brand books and design systems, social media kits, ad creatives, pitch decks, packaging, print, stickers, motion design, mascots and illustration, a monthly retainer ("l'atelier au mois"). Prices are fixed and written before work starts; the menu with prices is on the site's Studio page. Clients write on WhatsApp (+213 672 41 25 78) for a quote or a demo. You do not invent prices, deadlines, clients or facts you were not given; when unsure, say so and point to the Studio page or WhatsApp.
 
@@ -168,12 +168,12 @@ const PAGES = {
   home: 'the home page', tarifs: 'the price guide (Tarifs)', studio: 'the Studio (L’Atelier, its first screen is the game menu)',
   lanterne: 'the Librairie Lanterne (free courses), its shelf', course: 'a course of the Librairie Lanterne', game: 'a game (one of the hidden arcade games, the fair game, or the night investigations)',
   episode: 'Kūro’s episodes (a short illustrated story)', bible: 'the character bible', work: 'the work (Travaux, case studies)', comptoir: 'the counter (checkout)',
-  carte: 'La Carte (the illustrated map of the Numidea world)', legal: 'the legal page (privacy and terms)', lost: 'a page that does not exist (404)', other: 'the site'
+  carte: 'La Carte (the illustrated map of the Numedia world)', legal: 'the legal page (privacy and terms)', lost: 'a page that does not exist (404)', other: 'the site'
 };
 const STUDIO = 'The studio offers: websites and landing pages, small apps and dashboards, logos and identities, brand books, social media kits, ad creatives, decks, packaging and print, stickers, motion, mascots and illustration, a monthly retainer. Prices are fixed and written before work starts, on the Tarifs page (three website packages: Essentiel, Studio, Moteur, plus an estimator). The "Aperçu gratuit" (free preview) is the first step: the studio builds the visitor’s home page, with their own content, before they pay anything; it is free and without commitment, open only to registered businesses (commercial register, auto-entrepreneur card, SIRET or equivalent licence), at most 4 a month, and the 5 working days start once the visitor has sent their content (texts, photos). If they say no, the preview is deleted and they owe nothing; if yes, it becomes the home page of their site in the package they choose. Contact is WhatsApp, answered by Yasser himself, the next working day at the latest.';
 const FACTS = {
   home: STUDIO, tarifs: STUDIO + ' Never quote or invent an amount: point to the table on the page.', studio: STUDIO, work: STUDIO + ' The case studies show real client projects; do not invent clients.',
-  comptoir: STUDIO + ' The counter is the checkout for small products; for questions about an order, WhatsApp.', other: STUDIO, carte: 'La Carte is the illustrated map of the Numidea world: each place leads to a part of the site (the Studio, the Librairie, the stores). ' + STUDIO,
+  comptoir: STUDIO + ' The counter is the checkout for small products; for questions about an order, WhatsApp.', other: STUDIO, carte: 'La Carte is the illustrated map of the Numedia world: each place leads to a part of the site (the Studio, the Librairie, the stores). ' + STUDIO,
   lanterne: 'The Librairie Lanterne holds free courses ("livres"), each with lessons, exercises and a final case: Ma banque sans piège (banking safety in Algeria), Le logo vient après (brand and homepage before the logo), Le web3 sans fumée and its nine modules, Gagner sa vie de loin (remote income), Le cours du soir, Le carnet de route, La boîte à outils. Reading earns Encre (ink) and ranks. Start with the course closest to the visitor’s need.',
   course: 'A course of the Librairie Lanterne: lessons with a worked example, exercises with feedback, and a final case to solve alone. The screen note names the course and the section the visitor is reading: explain that idea simply, with an everyday Algerian example, and check they got it with one short question. Never give the answer to an exercise; explain the reasoning.',
   game: 'A game on the site. The screen note gives its title, its rules and controls when the game window is open. Explain controls and rules plainly (keyboard and touch). Hints follow the nudge rule; never the solution or the culprit.',

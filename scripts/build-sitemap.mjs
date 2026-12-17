@@ -48,7 +48,7 @@ const xhtml = (l, href) => `    <xhtml:link rel="alternate" hreflang="${l}" href
 // pages: the published set; check.mjs passes PAGES plus legal/ to check the
 // legal page's entry before it is published
 // the published pages that are noindex, so not in the sitemap: 404.html, the old manual (a stub since 2026-11-21) and
-// the Numidea brand book, a draft (0.1) unlinked until the owner signs it off (Q-04, 2026-11-24: it stays at its address).
+// the Numedia brand book, a draft (0.1) unlinked until the owner signs it off (Q-04, 2026-11-24: it stays at its address).
 // The brand exploration (hub/brand/exploration/) was deleted on 2026-12-15 (owner: "delete the dead pages").
 // La Carte (carte/, 2026-11-28): noindex until a store behind one of its seals opens; ?lang= like the scene
 export const NOINDEX_PAGES = ['404.html', 'comptoir/index.html', 'comptoir/conditions/index.html', 'carte/index.html', 'hub/manuel.html', 'hub/brand/numidea/index.html'];

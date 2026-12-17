@@ -152,7 +152,7 @@ const CARDS = {
     faces: ['400 20px "Press Start 2P"', '400 120px VT323'],
     kicker: 'Personal ops console · v3', coin: '[ insert coin ]',
     title: 'Your codebase,<br>now <em>playable.</em>', sub: 'An arcade cabinet for your codebase',
-    foot: 'The code is public on GitHub · by br4vetr4veler · Numidea Labs',
+    foot: 'The code is public on GitHub · by br4vetr4veler · Numedia Labs',
   },
   // « Ma banque, sans piège » (2026-11-28), the eighth Librairie book: its
   // cover drawing at the end (Yasser, Kūro and the red hook on the phone),

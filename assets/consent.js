@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — the measurement consent card (2026-11-27).
+   Numedia Labs — the measurement consent card (2026-11-27).
 
    The Google tag (scripts/lib/gtag.mjs) starts with every Consent Mode
    signal denied. This card is the only place it can change, and only for

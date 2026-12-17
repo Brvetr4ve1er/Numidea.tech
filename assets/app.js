@@ -1,5 +1,5 @@
 /* ============================================================
-   NUMIDEA LABS — interactions
+   NUMEDIA LABS — interactions
    i18n (the page's one language, assets/i18n/<lang>.js), nav, scroll
    progress, reveal-on-scroll, mobile menu, contact form states.
    No dependencies. Respects prefers-reduced-motion.
@@ -40,7 +40,7 @@
      ESTIMATE declaration below to the first line that is two spaces and
      the closing of that function call.
 
-     Numidea's own prices, set in dinars. The market table (section 14) puts
+     Numedia's own prices, set in dinars. The market table (section 14) puts
      the Algerian market beside them (Onyxlab Baromètre 2026 grid and the
      2026 DZ agency surveys, from freelance confirmé to agency): some tiers
      sit inside that range and some above its top, and the page says so.
@@ -51,7 +51,7 @@
      card lists as part of the tier is in its base price (incl): the
      estimator shows those options as included and adds nothing for them. An
      earlier version claimed this and was wrong — the defaults sat 30-60k
-     below the cards. The market table reads its Numidea column from here
+     below the cards. The market table reads its Numedia column from here
      too, so if a tier moves, move it here and nowhere else.
 
      opts, where a type sets it, names the options that apply to it: an
@@ -1971,9 +1971,9 @@
       /* -- market: every range in the table as a bar on one logarithmic price
          scale (from 40 000 to 10 000 000 DA, widened if a figure ever falls
          outside; a € or $ range sits where it converts to at the official
-         rate, FX), Numidea first and in the accent, the three markets in one
-         neutral, and Numidea's range carried down through each group as a
-         band: the point is where Numidea sits among them, for every kind of
+         rate, FX), Numedia first and in the accent, the three markets in one
+         neutral, and Numedia's range carried down through each group as a
+         band: the point is where Numedia sits among them, for every kind of
          project. The bars never move with the currency (converting
          multiplies by a constant, which on a log scale only slides the
          labels); the gridlines and their labels do.
@@ -2029,7 +2029,7 @@
             head.appendChild(nv);
             box.appendChild(head);
             box.appendChild(gl);
-            // Numidea's range, carried down through the group's lanes
+            // Numedia's range, carried down through the group's lanes
             var nb = el('b', 'mkv-nb');
             nb.style.insetInlineStart = pc(at(nr[0]));
             nb.style.inlineSize = pc(at(nr[1]) - at(nr[0]));
@@ -2120,7 +2120,7 @@
               });
               g.gl.appendChild(g.nb);
             });
-            // Numidea's own range is written out in each group's heading; the
+            // Numedia's own range is written out in each group's heading; the
             // markets' are one hover away, and all of them are in the table
             vals.forEach(function (o) { if (o.head) o.head.textContent = text(o, c); });
           };
@@ -2206,8 +2206,8 @@
 
     /* ---------------- 14 · market comparison ----------------
        Native figures live in the markup, so the table reads correctly with JS
-       off. This converts them on request and computes the Numidea column from
-       PRICE_MODEL — the table cannot quote a Numidea price the tier cards and
+       off. This converts them on request and computes the Numedia column from
+       PRICE_MODEL — the table cannot quote a Numedia price the tier cards and
        the estimator disagree with.
        FX: Bank of Algeria official rate, 10 November 2026 (1 € = 152.37,
        1 $ = 136.13, as the Algerian press printed the bank's table). Rounded,

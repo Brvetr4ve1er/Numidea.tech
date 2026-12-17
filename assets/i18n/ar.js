@@ -1,5 +1,5 @@
 /* ============================================================
-   NUMIDEA LABS — the Arabic dictionary (one language per file).
+   NUMEDIA LABS — the Arabic dictionary (one language per file).
    index.html loads fr.js, en/ loads en.js, ar/ loads ar.js, each just
    before assets/app.js, which reads window.I18N for the strings it builds
    at runtime (the estimator's labels, the WhatsApp opening line, the
@@ -14,12 +14,12 @@
    ============================================================ */
 var I18N = {
   dir: 'rtl',
-  title: 'إنشاء مواقع ويب في الجزائر | Numidea Labs',
+  title: 'إنشاء مواقع ويب في الجزائر | Numedia Labs',
   'meta.desc': 'إنشاء مواقع ويب بالعربية والفرنسية والإنجليزية، من 90 000 دج. شاهد الصفحة الرئيسية لموقعك قبل أن تدفع. استوديو ويب في برج بوعريريج، الجزائر.',
-  'meta.ogTitle': 'Numidea Labs — شاهد الصفحة الرئيسية لموقعك الجديد قبل أن تدفع',
+  'meta.ogTitle': 'Numedia Labs — شاهد الصفحة الرئيسية لموقعك الجديد قبل أن تدفع',
   'meta.ogDesc': 'استوديو ويب في برج بوعريريج. للشركات المسجّلة، وقبل أيّ دفع، نبني الصفحة الرئيسية لموقعك الجديد بمحتواك أنت خلال 5 أيام عمل — 4 في الشهر كحدّ أقصى. مواقع بالعربية والفرنسية والإنجليزية.',
   'meta.twDesc': 'صفحتك الرئيسية، بمحتواك أنت، خلال 5 أيام عمل. مجّاناً ودون التزام، للشركات المسجّلة، 4 في الشهر كحدّ أقصى.',
-  'meta.ogAlt': 'Numidea Labs — «موقعك، قبل أن تدفع.» المعاينة: صفحتك الرئيسية قبل أن تدفع، فوق نقش لقوس تراجان في تيمقاد',
+  'meta.ogAlt': 'Numedia Labs — «موقعك، قبل أن تدفع.» المعاينة: صفحتك الرئيسية قبل أن تدفع، فوق نقش لقوس تراجان في تيمقاد',
   'nav.about': 'معاينة مجانية', 'nav.services': 'الخدمات', 'nav.work': 'الأعمال',
   'nav.team': 'المؤسّس', 'nav.faq': 'الأسئلة', 'nav.contact': 'تواصل',
   'offer.kicker': 'تصميم مواقع الويب\u00a0· برج بوعريريج، الجزائر',
@@ -49,7 +49,7 @@ var I18N = {
   'work.sheet': 'تفاصيل المشروع',
   'scene.cta': 'اطّلع على الأعمال بالتفصيل <span aria-hidden="true">←</span>',
   'founder.kicker': 'المؤسّس', 'founder.title': 'من يبني <em>موقعك.</em>',
-  'founder.lead': 'خلف <bdi>Numidea Labs</bdi> يد واحدة: مؤسّس يصمّم ويبرمج ويسلّم بنفسه. وينضمّ إليه مستقلّون حين يتطلّب المشروع ذلك.',
+  'founder.lead': 'خلف <bdi>Numedia Labs</bdi> يد واحدة: مؤسّس يصمّم ويبرمج ويسلّم بنفسه. وينضمّ إليه مستقلّون حين يتطلّب المشروع ذلك.',
   'founder.role': 'مصمّم غرافيك ومطوّر ويب\u00a0· المؤسّس', 'founder.years': '6 سنوات',
   'founder.langs': 'الفرنسية C2\u00a0· الإنجليزية C1\u00a0· العربية لغة أم',
   'founder.xp': 'الخبرة',
@@ -108,11 +108,11 @@ var I18N = {
   'form.copy': 'نسخ رسالتي',
   'form.copied': 'نُسخت رسالتك. الصقها في بريد إلكتروني جديد إلى العنوان أعلاه.',
   'form.copyFail': 'تعذّر النسخ: رسالتك محدَّدة، انسخها بنفسك.',
-  'form.subjPrev': 'Numidea Labs · معاينة · ', 'form.subjEst': 'Numidea Labs · تقدير · ', 'form.subj': 'Numidea Labs · تواصل · ', 'form.subjBriefB': 'Numidea Labs · بطاقة العلامة · ', 'form.subjBriefW': 'Numidea Labs · بطاقة الويب3 · ',
+  'form.subjPrev': 'Numedia Labs · معاينة · ', 'form.subjEst': 'Numedia Labs · تقدير · ', 'form.subj': 'Numedia Labs · تواصل · ', 'form.subjBriefB': 'Numedia Labs · بطاقة العلامة · ', 'form.subjBriefW': 'Numedia Labs · بطاقة الويب3 · ',
   'founder.frPill': 'الفرنسية <bdi>C2</bdi>', 'founder.enPill': 'الإنجليزية <bdi>C1</bdi>',
   'theme.arcanum': 'أركانوم', 'theme.daylight': 'نهاري', 'theme.toArcanum': 'التبديل إلى أركانوم (داكن)', 'theme.toDaylight': 'التبديل إلى النهاري (فاتح)',
   'ui.newTab': ' (يفتح في تبويب جديد)',
-  'footer.rights': '<bdi dir="ltr">© 2026 Numidea Labs</bdi>',
+  'footer.rights': '<bdi dir="ltr">© 2026 Numedia Labs</bdi>',
   'footer.tag': 'جذورها في نوميديا\u00a0· مبنيّة على الأفكار',
   /* ---- Services catalog + trust strip strings (EXTRA in app.js until the split; merged here) ---- */
   'mk.h': 'مشروع واحد، ثلاثة أسواق',
@@ -203,9 +203,9 @@ var I18N = {
   'price.estCta': 'اطلب سعرك النهائي <span aria-hidden="true">←</span>',
   'price.moreSum': 'كيف نسعّر',
   /* ---- the price guide (tarifs/, scripts/build-tarifs.mjs): its head, its own lines, the home's links to it ---- */
-  'tarifs.title': 'سعر موقع ويب في الجزائر (2026) — Numidea Labs',
+  'tarifs.title': 'سعر موقع ويب في الجزائر (2026) — Numedia Labs',
   'tarifs.desc': 'كم يكلّف موقع ويب في الجزائر في 2026؟ باقاتنا من 90 000 دج، وحاسبة تقدير، والأسعار الشائعة في الجزائر وفرنسا والولايات المتحدة.',
-  'tarifs.ogAlt': 'Numidea Labs — دليل الأسعار: «ابتداءً من 90 000 دج.» أسعار منشورة، حاسبة تقدير على الإنترنت، نطاقات استرشادية، فوق نقش لقوس تراجان في تيمقاد',
+  'tarifs.ogAlt': 'Numedia Labs — دليل الأسعار: «ابتداءً من 90 000 دج.» أسعار منشورة، حاسبة تقدير على الإنترنت، نطاقات استرشادية، فوق نقش لقوس تراجان في تيمقاد',
   'tarifs.crumbAria': 'مسار التنقّل', 'tarifs.kicker': 'الأسعار\u00a0· دليل 2026',
   'tarifs.seal': 'سعر منشور', 'tarifs.console': 'DOURO·8 · حاسبة الاستوديو',
   'tarifs.h1': 'سعر موقع ويب <em>في\u00a0الجزائر، في 2026.</em>',
@@ -214,7 +214,7 @@ var I18N = {
   'tarifs.link': 'اطّلع على دليل الأسعار 2026 <span aria-hidden="true">←</span>', 'tarifs.navLink': 'دليل الأسعار',
   'svc.lead': 'ما تحصل عليه: موقع يجعل الزائر يراسلك، وصورة تكسب الثقة، وساعات تعود إلى عملك. شخص واحد تتعامل معه، من أول رسالة حتى الإطلاق.',
   'prev.tag': 'عرضنا الأبرز', 'prev.name': 'المعاينة', 'prev.promise': 'بلا مخاطرة: ترى النتيجة قبل أن تدفع.',
-  'prev.more': 'كل الخطوات بالتفصيل', 'prev.terms': 'مجّاناً ودون التزام\u00a0· للشركات المسجّلة فقط\u00a0· 4 معاينات في الشهر كحدّ أقصى لجميع العملاء.', 'prev.cta': 'اطلب معاينتك المجانية <span aria-hidden="true">←</span>', 'prev.wa': 'راسلنا عبر واتساب', 'prev.msg': 'مرحباً، أرغب في الاطّلاع على معاينة مجانية لموقعي الجديد.\nالشركة: \nالهاتف / واتساب: \nالموقع الحالي (إن وُجد): \nما أحتاجه: ', 'prev.waText': 'مرحباً Numidea Labs، أرغب في معاينة مجانية لموقعي الجديد.\nالشركة: \nالنشاط والمدينة: \nالموقع الحالي (إن وُجد): ', 'form.source': 'المصدر', 'contact.waNote': 'رسائل فقط: موعد مكالمة الفيديو للمعاينة يُحدَّد برسالة\u00a0· مجاناً عبر التطبيق',
+  'prev.more': 'كل الخطوات بالتفصيل', 'prev.terms': 'مجّاناً ودون التزام\u00a0· للشركات المسجّلة فقط\u00a0· 4 معاينات في الشهر كحدّ أقصى لجميع العملاء.', 'prev.cta': 'اطلب معاينتك المجانية <span aria-hidden="true">←</span>', 'prev.wa': 'راسلنا عبر واتساب', 'prev.msg': 'مرحباً، أرغب في الاطّلاع على معاينة مجانية لموقعي الجديد.\nالشركة: \nالهاتف / واتساب: \nالموقع الحالي (إن وُجد): \nما أحتاجه: ', 'prev.waText': 'مرحباً Numedia Labs، أرغب في معاينة مجانية لموقعي الجديد.\nالشركة: \nالنشاط والمدينة: \nالموقع الحالي (إن وُجد): ', 'form.source': 'المصدر', 'contact.waNote': 'رسائل فقط: موعد مكالمة الفيديو للمعاينة يُحدَّد برسالة\u00a0· مجاناً عبر التطبيق',
   'f1.name': 'مواقع وتطبيقات ويب',
   'f1.brief': 'مواقع وتطبيقات ويب مخصّصة — سريعة، مع تحسين محرّكات البحث (<bdi>SEO</bdi>)، ومبنيّة لتحوّل الزوّار إلى عملاء، من الواجهة إلى السحابة. لا نعيد تلوين قالب جاهز: نصمّم موقعك من الصفر.',
   'f2.name': 'الهوية والأنظمة البصرية',
@@ -339,9 +339,9 @@ var I18N = {
   'tr4win.3.name': "الأركيد<span class=\"sr-only\"> (يفتح في تبويب جديد)</span>",
   'tr4win.3.chip': "قريبًا",
   /* tr4-window:end */
-  'menu.aria': 'Numidea Labs، القائمة',
+  'menu.aria': 'Numedia Labs، القائمة',
   'menu.nav': 'قائمة الاستوديو',
-  'menu.line': 'Numidea Labs · استوديو الليل',
+  'menu.line': 'Numedia Labs · استوديو الليل',
   'menu.skip': 'تخطَّ المقدّمة',
   'menu.replay': 'أعد المقدّمة',
   'menu.cut': 'على المسرح',

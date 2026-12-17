@@ -1,4 +1,4 @@
-/* Numidea Labs — the arcade: « Le point rouge » (the dock's toy, assets/arcade/arcade.js).
+/* Numedia Labs — the arcade: « Le point rouge » (the dock's toy, assets/arcade/arcade.js).
    The laser pen at Kūro's side in the dock. Press it and a red dot appears where the pointer is (a finger's dot sits
    a little above the finger, so it stays in sight); Kūro jumps out of the dock, runs along the bottom of the screen
    after it and pounces when it comes low enough. Three catches and he is satisfied: the game counts as cleared.

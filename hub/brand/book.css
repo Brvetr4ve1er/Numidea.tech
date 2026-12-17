@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs: the books on a phone or a tablet (hub/brand/book.js).
+   Numedia Labs: the books on a phone or a tablet (hub/brand/book.js).
    Shared by the character bible and the brand books, after their own
    sheets. Everything here is dormant until book.js sets html.pv (or adds
    its own elements), so a page without the script is unchanged.
@@ -173,7 +173,7 @@
    sideways, as the stories are: three rows of thumbnails were a screen of
    squares before the next part. Each thumbnail is still scaled from its
    cell's width (book.js fit()), so it reads the same at 40vw. The books'
-   landscape posts and the Numidea cast slide the same way. */
+   landscape posts and the Numedia cast slide the same way. */
 @media (max-width:560px){
   html.pv .pv-set--grid.pv-on{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:2px;scrollbar-width:thin;padding:0 0 10px}
   html.pv .pv-set--grid.pv-on>.pv-cell{flex:0 0 min(40vw,180px);scroll-snap-align:start}

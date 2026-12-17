@@ -3,7 +3,7 @@
 :is(.k-btn,.st-btn,.st-tbtn,.st-obtn){--k-fill:var(--nl-red);--k-text:var(--nl-cream);--k-edge:var(--nl-ink);--k-drop:var(--k-edge);--k-bw:2px;--k-off:3px;--k-rise:1px;--k-press:3px;--k-h:44px;--k-pad:var(--s-2) var(--s-5);--k-gap:var(--s-2);--k-font:var(--f-cond,"Archivo",sans-serif);--k-weight:800;--k-size:var(--fs-body);--k-track:var(--tr-ui);--k-ring:var(--nl-teal);--k-ease:var(--m-press);display:inline-flex;align-items:center;justify-content:center;gap:var(--k-gap);min-height:var(--k-h);padding:var(--k-pad);font-family:var(--k-font);font-weight:var(--k-weight);font-size:var(--k-size);line-height:var(--lh-ui);letter-spacing:var(--k-track);text-transform:var(--k-case,uppercase);text-decoration:none;text-align:center;color:var(--k-text);background:var(--k-fill);border:var(--k-bw) solid var(--k-edge);border-radius:var(--rad-0);box-shadow:var(--k-off) var(--k-off) 0 var(--k-drop);cursor:pointer;transition:transform var(--k-ease) var(--m-ease-enter),box-shadow var(--k-ease) var(--m-ease-enter),background-color var(--k-ease) var(--m-ease-enter),color var(--k-ease) var(--m-ease-enter)}:is(.k-btn,.st-btn,.st-tbtn,.st-obtn):active{transform:translate(var(--k-press),var(--k-press));box-shadow:calc(var(--k-off) - var(--k-press)) calc(var(--k-off) - var(--k-press)) 0 var(--k-drop)}:is(.k-btn,.st-btn,.st-tbtn,.st-obtn)[aria-pressed="true"]{transform:translate(var(--k-press),var(--k-press));box-shadow:calc(var(--k-off) - var(--k-press)) calc(var(--k-off) - var(--k-press)) 0 var(--k-drop);background:var(--k-fill-on,var(--k-fill));color:var(--k-text-on,var(--k-text))}.k-btn--primary{--k-fill:var(--nl-amber);--k-text:var(--nl-ink)}.k-btn--quiet{--k-fill:transparent;--k-text:currentColor;--k-off:0px;--k-rise:0px;--k-press:0px}.k-chip{--k-fill:var(--nl-cream);--k-text:var(--nl-ink);display:inline-flex;align-items:center;gap:var(--s-1);padding:2px var(--s-2);font-family:var(--f-mono,"Geist Mono",monospace);font-size:var(--fs-label);letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--k-text);background:var(--k-fill);border:1.5px solid var(--nl-ink)}.k-stat{display:inline-grid;gap:2px;padding:var(--s-2) var(--s-3);background:var(--nl-cream);color:var(--nl-ink);border:2px solid var(--nl-ink)}.k-stat>b{font-family:var(--f-cond,"Archivo",sans-serif);font-weight:900;font-size:var(--fs-h4);line-height:var(--lh-head);font-variant-numeric:tabular-nums}.k-card{--k-fill:var(--nl-cream);background:var(--k-fill);color:var(--nl-ink);border:2px solid var(--nl-ink);box-shadow:var(--lift);padding:var(--s-5)}.k-slab{--k-fill:var(--nl-cream);--k-text:var(--nl-ink);display:flex;align-items:center;gap:var(--s-3);min-height:44px;padding:var(--s-3) var(--s-4);color:var(--k-text);background:var(--k-fill);border:2px solid var(--nl-ink);box-shadow:var(--lift-s);text-decoration:none;transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter)}@media (hover:hover){:is(.k-btn,.st-btn,.st-tbtn,.st-obtn):hover:where(:not(:disabled,[aria-pressed="true"])){transform:translate(calc(-1 * var(--k-rise)),calc(-1 * var(--k-rise)));box-shadow:calc(var(--k-off) + var(--k-rise)) calc(var(--k-off) + var(--k-rise)) 0 var(--k-drop);background:var(--k-fill-h,var(--k-fill));color:var(--k-text-h,var(--k-text))}.k-slab:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--nl-ink)}}.k-key{display:inline-grid;place-items:center;min-width:1.75em;padding:0 var(--s-1);font-family:var(--f-mono,"Geist Mono",monospace);font-size:var(--fs-label);line-height:1.6;color:var(--nl-ink);background:var(--nl-white);border:1.5px solid var(--nl-ink);border-bottom-width:3px}.k-head{display:flex;align-items:flex-end;gap:var(--s-4)}.k-head>.k-head__n{font-family:var(--f-cond,"Archivo",sans-serif);font-weight:900;font-size:var(--fs-h2);line-height:var(--lh-disp);color:transparent;-webkit-text-stroke:2px var(--nl-ink);text-shadow:4px 4px 0 var(--nl-amber)}.k-head>.k-head__t{font-family:var(--f-cond,"Archivo",sans-serif);font-weight:900;font-size:var(--fs-h3);line-height:var(--lh-head);text-transform:uppercase}:is(.k-slab,.k-chip):focus-visible{outline:3px solid var(--nl-teal);outline-offset:3px}:is(.k-btn,.st-btn,.st-tbtn,.st-obtn):focus-visible{outline:3px solid var(--k-ring);outline-offset:3px}@media (prefers-reduced-motion:reduce){.k-btn,.st-btn,.st-tbtn,.st-obtn,.k-slab{transition:none}:is(.k-btn,.st-btn,.st-tbtn,.st-obtn):active{transform:none}}@media (prefers-reduced-motion:reduce) and (hover:hover){:is(.k-btn,.st-btn,.st-tbtn,.st-obtn):hover,.k-slab:hover{transform:none}}
 /* @tokens end */
 /* ============================================================
-   NUMIDEA LABS — LANDING
+   NUMEDIA LABS — LANDING
    "Rooted in Numidia, built on ideas."
    Design-token system. :root holds the faces, the scale and the
    motion; every colour, effect and per-theme type token lives in
@@ -1688,10 +1688,10 @@ html[dir="rtl"] .esc-nm span{transform:translateX(50%)}
 }
 .esc.vz-arm:not(.vz-go) :is(.esc-band,.esc-bar,.esc-cap,.esc-nm span){opacity:0}
 
-/* -- market: every range on one price scale, Numidea first --
+/* -- market: every range on one price scale, Numedia first --
    One grid for the whole plot: the lane labels share a column sized by the
    longest (subgrid), the tracks share the rest. Gridlines belong to each
-   group, so a group's heading never has a line struck through it. Numidea's
+   group, so a group's heading never has a line struck through it. Numedia's
    range is carried down through the group as a band between two extension
    lines, so where each market meets it reads without a ruler. */
 .mkv{margin:0 0 var(--s-6);container-type:inline-size}
@@ -1765,7 +1765,7 @@ html[dir="rtl"] .mkv-bar{transform-origin:100% 50%}
 /* A narrow chart (a phone: 180-290px) gives the names a line of their own
    above each bar instead of a column beside it, so the bars keep the whole
    width: beside a 66px name column a 320px phone had 100px of scale, and the
-   Arabic "100 ألف" and "1 مليون" touched. The gridlines and Numidea's band
+   Arabic "100 ألف" and "1 مليون" touched. The gridlines and Numedia's band
    are masked off the name lines, so no name has a line struck through it. */
 @container (max-width:479px){
   .mkv-plot{grid-template-columns:minmax(0,1fr)}
@@ -1798,7 +1798,7 @@ html[dir="rtl"] .mkv-bar{transform-origin:100% 50%}
   /* the hover label in the label size, so its longest range fits a 180px plot */
   .mkv-tip{padding:var(--s-2) var(--s-2);font-size:var(--t-label)}
 }
-/* entrance: the gridlines and Numidea's band settle, then each range draws
+/* entrance: the gridlines and Numedia's band settle, then each range draws
    from its low end, group by group */
 .mkv.vz-arm .mkv-gl{opacity:0}
 .mkv.vz-arm .mkv-bar{transform:scaleX(0)}
@@ -1898,7 +1898,7 @@ html[dir="rtl"] .mk-table tbody th{font-family:var(--font-ar-display)}
 .mk-table td.mk-nl .cur{color:var(--teal-text)}
 /* A phone reads the table as cards: each project is a block of four
    labelled rows (the label is the cell's data-l, written by the guide's
-   builder), Numidea's first in teal, and nothing scrolls sideways. The
+   builder), Numedia's first in teal, and nothing scrolls sideways. The
    column heads are kept for a screen reader only. */
 @media (max-width:599px){
   .mk-scroll{overflow:visible;border:0;background:none}
@@ -4540,7 +4540,7 @@ html[dir="rtl"]{--dx:-1}
 .navbar .nav-inner{border-bottom:2px solid transparent}
 .navbar.scrolled .nav-inner,html:not(.js) .navbar .nav-inner{border-color:var(--edge)}
 .logo .wm-accent{fill:currentColor}
-/* the lockup, the Studio's (hub .st-wm): NUMIDEA LABS as text in Archivo 900
+/* the lockup, the Studio's (hub .st-wm): NUMEDIA LABS as text in Archivo 900
    capitals, LABS in red, the static cursor block, and from 1200px the kana in
    the seal face (aria-hidden). It replaced the drawn wordmark, which was
    Cinzel set as paths: Cinzel is the Lanterne's alone (owner). The link's
@@ -4992,7 +4992,7 @@ html[dir="rtl"] .channels dt{letter-spacing:0;text-transform:none}
     var(--mr-ink)}
 .footer::after{border-top-color:var(--nl-muted)}
 /* the menu's watermark returning once: the kana, vertical, at the inline end (kept out of the accessibility tree by its empty alt) */
-.footer .meta::after{content:"ヌミディア・ラボ";content:"ヌミディア・ラボ" / "";position:absolute;z-index:-1;top:calc(38px + var(--s-5));inset-inline-end:max(var(--gutter),calc(50vw - var(--max) / 2));writing-mode:vertical-rl;
+.footer .meta::after{content:"ヌメディア・ラボ";content:"ヌメディア・ラボ" / "";position:absolute;z-index:-1;top:calc(38px + var(--s-5));inset-inline-end:max(var(--gutter),calc(50vw - var(--max) / 2));writing-mode:vertical-rl;
   font-family:var(--f-seal);font-weight:900;font-size:var(--fs-h2);line-height:1;color:var(--mr-paper);opacity:.05;pointer-events:none;user-select:none}
 /* the kana is vertical, so its own inline axis runs top to bottom: inset-inline-end set its bottom, and it fell back to
    the left edge, over the logo and the tagline (sales page audit, 2026-12-09). Placed by the page's sides instead. */

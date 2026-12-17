@@ -699,7 +699,7 @@
     "cap": "Sites livrés, en vrai"
    },
    "tarifs": {
-    "head": "TICKET · NUMIDEA",
+    "head": "TICKET · NUMEDIA",
     "tiers": [
      "Essentiel",
      "Studio",
@@ -1429,7 +1429,7 @@
     "cap": "Shipped sites, for real"
    },
    "tarifs": {
-    "head": "RECEIPT · NUMIDEA",
+    "head": "RECEIPT · NUMEDIA",
     "tiers": [
      "Essential",
      "Studio",
@@ -2159,7 +2159,7 @@
     "cap": "مواقع منجزة، حقيقية"
    },
    "tarifs": {
-    "head": "وصل · NUMIDEA",
+    "head": "وصل · NUMEDIA",
     "tiers": [
      "الأساسي",
      "الاستوديو",

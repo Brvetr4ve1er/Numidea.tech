@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — « Ma banque, sans piège » (hub/lanterne/banque.html,
+   Numedia Labs — « Ma banque, sans piège » (hub/lanterne/banque.html,
    2026-11-27): the book's twelve exercises (apres, 2026-11-29, reuses the call lab), rebuilt from PR #14's banking
    course (hub/banque.js there) for the Librairie. Loaded by hub/lanterne.js
    like the web3 labs (the atlas's "labs"), when an exercise comes near; its
