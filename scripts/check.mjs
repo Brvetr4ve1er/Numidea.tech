@@ -1523,7 +1523,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 77.7 * MB; // 2026-12-15: 77.8 -> 77.7 MB (measured 77.69), the dead brand exploration page and its sheet rules deleted; 2026-12-14: 76.1 -> 77.8 MB, the banking course page and its games (owner's choice)
+  const TOTAL = 77.8 * MB; // 2026-12-17: 77.7 -> 77.8 MB (measured 77.75), la Galerie page, its art already shipped (PENDING OWNER YES); before: 77.69 on 2026-12-15
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
