@@ -594,6 +594,8 @@ if(LEGAL_PUBLISHED) await run('legal','/legal/index.html',D);
 // carte/ is the world map (2026-11-28): one fixed paper skin, its language from ?lang=
 for(const l of ['fr','en','ar']) await run('carte '+l,'/carte/index.html'+(l==='fr'?'':'?lang='+l),D);
 await run('carte dossier fr','/carte/index.html?city=tamanrasset',D);
+// la Galerie (galerie/, 2026-12-17): the WebGL wall, its language from ?lang=, its list of works for keyboards and no-WebGL
+for(const l of ['fr','en','ar']) await run('galerie '+l,'/galerie/'+(l==='fr'?'':'?lang='+l),D);
 for(const t of THEMES)
   for(const l of ['fr','en','ar']) await run(`index ${t}/${l}`,HOME(l),{...D,theme:t,lang:l});
 await run('index cv open fr',HOME('fr'),{lang:'fr',act:openCv});
@@ -632,6 +634,9 @@ for(const b of ['almaflow','alliance','traveler','numidea']) await run('hub bran
 await run('carte fr m','/carte/index.html',{w:390,h:844});
 await run('carte ar m','/carte/index.html?lang=ar',{w:390,h:844});
 await run('carte fr xs','/carte/index.html',{w:280,h:653});
+await run('galerie fr m','/galerie/',{w:390,h:844});
+await run('galerie ar m','/galerie/?lang=ar',{w:390,h:844});
+await run('galerie fr xs','/galerie/',{w:280,h:653});
 for(const l of ['fr','en','ar']) await run('scene '+l+' m','/scene/index.html',{lang:l,w:390,h:844});
 await run('scene daylight m','/scene/index.html',{theme:'daylight',w:390,h:844});
 await run('404 m','/404.html',{w:390,h:844});

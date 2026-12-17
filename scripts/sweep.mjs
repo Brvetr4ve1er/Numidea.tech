@@ -100,7 +100,9 @@ for(const [pname,path,lang,w,h] of [['hub','/hub/index.html','fr',1280,900],['hu
   ...LANTERNE_PAGES.slice(1).flatMap((p)=>{const n='hub-atlas-'+p.slice(13,-5);return [[n,'/'+p,'fr',1280,900],[n+'@280','/'+p,'fr',280,653],[n+'-ar@390','/'+p,'ar',390,844]];}),
   ['hub-world','/hub/monde.html','fr',1280,900],['hub-world@280','/hub/monde.html','fr',280,653],['hub-world-ar@390','/hub/monde.html','ar',390,844],
   ['hub-fabrique','/hub/fabrique.html','fr',1280,900],['hub-fabrique@280','/hub/fabrique.html','fr',280,653],['hub-fabrique-ar@390','/hub/fabrique.html','ar',390,844],
-  ['hub@280','/hub/index.html','fr',280,653],['hub@390','/hub/index.html','fr',390,844],['hub-ar@390','/hub/index.html','ar',390,844],['hub-bible@390','/hub/bible/index.html','en',390,844]])
+  ['hub@280','/hub/index.html','fr',280,653],['hub@390','/hub/index.html','fr',390,844],['hub-ar@390','/hub/index.html','ar',390,844],['hub-bible@390','/hub/bible/index.html','en',390,844],
+  // la Galerie (galerie/, 2026-12-17): its language from ?lang=, no en/ or ar/ copy
+  ['galerie','/galerie/','fr',1280,900],['galerie@280','/galerie/','fr',280,653],['galerie-ar@390','/galerie/?lang=ar','ar',390,844]])
   // 2026-11-29: an EN/AR Studio or Librairie page is its own baked file now (en/hub/, ar/hub/, PR #61): sweep that
   // file, as visitors get it, not the French one, whose head script would redirect mid-measure
   RUNS.push({theme:'arcanum',pname,path:lang!=='fr'&&existsSync(join(ROOT,lang+path))?'/'+lang+path:path,lang,w,h});

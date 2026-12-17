@@ -7,7 +7,7 @@
    The wall: masonry columns, every piece at its own aspect ratio, never cropped. It is
    infinite both ways: the columns repeat sideways, and each column loops on its own
    height. Odd columns travel a little faster (parallax). Drag, wheel, arrows; it drifts
-   on its own when left alone. Every piece is a file the site already ships (works.json);
+   on its own when left alone, for 5 s at most; the lens lights turn only while the wall moves. Every piece is a file the site already ships (works.json);
    textures are shrunk to 360 px in the browser and dropped once off screen.
    Without WebGL, or for a keyboard/screen reader, the same works are a plain list of
    buttons (.gx-list). Reduced motion: no reveal, no drift, no lens drift, no inertia.
@@ -182,7 +182,7 @@ gl_FragColor=vec4(c,1.);}`;
   function drop(f) { const r = tex.get(f); if (r && r.t) gl.deleteTexture(r.t); tex.delete(f); }
 
   /* ---------- camera: position, velocity, input */
-  let camX = 0, camY = 0, vx = 0, vy = 0, lastInput = -1e9, hovered = null, vis = [], center = null;
+  let camX = 0, camY = 0, vx = 0, vy = 0, lastInput = performance.now() - 2200, hovered = null, vis = [], center = null;
   const seen = new Map();
   let drag = false, px0 = 0, py0 = 0, moved = 0, lastPX = 0, lastPY = 0, lastPT = 0;
   canvas.addEventListener('wheel', (e) => { if (detailOpen) return; e.preventDefault(); const k = e.deltaMode === 1 ? 16 : 1; vx += e.deltaX * k * 0.12; vy += e.deltaY * k * 0.12; if (e.shiftKey) { vx += e.deltaY * k * 0.12; vy -= e.deltaY * k * 0.12; } lastInput = performance.now(); }, { passive: false });
@@ -225,16 +225,21 @@ gl_FragColor=vec4(c,1.);}`;
   }
 
   /* ---------- frame */
-  let t0 = performance.now(), last = t0, vel = 0, lastCenterKey = '';
+  let t0 = performance.now(), last = t0, vel = 0, lastCenterKey = '', lt = 0;
   function frame(now) {
     if (document.hidden) return;
     const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    let moving = false;
     for (let k = 0; k < 3; k++) base[k] += (baseTo[k] - base[k]) * 0.06;
     if (!drag) {
       camX += vx; camY += vy;
       const f = reduce ? 0 : Math.pow(0.9, dt * 60); vx *= f; vy *= f;
-      if (!reduce && !detailOpen && now - lastInput > 2200) camY += 22 * dt;   // the idle drift
+      // the idle drift: 2.2 s after the last input, for 5 s at most, then the wall holds still (every motion ends)
+      const idle = now - lastInput;
+      if (!reduce && !detailOpen && idle > 2200 && idle < 7200) { camY += 22 * dt; moving = true; }
     }
+    if (drag || Math.abs(vx) + Math.abs(vy) > 0.05) moving = true;
+    if (moving && !reduce) lt += dt;   // the lens lights turn only while the wall moves
     vel += (Math.min(1, Math.hypot(vx, vy) / 40) - vel) * 0.15;
 
     // which tiles are on screen
@@ -304,7 +309,7 @@ gl_FragColor=vec4(c,1.);}`;
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.disable(gl.BLEND);
     gl.useProgram(PG.p); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindTexture(gl.TEXTURE_2D, fbt); gl.uniform1i(PG.u.tS, 0);
-    gl.uniform2f(PG.u.uRes, W, H); gl.uniform1f(PG.u.uTime, reduce ? 0 : (now - t0) / 1000); gl.uniform1f(PG.u.uVel, reduce ? 0 : vel);
+    gl.uniform2f(PG.u.uRes, W, H); gl.uniform1f(PG.u.uTime, reduce ? 0 : lt); gl.uniform1f(PG.u.uVel, reduce ? 0 : vel);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     requestAnimationFrame(frame);
   }
