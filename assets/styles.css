@@ -25,6 +25,7 @@ html[lang="ar"]{--fs-micro:.8125rem}
   --fs-micro:.75rem;--fs-label:.75rem;--fs-small:.875rem;--fs-body:1rem;--fs-lead:1.25rem;--fs-h4:1.5rem;
   --fs-h3:clamp(1.75rem,1.45rem + .9vw,2.375rem);--fs-h2:clamp(2.5rem,1.7rem + 2.8vw,4.25rem);--fs-h1:clamp(3.5rem,2.2rem + 5vw,7rem);
   --fs-index:clamp(3.5rem,2rem + 6vw,8rem);
+  --fs-index-wm:clamp(7rem,2.4rem + 6.8vw,8rem);
   --lh-disp:.9;--lh-head:1;--lh-ui:1.2;--lh-body:1.55;
   --tr-disp:0;--tr-ui:.04em;--tr-label:.14em;
 }
@@ -5415,7 +5416,7 @@ html[dir="rtl"] .proof .cl-sec{letter-spacing:0;text-transform:none}
 /* ---- services B (meschacirung features-8): a bento, the art full bleed under each title ---- */
 #services .svc-bento{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);margin-top:var(--s-6)}
 #services .svc-bento>.svc-row{position:relative;display:flex!important;flex-direction:column;justify-content:flex-end;min-height:240px;margin:0;
-  padding:var(--s-5)!important;border:2px solid var(--edge)!important;border-radius:0;background:var(--navy)!important;overflow:hidden!important;grid-column:auto!important;cursor:auto}
+  padding:var(--card-pad)!important;border:2px solid var(--edge)!important;border-radius:0;background:var(--navy)!important;overflow:hidden!important;grid-column:auto!important;cursor:auto}
 #services .svc-bento>.svc-row::before{display:none!important}
 #services .svc-bento>.svc-row::after{display:block!important;content:"";position:absolute;inset:0;top:0;width:auto;height:auto;transform:none!important;pointer-events:none;
   background:linear-gradient(180deg,transparent 18%,color-mix(in srgb,var(--navy) 82%,transparent) 52%,var(--navy) 82%)}
@@ -5428,7 +5429,7 @@ html[dir="rtl"] .proof .cl-sec{letter-spacing:0;text-transform:none}
 #services .svc-bento>.svc-row .fam{order:-1;margin:0!important;align-self:flex-start;text-align:start;background:var(--navy);padding:1px 6px}
 /* the five others: the last tile, in the section's red; open, it takes the whole row */
 #services .svc-bento>.capabilities{display:flex;flex-direction:column;margin:0;border:2px solid var(--edge)!important;border-radius:0;background:var(--crimson)!important;color:var(--nl-cream);overflow:hidden}
-#services .svc-bento>.capabilities>summary{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--s-4);min-height:240px;padding:var(--s-5);color:var(--nl-cream);background:none}
+#services .svc-bento>.capabilities>summary{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--s-4);min-height:240px;padding:var(--card-pad);color:var(--nl-cream);background:none}
 #services .svc-bento>.capabilities>summary>span:not(.hint):not(.chev){color:inherit;order:2;font-family:var(--f-cond);font-weight:900;text-transform:uppercase;font-size:var(--t-title);line-height:1.05}
 html[dir="rtl"] #services .svc-bento>.capabilities>summary>span:not(.hint):not(.chev){font-family:var(--font-ar-display);text-transform:none;line-height:1.35}
 #services .svc-bento>.capabilities>summary .hint{order:1;flex-basis:auto;color:var(--nl-cream);font-size:var(--t-small);line-height:1.6}
@@ -5453,7 +5454,7 @@ html[dir="rtl"] #services .svc-bento>.capabilities>summary>span:not(.hint):not(.
   #services .svc-bento>.svc-row:not(:first-child) .brief{display:none}
 }
 @media (min-width:960px) and (hover:hover){
-  #services .svc-bento>.svc-row:not(:first-child):hover .brief{display:flex;align-items:end;position:absolute;inset:0;z-index:2;padding:var(--s-5);background:color-mix(in srgb,var(--navy) 94%,transparent)}
+  #services .svc-bento>.svc-row:not(:first-child):hover .brief{display:flex;align-items:end;position:absolute;inset:0;z-index:2;padding:var(--card-pad);background:color-mix(in srgb,var(--navy) 94%,transparent)}
 }
 
 /* ---- FAQ B (theorcdev 8bit-faq2, its layout): the answers stand open, each on a card ---- */
@@ -5520,6 +5521,7 @@ html[dir="rtl"] #services .svc-bento>.capabilities>summary>span:not(.hint):not(.
 .footer .foot-wm{margin:var(--s-6) 0 calc(var(--s-7) * -1);font-family:"Archivo","Archivo Fallback","Arial Black",sans-serif;font-weight:900;
   font-size:var(--fs-index);line-height:.8;letter-spacing:-.03em;white-space:nowrap;text-align:center;grid-column:1/-1;color:var(--hairline);user-select:none;pointer-events:none;clip-path:inset(-1em -50vw 0)}
 .footer .foot-wm span{color:var(--crimson);opacity:.35}
-@media (min-width:1100px){.footer .foot-wm{font-size:calc(var(--fs-index) * 1.2)}}
+html[dir="rtl"] .footer .foot-wm{direction:ltr;letter-spacing:-.03em!important}
+@media (min-width:1100px){.footer .foot-wm{font-size:var(--fs-index-wm)}}
 @media (max-width:599px){.footer .foot-wm{display:none}}   /* the phone tab bar sits over the foot */
 /* <<< 21st picks */

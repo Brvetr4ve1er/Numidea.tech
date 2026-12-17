@@ -1173,12 +1173,12 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
 .st-intro .st-hero__h1 .st-red{color:var(--nl-red-on-ink);text-shadow:3px 3px 0 var(--nl-red-deep)}
 .st-intro .st-hero__sub{color:var(--nl-on-dark)}
 .st-intro .st-hero__aside{color:var(--nl-amber)}
-.st-intro .st-btn--primary{background:var(--nl-red);color:var(--nl-cream);box-shadow:6px 6px 0 var(--nl-cream)}
+.st-intro .st-btn--primary{background:var(--nl-red);color:var(--nl-cream);box-shadow:var(--drop-6) var(--drop-6) 0 var(--nl-cream)}
 .st-intro .st-btn--ghost{border-color:var(--nl-cream);color:var(--nl-cream);background:transparent}
 @media (min-width:960px){
   .st-intro .st-hero__copy{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"k k" "h s" "h a" "h x";column-gap:clamp(32px,5vw,80px);row-gap:18px;align-items:start}
   .st-intro .st-hero__kicker{grid-area:k}
-  .st-intro .st-hero__h1{grid-area:h;font-size:clamp(2.75rem,1rem + 3.6vw,4.75rem);align-self:center}
+  .st-intro .st-hero__h1{grid-area:h;font-size:clamp(2.5rem,1rem + 3.6vw,4.25rem);align-self:center}
   .st-intro .st-hero__sub{grid-area:s;margin:0}
   .st-intro .st-actions{grid-area:a}
   .st-intro .st-hero__aside{grid-area:x;margin:0}
