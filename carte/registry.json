@@ -315,6 +315,17 @@
     },
     {
       "city": "tamanrasset",
+      "kind": "page",
+      "page": "galerie/index.html",
+      "href": "../galerie/",
+      "t": {
+        "fr": "La Galerie, toutes les illustrations",
+        "en": "The Gallery, every illustration",
+        "ar": "المعرض، كل الرسومات"
+      }
+    },
+    {
+      "city": "tamanrasset",
       "kind": "story",
       "page": "hub/histoire.html",
       "href": "../hub/histoire.html",

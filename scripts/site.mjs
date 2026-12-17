@@ -62,7 +62,7 @@ export const HUB_FR = ['hub/index.html', 'hub/monde.html', 'hub/fabrique.html', 
 export const HUB_L10N = ['en', 'ar'].flatMap((l) => HUB_FR.map((p) => `${l}/${p}`));
 export const PAGES = ['index.html', 'en/index.html', 'ar/index.html', 'tarifs/index.html', 'en/tarifs/index.html', 'ar/tarifs/index.html', ...HUB_L10N,
   '404.html', 'hub/index.html', 'hub/manuel.html', ...LANTERNE_PAGES, 'hub/monde.html', 'hub/fabrique.html', 'hub/histoire.html', 'hub/banque.html', 'hub/bible/index.html', 'hub/brand/almaflow/index.html', 'hub/brand/alliance/index.html', 'hub/brand/traveler/index.html', 'hub/brand/numidea/index.html',
-  'scene/index.html', 'workspacehq/index.html', 'comptoir/index.html', 'carte/index.html']
+  'scene/index.html', 'workspacehq/index.html', 'comptoir/index.html', 'carte/index.html', 'galerie/index.html']
   .concat(LEGAL_PUBLISHED ? ['legal/index.html'] : [])
   .concat(TERMS_PUBLISHED ? ['comptoir/conditions/index.html'] : []);
 /* LEGACY THEME (owner, 2026-11-28): the client pages as they were live at 9c3f0d6, frozen under classique/ by
@@ -76,7 +76,7 @@ export const EXTRA_PAGES = ['workspacehq/embed/trailer.html', 'workspacehq/embed
 
 /* .well-known/security.txt (RFC 9116, 2026-11-27): where to report a security problem; check.mjs 16 holds its Expires
    to within a year and at least 30 days out */
-export const DEPLOY = ['index.html', 'en', 'ar', 'tarifs', 'comptoir', 'carte', '404.html', 'robots.txt', 'llms.txt', 'sitemap.xml', 'google35d412133786d0cb.html', '.well-known', 'assets', 'scene', 'hub', 'workspacehq', 'classique']
+export const DEPLOY = ['index.html', 'en', 'ar', 'tarifs', 'comptoir', 'carte', 'galerie', '404.html', 'robots.txt', 'llms.txt', 'sitemap.xml', 'google35d412133786d0cb.html', '.well-known', 'assets', 'scene', 'hub', 'workspacehq', 'classique']
   .concat(LEGAL_PUBLISHED ? ['legal'] : []);
 // file names never published even inside a deployed folder: a folder's own
 // notes and the manifest the WorkspaceHQ design-system export ships. Every
