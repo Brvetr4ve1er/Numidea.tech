@@ -30,23 +30,23 @@
 <a class="gx-skip" href="#gx-list" data-en="Skip to the list of works" data-ar="انتقل إلى قائمة الأعمال">Aller à la liste des œuvres</a>
 <main class="gx" id="main">
   <canvas class="gx-canvas" tabindex="0" aria-label="Galerie" data-en-aria="Gallery" data-ar-aria="المعرض"></canvas>
-  <div class="gx-labels" aria-hidden="true"></div>
+  <div class="gx-labels" aria-hidden="true"><div class="gx-lbl"></div></div>
   <header class="gx-top">
-    <a class="gx-back" href="../hub/monde.html"><span class="gx-back-a" aria-hidden="true">←</span> <span class="gx-back-t" data-en="The world" data-ar="العالم">Le monde</span></a>
-    <h1 class="gx-brand"><b data-en="The Gallery" data-ar="المعرض">La Galerie</b><span class="gx-count"></span></h1>
+    <div class="gx-id"><a class="gx-back" href="../hub/monde.html"><span class="gx-back-a" aria-hidden="true">←</span> <span class="gx-back-t" data-en="The world" data-ar="العالم">Le monde</span></a>
+    <h1 class="gx-brand"><span class="gx-brand-k">Numidea //</span> <b data-en="Gallery" data-ar="المعرض">Galerie</b> <span class="gx-count"></span></h1></div>
+    <button class="gx-seal" type="button" aria-label="Sauter plus loin dans le mur" data-en-aria="Jump further into the wall" data-ar-aria="اقفز أبعد في الجدار"><img src="../assets/hero/seal.svg" alt="" width="44" height="44"></button>
     <div class="gx-tools">
-      <button class="gx-btn gx-sfx" type="button" aria-pressed="false" data-en="Sound" data-ar="الصوت">Son</button>
-      <button class="gx-btn gx-mode" type="button" aria-label="Voir tout le mur">Mur</button>
+      <button class="gx-ico gx-sfx" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="spk" d="M3 9h4l5-4v14l-5-4H3z"/><g class="eq"><rect x="15" y="8" width="2" height="8"/><rect x="18" y="5" width="2" height="14"/><rect x="21" y="9" width="2" height="6"/></g><path class="mute" d="M15 8l7 8M22 8l-7 8"/></svg></button>
+      <button class="gx-ico gx-mode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g class="g2"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></g><g class="g3"><rect x="3" y="3" width="5" height="5"/><rect x="9.5" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/><rect x="16" y="9.5" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><rect x="9.5" y="16" width="5" height="5"/><rect x="16" y="16" width="5" height="5"/></g></svg></button>
       <div class="nlb" data-nlb="query" data-nlb-tight data-root="../"></div>
     </div>
   </header>
-  <div class="gx-hud">
-    <button class="gx-seal" type="button" aria-label="Sauter quelques œuvres au hasard" data-en-aria="Jump a few pieces at random" data-ar-aria="تخطَّ بعض الأعمال عشوائياً"><img src="../assets/hero/seal.svg" alt="" width="64" height="64"></button>
-    <p class="gx-title" aria-live="polite"></p>
-    <div class="gx-rule" aria-hidden="true"><i></i></div>
-  </div>
   <ul class="gx-list" id="gx-list" aria-label="Toutes les œuvres de la série" data-en-aria="Every piece in the series" data-ar-aria="كل أعمال السلسلة"></ul>
-  <footer class="gx-foot"><div class="gx-chips" role="group" aria-label="Séries" data-en-aria="Series" data-ar-aria="السلاسل"></div></footer>
+  <footer class="gx-foot">
+    <p class="gx-read" aria-hidden="true"><i>NL 00</i><b></b></p>
+    <div class="gx-chips" role="group" aria-label="Séries" data-en-aria="Series" data-ar-aria="السلاسل"></div>
+    <p class="gx-copy" dir="ltr">©2026 Numidea Labs</p>
+  </footer>
 </main>
 <div class="gx-detail" role="dialog" aria-modal="true" aria-labelledby="gx-dt" hidden>
   <button class="gx-btn gx-close" type="button" data-en="Close" data-ar="إغلاق">Fermer</button>
