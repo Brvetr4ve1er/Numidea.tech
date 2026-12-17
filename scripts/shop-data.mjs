@@ -4,7 +4,7 @@
  * store page (FR at the root, /en/, /ar/), shop/assets/catalog.js and shop/sitemap.xml from it.
  *
  * Owner decisions (survey 2026-11-28): a store hub at /, five sections, games and apps "Bientôt" with a
- * WhatsApp waitlist, Numidea's game UI with the store's own orange, physical goods sell here (Numidea only
+ * WhatsApp waitlist, Numedia's game UI with the store's own orange, physical goods sell here (Numedia only
  * teases them). The catalogue gets filled once the shop is built: add products below.
  *
  * A product:
@@ -18,7 +18,7 @@
  *   page     path of its own product page (optional)
  *   max      most per order (default 5)
  *   ready    false = shown on the shelf as a teaser, not sold yet
- *   showcase false = kept off the hub's window and Numidea's shop window (still on its section's shelf)
+ *   showcase false = kept off the hub's window and Numedia's shop window (still on its section's shelf)
  *   mock     'sheet' = draw a CSS sticker-sheet preview from `moods` (Kūro poses under shop/assets/kuro/),
  *            marked "Aperçu"; replaced by a real photo once `img` is set
  *
@@ -32,8 +32,8 @@ export const SECTIONS = [
     id: 'vetements', n: '01', city: { fr: 'Oran', en: 'Oran', ar: 'وهران' }, kuro: 'smug', kind: 'physical',
     // Kept from the placeholder page (owner rule: copy is never dropped); AR lines await native review (OWNER-CONTENT.md).
     lead: {
-      fr: 'Tout le merch Numidea arrive ici : les vêtements et les stickers ; les mangas de Yasser et Kūro ont leur Bibliothèque.',
-      en: 'All the Numidea merch lands here: clothing and stickers; Yasser and Kūro’s manga have their own Library.',
+      fr: 'Tout le merch Numedia arrive ici : les vêtements et les stickers ; les mangas de Yasser et Kūro ont leur Bibliothèque.',
+      en: 'All the Numedia merch lands here: clothing and stickers; Yasser and Kūro’s manga have their own Library.',
       ar: 'ملابس ومانغا وملصقات، قريبًا.',
     },
     name: { fr: 'Le Vestiaire', en: 'The Wardrobe', ar: 'الخزانة' },
@@ -58,8 +58,8 @@ export const SECTIONS = [
     id: 'jeux', n: '03', city: { fr: 'Tamanrasset', en: 'Tamanrasset', ar: 'تمنراست' }, kuro: 'peek', kind: 'digital',
     // Owner decision (PR #54 merge, 2026-11-29): this line stays on the Arcade.
     lead: {
-      fr: 'Les jeux Numidea, à télécharger. Les enquêtes de Kūro commencent ici.',
-      en: 'Numidea’s games, to download. Kūro’s investigations start here.',
+      fr: 'Les jeux Numedia, à télécharger. Les enquêtes de Kūro commencent ici.',
+      en: 'Numedia’s games, to download. Kūro’s investigations start here.',
       ar: 'ألعاب نوميديا للتحميل، قريبًا.',
     },
     name: { fr: 'L’Arcade', en: 'The Arcade', ar: 'الأركيد' },
@@ -74,8 +74,8 @@ export const SECTIONS = [
     id: 'apps', n: '04', city: { fr: 'Ghardaïa', en: 'Ghardaïa', ar: 'غرداية' }, kuro: 'mug', kind: 'digital',
     // Owner decision (PR #54 merge, 2026-11-29): the WorkspaceHQ mention stays on the App Shelf.
     lead: {
-      fr: 'Les applications Numidea, prêtes à installer. La première : WorkspaceHQ.',
-      en: 'Numidea’s apps, ready to install. The first one: WorkspaceHQ.',
+      fr: 'Les applications Numedia, prêtes à installer. La première : WorkspaceHQ.',
+      en: 'Numedia’s apps, ready to install. The first one: WorkspaceHQ.',
       ar: 'تطبيقات نوميديا، قريبًا. أولها: WorkspaceHQ.',
     },
     name: { fr: 'La Logithèque', en: 'The App Shelf', ar: 'رفّ التطبيقات' },

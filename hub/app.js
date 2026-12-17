@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — the Studio (hub/index.html) and the manual beside it
+   Numedia Labs — the Studio (hub/index.html) and the manual beside it
    (hub/manuel.html: the lessons, the coaching services, the radio; no rig,
    no console, no cases there, and every block below looks for its own
    markup before it starts), vanilla, no deps
@@ -274,7 +274,7 @@
     el.innerHTML = '<span class="st-sting__bar st-sting__bar--t" aria-hidden="true"></span>'
       + '<span class="st-sting__bar st-sting__bar--b" aria-hidden="true"><span class="st-sting__hud" data-i18n="sting.hud"></span></span>'
       + '<span class="st-sting__block" aria-hidden="true">' + yf('a', 'base') + yf('b', 'up') + yf('c', 'smirk') + '</span>'
-      + '<span class="st-sting__word" aria-hidden="true" dir="ltr"><span>' + letters('NUMIDEA', 0) + '</span><span class="st-sting__labs"><span>' + letters('LABS', 0) + '</span></span></span>'
+      + '<span class="st-sting__word" aria-hidden="true" dir="ltr"><span>' + letters('NUMEDIA', 0) + '</span><span class="st-sting__labs"><span>' + letters('LABS', 0) + '</span></span></span>'
       + '<span class="st-sting__eyes" aria-hidden="true"><img alt="" width="360" height="294" decoding="async" src="bible/art/rig-k-wide.webp"></span>'
       + '<span class="st-sting__stamp" aria-hidden="true" lang="ja">夜</span>'
       + '<span class="st-sting__wipe" aria-hidden="true"></span>'

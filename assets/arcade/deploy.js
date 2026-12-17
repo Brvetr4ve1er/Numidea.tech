@@ -1,4 +1,4 @@
-/* Numidea Labs — the arcade: « Mise en prod » (the Studio's game, assets/arcade/arcade.js).
+/* Numedia Labs — the arcade: « Mise en prod » (the Studio's game, assets/arcade/arcade.js).
    The hosting card's server rack, live. Packets fall down three cables toward the rack's ports; hit each lane as
    its packet reaches the line, on the beat, and the tune plays (the tune is made of the packets you send: miss one
    and its note is missing). Three deploys, each faster: staging, preprod, prod. Every miss heats the rack; at the

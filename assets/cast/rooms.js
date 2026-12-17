@@ -1,4 +1,4 @@
-/* Numidea Labs · the game menu's "En scène" card as a live preview of the room you point at (2026-11-28).
+/* Numedia Labs · the game menu's "En scène" card as a live preview of the room you point at (2026-11-28).
    assets/carry.js loads this file where the game menu is (the Studio's first screen since 2b0f95e), once the page is idle
    (cast.js did before 2026-12-15); its rules are in npc.css, which it asks for if npc.js has not yet.
    The Studio's « L'Aperçu » card plays the atelier room. Each room moves for at most 5 s after a pick, then rests

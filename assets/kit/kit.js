@@ -1,4 +1,4 @@
-/* Numidea character kit player. No dependencies, ~4 KB.
+/* Numedia character kit player. No dependencies, ~4 KB.
    Data: kit.json (actions, reactions, motions, scenes) + manifest.json (asset id → file).
    Everything runs on the 90 BPM clock: holds are counted in eighths (e8 = 83 ms).
 

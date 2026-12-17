@@ -1,5 +1,5 @@
 /* ============================================================
-   NUMIDEA LABS — TOKENS (the one source; 2026-11-28)
+   NUMEDIA LABS — TOKENS (the one source; 2026-11-28)
    Primitives only: no selectors but :root, no layout. scripts/build-tokens.mjs
    copies this block (and assets/kit.css) to the top of every sheet listed in
    its SHEETS, between "@tokens begin" and "@tokens end". Edit HERE, then run

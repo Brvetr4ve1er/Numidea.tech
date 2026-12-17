@@ -1039,7 +1039,7 @@ back.length ? bad('retired claims are back: ' + back.join(', ')) : ok('retired c
     if (og !== BASE + main.replace(/index\.html$/, '')) errs.push(`${f}: og:url ${og} is not its main page`);
     const back = /<nav class="idbar"[^>]*><a class="idbar-a" href="([^"]+)"[^>]*\sdata-i18n="identity\.numidea"/.exec(bare);
     if (!back || !back[1].endsWith('?identity=numidea') || normalize(join(dirname(f), back[1].split('?')[0], 'index.html')).replace(/\\/g, '/') !== main)
-      errs.push(`${f}: the band back (« Identité Numidea », ?identity=numidea) is missing or does not name ${main}`);
+      errs.push(`${f}: the band back (« Identité Numedia », ?identity=numidea) is missing or does not name ${main}`);
     if (!/searchParams\.get\('identity'\)==='classique'\)\{localStorage\.setItem\('numidea-identity','classique'\)/.test(bare)) errs.push(`${f}: its head script does not store ?identity=classique`);
     // the main page's button and redirect name this twin
     const m = read(main), rel = (to) => posix.relative(posix.dirname(main), posix.dirname(to)) + '/';
@@ -1673,7 +1673,7 @@ for (const spec of [
   { page: 'hub/brand/almaflow/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/almaflow', DIRS: ['hub/brand/almaflow/img'], extra: ['hub/brand/almaflow/social.css'], name: 'the AlmaFlow brand book' },
   { page: 'hub/brand/alliance/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/alliance', DIRS: ['hub/brand/alliance/img'], extra: ['hub/brand/alliance/alliance.css'], name: 'the Alliance Travel brand book' },
   { page: 'hub/brand/traveler/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/traveler', DIRS: ['hub/brand/traveler/img'], extra: ['hub/brand/traveler/social.css'], name: 'the Traveler codex' },
-  { page: 'hub/brand/numidea/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/numidea', DIRS: [], extra: ['hub/brand/numidea/social.css'], name: 'the Numidea brand identity' },
+  { page: 'hub/brand/numidea/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/numidea', DIRS: [], extra: ['hub/brand/numidea/social.css'], name: 'the Numedia brand identity' },
 ]) {
   const { MOTION_MS } = await import('./hub-art-data.mjs');
   const hubErr = [];
@@ -1963,7 +1963,7 @@ for (const spec of [
     for (const g of h1Gaps(src.replace(/<script\b[\s\S]*?<\/script>/gi, ''))) err(f, g);
     const noindex = noindexOf(meta);
     if (NOINDEX_PAGES.includes(f)) {
-      if (!noindex) err(f, f === 'hub/brand/numidea/index.html' ? 'is the Numidea brand book, a draft unlinked until the owner signs it off (Q-04): it needs <meta name="robots" content="noindex">' : f === '404.html' ? 'is served for every missing URL: it needs <meta name="robots" content="noindex">' : 'forwards the old manual\'s addresses (2026-11-21): it needs <meta name="robots" content="noindex">');
+      if (!noindex) err(f, f === 'hub/brand/numidea/index.html' ? 'is the Numedia brand book, a draft unlinked until the owner signs it off (Q-04): it needs <meta name="robots" content="noindex">' : f === '404.html' ? 'is served for every missing URL: it needs <meta name="robots" content="noindex">' : 'forwards the old manual\'s addresses (2026-11-21): it needs <meta name="robots" content="noindex">');
       if (map.has(url)) err(f, 'is noindex but listed in sitemap.xml');
       return;
     }

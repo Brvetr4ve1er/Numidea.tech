@@ -1,4 +1,4 @@
-/* Numidea Labs — the home hero's motion sheet (2026-12-05): what only exists once assets/hero/hero.js runs (the spotlight
+/* Numedia Labs — the home hero's motion sheet (2026-12-05): what only exists once assets/hero/hero.js runs (the spotlight
    twin, the terminal's other two views, its finite effects), so the first paint does not carry it. hero.js links it.
    The terminal adapts « Pip-Boy » from Uiverse.io:
    From Uiverse.io by Gidarx - https://uiverse.io/Gidarx/moody-falcon-73
@@ -45,7 +45,7 @@
 @keyframes nt-blink{50%{opacity:0}}
 @keyframes nt-flick{50%{opacity:.6}}
 
-/* the letter's contract (hero.css sits after this sheet in the page, so these rules name .nh-letter to outrank it): a Numidea invoice for the Aperçu, pulled out over the letter on hover, by the button or by a tap */
+/* the letter's contract (hero.css sits after this sheet in the page, so these rules name .nh-letter to outrank it): a Numedia invoice for the Aperçu, pulled out over the letter on hover, by the button or by a tap */
 .nh-letter .nh-inv-b{visibility:visible}
 .nh-letter .nh-inv{display:block;position:absolute;z-index:2;left:10px;right:10px;bottom:calc(100% - 30px);padding:16px 20px 14px;color:var(--nl-ink);
   background:repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--nl-line) 16%,transparent) 27px 28px),var(--nl-cream);

@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — the home hero's motion (2026-12-05).
+   Numedia Labs — the home hero's motion (2026-12-05).
    carry.js loads this after the first paint; the hero is whole without it
    (assets/hero/hero.css). Every motion here ends: the ASCII rain settles,
    the terminal makes one round of its four cartridges, the letter writes
@@ -158,7 +158,7 @@
   var cv = hero.querySelector('.nh-ascii');
   if (cv && cv.getContext) {
     var cx2 = cv.getContext('2d'), DPR = Math.min(2, window.devicePixelRatio || 1);
-    var G = '·+:01NUMIDEA<>/{}نوميديا', CELL = 22, W = 0, H = 0, cols = 0, rows = 0, heads = [], lx = -999, ly = -999, t0 = 0, rain = !RM;
+    var G = '·+:01NUMEDIA<>/{}نوميديا', CELL = 22, W = 0, H = 0, cols = 0, rows = 0, heads = [], lx = -999, ly = -999, t0 = 0, rain = !RM;
     var css = getComputedStyle(hero);
     var C_DOT = css.getPropertyValue('--nl-line').trim() || '#937F6B', C_RED = css.getPropertyValue('--nl-red').trim() || '#A34135';
     var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };

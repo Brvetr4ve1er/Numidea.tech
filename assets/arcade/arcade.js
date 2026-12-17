@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — the arcade (2026-11-29, thread "Design richer minigames across the site", owner's survey of the day).
+   Numedia Labs — the arcade (2026-11-29, thread "Design richer minigames across the site", owner's survey of the day).
 
    Small games hidden in the pages, each born from an object the page already has: Kūro on the 404's road marker
    (runner.js), a bug crawling on a client's screenshot in the Scène (debug.js), the server rack in the Studio's hosting

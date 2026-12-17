@@ -1,5 +1,5 @@
 {
-  "_": "La Carte's inventory (owner, 2026-11-29): everything Numidea publishes has a pin at a city. Add each new page here, at the right city, in the same commit as the page: `node scripts/build-carte.mjs` writes it into the map's dossiers and the road log, and `npm run check` fails while a published page has no pin and no reason in `skip`. No natural city? Put it at hq. href is relative to carte/.",
+  "_": "La Carte's inventory (owner, 2026-11-29): everything Numedia publishes has a pin at a city. Add each new page here, at the right city, in the same commit as the page: `node scripts/build-carte.mjs` writes it into the map's dossiers and the road log, and `npm run check` fails while a published page has no pin and no reason in `skip`. No natural city? Put it at hq. href is relative to carte/.",
   "kinds": {
     "page": {
       "fr": "Page",
@@ -132,8 +132,8 @@
       "page": "hub/brand/numidea/index.html",
       "href": "../hub/brand/numidea/",
       "t": {
-        "fr": "L’identité Numidea, en 19 planches",
-        "en": "The Numidea identity, in 19 plates",
+        "fr": "L’identité Numedia, en 19 planches",
+        "en": "The Numedia identity, in 19 plates",
         "ar": "هوية نوميديا في 19 لوحة"
       }
     },

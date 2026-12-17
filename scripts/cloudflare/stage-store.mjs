@@ -3,8 +3,8 @@
  * node scripts/cloudflare/stage-store.mjs [out] — stage tr4velerz.studio (shop/) for Cloudflare Pages.
  *
  * On Vercel the store is its own project with root directory shop/ (shop/vercel.json), while the
- * Numidea build (stage-site.mjs) leaves shop/ out on purpose (NOT_DEPLOYED in site.mjs). So the
- * store project must not get _site/: that would serve the Numidea site at tr4velerz.studio.
+ * Numedia build (stage-site.mjs) leaves shop/ out on purpose (NOT_DEPLOYED in site.mjs). So the
+ * store project must not get _site/: that would serve the Numedia site at tr4velerz.studio.
  * This copies shop/ (minus vercel.json) into `out` (default _store/) and writes the two files
  * Pages reads, from shop/vercel.json:
  *   _headers    every header group; the store's policies are short (well under 2,000 characters a line)

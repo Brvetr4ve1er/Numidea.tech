@@ -7,7 +7,7 @@
    npm run check holds every page to it). A rule two kinds of page share lives here; so does a rule that
    must stay ahead of one here in the cascade. A rule only one kind of page uses goes in that piece. */
 /* ============================================================
-   Numidea Labs — the Studio (hub/index.html)
+   Numedia Labs — the Studio (hub/index.html)
    Warm paper, ink and one red, from the owner's Studio design
    (2026-11-07): fourteen screens, the five cases of 09 Proof in their own
    sheets (hub/css/case-<slug>.css, each scoped to .case-<slug>).
@@ -257,7 +257,7 @@ section[id],.st-case,[id^="case-"]{scroll-margin-top:80px}
 :root:not([data-ui]) main>.st-sec[id]{scroll-margin-top:calc(96px - var(--sec-y))}
 .st-nav__in{display:flex;align-items:center;gap:20px;padding-block:12px}
 /* the wordmark is set in Archivo, in every language (the display face swaps to
-   Reem Kufi under Arabic; a name does not): NUMIDEA ink, LABS red */
+   Reem Kufi under Arabic; a name does not): NUMEDIA ink, LABS red */
 .st-wm{display:inline-flex;align-items:center;gap:10px;min-height:44px;flex:none;color:var(--ink);text-decoration:none}
 .st-wm__t{font-family:"Archivo","Arial Black",sans-serif;font-weight:900;font-size:var(--fs-h4);line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .st-wm__l{color:var(--red-text)}
@@ -659,7 +659,7 @@ html:active-view-transition-type(page) .st-rv.is-in{animation-play-state:paused}
    of keyframes, 2.667 s, then it is gone; 3.333 s at the very most. The
    beats: 0 the first frame (paper, ink bars), painted before anything else
    by the head script's cover; 1/4 (167 ms) the HUD line opens and Yasser's
-   base frame cuts in on the red block; 1/2 (333 ms) NUMIDEA lands, a
+   base frame cuts in on the red block; 1/2 (333 ms) NUMEDIA lands, a
    letter every sixteenth; beat 1 (667 ms) his up frame and LABS; beat 1.5
    (1 s) his smirk, held; beat 2 (1.333 s) a night cut, Kuro's eyes; beat
    2.5 (1.667 s) the red stamp; beat 3 (2 s) the paper wipes up, one beat;

@@ -42,7 +42,7 @@ for (const p of PAGES) {
   const h = readFileSync(join(ROOT, p), 'utf8');
   if (/<meta name="robots" content="[^"]*noindex/.test(h) && !p.startsWith('carte/')) continue;   // La Carte: noindex for the engines (no store open yet), a page for the visitor
   const lang = (h.match(/<html[^>]* lang="([a-z]{2})"/) || [])[1] || 'fr';
-  const title = text((h.match(/<title[^>]*>([^<]*)<\/title>/) || [])[1] || '').replace(/\s*[|·—]\s*(Numidea Labs|نوميديا لابس?)\s*$/, '').trim();
+  const title = text((h.match(/<title[^>]*>([^<]*)<\/title>/) || [])[1] || '').replace(/\s*[|·—]\s*(Numedia Labs|نوميديا لابس?)\s*$/, '').trim();
   const line = cut(ent((h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || ''), 96);
   const secs = [];
   for (const m of h.matchAll(/<h2\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)) {

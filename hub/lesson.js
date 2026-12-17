@@ -1,4 +1,4 @@
-/* Numidea Labs — the Lanterne's missions (hub/lesson.js, 2026-12-04, thread « Make the Lanterne courses really teach »).
+/* Numedia Labs — the Lanterne's missions (hub/lesson.js, 2026-12-04, thread « Make the Lanterne courses really teach »).
    One mission per act teaches one skill in three steps, set in the act's head (hub/src/lanterne/ex/<slug>/_act-<id>.html,
    a [data-ms="<act>"] slot):
      1. the example: the goal, the method, then Kūro solves one or two cases aloud, one reasoning step per press;

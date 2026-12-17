@@ -126,7 +126,7 @@
     root.textContent = '';
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title = t(ep.title) + ' · Numidea';
+    document.title = t(ep.title) + ' · Numedia';
 
     var top = el('header', 'ep-top');
     var back = el('a', 'ep-back', u('back')); back.href = LINKS.back; back.setAttribute('data-track', 'exit-back');

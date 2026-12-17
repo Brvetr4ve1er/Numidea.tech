@@ -1,5 +1,5 @@
 /* Kūro episodes · night studio, on the Librairie page hub/lanterne/kuro.html (2026-11-27; the prototype in lanterne-later/kuro/
-   was a page of its own). Scoped to .ep: the page's mast, foot and type are the Librairie's. Numidea palette: night, paper, ink, one red.
+   was a page of its own). Scoped to .ep: the page's mast, foot and type are the Librairie's. Numedia palette: night, paper, ink, one red.
    Motion: kit-pop / kit-stamp / kit-slam from the character kit, finite, off under reduced motion and the site's Motion switch. */
 .ep{
   --night:var(--nl-navy);--night-2:#16283E;--night-3:#1E344F;--paper:var(--nl-kraft);--paper-2:#EFE6D8;--ink:var(--nl-ink);

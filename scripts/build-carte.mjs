@@ -6,7 +6,7 @@
  * The page carte/index.html is hand-written; its map (the inline SVG between
  * the MAP:start and MAP:end markers) is drawn here from coordinates, so a city,
  * a dune field or a route moves by editing a longitude, not a path. Art
- * direction: the doc « La carte du monde Numidea », section 4b (2026-11-28):
+ * direction: the doc « La carte du monde Numedia », section 4b (2026-11-28):
  * a campaign map inked at the night desk, the home's three inks, line work
  * instead of effects (no glow, no blur, no gradient).
  *
@@ -218,7 +218,7 @@ ${MZAB.map(([lo, la]) => `<use href="#pl" transform="translate(${X(lo) + (rand()
 <g class="m-cart" transform="translate(${W - 262} ${H - 132})" aria-hidden="true">
 <rect width="236" height="104" class="m-cart-b"/><rect x="5" y="5" width="226" height="94" class="m-cart-i"/>
 <text class="m-cart-k" x="18" y="32" data-t="cartK">ATLAS DU STUDIO</text>
-<text class="m-cart-s" x="18" y="52" data-t="cartS">Numidea · feuille 1</text>
+<text class="m-cart-s" x="18" y="52" data-t="cartS">Numedia · feuille 1</text>
 <path class="m-scale" d="M18 76h217M18 70v12M72.3 72v8M126.5 70v12M180.8 72v8M235 70v12"/>
 <path class="m-scale-f" d="M18 74h54.3v4H18zM126.5 74h54.3v4h-54.3z"/>
 <text class="m-cart-s" x="18" y="96">0</text><text class="m-cart-s" x="126.5" y="96" text-anchor="middle">250</text><text class="m-cart-s" x="224" y="96" text-anchor="end">500 km</text>

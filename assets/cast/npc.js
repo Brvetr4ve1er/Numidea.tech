@@ -1,4 +1,4 @@
-/* Numidea Labs · the game menu's big Yasser as a talking NPC (2026-11-28).
+/* Numedia Labs · the game menu's big Yasser as a talking NPC (2026-11-28).
    assets/carry.js loads this file once the page is idle (cast.js did before 2026-12-15), only on a page with the game menu
    (.nl-menu: the Studio's first screen since 2b0f95e). It reads the "npc" tree in lines.json and brings its own sheet, npc.css.
    One figure, one owner: the menu's rig (assets/menu/menu.js, root.__big) draws the big figure. This file never runs its

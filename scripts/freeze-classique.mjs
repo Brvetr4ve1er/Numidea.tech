@@ -22,7 +22,7 @@
  *    names the main /scene/), og:url the main page;
  *  - the head script stores ?identity=classique (the LEGACY THEME button's
  *    link) as 'numidea-identity' and drops it from the address;
- *  - the band at the very top: « Identité Numidea », back to the main page
+ *  - the band at the very top: « Identité Numedia », back to the main page
  *    with ?identity=numidea, which clears the choice there;
  *  - two strings renamed since: la Librairie is la Lanterne (nav.librairie,
  *    work.own);
@@ -72,8 +72,8 @@ const MAIN = (from) => from.replace(/index\.html$/, '');   // the main page's pa
 const back = (from) => posix.relative(posix.dirname(posix.join(DIR, from)), MAIN(from) || '.').replace(/^$/, '.') + '/?identity=numidea';
 
 const IDENTITY = {
-  fr: ['Identité Numidea', 'Identité Numidea : revenir au site dans son identité actuelle', 'Thème du site'],
-  en: ['Numidea identity', 'Numidea identity: back to the site in its current identity', 'Site theme'],
+  fr: ['Identité Numedia', 'Identité Numedia : revenir au site dans son identité actuelle', 'Thème du site'],
+  en: ['Numedia identity', 'Numedia identity: back to the site in its current identity', 'Site theme'],
   ar: ['هوية نوميديا', 'هوية نوميديا: العودة إلى الموقع بهويته الحالية', 'تصميم الموقع'],
 };
 // the keys whose text changed with a renamed product (la Librairie Lanterne is la Lanterne since 2026-11-27): today's value
@@ -213,7 +213,7 @@ export function shellCss(t) {
 // scroll-away band, in the legacy tokens
 const BAND_CSS = {
   'assets/styles.css': `
-/* LEGACY THEME (2026-11-28, scripts/freeze-classique.mjs): the band at the very top, back to the Numidea identity. In the
+/* LEGACY THEME (2026-11-28, scripts/freeze-classique.mjs): the band at the very top, back to the Numedia identity. In the
    page's flow, it scrolls away; the fixed navbar sits under it and rises to the top as it leaves (a scroll timeline, by translate, so no
    layout shift; where
    there is none, the band stays, sticky, and the navbar under it). */
@@ -235,7 +235,7 @@ html[dir="rtl"] .idbar-a{letter-spacing:0;font-size:13px}
 @media print{.idbar{display:none}}
 `,
   'scene/style.css': `
-/* LEGACY THEME (2026-11-28, scripts/freeze-classique.mjs): the band at the very top, back to the Numidea identity; it
+/* LEGACY THEME (2026-11-28, scripts/freeze-classique.mjs): the band at the very top, back to the Numedia identity; it
    scrolls away above the sticky masthead */
 .idbar{display:flex;justify-content:center;height:28px;background:var(--paper);border-bottom:1px solid var(--line)}
 .idbar-a{display:inline-flex;align-items:center;gap:8px;padding-inline:16px;font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--muted);text-decoration:none;transition:color var(--t-hover)}

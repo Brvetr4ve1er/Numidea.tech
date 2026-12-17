@@ -32,13 +32,13 @@ const page = `<!DOCTYPE html>
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="${BASE}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Numidea Labs — ${host}</title>
+<title>Numedia Labs — ${host}</title>
 <script>(function(){var p=location.pathname,s=${JSON.stringify(sub)};if(p.indexOf(s)===0)p=p.slice(s.length);else p=p.replace(/^\\//,'');location.replace(${JSON.stringify(BASE)}+p+location.search+location.hash);})();</script>
 <noscript><meta http-equiv="refresh" content="0; url=${BASE}"></noscript>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0b14;color:#efe9dc;font:16px/1.5 system-ui,sans-serif}a{color:inherit}</style>
 </head>
 <body>
-<p>Numidea Labs : <a href="${BASE}">${host}</a></p>
+<p>Numedia Labs : <a href="${BASE}">${host}</a></p>
 </body>
 </html>
 `;

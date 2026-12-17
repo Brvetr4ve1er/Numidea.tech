@@ -1,8 +1,8 @@
 /* ============================================================
-   Numidea Labs — the brand books (hub/brand/<slug>/)
+   Numedia Labs — the brand books (hub/brand/<slug>/)
    Four static pages ported from the owner's design project: AlmaFlowClim
    and the Traveler's codex (client and personal brand books), and
-   Numidea's own identity. The page around a book is the Studio's: paper,
+   Numedia's own identity. The page around a book is the Studio's: paper,
    ink, the red seal, Archivo and Geist Mono, ink bars and hard shadows.
    Each plate keeps its book's own palette and faces inside its frame
    (the book is the specimen, the page is the shelf). Nothing moves on its
@@ -20,7 +20,7 @@
        cyan text #0A6E96 5.3 (the bright cyan is a fill there, never text)
      Traveler ink #0D0B0A: bone #F2EAD8 16.4, red-orange #EE5A1D 6.0; on
        paper #D8CBB8: ink 10.4, brick #8E382E 4.8; on #EE5A1D: ink 6.0
-     Numidea void #0A1420: ice #EAF1F8 15.6, body #C7D5E2 12.4, muted
+     Numedia void #0A1420: ice #EAF1F8 15.6, body #C7D5E2 12.4, muted
        #9DB2C6 8.1, arcane #34D0E8 10.3, brass #E6B450 9.8
    Labels never go under 12px, targets are 44px, no horizontal scroll from
    320 to 1920.
@@ -316,7 +316,7 @@ ul.dots li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;w
 @media (max-width:1099px){.bk-tr .poster-wall{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:760px;margin-inline:auto}}
 @media (max-width:520px){.bk-tr .poster-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.bk-tr .stat{grid-template-columns:minmax(0,1fr) 3.2em}.bk-tr .stat i{grid-column:1/-1;order:3}.bk-tr .stat .wide{grid-column:1/-1;order:3;overflow-wrap:anywhere;font-size:13px}}
 
-/* ============ Numidea ============ */
+/* ============ Numedia ============ */
 .bk-nu{--d-bg:#0A1420;--d-fg:#EAF1F8;--d-sub:#C7D5E2;--d-mut:#9DB2C6;--d-line:#27496B;--d-acc:#34D0E8;
   --l-bg:#D8CBB8;--l-fg:#211E1B;--l-sub:#2E2822;--l-mut:#4F4238;--l-line:#7C6A58;--l-acc:#8A3127;
   --n-bg:#0F1E30;--n-fg:#EAF1F8;--n-sub:#C7D5E2;--n-mut:#9DB2C6;--n-line:#27496B;--n-acc:#E6B450;
