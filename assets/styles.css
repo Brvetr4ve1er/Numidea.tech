@@ -5516,4 +5516,12 @@ html[dir="rtl"] #services .svc-bento>.capabilities>summary>span:not(.hint):not(.
 @media (min-width:1280px) and (hover:hover){
   .cmd-bar .cmd-slab:hover,.cmd-bar .cmd-slab[aria-current]:hover{color:var(--ice)}
 }
+/* footer (21st pick 6, B, droppable): the wordmark set huge across the foot,
+   cut at the bottom edge; decoration only (aria-hidden), the logo above stays the link */
+.footer{overflow:hidden}
+.footer .foot-wm{margin:var(--s-6) 0 calc(var(--s-7) * -1);font-family:"Archivo","Archivo Fallback","Arial Black",sans-serif;font-weight:900;
+  font-size:var(--fs-index);line-height:.8;letter-spacing:-.03em;white-space:nowrap;text-align:center;grid-column:1/-1;color:var(--hairline);user-select:none;pointer-events:none}
+.footer .foot-wm span{color:var(--crimson);opacity:.35}
+@media (min-width:1100px){.footer .foot-wm{font-size:calc(var(--fs-index) * 1.2)}}
+@media (max-width:599px){.footer .foot-wm{display:none}}   /* the phone tab bar sits over the foot */
 /* <<< 21st picks */
