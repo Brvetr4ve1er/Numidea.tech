@@ -118,7 +118,7 @@ export function saison(h) {
         <p class="s1-ep__sub" data-i18n="lant.season.ep.${e.n}.sub"></p>
       </header>${law(e)}
       <div class="s1-spread">
-        <nav class="s1-side" aria-labelledby="ep${e.n}-side">
+        <nav class="s1-side" aria-labelledby="ep${e.n}-side ep${e.n}-h">
           <p class="s1-side__h" id="ep${e.n}-side" data-i18n="lant.season.ui.pages"></p>
           <ol>
           ${side}
