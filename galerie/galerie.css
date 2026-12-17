@@ -30,8 +30,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* the edges: the component's mono HUD */
 .gx-top,.gx-foot{position:absolute;left:0;right:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:.9rem clamp(1rem,2.4vw,2rem);font:500 var(--fs-micro)/1.2 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
 .gx-top>*,.gx-foot>*{pointer-events:auto}
-.gx-top{--nlb-on:var(--ink);top:0;background:linear-gradient(var(--ink),transparent)}
-.gx-foot{bottom:0;background:linear-gradient(transparent,var(--ink) 70%)}
+.gx-top{--nlb-on:var(--ink);top:0;background:linear-gradient(var(--ink) calc(100% - .35rem),transparent)}
+.gx-foot{bottom:0;background:linear-gradient(transparent,var(--ink) .35rem)}   /* the HUD reads on ink, never on the art */
 .gx-back{justify-self:start;display:inline-flex;gap:.5em;align-items:center;color:var(--on-2);text-decoration:none;min-height:44px}
 .gx-back:hover{color:var(--on);text-shadow:var(--glitch)}
 [dir=rtl] .gx-back-a{display:inline-block;transform:scaleX(-1)}
@@ -82,7 +82,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gx-top .nlb-lang a{min-width:44px;min-height:44px}   /* the shared switch's 40 px, raised to the 44 px target here */
 .gx-chips{display:flex;gap:.25rem;width:min(64vw,820px);min-height:calc(44px + .4rem);justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:.2rem}   /* its box before galerie.js fills it: no shift */
 .gx-chip{position:relative;display:flex;align-items:baseline;gap:.3em;min-height:44px;padding:.5rem .7rem;color:var(--on-2);white-space:nowrap;letter-spacing:.14em;text-transform:uppercase;transition:color .15s}
-.gx-chip sup{font-size:var(--fs-micro);line-height:0;opacity:.7}
+.gx-chip sup{font-size:var(--fs-micro);line-height:0}
 .gx-chip::after{content:"";position:absolute;inset:auto .7rem .45rem;height:1px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 [dir=rtl] .gx-chip::after{transform-origin:right}
 .gx-chip:hover{color:var(--on)}
