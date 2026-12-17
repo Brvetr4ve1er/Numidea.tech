@@ -187,7 +187,6 @@
 @media (min-width:960px) {
   .st-proc p{font-size:var(--fs-body);line-height:1.55}
 }
-}
 /* the console and Kuro, drawn: a small poster pinned beside the title */
 .st-pricing__card{flex:none;width:clamp(120px,15vw,210px);height:auto;aspect-ratio:1;border:2px solid var(--ink);box-shadow:var(--shadow);transform:rotate(3deg);margin-inline-end:10px}
 [dir="rtl"] .st-pricing__card{transform:rotate(-3deg)}
