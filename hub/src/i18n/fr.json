@@ -9862,6 +9862,158 @@
       "lead": "Des épisodes courts avec Kūro dans l’atelier. Chacun terminé rapporte de l’Encre.",
       "noscript": "Cet épisode se joue avec JavaScript. Les livres de la Librairie se lisent sans.",
       "skip": "Aller à l’épisode"
+    },
+    "season": {
+      "title": "Saison 01 · CRYPTO / NEW GAME+ · La Librairie Lanterne",
+      "desc": "Le savoir qui se joue : chaque épisode est un dossier de quatre pages où l’on agit. Épisodes 00 et 06 : la confiance dans un paiement, et les arnaques qui imitent une voix, un visage ou un service. Gratuit.",
+      "mast": "Saison 01",
+      "skip": "Aller à l’épisode",
+      "kicker": "Lanterne · Saison 01 · CRYPTO / NEW GAME+",
+      "h1": "Le savoir qui se joue",
+      "lead": "Chaque épisode est un dossier : quatre pages, et chacune vous fait agir. Une carte se gagne à l’épreuve, jamais au clic. Tout est simulé : aucun portefeuille, aucune transaction réelle.",
+      "noscript": "Les épreuves se jouent avec JavaScript. Les pages de chaque épisode se lisent sans.",
+      "ui": {
+        "eps": "Les épisodes",
+        "soon": "Bientôt",
+        "pages": "Les pages",
+        "cards": "Cartes",
+        "passed": "réussie",
+        "pageN": "Page",
+        "prev": "Page précédente",
+        "next": "Page suivante",
+        "print": "Imprimer le manuel de l’épisode",
+        "case": "La vitrine des cartes",
+        "caseLead": "Une carte par épisode. Elle se gagne à l’épreuve du dossier, et vous la gardez sur cet appareil.",
+        "manual": "Manuel de terrain",
+        "method": "La méthode",
+        "model": "La réponse de Kūro",
+        "recall": "À vous rappeler",
+        "def": "À retenir",
+        "locked": "À gagner",
+        "got": "Gagnée",
+        "kuroAlt": "Kūro, le chat de la Librairie, tamponne un dossier."
+      },
+      "law": {
+        "h": "Ce que dit la loi en Algérie",
+        "p1": "Selon la presse algérienne du 29 juillet 2025, la loi n° 25-10 du 24 juillet 2025 interdit d’émettre, d’acheter, de vendre, de détenir et d’utiliser des crypto-actifs, de les miner et d’en faire la promotion. Les peines rapportées vont jusqu’à un an de prison et une amende.",
+        "p2": "Cette saison ne vous apprend ni à acheter ni à trader. Elle vous apprend à reconnaître les pièges, qui arrivent, eux, par SMS, par appel et par vidéo.",
+        "note": "Résumé de presse, pas un avis juridique. Sources lues le 14/12/2026 :"
+      },
+      "ep": {
+        "00": {
+          "sub": "Argent, confiance et culture numérique",
+          "card": "Field Pass",
+          "cardDef": "Un paiement est passé quand l’argent apparaît sur le compte qui le reçoit, pas quand quelqu’un dit l’avoir envoyé.",
+          "cardRecall": "Un client vous montre une capture « paiement envoyé ». Où regardez-vous avant de livrer ?",
+          "cardLock": "Passez l’épreuve de la page 2, The Trust Problem."
+        },
+        "06": {
+          "sub": "Arnaques, hameçonnage et manipulation",
+          "card": "Scam Radar",
+          "cardDef": "Une vraie demande n’a jamais besoin de votre code, d’un secret ou de votre argent tout de suite. On vérifie par un chemin qu’on a choisi.",
+          "cardRecall": "On vous presse de payer ou de donner un code : par où vérifiez-vous ?",
+          "cardLock": "Passez l’épreuve de la page 4, Phantom Hunt."
+        },
+        "01": {
+          "sub": "Blockchain et registres partagés"
+        },
+        "02": {
+          "sub": "Bitcoin, minage et consensus"
+        },
+        "03": {
+          "sub": "Ethereum et contrats intelligents"
+        },
+        "04": {
+          "sub": "Portefeuilles, clés privées et garde"
+        },
+        "05": {
+          "sub": "Plateformes, stablecoins et marchés"
+        },
+        "07": {
+          "sub": "Gestion des risques et épreuve finale"
+        }
+      },
+      "p": {
+        "00-1": {
+          "t": "Recevez votre carnet de terrain.",
+          "b1": "Un épisode, c’est un dossier de quatre pages. Chaque page vous fait faire un geste : trier, vérifier, décider. Une erreur ne coûte rien : on lit ce qui se passerait, puis pourquoi.",
+          "b2": "À la fin d’un épisode, une épreuve sans indice. Réussie, elle vous donne la carte de l’épisode et de l’Encre, une seule fois. Le manuel de terrain se remplit avec ce que vous avez appris, et s’imprime.",
+          "b3": "Commencez par la calibration (page 3) si vous ne savez pas par où entrer."
+        },
+        "00-2": {
+          "t": "Un paiement « envoyé » n’est pas un paiement reçu : apprenez à le vérifier."
+        },
+        "00-3": {
+          "t": "Cinq questions, aucune pénalité : elles disent par où commencer.",
+          "go00": "Commencez par la page 2, The Trust Problem : vérifier qu’un paiement est vraiment passé.",
+          "go06": "Commencez par l’épisode 06, Ghost Signal : les arnaques arrivent avant le reste.",
+          "goAll": "Vous avez les bases : allez droit aux épreuves.",
+          "score": "Bonnes réponses"
+        },
+        "00-4": {
+          "t": "Gagnez la carte et imprimez votre manuel.",
+          "b1": "La carte Field Pass se gagne à l’épreuve de la page 2. Votre manuel reprend la méthode de chaque épreuve passée et la réponse de Kūro."
+        },
+        "06-1": {
+          "t": "Un message se fait passer pour un service : triez-le."
+        },
+        "06-2": {
+          "t": "Repérer l’arnaque avant le clic : urgence, faux gain, lien qui imite le vrai."
+        },
+        "06-3": {
+          "t": "Une voix, un visage, un logo copiés : regardez la demande, pas l’image."
+        },
+        "06-4": {
+          "t": "L’épreuve du chapitre : les dix premières minutes après une arnaque."
+        }
+      },
+      "cal": {
+        "0": {
+          "ask": "Un client montre une capture « paiement envoyé ». Le paiement est-il passé ?",
+          "o": {
+            "0": "Oui, la capture le prouve",
+            "1": "Quand l’argent est sur mon compte",
+            "2": "Oui, s’il y a une référence"
+          },
+          "why": "Une capture se fabrique ; seul votre compte fait foi."
+        },
+        "1": {
+          "ask": "Qui tient le registre de votre compte bancaire ?",
+          "o": {
+            "0": "Vous, avec vos reçus",
+            "1": "Personne, c’est automatique",
+            "2": "La banque"
+          },
+          "why": "La banque tient le registre : c’est la confiance qu’on lui fait."
+        },
+        "2": {
+          "ask": "Envoyer 10 000 DA coûte 2 % de frais, retenus sur le montant. Combien reçoit l’autre ?",
+          "o": {
+            "0": "9 800 DA",
+            "1": "10 000 DA",
+            "2": "9 980 DA"
+          },
+          "why": "2 % de 10 000, c’est 200 DA retenus."
+        },
+        "3": {
+          "ask": "Un SMS : votre compte sera bloqué dans une heure, avec un lien. Premier geste ?",
+          "o": {
+            "0": "Je clique pour vérifier",
+            "1": "J’ouvre l’appli de ma banque moi-même",
+            "2": "Je réponds STOP au SMS"
+          },
+          "why": "On vérifie par un chemin qu’on a choisi, jamais par le lien."
+        },
+        "4": {
+          "ask": "La voix de votre frère demande le code reçu par SMS. Vous…",
+          "o": {
+            "0": "Donnez le code, c’est sa voix",
+            "1": "Lui demandez un mot de passe",
+            "2": "Le rappelez sur son numéro"
+          },
+          "why": "Une voix se copie ; un code ne se donne jamais."
+        }
+      }
     }
   },
   "door": {
