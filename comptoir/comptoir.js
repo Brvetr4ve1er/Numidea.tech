@@ -46,8 +46,6 @@
       sandbox: 'Mode test (sandbox) : aucun argent réel ne circule.',
       offline: 'Le paiement en ligne n’est pas disponible pour le moment. Commandez en dinars sur WhatsApp, ou écrivez-nous.',
       down: 'Le comptoir ne répond pas pour le moment. Écrivez-nous sur WhatsApp : on prend la commande à la main.',
-      waItem: 'Commander sur WhatsApp', waItemAria: (n) => `Commander « ${n} » sur WhatsApp`,
-      waItemMsg: (n, p) => `Salam ! Je voudrais commander au comptoir :\n• ${n} : ${p}\nComment je règle (CCP, BaridiMob ou virement) ?`,
       sayWa: 'Le paiement en ligne arrive. En attendant, chaque article se commande sur WhatsApp : Kūro répond.',
       cancel: 'Paiement annulé : rien n’a été débité. Ton sac t’attend.',
       wait: 'Confirmation du paiement…', fail: 'Le paiement n’a pas abouti et rien n’a été débité. Réessaie, ou écris-nous.',
@@ -100,8 +98,6 @@
       sandbox: 'Test mode (sandbox): no real money moves.',
       offline: 'Online payment is not available right now. Order in dinars on WhatsApp, or write to us.',
       down: 'The counter is not answering right now. Write to us on WhatsApp and we take the order by hand.',
-      waItem: 'Order on WhatsApp', waItemAria: (n) => `Order “${n}” on WhatsApp`,
-      waItemMsg: (n, p) => `Hello! I'd like to order from the counter:\n• ${n}: ${p}\nHow do I pay (bank transfer, CCP or BaridiMob)?`,
       sayWa: 'Online payment is on its way. Meanwhile, every item can be ordered on WhatsApp: Kūro answers.',
       cancel: 'Payment cancelled: nothing was charged. Your bag is waiting.',
       wait: 'Confirming the payment…', fail: 'The payment did not go through and nothing was charged. Try again, or write to us.',
@@ -154,8 +150,6 @@
       sandbox: 'وضع تجريبي (sandbox): لا تتحرك أموال حقيقية.',
       offline: 'الدفع عبر الإنترنت غير متاح حاليًا. اطلب بالدينار على واتساب، أو راسلنا.',
       down: 'الكونتوار لا يستجيب حاليًا. راسلنا على واتساب ونأخذ طلبك يدويًا.',
-      waItem: 'اطلب عبر واتساب', waItemAria: (n) => `اطلب «${n}» عبر واتساب`,
-      waItemMsg: (n, p) => `السلام عليكم! أريد الطلب من الكونتوار:\n• ${n}: ${p}\nكيف أدفع (CCP أو بريدي موب أو تحويل بنكي)؟`,
       sayWa: 'الدفع عبر الإنترنت قريبًا. في الأثناء، كل منتج يُطلب عبر واتساب: كورو يردّ.',
       cancel: 'أُلغي الدفع: لم يُخصم أي مبلغ. حقيبتك بانتظارك.',
       wait: 'جارٍ تأكيد الدفع…', fail: 'لم يتم الدفع ولم يُخصم أي مبلغ. أعد المحاولة، أو راسلنا.',
@@ -290,6 +284,11 @@
     const src = q.get('from');
     if (add && src && /^[a-z]{2,10}$/.test(src)) track(`from-${src}`);
     const name = (i) => i.n[lang] || i.n.fr;
+    // the prop each card shows (hub/img/kuro): what the item is made with, not a picture of it
+    const ART = { 'logo-ess': 'sketchbook', 'logo-sig': 'sketchbook', illu: 'sketchbook', mascotte: 'stickers', stickers: 'stickers',
+      'audit-x': 'laptop-open', 'audit-p': 'laptop-open', landing: 'laptop-open', site5: 'laptop-open', app10: 'laptop-open',
+      social: 'stickers', 'social-a': 'stickers', deck: 'laptop-closed', carte: 'satchel-open', flyer: 'satchel-open', papeterie: 'satchel-open',
+      pack1: 'box-closed', appel: 'headphones', setup: 'laptop-closed', pack: 'box-open', guides: 'satchel' };
     const rarity = (da) => (da > 50000 ? 'epic' : da > 15000 ? 'rare' : 'common');
     const fxOf = (da, c) => Math.max(1, Math.round(da / cat.fx[c]));
 
@@ -327,7 +326,12 @@
         const b = el('div', 'c-card__b');
         const price = el('div', 'c-price');
         price.append(el('span', 'c-da c-num', fmtDA(i.da)), el('span', 'c-fx c-num', `≈ ${fmtCur(fxOf(i.da, cur), cur)}`));
-        b.append(el('span', 'c-rar', `${t.rar[r]} · ${t.cats[i.cat]}`), el('h3', 'c-name', name(i)), price);
+        // 2026-12-17 (21st pick "shop" B, after product-card-3): each card opens on a prop from Kūro's room (ART)
+        const art = el('div', 'c-art'), pic = el('img');
+        pic.src = `../hub/img/kuro/${ART[i.id] || 'box-closed'}.webp`; pic.alt = ''; pic.loading = 'lazy'; pic.decoding = 'async';
+        art.append(pic, el('span', 'c-rar', `${t.rar[r]} · ${t.cats[i.cat]}`));
+        li.append(art);
+        b.append(el('h3', 'c-name', name(i)), price);
         if (i.cat === 'cours') b.append(el('p', 'c-edu', t.edu));
         const foot = el('div', 'c-card__f');
         if (i.max > 1 && n) {
@@ -341,21 +345,12 @@
           st.append(minus, out, plus);
           foot.append(st);
         } else {
-          const add = el('button', 'c-add', n ? t.remove : t.add);
+          const add = el('button', 'c-add', n ? '✓' : '+');
           add.type = 'button';
           add.setAttribute('aria-pressed', String(!!n));
           add.setAttribute('aria-label', `${n ? t.remove : t.add} · ${name(i)}`);
           add.addEventListener('click', () => set(i.id, n ? 0 : 1, `[data-id="${i.id}"] .c-add, [data-id="${i.id}"] .c-step button:last-child`));
           foot.append(add);
-        }
-        // PayPal off: one prefilled WhatsApp order per item, beside « Ajouter » (the bag still works for a mixed order)
-        if (byHand) {
-          const wa = el('a', 'c-wa-i', t.waItem);
-          wa.href = `${WA}?text=${encodeURIComponent(t.waItemMsg(name(i), fmtDA(i.da)))}`;
-          wa.rel = 'noopener'; wa.target = '_blank';
-          wa.setAttribute('aria-label', t.waItemAria(name(i)));
-          wa.addEventListener('click', () => track(`wa-item-${i.id}`));
-          foot.append(wa);
         }
         li.dataset.id = i.id;
         li.append(b, foot);

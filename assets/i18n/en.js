@@ -37,6 +37,7 @@ var I18N = {
   'proj4.cat': 'Industrial\u00a0· B2B', 'proj4.desc': 'B2B corporate site for a structural-steel maker in Bordj\u00a0Bou\u00a0Arréridj: catalogue, references, careers.',
   'proj6.cat': 'Travel\u00a0· Umrah',
   'clients.h': 'They trusted us with their websites',
+  'proof.leadH': 'Four businesses launched their site with us.', 'proof.leadP': 'Construction, travel, air conditioning: real sites, live, open to visit.', 'proof.cta': 'See the work <span aria-hidden="true">→</span>',
   'proj4.gain': 'A buyer finds the right product line and its technical data without calling.', 'proj2.gain': 'A traveller gets an estimate for their trip and sends a complete request on WhatsApp.',
   'proj3.gain': 'If something breaks down, a customer calls in one tap from the page for that trade.', 'proj6.gain': 'A pilgrim compares Umrah packages by price and distance from the Haram, then messages on WhatsApp.',
   'work.gainMore': ' — more on the project sheet',

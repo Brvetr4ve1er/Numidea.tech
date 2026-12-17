@@ -37,6 +37,7 @@ var I18N = {
   'proj4.cat': 'Industrie\u00a0· B2B', 'proj4.desc': 'Site corporate B2B d’un fabricant de charpente métallique de Bordj\u00a0Bou\u00a0Arréridj\u00a0: catalogue, références, recrutement.',
   'proj6.cat': 'Voyage\u00a0· Omra',
   'clients.h': 'Ils nous ont confié leur site',
+  'proof.leadH': 'Quatre entreprises ont lancé leur site avec nous.', 'proof.leadP': 'Construction, voyage, climatisation\u00a0: de vrais sites, en ligne, à consulter.', 'proof.cta': 'Voir les réalisations <span aria-hidden="true">→</span>',
   'proj4.gain': 'Un acheteur trouve la bonne gamme et ses caractéristiques techniques sans appeler.', 'proj2.gain': 'Un voyageur estime son budget et envoie une demande complète sur WhatsApp.',
   'proj3.gain': 'En cas de panne, un client appelle d’un simple appui depuis la page du métier.', 'proj6.gain': 'Un pèlerin compare les forfaits Omra par prix et distance du Haram, puis écrit sur WhatsApp.',
   'work.gainMore': ' — le détail sur la planche',

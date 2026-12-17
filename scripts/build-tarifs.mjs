@@ -93,7 +93,8 @@ function faqItem(html, key, indent) {
   const end = html.indexOf('</details>', q);
   if (start < 0 || end < 0) throw new Error(`index.html: the FAQ entry ${key} is not a <details class="faq-item">`);
   const had = start - html.lastIndexOf('\n', start) - 1;
-  return html.slice(start, end + '</details>'.length).split('\n').map((l, i) => indent + (i ? l.slice(had) : l)).join('\n');
+  // the home stands its answers open (21st pick, 2026-12-17); the guide keeps them folded
+  return html.slice(start, end + '</details>'.length).replace(/^(<details class="faq-item[^"]*") open>/, '$1>').split('\n').map((l, i) => indent + (i ? l.slice(had) : l)).join('\n');
 }
 /* The answers that read differently here: the home's price answer sends
    the reader to "the Tarifs section" of the page they are already on
