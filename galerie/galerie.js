@@ -1,5 +1,5 @@
 /* /galerie/: la Galerie (thread « Build an art gallery of all artwork », 2026-12-17).
-   From the owner's pasted 21st.dev gallery (pixel reveal, glass lens, scramble titles,
+   From the owner's pasted component gallery (pixel reveal, glass lens, scramble titles,
    detail sheet, mono HUD), reworked on the owner's notes on the prototype: "an infinite
    bento box where the images are not cropped but stacked together in their real sizes",
    "more preem cyberpunk", animated icons. Plain WebGL: no three.js, no React.
