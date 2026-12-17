@@ -225,7 +225,10 @@ html[lang|="ar"]{--pl:"";--lwc:3}
 .mobile-menu nav a[data-i18n="tarifs.navLink"]{font-family:var(--font-mono);font-weight:400;font-size:var(--t-small);letter-spacing:.04em;min-height:40px;color:var(--muted)}
 html[dir="rtl"] .mobile-menu nav a[data-i18n="tarifs.navLink"]{font-family:var(--font-ar-body);letter-spacing:0}
 @media (max-height:560px) and (min-width:600px){.mobile-menu{gap:var(--s-2)}.mobile-menu nav a{font-size:clamp(1.25rem,6.4svh,1.5rem);min-height:44px}.mobile-menu nav a[data-i18n="tarifs.navLink"]{min-height:40px}}
-@media (max-width:1279px){html.js .navbar .lang{position:relative;overflow:visible}html.js .navbar .lang>a[aria-current]{gap:6px;background:none}html.js .navbar .lang>a[aria-current]::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px);transition:transform var(--t-hover)}html.js .navbar .lang>a:not([aria-current]){display:none}}
+html.js .navbar .lang{position:relative;overflow:visible}
+html.js .navbar .lang>a[aria-current]{gap:6px;background:none}
+html.js .navbar .lang>a[aria-current]::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px);transition:transform var(--t-hover)}
+html.js .navbar .lang>a:not([aria-current]){display:none}
 @media (max-width:599px){html{scroll-padding-bottom:calc(61px + 9px + env(safe-area-inset-bottom))}}
 :root{--nsp-ink:var(--nl-ink); --nsp-panel:var(--nl-ink); --nsp-paper:var(--nl-cream); --nsp-mute:var(--nl-kraft);
 --nsp-red:var(--nl-red-on-ink);
@@ -293,7 +296,7 @@ html[dir="rtl"] .btn,:root:lang(ar) .btn{text-transform:none;letter-spacing:0;fo
 @media (min-width:960px){.btn{white-space:nowrap;letter-spacing:.02em}}
 .navbar .logo .wm-t{font-size:var(--t-lead)}
 @media (max-width:599px){.navbar .logo .wm-t{font-size:var(--t-ui)}.btn.btn.btn{padding-inline:var(--card-pad)}}
-@media (max-width:1279px){html.js .navbar .lang>a[aria-current]{color:var(--ice);background:none}}
+html.js .navbar .lang>a[aria-current]{color:var(--ice);background:none}
 :root:lang(ar) :is(.kseal,.wm-kana){display:none!important}
 :root{--idbar-h:28px}
 @media (max-width:599px),(pointer:coarse){:root{--idbar-h:45px}}
@@ -371,3 +374,5 @@ html[dir="rtl"] .jump-btn{font-family:var(--font-ar-body)}
 @media (hover:hover){.jump-btn:hover{border-color:var(--ice)}}
 .jump-row{display:flex;align-items:center;gap:var(--s-3);width:100%;min-height:52px;margin:var(--s-1) 0 var(--s-2);padding:0 var(--s-4);background:transparent;border:2px solid var(--edge);border-radius:0;color:var(--ice);font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);text-align:start;cursor:pointer}
 html[dir="rtl"] .jump-row{font-family:var(--font-ar-body)}
+@media (min-width:1280px){.cmd-bar{gap:var(--s-1)}.cmd-bar .cmd-slab{font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);letter-spacing:0;padding:0 var(--s-3);color:var(--muted)}.cmd-bar .cmd-slab::before,html[dir="rtl"] .cmd-bar .cmd-slab::before{display:none}.cmd-bar .cmd-slab .di{display:none}.cmd-bar .cmd-slab[href$="#contact"]{display:none}html.js .navbar .nav-right>.jump-btn,html.js .navbar .nav-right>.theme-switch{display:none}html[dir="rtl"] .cmd-bar .cmd-slab{font-family:var(--font-ar-body)}}
+@media (min-width:1280px) and (hover:hover){.cmd-bar .cmd-slab:hover,.cmd-bar .cmd-slab[aria-current]:hover{color:var(--ice)}}

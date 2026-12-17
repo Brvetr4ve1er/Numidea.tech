@@ -3667,8 +3667,7 @@ html.menu-open{overscroll-behavior:none}   /* (set with the menu, app.js: a :has
   .mobile-menu nav a[data-i18n="tarifs.navLink"]{min-height:40px}
 }
 
-/* ---- the language: one button wherever the links are folded (under 1280: phone, tablet and the narrow desktop, one header shape), the current language, opening the other two ---- */
-@media (max-width:1279px){
+/* ---- the language: one button at every width (the owner's 21st pick, 2026-12-17; it was under 1280 only), the current language, opening the other two ---- */
   html.js .navbar .lang{position:relative;overflow:visible}
   html.js .navbar .lang>a[aria-current]{gap:6px;background:none}
   html.js .navbar .lang>a[aria-current]::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px);transition:transform var(--t-hover)}
@@ -3678,7 +3677,6 @@ html.menu-open{overscroll-behavior:none}   /* (set with the menu, app.js: a :has
     background:var(--void);border:1px solid var(--hairline-2);border-radius:var(--r-pill);box-shadow:var(--shadow-lift)}
   /* the second of the two drops one step further (50px): nothing set --n, so both sat on one box and only one language could be reached */
   html.js .navbar .lang.open>a:not([aria-current])~a:not([aria-current]){--n:2}
-}
 /* the two other languages drop 6px into place (250) as the list opens */
 @media (max-width:599px) and (prefers-reduced-motion:no-preference){
   html.js .navbar .lang.open>a:not([aria-current]){transition:opacity var(--m-hover) var(--m-ease-enter),transform var(--m-hover) var(--m-ease-enter)}
@@ -4137,36 +4135,6 @@ html.m-swap *,html.m-swap *::before,html.m-swap *::after{transition:none!importa
   .preview .body>.prev-head>.prev-terms{padding-top:var(--s-4)}
 }
 
-/* ---- the questions: Kūro's window (B10, the Studio's FAQ drawing) under
-   the two ways in, 1100 and wider. A framed 4:3 night panel, sticky in the
-   last row of the left column, which grows as open answers lengthen the list. ---- */
-.faq-win{display:none}
-@media (min-width:960px){
-  #faq{grid-template-rows:auto auto auto auto 1fr}
-  #faq>.faq-list{grid-row:2/span 4;align-self:start}
-  /* a 4:3 window (the cat from his ears to the papers under his paws) at 260px, so the left column ends level
-     with the eighth question instead of 230px under it (2026-11-19) */
-  #faq>.faq-win{display:block;grid-column:1/span 4;grid-row:5;align-self:start;position:sticky;top:96px;width:100%;max-width:260px;margin:20px 0 0;
-    aspect-ratio:4/3;overflow:hidden;border:2px solid var(--ice);box-shadow:var(--drop-6) var(--drop-6) 0 var(--nsp-red);background:var(--nsp-panel)}
-  html[dir="rtl"] #faq>.faq-win{box-shadow:calc(var(--drop-6) * -1) var(--drop-6) 0 var(--nsp-red)}
-  #faq>.faq-win img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 74%}
-}
-
-/* ---- contact: the workshop door open at night under the details (W07, 2026-11-19). A framed 16:9 night panel
-   (the Studio's contact painting), the frame and its red hard shadow as Kūro's window above; the board in the
-   picture is blank and carries the page's word (contact.sign) at the board's measured box (x 36.5-64.3%,
-   y 15.3-38.6% of the 16:9 cut). 1100 and wider. ---- */
-.ct-door{display:none}
-@media (min-width:960px){
-  .ct-door{display:block;position:relative;container-type:inline-size;width:100%;max-width:520px;margin:var(--s-7) 0 0;aspect-ratio:16/9;overflow:hidden;
-    border:2px solid var(--ice);box-shadow:var(--drop-6) var(--drop-6) 0 var(--nsp-red);background:var(--nsp-panel)}
-  html[dir="rtl"] .ct-door{box-shadow:calc(var(--drop-6) * -1) var(--drop-6) 0 var(--nsp-red)}
-  .ct-door img{display:block;width:100%;height:100%;object-fit:cover}
-  .ct-door__sign{position:absolute;left:50.4%;top:27%;translate:-50% -50%;rotate:-2deg;font-family:var(--font-display);font-weight:800;font-size:6.2cqi;
-    line-height:1;letter-spacing:.02em;white-space:nowrap;color:color-mix(in srgb,var(--nl-red-deep) 90%,var(--nl-ink));text-transform:uppercase}   /* 4.5:1 on the door (sweep, 2026-11-30), as the Studio board sign */
-  html[dir="rtl"] .ct-door__sign{font-family:var(--font-ar-display);text-transform:none;letter-spacing:0}
-}
-
 /* ---- pictures unroll and settle (T07): an image arrives as a picture, a
    clip from its top edge down in one beat on the move curve, distinct from
    the text's 12px rise; the atelier's scene also settles from 106% to its
@@ -4179,9 +4147,6 @@ html.m-swap *,html.m-swap *::before,html.m-swap *::after{transition:none!importa
   .nsp-scene{overflow:clip}
   .js-ready .reveal:not(.in) .nsp-img{clip-path:inset(0 0 100% 0)}
   .js-ready .reveal.in .nsp-img{animation:m-unroll var(--m-beat) var(--m-ease-move) var(--m-step) backwards,m-settle var(--m-draw) var(--m-ease-enter) var(--m-step) backwards}
-  /* Kūro's window unrolls once when it comes into view (app.js adds .is-in; one already on screen at load is never hidden) */
-  .js-ready #faq>.faq-win.is-pre img{clip-path:inset(0 0 100% 0)}
-  .js-ready #faq>.faq-win.is-in img{animation:m-unroll var(--m-beat) var(--m-ease-move) var(--m-step) backwards}
   /* services: the spot unrolls with its row; the crimson tick on the row's rule draws on arrival (T15) and reaches out on hover */
   .js-ready #services .svc-row.reveal:not(.in) .svc-spot{clip-path:inset(0 0 100% 0)}
   .js-ready #services .svc-row.reveal.in .svc-spot{animation:m-unroll var(--m-beat) var(--m-ease-move) calc(var(--rd,0ms) + var(--m-quick)) backwards}
@@ -4291,7 +4256,6 @@ html[dir="rtl"] .mobile-menu .menu-kuro{--kuro-x:right}
   /* 18em floor (sales page audit, 2026-12-09): at 1100-1300px the side column was too narrow for both, and the lede
      shrank to 77-136px, one word a line; now the door drops under the lede whenever they don't both fit */
   .contact-side>.sub{flex:1 1 18em;min-width:0;order:1;margin:0}
-  .contact-side>.ct-door{flex:0 0 280px;order:2;margin:var(--s-4) 0 0;max-width:none}
   .contact-side>.channels{flex:1 1 100%;order:3}
 }
 
@@ -4958,8 +4922,6 @@ html[dir="rtl"] .faq-item>summary .q::before{content:"<";content:"<" / ""}
 :is(.faq-item[open] .faq-mark,details.capabilities[open]>summary .chev)::after{transform:translateX(-50%) scaleY(0);opacity:0}
 .faq-item .faq-a{margin:0 var(--s-4) var(--s-4);padding-inline-start:var(--s-4);border-inline-start:3px solid var(--mr-red)}
 .faq-item .faq-a p{color:var(--body-strong);max-width:60ch}
-#faq>.faq-win img,#faq>.faq-win{border-radius:0}
-#faq>.faq-win{border:3px solid var(--edge);box-shadow:calc(var(--drop-10) * var(--dx)) var(--drop-10) 0 var(--mr-red)}
 .faq-ask strong{font-family:var(--f-cond);font-weight:900;text-transform:uppercase;letter-spacing:0}
 html[dir="rtl"] .faq-ask strong{font-weight:700;text-transform:none}
 
@@ -4976,8 +4938,6 @@ html[dir="rtl"] .form .field label{letter-spacing:0;text-transform:none}
 .channels dt{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 html[dir="rtl"] .channels dt{letter-spacing:0;text-transform:none}
 .channels .ch:last-child dd>span::before{content:"";display:inline-block;width:6px;height:6px;margin-inline-end:8px;vertical-align:.15em;background:var(--mr-red);box-shadow:0 0 0 1px var(--edge)}
-.ct-door{border:3px solid var(--edge)!important;border-radius:0!important;box-shadow:calc(var(--drop-10) * var(--dx)) var(--drop-10) 0 var(--mr-red)!important;transform:rotate(-1deg)}
-.ct-door img{border-radius:0!important}
 
 /* ---------- footer: the bookend console ---------- */
 .footer,footer.footer{position:relative;background:var(--mr-ink)!important;color:var(--mr-paper);border-top:0!important;
@@ -5139,7 +5099,7 @@ main.wrap .btn.btn.btn{min-height:52px}
 .footer nav a{color:var(--nl-cream)!important}
 @media (hover:hover){.footer nav a:hover{color:var(--nl-red-on-ink)!important}}
 /* the phone header's language drop: its trigger is text on the bar, the menu's ink or paper */
-@media (max-width:1279px){html.js .navbar .lang>a[aria-current]{color:var(--ice);background:none}}
+html.js .navbar .lang>a[aria-current]{color:var(--ice);background:none}
 /* the Arabic page draws no kanji (the seal face is 17.8 KB the Arabic font budget has no room for: audit.mjs holds it at 232.5 kB): its seals, the footer's watermark and the lockup's kana stay on the French and English pages */
 :root:lang(ar) :is(.kseal,.wm-kana){display:none!important}
 :root:lang(ar) .footer .meta::after{content:none}
@@ -5422,3 +5382,146 @@ html[dir="rtl"] .jump-row{font-family:var(--font-ar-body)}
 .ws:not(.ws--on) .ws-dossier{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--s-4)}
 .ws:not(.ws--on) .proj-ws{background:var(--nl-ink);color:var(--nl-on-dark);border:2px solid var(--nl-ink);padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-2)}
 .ws-skip:not(:focus-visible){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* >>> 21st picks */
+/* ═══ 21st picks (owner, 2026-12-17): round-3 board patterns rebuilt in the site's tokens; each block names its reference ═══ */
+
+/* ---- logos B (shadcnui-blocks logo-cloud-14): a lead card beside the four logos on tiles ---- */
+main.wrap>section.proof.proof{display:block;padding-block:var(--s-7);background:none}
+.proof .cl-cloud{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
+.proof .cl-lead{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:var(--s-4);padding:var(--card-pad);
+  background:var(--navy);border:2px solid var(--edge);box-shadow:calc(var(--drop-6) * var(--dx)) var(--drop-6) 0 var(--drop)}
+.proof .cl-lead-h{margin:0;font-family:var(--f-cond);font-weight:900;text-transform:uppercase;font-size:var(--t-h2);line-height:1;letter-spacing:0;color:var(--ice);text-wrap:balance}
+html[dir="rtl"] .proof .cl-lead-h{font-family:var(--font-ar-display);font-weight:700;text-transform:none;line-height:1.3}
+.proof .cl-p{margin:0;font-size:var(--t-body);line-height:1.55;color:var(--muted);max-width:36em}
+.proof .cl-cloud .cl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:var(--s-4)}
+.proof .cl-cloud .cl-row li{display:block}
+.proof .cl-cloud .cl{position:relative;display:grid;place-items:center;align-content:center;gap:var(--s-3);width:100%;height:100%;min-height:132px;padding:var(--s-5) var(--s-4);
+  text-decoration:none;
+  transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter)}
+.proof .cl-cloud .cl img{--cl-s:1.15}
+.proof .cl-sec{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase;line-height:1.4;color:inherit;text-align:center}
+html[dir="rtl"] .proof .cl-sec{letter-spacing:0;text-transform:none}
+@media (hover:hover){.proof .cl-cloud .cl:hover{transform:translate(calc(-2px * var(--dx)),-2px)}}
+@media (min-width:960px){
+  .proof .cl-cloud{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s-5)}
+  .proof .cl-cloud .cl{min-height:150px}
+}
+@media (max-width:599px){
+  .proof .cl-cloud .cl{min-height:112px;padding:var(--s-4) var(--s-2)}
+  .proof .cl-cloud .cl img{--cl-s:.9}
+}
+
+/* ---- services B (meschacirung features-8): a bento, the art full bleed under each title ---- */
+#services .svc-bento{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);margin-top:var(--s-6)}
+#services .svc-bento>.svc-row{position:relative;display:flex!important;flex-direction:column;justify-content:flex-end;min-height:240px;margin:0;
+  padding:var(--s-5)!important;border:2px solid var(--edge)!important;border-radius:0;background:var(--navy)!important;overflow:hidden!important;grid-column:auto!important;cursor:auto}
+#services .svc-bento>.svc-row::before{display:none!important}
+#services .svc-bento>.svc-row::after{display:block!important;content:"";position:absolute;inset:0;top:0;width:auto;height:auto;transform:none!important;pointer-events:none;
+  background:linear-gradient(180deg,transparent 18%,color-mix(in srgb,var(--navy) 82%,transparent) 52%,var(--navy) 82%)}
+#services .svc-bento>.svc-row>div{display:flex!important;flex-direction:column;align-items:flex-start;gap:var(--s-2);position:static}
+#services .svc-bento>.svc-row>div>:not(.svc-spot){position:relative;z-index:1;margin:0;grid-column:auto;grid-row:auto}
+#services .svc-bento>.svc-row .svc-spot{display:block!important;position:absolute;inset:0;width:100%!important;height:100%!important;margin:0;object-fit:cover;object-position:50% 30%;
+  border:0;box-shadow:none!important;clip-path:none;opacity:.92}
+#services .svc-bento>.svc-row h3{padding-inline-end:0}
+#services .svc-bento>.svc-row .brief{max-width:40em}
+#services .svc-bento>.svc-row .fam{order:-1;margin:0!important;align-self:flex-start;text-align:start}
+/* the five others: the last tile, in the section's red; open, it takes the whole row */
+#services .svc-bento>.capabilities{display:flex;flex-direction:column;margin:0;border:2px solid var(--edge)!important;border-radius:0;background:var(--crimson)!important;color:var(--nl-cream);overflow:hidden}
+#services .svc-bento>.capabilities>summary{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--s-4);min-height:240px;padding:var(--s-5);color:var(--nl-cream)}
+#services .svc-bento>.capabilities>summary>span:not(.hint):not(.chev){order:2;font-family:var(--f-cond);font-weight:900;text-transform:uppercase;font-size:var(--t-title);line-height:1.05}
+html[dir="rtl"] #services .svc-bento>.capabilities>summary>span:not(.hint):not(.chev){font-family:var(--font-ar-display);text-transform:none;line-height:1.35}
+#services .svc-bento>.capabilities>summary .hint{order:1;flex-basis:auto;color:var(--nl-cream);font-size:var(--t-small);line-height:1.6}
+#services .svc-bento>.capabilities>summary .chev{order:3;margin:0;color:var(--nl-cream)}
+@media (hover:hover){#services .svc-bento>.capabilities>summary:hover{color:var(--nl-cream);background:color-mix(in srgb,var(--nl-ink) 14%,transparent)}}
+#services .svc-bento>.capabilities[open]{grid-column:1/-1!important;background:var(--navy)!important;color:var(--ice)}
+#services .svc-bento>.capabilities[open]>summary{min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap;background:var(--crimson)}
+#services .svc-bento>.capabilities[open] .cap-grid{padding:var(--s-5)}
+@media (min-width:600px){
+  #services .svc-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #services .svc-bento>.svc-row:first-child{grid-column:1/-1!important;min-height:320px}
+  #services .svc-bento>.capabilities{grid-column:1/-1}
+  #services .svc-bento>.capabilities>summary{min-height:120px}
+}
+@media (min-width:960px){
+  #services .svc-bento{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(240px,auto)}
+  #services .svc-bento>.svc-row{grid-column:span 2!important}
+  #services .svc-bento>.svc-row:first-child{grid-column:span 4!important;grid-row:span 2;min-height:0}
+  #services .svc-bento>.capabilities{grid-column:span 2}
+  #services .svc-bento>.capabilities>summary{min-height:240px}
+  /* the four smaller tiles: the title and the promise; the brief rises on a hover */
+  #services .svc-bento>.svc-row:not(:first-child) .brief{display:none}
+}
+@media (min-width:960px) and (hover:hover){
+  #services .svc-bento>.svc-row:not(:first-child):hover .brief{display:block}
+  #services .svc-bento>.svc-row:not(:first-child):hover::after{background:color-mix(in srgb,var(--navy) 92%,transparent)}
+}
+
+/* ---- FAQ B (theorcdev 8bit-faq2, its layout): the answers stand open, each on a card ---- */
+#faq .faq-list .faq-col{display:flex;flex-direction:column;gap:var(--s-4)}
+#faq .faq-list .faq-item{margin:0;padding:0;background:var(--navy);border:2px solid var(--edge)!important;border-radius:0;
+  box-shadow:calc(var(--drop-6) * var(--dx)) var(--drop-6) 0 var(--drop)}
+#faq .faq-list .faq-item>summary{padding:var(--s-5) var(--s-5) var(--s-2);border:0}
+#faq .faq-list .faq-item .faq-a{padding:0 var(--s-5) var(--s-5)}
+#faq .faq-list .faq-item .faq-a p{margin:0}
+#faq .faq-list .faq-item:not([open])>summary{padding-bottom:var(--s-5)}
+@media (min-width:960px){
+  #faq{display:block}
+  #faq>.sec-lead{display:block;max-width:44em;margin-top:var(--s-4)}
+  #faq>.faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-5);align-items:start;margin-top:var(--s-6)}
+  #faq>.faq-ask{flex-direction:row;align-items:center;flex-wrap:wrap;gap:var(--s-4);margin-top:var(--s-6)}
+  #faq>.faq-ask .btn{flex:0 0 auto}
+}
+
+/* ---- contact B (shaban contact-card): one card, the ways in on the left, the form on the right ---- */
+#contact .contact-grid{gap:0;background:var(--navy);border:2px solid var(--edge);box-shadow:calc(var(--drop-10) * var(--dx)) var(--drop-10) 0 var(--crimson)}
+#contact .contact-side,#contact .contact-main{grid-column:auto!important;grid-row:auto!important;padding:var(--card-pad);margin:0}
+#contact .contact-main{border-top:2px solid var(--hairline)}
+#contact .channels{display:grid;gap:var(--s-4);margin-top:var(--s-5)}
+#contact .channels .ch{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:var(--s-3);align-items:center;padding:0;border:0!important;max-width:none}
+#contact .channels .ch::before{grid-row:1/span 2;display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--edge);
+  font-family:var(--f-cond);font-weight:900;font-size:var(--t-body);color:var(--crimson-text)}
+#contact .channels .ch:nth-child(1)::before{content:"W"}
+#contact .channels .ch:nth-child(2)::before{content:"@"}
+#contact .channels .ch:nth-child(3)::before{content:"◎"}
+#contact .channels .ch:nth-child(4)::before{content:"↺"}
+#contact .channels .ch dt{grid-column:2;margin:0}
+#contact .channels .ch dd{grid-column:2;margin:0}
+@media (min-width:960px){
+  #contact .contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  #contact .contact-main{border-top:0;border-inline-start:2px solid var(--hairline)}
+}
+@media (max-width:599px){
+  #contact .contact-grid{gap:0}
+  #contact .contact-side{display:contents;padding:0}
+  #contact .contact .sub,#contact .sub{padding:var(--card-pad) var(--card-pad) 0}
+  #contact .channels{padding:var(--s-5) var(--card-pad) var(--card-pad);margin:0;border-top:2px solid var(--hairline)}
+  #contact .channels .ch{grid-template-columns:44px minmax(0,1fr)}
+}
+/* nav (21st pick 12, B): from 1280, where the bar shows its doors, plain words
+   instead of slanted plates, the current one underlined in crimson; Contact
+   leaves the bar (the Aperçu button and the Menu carry it); search and the
+   theme switch live in the Menu (Ctrl/⌘K still opens search); the language
+   is one « FR ▾ » button at every width. */
+@media (min-width:1280px){
+  .cmd-bar{gap:var(--s-1)}
+  .cmd-bar .cmd-slab{font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);letter-spacing:0;padding:0 var(--s-3);color:var(--muted)}
+  .cmd-bar .cmd-slab::before,html[dir="rtl"] .cmd-bar .cmd-slab::before{display:none}
+  .cmd-bar .cmd-slab .di{display:none}
+  .cmd-bar .cmd-slab[aria-current]{color:var(--ice);box-shadow:inset 0 -2px 0 var(--crimson)}
+  .cmd-bar .cmd-slab[href$="#contact"]{display:none}
+  html.js .navbar .nav-right>.jump-btn,html.js .navbar .nav-right>.theme-switch{display:none}
+  html[dir="rtl"] .cmd-bar .cmd-slab{font-family:var(--font-ar-body)}
+}
+@media (min-width:1280px) and (hover:hover){
+  .cmd-bar .cmd-slab:hover,.cmd-bar .cmd-slab[aria-current]:hover{color:var(--ice)}
+}
+/* footer (21st pick 6, B, droppable): the wordmark set huge across the foot,
+   cut at the bottom edge; decoration only (aria-hidden), the logo above stays the link */
+.footer{overflow:hidden}
+.footer .foot-wm{margin:var(--s-6) 0 calc(var(--s-7) * -1);font-family:"Archivo","Archivo Fallback","Arial Black",sans-serif;font-weight:900;
+  font-size:var(--fs-index);line-height:.8;letter-spacing:-.03em;white-space:nowrap;text-align:center;grid-column:1/-1;color:var(--hairline);user-select:none;pointer-events:none}
+.footer .foot-wm span{color:var(--crimson);opacity:.35}
+@media (min-width:1100px){.footer .foot-wm{font-size:calc(var(--fs-index) * 1.2)}}
+@media (max-width:599px){.footer .foot-wm{display:none}}   /* the phone tab bar sits over the foot */
+/* <<< 21st picks */

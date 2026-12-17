@@ -1601,7 +1601,7 @@
         var lg = document.querySelector('.navbar .lang');
         var cur = lg && lg.querySelector('a[aria-current]');
         if (!cur) return;
-        var one = window.matchMedia('(max-width: 1279px)');
+        var one = window.matchMedia('all');   // every width since the owner's 21st pick (2026-12-17); it was under 1280
         var set = function (open) { lg.classList.toggle('open', open); cur.setAttribute('aria-expanded', open ? 'true' : 'false'); };
         var sync = function () {
           if (one.matches) { cur.setAttribute('role', 'button'); cur.setAttribute('aria-haspopup', 'true'); cur.setAttribute('aria-expanded', 'false'); }
