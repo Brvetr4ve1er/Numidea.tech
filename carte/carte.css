@@ -258,6 +258,9 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 .ct-dos__head .ct-lab{color:#6B5A4C;margin-top:6px}
 .ct-seal--lg{width:64px;height:64px;font-size:var(--fs-h3);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink),calc(4px * var(--dx)) 5px 0 5px var(--ink)}
 .ct-dos__p{margin:0;font-size:var(--fs-body);line-height:1.5}
+.ct-rumour{position:relative;margin:0;padding-inline-start:20px;font-size:var(--fs-micro);line-height:1.5;font-style:italic}
+.ct-rumour::before{content:"";position:absolute;inset-inline-start:2px;top:.45em;width:9px;height:9px;border-radius:50%;background:#1B1712;box-shadow:0 0 0 2px #E9B949}
+.ct-rumour:empty{display:none}
 .ct-legend{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .ct-legend li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;font-size:var(--fs-small);line-height:1.4}
 .ct-lg{justify-self:center}

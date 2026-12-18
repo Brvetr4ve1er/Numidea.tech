@@ -228,6 +228,17 @@
     {
       "city": "ghardaia",
       "kind": "book",
+      "page": "hub/banque.html",
+      "href": "../hub/banque.html",
+      "t": {
+        "fr": "La banque en ligne, sans piège",
+        "en": "Online banking, without the traps",
+        "ar": "البنك الإلكتروني، بلا فخاخ"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "book",
       "page": "hub/lanterne/web3-modules.html",
       "href": "../hub/lanterne/web3-modules.html",
       "t": {
