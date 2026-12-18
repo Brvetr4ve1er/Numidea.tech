@@ -164,7 +164,8 @@
         if (x.u && /^https:\/\//.test(x.u)) { var a = el('a', null, x.t); a.href = x.u; a.rel = 'noopener'; srcP.appendChild(a); } else srcP.appendChild(d.createTextNode(x.t));
       });
     }
-    var meta = el('p', 'ms-card__meta'); var min = el('span', 'ms-card__min', fill(U.min, { n: m.min })); meta.appendChild(min);
+    /* a div, not a p: the build bakes this card in the markup (build-hub.mjs bakeMs), where a list cannot sit in a p */
+    var meta = el('div', 'ms-card__meta'); var min = el('span', 'ms-card__min', fill(U.min, { n: m.min })); meta.appendChild(min);
     var chips = el('ol', 'ms-chips'); meta.appendChild(chips);
     var go = el('button', 'btn btn--amber ms-card__go'); go.type = 'button'; go.setAttribute('aria-expanded', 'false');
     var status = el('p', 'ms-card__st'); status.setAttribute('aria-live', 'polite');
@@ -328,7 +329,18 @@
       });
     }
     paint();
+    /* the baked card was pressed before its words arrived: the mission opens now */
+    slot.setAttribute('data-ms-on', '');
+    if (slot.hasAttribute('data-ms-want')) { slot.removeAttribute('data-ms-want'); go.click(); go.focus(); }
   }
+  /* the card is baked in the markup (build-hub.mjs bakeMs, 2026-12-18) so the act head keeps its height from the first paint;
+     a press on its button before the words arrive loads them, and the mission opens once mounted */
+  slots.forEach(function (s) {
+    s.addEventListener('click', function (e) {
+      if (s.hasAttribute('data-ms-on') || !(e.target.closest && e.target.closest('.ms-card__go'))) return;
+      s.setAttribute('data-ms-want', ''); start();
+    });
+  });
 
   /* the words and cases: fetched once a slot nears the screen (or is focused), with the page's cache stamp */
   var started = false;
