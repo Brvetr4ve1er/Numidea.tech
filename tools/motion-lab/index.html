@@ -9,16 +9,19 @@
 <body>
 <header class="bar">
   <h1>Motion lab</h1>
-  <label>Preset <select id="preset"></select></label>
-  <label>Page <input id="page" value="/index.html" size="16" spellcheck="false"></label>
+  <label>Mode <select id="mode"><option value="seq">Sequences (presets)</option><option value="css">Page motion (every page's CSS)</option></select></label>
+  <label>Page <select id="page"></select></label>
+  <label class="seq-only">Preset <select id="preset"></select></label>
   <label>Screen <select id="screen"><option value="1440x900">Desktop 1440</option><option value="1024x768">Tablet 1024</option><option value="390x844">Phone 390</option><option value="360x780">Phone 360</option></select></label>
   <label class="chk"><input type="checkbox" id="rtl"> Arabic page</label>
   <span class="grow"></span>
+  <span class="seq-only row">
   <button id="import" type="button">Import JSON</button>
   <input id="file" type="file" accept="application/json,.json" hidden>
   <button id="export" type="button">Export JSON</button>
   <button id="copy" type="button">Copy</button>
   <button id="save" type="button" class="pri">Save to repo</button>
+  </span>
 </header>
 
 <main class="lab">
@@ -26,7 +29,30 @@
     <div class="frame-wrap"><iframe id="frame" title="Page preview"></iframe></div>
   </section>
 
-  <aside class="side" aria-label="Preset">
+  <aside class="side css-only" aria-label="Page motion" id="cssSide" hidden>
+    <fieldset>
+      <legend>Animations and transitions</legend>
+      <label>Find <input id="cFind" type="search" placeholder="selector, animation name or file" spellcheck="false"></label>
+      <label class="chk"><input id="cUsed" type="checkbox" checked> Only rules that match something on this page</label>
+      <label class="chk"><input id="cTrans" type="checkbox" checked> Include transitions (hovers, toggles)</label>
+      <p class="hint" id="cCount"></p>
+      <ul id="cList" class="clist" aria-label="Motion rules"></ul>
+    </fieldset>
+    <fieldset id="cEdit" hidden>
+      <legend>Rule</legend>
+      <p class="mono" id="cWhere"></p>
+      <div id="cFields"></div>
+      <div class="row"><button id="cReplay" type="button">Replay on the page</button><button id="cReset" type="button">Undo edits</button><button id="cSave" type="button" class="pri">Save to source</button></div>
+    </fieldset>
+    <fieldset>
+      <legend>Site tempo (--m-* tokens, every page)</legend>
+      <div id="tempo" class="tempo"></div>
+      <button id="tSave" type="button" class="pri">Save tempo to tokens.css</button>
+    </fieldset>
+    <div id="cStatus" role="status" aria-live="polite" class="status"></div>
+  </aside>
+
+  <aside class="side seq-only" aria-label="Preset" id="seqSide">
     <fieldset>
       <legend>Sequence</legend>
       <label>Duration (ms) <input id="duration" type="number" min="100" max="5000" step="10"></label>
@@ -59,7 +85,17 @@
     <div id="status" role="status" aria-live="polite" class="status"></div>
   </aside>
 
-  <section class="dock" aria-label="Timeline">
+  <section class="dock css-only" aria-label="Page clock" id="cssDock" hidden>
+    <div class="transport">
+      <label class="chk"><input type="checkbox" id="cFreeze"> Freeze the page</label>
+      <button id="cRestart" type="button">Restart every animation</button>
+      <output id="cTime">0 ms</output>
+      <label class="scrub"><span class="sr">Page time</span><input id="cScrub" type="range" min="0" max="6000" step="1" value="0"></label>
+    </div>
+    <p class="hint">Freeze stops every animation on the page; the slider then sets them all to the same time. Edits on the right apply live; Save writes them into the stylesheet they came from.</p>
+  </section>
+
+  <section class="dock seq-only" aria-label="Timeline" id="seqDock">
     <div class="transport">
       <button id="play" type="button" aria-keyshortcuts="Space">Play</button>
       <button id="restart" type="button" aria-keyshortcuts="Home">Restart</button>

@@ -4,6 +4,7 @@
    validated (validate.js, the same rules npm run check applies) and, when valid, pushed live with
    player.setPreset(); an invalid edit is listed and the page keeps the last valid one. */
 import { validate, serialize, PROPS, EASES, FORMAT } from './validate.js';
+import { cssMode } from './css-mode.js';
 
 const $ = (s) => document.querySelector(s);
 const FRAME = 1000 / 60;
@@ -23,19 +24,30 @@ function sizeFrame() {
 }
 function loadPage() {
   try { sessionStorage.setItem('numidea-intro-home', '1'); } catch {}   // the home intro would cover the hero
-  let page = $('#page').value.trim() || '/index.html';
-  if ($('#rtl').checked && !/^\/ar\//.test(page)) page = '/ar' + (page === '/index.html' ? '/' : page);
-  S.player = null;
+  let page = $('#page').value || '/index.html';
+  if ($('#rtl').checked && !/^\/(ar|en)\//.test(page)) page = '/ar' + page;
+  S.player = null; delete document.body.dataset.ready;
   $('#frame').src = page + (page.includes('?') ? '&' : '?') + 'motionlab';
   status('Loading the page…');
 }
+const CSS = cssMode({ frame: $('#frame') });
+const mode = () => $('#mode').value;
+function setMode() {
+  const css = mode() === 'css';
+  document.querySelectorAll('.css-only').forEach((e) => { e.hidden = !css; });
+  document.querySelectorAll('.seq-only').forEach((e) => { e.hidden = css; });
+  const fd = $('#frame').contentDocument;
+  if (css && fd && /motionlab/.test(fd.location.search) && fd.readyState === 'complete') CSS.refresh();
+}
 function attach() {
+  if (mode() === 'css') { setTimeout(() => CSS.refresh(), 400); }
+  if (!S.p) return;
   const w = $('#frame').contentWindow;
   let n = 0;
   const look = () => {
     const pl = w && w.NLMotion && w.NLMotion.players[S.p.id];
     if (pl) { S.player = pl; push(); seek(S.t); status('Attached to ' + S.p.id + ' on ' + $('#page').value, true); return; }
-    if (++n > 150) return status('No player "' + S.p.id + '" on this page after 15 s. Is it the page that plays it?', false);
+    if (++n > 150) return mode() === 'seq' && status('No player "' + S.p.id + '" on this page after 15 s. Is it the page that plays it? (Page motion mode edits any page.)', false);
     setTimeout(look, 100);
   };
   look();
@@ -240,7 +252,7 @@ $('#loop').addEventListener('change', (e) => { S.loop = e.target.checked; });
 $('#scrub').addEventListener('input', (e) => { setPlaying(false); seek(Number(e.target.value)); });
 addEventListener('keydown', (e) => {
   const tag = e.target.tagName, typing = (tag === 'INPUT' && e.target.type !== 'range' && e.target.type !== 'checkbox') || tag === 'TEXTAREA' || tag === 'SELECT';
-  if (typing || e.target.classList.contains('kd') || !$('#paste').hidden) return;
+  if (mode() !== 'seq' || typing || e.target.classList.contains('kd') || !$('#paste').hidden) return;
   if (e.key === ' ' && tag !== 'BUTTON') { e.preventDefault(); setPlaying(!S.playing); }
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setPlaying(false); seek(S.t + (e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 10 : 1) * FRAME); }
   else if (e.key === 'Home') { e.preventDefault(); setPlaying(false); seek(0); }
@@ -276,16 +288,24 @@ $('#save').addEventListener('click', () => guarded(async () => {
 /* ---------- start ---------- */
 $('#screen').addEventListener('change', () => { sizeFrame(); });
 $('#page').addEventListener('change', loadPage);
+$('#mode').addEventListener('change', setMode);
 $('#rtl').addEventListener('change', loadPage);
 $('#frame').addEventListener('load', attach);
 addEventListener('resize', sizeFrame);
 $('#preset').addEventListener('change', async (e) => { setPreset(await (await fetch('/assets/motion/presets/' + e.target.value + '.json', { cache: 'no-store' })).json()); loadPage(); });
 (async () => {
+  let pages = ['index.html'];
+  try { pages = await (await fetch('/__motion/pages')).json(); } catch {}
+  pages.forEach((p) => $('#page').append(new Option(p, '/' + p)));
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('page')) $('#page').value = '/' + qs.get('page').replace(/^\//, '');
+  if (qs.get('mode') === 'css') $('#mode').value = 'css';
+  setMode(); CSS.tempo();
   let ids = [];
   try { ids = await (await fetch('/__motion/presets')).json(); } catch { status('Start the lab with npm run motion:lab (it serves the presets).', false); }
   ids.forEach((id) => $('#preset').append(new Option(id, id)));
-  const want = new URLSearchParams(location.search).get('preset') || ids[0];
-  if (!want) return setPreset({ format: FORMAT, id: 'new-sequence', root: 'main', duration: 2000, seed: 1, guard: ['.btn-primary'], tracks: [] });
+  const want = qs.get('preset') || ids[0];
+  if (!want) { setPreset({ format: FORMAT, id: 'new-sequence', root: 'main', duration: 2000, seed: 1, guard: ['.btn-primary'], tracks: [] }); sizeFrame(); return loadPage(); }
   $('#preset').value = want;
   setPreset(await (await fetch('/assets/motion/presets/' + want + '.json', { cache: 'no-store' })).json());
   sizeFrame(); loadPage();

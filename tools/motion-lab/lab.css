@@ -7,7 +7,7 @@ input,select,textarea,button{font:inherit;color:var(--ink);background:var(--crea
 textarea{font-family:ui-monospace,monospace;width:100%}
 button{cursor:pointer;border-color:var(--ink)}button.pri{background:var(--red);color:var(--cream);border-color:var(--red)}button.warn{color:var(--red)}
 :focus-visible{outline:3px solid var(--amber);outline-offset:1px}
-.lab{flex:1;min-height:0;display:grid;grid-template-columns:1fr 330px;grid-template-rows:1fr auto}
+.lab{flex:1;min-height:0;display:grid;grid-template-columns:1fr 360px;grid-template-rows:1fr auto}
 .stage{min-height:0;overflow:auto;display:grid;place-items:start center;padding:12px}
 .frame-wrap{transform-origin:top center;background:#fff;box-shadow:6px 6px 0 var(--ink)}
 iframe{display:block;border:0;background:#fff}
@@ -36,3 +36,11 @@ canvas#curve{display:block;background:var(--kraft);border:1px solid var(--line);
 .ph{position:absolute;top:0;bottom:0;width:2px;background:var(--red);pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .paste{position:fixed;inset:10% 20%;background:var(--cream);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:14px;z-index:9}
+.clist{list-style:none;margin:6px 0 0;padding:0;max-height:38vh;overflow:auto;border:1px solid var(--line)}
+.clist button{all:unset;box-sizing:border-box;display:block;width:100%;padding:4px 6px;border-bottom:1px dashed var(--line);cursor:pointer;font:12px/1.35 ui-monospace,monospace}
+.clist button:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+.clist button[aria-pressed=true]{background:color-mix(in srgb,var(--amber) 35%,transparent)}
+.clist small{display:block;color:#5d5246}.clist .on{color:var(--red);font-weight:700}
+.mono{font:12px/1.4 ui-monospace,monospace;word-break:break-all;margin:0 0 6px}
+.tempo{display:grid;grid-template-columns:1fr 1fr;gap:4px}.tempo label{margin:0}.tempo input{width:100%}
+[hidden]{display:none!important}

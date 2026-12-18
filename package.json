@@ -35,6 +35,7 @@
     "motion:lab": "node scripts/motion-lab.mjs",
     "motion:check": "node scripts/motion-check.mjs",
     "motion:test": "node scripts/motion-test.mjs",
+    "motion:lab-test": "node scripts/motion-lab-test.mjs",
     "links": "node scripts/links.mjs",
     "journeys": "node scripts/journeys.mjs",
     "kb": "node scripts/build-kb.mjs",
