@@ -329,7 +329,7 @@
         // 2026-12-17 (21st pick "shop" B, after product-card-3): each card opens on a prop from Kūro's room (ART)
         const art = el('div', 'c-art'), pic = el('img');
         pic.src = `../hub/img/kuro/${ART[i.id] || 'box-closed'}.webp`; pic.alt = ''; pic.loading = 'lazy'; pic.decoding = 'async';
-        art.append(pic, el('span', 'c-rar', `${t.rar[r]} · ${t.cats[i.cat]}`));
+        art.append(pic, el('span', 'c-rar', t.rar[r]));   // rarity only: the chips above already name the shelf
         li.append(art);
         b.append(el('h3', 'c-name', name(i)), price);
         if (i.cat === 'cours') b.append(el('p', 'c-edu', t.edu));
