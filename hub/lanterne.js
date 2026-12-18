@@ -726,6 +726,13 @@
     if ('IntersectionObserver' in window) { io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) go(); }, { rootMargin: '300px 0px' }); near.forEach(function (n) { io.observe(n); }); }
     else go();
     ['pointerdown', 'focusin'].forEach(function (ev) { d.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('.terrain')) go(); }, true); });
+    /* and once the page has loaded (2026-12-18): a lab draws its exercise again as it goes live (one step at a time, the
+       answers folded away), so the board was ~600px shorter than the drawn page. Fetched only on approach, it went live with
+       the board on screen whenever the reader came down fast, and what followed the board jumped up under them (the audit's
+       Arabic banque atlas, CLS 0.047, one run in three). Live while the reader is still above it, the board has the lab's
+       height before they reach it. */
+    var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(go, { timeout: 1500 }); };
+    if (d.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
   }
 
   /* ================= the shelf ================= */
