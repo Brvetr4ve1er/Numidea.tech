@@ -26,11 +26,11 @@
   var LANG = (root.lang || 'fr').slice(0, 2);
   var TX = {
     fr: { read: 'Feuilleter le livre', scroll: 'Défiler', prev: 'Page précédente', next: 'Page suivante', go: 'Aller à', contents: 'Sommaire',
-          cover: 'Couverture', page: 'p.', of: ' sur ', label: 'Le livre, page par page', strip: 'Faites glisser pour tourner les pages', end: 'Fin du livre' },
+          cover: 'Couverture', page: 'p.', of: ' sur ', label: 'Le livre, page par page', strip: 'Faites glisser pour tourner les pages', end: 'Fin du livre', all: 'Toutes les pages', close: 'Fermer', start: 'Début', here: 'Vous êtes ici' },
     en: { read: 'Leaf through the book', scroll: 'Scroll', prev: 'Previous page', next: 'Next page', go: 'Go to', contents: 'Contents',
-          cover: 'Cover', page: 'p.', of: ' of ', label: 'The book, page by page', strip: 'Swipe to turn the pages', end: 'End of the book' },
+          cover: 'Cover', page: 'p.', of: ' of ', label: 'The book, page by page', strip: 'Swipe to turn the pages', end: 'End of the book', all: 'All the pages', close: 'Close', start: 'Start', here: 'You are here' },
     ar: { read: 'تصفّح الكتاب', scroll: 'تمرير', prev: 'الصفحة السابقة', next: 'الصفحة التالية', go: 'انتقل إلى', contents: 'الفهرس',
-          cover: 'الغلاف', page: 'ص.', of: ' من ', label: 'الكتاب صفحةً صفحة', strip: 'اسحب لتقليب الصفحات', end: 'نهاية الكتاب' }
+          cover: 'الغلاف', page: 'ص.', of: ' من ', label: 'الكتاب صفحةً صفحة', strip: 'اسحب لتقليب الصفحات', end: 'نهاية الكتاب', all: 'كل الصفحات', close: 'إغلاق', start: 'البداية', here: 'أنت هنا' }
   };
   var T = TX[LANG] || TX.en;
   var KEY = 'numidea.zine';
@@ -133,6 +133,7 @@
     plates.map(function (p) { return '<option value="' + p.at + '">' + esc(p.n + ' · ' + p.t) + '</option>'; }).join('');
   z.innerHTML =
     '<div class="zn__bar">' +
+      '<button type="button" class="zn__b zn__all" aria-haspopup="dialog"><span class="zn__grid" aria-hidden="true"></span><span class="zn__lab">' + T.all + '</span></button>' +
       '<label class="zn__pick"><span class="vh">' + T.go + '</span><select>' + opts + '</select></label>' +
       '<div class="zn__nav"><button type="button" class="zn__b zn__prev" aria-label="' + T.prev + '"><span aria-hidden="true">' + (RTL ? '→' : '←') + '</span></button>' +
       '<output class="zn__where" aria-live="polite"></output>' +
@@ -245,6 +246,47 @@
   }, { root: strip, threshold: [.6] }) : null;
   if (io) pages.forEach(function (p) { io.observe(p); });
 
+
+  /* ---------- 2b. the overview: every page as a thumbnail, by section ---------- */
+  var dlg = el('dialog', 'zo');
+  dlg.setAttribute('aria-label', T.all);
+  (function () {
+    var groups = [{ t: T.start, from: 0 }].concat(plates.map(function (p) { return { t: p.n + ' · ' + p.t, from: p.at }; }));
+    var html = '<div class="zo__hd"><h2 class="zo__h">' + T.all + ' <small>' + N + '</small></h2><button type="button" class="zn__b zo__x" aria-label="' + T.close + '"><span aria-hidden="true">×</span></button></div><div class="zo__bd">';
+    groups.forEach(function (g, gi) {
+      var to = gi + 1 < groups.length ? groups[gi + 1].from : N;
+      html += '<section class="zo__s"><h3 class="zo__sh">' + esc(g.t) + ' <small>' + (to - g.from) + '</small></h3><ol class="zo__g">';
+      for (var i = g.from; i < to; i++) {
+        var p = pages[i], img = p.querySelector('.zp__fig img, .zp__coverart img'), cap = p.querySelector('.zp__fig figcaption b');
+        var name = i === 0 ? bookName : cap ? txt(cap) : txt(p.querySelector('.zp__h, .zp__title, .bk-next__t, h2')) || txt(p.querySelector('.zp__rh span'));
+        var face = img ? '<img src="' + esc(img.getAttribute('src')) + '" alt="" loading="lazy" decoding="async">'
+          : '<span class="zo__t" data-tone="' + p.getAttribute('data-tone') + '">' + esc(txt(p.querySelector('.zp__n')) || '') + '<i>' + esc(name) + '</i></span>';
+        html += '<li><button type="button" data-at="' + i + '"><span class="zo__f">' + face + '</span><span class="zo__c"><b>' + (i + 1) + '</b> ' + esc(name) + '</span></button></li>';
+      }
+      html += '</ol></section>';
+    });
+    dlg.innerHTML = html + '</div>';
+  })();
+  z.appendChild(dlg);
+  function openAll() {
+    var on = wide ? [Math.max(0, 2 * spreadOf(cur) - 1), Math.min(N - 1, 2 * spreadOf(cur))] : [cur, cur];
+    [].forEach.call(dlg.querySelectorAll('button[data-at]'), function (b) {
+      var i = +b.getAttribute('data-at');
+      if (i >= on[0] && i <= on[1]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    var c = dlg.querySelector('[aria-current]');
+    if (c) { c.scrollIntoView({ block: 'center' }); c.focus(); }
+  }
+  function closeAll() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  z.querySelector('.zn__all').addEventListener('click', openAll);
+  dlg.querySelector('.zo__x').addEventListener('click', closeAll);
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg) { closeAll(); return; }
+    var b = e.target.closest('button[data-at]');
+    if (b) { closeAll(); turn(+b.getAttribute('data-at')); z.querySelector('.zn__all').focus(); }
+  });
+
   /* ---------- 3. the controls ---------- */
   z.querySelector('.zn__prev').addEventListener('click', function () { step(-1); });
   z.querySelector('.zn__next').addEventListener('click', function () { step(1); });
@@ -272,6 +314,7 @@
     var k = e.key, f = RTL ? -1 : 1;
     if (k === 'ArrowRight' || k === 'PageDown') { step(f * (k === 'PageDown' ? (RTL ? -1 : 1) : 1)); e.preventDefault(); }
     else if (k === 'ArrowLeft' || k === 'PageUp') { step(-f * (k === 'PageUp' ? (RTL ? -1 : 1) : 1)); e.preventDefault(); }
+    else if (k === 'g' || k === 'G') { openAll(); e.preventDefault(); }
     else if (k === 'Home') { turn(0); e.preventDefault(); }
     else if (k === 'End') { turn(N - 1); e.preventDefault(); }
   });
