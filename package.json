@@ -41,7 +41,6 @@
     "game:sim": "node scripts/game-sim.mjs",
     "chat:test": "node scripts/chat-route-test.mjs",
     "chat:walk": "node scripts/chat-walk.mjs",
-    "cast:anim": "node scripts/cast-anim-test.mjs",
     "chat:face": "node scripts/chat-face-test.mjs",
     "pay:test": "node scripts/pay-test.mjs",
     "cloudflare": "node scripts/build-cloudflare.mjs",

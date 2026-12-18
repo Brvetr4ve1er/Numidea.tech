@@ -82,7 +82,7 @@
     out.push('base');
     return out;
   }
-  W.__castMouth = mouthTrack;   // read by scripts/cast-anim-test.mjs
+  W.__castMouth = mouthTrack;
 
   // this device's memory: muted bubbles, visits; this visit's: minimized, the talk so far
   var store = function (k, v, sess) { try { var s = sess ? W.sessionStorage : W.localStorage; if (v === undefined) return JSON.parse(s.getItem(k) || 'null'); s.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
