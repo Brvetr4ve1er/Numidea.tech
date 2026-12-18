@@ -2118,6 +2118,20 @@ Never more than three of these rules on a public page; the calamities are found,
 a course or a product is discovered, never announced. Yasser speaks (French tu, Darija in Arabic), Kūro answers in one
 word, and a page never explains its own interface.
 
+### The logic under the lore (story bible v2, 2026-12-18)
+
+The working bible is the Claude Doc "Numidea story bible v2: the Loom" (https://claude.ai/artifact/83QqgiDM1kmQffC4RbQWX8). It adds the reason behind each rule above and changes none of them:
+**abandoned work becomes a spirit** (the calamity: Japan's tsukumogami, the jnoun of abandoned houses, Jung's shadow), and
+a calamity is never fought: it is understood and tied back, and that understanding is the lesson. Tech is *le fil* (the
+line), creativity *le nœud* (the knot); Yasser has the line without the knot. Jung and his terms are never named on a
+public page: the theory stays in the writers' room.
+
+**La Carte's rumours.** Each city's dossier carries one rumour line (`carte/carte.js` `<city>R`, black knot ringed in
+gold, `.ct-rumour`): BBA Les Routes mortes, Ghardaïa Les Paiements perdus, Oran Les Visages volés, Tamanrasset Le Jeu
+truqué, Djanet (secret) La Fumée, which "carries a name Yasser knows". Rumours are the one place the calamities are
+named, one per city, found by opening it; no page lists them together. Each city's line also states one true local fact
+(BBA's electronics, the M'zab's thousand-year towns, raï, the Hoggar crossed by the stars).
+
 ## The motifs: one meaning each (2026-11-30, grounded in the thread 2026-12-04)
 
 Yasser and Kūro's world reuses a few objects and marks. Each one means **one thing**, everywhere it appears, so a
@@ -2204,7 +2218,7 @@ The site speaks in two registers, and the rule is where each one goes.
 
 **Section labels** carry both registers in one line: the number and the plain name first, then one tag of two or three words in the signal register ("/ 05 · LA MÉTHODE · CINQ TEMPS"). The tag states a fact about the section, never a mood.
 
-**The codex** (the Studio, in the world's plate) is the register's reference: eleven entries, each a number, a name and a type tag, opening on three or four sentences and one link. A new recurring name on the site gets an entry there, or it is not a name yet.
+**The codex** (the Studio, in the world's plate) is the register's reference: thirteen entries (12 « Le fil d'or » and 13 « Les calamités » added 2026-12-18), each a number, a name and a type tag, opening on three or four sentences and one link. A new recurring name on the site gets an entry there, or it is not a name yet.
 
 ## Kūro's voice (2026-11-30)
 

@@ -25,19 +25,20 @@
       fogA: 'TERRES À VENIR', fogB: 'TERRES À VENIR', nbMa: 'MAROC', nbTn: 'TUNISIE', nbLy: 'LIBYE', nbMl: 'MALI', nbNe: 'NIGER',
       alger: 'Alger', inSalah: 'In Salah', meniaa: 'El Meniaa', cartK: 'ATLAS DU STUDIO', cartS: 'Numidea · feuille 1',
       hqCity: 'Bordj Bou Arréridj', hqName: 'Le QG', hqWhat: 'Le studio Numidea',
-      hqP: 'Là où les sites se construisent. Tout ce que le studio vend et raconte part d’ici.',
+      hqP: 'On l’appelle la capitale de l’électronique. Tout ce que le studio vend et raconte part d’ici.',
       oranCity: 'Oran', oranName: 'Le Vestiaire', oranWhat: 'Vêtements, mangas, stickers',
-      oranP: 'La ville qui s’habille. Le merch de Yasser et Kūro : vêtements, mangas imprimés, stickers.', oranGo: 'Entrer au Vestiaire',
+      oranP: 'La ville du raï. Le merch de Yasser et Kūro : vêtements, mangas imprimés, stickers.', oranGo: 'Entrer au Vestiaire',
       ghardaiaCity: 'Ghardaïa', ghardaiaName: 'La Logithèque', ghardaiaWhat: 'Applications',
-      ghardaiaP: 'La vallée des bâtisseurs. Nos applications, de WorkspaceHQ aux outils de la Lanterne.', ghardaiaGo: 'Entrer à la Logithèque',
+      ghardaiaP: 'Le M’zab, des villes tracées il y a près de mille ans. Nos applications, de WorkspaceHQ aux outils de la Lanterne.', ghardaiaGo: 'Entrer à la Logithèque',
       tamanrassetCity: 'Tamanrasset', tamanrassetName: 'L’Arcade', tamanrassetWhat: 'Jeux',
-      tamanrassetP: 'Le bout de la route, au pied du Hoggar. Nos jeux, à télécharger.', tamanrassetGo: 'Entrer à l’Arcade',
+      tamanrassetP: 'Le bout de la route, au pied du Hoggar, où l’on marchait aux étoiles. Nos jeux, à télécharger.', tamanrassetGo: 'Entrer à l’Arcade',
       fine: 'Sur tr4velerz.studio, dans un nouvel onglet. La boutique ouvre bientôt.', hqFine: '',
       stamped: (n) => `Tampon posé : ${n}.`,
       replay: 'Refaire la visite avec Kūro', secret: 'Secret',
       dossierNav: 'Dossier de la ville', zoomNav: 'Zoom de la carte', zoomIn: 'Rapprocher', zoomOut: 'Éloigner', labelsOff: 'Masquer les étiquettes',
       djanetCity: 'Djanet', djanetName: 'La tanière de Kūro', djanetWhat: 'Lieu secret',
       djanetP: 'Personne ne monte jusqu’ici. Tu as tes quatre tampons, alors je t’ouvre ma tanière : l’épisode où tout a commencé, et la bible où je suis le plus beau.',
+      hqR: 'Rumeur : certaines routes finissent dans le brouillard. Sites que plus personne n’héberge, liens morts. Les Routes mortes.', oranR: 'Rumeur : ici, des visages vivent sans leurs propriétaires. Un nom, une marque, portés par un autre. Les Visages volés.', ghardaiaR: 'Rumeur : sur ce marché, l’argent part d’une main et n’arrive jamais dans l’autre. Les Paiements perdus.', tamanrassetR: 'Rumeur : une borne d’arcade, ici, ne perd jamais. Le Jeu truqué.', djanetR: 'Rumeur : entre les plus vieilles peintures du pays monte une fumée. Elle porte un nom que Yasser connaît.',
       lKuro: 'Le dernier départ, avec Kūro', lBible: 'La bible des personnages',
       q: {
         hi: 'Yo, voyageur. Moi c’est Kūro, le gardien de cette carte. Tout ce que le studio a fabriqué est rangé ici, ville par ville. Je te fais le tour ?',
@@ -69,19 +70,20 @@
       fogA: 'LANDS TO COME', fogB: 'LANDS TO COME', nbMa: 'MOROCCO', nbTn: 'TUNISIA', nbLy: 'LIBYA', nbMl: 'MALI', nbNe: 'NIGER',
       alger: 'Algiers', inSalah: 'In Salah', meniaa: 'El Meniaa', cartK: 'THE STUDIO ATLAS', cartS: 'Numidea · sheet 1',
       hqCity: 'Bordj Bou Arréridj', hqName: 'The HQ', hqWhat: 'The Numidea studio',
-      hqP: 'Where the websites get built. Everything the studio sells and tells starts here.',
+      hqP: 'They call it the electronics capital. Everything the studio sells and tells starts here.',
       oranCity: 'Oran', oranName: 'The Wardrobe', oranWhat: 'Clothing, mangas, stickers',
-      oranP: 'The city that dresses up. Yasser and Kūro’s merch: clothing, printed mangas, stickers.', oranGo: 'Enter the Wardrobe',
+      oranP: 'The city of raï. Yasser and Kūro’s merch: clothing, printed mangas, stickers.', oranGo: 'Enter the Wardrobe',
       ghardaiaCity: 'Ghardaïa', ghardaiaName: 'The App Shelf', ghardaiaWhat: 'Apps',
-      ghardaiaP: 'The builders’ valley. Our apps, from WorkspaceHQ to the Lanterne’s tools.', ghardaiaGo: 'Enter the App Shelf',
+      ghardaiaP: 'The M’zab, towns laid out nearly a thousand years ago. Our apps, from WorkspaceHQ to the Lanterne’s tools.', ghardaiaGo: 'Enter the App Shelf',
       tamanrassetCity: 'Tamanrasset', tamanrassetName: 'The Arcade', tamanrassetWhat: 'Games',
-      tamanrassetP: 'The end of the road, at the foot of the Hoggar. Our games, to download.', tamanrassetGo: 'Enter the Arcade',
+      tamanrassetP: 'The end of the road, at the foot of the Hoggar, where people walked by the stars. Our games, to download.', tamanrassetGo: 'Enter the Arcade',
       fine: 'On tr4velerz.studio, in a new tab. The store opens soon.', hqFine: '',
       stamped: (n) => `Stamp added: ${n}.`,
       replay: 'Take the tour with Kūro again', secret: 'Secret',
       dossierNav: 'City file', zoomNav: 'Map zoom', zoomIn: 'Zoom in', zoomOut: 'Zoom out', labelsOff: 'Hide the labels',
       djanetCity: 'Djanet', djanetName: 'Kūro’s den', djanetWhat: 'Secret place',
       djanetP: 'Nobody climbs up here. You have your four stamps, so I’m opening my den: the episode where it all began, and the bible where I look my best.',
+      hqR: 'Rumour: some roads end in fog. Sites nobody hosts any more, dead links. The Dead Roads.', oranR: 'Rumour: faces live here without their owners. A name, a brand, worn by someone else. The Stolen Faces.', ghardaiaR: 'Rumour: in this market, money leaves one hand and never reaches the other. The Lost Payments.', tamanrassetR: 'Rumour: one arcade cabinet here never loses. The Rigged Game.', djanetR: 'Rumour: smoke rises between the oldest paintings in the land. It carries a name Yasser knows.',
       lKuro: 'The last departure, with Kūro', lBible: 'The character bible',
       q: {
         hi: 'Yo, traveller. I’m Kūro, keeper of this map. Everything the studio has made is filed here, city by city. Want the tour?',
@@ -113,19 +115,20 @@
       fogA: 'أراضٍ قادمة', fogB: 'أراضٍ قادمة', nbMa: 'المغرب', nbTn: 'تونس', nbLy: 'ليبيا', nbMl: 'مالي', nbNe: 'النيجر',
       alger: 'الجزائر', inSalah: 'عين صالح', meniaa: 'المنيعة', cartK: 'أطلس الاستوديو', cartS: 'نوميديا · الورقة 1',
       hqCity: 'برج بوعريريج', hqName: 'المقر', hqWhat: 'استوديو نوميديا',
-      hqP: 'هنا تُبنى المواقع. كل ما يبيعه الاستوديو ويرويه ينطلق من هنا.',
+      hqP: 'يسمّونها عاصمة الإلكترونيات. كل ما يبيعه الاستوديو ويرويه ينطلق من هنا.',
       oranCity: 'وهران', oranName: 'غرفة الملابس', oranWhat: 'ملابس، مانغا، ملصقات',
-      oranP: 'المدينة التي تتأنق. منتجات ياسر وكورو: ملابس، مانغا مطبوعة، ملصقات.', oranGo: 'ادخل غرفة الملابس',
+      oranP: 'مدينة الراي. منتجات ياسر وكورو: ملابس، مانغا مطبوعة، ملصقات.', oranGo: 'ادخل غرفة الملابس',
       ghardaiaCity: 'غرداية', ghardaiaName: 'مكتبة التطبيقات', ghardaiaWhat: 'تطبيقات',
-      ghardaiaP: 'وادي البنّائين. تطبيقاتنا، من WorkspaceHQ إلى أدوات الفانوس.', ghardaiaGo: 'ادخل مكتبة التطبيقات',
+      ghardaiaP: 'ميزاب، مدن خُطّطت منذ قرابة ألف عام. تطبيقاتنا، من WorkspaceHQ إلى أدوات الفانوس.', ghardaiaGo: 'ادخل مكتبة التطبيقات',
       tamanrassetCity: 'تمنراست', tamanrassetName: 'الأركيد', tamanrassetWhat: 'ألعاب',
-      tamanrassetP: 'آخر الطريق، عند سفح الهقار. ألعابنا، للتحميل.', tamanrassetGo: 'ادخل الأركيد',
+      tamanrassetP: 'آخر الطريق، عند سفح الهقار، حيث كانوا يسيرون بهدي النجوم. ألعابنا، للتحميل.', tamanrassetGo: 'ادخل الأركيد',
       fine: 'على tr4velerz.studio، في تبويب جديد. المتجر يفتح قريبًا.', hqFine: '',
       stamped: (n) => `وُضع الختم: ${n}.`,
       replay: 'أعد الجولة مع كورو', secret: 'سرّي',
       dossierNav: 'ملف المدينة', zoomNav: 'تكبير الخريطة', zoomIn: 'تكبير', zoomOut: 'تصغير', labelsOff: 'إخفاء التسميات',
       djanetCity: 'جانت', djanetName: 'عرين كورو', djanetWhat: 'مكان سرّي',
       djanetP: 'لا أحد يصعد إلى هنا. معك أختامك الأربعة، فسأفتح لك عريني: الحلقة التي بدأ فيها كل شيء، والدليل الذي أبدو فيه في أجمل حالاتي.',
+      hqR: 'يُقال: بعض الطرق تنتهي في الضباب. مواقع لم يعد أحد يستضيفها، وروابط ميتة. الطرق الميتة.', oranR: 'يُقال: هنا وجوه تعيش بلا أصحابها. اسم وعلامة يرتديهما غيرهم. الوجوه المسروقة.', ghardaiaR: 'يُقال: في هذا السوق، يخرج المال من يد ولا يصل إلى الأخرى. المدفوعات الضائعة.', tamanrassetR: 'يُقال: هنا آلة أركيد لا تخسر أبدًا. اللعبة المغشوشة.', djanetR: 'يُقال: بين أقدم رسوم البلاد يتصاعد دخان. يحمل اسمًا يعرفه ياسر.',
       lKuro: 'الرحلة الأخيرة، مع كورو', lBible: 'دليل الشخصيات',
       q: {
         hi: 'أهلًا يا مسافر. أنا كورو، حارس هذه الخريطة. كل ما صنعه الاستوديو مرتب هنا، مدينةً مدينة. أأخذك في جولة؟',
@@ -203,7 +206,7 @@
   {
     const sheet = $('ct-sheet'), mapEl = $('ct-map'), bIn = document.querySelector('[data-z="in"]'), bOut = document.querySelector('[data-z="out"]');
     let z = 1, tx = 0, ty = 0, moved = false;
-    const MAX = 3, pts = new Map(); let g = null;
+    const MAX = 12, pts = new Map(); let g = null;   // 12×: down to a single street (owner, 2026-12-18: « zoomable au maximum »)
     const set = (nz, cx, cy) => {   // nz around the point (cx, cy) in the sheet's own pixels
       const w = mapEl.offsetWidth, h = mapEl.offsetHeight;
       nz = Math.min(MAX, Math.max(1, nz));
@@ -238,6 +241,13 @@
     // a drag or a pinch is not a tap on a seal
     mapEl.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
     addEventListener('resize', () => set(z, 0, 0));
+    // a mouse or a trackpad: a pinch (ctrl + wheel) always zooms at the pointer; a plain wheel zooms once the map is
+    // zoomed, so at 1× the page still scrolls past it; a double click zooms in at the point
+    mapEl.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey && !e.metaKey && z === 1) return;
+      e.preventDefault(); const p = local(e); set(z * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), p.x, p.y);
+    }, { passive: false });
+    mapEl.addEventListener('dblclick', (e) => { if (e.target.closest('.ct-pin')) return; const p = local(e); set(z * 2, p.x, p.y); });
     // 名: the plates step aside so the drawing shows; a seal still names itself on hover, focus or choice (remembered here)
     const bare = document.querySelector('[data-z="labels"]');
     const setBare = (on) => { sheet.classList.toggle('is-bare', on); bare.setAttribute('aria-pressed', String(on)); };
@@ -354,6 +364,7 @@
     $('ct-d-h').textContent = t[`${city}Name`];
     $('ct-d-what').textContent = t[`${city}What`];
     $('ct-d-p').textContent = t[`${city}P`];
+    $('ct-d-r').textContent = t[`${city}R`] || '';
     const links = $('ct-d-links'); links.textContent = '';
     const go = $('ct-d-go');
     // the city's inventory: the road log's own links (its store door excepted: that is the big button)
