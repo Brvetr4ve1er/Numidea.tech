@@ -28,7 +28,6 @@
   .nt.sw .nt-mid{animation:nt-glitch .4s ease-out}
   .nt.sw .nt-title{animation:nt-flick .15s 4}
   .nt[data-tab=lien].sw .nt-radar span{animation:nt-rot 1.6s linear 2}
-  .nh-seal.is-on{animation:nh-press .42s cubic-bezier(.22,1,.36,1)}
   .nh-inv{transition:transform .45s var(--m-ease-enter),opacity .2s,visibility 0s .45s}
   .nh-letter.is-inv .nh-inv{transition:transform .45s var(--m-ease-enter),opacity .2s}
   .nh-seal{transition:rotate .35s var(--m-ease-enter),scale .35s var(--m-ease-enter)}
@@ -36,7 +35,6 @@
 /* the hovers (a tap would leave them on); the current cartridge stays seated */
 @media (hover:hover){.nt-bot button:hover{background:color-mix(in srgb,var(--nl-amber) 16%,transparent)}.nt-cart:not([aria-current=true]):hover{transform:translateX(3px)}}
 @keyframes nh-breath{0%,100%{scale:1 1}45%{scale:1.004 1.012}}
-@keyframes nh-press{0%{scale:1.6;opacity:0}60%{scale:.94;opacity:1}100%{scale:1}}
 @keyframes nt-on{0%{transform:scale(1,.01);opacity:0;filter:brightness(8)}35%{transform:scale(1,.01);opacity:1;filter:brightness(4)}65%{transform:scale(1,1);filter:brightness(1.8)}100%{transform:none;opacity:1;filter:none}}
 @keyframes nt-scan{0%{transform:translateY(-100%);opacity:1}100%{transform:translateY(700%);opacity:1}}
 @keyframes nt-glitch{0%{opacity:0;transform:translateY(-2px)}30%{opacity:.8}60%{opacity:.5;transform:translateY(2px)}100%{opacity:1;transform:none}}
