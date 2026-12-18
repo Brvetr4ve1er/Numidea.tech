@@ -146,8 +146,9 @@ for (const m of WEBP_PASS) {
   sizes.push(`${m} ${out.info.width}×${out.info.height} ${out.data.length}`);
 }
 
-// the opening: 1920×1080 for a landscape window, 900×1600 for a portrait one
-for (const [from, to, w] of [['motion/sting-169.jpg', 'motion/sting-169.webp', 1920], ['motion/sting-916.jpg', 'motion/sting-916.webp', 900]]) {
+// the opening still, 1920×1080: build-og.mjs and la fabrique read it (the 900×1600 portrait cut, sting-916, was read by
+// nothing and was dropped on 2026-12-18 to make room under the published-set ceiling)
+for (const [from, to, w] of [['motion/sting-169.jpg', 'motion/sting-169.webp', 1920]]) {
   const out = await sharp(masterOf(from)).resize({ width: w, withoutEnlargement: true }).webp({ quality: 78, effort: 6 }).toBuffer({ resolveWithObject: true });
   await put(to, out.data);
   sizes.push(`${to} ${out.info.width}×${out.info.height} ${out.data.length}`);
