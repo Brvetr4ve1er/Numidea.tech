@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NM5R2P76"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-XNJrAuxyUF7o+QT5os/VzCTC70uolwVisg5YqfwuOTU=' 'sha256-Nqnn8clbgv+5l0PgxcTOldg8mkMKrFn4TvPL+rYUUGg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-XOlSKsR/QNsbCmRpoAmcWaf/2d1quWnSGuOk3me9gPo=' 'sha256-Nqnn8clbgv+5l0PgxcTOldg8mkMKrFn4TvPL+rYUUGg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title>Création de sites web en Algérie | Numidea Labs</title>
 <meta name="description" content="Création de sites web en français, anglais et arabe, dès 90 000 DA. Voyez votre page d’accueil avant de payer. Studio à Bordj Bou Arréridj, Algérie.">
 <meta name="theme-color" content="#211E1B">
@@ -199,29 +199,13 @@
     /* each theme's page colour (themes.css --void), for the browser's own
        bar until app.js reads it from the tokens */
     var VOID = { arcanum: '#211E1B', daylight: '#D8CBB8' };
-    /* LEGACY THEME (owner, 2026-11-28): the site as it was on 2026-11-26,
-       frozen under classique/ for clients who want it plain. Its button (the
-       .idbar link below the skip link) goes there with ?identity=classique,
-       which that page stores as 'numidea-identity'; while it is stored, every
-       home, price guide and case page goes to its classique/ twin here,
-       before the stylesheets, with the rest of the address kept. The way
-       back, classique/'s « Identité Numidea », arrives with
-       ?identity=numidea, which clears it. LEGACY is this page's twin,
-       written per page by build-lang.mjs (bakeLang). */
-    var LEGACY = 'classique/', toLegacy = false;
-    /* the redirect itself waits until after the French page's language
-       block: there, a language named in the address or stored sends a LEGACY visitor
-       straight to classique/en/ or classique/ar/, one hop instead of two
-       (review 2026-11-28) */
+    /* The legacy theme (classique/) was removed on 2026-12-18 (owner: one studio front door); its addresses
+       redirect here (vercel.json). A choice of it stored before then is dropped, with the ?identity= its links
+       added, so nothing points a visitor at a page that is gone. */
     try {
+      localStorage.removeItem('numidea-identity');
       var iu = new URL(location.href);
-      if (iu.searchParams.get('identity') === 'numidea') {
-        localStorage.removeItem('numidea-identity');
-        iu.searchParams.delete('identity');
-        history.replaceState(null, '', iu.pathname + iu.search + iu.hash);
-      } else if (localStorage.getItem('numidea-identity') === 'classique') {
-        toLegacy = true;
-      }
+      if (iu.searchParams.has('identity')) { iu.searchParams.delete('identity'); history.replaceState(null, '', iu.pathname + iu.search + iu.hash); }
     } catch (e) {}
     /* LANG:fr-only — the French page alone (build-lang.mjs leaves this block
        out of en/ and ar/). A shared ?lang= link, else the stored preference,
@@ -234,7 +218,7 @@
     if (want && want !== BAKED && LANGS.indexOf(want) !== -1) {
       var rest = '';
       try { var u = new URL(location.href); u.searchParams.delete('lang'); rest = u.search + u.hash; } catch (e) {}
-      location.replace((toLegacy ? LEGACY.replace('classique/', 'classique/' + want + '/') : want + '/') + rest);
+      location.replace(want + '/' + rest);
       return;
     }
     // ?lang=fr is a choice too: kept, so the next visit lands here as well
@@ -257,7 +241,6 @@
     };
     canon(BAKED);
     /* /LANG:fr-only */
-    if (toLegacy) { location.replace(LEGACY + location.search + location.hash); return; }
     /* Theme: the visitor's stored choice if it is one of the two. A stored
        name from a retired theme (noir, mono, altneon, engineering) becomes
        Arcanum and is written back. With nothing valid stored, the OS decides:
@@ -339,15 +322,9 @@
 </div>
 
 <a class="skip" href="#main" data-i18n="ui.skip">Aller au contenu</a>
-<!-- LEGACY THEME (owner, 2026-11-28): the very top of the page, before the
-     navbar. The label is the owner's name for it, in English on every page;
-     its accessible name says what it does in the page's language. A plain
-     link: classique/ stores the choice (see the head script). -->
-<nav class="idbar" aria-label="Thème du site" data-i18n-aria="identity.nav"><a class="idbar-a" href="classique/?identity=classique" aria-label="Ancien thème : voir le site dans sa version sobre et professionnelle" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></nav>
 <!-- The « Aussi en » language row is gone (live QA 2026-12-07, owner's survey): on a phone it took 45 px above the
      offer, with the header's language switch right under it. The header's switch (FR · EN · ع) and the menu's are the
-     language control now. LEGACY THEME's band above is shown only where no other way to it exists (styles.css): the
-     menu's Apparence row and the footer carry it (.legacy-link). -->
+     language control now. -->
 
 
 <!-- ================= NAV ================= -->
@@ -426,7 +403,6 @@
     </div>
     <button type="button" class="close" aria-label="Fermer" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <p class="menu-look"><span data-i18n="identity.look">Apparence</span> <a class="legacy-link" href="classique/?identity=classique" aria-label="Ancien thème : voir le site dans sa version sobre et professionnelle" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></p>
   <button type="button" class="jump-row js-only" data-jump><svg class="jump-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span data-i18n="ui.searchRow">Chercher une page</span></button>
   <nav aria-label="Sections" data-i18n-aria="ui.sections">
   <!-- the same five doors as the bar, then La Bible, each with its plain
@@ -1406,7 +1382,6 @@
       <a href="hub/lanterne/" data-i18n="nav.librairie">La Lanterne</a>
       <a href="hub/monde.html" data-i18n="nav.monde">Le monde</a>
       <a href="workspacehq/" data-i18n="footer.whq">WorkspaceHQ, notre outil (EN)</a>
-      <a class="legacy-link" href="classique/?identity=classique" aria-label="Ancien thème : voir le site dans sa version sobre et professionnelle" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a>
     </nav>
     <!-- how to reach the studio, as #contact gives it (home-19): the number, the address, the town -->
     <address class="foot-reach">

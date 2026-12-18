@@ -375,7 +375,7 @@ html[dir="rtl"] .offer-h em{white-space:nowrap}
 /* the conditions, once, under the two buttons */
 .offer-terms{max-width:34em;margin-top:var(--s-4);font-size:var(--t-small);line-height:1.5;color:var(--muted)}
 /* The language offer (owner's decision 6, 2026-11-28): one row at the very
-   top of the page, in the flow (under the LEGACY THEME band, above the
+   top of the page, in the flow (above the
    navbar), at every width: the page's other languages, named in their own,
    and a close button. Never floating, never over the content, no extra fixed
    bar. index.html's inline script, right after it, shows it before the rest
@@ -385,11 +385,6 @@ html[dir="rtl"] .offer-h em{white-space:nowrap}
   min-height:44px;padding-inline:max(var(--gutter),env(safe-area-inset-left)) max(4px,env(safe-area-inset-right));
   background:var(--navy);border-bottom:1px solid var(--hairline-2);font-size:var(--t-small);color:var(--muted)}
 .lang-offer[hidden]{display:none}
-/* LEGACY THEME (live QA 2026-12-07, owner's survey): a page that carries it in its menu and footer (.legacy-link) drops
-   the band above the navbar, which pushed the offer down 45 px on a phone */
-html:has(.legacy-link) .idbar{display:none}
-.menu-look{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);margin:0 0 var(--s-2);font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase}
-.menu-look a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}
 .lang-offer-k{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase}
 html[dir="rtl"] .lang-offer-k{font-family:var(--font-ar-body);letter-spacing:0;text-transform:none}
 .lang-offer-go{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s-2);color:var(--ice);text-decoration:underline;text-underline-offset:4px}
@@ -5198,37 +5193,13 @@ html[dir="rtl"] #founder .fd-bar{letter-spacing:0;text-transform:none;font-famil
     background:var(--crimson);color:var(--on-crimson);border-color:var(--edge);box-shadow:calc(var(--drop-6) * var(--dx)) var(--drop-6) 0 var(--mr-btn-drop)}
 }
 
-/* LEGACY THEME (owner, 2026-11-28): the band at the very top, above the
-   navbar, with the one link to the site as it was (classique/). It is in the
-   page's flow and scrolls away; the fixed navbar sits under it, and rises
-   to the top as the band leaves, on the page's own scroll (a scroll
-   timeline, no script; it moves by translate, not top, so the rise is no
-   layout shift). Where scroll timelines are missing, the band stays
-   at the top instead (sticky) and the navbar under it. The label is the
-   owner's, in English in every language: the link's accessible name says
-   what it does in the page's own. */
-:root{--idbar-h:28px}
-/* 2026-11-28 integration: on phones and touch screens the band is 45px so its link is a 44px tap target (vbugs SMALLTAP) */
-@media (max-width:599px),(pointer:coarse){:root{--idbar-h:45px}}
-.idbar{position:relative;z-index:101;display:flex;justify-content:center;height:var(--idbar-h);background:var(--void);border-bottom:1px solid var(--hairline)}
-.idbar-a{display:inline-flex;align-items:center;gap:8px;padding-inline:var(--s-4);font:500 var(--fs-micro)/1 var(--font-mono);letter-spacing:.16em;color:var(--muted);text-decoration:none;transition:color var(--t-hover)}
-.idbar-a::before{content:"";width:6px;height:6px;border:1.5px solid currentColor;transform:rotate(45deg)}
-@media (hover:hover){.idbar-a:hover{color:var(--ice)}}
-.idbar-a:focus-visible{outline:2px solid var(--crimson);outline-offset:-2px}
-/* 2026-11-28 review: the band read faint (small mono, muted, on the same dark ground): the label in the light ink, in a hairline box, so a client finds it */
-.idbar-a{position:relative;color:var(--ice)}
-.idbar-a::after{content:"";position:absolute;inset:4px 0;border:1px solid color-mix(in srgb,var(--ice) 40%,transparent);pointer-events:none}
-@media (max-width:599px),(pointer:coarse){.idbar-a::after{inset:8px 0}}
-@media (hover:hover){.idbar-a:hover::after{border-color:var(--crimson)}}
-/* 2026-11-28 mobile pass: the navbar is in the page's flow, under the band
-   (and under the language row when it shows), and sticks at the top once they
+/* 2026-11-28 mobile pass: the navbar is in the page's flow (under the
+   language row when it shows), and sticks at the top once they
    have scrolled away: sticky, not fixed + a scroll-timeline lift, which left it
    45px down the screen with reduced motion on (REPORT P1). The negative margin
    gives its height back, so every "clear the navbar" padding (--nav-h) holds.
    Solid at every width: no glass, nothing ghosting through it. */
 .navbar{position:sticky;top:0;inset-inline:auto;margin-block-end:calc(-1 * var(--nav-h));background:var(--void)}
-.idbar{position:relative}
-@media print{.idbar{display:none}}
 
 /* The home's hero: assets/hero/hero.css (2026-12-05; the temporary offer band of 2026-11-28 it replaced lived here). */
 
