@@ -9878,6 +9878,7 @@
         "cards": "Cards",
         "passed": "passed",
         "pageN": "Page",
+        "of": "/",
         "prev": "Previous page",
         "next": "Next page",
         "print": "Print the episode’s manual",

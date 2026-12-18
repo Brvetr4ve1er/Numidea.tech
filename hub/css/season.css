@@ -108,3 +108,21 @@
   .s1-card.is-got{animation:s1-got var(--m-reveal) var(--m-ease-enter)}
 }
 @keyframes s1-got{from{transform:scale(.94) rotate(-2deg)}to{transform:none}}
+
+/* ---- the zine: pages turn like paper. Wide screens show a two-page spread and turn a leaf at the spine;
+   phones get one page per screen in a snap strip that you swipe. Mission pages keep their full height:
+   the paper ratio is a minimum, never a crop. Reduced motion: no turn, no smooth scroll. ---- */
+.s1-pages.is-spread{display:grid;grid-template-columns:1fr 1fr;gap:0;perspective:220rem;align-items:stretch}
+.s1-pages.is-spread .s1-page{min-height:min(48rem,80svh);border-radius:0;box-shadow:var(--lift-s);transform-style:preserve-3d;backface-visibility:hidden}
+.s1-pages.is-spread .s1-page.is-l{border-start-start-radius:var(--rad-1);border-end-start-radius:var(--rad-1);background-image:linear-gradient(to left,color-mix(in srgb,var(--nl-ink) 16%,transparent),transparent var(--s-6))}
+.s1-pages.is-spread .s1-page.is-r{border-start-end-radius:var(--rad-1);border-end-end-radius:var(--rad-1);background-image:linear-gradient(to right,color-mix(in srgb,var(--nl-ink) 16%,transparent),transparent var(--s-6))}
+[dir="rtl"] .s1-pages.is-spread .s1-page.is-l{background-image:linear-gradient(to right,color-mix(in srgb,var(--nl-ink) 16%,transparent),transparent var(--s-6))}
+[dir="rtl"] .s1-pages.is-spread .s1-page.is-r{background-image:linear-gradient(to left,color-mix(in srgb,var(--nl-ink) 16%,transparent),transparent var(--s-6))}
+.s1-pages.is-spread .s1-page.is-alone{grid-column:2}
+.s1-pages.is-spread .s1-pnav{margin-top:auto}
+.s1-pages.is-spread .is-l:not(.is-alone) .s1-pnav{visibility:hidden}
+.s1-pages.is-spread .s1-page{display:flex;flex-direction:column}
+.s1-pages.is-strip{display:flex;gap:var(--s-3);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:var(--s-2);align-items:start}
+.s1-pages.is-strip::-webkit-scrollbar{display:none}
+.s1-pages.is-strip .s1-page{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;min-height:70svh}
+@media (prefers-reduced-motion:reduce){.s1-pages.is-strip{scroll-behavior:auto}}
