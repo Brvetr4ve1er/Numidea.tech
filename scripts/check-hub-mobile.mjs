@@ -102,7 +102,23 @@ for (const lang of ['fr', 'en', 'ar']) {
         await p.locator('.st-rig__y').tap(); await p.waitForTimeout(2200);
         const b = await p.evaluate(() => { const r = document.querySelector('.st-bubble').getBoundingClientRect(); return { l: r.left, r: r.right, on: document.querySelector('.st-bubble').classList.contains('on') }; });
         if (b.on && (b.l < 0 || b.r > 390)) note(`${lang} 390: the rig's bubble is at ${Math.round(b.l)}..${Math.round(b.r)}, off the screen`);
-      } else if (!(await p.locator('.st-rig__k').isVisible())) note(`${lang} 390: the intro shows neither its Yasser nor Kūro`);
+      } else if (!(await p.locator('.st-rig__k').isVisible())) {
+        // 2026-12-18 (owner's choice): the Studio intro's stage left on purpose (egxwji); « the menu above already has Yasser
+        // and Kūro », so the game menu's Yasser (.nl-cut-slot) or Kūro (.nl-kuro .nl-cat) on screen answers too; none anywhere
+        // still fails. (was: the intro alone, .st-rig__y or .st-rig__k)
+        const menuCast = await p.evaluate(async () => {
+          document.documentElement.style.scrollBehavior = 'auto';
+          for (const s of ['.nl-cut-slot img[data-base]', '.nl-kuro .nl-cat']) {
+            const el = document.querySelector(s); if (!el) continue;
+            el.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 150));
+            const r = el.getBoundingClientRect(); let o = 1;
+            for (let n = el; n && n.nodeType === 1; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden') { o = 0; break; } o *= +cs.opacity; }
+            if (o > 0.05 && r.width > 8 && r.height > 8 && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight) return true;
+          }
+          return false;
+        });
+        if (!menuCast) note(`${lang} 390: neither the intro nor the game menu above shows Yasser or Kūro`);
+      }
       // the arrows step by one tile
       const step = await p.evaluate(async () => {
         document.documentElement.style.scrollBehavior = 'auto';
