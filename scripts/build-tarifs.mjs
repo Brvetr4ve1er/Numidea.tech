@@ -372,10 +372,13 @@ function answers(tiers, lang, dicts) {
   const rows = [...tiers.matchAll(/<article class="tier\b[\s\S]*?<\/article>/g)].map(([a]) => {
     const name = /<h3 data-i18n="([^"]+)">([^<]*)<\/h3>/.exec(a);
     const range = /<p class="t-range" (data-tier="[a-z]+")>([\s\S]*?)<\/p>/.exec(a);
+    // a tier « sur devis » prints its words, not a figure (owner, 2026-12-17)
+    const quote = /<p class="t-range t-quote" data-tier="[a-z]+" data-i18n="([^"]+)">([^<]*)<\/p>/.exec(a);
     const time = /<p class="t-time" data-i18n="([^"]+)">([^<]*)<\/p>/.exec(a);
-    if (!name || !range || !time) throw new Error('index.html: a tier card without its h3 name, its .t-range or its .t-time');
-    const fig = range[2].replace(/<b>([^<]+)<\/b>/, (m, b) => `<b>${figures(b, lang)}</b>`);
-    return `        <li><a href="#pricing-tiers"><span class="t-ans-n" data-i18n="${name[1]}">${name[2]}</span> <span class="t-range" ${range[1]}>${fig}</span> <span class="t-time" data-i18n="${time[1]}">${time[2]}</span></a></li>`;
+    if (!name || !(range || quote) || !time) throw new Error('index.html: a tier card without its h3 name, its .t-range or its .t-time');
+    const shown = quote ? `<span class="t-range t-quote" data-i18n="${quote[1]}">${quote[2]}</span>`
+      : `<span class="t-range" ${range[1]}>${range[2].replace(/<b>([^<]+)<\/b>/, (m, b) => `<b>${figures(b, lang)}</b>`)}</span>`;
+    return `        <li><a href="#pricing-tiers"><span class="t-ans-n" data-i18n="${name[1]}">${name[2]}</span> ${shown} <span class="t-time" data-i18n="${time[1]}">${time[2]}</span></a></li>`;
   });
   if (rows.length !== 3) throw new Error(`index.html: the tiers SLOT holds ${rows.length} tier cards (want 3)`);
   // the three answers on a receipt (W06a): cream paper, mono lines, a
