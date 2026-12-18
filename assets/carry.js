@@ -272,3 +272,14 @@
   var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(chip, { timeout: 5000 }); };
   if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
 })();
+
+/* HUD bar live layer (2026-12-18): bar/hud-fx.css+js at idle (bar.js too) */
+(function (d, w, m) {
+  if (!m || !d.querySelector('.navbar,.st-nav,.mast,.nlb-hud')) return;
+  var u = function (x) { return m.src.replace(/carry\.js/, 'bar/hud-fx.' + x); }, go = function () {
+    if (w.nlbFxL) return; w.nlbFxL = 1;
+    var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = u('css'); d.head.appendChild(l);
+    d.head.appendChild(d.createElement('script')).src = u('js');
+  };
+  w.addEventListener('load', function () { (w.requestIdleCallback || setTimeout)(go, { timeout: 2e3 }); });
+})(document, window, document.currentScript);

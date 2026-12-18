@@ -519,7 +519,7 @@ if(!i||!i.complete||!i.naturalWidth)return;i.style.viewTransitionName='case-shot
      the rest, in all three languages), the language, and the header's one
      action from 721px (the phone bar carries it below). Its inner row has
      the page's own width, so the wordmark stands on the sheets' edge. -->
-<header class="hud">
+<header class="hud nlb-hud">
   <div class="hud-bar">
   <nav class="bc" aria-label="${esc(ui('crumbNav'))}" ${T('ui.crumbNav', '-aria')}><ol>
     <li><a href="../" class="hud-logo" aria-label="Numidea Labs">${LOCKUP}</a></li>

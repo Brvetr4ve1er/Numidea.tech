@@ -30,3 +30,69 @@
 .nlb[data-nlb]:not([data-on]){min-height:44px;min-width:88px}
 .nlb[data-nlb="query"]:not([data-on]){min-width:223px}
 @media (max-width:440px){.nlb[data-nlb-tight]:not([data-on]){min-width:44px}}
+
+/* the HUD bar (owner, 2026-12-17: la Galerie's chrome on the navbar at the top of the pages). A header opts in with the class « nlb-hud » (scene's own header is .hud):
+   night ink and faint scanlines in every theme, mono capitals, amber for the live mark, cyan + magenta for the glitch offset, HUD
+   corner brackets drawn in the background (so the host's own ::before/::after stay free). Pilot: la Carte, le Comptoir. */
+.nlb-hud{--hud-ink:#16141A;--hud-ink-2:#26222A;--hud-on:#E4DACB;--hud-on-2:#A89B8B;--hud-amber:#F0B05A;--hud-cyan:#5FE3D6;--hud-hot:#D9406E;
+  --hud-line:color-mix(in srgb,var(--hud-on) 22%,transparent);--hud-glitch:1px 0 var(--hud-cyan),-1px 0 var(--hud-hot);--nlb-on:var(--hud-ink);
+  position:relative;padding-inline:max(12px,var(--hud-pad,0px));color:var(--hud-on);border-bottom:1px solid var(--hud-line);
+  background:
+    linear-gradient(var(--hud-amber),var(--hud-amber)) left 6px bottom 0/14px 2px no-repeat,
+    linear-gradient(var(--hud-amber),var(--hud-amber)) left 6px bottom 0/2px 14px no-repeat,
+    linear-gradient(var(--hud-amber),var(--hud-amber)) right 6px bottom 0/14px 2px no-repeat,
+    linear-gradient(var(--hud-amber),var(--hud-amber)) right 6px bottom 0/2px 14px no-repeat,
+    repeating-linear-gradient(0deg,transparent 0 2px,color-mix(in srgb,var(--hud-on) 3%,transparent) 2px 3px),
+    var(--hud-ink)}
+.nlb-hud>a:not(.nlb a),.nlb-hud .ct-read{font-family:var(--f-mono,var(--font-mono,ui-monospace,monospace));letter-spacing:.14em;text-transform:uppercase;color:var(--hud-on-2)}
+[dir=rtl] .nlb-hud>a:not(.nlb a),.nlb-hud:lang(ar)>a:not(.nlb a),[dir=rtl] .nlb-hud .ct-read{letter-spacing:0}
+@media (max-width:440px){.nlb-hud{padding-inline:6px}.nlb-hud>a:not(.nlb a){letter-spacing:.02em}}
+.nlb-hud :is(.bc a,.bc li){color:var(--hud-on-2)}
+.nlb-hud .bc [aria-current]{color:var(--hud-amber)}
+.nlb-hud .ct-read span+span::before{color:var(--hud-amber)}
+.nlb-hud .ct-cur{background:var(--hud-amber)}
+.nlb-hud :is(.nlb-lang,.ct-lang){border:0;gap:0}
+.nlb-hud :is(.nlb-lang a,.ct-lang a){border:1px solid var(--hud-line);background:transparent;color:var(--hud-on);-webkit-text-fill-color:currentColor}
+.nlb-hud .nlb-lang a+a,.nlb-hud .ct-lang a+a{border-inline-start:0}
+.nlb-hud :is(.nlb-lang a[aria-current],.ct-lang a[aria-current="true"]){background:transparent;color:var(--hud-amber);border-color:var(--hud-line);-webkit-text-fill-color:currentColor;box-shadow:inset 0 -2px 0 var(--hud-amber)}
+.nlb-hud .nlb-lang a[aria-current] .nlb-ayn{stroke:currentColor}
+.nlb-hud .nlb-btn{border:1px solid var(--hud-line);color:var(--hud-on);font-weight:500;letter-spacing:.14em}
+[dir=rtl] .nlb-hud .nlb-btn,.nlb-hud:lang(ar) .nlb-btn{letter-spacing:0}
+:is(.nlb-hud .nlb-lang a,.nlb-hud .ct-lang a,.nlb-hud .nlb-btn,.nlb-hud>a):focus-visible{outline:2px solid var(--hud-amber);outline-offset:3px}
+@media (hover:hover){
+  .nlb-hud>a:not(.nlb a):hover{color:var(--hud-amber);text-shadow:var(--hud-glitch);text-decoration:none}
+  :is(.nlb-hud .nlb-lang a,.nlb-hud .ct-lang a,.nlb-hud .nlb-btn):hover{border-color:var(--hud-amber);color:var(--hud-amber);background:transparent;text-shadow:var(--hud-glitch)}
+  .nlb-hud .nlb-btn:hover>*{color:inherit}
+}
+@media (forced-colors:active){.nlb-hud{background:Canvas}}
+/* the doors and controls a HUD header may hold (the scene's: its five doors, its language group, its action) */
+.nlb-hud .bc li:first-child a,.nlb-hud .hud-logo{color:var(--hud-on)}
+.nlb-hud :is(.wm-accent,.wm-l){fill:var(--hud-amber);color:var(--hud-amber)}
+.nlb-hud .cursor{background:var(--hud-amber)}
+.nlb-hud .cmd-bar .cmd-slab{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font:500 .875rem/1 var(--f-mono,var(--mono,ui-monospace,monospace));
+  letter-spacing:.14em;text-transform:uppercase;color:var(--hud-on-2);text-decoration:none;white-space:nowrap;background:linear-gradient(var(--hud-amber),var(--hud-amber)) no-repeat 50% 100%/0 2px}
+[dir=rtl] .nlb-hud .cmd-bar .cmd-slab{font:600 1rem/1 var(--ar,system-ui);letter-spacing:0;text-transform:none}
+.nlb-hud .cmd-bar .cmd-slab::before,[dir=rtl] .nlb-hud .cmd-bar .cmd-slab::before,.nlb-hud .cmd-bar .cmd-slab::after{content:"";display:block;position:absolute;z-index:0;inset:8px auto auto 2px;width:7px;height:7px;
+  background:none;border:solid var(--hud-amber);border-width:1px 0 0 1px;box-shadow:none;transform:none;opacity:0;transition:opacity .2s,inset .2s}
+.nlb-hud .cmd-bar .cmd-slab::after{inset:auto 2px 8px auto;border-width:0 1px 1px 0}
+.nlb-hud .cmd-bar .cmd-slab[aria-current]{color:var(--hud-amber);background-size:calc(100% - 20px) 2px}
+.nlb-hud .cmd-bar .cmd-slab[aria-current]::before,.nlb-hud .cmd-bar .cmd-slab[aria-current]::after{opacity:1}
+.nlb-hud .lang :is(a,button){border:1px solid var(--hud-line);background:transparent;color:var(--hud-on);opacity:1}
+.nlb-hud .lang [aria-current=true],.nlb-hud .lang [aria-current=page],.nlb-hud .lang [aria-pressed=true]{color:var(--hud-amber);background:transparent;box-shadow:inset 0 -2px 0 var(--hud-amber)}
+.nlb-hud .hud-cta{background:var(--hud-amber);color:var(--hud-ink);border:1px solid var(--hud-amber);box-shadow:none;font-family:var(--f-mono,var(--mono,ui-monospace,monospace));letter-spacing:.12em}
+@media (hover:hover){
+  .nlb-hud .cmd-bar .cmd-slab:hover{color:var(--hud-on)}
+  .nlb-hud .cmd-bar .cmd-slab:hover::before,[dir=rtl] .nlb-hud .cmd-bar .cmd-slab:hover::before{opacity:1;inset:5px auto auto 0;transform:none;box-shadow:none}
+  .nlb-hud .cmd-bar .cmd-slab:hover::after{opacity:1;inset:auto 0 5px auto}
+  .nlb-hud :is(.lang :is(a,button),.hud-cta):hover{border-color:var(--hud-amber);color:var(--hud-amber);background:transparent;text-shadow:var(--hud-glitch)}
+}
+.nlb-hud .lang{border:0;border-radius:0;gap:0;background:none}
+.nlb-hud .hud-more a{color:var(--hud-on-2)}
+/* the Menu that opens from a HUD bar: the same night panel (it was the paper card with the crimson drop), corner brackets, amber on the hovered door */
+.nlb-hud .nlb-panel{background:linear-gradient(var(--hud-amber),var(--hud-amber)) left 0 top 0/12px 2px no-repeat,linear-gradient(var(--hud-amber),var(--hud-amber)) left 0 top 0/2px 12px no-repeat,
+  linear-gradient(var(--hud-amber),var(--hud-amber)) right 0 bottom 0/12px 2px no-repeat,linear-gradient(var(--hud-amber),var(--hud-amber)) right 0 bottom 0/2px 12px no-repeat,var(--hud-ink-2);
+  color:var(--hud-on);border:1px solid var(--hud-line);box-shadow:0 12px 32px rgb(0 0 0 / .45)}
+.nlb-hud .nlb-panel a{color:var(--hud-on);font-family:var(--f-mono,var(--mono,ui-monospace,monospace));font-weight:500;font-size:.875rem;letter-spacing:.12em;text-transform:uppercase}
+[dir=rtl] .nlb-hud .nlb-panel a,.nlb-hud .nlb-panel[dir=rtl] a{font-family:'NL Arabic',var(--font-ar-body,system-ui),system-ui,sans-serif;font-size:1rem;letter-spacing:0;text-transform:none}
+.nlb-hud .nlb-panel a:focus-visible{outline:2px solid var(--hud-amber);outline-offset:-2px}
+@media (hover:hover){.nlb-hud .nlb-panel a:hover{background:transparent;color:var(--hud-amber);text-shadow:var(--hud-glitch)}}
