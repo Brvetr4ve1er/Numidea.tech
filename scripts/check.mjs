@@ -1523,7 +1523,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 77.7 * MB; // 2026-12-15: 77.8 -> 77.7 MB (measured 77.69), the dead brand exploration page and its sheet rules deleted; 2026-12-14: 76.1 -> 77.8 MB, the banking course page and its games (owner's choice)
+  const TOTAL = 77.8 * MB; // 2026-12-18: 77.7 -> 77.8 MB (measured 77.79): the English character bible at hub/bible/en/ (design sweep item 04)
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
@@ -1669,6 +1669,7 @@ for (const spec of [
   { page: 'hub/histoire.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: [...studioPieces('hub/histoire.html'), 'hub/css/histoire.css'], name: 'the story (La dernière page)' },
   { page: 'hub/banque.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: [...studioPieces('hub/banque.html'), 'hub/css/banque.css', 'hub/css/banque-run.css'], name: 'the banking course' },
   { page: 'hub/bible/index.html', sheet: 'hub/bible/style.css', base: 'hub/bible', DIRS: ['hub/bible/art'], name: 'the bible' },
+  { page: 'hub/bible/en/index.html', sheet: 'hub/bible/style.css', base: 'hub/bible/en', DIRS: ['hub/bible/art'], name: 'the bible (EN)' },
   // the three brand books (R09): one sheet, each page's own img folder
   { page: 'hub/brand/almaflow/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/almaflow', DIRS: ['hub/brand/almaflow/img'], extra: ['hub/brand/almaflow/social.css'], name: 'the AlmaFlow brand book' },
   { page: 'hub/brand/alliance/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/alliance', DIRS: ['hub/brand/alliance/img'], extra: ['hub/brand/alliance/alliance.css'], name: 'the Alliance Travel brand book' },

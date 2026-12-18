@@ -61,7 +61,7 @@ export const LANTERNE_PAGES = ['hub/lanterne/index.html', ...LANTERNE_ATLASES.ma
 export const HUB_FR = ['hub/index.html', 'hub/monde.html', 'hub/fabrique.html', 'hub/histoire.html', 'hub/banque.html', ...LANTERNE_PAGES];
 export const HUB_L10N = ['en', 'ar'].flatMap((l) => HUB_FR.map((p) => `${l}/${p}`));
 export const PAGES = ['index.html', 'en/index.html', 'ar/index.html', 'tarifs/index.html', 'en/tarifs/index.html', 'ar/tarifs/index.html', ...HUB_L10N,
-  '404.html', 'hub/index.html', 'hub/manuel.html', ...LANTERNE_PAGES, 'hub/monde.html', 'hub/fabrique.html', 'hub/histoire.html', 'hub/banque.html', 'hub/bible/index.html', 'hub/brand/almaflow/index.html', 'hub/brand/alliance/index.html', 'hub/brand/traveler/index.html', 'hub/brand/numidea/index.html',
+  '404.html', 'hub/index.html', 'hub/manuel.html', ...LANTERNE_PAGES, 'hub/monde.html', 'hub/fabrique.html', 'hub/histoire.html', 'hub/banque.html', 'hub/bible/index.html', 'hub/bible/en/index.html', 'hub/brand/almaflow/index.html', 'hub/brand/alliance/index.html', 'hub/brand/traveler/index.html', 'hub/brand/numidea/index.html',
   'scene/index.html', 'workspacehq/index.html', 'comptoir/index.html', 'carte/index.html']
   .concat(LEGAL_PUBLISHED ? ['legal/index.html'] : [])
   .concat(TERMS_PUBLISHED ? ['comptoir/conditions/index.html'] : []);

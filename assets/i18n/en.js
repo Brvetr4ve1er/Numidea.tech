@@ -192,7 +192,7 @@ var I18N = {
   'price.lnUpTo': 'Package, up to', 'price.lnStudio': 'Studio package applied', 'price.lnRush': 'Rush, +25%', 'price.lnTotal': 'Total',
   'price.tyMotion': 'Motion design', 'price.uSecs': 'seconds', 'price.uSecs.n': 'second|seconds', 'price.oAnim': 'Site animations',
   'price.tyMoney': 'Coaching & money', 'price.uCalls': 'calls', 'price.uCalls.n': 'call|calls', 'price.oSetup': 'Guided setup', 'price.oPack': 'Freelance starter pack', 'price.oGuides': 'Guides and templates, the set', 'price.lnKit': 'Nomad kit',
-  'price.estHello': 'Hello, here is my project:',
+  'price.estHello': 'Hello, here is my project (an indicative range from the price guide, not a quote):',
   'price.paceStd': 'Standard', 'price.paceRush': 'Accelerated',
   'price.uPages': 'pages', 'price.uPages.n': 'page|pages', 'price.uScreens': 'screens', 'price.uScreens.n': 'screen|screens', 'price.uProducts': 'products', 'price.uProducts.n': 'product|products', 'price.uFlows': 'flows', 'price.uFlows.n': 'flow|flows', 'price.uSupports': 'deliverables', 'price.uSupports.n': 'deliverable|deliverables',
   'price.estimate': 'Estimate', 'price.weeks': 'weeks', 'price.weeks.n': 'week|weeks',

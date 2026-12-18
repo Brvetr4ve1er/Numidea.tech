@@ -496,6 +496,9 @@ function relink(h, frFile, lang) {
     const page = dirish ? posix.join(to, 'index.html') : to;
     if (LOCALIZED.has(page.replace(/^\.\//, ''))) return u;
     const tail = page === COUNTER ? counterQuery(m[2], lang) : m[2];
+    /* the bible is French with an English edition at en/ and an Arabic summary card (#ar, ?lang=ar lands on it):
+       an English page links the English edition, an Arabic one the card (restraint pass 2026-12-13) */
+    if (page === 'hub/bible/index.html' && !m[2]) return relTo(myDir, lang === 'en' ? 'hub/bible/en/' : 'hub/bible/') + (lang === 'ar' ? '?lang=ar' : '');
     return relTo(myDir, dirish ? (to === '.' ? '' : to + '/') : to) + tail;
   };
   h = h.replace(/(\s(?:href|src|poster|data-href|data-src|data-zoom|data-lt-zoom|data-full|data-anim)=")([^"]*)"/g, (all, a, u) => `${a}${one(u)}"`);

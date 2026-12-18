@@ -41,6 +41,9 @@ export const LANG_FILES = new Set(Object.keys(STATIC).map(frOf));
 // ?lang= (build-lang.mjs)
 // the old manual (hub/manuel.html) is a noindex stub since 2026-11-21: the Librairie's pages take its place
 // (the Studio's pages left this set on 2026-11-28: each language is its own page now, above)
+// the books, French first with the English one folder down (design sweep 04, 2026-12-13): hub/bible/ and hub/bible/en/
+export const BOOK_PAIRS = { 'hub/bible/index.html': 'hub/bible/en/index.html' };
+const BOOK_OF = Object.fromEntries(Object.entries(BOOK_PAIRS).flatMap(([fr, en]) => [[fr, { fr, en }], [en, { fr, en }]]));
 export const MULTILINGUAL = new Set(['scene/index.html', 'legal/index.html', 'carte/index.html']);
 
 const url = (page) => BASE + page.replace(/index\.html$/, '');
@@ -58,6 +61,11 @@ export function renderSitemap(pages = PAGES) {
     if (STATIC[p]) {
       const v = versions(p);
       const alt = LANGS.map((l) => xhtml(l, url(v[l]))).concat(xhtml('x-default', url(v.fr)));
+      return `  <url>\n    <loc>${loc}</loc>\n${alt.join('\n')}\n  </url>`;
+    }
+    if (BOOK_OF[p]) {
+      const b = BOOK_OF[p];
+      const alt = [xhtml('fr', url(b.fr)), xhtml('en', url(b.en)), xhtml('x-default', url(b.fr))];
       return `  <url>\n    <loc>${loc}</loc>\n${alt.join('\n')}\n  </url>`;
     }
     if (!MULTILINGUAL.has(p)) return `  <url><loc>${loc}</loc></url>`;

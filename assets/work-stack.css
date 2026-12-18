@@ -118,3 +118,17 @@ html[dir="rtl"] .proj-ws h3{font-family:var(--font-ar-display)}
 .ws-tab span{opacity:1;color:var(--nl-ink)}
 .ws-tab em{color:var(--nl-ink)}
 .ws-card::after{inset:var(--ws-tab) 0 0}
+/* ============================================================
+   Restraint pass (2026-12-13, owner: "Claude's picks for everything"). The critique: the console
+   (Rec, channel, timecode, bars, scanlines, ruler, a slanted pile) stood between the visitor and
+   the work. The screen is now a plain dark frame holding one flat capture of the chosen project,
+   as large as it fits; the index and the dossier stay as they were.
+   ============================================================ */
+.ws-crt{border-radius:var(--rad-3);background:var(--ws-ink3);border:1px solid #3d3631;box-shadow:none}
+.ws-crt::before,.ws-crt::after{content:none}
+.ws-stage,.ws-crt.ws-blip .ws-stage{inset:var(--s-3);perspective:none;animation:none;display:grid;place-items:center}
+.ws-card{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%);opacity:0;visibility:hidden;will-change:auto;box-shadow:none;transition:opacity .2s ease,visibility 0s linear .2s}
+.ws-card.ws-on{opacity:1;visibility:visible;transition:opacity .2s ease;box-shadow:none}
+.ws-card::after{content:none}
+@media (max-width:719px){.ws-stage{inset:var(--s-2)}}
+@media (prefers-reduced-motion:reduce){.ws-card,.ws-card.ws-on{transition:none}}

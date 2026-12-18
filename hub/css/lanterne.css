@@ -1075,17 +1075,23 @@ html:not(.motion-off) .gm-chip--ping{animation:gm-ping 900ms ease-out 1}
    halftone) prints over it like the plate; one soft ink shadow falls away from the plate's sun; no sticker edge */
 .book__cin{position:absolute;inset-inline-start:var(--x,0);bottom:var(--b,0);height:calc(var(--s) * 100%);width:auto;max-width:none;filter:saturate(.9) sepia(.07) contrast(1.03) drop-shadow(-6px 3px 5px rgba(33,30,27,.38))}
 .book__cover:dir(rtl)>.book__cin{inset-inline-start:auto;left:var(--x,0)}
-/* the site's doors (2026-11-28): row one from 960px (the owner's desktop band; it was 1011, 2026-11-29 merge), the Menu's first block under it */
+/* one masthead row from 960px (design sweep 05, 2026-12-13): the site's doors, search and CTA live in the Menu and hero */
 .lt-doors{display:none}
-.lt-doors .cmd-slab{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}
 @media (min-width:960px){
-  .lt-doors{display:flex;order:1;margin-inline-start:auto}
-  .mast::after{content:"";order:3;flex-basis:100%;height:0}
-  .mast>.mast__word{order:0}
-  .mast>.lang{order:2}
-  .mast>:not(.mast__word):not(.lt-doors):not(.lang){order:4}
-  .mast{row-gap:4px}
-  .lt-doors{gap:6px}.lt-doors .cmd-slab{padding:0 10px}   /* one spacing across the desktop band (2026-11-29 merge; it closed up from 1011 to 1279 only) */
+  .mast{flex-wrap:nowrap;column-gap:14px}
+  .mast>.jump-btn,.mast>.mast__cta{display:none}
+  .mast>.mast__word{flex:none;margin-inline-end:6px}
+  .mast>.mast__title{flex:0 1 auto}
+  .mast>.mast__nav{margin-inline-start:auto;flex-wrap:nowrap}
+  .mast>.mast__nav a{white-space:nowrap}
+  .mast .menu-btn{display:inline-flex}
+  .mast>.mast__back{white-space:nowrap}
+  .mast:not(:has(>.mast__nav))>.lang{margin-inline-start:auto}
+}
+/* 960-1199: first link only */
+@media (min-width:960px) and (max-width:1199.98px){
+  .mast>.mast__title{display:none}
+  .mast>.mast__nav a:not(:first-child):not(.gm-chip){display:none}
 }
 .menu__doors{display:grid;gap:4px;margin:0 0 12px;padding:0 0 12px;border-bottom:2px solid var(--ink)}
 .menu__doors a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:6px 12px;border:2px solid var(--ink);background:var(--cream);text-decoration:none;font:800 var(--fs-lead)/1.1 var(--f-cond)}

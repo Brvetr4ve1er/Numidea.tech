@@ -261,6 +261,17 @@
     {
       "city": "ghardaia",
       "kind": "book",
+      "page": "hub/banque.html",
+      "href": "../hub/banque.html",
+      "t": {
+        "fr": "La banque en ligne, le cours",
+        "en": "Online banking, the course",
+        "ar": "البنك الإلكتروني، الدورة"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "book",
       "page": "hub/lanterne/route.html",
       "href": "../hub/lanterne/route.html",
       "t": {
@@ -340,6 +351,7 @@
     "404.html": "the error page",
     "hub/manuel.html": "a forwarding stub to the Lanterne",
     "carte/index.html": "the map itself",
+    "hub/bible/en/index.html": "the English version of the character bible (its pin is the French page)",
     "legal/index.html": "the legal notice, linked from every footer (once published)",
     "comptoir/conditions/index.html": "the counter's terms of sale, linked from the counter (once published)"
   }

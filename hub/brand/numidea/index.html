@@ -30,53 +30,54 @@
 <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
 <!-- Faces: the Studio's own files (hub/fonts/fonts.css: Archivo, Permanent
      Marker, Montserrat, Manrope, Space Mono, the Noto subsets, Geist and
-     Geist Mono from assets/fonts), Cinzel from brand/style.css. Nothing is
+     Geist Mono from assets/fonts). Nothing is
      fetched from a third party; the only request to one is the Google tag at the top of the head (consent denied, see BRAND.md). No script runs on this page but carry.js and that tag. -->
 <!-- The page change's opt-in (the stylesheet has it too), inline and first:
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="../../fonts/fonts.css?v=202612152110">
+<link rel="stylesheet" href="../../fonts/fonts.css?v=202612180820">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/archivo-800-900-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../assets/fonts/geist-latin.woff2">
-<link rel="stylesheet" href="../style.css?v=202612152110">
-<link rel="stylesheet" href="../../../assets/bar/bar.css?v=202612152110">
-<link rel="stylesheet" href="social.css?v=202612152110">
-<link rel="stylesheet" href="../book.css?v=202612152110">
+<link rel="stylesheet" href="../style.css?v=202612180820">
+<link rel="stylesheet" href="../../../assets/bar/bar.css?v=202612180820">
+<link rel="stylesheet" href="social.css?v=202612180820">
+<link rel="stylesheet" href="../book.css?v=202612180820">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Numidea Labs","item":"https://www.numedialab.dev/"},{"@type":"ListItem","position":2,"name":"Studio","item":"https://www.numedialab.dev/hub/"},{"@type":"ListItem","position":3,"name":"Brand","item":"https://www.numedialab.dev/hub/#brand"},{"@type":"ListItem","position":4,"name":"Brand identity","item":"https://www.numedialab.dev/hub/brand/numidea/"}]}</script>
 </head>
 <body class="bk-nu">
 
 <a class="skip" href="#p01">Skip to the plates</a>
 
+<svg class="wm-sprite" width="0" height="0" aria-hidden="true" focusable="false"><!-- the drawn wordmark the plates below show with <use href="#wm"> (it left the header 2026-12-13) --><g id="wm"><path d="M78 0 716 608 728 729 90 122ZM83 644V715H0V705Q0 705 9 705Q18 705 19 705Q44 705 62 687Q80 669 80 644ZM223 644Q223 669 241 687Q259 705 284 705Q285 705 294 705Q303 705 303 705V715H220V644ZM78 0 222 153 223 715H80V125Q80 69 74 34Q68 0 68 0ZM725 15V601Q725 638 728 668Q731 697 734 713Q737 729 737 729H728L583 567V15ZM805 15V25Q805 25 796 25Q787 25 787 25Q762 25 744 42Q726 60 725 86H722V15ZM502 15H585V86H583Q582 60 564 42Q547 25 521 25Q521 25 512 25Q503 25 502 25Z M1097 115V492Q1097 584 1140 636Q1182 688 1258 688Q1337 688 1380 639Q1424 590 1425 503V115H1491V497Q1491 604 1426 666Q1360 728 1240 728Q1095 728 1024 666Q953 605 953 498V115ZM955 115V167H953Q952 148 939 136Q926 124 907 124Q907 124 900 124Q893 124 893 124V115ZM1156 115V124Q1156 124 1149 124Q1142 124 1142 124Q1123 124 1110 136Q1097 148 1097 167H1095V115ZM1427 115V167H1425Q1424 148 1411 136Q1398 124 1380 124Q1380 124 1373 124Q1366 124 1366 124V115ZM1550 115V124Q1550 124 1544 124Q1537 124 1537 124Q1518 124 1504 136Q1491 148 1491 167H1489V115Z M2304 102 2312 205 2043 632Q2043 632 2034 648Q2025 665 2016 688Q2008 711 2007 734H1998L1959 652ZM1689 651V715H1591V705Q1591 705 1598 705Q1604 705 1604 705Q1629 705 1648 691Q1666 677 1670 651ZM1732 665Q1731 676 1739 690Q1747 705 1767 705H1781V715H1721L1727 665ZM1748 102H1756L1790 198L1727 715H1662ZM1756 102 2052 545 1998 734 1732 331ZM2313 102 2401 715H2248L2199 350L2304 102ZM2373 651H2392Q2397 677 2416 691Q2434 705 2457 705Q2457 705 2464 705Q2471 705 2471 705V715H2373ZM2241 665H2247L2253 715H2193V705H2207Q2229 705 2236 690Q2243 676 2241 665Z"/><g class="wm-accent" style="fill:var(--teal-text,currentColor)"><path d="M2750 115V715H2606V115ZM2609 652V715H2536V705Q2536 705 2542 705Q2548 705 2549 705Q2572 705 2589 690Q2606 674 2606 652ZM2748 652H2750Q2751 674 2768 690Q2784 705 2808 705Q2808 705 2814 705Q2819 705 2820 705V715H2748ZM2748 178V115H2820L2819 125Q2819 125 2814 125Q2809 125 2808 125Q2784 125 2768 140Q2751 155 2750 178ZM2609 178H2606Q2606 155 2589 140Q2572 125 2548 125Q2548 125 2542 125Q2536 125 2536 125V115H2609Z M3259 115Q3366 115 3443 150Q3520 186 3561 254Q3602 321 3602 415Q3602 509 3561 576Q3520 643 3443 679Q3366 715 3259 715H3037L3035 675Q3111 675 3158 675Q3204 675 3226 675Q3247 675 3247 675Q3341 675 3395 606Q3449 537 3449 415Q3449 293 3395 224Q3341 154 3247 154Q3247 154 3225 154Q3203 154 3154 154Q3105 154 3025 154V115ZM3134 115V715H2990V115ZM2993 651V715H2921V705Q2921 705 2927 705Q2933 705 2934 705Q2957 705 2974 689Q2990 673 2990 651ZM2992 178H2990Q2989 155 2972 140Q2956 125 2933 125Q2933 125 2927 125Q2921 125 2921 125V115H2992Z M3909 115V715H3765V115ZM4143 675 4166 715H3907V675ZM4109 398V438H3907V398ZM4154 115V155H3907V115ZM4207 531 4169 715H3996L4027 675Q4070 675 4104 658Q4137 640 4161 608Q4185 575 4198 531ZM4109 436V524H4099V516Q4099 483 4078 461Q4058 439 4023 438V436ZM4109 312V400H4023V398Q4058 397 4078 374Q4099 352 4099 319V312ZM4154 153V259H4144V250Q4144 206 4120 181Q4097 156 4053 155V153ZM4154 100V124L4049 115Q4078 115 4110 110Q4142 104 4154 100ZM3767 652 3772 715H3698V705Q3698 705 3704 705Q3710 705 3711 705Q3733 705 3748 690Q3764 674 3765 652ZM3767 178H3765Q3764 155 3748 140Q3733 125 3711 125Q3710 125 3704 125Q3698 125 3698 125V115H3772Z M4587 88 4883 710H4714L4528 271ZM4399 649Q4388 676 4402 690Q4416 705 4433 705H4441V715H4241V705Q4241 705 4245 705Q4249 705 4249 705Q4269 705 4291 692Q4313 680 4327 649ZM4587 88 4589 208 4372 712H4298L4532 209Q4534 203 4541 188Q4548 172 4556 152Q4564 133 4571 116Q4578 98 4579 88ZM4674 519V558H4419V519ZM4689 649H4854Q4869 680 4891 692Q4913 705 4933 705Q4933 705 4937 705Q4941 705 4941 705V715H4647V705H4655Q4672 705 4686 690Q4700 676 4689 649Z"/></g><path d="M5511 15V715H5361V15ZM5775 672 5799 715H5508V672ZM5848 510 5802 715H5606L5642 672Q5692 672 5730 652Q5768 633 5795 596Q5822 560 5838 510ZM5364 642V715H5284V705Q5284 705 5290 705Q5297 705 5297 705Q5323 705 5342 686Q5360 668 5361 642ZM5364 88H5361Q5360 62 5342 44Q5323 25 5297 25Q5297 25 5290 25Q5284 25 5284 25V15H5364ZM5508 88V15H5588V25Q5587 25 5581 25Q5575 25 5575 25Q5549 25 5530 44Q5512 62 5511 88Z M6218 88 6514 710H6345L6159 271ZM6030 649Q6019 676 6033 690Q6047 705 6064 705H6072V715H5872V705Q5872 705 5876 705Q5880 705 5880 705Q5900 705 5922 692Q5944 680 5958 649ZM6218 88 6220 208 6003 712H5929L6163 209Q6165 203 6172 188Q6179 172 6187 152Q6195 133 6202 116Q6209 98 6210 88ZM6305 519V558H6050V519ZM6320 649H6485Q6500 680 6522 692Q6544 705 6564 705Q6564 705 6568 705Q6572 705 6572 705V715H6278V705H6286Q6303 705 6317 690Q6331 676 6320 649Z M6722 115H6888Q6927 115 6967 121Q7007 127 7040 143Q7073 159 7093 188Q7113 217 7113 264Q7113 302 7097 329Q7081 356 7056 371Q7031 386 7003 388Q7047 391 7082 411Q7117 431 7138 464Q7160 498 7160 544Q7160 591 7140 624Q7120 656 7085 676Q7050 697 7004 706Q6959 715 6909 715H6819Q6819 715 6819 705Q6819 695 6819 685Q6819 675 6819 675H6867Q6903 675 6932 662Q6962 648 6980 617Q6998 586 6998 535Q6998 500 6988 474Q6977 447 6958 430Q6939 414 6913 406Q6887 398 6856 398V389Q6878 389 6898 382Q6918 376 6932 362Q6947 349 6956 327Q6964 305 6964 274Q6964 207 6933 180Q6902 154 6855 154H6731Q6731 153 6728 144Q6726 134 6724 124Q6722 115 6722 115ZM6826 115V715H6684V115ZM6687 652V715H6619V705Q6620 705 6624 705Q6629 705 6630 705Q6654 705 6670 690Q6685 674 6684 652ZM6687 178H6684Q6685 154 6670 140Q6654 125 6630 125Q6629 125 6624 125Q6620 125 6619 125V115H6687Z M7465 102Q7485 102 7514 104Q7542 106 7570 108Q7598 111 7620 114Q7641 118 7649 121L7636 243H7627Q7627 197 7595 170Q7563 143 7503 143Q7455 143 7426 164Q7396 185 7394 220Q7392 238 7400 252Q7409 267 7424 278Q7440 289 7459 300L7616 397Q7656 417 7679 455Q7702 493 7699 547Q7696 603 7666 644Q7637 685 7586 706Q7534 728 7464 728Q7421 728 7384 721Q7347 714 7320 702Q7294 690 7280 675Q7272 655 7273 626Q7274 598 7282 570Q7290 541 7302 522H7310Q7307 567 7326 605Q7346 643 7384 666Q7422 688 7475 688Q7533 688 7562 661Q7591 634 7591 598Q7591 571 7574 550Q7556 528 7516 507L7374 417Q7324 391 7302 348Q7279 305 7285 254Q7290 206 7314 172Q7337 138 7376 120Q7415 102 7465 102ZM7649 111 7648 129H7541V111Z"/></g></svg>
 <header class="wrap" id="top">
   <nav class="bar" aria-label="Breadcrumb">
     <ol class="bc">
-      <li><a href="../../../" aria-label="Numidea Labs"><svg class="wm" viewBox="0 0 7699 734" width="168" height="16" fill="currentColor"><title>Numidea Labs</title><g id="wm"><path d="M78 0 716 608 728 729 90 122ZM83 644V715H0V705Q0 705 9 705Q18 705 19 705Q44 705 62 687Q80 669 80 644ZM223 644Q223 669 241 687Q259 705 284 705Q285 705 294 705Q303 705 303 705V715H220V644ZM78 0 222 153 223 715H80V125Q80 69 74 34Q68 0 68 0ZM725 15V601Q725 638 728 668Q731 697 734 713Q737 729 737 729H728L583 567V15ZM805 15V25Q805 25 796 25Q787 25 787 25Q762 25 744 42Q726 60 725 86H722V15ZM502 15H585V86H583Q582 60 564 42Q547 25 521 25Q521 25 512 25Q503 25 502 25Z M1097 115V492Q1097 584 1140 636Q1182 688 1258 688Q1337 688 1380 639Q1424 590 1425 503V115H1491V497Q1491 604 1426 666Q1360 728 1240 728Q1095 728 1024 666Q953 605 953 498V115ZM955 115V167H953Q952 148 939 136Q926 124 907 124Q907 124 900 124Q893 124 893 124V115ZM1156 115V124Q1156 124 1149 124Q1142 124 1142 124Q1123 124 1110 136Q1097 148 1097 167H1095V115ZM1427 115V167H1425Q1424 148 1411 136Q1398 124 1380 124Q1380 124 1373 124Q1366 124 1366 124V115ZM1550 115V124Q1550 124 1544 124Q1537 124 1537 124Q1518 124 1504 136Q1491 148 1491 167H1489V115Z M2304 102 2312 205 2043 632Q2043 632 2034 648Q2025 665 2016 688Q2008 711 2007 734H1998L1959 652ZM1689 651V715H1591V705Q1591 705 1598 705Q1604 705 1604 705Q1629 705 1648 691Q1666 677 1670 651ZM1732 665Q1731 676 1739 690Q1747 705 1767 705H1781V715H1721L1727 665ZM1748 102H1756L1790 198L1727 715H1662ZM1756 102 2052 545 1998 734 1732 331ZM2313 102 2401 715H2248L2199 350L2304 102ZM2373 651H2392Q2397 677 2416 691Q2434 705 2457 705Q2457 705 2464 705Q2471 705 2471 705V715H2373ZM2241 665H2247L2253 715H2193V705H2207Q2229 705 2236 690Q2243 676 2241 665Z"/><g class="wm-accent" style="fill:var(--teal-text,currentColor)"><path d="M2750 115V715H2606V115ZM2609 652V715H2536V705Q2536 705 2542 705Q2548 705 2549 705Q2572 705 2589 690Q2606 674 2606 652ZM2748 652H2750Q2751 674 2768 690Q2784 705 2808 705Q2808 705 2814 705Q2819 705 2820 705V715H2748ZM2748 178V115H2820L2819 125Q2819 125 2814 125Q2809 125 2808 125Q2784 125 2768 140Q2751 155 2750 178ZM2609 178H2606Q2606 155 2589 140Q2572 125 2548 125Q2548 125 2542 125Q2536 125 2536 125V115H2609Z M3259 115Q3366 115 3443 150Q3520 186 3561 254Q3602 321 3602 415Q3602 509 3561 576Q3520 643 3443 679Q3366 715 3259 715H3037L3035 675Q3111 675 3158 675Q3204 675 3226 675Q3247 675 3247 675Q3341 675 3395 606Q3449 537 3449 415Q3449 293 3395 224Q3341 154 3247 154Q3247 154 3225 154Q3203 154 3154 154Q3105 154 3025 154V115ZM3134 115V715H2990V115ZM2993 651V715H2921V705Q2921 705 2927 705Q2933 705 2934 705Q2957 705 2974 689Q2990 673 2990 651ZM2992 178H2990Q2989 155 2972 140Q2956 125 2933 125Q2933 125 2927 125Q2921 125 2921 125V115H2992Z M3909 115V715H3765V115ZM4143 675 4166 715H3907V675ZM4109 398V438H3907V398ZM4154 115V155H3907V115ZM4207 531 4169 715H3996L4027 675Q4070 675 4104 658Q4137 640 4161 608Q4185 575 4198 531ZM4109 436V524H4099V516Q4099 483 4078 461Q4058 439 4023 438V436ZM4109 312V400H4023V398Q4058 397 4078 374Q4099 352 4099 319V312ZM4154 153V259H4144V250Q4144 206 4120 181Q4097 156 4053 155V153ZM4154 100V124L4049 115Q4078 115 4110 110Q4142 104 4154 100ZM3767 652 3772 715H3698V705Q3698 705 3704 705Q3710 705 3711 705Q3733 705 3748 690Q3764 674 3765 652ZM3767 178H3765Q3764 155 3748 140Q3733 125 3711 125Q3710 125 3704 125Q3698 125 3698 125V115H3772Z M4587 88 4883 710H4714L4528 271ZM4399 649Q4388 676 4402 690Q4416 705 4433 705H4441V715H4241V705Q4241 705 4245 705Q4249 705 4249 705Q4269 705 4291 692Q4313 680 4327 649ZM4587 88 4589 208 4372 712H4298L4532 209Q4534 203 4541 188Q4548 172 4556 152Q4564 133 4571 116Q4578 98 4579 88ZM4674 519V558H4419V519ZM4689 649H4854Q4869 680 4891 692Q4913 705 4933 705Q4933 705 4937 705Q4941 705 4941 705V715H4647V705H4655Q4672 705 4686 690Q4700 676 4689 649Z"/></g><path d="M5511 15V715H5361V15ZM5775 672 5799 715H5508V672ZM5848 510 5802 715H5606L5642 672Q5692 672 5730 652Q5768 633 5795 596Q5822 560 5838 510ZM5364 642V715H5284V705Q5284 705 5290 705Q5297 705 5297 705Q5323 705 5342 686Q5360 668 5361 642ZM5364 88H5361Q5360 62 5342 44Q5323 25 5297 25Q5297 25 5290 25Q5284 25 5284 25V15H5364ZM5508 88V15H5588V25Q5587 25 5581 25Q5575 25 5575 25Q5549 25 5530 44Q5512 62 5511 88Z M6218 88 6514 710H6345L6159 271ZM6030 649Q6019 676 6033 690Q6047 705 6064 705H6072V715H5872V705Q5872 705 5876 705Q5880 705 5880 705Q5900 705 5922 692Q5944 680 5958 649ZM6218 88 6220 208 6003 712H5929L6163 209Q6165 203 6172 188Q6179 172 6187 152Q6195 133 6202 116Q6209 98 6210 88ZM6305 519V558H6050V519ZM6320 649H6485Q6500 680 6522 692Q6544 705 6564 705Q6564 705 6568 705Q6572 705 6572 705V715H6278V705H6286Q6303 705 6317 690Q6331 676 6320 649Z M6722 115H6888Q6927 115 6967 121Q7007 127 7040 143Q7073 159 7093 188Q7113 217 7113 264Q7113 302 7097 329Q7081 356 7056 371Q7031 386 7003 388Q7047 391 7082 411Q7117 431 7138 464Q7160 498 7160 544Q7160 591 7140 624Q7120 656 7085 676Q7050 697 7004 706Q6959 715 6909 715H6819Q6819 715 6819 705Q6819 695 6819 685Q6819 675 6819 675H6867Q6903 675 6932 662Q6962 648 6980 617Q6998 586 6998 535Q6998 500 6988 474Q6977 447 6958 430Q6939 414 6913 406Q6887 398 6856 398V389Q6878 389 6898 382Q6918 376 6932 362Q6947 349 6956 327Q6964 305 6964 274Q6964 207 6933 180Q6902 154 6855 154H6731Q6731 153 6728 144Q6726 134 6724 124Q6722 115 6722 115ZM6826 115V715H6684V115ZM6687 652V715H6619V705Q6620 705 6624 705Q6629 705 6630 705Q6654 705 6670 690Q6685 674 6684 652ZM6687 178H6684Q6685 154 6670 140Q6654 125 6630 125Q6629 125 6624 125Q6620 125 6619 125V115H6687Z M7465 102Q7485 102 7514 104Q7542 106 7570 108Q7598 111 7620 114Q7641 118 7649 121L7636 243H7627Q7627 197 7595 170Q7563 143 7503 143Q7455 143 7426 164Q7396 185 7394 220Q7392 238 7400 252Q7409 267 7424 278Q7440 289 7459 300L7616 397Q7656 417 7679 455Q7702 493 7699 547Q7696 603 7666 644Q7637 685 7586 706Q7534 728 7464 728Q7421 728 7384 721Q7347 714 7320 702Q7294 690 7280 675Q7272 655 7273 626Q7274 598 7282 570Q7290 541 7302 522H7310Q7307 567 7326 605Q7346 643 7384 666Q7422 688 7475 688Q7533 688 7562 661Q7591 634 7591 598Q7591 571 7574 550Q7556 528 7516 507L7374 417Q7324 391 7302 348Q7279 305 7285 254Q7290 206 7314 172Q7337 138 7376 120Q7415 102 7465 102ZM7649 111 7648 129H7541V111Z"/></g></svg></a></li>
+      <li><a class="nl-logo" href="../../../" aria-label="Numidea Labs"><span class="nl-logo__t" aria-hidden="true"><span>NUMIDEA</span> <span class="nl-logo__l">LABS</span></span></a></li>
       <li><a href="../../">Studio</a></li>
       <li><a href="../../#brand">Brand</a></li>
       <li aria-current="page"><span>Brand identity</span></li>
     </ol>
 
     <!-- the site's Menu, the same on every section (assets/bar, visual sweep 2026-12-08) -->
-    <div class="nlb" data-nlb="none" data-nlb-tight data-root="../../../"></div>
+    <div class="nlb" data-nlb="book" data-nlb-tight data-root="../../../"></div>
   </nav>
   <div class="head">
     <div class="head__t">
-      <p class="kick"><span class="seal" role="img" lang="ja" aria-label="book">書</span><span>Brand identity · for motion &amp; video · draft 0.1</span></p>
+      <p class="kick"><span class="seal" role="img" lang="ja" aria-label="book">書</span><span>Brand identity · for motion &amp; video · v1.0</span></p>
       <h1 class="h1">Numidea Labs<small>Rooted in Numidia · built on ideas</small></h1>
     </div>
     <div>
       <p class="lede">The studio’s own brand, plate by plate: who we are, how we sound, how the name is set, the colours, the type, the graphic language, how the identity moves on screen and how it posts on social media. Written so a video editor can follow it without a call.</p>
-      <p class="note">A working draft, shown as it stands. A plate marked Shipped is read from the live site and its design system; one marked Proposed is a rule for video that the site never needed, and waits for sign-off. The page is in English; the identity itself runs in French, English and Arabic.</p>
+      <p class="note">Version 1.0 (13.12.2026) wears the identity the site ships: kraft paper, ink, one red shout, Archivo 900. It replaces draft 0.1, which was set in the retired Arcanum look; that draft stays in the repository’s history. A plate marked Shipped is read from the live site and its design system; one marked Proposed is a rule for video that the site never needed, and waits for sign-off. The page is in English; the identity itself runs in French, English and Arabic.</p>
       <div class="btns"><a class="btn" href="../../#brand">← Back to the Studio · Brand</a><a class="btn btn--ghost" href="#p01">Open plate 01</a></div>
     </div>
     <dl class="facts">
       <div><dt>Studio</dt><dd>Numidea Labs · Bordj Bou Arréridj</dd></div>
-      <div><dt>Version</dt><dd>0.1 · draft · 27.10.2026</dd></div>
-      <div><dt>Surface</dt><dd>Arcanum (and Daylight)</dd></div>
+      <div><dt>Version</dt><dd>1.0 · 13.12.2026</dd></div>
+      <div><dt>Grounds</dt><dd>Kraft paper · ink · navy</dd></div>
       <div><dt>Plates</dt><dd>19</dd></div>
-      <div><dt>Faces</dt><dd>Cinzel · Geist · Geist Mono · IBM Plex Sans Arabic</dd></div>
+      <div><dt>Faces</dt><dd>Archivo · Geist · Geist Mono · Permanent Marker · NL Brush · Reem Kufi · IBM Plex Sans Arabic</dd></div>
     </dl>
   </div>
   <nav class="toc" aria-label="The plates">
@@ -104,28 +105,44 @@
   </nav>
 </header>
 
-<main id="main" class="wrap plates">
-
-<section class="plate" id="p01" data-tone="dark" aria-labelledby="p01-h" tabindex="-1">
-  <header class="plate__bar"><span class="plate__n">01</span><span class="plate__fig">PL. 01</span><h2 class="plate__t" id="p01-h">Cover</h2><span class="plate__tag">Draft 0.1 · for review</span></header>
-  <div class="plate__body g g-wide mid">
-    <div class="stack">
-      <p class="wordmark" role="img" aria-label="Numidea Labs">NUM<b>IDEA</b><i aria-hidden="true"></i></p>
-      <p class="lab lab--acc">Brand identity · for motion &amp; video</p>
-      <p class="big big--s">Rooted in Numidia&nbsp;· built on ideas.</p>
-      <p class="txt">The rulebook for every frame we publish: who we are, how we sound, and how the identity moves on screen.</p>
-      <dl class="meta">
-        <div><dt>Version</dt><dd>0.1</dd></div>
-        <div><dt>Date</dt><dd>27.10.2026</dd></div>
-        <div><dt>Surface</dt><dd>Arcanum</dd></div>
-        <div><dt>Place</dt><dd>36°04′N · 4°46′E</dd></div>
-      </dl>
-    </div>
-    <figure class="fig fig--bare"><img src="../../bible/art/actor-duo-a.webp" width="673" height="520" alt="Yasser sitting cross-legged on the floor in his oversized cream coat, a coffee in hand; Kūro the black cat beside him" fetchpriority="high" decoding="async"></figure>
+<section class="nl-ar" id="ar" lang="ar" dir="rtl" tabindex="-1" aria-labelledby="ar-h">
+  <div class="nl-ar__in">
+    <p class="nl-ar__k">بالعربية، باختصار</p>
+    <h2 id="ar-h">هوية الاستوديو في 19 لوحة</h2>
+    <p>قواعد هوية <bdi>Numidea Labs</bdi> كما يطبّقها الموقع: من نحن، كيف نتكلّم، كيف يُكتب الاسم، الألوان والخطوط والحركة، ثم الفيديو والشبكات الاجتماعية.</p>
+    <ul><li>ورق كرافت وحبر، ولون أحمر واحد للنداء.</li><li>العناوين بخط <bdi>Archivo</bdi>، والعربية بخطّي <bdi>Reem Kufi</bdi> و<bdi>IBM Plex Sans Arabic</bdi>.</li><li>الواجهة تُقرأ من اليمين إلى اليسار، والاسم يبقى من اليسار إلى اليمين.</li></ul>
+    <p class="nl-ar__k">الكتاب الكامل بالإنجليزية.</p>
   </div>
 </section>
 
-<section class="plate" id="p02" data-tone="dark" aria-labelledby="p02-h" tabindex="-1">
+<main id="main" class="wrap plates">
+
+<section class="plate nu-cover" id="p01" data-tone="light" data-k="書" aria-labelledby="p01-h" tabindex="-1">
+  <header class="plate__bar"><span class="plate__n">01</span><span class="plate__fig">PL. 01</span><h2 class="plate__t" id="p01-h">Cover</h2><span class="plate__tag">v1.0 · 13.12.2026</span></header>
+  <div class="plate__body nu-cover__body">
+    <div class="stack nu-cover__t">
+      <p class="lab lab--acc">Brand identity · for screen, motion &amp; video</p>
+      <p class="wordmark" role="img" aria-label="Numidea Labs"><span>Numidea</span> <b>Labs</b><i aria-hidden="true"></i></p>
+      <p class="nu-kana" lang="ja" aria-hidden="true">ヌミディア・ラボ</p>
+      <p class="big big--s">Rooted in Numidia. <b>Built on ideas.</b></p>
+      <p class="txt">The rulebook for every frame we publish: who we are, how we sound, and how paper, ink and one red shout move on screen.</p>
+      <dl class="meta">
+        <div><dt>Version</dt><dd>1.0 · the live identity</dd></div>
+        <div><dt>Date</dt><dd>13.12.2026</dd></div>
+        <div><dt>Grounds</dt><dd>Kraft paper · ink · navy</dd></div>
+        <div><dt>Place</dt><dd>36°04′N · 4°46′E · Bordj Bou Arréridj</dd></div>
+      </dl>
+    </div>
+    <figure class="nu-cover__art">
+      <span class="nu-cover__slab" aria-hidden="true"></span>
+      <span class="nu-cover__v" lang="ja" aria-hidden="true">ヌミディア・ラボ</span>
+      <span class="nu-cover__seal" lang="ja" aria-hidden="true">書</span>
+      <img src="../../bible/art/actor-duo-a.webp" width="673" height="520" alt="Yasser sitting cross-legged on the floor in his oversized cream coat, a coffee in hand; Kūro the black cat beside him" fetchpriority="high" decoding="async">
+    </figure>
+  </div>
+</section>
+
+<section class="plate" id="p02" data-tone="dark" data-k="注" aria-labelledby="p02-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">02</span><span class="plate__fig">PL. 02</span><h2 class="plate__t" id="p02-h">Read this first</h2><span class="plate__tag">How to read the status tags</span></header>
   <div class="plate__body g g-wide">
     <div class="stack">
@@ -139,7 +156,7 @@
   </div>
 </section>
 
-<section class="plate" id="p03" data-tone="dark" aria-labelledby="p03-h" tabindex="-1">
+<section class="plate" id="p03" data-tone="light" data-k="人" aria-labelledby="p03-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">03</span><span class="plate__fig">PL. 03</span><h2 class="plate__t" id="p03-h">Who we are</h2><span class="plate__tag">Shipped</span></header>
   <div class="plate__body">
     <div class="g g-wide">
@@ -162,7 +179,7 @@
   </div>
 </section>
 
-<section class="plate" id="p04" data-tone="dark" aria-labelledby="p04-h" tabindex="-1">
+<section class="plate" id="p04" data-tone="night" data-k="売" aria-labelledby="p04-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">04</span><span class="plate__fig">PL. 04</span><h2 class="plate__t" id="p04-h">What we sell</h2><span class="plate__tag">Shipped</span></header>
   <div class="plate__body">
     <p class="big">What we make real.</p>
@@ -175,7 +192,7 @@
     <div class="g g-wide mid">
       <div class="stack">
         <span class="lab lab--acc">★ Signature offer</span>
-        <p class="mid-h brass">The Preview.</p>
+        <p class="mid-h">The <b>Preview.</b></p>
         <p class="txt">A real working demo before any payment. We build your new site’s homepage with your own content. If you say no, you owe nothing.</p>
         <p class="fine">Free, no obligation · registered businesses only · at most 4 Previews a month. In video, the Preview is the hero offer: every studio film ends on it or on the contact line (proposed).</p>
       </div>
@@ -189,7 +206,7 @@
   </div>
 </section>
 
-<section class="plate" id="p05" data-tone="dark" aria-labelledby="p05-h" tabindex="-1">
+<section class="plate" id="p05" data-tone="dark" data-k="話" aria-labelledby="p05-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">05</span><span class="plate__fig">PL. 05</span><h2 class="plate__t" id="p05-h">Voice</h2><span class="plate__tag">Shipped</span></header>
   <div class="plate__body g g-wide">
     <div class="stack">
@@ -215,7 +232,7 @@
   </div>
 </section>
 
-<section class="plate" id="p06" data-tone="dark" aria-labelledby="p06-h" tabindex="-1">
+<section class="plate" id="p06" data-tone="light" data-k="章" aria-labelledby="p06-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">06</span><span class="plate__fig">PL. 06</span><h2 class="plate__t" id="p06-h">Writing for screen</h2><span class="plate__tag">Proposed</span></header>
   <div class="plate__body">
     <div class="g g-wide">
@@ -226,7 +243,7 @@
       <div class="g g2">
         <div class="step"><span class="metric">≤ 7</span><span class="lab">Words per on-screen headline</span></div>
         <div class="step"><span class="metric">1</span><span class="lab">Checkable fact behind every claim</span></div>
-        <div class="step"><span class="metric">1</span><span class="lab">Word in arcane blue per headline, at most</span></div>
+        <div class="step"><span class="metric">1</span><span class="lab">Red word per headline, at most</span></div>
         <div class="step"><span class="metric">3</span><span class="lab">Languages per master: FR · EN · AR</span></div>
       </div>
     </div>
@@ -242,96 +259,111 @@
   </div>
 </section>
 
-<section class="plate" id="p07" data-tone="dark" aria-labelledby="p07-h" tabindex="-1">
-  <header class="plate__bar"><span class="plate__n">07</span><span class="plate__fig">PL. 07</span><h2 class="plate__t" id="p07-h">The name, set in type</h2><span class="plate__tag">Shipped</span></header>
-  <div class="plate__body g g-wide mid">
-    <div class="stack">
-      <p class="wordmark" role="img" aria-label="Numidea Labs">NUM<b>IDEA</b><i aria-hidden="true"></i></p>
-      <p class="lab">Clear space = cap height on every side</p>
-      <dl class="meta">
-        <div><dt>NUM · LABS</dt><dd>Cinzel 700 · tracking .04em · ice</dd></div>
-        <div><dt>IDEA</dt><dd>Geist 600 · upright · arcane blue</dd></div>
-        <div><dt>Cursor</dt><dd>Brass block, glow ring · blinks 1.05 s</dd></div>
-      </dl>
-    </div>
-    <div class="stack">
-      <p class="mid-h">There is no logo. The name is the mark.</p>
-      <ul class="dots">
-        <li>The site sets the brand as live type. Never trace, outline or redraw it. Render it from the fonts.</li>
-        <li>Always left to right, even inside Arabic frames.</li>
-        <li>Minimum 48 px tall in a 1080p frame.</li>
-        <li>On void or navy only. Never on a photo or screenshot.</li>
-        <li>The cursor is the one animated part.</li>
-      </ul>
-      <figure class="fig"><img class="ico" src="../../../assets/favicon.svg" width="64" height="64" alt="The signature mark, used as the app icon" loading="lazy" decoding="async"><figcaption>Signature mark · app icon and favicon</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="plate" id="p08" data-tone="dark" aria-labelledby="p08-h" tabindex="-1">
-  <header class="plate__bar"><span class="plate__n">08</span><span class="plate__fig">PL. 08</span><h2 class="plate__t" id="p08-h">Colour</h2><span class="plate__tag">Shipped · Arcanum</span></header>
+<section class="plate" id="p07" data-tone="dark" data-k="名" aria-labelledby="p07-h" tabindex="-1">
+  <header class="plate__bar"><span class="plate__n">07</span><span class="plate__fig">PL. 07</span><h2 class="plate__t" id="p07-h">The name, set in type</h2><span class="plate__tag">Shipped · logo coming</span></header>
   <div class="plate__body">
     <div class="g g-wide">
-      <p class="big">Rationing is the whole system.</p>
-      <p class="txt">Arcane blue is energy: live state, links, one word. Brass is the shout: the CTA, the signature, the kicker. Everything else is ink on ground.</p>
+      <div class="stack">
+        <p class="big">The name is the mark. <b>For now.</b></p>
+        <p class="txt">Until the drawn logo lands, the name is set live in Archivo 900, capitals, with LABS in red. It is one swappable piece on the site (the header’s <code>.nl-logo</code> block), so the day the logo arrives it changes everywhere at once, and this plate with it.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>NUMIDEA</dt><dd>Archivo 900 · capitals · tracking −0.03 em · ink or cream</dd></div>
+        <div><dt>LABS</dt><dd>Same weight · red (#A34135 fill, #8A3127 on paper, #E8806E on ink)</dd></div>
+        <div><dt>Full stop</dt><dd>A red square, 0.16 em, the one animated part</dd></div>
+        <div><dt>Seal</dt><dd>書 in NL Brush on a red disc, beside the name, never inside it</dd></div>
+      </dl>
     </div>
-    <div class="g g5">
-      <figure class="sw sw--l" style="--c:#0A1420"><b>Void</b><span>#0A1420 · canvas</span></figure>
-      <figure class="sw sw--d" style="--c:#34D0E8"><b>Arcane blue</b><span>#34D0E8 · energy</span></figure>
-      <figure class="sw sw--d" style="--c:#E6B450"><b>Brass gold</b><span>#E6B450 · the shout</span></figure>
-      <figure class="sw sw--l" style="--c:#0F1E30"><b>Navy</b><span>#0F1E30</span></figure>
-      <figure class="sw sw--l" style="--c:#13283E"><b>Plum (band)</b><span>#13283E</span></figure>
-      <figure class="sw sw--d" style="--c:#EAF1F8"><b>Ice</b><span>#EAF1F8</span></figure>
-      <figure class="sw sw--d" style="--c:#C7D5E2"><b>Body</b><span>#C7D5E2</span></figure>
-      <figure class="sw sw--d" style="--c:#9DB2C6"><b>Muted</b><span>#9DB2C6</span></figure>
-      <figure class="sw sw--l" style="--c:#1C3550"><b>Hairline</b><span>#1C3550</span></figure>
-      <figure class="sw sw--l" style="--c:#27496B"><b>Hairline 2</b><span>#27496B</span></figure>
+    <div class="nu-locks">
+      <figure class="nu-lock nu-lock--paper"><p class="nu-name" role="img" aria-label="Numidea Labs">Numidea <b>Labs<i aria-hidden="true"></i></b></p><figcaption>On kraft · ink + red text</figcaption></figure>
+      <figure class="nu-lock nu-lock--ink"><p class="nu-name" role="img" aria-label="Numidea Labs">Numidea <b>Labs<i aria-hidden="true"></i></b></p><figcaption>On ink · cream + red on ink</figcaption></figure>
+      <figure class="nu-lock nu-lock--navy"><p class="nu-name" role="img" aria-label="Numidea Labs">Numidea <b>Labs<i aria-hidden="true"></i></b></p><figcaption>On navy · cream + amber</figcaption></figure>
+      <figure class="nu-lock nu-lock--space"><p class="nu-name" role="img" aria-label="Numidea Labs, with its clear space marked">Numidea <b>Labs<i aria-hidden="true"></i></b></p><figcaption>Clear space = the cap height, every side</figcaption></figure>
     </div>
-    <p class="fine">Screen area per frame (proposed): about 78 % ground, 16 % ink, 4 % arcane, 2 % brass. Legacy token names: --crimson is the brass, --teal is the arcane blue.</p>
+    <ul class="dots g2 g">
+      <li>Set it from the font, never trace, outline or stretch it.</li>
+      <li>Left to right always, even inside an Arabic frame.</li>
+      <li>At least 48 px tall in a 1080 px frame; 19 px in a site header.</li>
+      <li>On a flat ground only: never over a photo, a capture or a gradient.</li>
+    </ul>
+    <figure class="fig nu-ico"><img class="ico" src="../../../assets/favicon.svg" width="64" height="64" alt="The signature mark, used as the app icon" loading="lazy" decoding="async"><figcaption>Signature mark · app icon and favicon, until the logo replaces it</figcaption></figure>
   </div>
 </section>
 
-<section class="plate" id="p09" data-tone="dark" aria-labelledby="p09-h" tabindex="-1">
+<section class="plate" id="p08" data-tone="light" data-k="墨" aria-labelledby="p08-h" tabindex="-1">
+  <header class="plate__bar"><span class="plate__n">08</span><span class="plate__fig">PL. 08</span><h2 class="plate__t" id="p08-h">Colour</h2><span class="plate__tag">Shipped · assets/tokens.css</span></header>
+  <div class="plate__body">
+    <div class="g g-wide">
+      <p class="big">Paper and ink. One red <b>shout.</b></p>
+      <div class="stack">
+        <p class="txt">The studio prints, it doesn’t glow. Kraft is the ground, ink draws every line and casts every shadow, and red is rationed: the seal, the one button, one word in a headline. Navy is night, amber is its lamp, teal is for learning.</p>
+        <div class="nu-ratio" role="img" aria-label="Screen area per frame: about 62 percent kraft, 26 percent ink, 6 percent cream, 4 percent red, 2 percent navy or amber.">
+          <i style="--w:62;--c:#D8CBB8"></i><i style="--w:26;--c:#211E1B"></i><i style="--w:6;--c:#F3ECE1"></i><i style="--w:4;--c:#A34135"></i><i style="--w:2;--c:#0F1E30"></i>
+        </div>
+        <p class="lab">Per frame · 62 kraft · 26 ink · 6 cream · 4 red · 2 night</p>
+      </div>
+    </div>
+    <div class="nu-sws">
+      <figure class="nu-sw" style="--c:#211E1B" data-on="l"><span class="nu-sw__chip"></span><figcaption><b>Ink</b><code>#211E1B</code><span>Every line, every shadow, the dark ground</span></figcaption></figure>
+      <figure class="nu-sw" style="--c:#D8CBB8" data-on="d"><span class="nu-sw__chip"></span><figcaption><b>Kraft</b><code>#D8CBB8</code><span>The page: paper, with grain</span></figcaption></figure>
+      <figure class="nu-sw" style="--c:#F3ECE1" data-on="d"><span class="nu-sw__chip"></span><figcaption><b>Cream</b><code>#F3ECE1</code><span>Cards, slabs, type on ink</span></figcaption></figure>
+      <figure class="nu-sw" style="--c:#A34135" data-on="l"><span class="nu-sw__chip"></span><figcaption><b>Red</b><code>#A34135</code><span>The shout: the seal, the CTA, one word</span></figcaption></figure>
+      <figure class="nu-sw" style="--c:#8A3127" data-on="l"><span class="nu-sw__chip"></span><figcaption><b>Red text</b><code>#8A3127</code><span>Red set small on paper</span></figcaption></figure>
+      <figure class="nu-sw" style="--c:#E8806E" data-on="d"><span class="nu-sw__chip"></span><figcaption><b>Red on ink</b><code>#E8806E</code><span>Red set small on ink</span></figcaption></figure>
+      <figure class="nu-sw" style="--c:#0F1E30" data-on="l"><span class="nu-sw__chip"></span><figcaption><b>Navy</b><code>#0F1E30</code><span>Night: proof, prices, the scene</span></figcaption></figure>
+      <figure class="nu-sw" style="--c:#F0B05A" data-on="d"><span class="nu-sw__chip"></span><figcaption><b>Amber</b><code>#F0B05A</code><span>The lamp: the Lanterne, the night accent</span></figcaption></figure>
+      <figure class="nu-sw" style="--c:#236660" data-on="l"><span class="nu-sw__chip"></span><figcaption><b>Teal</b><code>#236660</code><span>Learning: lessons, progress, done</span></figcaption></figure>
+      <figure class="nu-sw" style="--c:#4F4238" data-on="l"><span class="nu-sw__chip"></span><figcaption><b>Muted</b><code>#4F4238</code><span>Secondary text on paper</span></figcaption></figure>
+    </div>
+    <p class="fine">The hex values are the site’s tokens, not a copy of them: assets/tokens.css is the source. Red as small text is always #8A3127 on paper or #E8806E on ink; the bright #A34135 is a fill. The retired Arcanum palette (void, arcane blue, brass) is no longer used anywhere.</p>
+  </div>
+</section>
+
+<section class="plate" id="p09" data-tone="dark" data-k="印" aria-labelledby="p09-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">09</span><span class="plate__fig">PL. 09</span><h2 class="plate__t" id="p09-h">Typography</h2><span class="plate__tag">Shipped · scale proposed</span></header>
   <div class="plate__body">
-    <div class="g g2">
-      <div class="specimen"><p class="lab lab--acc">Deco · Cinzel — identity + headings</p><p class="big">What we make real.</p></div>
-      <div class="specimen"><p class="lab lab--acc">Body · Geist — everything readable</p><p class="txt">One person scopes, builds and ships your project, and answers when it breaks.</p></div>
-      <div class="specimen"><p class="lab lab--acc">Mono · Geist Mono — the engineered register</p><p class="mono-s">SYSTEM ONLINE · 0 DEPENDENCIES · 18S DEPLOY</p></div>
-      <div class="specimen"><p class="lab lab--acc">Arabic · IBM Plex Sans Arabic — leading 1.3</p><p class="txt">Every Arabic master is set in Plex, mirrored right to left, with the same hierarchy as the Latin one.</p></div>
+    <p class="big">Seven faces. <b>Each with a job.</b></p>
+    <div class="nu-types">
+      <div class="nu-ty nu-ty--wide"><p class="lab lab--acc">Display · Archivo 900 · capitals</p><p class="nu-ty__disp">What we make real<b>.</b></p></div>
+      <div class="nu-ty"><p class="lab lab--acc">Numbers &amp; tabs · Archivo Condensed 900</p><p class="nu-ty__cond">90 000 DA · 5 J</p></div>
+      <div class="nu-ty"><p class="lab lab--acc">Body · Geist</p><p class="txt">One person scopes, builds and ships your project, and answers when it breaks.</p></div>
+      <div class="nu-ty"><p class="lab lab--acc">The engineered register · Geist Mono</p><p class="mono-s">STATUS · LIVE · 0 DEPENDENCIES</p></div>
+      <div class="nu-ty"><p class="lab lab--acc">The hand · Permanent Marker</p><p class="nu-ty__hand">see it first!</p></div>
+      <div class="nu-ty"><p class="lab lab--acc">The seal · NL Brush (world pages)</p><p class="nu-ty__seal"><span lang="ja">書</span><span lang="ja">技</span><span lang="ja">夜</span></p></div>
+      <div class="nu-ty nu-ty--ar" lang="ar" dir="rtl"><p class="lab lab--acc" dir="ltr" lang="en">Arabic · Reem Kufi headings · IBM Plex Sans Arabic body</p><p class="nu-ty__ar">ما نصنعه حقيقي.</p><p class="txt">شخص واحد يحدّد مشروعك ويبنيه ويطلقه.</p></div>
     </div>
-    <p class="fine">About a third of all visible text is mono. Cinzel is LTR only and has no Arabic, so Arabic headings switch to Plex.</p>
     <div class="tbl-wrap"><table class="tbl">
       <caption class="lab cap">Video scale · px · proposed</caption>
       <thead><tr><th scope="col">Role</th><th scope="col">16:9</th><th scope="col">9:16</th></tr></thead>
       <tbody>
-        <tr><td>Display · Cinzel</td><td>128</td><td>104</td></tr>
-        <tr><td>Headline · Cinzel</td><td>84</td><td>72</td></tr>
+        <tr><td>Display · Archivo 900</td><td>128</td><td>104</td></tr>
+        <tr><td>Headline · Archivo 900</td><td>80</td><td>68</td></tr>
         <tr><td>Lede · Geist</td><td>44</td><td>48</td></tr>
         <tr><td>Caption · Geist 500</td><td>40</td><td>46</td></tr>
-        <tr><td>Label · Mono .2em</td><td>26</td><td>30</td></tr>
+        <tr><td>Label · Geist Mono .14em</td><td>26</td><td>30</td></tr>
         <tr><td>Floor · anything</td><td>24</td><td>28</td></tr>
       </tbody></table></div>
+    <p class="fine">Capitals for display and labels only; body copy is sentence case. Western digits in every language. Japanese glyphs live on world and game pages, never on a sales line.</p>
   </div>
 </section>
 
-<section class="plate" id="p10" data-tone="dark" aria-labelledby="p10-h" tabindex="-1">
+<section class="plate" id="p10" data-tone="light" data-k="設" aria-labelledby="p10-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">10</span><span class="plate__fig">PL. 10</span><h2 class="plate__t" id="p10-h">Graphic language</h2><span class="plate__tag">Shipped</span></header>
   <div class="plate__body">
-    <p class="big">Hairlines, chamfers, drawn geometry.</p>
-    <div class="g g3">
-      <div class="step"><span class="lab lab--acc">Glyphs</span><p class="txt-s">Hand-drawn, 1.5 stroke, round caps, no fill. In video they draw on stroke by stroke, never pop in. No stock icons, no icon fonts.</p></div>
-      <div class="step"><span class="lab lab--acc">Line art · negative space only</span><p class="txt-s">Ring, triangle, cross and dot drift slowly (spin 71 s, bob 14 s) around the type, never behind a headline or a CTA.</p></div>
-      <div class="step"><span class="lab lab--acc">Corners · 1 px borders</span><p class="txt-s">Corners are 4 / 8 / 14 / 22. The pill is a chamfer, not a capsule. Every border is a 1 px hairline.</p></div>
+    <p class="big">Hard lines. Hard <b>shadows.</b></p>
+    <div class="nu-gl">
+      <figure class="nu-gl__i"><div class="nu-demo nu-demo--card"><span class="lab">Card</span><b>2 px ink, no radius</b></div><figcaption><b>Lines</b>Every edge is a 2 px ink line. Corners are square; a sheet may round to 14 px, a button never.</figcaption></figure>
+      <figure class="nu-gl__i"><div class="nu-demo nu-demo--shadow"><b>Offset 6 · 6</b></div><figcaption><b>Shadows</b>A hard ink block, offset 6 px (3 px when small). Never blurred, never coloured.</figcaption></figure>
+      <figure class="nu-gl__i"><div class="nu-demo nu-demo--seal"><span lang="ja">書</span></div><figcaption><b>The seal</b>A red disc with one brush kanji, pressed once per screen like an ink stamp.</figcaption></figure>
+      <figure class="nu-gl__i"><div class="nu-demo nu-demo--slab"><span>Signature offer</span></div><figcaption><b>Slabs</b>Labels sit on an ink or cream slab, mono, capitals, tracked out.</figcaption></figure>
+      <figure class="nu-gl__i"><div class="nu-demo nu-demo--hand"><span>see it first!</span></div><figcaption><b>The hand</b>One marker aside per frame, tilted −3°, red. A note in the margin, never a headline.</figcaption></figure>
+      <figure class="nu-gl__i"><div class="nu-demo nu-demo--grain"></div><figcaption><b>Paper</b>Kraft with a fine grain under everything. The grain never sits over a capture or a face.</figcaption></figure>
     </div>
-    <div class="g g2">
-      <div class="step"><span class="lab lab--acc">Glow</span><p class="txt-s">A ring plus a bloom, never a soft drop shadow. Brass glow goes on the one CTA, arcane glow on focus or live state.</p></div>
-      <div class="step"><span class="lab lab--acc">Depth</span><p class="txt-s">Stacked layers: slow aurora fields, a hex or drafting-grid texture, then line art. No photography, no stock illustration, no gradient washes.</p></div>
-    </div>
+    <p class="fine">No glow, no gradient wash, no glass, no soft drop shadow. Depth is drawn: a shadow block, an overlap, a panel border.</p>
   </div>
 </section>
 
-<section class="plate" id="p11" data-tone="dark" aria-labelledby="p11-h" tabindex="-1">
+<section class="plate" id="p11" data-tone="dark" data-k="画" aria-labelledby="p11-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">11</span><span class="plate__fig">PL. 11</span><h2 class="plate__t" id="p11-h">Imagery</h2><span class="plate__tag">Shipped</span></header>
   <div class="plate__body g g-wide">
     <figure class="fig"><img src="../../../assets/previews/bordjsteel-720.webp" width="720" height="450" alt="A capture of the Bordj Steel site, flat and sharp" loading="lazy" decoding="async"><figcaption>Bordj Steel · a real client capture, 1280×800 · the caption sits in a capsule, not a scrim</figcaption></figure>
@@ -349,39 +381,41 @@
   </div>
 </section>
 
-<section class="plate" id="p12" data-tone="dark" aria-labelledby="p12-h" tabindex="-1">
+<section class="plate" id="p12" data-tone="night" data-k="動" aria-labelledby="p12-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">12</span><span class="plate__fig">PL. 12</span><h2 class="plate__t" id="p12-h">Motion</h2><span class="plate__tag">Shipped values</span></header>
   <div class="plate__body">
     <div class="g g-wide">
       <div class="stack">
-        <p class="big">One curve. Nothing bounces.</p>
-        <p class="mid-h arc">cubic-bezier(.16, 1, .3, 1)</p>
-        <p class="txt">A fast start and a long, unhurried settle. Use it for every move in every edit. No overshoot or elastic presets.</p>
+        <p class="big">Fast in. Long settle. <b>Nothing bounces.</b></p>
+        <p class="txt">The site moves on one tempo, 90 BPM: every duration is a whole number of eighths of a beat (83 ms). Characters animate on twos and threes, limited animation at 5 to 14 drawings a second, like a TV anime; the camera and type stay smooth.</p>
       </div>
-      <ul class="dots">
-        <li>Wipes, not dissolves. A hard edge with a bright 2 px leading rule. The image swaps at the midpoint.</li>
-        <li>Reveal: rise 18 px and fade in, staggered siblings, as a wave.</li>
-        <li>Draw-on for every glyph and line.</li>
-        <li>Always something moving: aurora drift, a slow push-in, a floater turning.</li>
-      </ul>
+      <div class="nu-curves">
+        <figure class="nu-curve"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="nu-curve__grid" d="M10 110H110M10 10V110"/><path class="nu-curve__h" d="M10 110 L29.2 10 M110 10 L46 10"/><path class="nu-curve__p" d="M10 110 C29.2 10 46 10 110 10"/></svg><figcaption><b>Enter</b><code>cubic-bezier(.16, 1, .3, 1)</code><span>Arriving, answering the pointer</span></figcaption></figure>
+        <figure class="nu-curve"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="nu-curve__grid" d="M10 110H110M10 10V110"/><path class="nu-curve__h" d="M10 110 L97 110 M110 10 L23 10"/><path class="nu-curve__p" d="M10 110 C97 110 23 10 110 10"/></svg><figcaption><b>Move</b><code>cubic-bezier(.87, 0, .13, 1)</code><span>Crossing the screen: wipes, the page lift</span></figcaption></figure>
+      </div>
     </div>
     <div class="tbl-wrap"><table class="tbl">
-      <caption class="lab cap">Web durations → frames</caption>
-      <thead><tr><th scope="col">Move</th><th scope="col">Seconds</th><th scope="col">@30</th><th scope="col">@60</th></tr></thead>
+      <caption class="lab cap">Site durations → frames</caption>
+      <thead><tr><th scope="col">Move</th><th scope="col">Beat</th><th scope="col">ms</th><th scope="col">@24</th><th scope="col">@30</th><th scope="col">@60</th></tr></thead>
       <tbody>
-        <tr><td>Colour, border</td><td>0.20</td><td>6</td><td>12</td></tr>
-        <tr><td>Button, lift</td><td>0.30</td><td>9</td><td>18</td></tr>
-        <tr><td>Plate wipe</td><td>0.45</td><td>14</td><td>27</td></tr>
-        <tr><td>Glyph draw-on</td><td>0.60</td><td>18</td><td>36</td></tr>
-        <tr><td>Card, panel</td><td>0.70</td><td>21</td><td>42</td></tr>
-        <tr><td>Reveal</td><td>1.00</td><td>30</td><td>60</td></tr>
-        <tr><td>Stagger / cap</td><td>0.07 / 0.49</td><td>2 / 15</td><td>4 / 29</td></tr>
-        <tr><td>Cursor blink</td><td>1.05</td><td>32</td><td>63</td></tr>
+        <tr><td>A press</td><td>1/8</td><td>83</td><td>2</td><td>2.5</td><td>5</td></tr>
+        <tr><td>Something small leaving</td><td>1/4</td><td>167</td><td>4</td><td>5</td><td>10</td></tr>
+        <tr><td>Answering hover or focus</td><td>3/8</td><td>250</td><td>6</td><td>7.5</td><td>15</td></tr>
+        <tr><td>A panel arriving</td><td>1/2</td><td>333</td><td>8</td><td>10</td><td>20</td></tr>
+        <tr><td>Reveal, slide, page lift</td><td>3/4</td><td>500</td><td>12</td><td>15</td><td>30</td></tr>
+        <tr><td>A picture drawing itself</td><td>1 1/2</td><td>1000</td><td>24</td><td>30</td><td>60</td></tr>
+        <tr><td>The sting</td><td>4</td><td>2667</td><td>64</td><td>80</td><td>160</td></tr>
       </tbody></table></div>
+    <ul class="dots g g2">
+      <li>Wipes with a hard edge, never a dissolve. The picture swaps at the midpoint.</li>
+      <li>Staggers step one eighth (83 ms), three steps at most.</li>
+      <li>Hard cuts (steps) for drawn frames and the night cut.</li>
+      <li>With reduced motion, nothing moves on its own.</li>
+    </ul>
   </div>
 </section>
 
-<section class="plate" id="p13" data-tone="dark" aria-labelledby="p13-h" tabindex="-1">
+<section class="plate" id="p13" data-tone="light" data-k="標" aria-labelledby="p13-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">13</span><span class="plate__fig">PL. 13</span><h2 class="plate__t" id="p13-h">Formats &amp; safe areas</h2><span class="plate__tag">Proposed</span></header>
   <div class="plate__body">
     <p class="big">Three masters. One grid.</p>
@@ -399,22 +433,22 @@
   </div>
 </section>
 
-<section class="plate" id="p14" data-tone="dark" aria-labelledby="p14-h" tabindex="-1">
+<section class="plate" id="p14" data-tone="dark" data-k="見" aria-labelledby="p14-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">14</span><span class="plate__fig">PL. 14</span><h2 class="plate__t" id="p14-h">The video kit</h2><span class="plate__tag">Proposed</span></header>
   <div class="plate__body">
-    <p class="big">Five pieces. Every film.</p>
-    <div class="g g5">
-      <div class="step"><span class="lab lab--acc">A · Sting · 2.5 s</span><p class="txt-s">The cursor blinks twice, the name types on, and “idea” lights up arcane. Then hold.</p></div>
-      <div class="step"><span class="lab lab--acc">B · Title card</span><p class="txt-s">A brass kicker above a Cinzel headline with a full stop. One arcane word at most.</p></div>
-      <div class="step"><span class="lab lab--acc">C · Lower-third</span><p class="txt-s">A capsule over the footage: name in Geist, a mono status line, 4 px chamfer. For example: Bordj Steel · LIVE · B2B site.</p></div>
-      <div class="step"><span class="lab lab--acc">D · Captions</span><p class="txt-s">Two lines at most, in a navy capsule. Never a gradient scrim. Arabic uses Plex at 1.3 leading.</p></div>
-      <div class="step"><span class="lab lab--acc">E · End card · 4 s</span><p class="txt-s">One brass CTA, for example “See it before you pay.” The contact line stays dashed until there is a mailbox on the studio’s own domain.</p></div>
+    <p class="big">Five pieces. <b>Every film.</b></p>
+    <div class="nu-kit">
+      <figure class="nu-kit__i"><div class="nu-frame nu-frame--sting"><span class="nu-frame__seal" lang="ja">書</span><span class="nu-name">Numidea <b>Labs<i></i></b></span></div><figcaption><b>A · Sting · 2.7 s (four beats)</b>The paper lifts, the name stamps in, the red full stop drops, the seal presses. Hold.</figcaption></figure>
+      <figure class="nu-kit__i"><div class="nu-frame nu-frame--title"><span class="nu-k">The Preview</span><span class="nu-h">See it before you <b>pay.</b></span></div><figcaption><b>B · Title card</b>A mono kicker in red above an Archivo 900 headline with one red word or full stop.</figcaption></figure>
+      <figure class="nu-kit__i"><div class="nu-frame nu-frame--lower"><span class="nu-l3"><b>Bordj Steel</b><span>LIVE · B2B site</span></span></div><figcaption><b>C · Lower-third</b>A cream slab, 2 px ink line, hard shadow. Name in Geist 600, a mono status line.</figcaption></figure>
+      <figure class="nu-kit__i"><div class="nu-frame nu-frame--cap"><span class="nu-cap">We reply the next working day.</span></div><figcaption><b>D · Captions</b>Two lines at most on an ink slab. Never a gradient scrim. Arabic in Plex at 1.3 leading.</figcaption></figure>
+      <figure class="nu-kit__i"><div class="nu-frame nu-frame--end"><span class="nu-btn">Request my free Preview ↗</span><span class="nu-k">wa.me/213672412578</span></div><figcaption><b>E · End card · 4 s</b>One red button, the WhatsApp line, the name. Nothing else.</figcaption></figure>
     </div>
-    <p class="txt-s"><b class="brass">Structure of a 30 s spot.</b> Sting → promise → proof on real screens → the fact → end card. Open on the outcome, never on the studio.</p>
+    <p class="txt-s"><b class="red">Structure of a 30 s spot.</b> Sting → promise → proof on real screens → the fact → end card. Open on the outcome, never on the studio.</p>
   </div>
 </section>
 
-<section class="plate" id="p15" data-tone="dark" aria-labelledby="p15-h" tabindex="-1">
+<section class="plate" id="p15" data-tone="night" data-k="心" aria-labelledby="p15-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">15</span><span class="plate__fig">PL. 15</span><h2 class="plate__t" id="p15-h">Sound, pacing &amp; surfaces</h2><span class="plate__tag">Proposed · no sound spec exists</span></header>
   <div class="plate__body">
     <div class="g g-wide">
@@ -422,27 +456,28 @@
         <p class="big">Calm, mechanical, warm.</p>
         <ul class="dots">
           <li>Sparse, low and unhurried, like the motion curve. No trailer risers, no stock whooshes.</li>
-          <li>Sound design comes from the glyphs: escapement ticks, brass resonance, a soft key click for the cursor.</li>
+          <li>Sound design comes from the paper: a page turn, a stamp landing, a pen on kraft, a soft key click.</li>
           <li>Voice-over is close-miked and conversational. One voice per film, in the same language as the master.</li>
           <li>Music sits under the voice-over with room to breathe. Every film works with the sound off.</li>
         </ul>
-        <p class="txt-s"><b class="brass">Hold time.</b> max(2 s, 1 s + 0.3 s × words). On-screen text stays up at least this long. Add a held beat after the key fact.</p>
+        <p class="txt-s"><b class="red">Hold time.</b> max(2 s, 1 s + 0.3 s × words). On-screen text stays up at least this long. Add a held beat after the key fact.</p>
       </div>
       <div class="stack">
         <p class="lab lab--acc">Which surface for which film</p>
         <dl class="meta">
-          <div><dt>Arcanum</dt><dd>The default for all studio content: brand films, offers, ads.</dd></div>
-          <div><dt>Daylight</dt><dd>The site’s light theme: warm paper, ink, ochre and deep teal.</dd></div>
+          <div><dt>Paper</dt><dd>The default for all studio content: brand films, offers, ads. Kraft, ink, one red shout.</dd></div>
+          <div><dt>Ink</dt><dd>Statements and the end card: the same type reversed onto the ink ground.</dd></div>
+          <div><dt>Night</dt><dd>Navy with the amber lamp: the Lanterne, the night scene, proof on real screens.</dd></div>
           <div><dt>Scene</dt><dd>Case-study walkthroughs, the work shown as an engineering drawing: plates, dimension lines, a title block and hard wipes.</dd></div>
           <div><dt>Founder</dt><dd>The founder’s personal channel only, in an off-duty “I” voice. Never cut into a studio film.</dd></div>
         </dl>
       </div>
     </div>
-    <p class="fine">Guardrail: Arcanum takes inspiration from the Art-Deco arcane-engineering genre and is legally independent of it. Never use that genre’s protected names, characters or trade dress, in video either.</p>
+    <p class="fine">Guardrail: the anime look is a register, not a borrowing. Never use another studio’s characters, names, logos or trade dress, in video either.</p>
   </div>
 </section>
 
-<section class="plate" id="p16" data-tone="light" aria-labelledby="p16-h" tabindex="-1">
+<section class="plate" id="p16" data-tone="light" data-k="猫" aria-labelledby="p16-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">16</span><span class="plate__fig">PL. 16</span><h2 class="plate__t" id="p16-h">The cast: Yasser &amp; Kūro</h2><span class="plate__tag">Source of truth</span></header>
   <div class="plate__body">
     <div class="g g-wide mid">
@@ -469,7 +504,7 @@
   </div>
 </section>
 
-<section class="plate" id="p17" data-tone="dark" aria-labelledby="p17-h" tabindex="-1">
+<section class="plate" id="p17" data-tone="dark" data-k="知" aria-labelledby="p17-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">17</span><span class="plate__fig">PL. 17</span><h2 class="plate__t" id="p17-h">Infographic carousels</h2><span class="plate__tag">Proposed</span></header>
   <div class="plate__body">
     <div class="g g-wide">
@@ -515,7 +550,7 @@
 <!-- 18 · social kit: profile, nine posts, stories, LinkedIn, the rules. Posts are HTML and CSS, text is real; art is the site's captures and the cast's drawings. -->
 
 <!-- 18 · social kit: profile, nine posts, stories, LinkedIn, the rules. Posts are HTML and CSS, text is real; art is the site's captures and the cast's drawings. -->
-<section class="plate" id="p18" data-tone="dark" aria-labelledby="p18-h" tabindex="-1">
+<section class="plate" id="p18" data-tone="dark" data-k="網" aria-labelledby="p18-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">18</span><span class="plate__fig">PL. 18</span><h2 class="plate__t" id="p18-h">Social</h2><span class="plate__tag">Proposed · mock-ups</span></header>
   <div class="plate__body sk">
     <svg class="nsprite" aria-hidden="true" focusable="false"><defs>
@@ -532,7 +567,7 @@
 </defs></svg>
     <div class="sk-part">
       <p class="big">One feed. Three grounds. One offer.</p>
-      <p class="txt">The kit puts the rulebook on a phone screen: Arcanum for the offer, the language and the contact line, navy for real work and the one published price, paper for Yasser and Kūro. Each post is one idea and, in the grid, the Preview is never more than a swipe away.</p>
+      <p class="txt">The kit puts the rulebook on a phone screen: Ink for the offer, the language and the contact line, navy for real work and the one published price, paper for Yasser and Kūro. Each post is one idea and, in the grid, the Preview is never more than a swipe away.</p>
       <p class="fine">Mock-ups drawn in HTML and CSS from the site’s own captures and the cast’s drawings. They are a proposal: nothing here is published. The Instagram account is the studio's, @stick_itty, and the link is its WhatsApp, the home page's number (+213 672 41 25 78); every fact is one the live site already states.</p>
     </div>
 
@@ -549,67 +584,67 @@
       <li style="--hl:#D8CBB8"><i><svg aria-hidden="true" focusable="false"><use href="#nm-person"/></svg></i>The cast</li>
     </ul>
   </div>
-  <div class="pgrid"><figure class="nf"><div class="np np--v" role="img" aria-label="Square post, the signature offer, on the void ground with brass button. Text: Signature offer. See your homepage before you pay. A real demo, built with your own content. Say no and you owe nothing. Button: Request my free Preview. Free, no obligation.">
+  <div class="pgrid"><figure class="nf"><div class="np np--v" role="img" aria-label="Square post, the signature offer, on the ink ground with red button. Text: Signature offer. See your homepage before you pay. A real demo, built with your own content. Say no and you owe nothing. Button: Request my free Preview. Free, no obligation.">
   <span class="nart nart--ring"></span>
   <div class="np__body"><div class="np__top"><p class="nk nk--k">★ Signature offer</p></div>
     <div class="np__mid"><p class="nh">See your homepage <b>before</b> you pay.</p><p class="nl">A real demo, built with your own content. Say no and you owe nothing.</p></div>
     <div class="np__foot"><span class="ncta">Request my free Preview <span aria-hidden="true">↗</span></span><p class="nk nk--m">Free · no obligation</p></div></div>
-  <div class="np__band"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg><span class="nk">Preview</span></div></div><figcaption>01 · Offer<span class="cap-t">Void ground, a brass kicker, one arcane word, one brass button. The hero offer ends the post.</span></figcaption></figure>
+  <div class="np__band"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span><span class="nk">Preview</span></div></div><figcaption>01 · Offer<span class="cap-t">Ink ground, a amber kicker, one red word, one red button. The hero offer ends the post.</span></figcaption></figure>
 <figure class="nf"><div class="np np--n" role="img" aria-label="Square post, client work: a flat capture of the Bordj Steel website with the caption Bordj Steel, live, B2B site. Text: Buyers find the product without calling. Catalogue, references and careers for a structural-steel maker in Bordj Bou Arréridj.">
   <div class="np__body"><div class="nshot"><img src="../../../assets/previews/bordjsteel-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"><span class="ncap"><i></i>Bordj Steel · Live</span></div>
     <div class="np__mid"><p class="nh nh--m">Buyers <b>find</b> the product without calling.</p></div></div>
-  <div class="np__band"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg><span class="nk">Real work</span></div></div><figcaption>02 · Proof<span class="cap-t">Navy ground, the real 1280×800 capture kept flat in a hairline, the caption in a capsule, not a scrim.</span></figcaption></figure>
+  <div class="np__band"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span><span class="nk">Real work</span></div></div><figcaption>02 · Proof<span class="cap-t">Navy ground, the real 1280×800 capture kept flat in a hairline, the caption in a capsule, not a scrim.</span></figcaption></figure>
 <figure class="nf"><div class="np np--p np--top" role="img" aria-label="Square post, the cast: Yasser in his cream coat pointing across the frame, on a sumi red panel. Text: Your logo is not your brand. A marker aside: see it first.">
   <div class="np__body"><div class="np__text"><p class="nk nk--k">Yasser says</p><p class="nhp">Your logo is not your <b>brand.</b></p><span class="nm">see it first</span></div></div>
   <div class="ncast"><img src="../../bible/art/pose-point.webp" width="498" height="440" alt="" loading="lazy" decoding="async"></div>
-  <div class="np__band"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg><span class="nk">The cast</span></div></div><figcaption>03 · Cast<span class="cap-t">Paper ground, Archivo 900, sumi red on one word. Yasser bleeds off the bottom edge, so the wordmark moves to a top band.</span></figcaption></figure>
+  <div class="np__band"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span><span class="nk">The cast</span></div></div><figcaption>03 · Cast<span class="cap-t">Paper ground, Archivo 900, sumi red on one word. Yasser bleeds off the bottom edge, so the wordmark moves to a top band.</span></figcaption></figure>
 <figure class="nf"><div class="np np--p np--top" role="img" aria-label="Square post, behind the scenes: Yasser at his laptop, sitting cross-legged, and Kūro the cat judging from the corner. Text: Design, code, deploy. One person, the whole chain.">
   <div class="np__body"><div class="np__text"><p class="nk nk--k">Behind the scenes</p><p class="nhp">Design, code, <b>deploy.</b></p><p class="nl">One person, the whole chain.</p></div></div>
   <div class="ncast"><img src="../../bible/art/pose-laptop.webp" width="495" height="440" alt="" loading="lazy" decoding="async"></div><img class="nkuro nkuro--a" src="../../bible/art/kuro-judge.webp" width="240" height="194" alt="" loading="lazy" decoding="async">
-  <div class="np__band"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg><span class="nk">Process</span></div></div><figcaption>04 · Process<span class="cap-t">Yasser explains, big; Kūro reacts, small. Never both large in one frame.</span></figcaption></figure>
+  <div class="np__band"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span><span class="nk">Process</span></div></div><figcaption>04 · Process<span class="cap-t">Yasser explains, big; Kūro reacts, small. Never both large in one frame.</span></figcaption></figure>
 <figure class="nf"><div class="np np--v" role="img" aria-label="Square post, three languages. Text: One site. Three languages. French by default, then English and Arabic, mirrored right to left. Three greetings: Bonjour, Hello, and Marhaba, the last row mirrored right to left.">
   <span class="nart nart--cross"></span>
   <div class="np__body"><div class="np__top"><p class="nk nk--k">FR · EN · AR</p><p class="nh">One site. <b>Three</b> languages.</p></div>
     <ul class="nlang"><li lang="fr"><span class="nk">FR · default</span><span class="g1">Bonjour.</span></li><li lang="en"><span class="nk">EN</span><span class="g1">Hello.</span></li><li dir="rtl"><span class="nk" dir="ltr">AR · RTL</span><span class="g1">Marhaba.</span></li></ul>
     <p class="nl">French by default. English and Arabic, mirrored right to left.</p></div>
-  <div class="np__band"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg><span class="nk">Studio</span></div></div><figcaption>05 · Languages<span class="cap-t">The Arabic row mirrors; the wordmark never does. Transliterated here: the Arabic script waits for the native review.</span></figcaption></figure>
+  <div class="np__band"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span><span class="nk">Studio</span></div></div><figcaption>05 · Languages<span class="cap-t">The Arabic row mirrors; the wordmark never does. Transliterated here: the Arabic script waits for the native review.</span></figcaption></figure>
 <figure class="nf"><div class="np np--n" role="img" aria-label="Square post, client work: a flat, cropped capture of the Alliance Travel website with the caption Alliance Travel, live, travel site. Text: Travellers quote their trip on WhatsApp. A trilingual site for a travel agency in Bordj Bou Arréridj.">
   <div class="np__body"><div class="nshot nshot--z"><img src="../../../assets/previews/alliancetravel-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"><span class="ncap"><i></i>Alliance Travel · Live</span></div>
     <div class="np__mid"><p class="nh nh--m">Travellers <b>quote</b> their trip on WhatsApp.</p></div></div>
-  <div class="np__band"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg><span class="nk">Real work</span></div></div><figcaption>06 · Proof<span class="cap-t">The second client capture, cropped to the cards’ lower half; the same capsule, the same hairline.</span></figcaption></figure>
+  <div class="np__band"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span><span class="nk">Real work</span></div></div><figcaption>06 · Proof<span class="cap-t">The second client capture, cropped to the cards’ lower half; the same capsule, the same hairline.</span></figcaption></figure>
 <figure class="nf"><div class="np np--n" role="img" aria-label="Square post, the published price. Text: From 90,000 DZD. A showcase site. One fixed price once the scope is clear, no surprise fees. Button: See it before you pay.">
   <span class="nart nart--ring2"></span>
   <div class="np__body"><div class="np__top"><p class="nk nk--k">★ Packages</p></div>
     <div class="np__mid"><p class="nh nh--xl">From <b>90,000</b> DZD.</p><p class="nl">A showcase site. One fixed price once the scope is clear.</p></div>
     <div class="np__foot"><span class="ncta">See it before you pay <span aria-hidden="true">↗</span></span></div></div>
-  <div class="np__band"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg><span class="nk">Price</span></div></div><figcaption>07 · Price<span class="cap-t">Only the published figure, in the numeral’s own line. The numeral is arcane, never brass: brass stays for the button.</span></figcaption></figure>
+  <div class="np__band"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span><span class="nk">Price</span></div></div><figcaption>07 · Price<span class="cap-t">Only the published figure, in the numeral’s own line. The numeral is red on ink, amber on navy; the button keeps the red fill.</span></figcaption></figure>
 <figure class="nf"><div class="np np--p np--top" role="img" aria-label="Square post, the cast: Yasser hands over a set of keys, on a sumi red panel. Text: No middlemen. Just the builder. The person who scopes your project designs, codes and delivers it. A marker aside: one contact.">
   <div class="np__body"><div class="np__text"><p class="nk nk--k">The studio</p><p class="nhp">No middlemen. Just the <b>builder.</b></p><p class="nl">The person who scopes your project designs, codes and delivers it.</p></div></div>
   <div class="ncast"><img class="nclip" src="../../bible/art/pose-handover.webp" width="560" height="435" alt="" loading="lazy" decoding="async"></div>
-  <div class="np__band"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg><span class="nk">One contact</span></div></div><figcaption>08 · Cast<span class="cap-t">The studio’s motto, with the keys handed over: the builder is the contact.</span></figcaption></figure>
+  <div class="np__band"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span><span class="nk">One contact</span></div></div><figcaption>08 · Cast<span class="cap-t">The studio’s motto, with the keys handed over: the builder is the contact.</span></figcaption></figure>
 <figure class="nf"><div class="np np--v" role="img" aria-label="Square post, contact. Text: Say hello. Reply the next working day. Rows: WhatsApp, +213 672 41 25 78; Instagram, @stick_itty; Sunday to Thursday, 9am to 6pm.">
   <span class="nart nart--ring2"></span>
   <div class="np__body"><div class="np__top"><p class="nk nk--k">Say hello</p><p class="nh">Reply the <b>next</b> working day.</p></div>
     <ul class="nrows"><li><svg class="nic" aria-hidden="true" focusable="false"><use href="#nm-chat"/></svg><span class="v">WhatsApp <span class="at">+213 672 41 25 78</span></span></li>
       <li><svg class="nic" aria-hidden="true" focusable="false"><use href="#nm-globe2"/></svg><span class="v">Instagram <span class="at">@stick_itty</span></span></li>
       <li><svg class="nic" aria-hidden="true" focusable="false"><use href="#nm-clock"/></svg><span class="v">Sunday–Thursday · 9am–6pm</span></li></ul></div>
-  <div class="np__band"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg><span class="nk">Contact</span></div></div><figcaption>09 · Contact<span class="cap-t">The contact line ends the grid. WhatsApp is the home page's number and the account is @stick_itty.</span></figcaption></figure></div>
+  <div class="np__band"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span><span class="nk">Contact</span></div></div><figcaption>09 · Contact<span class="cap-t">The contact line ends the grid. WhatsApp is the home page's number and the account is @stick_itty.</span></figcaption></figure></div>
 </div>
 
 <div class="sk-part">
   <h3 class="sk-h">Stories <span class="lab">9:16 · 1080 × 1920</span></h3>
-  <div class="nstories"><figure class="nf"><div class="np np--v nst" role="img" aria-label="Story, 9 by 16, on the void ground. Text: Free Preview. See your homepage before you pay. A quiz sticker asks: how long does a Preview take? Answers: 5 working days, marked right, and 5 weeks. A reply bar at the foot.">
-  <span class="st-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="nst__top"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span>
+  <div class="nstories"><figure class="nf"><div class="np np--v nst" role="img" aria-label="Story, 9 by 16, on the ink ground. Text: Free Preview. See your homepage before you pay. A quiz sticker asks: how long does a Preview take? Answers: 5 working days, marked right, and 5 weeks. A reply bar at the foot.">
+  <span class="st-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="nst__top"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span>
   <div class="np__in"><p class="nk nk--k">★ Free Preview</p><p class="nh">See your homepage <b>before</b> you pay.</p>
     <div class="nstk"><p class="nstk__head">Quiz</p><p class="nstk__q">How long does a Preview take?</p><div class="nstk__opts"><p class="nstk__o nstk__o--ok">5 working days <span aria-hidden="true">✓</span></p><p class="nstk__o">5 weeks</p></div></div></div>
-  <span class="st-reply" aria-hidden="true">Send message</span></div><figcaption>S1 · Offer + quiz<span class="cap-t">Void ground; a quiz sticker answers with a site fact.</span></figcaption></figure>
+  <span class="st-reply" aria-hidden="true">Send message</span></div><figcaption>S1 · Offer + quiz<span class="cap-t">Ink ground; a quiz sticker answers with a site fact.</span></figcaption></figure>
 <figure class="nf"><div class="np np--p nst" role="img" aria-label="Story, 9 by 16, on paper. Yasser with his coffee at the foot, bleeding off the edge. Text: Ask the builder. A question sticker: type something.">
-  <span class="st-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="nst__top"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span>
+  <span class="st-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="nst__top"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span>
   <div class="np__in np__in--top"><p class="nk nk--k">Behind the scenes</p><p class="nhp nhp--st">Ask the <b>builder.</b></p>
     <div class="nstk"><p class="nstk__head">Ask me a question</p><p class="nstk__field">Type something…</p></div></div>
   <div class="ncast"><img src="../../bible/art/pose-coffee.webp" width="385" height="440" alt="" loading="lazy" decoding="async"></div></div><figcaption>S2 · Cast + question<span class="cap-t">Paper ground; the wordmark rides a navy chip, never the paper.</span></figcaption></figure>
 <figure class="nf"><div class="np np--n nst" role="img" aria-label="Story, 9 by 16, on navy. Text: Ask for your free Preview. Free, no obligation. Registered businesses only, at most 4 a month. A link sticker: Request my free Preview, to wa.me/213672412578.">
-  <span class="st-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="nst__top"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span>
+  <span class="st-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="nst__top"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span>
   <div class="np__in"><p class="nk nk--k">★ The Preview</p><p class="nh">Ask for your <b>free</b> Preview.</p><p class="nl">Free, no obligation. Registered businesses only, at most 4 a month.</p>
     <div class="nstk"><p class="nstk__head">Link</p><p class="nstk__q">Request my free Preview ↗</p><p class="nstk__field"><span class="at">wa.me/213672412578</span></p></div></div></div><figcaption>S3 · Link<span class="cap-t">Navy ground; the terms the site states, then the link sticker.</span></figcaption></figure></div>
   <p class="fine">Text stays between y 250 and 1500; the top 250 px hold the progress bars and the wordmark chip, the foot is the reply bar. Stickers are the platform’s own, drawn here only to show where they sit.</p>
@@ -617,34 +652,34 @@
 
 <div class="sk-part">
   <h3 class="sk-h">LinkedIn · landscape <span class="lab">1200 × 628</span></h3>
-  <div class="nlands" role="group" tabindex="0" aria-label="LinkedIn landscape posts, scrolling row"><figure class="nf"><div class="np np--v nld" role="img" aria-label="LinkedIn post, 1200 by 628, on the void ground. Text: The Preview. A real demo. Before you pay. 5 working days, 30-minute video call, 0 DA to see the Preview. Button: Request my free Preview. Right: the five steps, You describe the project, We reply the next working day, You send your content, We walk you through it, You decide.">
+  <div class="nlands" role="group" tabindex="0" aria-label="LinkedIn landscape posts, scrolling row"><figure class="nf"><div class="np np--v nld" role="img" aria-label="LinkedIn post, 1200 by 628, on the ink ground. Text: The Preview. A real demo. Before you pay. 5 working days, 30-minute video call, 0 DA to see the Preview. Button: Request my free Preview. Right: the five steps, You describe the project, We reply the next working day, You send your content, We walk you through it, You decide.">
   <div class="np__body"><div class="np__l"><div class="np__top"><p class="nk nk--k">★ The Preview</p><p class="nh">A <b>real</b> demo. Before you pay.</p></div>
       <ul class="nmetrics"><li><b>5</b><span>Working days</span></li><li><b>30</b><span>Min video call</span></li><li><b>0 DA</b><span>To see the Preview</span></li></ul>
       <span class="ncta">Request my free Preview <span aria-hidden="true">↗</span></span></div>
     <div class="np__r"><ol class="tl"><li>You describe the project</li><li>We reply the next working day</li><li>You send your content</li><li>We walk you through it</li><li>You decide</li></ol></div></div>
-  <div class="np__band"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg><span class="nk">Free Preview</span></div></div><figcaption>L1 · Offer<span class="cap-t">The Preview as five steps and three site facts. Void ground, one brass button.</span></figcaption></figure>
+  <div class="np__band"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span><span class="nk">Free Preview</span></div></div><figcaption>L1 · Offer<span class="cap-t">The Preview as five steps and three site facts. Ink ground, one red button.</span></figcaption></figure>
 <figure class="nf"><div class="np np--p np--top nld" role="img" aria-label="LinkedIn post, 1200 by 628, on paper. Yasser with his coffee on the right, bleeding off the bottom edge. Text: Small enough to care. Senior enough to ship. One founder designs, codes and delivers; freelancers join when a project asks.">
   <div class="np__body"><div class="np__l np__l--w"><div class="np__top"><p class="nk nk--k">Bordj Bou Arréridj</p><p class="nhp">Small enough to care. Senior enough to <b>ship.</b></p></div>
       <p class="nl">One founder designs, codes and delivers. Freelancers join when a project asks.</p></div></div>
   <div class="ncast"><img src="../../bible/art/pose-coffee.webp" width="385" height="440" alt="" loading="lazy" decoding="async"></div>
-  <div class="np__band"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg><span class="nk">Numidia</span></div></div><figcaption>L2 · Cast<span class="cap-t">The studio line on paper; the founder as a drawing, never a photo.</span></figcaption></figure></div>
+  <div class="np__band"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span><span class="nk">Numidia</span></div></div><figcaption>L2 · Cast<span class="cap-t">The studio line on paper; the founder as a drawing, never a photo.</span></figcaption></figure></div>
 </div>
 
 <div class="sk-part" data-fold="The kit’s rules">
   <h3 class="sk-h">The kit’s rules <span class="lab">Proposed · for sign-off</span></h3>
   <div class="nrules">
     <section class="nrule" aria-labelledby="r1"><h4 id="r1">Grid rhythm</h4>
-      <div class="nmini" role="img" aria-label="A three by three grid of grounds: void, navy, paper; paper, void, navy; navy, paper, void."><i class="m-v">V</i><i class="m-n">N</i><i class="m-p">P</i><i class="m-p">P</i><i class="m-v">V</i><i class="m-n">N</i><i class="m-n">N</i><i class="m-p">P</i><i class="m-v">V</i></div>
-      <ul><li>Every row and every column holds void, navy and paper once.</li><li>Never two paper posts side by side, never two photos of Yasser in a row.</li><li>The offer opens the grid; the contact line closes it.</li><li>Three client or cast posts out of nine at most.</li></ul></section>
+      <div class="nmini" role="img" aria-label="A three by three grid of grounds: ink, navy, paper; paper, ink, navy; navy, paper, ink."><i class="m-v">V</i><i class="m-n">N</i><i class="m-p">P</i><i class="m-p">P</i><i class="m-v">V</i><i class="m-n">N</i><i class="m-n">N</i><i class="m-p">P</i><i class="m-v">V</i></div>
+      <ul><li>Every row and every column holds ink, navy and paper once.</li><li>Never two paper posts side by side, never two photos of Yasser in a row.</li><li>The offer opens the grid; the contact line closes it.</li><li>Three client or cast posts out of nine at most.</li></ul></section>
     <section class="nrule" aria-labelledby="r2"><h4 id="r2">Safe zones</h4>
       <div class="nframes"><div class="nframe"><div class="zn zn--sq"><b></b></div>1:1 · 80 px margin</div><div class="nframe"><div class="zn zn--st"><b></b></div>9:16 · text y 250–1500</div><div class="nframe"><div class="zn zn--ld"><b></b></div>1200×628</div><div class="nframe"><div class="zn zn--ca"><b></b></div>4:5 · from 170</div></div>
       <ul><li>Dashed = where text may sit. The cyan bar is the wordmark.</li><li>Stories: clear of the right rail and the reply bar.</li><li>Check each platform’s own interface before publishing.</li></ul></section>
     <section class="nrule" aria-labelledby="r3"><h4 id="r3">Wordmark placement</h4>
-      <ul><li>The name is the mark, set from the lockup, never redrawn. At least 48 px tall in a 1080 px frame, clear space equal to its cap height.</li><li>Always on void or navy: a 12 % band at the foot of Arcanum and proof posts, at the top of cast posts (the drawing bleeds off the bottom), a navy chip on stories and paper slides.</li><li>Never on a photo, a capture or paper. Left to right, even in Arabic frames.</li></ul></section>
+      <ul><li>The name is the mark, set from the lockup, never redrawn. At least 48 px tall in a 1080 px frame, clear space equal to its cap height.</li><li>Always on ink or navy: a 12 % band at the foot of ink and proof posts, at the top of cast posts (the drawing bleeds off the bottom), a navy chip on stories and paper slides.</li><li>Never on a photo, a capture or paper. Left to right, even in Arabic frames.</li></ul></section>
     <section class="nrule" aria-labelledby="r4"><h4 id="r4">Colour per post type</h4>
-      <ul class="nuse"><li><i class="u-v"></i><span><b>Offer, language, contact:</b> void, ice type, one arcane word, one brass button.</span></li><li><i class="u-n"></i><span><b>Proof, price:</b> navy, the capture flat in a hairline, the numeral arcane.</span></li><li><i class="u-p"></i><span><b>Cast, explainer:</b> paper, ink, sumi red on one word, one marker aside.</span></li><li><i class="u-g"></i><span><b>Brass</b> is only the kicker, the button and the cursor. <b>Arcane</b> is one word per headline.</span></li></ul></section>
+      <ul class="nuse"><li><i class="u-v"></i><span><b>Offer, language, contact:</b> ink, cream type, one red word, one red button.</span></li><li><i class="u-n"></i><span><b>Proof, price:</b> navy, the capture flat in a hairline, the numeral red.</span></li><li><i class="u-p"></i><span><b>Cast, explainer:</b> paper, ink, sumi red on one word, one marker aside.</span></li><li><i class="u-g"></i><span><b>Amber</b> is only the kicker, the button and the cursor. <b>Red</b> is one word per headline.</span></li></ul></section>
     <section class="nrule nrule--w2" aria-labelledby="r5"><h4 id="r5">Type sizes · px in the 1080 master</h4>
-      <div class="nscroll"><table class="nt"><caption class="lab">Wide = 1200×628 · Cinzel on Arcanum, Archivo 900 on paper · never under 12 px on screen</caption>
+      <div class="nscroll"><table class="nt"><caption class="lab">Wide = 1200×628 · Archivo 900 on every ground · never under 12 px on screen</caption>
         <thead><tr><th scope="col">Role</th><th scope="col">1:1</th><th scope="col">9:16</th><th scope="col">Wide</th><th scope="col">4:5</th></tr></thead>
         <tbody><tr><th scope="row">Display · price or hook</th><td>160</td><td>104</td><td>—</td><td>108</td></tr>
           <tr><th scope="row">Headline · max 7 words</th><td>84</td><td>72–96</td><td>56</td><td>72</td></tr>
@@ -659,59 +694,59 @@
 </section>
 
 <!-- 19 · explainers: three carousels -->
-<section class="plate" id="p19" data-tone="dark" aria-labelledby="p19-h" tabindex="-1">
+<section class="plate" id="p19" data-tone="dark" data-k="解" aria-labelledby="p19-h" tabindex="-1">
   <header class="plate__bar"><span class="plate__n">19</span><span class="plate__fig">PL. 19</span><h2 class="plate__t" id="p19-h">Explainers</h2><span class="plate__tag">Proposed · mock-ups</span></header>
   <div class="plate__body sk">
     <div class="sk-part">
       <p class="big">Explain it in steps. Prove it with a fact.</p>
       <p class="txt">Three carousels built on plate 17’s grid, each explaining something a client asks: how the Preview works, how a project runs, what a site in three languages means. Every number comes from the live site.</p>
-      <p class="fine">The first runs the full eight slides; the other two show the cover and the first three of eight. 1080 × 1350, paper, Archivo 900, one marker aside, a navy chip for the wordmark, an Arcanum end card.</p>
+      <p class="fine">The first runs the full eight slides; the other two show the cover and the first three of eight. 1080 × 1350, paper, Archivo 900, one marker aside, a navy chip for the wordmark, an ink end card.</p>
     </div>
     <div class="nsl-set"><h3 class="sk-h">The Preview in five steps <span class="lab">8 slides</span></h3><div class="nsl-grid"><figure class="nf"><div class="ns" role="img" aria-label="Slide 1 of 8, the hook, with Yasser pointing. Text: Before you pay for a website, see its homepage.">
     <div class="ns__bar"><span>The Preview</span><span>01 / 08</span></div><div class="ns__prog" style="--n:1;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nk nk--k">★ Signature offer</p><p class="nhp nhp--hook">Before you pay for a website, <b>see</b> its homepage.</p><span class="nm">five steps, swipe ↓</span></div>
     <div class="ncast"><img src="../../bible/art/pose-point.webp" width="498" height="440" alt="" loading="lazy" decoding="async"></div>
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>1/8<span class="cap-t">Hook · a promise and a fact</span></figcaption></figure>
 <figure class="nf"><div class="ns" role="img" aria-label="Slide 2 of 8, step 01: You describe the project. Two minutes, in writing or out loud, in French, English or Arabic.">
     <div class="ns__bar"><span>The Preview</span><span>02 / 08</span></div><div class="ns__prog" style="--n:2;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nseq"><b>01</b></p><p class="nhp">You describe the <b>project.</b></p><p class="nl">Two minutes, in writing or out loud. In French, English or Arabic.</p></div>
     <img class="nkuro" src="../../bible/art/kuro-peek.webp" width="240" height="165" alt="" loading="lazy" decoding="async">
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>2/8<span class="cap-t">Step · Kūro reacts</span></figcaption></figure>
 <figure class="nf"><div class="ns" role="img" aria-label="Slide 3 of 8, step 02: We reply the next working day. With our questions, then a written scope and one firm price, not a range.">
     <div class="ns__bar"><span>The Preview</span><span>03 / 08</span></div><div class="ns__prog" style="--n:3;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nseq"><b>02</b></p><p class="nhp">We reply the next working <b>day.</b></p><p class="nl">With our questions, then a written scope and one firm price. Not a range.</p></div>
     <div class="ncast"><img src="../../bible/art/pose-coffee.webp" width="385" height="440" alt="" loading="lazy" decoding="async"></div>
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>3/8<span class="cap-t">Step</span></figcaption></figure>
 <figure class="nf"><div class="ns" role="img" aria-label="Slide 4 of 8, step 03: You send your content. We build your homepage in 5 working days.">
     <div class="ns__bar"><span>The Preview</span><span>04 / 08</span></div><div class="ns__prog" style="--n:4;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nseq"><b>03</b></p><p class="nhp">You send your <b>content.</b></p><p class="nl">We build your homepage.</p><p class="nstat"><b>5</b><span class="nk nk--m">Working days</span></p></div>
     <img class="nkuro" src="../../bible/art/kuro-mug.webp" width="240" height="192" alt="" loading="lazy" decoding="async">
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>4/8<span class="cap-t">Step · one number</span></figcaption></figure>
 <figure class="nf"><div class="ns" role="img" aria-label="Slide 5 of 8, step 04: We walk you through it, in a 30-minute video call, and you ask your questions.">
     <div class="ns__bar"><span>The Preview</span><span>05 / 08</span></div><div class="ns__prog" style="--n:5;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nseq"><b>04</b></p><p class="nhp">We walk you through <b>it.</b></p><p class="nl">We go through the homepage together and you ask your questions.</p><p class="nstat"><b>30</b><span class="nk nk--m">Min video call</span></p></div>
     <div class="ncast"><img src="../../bible/art/pose-inspect.webp" width="560" height="416" alt="" loading="lazy" decoding="async"></div>
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>5/8<span class="cap-t">Step · one number</span></figcaption></figure>
 <figure class="nf"><div class="ns" role="img" aria-label="Slide 6 of 8, step 05: You decide. To see the Preview: 0 DA. If it is yes, the homepage is already done.">
     <div class="ns__bar"><span>The Preview</span><span>06 / 08</span></div><div class="ns__prog" style="--n:6;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nseq"><b>05</b></p><p class="nhp">You <b>decide.</b></p><p class="nl">If it’s yes, the homepage is already done: we move straight on to the rest.</p><p class="nstat"><b>0 DA</b><span class="nk nk--m">To see the Preview</span></p></div>
     <div class="ncast"><img src="../../bible/art/pose-sign.webp" width="519" height="440" alt="" loading="lazy" decoding="async"></div>
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>6/8<span class="cap-t">Step · the answer</span></figcaption></figure>
 <figure class="nf"><div class="ns" role="img" aria-label="Slide 7 of 8, the checklist to save: Free, no obligation. Registered businesses only. At most 4 Previews a month. Built with your own content.">
     <div class="ns__bar"><span>The Preview</span><span>07 / 08</span></div><div class="ns__prog" style="--n:7;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nk nk--k">Save this one</p><p class="nhp">Who can <b>ask.</b></p><ul class="nchk"><li><svg class="nic" aria-hidden="true" focusable="false"><use href="#nm-check"/></svg>Free, no obligation</li><li><svg class="nic" aria-hidden="true" focusable="false"><use href="#nm-check"/></svg>Registered businesses only</li><li><svg class="nic" aria-hidden="true" focusable="false"><use href="#nm-check"/></svg>At most 4 Previews a month</li><li><svg class="nic" aria-hidden="true" focusable="false"><use href="#nm-check"/></svg>Your own content on a real homepage</li></ul></div>
     <img class="nkuro" src="../../bible/art/kuro-stamp.webp" width="240" height="185" alt="" loading="lazy" decoding="async">
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>7/8<span class="cap-t">Checklist · built to be saved</span></figcaption></figure>
-<figure class="nf"><div class="ns ns--d" role="img" aria-label="Slide 8 of 8, the end card on the void ground. Text: Save it. Send it. Follow. Brass button: Request my free Preview, with wa.me/213672412578 and @stick_itty.">
+<figure class="nf"><div class="ns ns--d" role="img" aria-label="Slide 8 of 8, the end card on the ink ground. Text: Save it. Send it. Follow. Red button: Request my free Preview, with wa.me/213672412578 and @stick_itty.">
     <div class="ns__bar"><span>Numidea Labs</span><span>08 / 08</span></div><div class="ns__prog" style="--n:8;--of:8" aria-hidden="true"><i></i></div>
-    <div class="ns__in"><p class="nk nk--k">Save · send · follow</p><p class="nh">See it before you <b>pay.</b></p><span class="ncta">Request my free Preview <span aria-hidden="true">↗</span></span><p class="nk nk--m"><span class="at">wa.me/213672412578</span> · <span class="at">@stick_itty</span></p><div class="ns__foot"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></div></div>
+    <div class="ns__in"><p class="nk nk--k">Save · send · follow</p><p class="nh">See it before you <b>pay.</b></p><span class="ncta">Request my free Preview <span aria-hidden="true">↗</span></span><p class="nk nk--m"><span class="at">wa.me/213672412578</span> · <span class="at">@stick_itty</span></p><div class="ns__foot"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></div></div>
 
     </div>
   <figcaption>8/8<span class="cap-t">End card · the Preview, once more</span></figcaption></figure></div></div>
@@ -719,49 +754,49 @@
     <div class="ns__bar"><span>A project</span><span>01 / 08</span></div><div class="ns__prog" style="--n:1;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nk nk--k">How we work</p><p class="nhp nhp--hook">How a website project <b>runs,</b> start to finish.</p><span class="nm">swipe ↓</span></div>
     <div class="ncast"><img src="../../bible/art/pose-point.webp" width="498" height="440" alt="" loading="lazy" decoding="async"></div>
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>1/8<span class="cap-t">Cover</span></figcaption></figure>
 <figure class="nf"><div class="ns" role="img" aria-label="Slide 2: One fixed price. Once the scope is clear, one fixed price, no surprise fees.">
     <div class="ns__bar"><span>A project</span><span>02 / 08</span></div><div class="ns__prog" style="--n:2;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nseq"><b>01</b></p><p class="nhp">One fixed <b>price.</b></p><p class="nl">Once the scope is clear, one fixed price for a written scope. No surprise fees.</p></div>
     <img class="nkuro" src="../../bible/art/kuro-smug.webp" width="240" height="172" alt="" loading="lazy" decoding="async">
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>2/8<span class="cap-t">Step</span></figcaption></figure>
 <figure class="nf"><div class="ns" role="img" aria-label="Slide 3: Two to four weeks. A showcase site takes 2 to 4 weeks, a custom site 3 to 7, a web application 8 to 16.">
     <div class="ns__bar"><span>A project</span><span>03 / 08</span></div><div class="ns__prog" style="--n:3;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nseq"><b>02</b></p><p class="nhp">Two to four <b>weeks.</b></p><p class="nl">For a showcase site. A custom site takes 3 to 7, a web application 8 to 16.</p></div>
     <div class="ncast"><img src="../../bible/art/pose-laptop.webp" width="495" height="440" alt="" loading="lazy" decoding="async"></div>
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>3/8<span class="cap-t">Step</span></figcaption></figure>
 <figure class="nf"><div class="ns" role="img" aria-label="Slide 4: We stay after launch. Thirty days of fixes, then 1, 3 or 6 months of support depending on the package.">
     <div class="ns__bar"><span>A project</span><span>04 / 08</span></div><div class="ns__prog" style="--n:4;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nseq"><b>03</b></p><p class="nhp">We stay after <b>launch.</b></p><p class="nl">Thirty days of fixes, then 1, 3 or 6 months of support, depending on the package.</p></div>
     <img class="nkuro" src="../../bible/art/kuro-love.webp" width="240" height="242" alt="" loading="lazy" decoding="async">
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>4/8<span class="cap-t">Step</span></figcaption></figure></div></div>
     <div class="nsl-set"><h3 class="sk-h">A site in three languages <span class="lab">Cover + 3 of 8</span></h3><div class="nsl-grid"><figure class="nf"><div class="ns" role="img" aria-label="Cover of a third carousel, with Yasser pointing. Text: One website in 3 languages: what changes?">
     <div class="ns__bar"><span>FR · EN · AR</span><span>01 / 08</span></div><div class="ns__prog" style="--n:1;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nk nk--k">Three languages</p><p class="nhp nhp--hook">One website in 3 languages: what <b>changes?</b></p><span class="nm">swipe ↓</span></div>
     <div class="ncast"><img src="../../bible/art/pose-point.webp" width="498" height="440" alt="" loading="lazy" decoding="async"></div>
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>1/8<span class="cap-t">Cover · a promise and a number</span></figcaption></figure>
 <figure class="nf"><div class="ns" role="img" aria-label="Slide 2: French is the default. English and Arabic follow, with the same hierarchy.">
     <div class="ns__bar"><span>FR · EN · AR</span><span>02 / 08</span></div><div class="ns__prog" style="--n:2;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nseq"><b>01</b></p><p class="nhp">French is the <b>default.</b></p><p class="nl">English and Arabic follow, with the same hierarchy as the French page.</p></div>
     <img class="nkuro" src="../../bible/art/kuro-judge.webp" width="240" height="194" alt="" loading="lazy" decoding="async">
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>2/8<span class="cap-t">Step</span></figcaption></figure>
 <figure class="nf"><div class="ns" role="img" aria-label="Slide 3: Arabic reads right to left. The whole layout mirrors; the wordmark does not. A diagram shows two columns, one mirrored.">
     <div class="ns__bar"><span>FR · EN · AR</span><span>03 / 08</span></div><div class="ns__prog" style="--n:3;--of:8" aria-hidden="true"><i></i></div>
     <div class="ns__in"><p class="nseq"><b>02</b></p><p class="nhp">Arabic reads right to <b>left.</b></p><div class="nmirror" aria-hidden="true"><div dir="ltr"><i></i><i></i><i></i><span class="nk nk--m">LTR</span></div><div dir="rtl"><i></i><i></i><i></i><span class="nk nk--m">RTL</span></div></div><p class="nl">The layout mirrors. The wordmark does not.</p></div>
     <img class="nkuro" src="../../bible/art/kuro-peek.webp" width="240" height="165" alt="" loading="lazy" decoding="async">
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>3/8<span class="cap-t">Step · a drawn diagram</span></figcaption></figure>
 <figure class="nf"><div class="ns" role="img" aria-label="Slide 4: Arabic has its own type. Headings switch to IBM Plex Sans Arabic, at 1.3 leading.">
     <div class="ns__bar"><span>FR · EN · AR</span><span>04 / 08</span></div><div class="ns__prog" style="--n:4;--of:8" aria-hidden="true"><i></i></div>
-    <div class="ns__in"><p class="nseq"><b>03</b></p><p class="nhp">Arabic has its own <b>type.</b></p><p class="nl">Cinzel has no Arabic, so Arabic headings switch to IBM Plex Sans Arabic, at 1.3 leading.</p></div>
+    <div class="ns__in"><p class="nseq"><b>03</b></p><p class="nhp">Arabic has its own <b>type.</b></p><p class="nl">Archivo has no Arabic, so Arabic headings switch to Reem Kufi and body to IBM Plex Sans Arabic, at 1.3 leading.</p></div>
     <div class="ncast"><img src="../../bible/art/pose-inspect.webp" width="560" height="416" alt="" loading="lazy" decoding="async"></div>
-    <span class="ns__chip"><svg class="nw" viewBox="0 0 7699 734" aria-hidden="true" focusable="false"><use href="#wm"/></svg></span></div>
+    <span class="ns__chip"><span class="nw nwt" aria-hidden="true">Numidea <b>Labs</b></span></span></div>
   <figcaption>4/8<span class="cap-t">Step</span></figcaption></figure></div></div>
   </div>
 </section>
@@ -769,7 +804,7 @@
 </main>
 
 <footer class="wrap foot">
-  <p>© 2026 Numidea Labs · a project of the Studio. Brand identity for motion and video, draft 0.1.</p>
+  <p>© 2026 Numidea Labs · a project of the Studio. Brand identity for motion and video, v1.0.</p>
   <div class="foot__row">
     <a href="../../#brand">← The Studio · Brand</a>
     <a href="../../">← The Studio</a>
@@ -777,8 +812,10 @@
   </div>
 </footer>
 
-<script src="../book.js?v=202612152110" defer></script>
-<script src="../../../assets/carry.js?v=202612152110" defer></script>
-<script src="../../../assets/bar/bar.js?v=202612152110" defer></script>
+<script src="../book.js?v=202612180820" defer></script>
+<script src="../../../assets/carry.js?v=202612180820" defer></script>
+<script src="../../../assets/bar/bar.js?v=202612180820" defer></script>
+<!-- the phone tabs, the same five doors as the Studio and the Lanterne (design sweep 2026-12-13: these pages were dead ends on a phone); assets/bar/bar.css styles them, assets/cast/chat.js gives the Contact tab Yasser's face -->
+<nav class="m-tabs" aria-label="Quick access"><a class="m-tab" href="../../../#work"><svg class="di" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="15" rx="1"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01"/></svg><span>Work</span></a><a class="m-tab" href="../../../tarifs/"><svg class="di" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12 4h7.5v7.5L11 20Z"/><circle cx="15.5" cy="8" r="1.4"/></svg><span>Pricing</span></a><a class="m-tab" href="../../../hub/lanterne/"><svg class="di" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 2.5h5M12 2.5V5M7.5 5h9l-1.2 13H8.7Z"/><path d="M12 9.5c1.3 1.2 1.3 2.8 0 4-1.3-1.2-1.3-2.8 0-4Z"/><path d="M8 21h8"/></svg><span>Lantern</span></a><a class="m-tab" href="../../../hub/" aria-current="page"><svg class="di" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5 19.5 9 9 19.5H4.5V15Z"/><path d="m12.5 7 4.5 4.5"/></svg><span>Studio</span></a><a class="m-tab m-tab--go" href="../../../#contact"><svg class="di" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H10l-5 4v-4H4Z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></svg><span>Contact</span></a></nav>
 </body>
 </html>

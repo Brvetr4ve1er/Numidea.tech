@@ -3916,6 +3916,15 @@ html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
 }
 
 /* ---- the contact: the form first, WhatsApp first ---- */
+/* 600–959px stacks too: the same order as on phones (heading, line, form,
+   then the ways to reach us), so the « Aperçu gratuit » jump shows the
+   heading and the first field together (restraint pass, 2026-12-13) */
+@media (min-width:600px) and (max-width:959px){
+  .contact-grid{display:flex;flex-direction:column;gap:var(--s-5)}
+  .contact-side{display:contents}
+  .contact .sub{order:-2;margin:0}
+  .contact-main{order:-1}
+}
 @media (max-width:599px){
   .contact-grid{display:flex;flex-direction:column;gap:var(--s-4)}
   .contact-side{display:contents}
@@ -5409,8 +5418,8 @@ html[dir="rtl"] .jump-btn{font-family:var(--font-ar-body)}
 .jump-btn__w{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}   /* hidden to the eye, still the button's name */
 .jump-btn__k{padding:var(--s-1) var(--s-1);border:1px solid var(--hairline-2);font-family:var(--font-mono,ui-monospace,monospace);font-size:var(--fs-label);color:var(--muted)}
 @media (min-width:600px){.jump-btn{display:inline-grid;place-items:center}}
-@media (min-width:1500px){.jump-btn__w{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}}
-@media (min-width:1500px) and (pointer:fine){.jump-btn__k{display:inline}}
+@media (min-width:1600px){.jump-btn__w{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}}
+@media (min-width:1600px) and (pointer:fine){.jump-btn__k{display:inline}}
 @media (hover:hover){.jump-btn:hover{border-color:var(--ice)}}
 .jump-row{display:flex;align-items:center;gap:var(--s-3);width:100%;min-height:52px;margin:var(--s-1) 0 var(--s-2);padding:0 var(--s-4);background:transparent;border:2px solid var(--edge);border-radius:0;color:var(--ice);font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);text-align:start;cursor:pointer}
 html[dir="rtl"] .jump-row{font-family:var(--font-ar-body)}
@@ -5422,3 +5431,8 @@ html[dir="rtl"] .jump-row{font-family:var(--font-ar-body)}
 .ws:not(.ws--on) .ws-dossier{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--s-4)}
 .ws:not(.ws--on) .proj-ws{background:var(--nl-ink);color:var(--nl-on-dark);border:2px solid var(--nl-ink);padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-2)}
 .ws-skip:not(:focus-visible){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Arabic: every price range reads low to high, left to right, as one isolated run (design sweep 07, 2026-12-13): the
+   cards' « 90 000 – 160 000 » showed as 160 000 – 90 000 in a right-to-left line while the phone bar showed it the
+   other way. Western digits stay; the currency stays outside the run (the estimator's pair is a <bdi dir=ltr>). */
+html[dir=rtl] :is(.t-range>b,.mk-num,#est-weeks){direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] td[data-mk]{direction:ltr;unicode-bidi:isolate;text-align:right}

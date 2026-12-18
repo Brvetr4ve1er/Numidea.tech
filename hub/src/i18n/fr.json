@@ -94,6 +94,18 @@
       "sub": "Votre page, avant de payer",
       "say": "Ta page d’accueil d’abord, avec ton contenu, en 5 jours ouvrés. Gratuit.",
       "kuro": "attend"
+    },
+    "hire": {
+      "label": "Mon projet",
+      "sub": "Prix, aperçu, contact"
+    },
+    "learn": {
+      "label": "Apprendre",
+      "sub": "Cours gratuits, la Lanterne"
+    },
+    "explore": {
+      "label": "Explorer le monde",
+      "sub": "La bible, MERCURY, le codex"
     }
   },
   "rig": {
@@ -157,7 +169,7 @@
     "actor": "Yasser montre les services",
     "items": [
       {
-        "fam": "THE BUILD",
+        "fam": "LE CHANTIER",
         "name": "Sites & applications",
         "line": "Sites vitrines, e-commerce et applications web sur mesure, du front-end au cloud. Écrits à la main, ligne après ligne. Ce qui est lent ne sort pas de l’atelier.",
         "gets": [
@@ -170,7 +182,7 @@
         "alt": "Yasser à son bureau, dans un loft baigné de lumière, Kūro au fond"
       },
       {
-        "fam": "THE ENGINE",
+        "fam": "LA MÉCANIQUE",
         "name": "Automatisation & data",
         "line": "Scrapers, pipelines de leads, outils internes. Des machines discrètes qui font, la nuit, ce que personne ne veut faire le jour. Elles ne demandent ni café ni congé.",
         "gets": [
@@ -183,7 +195,7 @@
         "alt": "Yasser devant un mur de notes reliées par des fils, Kūro endormi sur un bureau"
       },
       {
-        "fam": "THE MARK",
+        "fam": "LA MARQUE",
         "name": "Marque & design system",
         "line": "Identité, système visuel, motion. Un signe, puis les règles qui le tiennent debout. Une marque qu’on reconnaît avant d’avoir lu le nom.",
         "gets": [
@@ -197,7 +209,7 @@
         "prep": "Préparer sa fiche de marque"
       },
       {
-        "fam": "THE MIND",
+        "fam": "LE PLAN",
         "name": "Stratégie & conseil",
         "line": "Audit de marché, analyse de funnel, veille concurrentielle. La carte avant le chantier : on lit les chiffres d’abord, le code attend son tour.",
         "gets": [
@@ -797,7 +809,7 @@
       "go": "La dernière page, une histoire en neuf images"
     },
     "see": "Voir aussi",
-    "bible": "La bible (en anglais)",
+    "bible": "La bible",
     "codex": {
       "k": "/ LE CODEX · ONZE ENTRÉES",
       "aria": "Le codex du studio",
@@ -906,7 +918,7 @@
           "fam": "L’APPEL",
           "name": "Appel 1:1",
           "meta": "60 MIN · EN VISIO",
-          "line": "Une heure sur votre situation : se faire payer de l’étranger, choisir ses comptes, fixer ses prix, premiers pas en crypto."
+          "line": "Une heure sur votre situation : se faire payer de l’étranger, choisir ses comptes et fixer ses prix."
         },
         {
           "fam": "LA MISE EN PLACE",
@@ -929,7 +941,8 @@
       ],
       "each": "le guide",
       "all": "la collection",
-      "bag": "Mettre dans le sac →"
+      "bag": "Mettre dans le sac →",
+      "terms": "Paiement et créneau convenus sur WhatsApp avant de commencer. Rien n’est payé en ligne sur ce site pour l’instant."
     },
     "kit": {
       "k": "KIT NOMADE",
@@ -6534,9 +6547,9 @@
       "title": "La Librairie Lanterne · leçons gratuites | Numidea Labs",
       "desc": "La librairie de nuit du monde de Numidea : chaque cours est un atlas qu’on joue quartier par quartier. Leçons gratuites, souvenirs à gagner.",
       "name": "La Librairie Lanterne",
-      "navAtlases": "Les atlas",
-      "navPassport": "Le passeport",
-      "navComptoir": "Le comptoir",
+      "navAtlases": "Les cours",
+      "navPassport": "Ma progression",
+      "navComptoir": "Aide payante",
       "navRonde": "La ronde",
       "cta": "Commencer un cours",
       "heroK": "/ LA LIBRAIRIE · MONDE DE NUMIDEA",
