@@ -336,8 +336,12 @@ gl_FragColor=vec4(c,1.);}`;
     });
   }
   let blocksT = [];
+  // a piece has its own address (#ys-01, #kr-03…): opening one writes it, so the link can be shared; closing clears it
+  const tag = (it) => `${sOf(it.s).code}-${num(it)}`.toLowerCase();
+  const keep = (h) => { try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) { /* file:// or sandboxed frame */ } };
   function openDetail(i) {
     const it = items[i]; if (!it) return;
+    keep('#' + tag(it));
     blocksT.forEach(clearTimeout); blocksT = [];
     dImg.src = it.f; dImg.alt = title(it); dImg.width = it.w; dImg.height = it.h;
     const s = sOf(it.s);
@@ -350,7 +354,7 @@ gl_FragColor=vec4(c,1.);}`;
     detail.querySelector('.gx-close').focus();
   }
   function closeDetail() {
-    detail.classList.remove('is-open'); detailOpen = false;
+    detail.classList.remove('is-open'); detailOpen = false; keep('');
     setTimeout(() => { if (!detailOpen) detail.hidden = true; }, 260);
     const b = list.querySelectorAll('.gx-li')[+detail.dataset.i];
     if (b && !GLOK) b.focus(); else canvas.focus();
@@ -391,6 +395,8 @@ gl_FragColor=vec4(c,1.);}`;
       }
       setSeries(qs.get('s') || 'tout', true);
       if (then) then();
+      const h = location.hash.slice(1).toLowerCase(), at = h ? items.findIndex((it) => tag(it) === h) : -1;
+      if (at > -1) openDetail(at);
     });
     $('.gx-mode').addEventListener('click', () => setDense(!dense));
     $('.gx-sfx').addEventListener('click', (e) => { sfx = !sfx; const b = e.currentTarget; b.setAttribute('aria-pressed', String(sfx)); b.setAttribute('aria-label', sfx ? L.soundOn : L.soundOff); b.title = sfx ? L.soundOn : L.soundOff; if (sfx) blip(660, true); });
