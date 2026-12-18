@@ -794,3 +794,16 @@ html:not(.js) .ctrls{display:none}
 @media (min-width:960px){.cover-copy>.bar{width:calc(200% + 32px)}}
 /* on a phone the page's own name is the title just below: the breadcrumb keeps only the way back */
 @media (max-width:599px){.bc>li:has(>[aria-current]),.bc>li[aria-current]{display:none}.bc>li:nth-last-child(2)::after{content:none}}
+
+/* 07c · Yasser's versions (2026-12-18): the archive of every finished look, as small pictures in columns */
+.vers__set{display:grid;gap:12px}
+.vers__h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font:900 clamp(20px,2.4vw,28px)/1.1 var(--display);text-transform:uppercase}
+.vers__w{columns:4 220px;column-gap:16px;margin:0;padding:0;list-style:none}
+.vers__w--wide{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.vers__w--wide .vers__i{margin:0}
+.vers__i{break-inside:avoid;margin:0 0 18px;display:grid;gap:6px}
+.vers__i img{display:block;width:100%;height:auto;border:2px solid var(--ink);background:var(--ink)}
+.vers__i figcaption{font-size:14px;line-height:1.45;color:var(--ink-2);text-wrap:pretty}
+.vers__i figcaption b{display:block;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.vers__note{font-size:14px;line-height:1.5;color:var(--ink-2);max-width:64ch}
+.vers__h .lab{font:500 12px/1.3 var(--mono);letter-spacing:.14em;color:var(--red-text);text-transform:uppercase}
