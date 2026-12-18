@@ -90,6 +90,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <div class="st-wrap st-chapbar__in">
 <a href="#parcours" data-i18n="bank.nav.map">Le parcours</a>
 <a href="#m1" data-i18n="bank.nav.m1">01 Débuter</a>
+<a href="#m2" data-i18n="bank.nav.m2">02 Au quotidien</a>
 <a href="#m3" data-i18n="bank.nav.m3">03 Défenses</a>
 <a href="#m5" data-i18n="bank.nav.m5">05 Arnaques</a>
 <a href="#m6" data-i18n="bank.nav.m6">06 Acheter</a>
@@ -128,7 +129,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <p class="st-label bq-hud__sl" data-i18n="bank.hud.seals">Les huit sceaux</p>
 <ol class="bq-seals">
 <li><a class="bq-seal" href="#m1" data-bq-seal="m1"><span class="bq-seal__k" aria-hidden="true" lang="ja">始</span><span class="bq-seal__n" dir="ltr">01</span><span class="st-sr" data-i18n="bank.map.mods.0.t">Débuter avec la banque en ligne</span></a></li>
-<li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">月</span><span class="bq-seal__n" dir="ltr">02</span><span class="bq-seal__soon" data-i18n="bank.hud.soon">bientôt</span></span></li>
+<li><a class="bq-seal" href="#m2" data-bq-seal="m2"><span class="bq-seal__k" aria-hidden="true" lang="ja">月</span><span class="bq-seal__n" dir="ltr">02</span><span class="st-sr" data-i18n="bank.map.mods.1.t">L’argent au quotidien</span></a></li>
 <li><a class="bq-seal" href="#m3" data-bq-seal="m3"><span class="bq-seal__k" aria-hidden="true" lang="ja">盾</span><span class="bq-seal__n" dir="ltr">03</span><span class="st-sr" data-i18n="bank.map.mods.2.t">Des défenses solides</span></a></li>
 <li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">機</span><span class="bq-seal__n" dir="ltr">04</span><span class="bq-seal__soon" data-i18n="bank.hud.soon">bientôt</span></span></li>
 <li><a class="bq-seal" href="#m5" data-bq-seal="m5"><span class="bq-seal__k" aria-hidden="true" lang="ja">非</span><span class="bq-seal__n" dir="ltr">05</span><span class="st-sr" data-i18n="bank.map.mods.4.t">Reconnaître les arnaques</span></a></li>
@@ -149,7 +150,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <p class="st-kick"><span class="st-seal st-seal--red" aria-hidden="true" lang="ja">道</span><span data-i18n="bank.map.kicker">/ LE PARCOURS</span></p>
 <h2 class="st-h2" id="path-h" data-i18n="bank.map.title">Huit modules, un réflexe par leçon.</h2>
 </div>
-<p class="st-lead" data-i18n="bank.map.lead">Cinq modules sont ouverts : le départ, les défenses, les arnaques, réagir et le bilan. Les trois autres arrivent.</p>
+<p class="st-lead" data-i18n="bank.map.lead">Sept modules sont ouverts. Le dernier, appareils et connexions, arrive.</p>
 </div>
 <ol class="bq-map">
 <li class="bq-map__m" data-bq-card="m1" style="--i:0">
@@ -159,12 +160,12 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <ul class="bq-map__l"><li data-i18n="bank.map.mods.0.l.0">Guichet, site ou appli</li><li data-i18n="bank.map.mods.0.l.1">Ouvrir son accès</li><li data-i18n="bank.map.mods.0.l.2">Lire son tableau de bord</li><li data-i18n="bank.map.mods.0.l.3">Les alertes</li></ul>
 <a class="bq-map__go" href="#m1"><span data-i18n="bank.map.open">Ouvrir</span><span class="st-sr" data-i18n="bank.map.mods.0.t">Débuter avec la banque en ligne</span><span aria-hidden="true">&nbsp;→</span></a>
 </li>
-<li class="bq-map__m is-soon" style="--i:1">
+<li class="bq-map__m" data-bq-card="m2" style="--i:1">
 <p class="bq-map__n" dir="ltr" aria-hidden="true">02</p>
 <span class="bq-map__seal" aria-hidden="true" lang="ja">月</span>
 <h3 class="bq-map__t" data-i18n="bank.map.mods.1.t">L’argent au quotidien</h3>
-<ul class="bq-map__l"><li data-i18n="bank.map.mods.1.l.0">Virements entre vos comptes</li><li data-i18n="bank.map.mods.1.l.1">Payer quelqu’un sans erreur</li><li data-i18n="bank.map.mods.1.l.2">Factures et prélèvements</li><li data-i18n="bank.map.mods.1.l.3">Le chèque, en sécurité</li></ul>
-<p class="bq-map__soon" data-i18n="bank.hud.soon">bientôt</p>
+<ul class="bq-map__l"><li data-i18n="bank.map.mods.1.l.0">Le virement qui ne revient pas</li><li data-i18n="bank.map.mods.1.l.1">Entre amis, sans se faire avoir</li><li data-i18n="bank.map.mods.1.l.2">Les factures sans piège</li><li data-i18n="bank.map.mods.1.l.3">Le chèque, pas un jouet</li></ul>
+<a class="bq-map__go" href="#m2"><span data-i18n="bank.map.open">Ouvrir</span><span class="st-sr" data-i18n="bank.map.mods.1.t">L’argent au quotidien</span><span aria-hidden="true">&nbsp;→</span></a>
 </li>
 <li class="bq-map__m" data-bq-card="m3" style="--i:2">
 <p class="bq-map__n" dir="ltr" aria-hidden="true">03</p>
@@ -439,6 +440,498 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m1.l.3.ok">Oui. Une alerte informe ; elle ne demande ni clic ni code.</p>
 <p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
 </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="st-sec bq-mod" id="m2" aria-labelledby="m2-h" data-bq-mod="m2">
+<div class="st-wrap">
+<header class="bq-mod__head">
+<div class="bq-mod__copy">
+<p class="bq-mod__num" aria-hidden="true" dir="ltr">02</p>
+<p class="st-kick"><span class="st-seal st-seal--red" aria-hidden="true" lang="ja">月</span><span data-i18n="bank.m2.kicker">/ MODULE 02 · AU QUOTIDIEN</span></p>
+<h2 class="st-h2 bq-mod__h" id="m2-h" data-i18n="bank.m2.title">L’argent du quotidien, sans fausse note.</h2>
+<p class="st-lead" data-i18n="bank.m2.lead">Un loyer à virer, un ami qui demande un coup de main, une facture qui arrive, un chèque qu’on vous réclame « en garantie ». Vous allez envoyer au bon compte, repérer le faux ami, payer une facture sans lien piégé et comprendre ce que signe vraiment un chèque.</p>
+</div>
+<figure class="bq-mod__fig"><img src="img/studio/bank/m2.webp" width="1600" height="882" srcset="img/studio/bank/m2-800.webp 800w, img/studio/bank/m2.webp 1600w" sizes="(min-width:1100px) 560px, 100vw" data-i18n-alt="bank.m2.sceneAlt" alt="Le soir, Yasser vérifie sur son téléphone un numéro de compte écrit sur un papier ; Kūro, sur le bureau, pose la patte sur le papier, chiffre par chiffre." loading="lazy" decoding="async"></figure>
+</header>
+<div class="st-ls bq-ls" data-ls="bank2" data-ls-bar style="--k:4">
+<div class="st-ls__head">
+<div>
+<p class="st-label" data-i18n="bank.common.hud">Chaque bonne réponse : un tampon et 100 XP. Chaque exercice réussi : 50 XP de plus.</p>
+</div>
+<p class="st-ls__pass" data-ls-pass><b data-ls-count>0</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span> <span data-i18n="money.ls.pass">tampons</span></p>
+</div>
+<div class="bq-ls__bar" aria-hidden="true"><i></i></div>
+<div class="st-ls__tabs" role="tablist" data-i18n-aria="bank.m2.tabs" aria-label="Les quatre leçons du module 2">
+<button type="button" class="st-ls__tab" role="tab" id="ls-t-k21" aria-controls="ls-p-k21" aria-selected="true" data-ls-tab="k21">
+<img src="img/studio/bank/l2-1-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+<span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">2.1</bdi></span>
+<span class="st-ls__t" data-i18n="bank.m2.l.0.t">Le virement qui ne revient pas</span>
+<span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>leçon tamponnée</span>
+</button>
+<button type="button" class="st-ls__tab" role="tab" id="ls-t-k22" aria-controls="ls-p-k22" aria-selected="false" data-ls-tab="k22">
+<img src="img/studio/bank/l2-2-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+<span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">2.2</bdi></span>
+<span class="st-ls__t" data-i18n="bank.m2.l.1.t">Entre amis, sans se faire avoir</span>
+<span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>leçon tamponnée</span>
+</button>
+<button type="button" class="st-ls__tab" role="tab" id="ls-t-k23" aria-controls="ls-p-k23" aria-selected="false" data-ls-tab="k23">
+<img src="img/studio/bank/l2-3-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+<span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">2.3</bdi></span>
+<span class="st-ls__t" data-i18n="bank.m2.l.2.t">Les factures sans piège</span>
+<span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>leçon tamponnée</span>
+</button>
+<button type="button" class="st-ls__tab" role="tab" id="ls-t-k24" aria-controls="ls-p-k24" aria-selected="false" data-ls-tab="k24">
+<img src="img/studio/bank/l2-4-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+<span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">2.4</bdi></span>
+<span class="st-ls__t" data-i18n="bank.m2.l.3.t">Le chèque, pas un jouet</span>
+<span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>leçon tamponnée</span>
+</button>
+</div>
+<div class="st-ls__panels">
+<div class="st-ls__panel bq-p" id="ls-p-k21" role="tabpanel" aria-labelledby="ls-t-k21" tabindex="0" data-ls-panel="k21">
+<div class="bq-p__top">
+<figure class="bq-p__fig"><img src="img/studio/bank/l2-1.webp" width="480" height="480" srcset="img/studio/bank/l2-1-240.webp 240w, img/studio/bank/l2-1.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m2.l.0.alt" alt="Kūro, au bord d’une falaise, tend la patte vers une enveloppe ailée qui s’envole déjà hors de portée." loading="lazy" decoding="async"></figure>
+<div class="bq-p__txt">
+<h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">2.1</span> <span data-i18n="bank.m2.l.0.t">Le virement qui ne revient pas</span></h3>
+<p class="st-ls__d" data-i18n="bank.m2.l.0.d">Un virement part en quelques secondes. S’il part au mauvais compte, il peut ne jamais revenir.</p>
+</div>
+</div>
+<div class="bq-w bq-run" data-bq="run" data-bq-id="k21" style="--k:4">
+<div class="bq-run__top">
+<ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+<p class="bq-run__n"><span data-i18n="bank.common.run.step">Étape</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+</div>
+<div class="bq-st" data-step="0" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m2.l.0.steps.0.ask">Votre propriétaire vous dicte son numéro de compte au téléphone, vite, entre deux appels. Vous l’avez tapé. Avant de valider le loyer, que faites-vous ?</p>
+<div class="bq-acct">
+<div class="bq-acct__bal"><p class="st-label" data-i18n="bank.m2.l.0.steps.0.acct.l">Votre compte CCP</p><p class="bq-acct__v"><bdi dir="ltr"><span data-bal="52000">52 000</span> DA</bdi></p></div>
+<p class="bq-acct__in" data-i18n="bank.m2.l.0.steps.0.acct.in">Loyer à envoyer : 15 000 DA</p>
+</div>
+
+<div class="bq-chs" role="group" data-i18n-aria="bank.m2.l.0.steps.0.ask" aria-label="Votre propriétaire vous dicte son numéro de compte au téléphone, vite, entre deux appels. Vous l’avez tapé. Avant de valider le loyer, que faites-vous ?">
+<button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m2.l.0.steps.0.o.0.t">Je valide, j’ai bien écouté</button>
+<button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m2.l.0.steps.0.o.1.t">Je lui demande son relevé d’identité (RIP) par écrit et je compare chiffre par chiffre</button>
+<button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m2.l.0.steps.0.o.2.t">Je reprends un vieux numéro qu’un ami m’avait envoyé « pour ce propriétaire »</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m2.l.0.steps.0.o.0.fb">Un chiffre mal entendu, et le loyer est chez un inconnu. Le propriétaire attend toujours, et vous devez payer une deuxième fois.</p>
+<p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m2.l.0.steps.0.o.1.fb">Oui. Un numéro écrit se compare ; un numéro dicté se devine. Deux minutes de vérification contre 15 000 DA.</p>
+<p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m2.l.0.steps.0.o.2.fb">Un numéro de seconde main peut être ancien, mal recopié, ou celui de quelqu’un d’autre. Il se demande à la personne qui reçoit.</p>
+</div>
+<div class="bq-fx bq-ledger" data-fx-el="ledger" hidden>
+<ol class="bq-ledger__l">
+<li data-seq data-to="37000"><span data-i18n="bank.m2.l.0.steps.0.ledger.0.t">Virement de 15 000 DA vers un compte inconnu</span></li>
+<li data-seq data-to="37000"><span data-i18n="bank.m2.l.0.steps.0.ledger.1.t">Le propriétaire : « Je n’ai rien reçu »</span></li>
+<li data-seq data-to="22000"><span data-i18n="bank.m2.l.0.steps.0.ledger.2.t">Deuxième virement du loyer, au bon compte</span></li>
+</ol>
+<button type="button" class="bq-again" data-rewind data-i18n="bank.common.run.rewind">Rembobiner et rejouer</button>
+</div>
+</div>
+<div class="bq-st" data-step="1" data-st="sort">
+<p class="bq-st__ask" data-i18n="bank.m2.l.0.steps.1.ask">Votre RIP sert à recevoir de l’argent. Votre code, lui, sert à en faire sortir. À qui donnez-vous quoi ?</p>
+<ol class="bq-links">
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.0.steps.1.o.0.t">Mon RIP à mon employeur, pour le salaire</p>
+<div class="bq-vote" data-v="real">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.0.steps.1.lab.real">Je donne</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.0.steps.1.lab.scam">Jamais</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.0.steps.1.o.0.why">C’est fait pour ça : recevoir. Remettez-le à la personne qui paie, pas à un intermédiaire.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.0.steps.1.o.1.t">Le code reçu par SMS, à « l’agent » qui m’appelle</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.0.steps.1.lab.real">Je donne</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.0.steps.1.lab.scam">Jamais</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.0.steps.1.o.1.why">Ce code valide une opération. Quiconque l’a peut faire sortir votre argent.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.0.steps.1.o.2.t">Mon RIP à l’acheteur qui veut me payer mon vélo</p>
+<div class="bq-vote" data-v="real">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.0.steps.1.lab.real">Je donne</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.0.steps.1.lab.scam">Jamais</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.0.steps.1.o.2.why">Pour être payé, il faut bien dire où. Ne le publiez pas pour autant sur une page publique.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.0.steps.1.o.3.t">Mon mot de passe BaridiMob, à un ami qui « s’y connaît »</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.0.steps.1.lab.real">Je donne</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.0.steps.1.lab.scam">Jamais</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.0.steps.1.o.3.why">Avec le mot de passe, on n’aide pas : on remplace. L’appli se règle à deux, téléphone en main, sans rien donner.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.0.steps.1.o.4.t">Une photo de ma carte Edahabia, pour « recevoir un virement »</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.0.steps.1.lab.real">Je donne</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.0.steps.1.lab.scam">Jamais</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.0.steps.1.o.4.why">Pour recevoir, le RIP suffit. Celui qui demande la carte veut payer avec, pas vous payer.</span></p>
+</li>
+</ol>
+<p class="bq-rule" data-st-done hidden data-i18n="bank.m2.l.0.steps.1.done">La règle : le RIP fait entrer l’argent, les codes et la carte le font sortir. On donne le premier à qui vous paie, les autres à personne.</p>
+</div>
+<div class="bq-st" data-step="2" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m2.l.0.steps.2.ask">Trop tard : le virement est parti au mauvais compte. Premier geste ?</p>
+<div class="bq-chs" role="group" data-i18n-aria="bank.m2.l.0.steps.2.ask" aria-label="Trop tard : le virement est parti au mauvais compte. Premier geste ?">
+<button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m2.l.0.steps.2.o.0.t">Je refais le virement, on verra plus tard</button>
+<button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m2.l.0.steps.2.o.1.t">Je contacte tout de suite la poste ou la banque, avec le reçu du virement</button>
+<button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m2.l.0.steps.2.o.2.t">Je publie le RIP sur Facebook pour retrouver la personne</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m2.l.0.steps.2.o.0.fb">Le loyer se paie, oui, mais chaque heure perdue rend le premier virement plus dur à rattraper.</p>
+<p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m2.l.0.steps.2.o.1.fb">Oui. Seul l’organisme peut joindre le compte qui a reçu. Rien n’est garanti, mais plus vous êtes rapide, plus il y a de chances.</p>
+<p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m2.l.0.steps.2.o.2.fb">Les premiers à répondre seront des escrocs qui « récupèrent l’argent » contre des frais.</p>
+</div>
+</div>
+<div class="bq-st bq-st--q" data-step="3" data-st="q">
+<p class="bq-st__kick" data-i18n="bank.common.run.last">Dernière étape : la question qui vaut le tampon.</p>
+<div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">CHEZ NOUS, AILLEURS</span></p><p data-i18n="bank.m2.l.0.where">En Algérie, BaridiMob envoie de l’argent d’un compte CCP vers un autre, à partir de 500 DA, avec des frais de 12 à 24 DA selon le montant (Algerie360, 2026). Les virements vers un compte bancaire passent par d’autres services, et Algérie Poste prévient : de fausses pages en promettent sur les réseaux sociaux. Ailleurs, certaines banques affichent le nom du titulaire avant de valider : quand votre appli le montre, lisez-le.</p></div>
+<div class="st-ls__q" data-ls-q>
+<p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">LA QUESTION</span><span data-i18n="bank.m2.l.0.q">Le numéro de compte du destinataire, vous le prenez…</span></p>
+<div class="st-ls__as">
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m2.l.0.a.0">Dicté au téléphone, c’est plus rapide</button>
+<button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m2.l.0.a.1">Écrit, de la personne elle-même, et comparé chiffre par chiffre</button>
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m2.l.0.a.2">D’une vieille conversation</button>
+</div>
+<div class="st-ls__fb" aria-live="polite">
+<p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m2.l.0.ok">Oui. Un virement se vérifie avant, parce qu’après, il ne dépend plus de vous.</p>
+<p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
+</div>
+</div>
+</div>
+<div class="bq-run__nav">
+<button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">Continuer</button>
+</div>
+<p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">Exercice réussi : +50 XP.</span></p>
+</div>
+</div>
+<div class="st-ls__panel bq-p" id="ls-p-k22" role="tabpanel" aria-labelledby="ls-t-k22" tabindex="0" data-ls-panel="k22">
+<div class="bq-p__top">
+<figure class="bq-p__fig"><img src="img/studio/bank/l2-2.webp" width="480" height="480" srcset="img/studio/bank/l2-2-240.webp 240w, img/studio/bank/l2-2.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m2.l.1.alt" alt="Kūro fait passer une pièce d’or d’un téléphone à l’autre, l’œil fixé sur celui qui la reçoit." loading="lazy" decoding="async"></figure>
+<div class="bq-p__txt">
+<h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">2.2</span> <span data-i18n="bank.m2.l.1.t">Entre amis, sans se faire avoir</span></h3>
+<p class="st-ls__d" data-i18n="bank.m2.l.1.d">Les escrocs ne volent pas que les inconnus. Ils empruntent le visage de vos amis.</p>
+</div>
+</div>
+<div class="bq-w bq-run" data-bq="run" data-bq-id="k22" style="--k:4">
+<div class="bq-run__top">
+<ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+<p class="bq-run__n"><span data-i18n="bank.common.run.step">Étape</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+</div>
+<div class="bq-st" data-step="0" data-st="sort">
+<p class="bq-st__ask" data-i18n="bank.m2.l.1.steps.0.ask">On vous demande de l’argent. Vous envoyez, ou vous vérifiez d’abord ?</p>
+<ol class="bq-links">
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.1.steps.0.o.0.t">Votre frère, en face de vous, vous donne son RIP pour 2 000 DA</p>
+<div class="bq-vote" data-v="real">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.1.steps.0.lab.real">J’envoie</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.1.steps.0.lab.scam">Je vérifie d’abord</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.1.steps.0.o.0.why">Vous voyez la personne, vous voyez le numéro : rien à deviner.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.1.steps.0.o.1.t">Un ami sur WhatsApp : « urgent, envoie 10 000 sur ce nouveau compte, je t’explique après »</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.1.steps.0.lab.real">J’envoie</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.1.steps.0.lab.scam">Je vérifie d’abord</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.1.steps.0.o.1.why">Urgence, nouveau compte, pas d’explication : appelez-le sur son numéro habituel avant tout.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.1.steps.0.o.2.t">L’acheteur de votre téléphone : « envoyez-moi 500 DA pour vérifier que votre compte existe »</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.1.steps.0.lab.real">J’envoie</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.1.steps.0.lab.scam">Je vérifie d’abord</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.1.steps.0.o.2.why">C’est lui qui doit payer. Un vendeur n’envoie jamais d’argent pour être payé.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.1.steps.0.o.3.t">Un SMS : « C’est moi, ta cousine, nouveau numéro. Tu peux m’aider ce soir ? »</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.1.steps.0.lab.real">J’envoie</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.1.steps.0.lab.scam">Je vérifie d’abord</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.1.steps.0.o.3.why">Un nouveau numéro qui demande de l’argent dès le premier message : rappelez l’ancien.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.1.steps.0.o.4.t">Le dîner partagé avec un collègue, qui vous a remis son RIP au bureau</p>
+<div class="bq-vote" data-v="real">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.1.steps.0.lab.real">J’envoie</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.1.steps.0.lab.scam">Je vérifie d’abord</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.1.steps.0.o.4.why">Vous savez qui il est et d’où vient le numéro : l’argent part au bon endroit.</span></p>
+</li>
+</ol>
+<p class="bq-rule" data-st-done hidden data-i18n="bank.m2.l.1.steps.0.done">Le test : si la demande arrive par un nouveau canal, un nouveau numéro ou un nouveau compte, vérifiez par l’ancien.</p>
+</div>
+<div class="bq-st" data-step="1" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m2.l.1.steps.1.ask">Vous vendez votre téléphone. L’acheteur, très poli, propose de payer par « retrait sans carte ». Il vous écrit :</p>
+<div class="bq-acct">
+<div class="bq-acct__bal"><p class="st-label" data-i18n="bank.m2.l.1.steps.1.acct.l">Votre compte CCP</p><p class="bq-acct__v"><bdi dir="ltr"><span data-bal="41000">41 000</span> DA</bdi></p></div>
+<p class="bq-acct__in" data-i18n="bank.m2.l.1.steps.1.acct.in">Vente : un téléphone, 30 000 DA</p>
+</div>
+
+<div class="bq-chat"><p class="bq-bub bq-bub--them"><b class="bq-bub__who" data-i18n="bank.m2.l.1.steps.1.who">L’acheteur</b> <span data-i18n="bank.m2.l.1.steps.1.chat">Faites un retrait sans carte dans votre appli et envoyez-moi le numéro d’opération et le code PIN que vous recevez. Comme ça le paiement est sécurisé 👍</span></p></div>
+<div class="bq-chs" role="group" data-i18n-aria="bank.m2.l.1.steps.1.ask" aria-label="Vous vendez votre téléphone. L’acheteur, très poli, propose de payer par « retrait sans carte ». Il vous écrit :">
+<button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m2.l.1.steps.1.o.0.t">J’envoie les deux, il a l’air sérieux</button>
+<button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m2.l.1.steps.1.o.1.t">J’envoie seulement le numéro d’opération</button>
+<button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m2.l.1.steps.1.o.2.t">Je refuse : virement sur mon RIP ou espèces en main propre</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m2.l.1.steps.1.o.0.fb">Le retrait sans carte sert à sortir de l’argent de VOTRE compte. Avec les deux codes, il retire au distributeur, et garde votre téléphone.</p>
+<p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m2.l.1.steps.1.o.1.fb">Il lui manque le code, il va le réclamer, avec une bonne excuse. Ce service n’est pas fait pour recevoir.</p>
+<p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m2.l.1.steps.1.o.2.fb">Oui. Pour être payé, vous n’avez besoin que de votre RIP. Celui qui vous demande un code veut prendre, pas donner.</p>
+</div>
+<div class="bq-fx bq-ledger" data-fx-el="ledger" hidden>
+<ol class="bq-ledger__l">
+<li data-seq data-to="21000"><span data-i18n="bank.m2.l.1.steps.1.ledger.0.t">19 h 02 : retrait sans carte au distributeur, 20 000 DA</span></li>
+<li data-seq data-to="21000"><span data-i18n="bank.m2.l.1.steps.1.ledger.1.t">19 h 05 : l’acheteur ne répond plus</span></li>
+</ol>
+<button type="button" class="bq-again" data-rewind data-i18n="bank.common.run.rewind">Rembobiner et rejouer</button>
+</div>
+</div>
+<div class="bq-st" data-step="2" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m2.l.1.steps.2.ask">Le compte Facebook de votre ami Samir vous écrit : « envoie-moi 5 000 DA par BaridiMob, je te rends demain, je ne peux pas parler ». Que faites-vous ?</p>
+<div class="bq-chs" role="group" data-i18n-aria="bank.m2.l.1.steps.2.ask" aria-label="Le compte Facebook de votre ami Samir vous écrit : « envoie-moi 5 000 DA par BaridiMob, je te rends demain, je ne peux pas parler ». Que faites-vous ?">
+<button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m2.l.1.steps.2.o.0.t">J’envoie, c’est Samir, je connais sa photo</button>
+<button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m2.l.1.steps.2.o.1.t">Je l’appelle sur son numéro de téléphone habituel</button>
+<button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m2.l.1.steps.2.o.2.t">Je lui pose une question en message pour le tester</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m2.l.1.steps.2.o.0.fb">La photo est celle du compte, pas de la personne qui tape. Un compte piraté écrit à toute la liste d’amis en même temps.</p>
+<p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m2.l.1.steps.2.o.1.fb">Oui. « Je ne peux pas parler » sert justement à empêcher cet appel. Si c’est vraiment lui, il vous remerciera de l’avoir prévenu.</p>
+<p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m2.l.1.steps.2.o.2.fb">Mieux que rien, mais un pirate a lu toutes vos anciennes conversations. Changez de canal : le téléphone.</p>
+</div>
+</div>
+<div class="bq-st bq-st--q" data-step="3" data-st="q">
+<p class="bq-st__kick" data-i18n="bank.common.run.last">Dernière étape : la question qui vaut le tampon.</p>
+<div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">CHEZ NOUS, AILLEURS</span></p><p data-i18n="bank.m2.l.1.where">En Algérie, le retrait sans carte de BaridiMob crée un numéro d’opération et un code PIN par SMS pour retirer jusqu’à 20 000 DA aux distributeurs d’Algérie Poste (Algerie360, 2024) : il sert à retirer votre propre argent, jamais à en recevoir. Ailleurs, les applis entre particuliers changent de nom ; la règle reste la même : on vérifie par un autre canal avant d’envoyer.</p></div>
+<div class="st-ls__q" data-ls-q>
+<p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">LA QUESTION</span><span data-i18n="bank.m2.l.1.q">Un acheteur vous demande un code pour « vous payer ». C’est…</span></p>
+<div class="st-ls__as">
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m2.l.1.a.0">Normal, c’est la sécurité</button>
+<button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m2.l.1.a.1">Un piège : pour être payé, le RIP suffit</button>
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m2.l.1.a.2">Normal si c’est un petit montant</button>
+</div>
+<div class="st-ls__fb" aria-live="polite">
+<p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m2.l.1.ok">Oui. Un code fait sortir l’argent ; on ne le donne pas à celui qui doit en faire entrer.</p>
+<p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
+</div>
+</div>
+</div>
+<div class="bq-run__nav">
+<button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">Continuer</button>
+</div>
+<p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">Exercice réussi : +50 XP.</span></p>
+</div>
+</div>
+<div class="st-ls__panel bq-p" id="ls-p-k23" role="tabpanel" aria-labelledby="ls-t-k23" tabindex="0" data-ls-panel="k23">
+<div class="bq-p__top">
+<figure class="bq-p__fig"><img src="img/studio/bank/l2-3.webp" width="480" height="480" srcset="img/studio/bank/l2-3-240.webp 240w, img/studio/bank/l2-3.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m2.l.2.alt" alt="Kūro examine à la loupe une longue facture ; à côté, une ampoule allumée, un robinet qui goutte et un téléphone qui sonne." loading="lazy" decoding="async"></figure>
+<div class="bq-p__txt">
+<h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">2.3</span> <span data-i18n="bank.m2.l.2.t">Les factures sans piège</span></h3>
+<p class="st-ls__d" data-i18n="bank.m2.l.2.d">Payer une facture depuis son téléphone, c’est pratique. Pour les escrocs aussi.</p>
+</div>
+</div>
+<div class="bq-w bq-run" data-bq="run" data-bq-id="k23" style="--k:4">
+<div class="bq-run__top">
+<ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+<p class="bq-run__n"><span data-i18n="bank.common.run.step">Étape</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+</div>
+<div class="bq-st" data-step="0" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m2.l.2.steps.0.ask">Deux SMS le même jour. Lequel est un piège ?</p>
+<div class="bq-two">
+<div class="bq-two__m"><p class="bq-two__k" aria-hidden="true">A</p>
+<div class="bq-sms bq-sms--sm">
+<p class="bq-msg__top"><span class="bq-msg__ch"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="bank.common.channels.sms">SMS</span></span><b class="bq-msg__from" data-i18n="bank.m2.l.2.steps.0.two.0.f">Électricité</b></p>
+<p class="bq-msg__b" data-i18n="bank.m2.l.2.steps.0.two.0.b">Votre facture du trimestre est disponible. Vous pouvez la régler dans votre application habituelle.</p>
+</div></div>
+<div class="bq-two__m"><p class="bq-two__k" aria-hidden="true">B</p>
+<div class="bq-sms bq-sms--sm">
+<p class="bq-msg__top"><span class="bq-msg__ch"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="bank.common.channels.sms">SMS</span></span><b class="bq-msg__from" data-i18n="bank.m2.l.2.steps.0.two.1.f">Électricité-Info</b></p>
+<p class="bq-msg__b" data-i18n="bank.m2.l.2.steps.0.two.1.b">Coupure ce soir à 18 h. Réglez 3 850 DA ici : elec-paiement-dz.com</p>
+</div></div>
+</div>
+<div class="bq-chs" role="group" data-i18n-aria="bank.m2.l.2.steps.0.ask" aria-label="Deux SMS le même jour. Lequel est un piège ?">
+<button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m2.l.2.steps.0.o.0.t">Le message A</button>
+<button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m2.l.2.steps.0.o.1.t">Le message B</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m2.l.2.steps.0.o.0.fb">A ne presse pas et ne donne pas de lien : il vous renvoie vers votre appli. Regardez B.</p>
+<p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m2.l.2.steps.0.o.1.fb">B : une coupure « ce soir », un montant, un lien. La peur du noir pour vous faire taper votre carte sur un faux site. Même face à A, on paie en ouvrant soi-même l’appli.</p>
+</div>
+</div>
+<div class="bq-st" data-step="1" data-st="order">
+<p class="bq-st__ask" data-i18n="bank.m2.l.2.steps.1.ask">Payez la facture sans piège. Touchez les gestes dans l’ordre.</p>
+<ol class="bq-order">
+<li><button type="button" class="bq-ord" data-ord="2" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m2.l.2.steps.1.o.2.t">Taper la référence imprimée sur la facture papier</span></button></li>
+<li><button type="button" class="bq-ord" data-ord="4" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m2.l.2.steps.1.o.4.t">Confirmer, puis garder le reçu</span></button></li>
+<li><button type="button" class="bq-ord" data-ord="0" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m2.l.2.steps.1.o.0.t">Ouvrir moi-même l’appli officielle, jamais depuis un lien</span></button></li>
+<li><button type="button" class="bq-ord" data-ord="3" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m2.l.2.steps.1.o.3.t">Vérifier le nom du fournisseur et le montant</span></button></li>
+<li><button type="button" class="bq-ord" data-ord="1" aria-pressed="false"><b class="bq-ord__n" aria-hidden="true" dir="ltr" data-ord-n></b><span class="bq-ord__t" data-i18n="bank.m2.l.2.steps.1.o.1.t">Choisir le fournisseur dans la liste de l’appli</span></button></li>
+</ol>
+<p class="bq-meter"><span data-i18n="bank.m2.l.2.steps.1.meter">Gestes placés</span> <b data-bq-n>0</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-ow="1" hidden data-i18n="bank.m2.l.2.steps.1.o.1.w">D’abord être dans la vraie appli : une fausse page a aussi une liste de fournisseurs.</p>
+<p class="bq-fb bq-fb--no" data-ow="2" hidden data-i18n="bank.m2.l.2.steps.1.o.2.w">La référence se tape une fois le bon fournisseur choisi.</p>
+<p class="bq-fb bq-fb--no" data-ow="3" hidden data-i18n="bank.m2.l.2.steps.1.o.3.w">On vérifie ce qui s’affiche après avoir tapé la référence, juste avant de confirmer.</p>
+<p class="bq-fb bq-fb--no" data-ow="4" hidden data-i18n="bank.m2.l.2.steps.1.o.4.w">Le dernier geste : on ne confirme qu’après avoir tout vérifié.</p>
+<p class="bq-rule" data-st-done hidden data-i18n="bank.m2.l.2.steps.1.done">Ouvrir soi-même, choisir, taper, vérifier, confirmer. Le reçu est votre preuve si la facture revient.</p>
+</div>
+</div>
+<div class="bq-st" data-step="2" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m2.l.2.steps.2.ask">On sonne. Un homme en gilet dit venir « encaisser la facture en retard », en espèces, tout de suite. Il n’a pas de reçu officiel.</p>
+<div class="bq-chs" role="group" data-i18n-aria="bank.m2.l.2.steps.2.ask" aria-label="On sonne. Un homme en gilet dit venir « encaisser la facture en retard », en espèces, tout de suite. Il n’a pas de reçu officiel.">
+<button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m2.l.2.steps.2.o.0.t">Je paie pour éviter la coupure</button>
+<button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m2.l.2.steps.2.o.1.t">Je refuse poliment et je paie par l’appli ou à l’agence</button>
+<button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m2.l.2.steps.2.o.2.t">Je lui donne ma carte pour qu’il paie avec son terminal</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m2.l.2.steps.2.o.0.fb">Sans reçu, rien ne prouve que vous avez payé. La facture, elle, reste due.</p>
+<p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m2.l.2.steps.2.o.1.fb">Oui. Vous payez par un chemin que vous connaissez, et vous gardez la preuve. Si vous doutez, appelez l’agence par son numéro sur la facture.</p>
+<p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m2.l.2.steps.2.o.2.fb">Votre carte dans la main d’un inconnu, loin de vos yeux : le pire des trois.</p>
+</div>
+</div>
+<div class="bq-st bq-st--q" data-step="3" data-st="q">
+<p class="bq-st__kick" data-i18n="bank.common.run.last">Dernière étape : la question qui vaut le tampon.</p>
+<div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">CHEZ NOUS, AILLEURS</span></p><p data-i18n="bank.m2.l.2.where">En Algérie, les factures d’électricité et de gaz se paient dans BaridiMob avec la carte Edahabia (Algerie360, 2025), et dans les applis de certaines banques. Ailleurs, on parle de prélèvement automatique : pratique, à condition de lire chaque mois ce qui part.</p></div>
+<div class="st-ls__q" data-ls-q>
+<p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">LA QUESTION</span><span data-i18n="bank.m2.l.2.q">Un SMS annonce une coupure ce soir avec un lien pour payer. Vous…</span></p>
+<div class="st-ls__as">
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m2.l.2.a.0">Cliquez vite, il reste peu de temps</button>
+<button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m2.l.2.a.1">Ignorez le lien et ouvrez vous-même votre appli</button>
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m2.l.2.a.2">Répondez pour demander un délai</button>
+</div>
+<div class="st-ls__fb" aria-live="polite">
+<p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m2.l.2.ok">Oui. Une vraie facture vous attend dans l’appli ; un faux lien vous attend dans le SMS.</p>
+<p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
+</div>
+</div>
+</div>
+<div class="bq-run__nav">
+<button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">Continuer</button>
+</div>
+<p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">Exercice réussi : +50 XP.</span></p>
+</div>
+</div>
+<div class="st-ls__panel bq-p" id="ls-p-k24" role="tabpanel" aria-labelledby="ls-t-k24" tabindex="0" data-ls-panel="k24">
+<div class="bq-p__top">
+<figure class="bq-p__fig"><img src="img/studio/bank/l2-4.webp" width="480" height="480" srcset="img/studio/bank/l2-4-240.webp 240w, img/studio/bank/l2-4.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m2.l.3.alt" alt="Kūro, la langue entre les dents, trace au stylo-plume un trait qui ferme l’espace vide d’un chèque ; un tampon attend à côté." loading="lazy" decoding="async"></figure>
+<div class="bq-p__txt">
+<h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">2.4</span> <span data-i18n="bank.m2.l.3.t">Le chèque, pas un jouet</span></h3>
+<p class="st-ls__d" data-i18n="bank.m2.l.3.d">Un chèque n’est pas une promesse : c’est de l’argent, payable le jour où on le présente.</p>
+</div>
+</div>
+<div class="bq-w bq-run" data-bq="run" data-bq-id="k24" style="--k:4">
+<div class="bq-run__top">
+<ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+<p class="bq-run__n"><span data-i18n="bank.common.run.step">Étape</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+</div>
+<div class="bq-st" data-step="0" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m2.l.3.steps.0.ask">Pour la caution, le propriétaire veut un chèque « de garantie » daté dans trois mois. Vous n’avez que 9 000 DA sur le compte. Il le dépose demain. Que se passe-t-il ?</p>
+<div class="bq-acct">
+<div class="bq-acct__bal"><p class="st-label" data-i18n="bank.m2.l.3.steps.0.acct.l">Votre compte</p><p class="bq-acct__v"><bdi dir="ltr"><span data-bal="9000">9 000</span> DA</bdi></p></div>
+<p class="bq-acct__in" data-i18n="bank.m2.l.3.steps.0.acct.in">Chèque de 45 000 DA, daté dans trois mois</p>
+</div>
+
+<div class="bq-chs" role="group" data-i18n-aria="bank.m2.l.3.steps.0.ask" aria-label="Pour la caution, le propriétaire veut un chèque « de garantie » daté dans trois mois. Vous n’avez que 9 000 DA sur le compte. Il le dépose demain. Que se passe-t-il ?">
+<button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m2.l.3.steps.0.o.0.t">La banque attend la date écrite</button>
+<button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m2.l.3.steps.0.o.1.t">Il est payable tout de suite : sans provision, c’est un chèque sans provision</button>
+<button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m2.l.3.steps.0.o.2.t">Rien, un chèque de garantie ne s’encaisse pas</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m2.l.3.steps.0.o.0.fb">Non. Le chèque se paie quand il est présenté, même avant la date. La date « dans trois mois » ne vous protège pas.</p>
+<p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m2.l.3.steps.0.o.1.fb">Oui. Et un chèque sans provision, c’est une interdiction bancaire et, de mauvaise foi, une affaire pénale. N’écrivez jamais un chèque que le compte ne couvre pas.</p>
+<p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m2.l.3.steps.0.o.2.fb">« De garantie » n’existe que dans la conversation. Pour la banque, c’est un chèque comme un autre.</p>
+</div>
+</div>
+<div class="bq-st" data-step="1" data-st="sort">
+<p class="bq-st__ask" data-i18n="bank.m2.l.3.steps.1.ask">Avec un chéquier : ce qu’on fait, ce qu’on ne fait jamais.</p>
+<ol class="bq-links">
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.3.steps.1.o.0.t">Écrire le montant en chiffres et en lettres, puis barrer l’espace vide</p>
+<div class="bq-vote" data-v="real">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.3.steps.1.lab.real">Oui</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.3.steps.1.lab.scam">Jamais</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.3.steps.1.o.0.why">Un espace vide, c’est une place pour ajouter un zéro.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.3.steps.1.o.1.t">Signer un chèque en blanc « pour qu’il mette le bon montant »</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.3.steps.1.lab.real">Oui</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.3.steps.1.lab.scam">Jamais</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.3.steps.1.o.1.why">Vous signez pour un montant que vous ne connaissez pas.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.3.steps.1.o.2.t">Faire un chèque aujourd’hui pour un salaire qui arrive jeudi</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.3.steps.1.lab.real">Oui</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.3.steps.1.lab.scam">Jamais</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.3.steps.1.o.2.why">S’il est présenté mercredi, il est sans provision. Le chèque suit l’argent, jamais l’inverse.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.3.steps.1.o.3.t">Noter chaque chèque sur le talon : date, montant, à qui</p>
+<div class="bq-vote" data-v="real">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.3.steps.1.lab.real">Oui</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.3.steps.1.lab.scam">Jamais</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.3.steps.1.o.3.why">Vous savez ce qui peut encore sortir du compte, et quand.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m2.l.3.steps.1.o.4.t">Laisser le chéquier dans la boîte à gants de la voiture</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m2.l.3.steps.1.lab.real">Oui</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m2.l.3.steps.1.lab.scam">Jamais</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">Bien vu.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">Raté.</b> <span data-i18n="bank.m2.l.3.steps.1.o.4.why">Un chéquier volé, c’est une signature à imiter et des chèques à votre nom.</span></p>
+</li>
+</ol>
+<p class="bq-rule" data-st-done hidden data-i18n="bank.m2.l.3.steps.1.done">Le chèque est de l’argent signé. On le traite comme des billets : rempli en entier, noté, rangé.</p>
+</div>
+<div class="bq-st" data-step="2" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m2.l.3.steps.2.ask">La banque vous écrit : un de vos chèques est revenu impayé, vous avez un court délai pour régulariser. Que faites-vous ?</p>
+<div class="bq-chs" role="group" data-i18n-aria="bank.m2.l.3.steps.2.ask" aria-label="La banque vous écrit : un de vos chèques est revenu impayé, vous avez un court délai pour régulariser. Que faites-vous ?">
+<button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m2.l.3.steps.2.o.0.t">J’attends, ça finira par s’arranger</button>
+<button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m2.l.3.steps.2.o.1.t">Je demande au bénéficiaire de déchirer le chèque</button>
+<button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m2.l.3.steps.2.o.2.t">Je remets l’argent sur le compte tout de suite et je vais voir ma banque</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m2.l.3.steps.2.o.0.fb">Le délai passé, l’interdiction tombe et le dossier peut partir en justice.</p>
+<p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m2.l.3.steps.2.o.1.fb">Le refus de paiement est déjà enregistré par la banque. Déchirer le papier n’efface rien.</p>
+<p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m2.l.3.steps.2.o.2.fb">Oui. Régulariser dans le délai, c’est la porte de sortie prévue par la loi. Demandez à votre banque le délai exact et la marche à suivre.</p>
+</div>
+</div>
+<div class="bq-st bq-st--q" data-step="3" data-st="q">
+<p class="bq-st__kick" data-i18n="bank.common.run.last">Dernière étape : la question qui vaut le tampon.</p>
+<div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">CHEZ NOUS, AILLEURS</span></p><p data-i18n="bank.m2.l.3.where">En Algérie, émettre de mauvaise foi un chèque sans provision est puni par l’article 374 du Code pénal (un à cinq ans de prison), et un chèque se paie à sa présentation, même avant la date écrite (Algerie360). Le « chèque de garantie » reste courant pour une location ou un achat à crédit : refusez-le si votre compte ne couvre pas le montant aujourd’hui. Les délais exacts se demandent à votre banque ; ailleurs, les règles du chèque changent d’un pays à l’autre.</p></div>
+<div class="st-ls__q" data-ls-q>
+<p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">LA QUESTION</span><span data-i18n="bank.m2.l.3.q">Un chèque daté dans trois mois, présenté demain, est…</span></p>
+<div class="st-ls__as">
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m2.l.3.a.0">Refusé jusqu’à la date</button>
+<button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m2.l.3.a.1">Payable tout de suite</button>
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m2.l.3.a.2">Sans valeur</button>
+</div>
+<div class="st-ls__fb" aria-live="polite">
+<p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m2.l.3.ok">Oui. La date écrite ne retient pas la banque : seul l’argent sur le compte compte.</p>
+<p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>Pas tout à fait. Relisez, puis réessayez.</p>
+</div>
+</div>
+</div>
+<div class="bq-run__nav">
+<button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">Continuer</button>
+</div>
+<p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">Exercice réussi : +50 XP.</span></p>
 </div>
 </div>
 </div>
@@ -2776,7 +3269,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <section class="st-sec bq-fin" aria-labelledby="fin-h" data-bq-fin hidden>
 <div class="st-wrap bq-fin__in">
 <span class="bq-fin__seal" aria-hidden="true" lang="ja">最</span>
-<div><h2 class="st-h2" id="fin-h" data-i18n="bank.fin.t">Six modules sur huit : bravo.</h2><p class="st-lead" data-i18n="bank.fin.d">Les deux suivants arrivent : les virements et les appareils. Votre carnet vous attendra ici.</p></div>
+<div><h2 class="st-h2" id="fin-h" data-i18n="bank.fin.t">Sept modules sur huit : bravo.</h2><p class="st-lead" data-i18n="bank.fin.d">Le dernier arrive : vos appareils et vos connexions. Votre carnet vous attendra ici.</p></div>
 </div>
 </section>
 
@@ -2794,6 +3287,11 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <li id="ref-ems"><cite lang="fr" dir="ltr">Algérie360, 10 décembre 2024. Arnaques répétitives à la livraison : la société EMS alerte les adeptes de l’achat en ligne.</cite> <a data-ref href="https://www.algerie360.com/arnaques-repetitives-a-la-livraison-la-societe-ems-alerte-les-adeptes-de-lachat-en-ligne/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(nouvel onglet)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
 <li id="ref-baridipay"><cite lang="fr" dir="ltr">Algérie360, juin 2025. Algérie Poste lance Baridi Pay, une nouvelle solution de paiement mobile par QR code.</cite> <a data-ref href="https://www.algerie360.com/algerie-poste-lance-baridi-pay-une-nouvelle-solution-paiement-mobile-par-qr-code/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(nouvel onglet)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
 <li id="ref-frais"><cite lang="fr" dir="ltr">Algérie360, 26 octobre 2026. Carte Edahabia et BaridiMob : tous les frais d’Algérie Poste en 2026.</cite> <a data-ref href="https://www.algerie360.com/frais-carte-edahabia-baridimob-2026/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(nouvel onglet)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
+<li id="ref-ccp"><cite lang="fr" dir="ltr">Algérie360, 23 janvier 2026. Algérie Poste : quelles sont les conditions pour transférer de l’argent via l’application BaridiMob ?</cite> <a data-ref href="https://www.algerie360.com/algerie-poste-quelles-sont-conditions-pour-transferer-de-largent-via-lapplication-baridimob/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(nouvel onglet)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
+<li id="ref-ccpbank"><cite lang="fr" dir="ltr">Algérie360, 2 septembre 2026. Transferts d’argent CCP vers les comptes bancaires : Algérie Poste met en garde.</cite> <a data-ref href="https://www.algerie360.com/transferts-dargent-ccp-vers-les-comptes-bancaires-algerie-poste-met-en-garde/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(nouvel onglet)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
+<li id="ref-cardless"><cite lang="fr" dir="ltr">Algérie360, 5 mars 2024. CardLess de BaridiMob : comment retirer de l’argent sans la carte Edahabia.</cite> <a data-ref href="https://www.algerie360.com/cardless-de-baridimob-comment-retirer-de-largent-sans-la-carte-edahabia/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(nouvel onglet)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
+<li id="ref-sonelgaz"><cite lang="fr" dir="ltr">Algérie360, 14 juillet 2025. Algérie Poste lance le paiement des factures Sonelgaz via BaridiMob.</cite> <a data-ref href="https://www.algerie360.com/algerie-poste-lance-le-paiement-des-factures-sonelgaz-via-baridimob/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(nouvel onglet)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
+<li id="ref-cheque"><cite lang="fr" dir="ltr">Algérie360, 3 décembre 2026. Chèque sans provision en Algérie : délais, interdiction bancaire et sanctions.</cite> <a data-ref href="https://www.algerie360.com/cheque-sans-provision-algerie-delais-interdiction-sanctions/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(nouvel onglet)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
 <li id="ref-applepay"><cite lang="fr" dir="ltr">Apple. Pays et régions compatibles avec Apple Pay (lu le 18 décembre 2026).</cite> <a data-ref href="https://support.apple.com/fr-afri/102775" target="_blank" rel="noopener" dir="ltr">support.apple.com<span class="st-sr" data-i18n="bank.refs.newTab">(nouvel onglet)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
 </ol>
 </div></div>
@@ -2861,6 +3359,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <a href="#carnet"><span class="st-menu__n" aria-hidden="true" lang="ja">印</span><span data-i18n="bank.hud.title">Votre carnet</span></a>
 <a href="#parcours"><span class="st-menu__n" aria-hidden="true" lang="ja">道</span><span data-i18n="bank.nav.map">Le parcours</span></a>
 <a href="#m1"><span class="st-menu__n" aria-hidden="true" lang="ja">始</span><span data-i18n="bank.nav.m1">01 Débuter</span></a>
+<a href="#m2"><span class="st-menu__n" aria-hidden="true" lang="ja">月</span><span data-i18n="bank.nav.m2">02 Au quotidien</span></a>
 <a href="#m3"><span class="st-menu__n" aria-hidden="true" lang="ja">盾</span><span data-i18n="bank.nav.m3">03 Défenses</span></a>
 <a href="#m5"><span class="st-menu__n" aria-hidden="true" lang="ja">非</span><span data-i18n="bank.nav.m5">05 Arnaques</span></a>
 <a href="#m6"><span class="st-menu__n" aria-hidden="true" lang="ja">市</span><span data-i18n="bank.nav.m6">06 Acheter</span></a>

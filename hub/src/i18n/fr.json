@@ -9912,6 +9912,7 @@
       "aria": "Le cours de banque en ligne",
       "map": "Le parcours",
       "m1": "01 Débuter",
+      "m2": "02 Au quotidien",
       "m3": "03 Défenses",
       "m5": "05 Arnaques",
       "m6": "06 Acheter",
@@ -9954,7 +9955,7 @@
     "map": {
       "kicker": "/ LE PARCOURS",
       "title": "Huit modules, un réflexe par leçon.",
-      "lead": "Cinq modules sont ouverts : le départ, les défenses, les arnaques, réagir et le bilan. Les trois autres arrivent.",
+      "lead": "Sept modules sont ouverts. Le dernier, appareils et connexions, arrive.",
       "open": "Ouvrir",
       "mods": [
         {
@@ -9969,10 +9970,10 @@
         {
           "t": "L’argent au quotidien",
           "l": [
-            "Virements entre vos comptes",
-            "Payer quelqu’un sans erreur",
-            "Factures et prélèvements",
-            "Le chèque, en sécurité"
+            "Le virement qui ne revient pas",
+            "Entre amis, sans se faire avoir",
+            "Les factures sans piège",
+            "Le chèque, pas un jouet"
           ]
         },
         {
@@ -10663,6 +10664,370 @@
             "Redémarrer encore et encore"
           ],
           "ok": "Oui. Si c’est une panne, vous aurez perdu dix minutes ; si c’est un détournement, vous aurez sauvé le compte."
+        }
+      ]
+    },
+    "m2": {
+      "kicker": "/ MODULE 02 · AU QUOTIDIEN",
+      "title": "L’argent du quotidien, sans fausse note.",
+      "lead": "Un loyer à virer, un ami qui demande un coup de main, une facture qui arrive, un chèque qu’on vous réclame « en garantie ». Vous allez envoyer au bon compte, repérer le faux ami, payer une facture sans lien piégé et comprendre ce que signe vraiment un chèque.",
+      "sceneAlt": "Le soir, Yasser vérifie sur son téléphone un numéro de compte écrit sur un papier ; Kūro, sur le bureau, pose la patte sur le papier, chiffre par chiffre.",
+      "tabs": "Les quatre leçons du module 2",
+      "l": [
+        {
+          "t": "Le virement qui ne revient pas",
+          "alt": "Kūro, au bord d’une falaise, tend la patte vers une enveloppe ailée qui s’envole déjà hors de portée.",
+          "d": "Un virement part en quelques secondes. S’il part au mauvais compte, il peut ne jamais revenir.",
+          "steps": [
+            {
+              "ask": "Votre propriétaire vous dicte son numéro de compte au téléphone, vite, entre deux appels. Vous l’avez tapé. Avant de valider le loyer, que faites-vous ?",
+              "acct": {
+                "l": "Votre compte CCP",
+                "in": "Loyer à envoyer : 15 000 DA"
+              },
+              "o": [
+                {
+                  "t": "Je valide, j’ai bien écouté",
+                  "fb": "Un chiffre mal entendu, et le loyer est chez un inconnu. Le propriétaire attend toujours, et vous devez payer une deuxième fois."
+                },
+                {
+                  "t": "Je lui demande son relevé d’identité (RIP) par écrit et je compare chiffre par chiffre",
+                  "fb": "Oui. Un numéro écrit se compare ; un numéro dicté se devine. Deux minutes de vérification contre 15 000 DA."
+                },
+                {
+                  "t": "Je reprends un vieux numéro qu’un ami m’avait envoyé « pour ce propriétaire »",
+                  "fb": "Un numéro de seconde main peut être ancien, mal recopié, ou celui de quelqu’un d’autre. Il se demande à la personne qui reçoit."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "Virement de 15 000 DA vers un compte inconnu"
+                },
+                {
+                  "t": "Le propriétaire : « Je n’ai rien reçu »"
+                },
+                {
+                  "t": "Deuxième virement du loyer, au bon compte"
+                }
+              ]
+            },
+            {
+              "ask": "Votre RIP sert à recevoir de l’argent. Votre code, lui, sert à en faire sortir. À qui donnez-vous quoi ?",
+              "lab": {
+                "real": "Je donne",
+                "scam": "Jamais"
+              },
+              "o": [
+                {
+                  "t": "Mon RIP à mon employeur, pour le salaire",
+                  "why": "C’est fait pour ça : recevoir. Remettez-le à la personne qui paie, pas à un intermédiaire."
+                },
+                {
+                  "t": "Le code reçu par SMS, à « l’agent » qui m’appelle",
+                  "why": "Ce code valide une opération. Quiconque l’a peut faire sortir votre argent."
+                },
+                {
+                  "t": "Mon RIP à l’acheteur qui veut me payer mon vélo",
+                  "why": "Pour être payé, il faut bien dire où. Ne le publiez pas pour autant sur une page publique."
+                },
+                {
+                  "t": "Mon mot de passe BaridiMob, à un ami qui « s’y connaît »",
+                  "why": "Avec le mot de passe, on n’aide pas : on remplace. L’appli se règle à deux, téléphone en main, sans rien donner."
+                },
+                {
+                  "t": "Une photo de ma carte Edahabia, pour « recevoir un virement »",
+                  "why": "Pour recevoir, le RIP suffit. Celui qui demande la carte veut payer avec, pas vous payer."
+                }
+              ],
+              "done": "La règle : le RIP fait entrer l’argent, les codes et la carte le font sortir. On donne le premier à qui vous paie, les autres à personne."
+            },
+            {
+              "ask": "Trop tard : le virement est parti au mauvais compte. Premier geste ?",
+              "o": [
+                {
+                  "t": "Je refais le virement, on verra plus tard",
+                  "fb": "Le loyer se paie, oui, mais chaque heure perdue rend le premier virement plus dur à rattraper."
+                },
+                {
+                  "t": "Je contacte tout de suite la poste ou la banque, avec le reçu du virement",
+                  "fb": "Oui. Seul l’organisme peut joindre le compte qui a reçu. Rien n’est garanti, mais plus vous êtes rapide, plus il y a de chances."
+                },
+                {
+                  "t": "Je publie le RIP sur Facebook pour retrouver la personne",
+                  "fb": "Les premiers à répondre seront des escrocs qui « récupèrent l’argent » contre des frais."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "En Algérie, BaridiMob envoie de l’argent d’un compte CCP vers un autre, à partir de 500 DA, avec des frais de 12 à 24 DA selon le montant (Algerie360, 2026). Les virements vers un compte bancaire passent par d’autres services, et Algérie Poste prévient : de fausses pages en promettent sur les réseaux sociaux. Ailleurs, certaines banques affichent le nom du titulaire avant de valider : quand votre appli le montre, lisez-le.",
+          "q": "Le numéro de compte du destinataire, vous le prenez…",
+          "a": [
+            "Dicté au téléphone, c’est plus rapide",
+            "Écrit, de la personne elle-même, et comparé chiffre par chiffre",
+            "D’une vieille conversation"
+          ],
+          "ok": "Oui. Un virement se vérifie avant, parce qu’après, il ne dépend plus de vous."
+        },
+        {
+          "t": "Entre amis, sans se faire avoir",
+          "alt": "Kūro fait passer une pièce d’or d’un téléphone à l’autre, l’œil fixé sur celui qui la reçoit.",
+          "d": "Les escrocs ne volent pas que les inconnus. Ils empruntent le visage de vos amis.",
+          "steps": [
+            {
+              "ask": "On vous demande de l’argent. Vous envoyez, ou vous vérifiez d’abord ?",
+              "lab": {
+                "real": "J’envoie",
+                "scam": "Je vérifie d’abord"
+              },
+              "o": [
+                {
+                  "t": "Votre frère, en face de vous, vous donne son RIP pour 2 000 DA",
+                  "why": "Vous voyez la personne, vous voyez le numéro : rien à deviner."
+                },
+                {
+                  "t": "Un ami sur WhatsApp : « urgent, envoie 10 000 sur ce nouveau compte, je t’explique après »",
+                  "why": "Urgence, nouveau compte, pas d’explication : appelez-le sur son numéro habituel avant tout."
+                },
+                {
+                  "t": "L’acheteur de votre téléphone : « envoyez-moi 500 DA pour vérifier que votre compte existe »",
+                  "why": "C’est lui qui doit payer. Un vendeur n’envoie jamais d’argent pour être payé."
+                },
+                {
+                  "t": "Un SMS : « C’est moi, ta cousine, nouveau numéro. Tu peux m’aider ce soir ? »",
+                  "why": "Un nouveau numéro qui demande de l’argent dès le premier message : rappelez l’ancien."
+                },
+                {
+                  "t": "Le dîner partagé avec un collègue, qui vous a remis son RIP au bureau",
+                  "why": "Vous savez qui il est et d’où vient le numéro : l’argent part au bon endroit."
+                }
+              ],
+              "done": "Le test : si la demande arrive par un nouveau canal, un nouveau numéro ou un nouveau compte, vérifiez par l’ancien."
+            },
+            {
+              "ask": "Vous vendez votre téléphone. L’acheteur, très poli, propose de payer par « retrait sans carte ». Il vous écrit :",
+              "acct": {
+                "l": "Votre compte CCP",
+                "in": "Vente : un téléphone, 30 000 DA"
+              },
+              "chat": "Faites un retrait sans carte dans votre appli et envoyez-moi le numéro d’opération et le code PIN que vous recevez. Comme ça le paiement est sécurisé 👍",
+              "who": "L’acheteur",
+              "o": [
+                {
+                  "t": "J’envoie les deux, il a l’air sérieux",
+                  "fb": "Le retrait sans carte sert à sortir de l’argent de VOTRE compte. Avec les deux codes, il retire au distributeur, et garde votre téléphone."
+                },
+                {
+                  "t": "J’envoie seulement le numéro d’opération",
+                  "fb": "Il lui manque le code, il va le réclamer, avec une bonne excuse. Ce service n’est pas fait pour recevoir."
+                },
+                {
+                  "t": "Je refuse : virement sur mon RIP ou espèces en main propre",
+                  "fb": "Oui. Pour être payé, vous n’avez besoin que de votre RIP. Celui qui vous demande un code veut prendre, pas donner."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "19 h 02 : retrait sans carte au distributeur, 20 000 DA"
+                },
+                {
+                  "t": "19 h 05 : l’acheteur ne répond plus"
+                }
+              ]
+            },
+            {
+              "ask": "Le compte Facebook de votre ami Samir vous écrit : « envoie-moi 5 000 DA par BaridiMob, je te rends demain, je ne peux pas parler ». Que faites-vous ?",
+              "o": [
+                {
+                  "t": "J’envoie, c’est Samir, je connais sa photo",
+                  "fb": "La photo est celle du compte, pas de la personne qui tape. Un compte piraté écrit à toute la liste d’amis en même temps."
+                },
+                {
+                  "t": "Je l’appelle sur son numéro de téléphone habituel",
+                  "fb": "Oui. « Je ne peux pas parler » sert justement à empêcher cet appel. Si c’est vraiment lui, il vous remerciera de l’avoir prévenu."
+                },
+                {
+                  "t": "Je lui pose une question en message pour le tester",
+                  "fb": "Mieux que rien, mais un pirate a lu toutes vos anciennes conversations. Changez de canal : le téléphone."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "En Algérie, le retrait sans carte de BaridiMob crée un numéro d’opération et un code PIN par SMS pour retirer jusqu’à 20 000 DA aux distributeurs d’Algérie Poste (Algerie360, 2024) : il sert à retirer votre propre argent, jamais à en recevoir. Ailleurs, les applis entre particuliers changent de nom ; la règle reste la même : on vérifie par un autre canal avant d’envoyer.",
+          "q": "Un acheteur vous demande un code pour « vous payer ». C’est…",
+          "a": [
+            "Normal, c’est la sécurité",
+            "Un piège : pour être payé, le RIP suffit",
+            "Normal si c’est un petit montant"
+          ],
+          "ok": "Oui. Un code fait sortir l’argent ; on ne le donne pas à celui qui doit en faire entrer."
+        },
+        {
+          "t": "Les factures sans piège",
+          "alt": "Kūro examine à la loupe une longue facture ; à côté, une ampoule allumée, un robinet qui goutte et un téléphone qui sonne.",
+          "d": "Payer une facture depuis son téléphone, c’est pratique. Pour les escrocs aussi.",
+          "steps": [
+            {
+              "ask": "Deux SMS le même jour. Lequel est un piège ?",
+              "two": [
+                {
+                  "f": "Électricité",
+                  "b": "Votre facture du trimestre est disponible. Vous pouvez la régler dans votre application habituelle."
+                },
+                {
+                  "f": "Électricité-Info",
+                  "b": "Coupure ce soir à 18 h. Réglez 3 850 DA ici : elec-paiement-dz.com"
+                }
+              ],
+              "o": [
+                {
+                  "t": "Le message A",
+                  "fb": "A ne presse pas et ne donne pas de lien : il vous renvoie vers votre appli. Regardez B."
+                },
+                {
+                  "t": "Le message B",
+                  "fb": "B : une coupure « ce soir », un montant, un lien. La peur du noir pour vous faire taper votre carte sur un faux site. Même face à A, on paie en ouvrant soi-même l’appli."
+                }
+              ]
+            },
+            {
+              "ask": "Payez la facture sans piège. Touchez les gestes dans l’ordre.",
+              "meter": "Gestes placés",
+              "o": [
+                {
+                  "t": "Ouvrir moi-même l’appli officielle, jamais depuis un lien"
+                },
+                {
+                  "t": "Choisir le fournisseur dans la liste de l’appli",
+                  "w": "D’abord être dans la vraie appli : une fausse page a aussi une liste de fournisseurs."
+                },
+                {
+                  "t": "Taper la référence imprimée sur la facture papier",
+                  "w": "La référence se tape une fois le bon fournisseur choisi."
+                },
+                {
+                  "t": "Vérifier le nom du fournisseur et le montant",
+                  "w": "On vérifie ce qui s’affiche après avoir tapé la référence, juste avant de confirmer."
+                },
+                {
+                  "t": "Confirmer, puis garder le reçu",
+                  "w": "Le dernier geste : on ne confirme qu’après avoir tout vérifié."
+                }
+              ],
+              "done": "Ouvrir soi-même, choisir, taper, vérifier, confirmer. Le reçu est votre preuve si la facture revient."
+            },
+            {
+              "ask": "On sonne. Un homme en gilet dit venir « encaisser la facture en retard », en espèces, tout de suite. Il n’a pas de reçu officiel.",
+              "o": [
+                {
+                  "t": "Je paie pour éviter la coupure",
+                  "fb": "Sans reçu, rien ne prouve que vous avez payé. La facture, elle, reste due."
+                },
+                {
+                  "t": "Je refuse poliment et je paie par l’appli ou à l’agence",
+                  "fb": "Oui. Vous payez par un chemin que vous connaissez, et vous gardez la preuve. Si vous doutez, appelez l’agence par son numéro sur la facture."
+                },
+                {
+                  "t": "Je lui donne ma carte pour qu’il paie avec son terminal",
+                  "fb": "Votre carte dans la main d’un inconnu, loin de vos yeux : le pire des trois."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "En Algérie, les factures d’électricité et de gaz se paient dans BaridiMob avec la carte Edahabia (Algerie360, 2025), et dans les applis de certaines banques. Ailleurs, on parle de prélèvement automatique : pratique, à condition de lire chaque mois ce qui part.",
+          "q": "Un SMS annonce une coupure ce soir avec un lien pour payer. Vous…",
+          "a": [
+            "Cliquez vite, il reste peu de temps",
+            "Ignorez le lien et ouvrez vous-même votre appli",
+            "Répondez pour demander un délai"
+          ],
+          "ok": "Oui. Une vraie facture vous attend dans l’appli ; un faux lien vous attend dans le SMS."
+        },
+        {
+          "t": "Le chèque, pas un jouet",
+          "alt": "Kūro, la langue entre les dents, trace au stylo-plume un trait qui ferme l’espace vide d’un chèque ; un tampon attend à côté.",
+          "d": "Un chèque n’est pas une promesse : c’est de l’argent, payable le jour où on le présente.",
+          "steps": [
+            {
+              "ask": "Pour la caution, le propriétaire veut un chèque « de garantie » daté dans trois mois. Vous n’avez que 9 000 DA sur le compte. Il le dépose demain. Que se passe-t-il ?",
+              "acct": {
+                "l": "Votre compte",
+                "in": "Chèque de 45 000 DA, daté dans trois mois"
+              },
+              "o": [
+                {
+                  "t": "La banque attend la date écrite",
+                  "fb": "Non. Le chèque se paie quand il est présenté, même avant la date. La date « dans trois mois » ne vous protège pas."
+                },
+                {
+                  "t": "Il est payable tout de suite : sans provision, c’est un chèque sans provision",
+                  "fb": "Oui. Et un chèque sans provision, c’est une interdiction bancaire et, de mauvaise foi, une affaire pénale. N’écrivez jamais un chèque que le compte ne couvre pas."
+                },
+                {
+                  "t": "Rien, un chèque de garantie ne s’encaisse pas",
+                  "fb": "« De garantie » n’existe que dans la conversation. Pour la banque, c’est un chèque comme un autre."
+                }
+              ]
+            },
+            {
+              "ask": "Avec un chéquier : ce qu’on fait, ce qu’on ne fait jamais.",
+              "lab": {
+                "real": "Oui",
+                "scam": "Jamais"
+              },
+              "o": [
+                {
+                  "t": "Écrire le montant en chiffres et en lettres, puis barrer l’espace vide",
+                  "why": "Un espace vide, c’est une place pour ajouter un zéro."
+                },
+                {
+                  "t": "Signer un chèque en blanc « pour qu’il mette le bon montant »",
+                  "why": "Vous signez pour un montant que vous ne connaissez pas."
+                },
+                {
+                  "t": "Faire un chèque aujourd’hui pour un salaire qui arrive jeudi",
+                  "why": "S’il est présenté mercredi, il est sans provision. Le chèque suit l’argent, jamais l’inverse."
+                },
+                {
+                  "t": "Noter chaque chèque sur le talon : date, montant, à qui",
+                  "why": "Vous savez ce qui peut encore sortir du compte, et quand."
+                },
+                {
+                  "t": "Laisser le chéquier dans la boîte à gants de la voiture",
+                  "why": "Un chéquier volé, c’est une signature à imiter et des chèques à votre nom."
+                }
+              ],
+              "done": "Le chèque est de l’argent signé. On le traite comme des billets : rempli en entier, noté, rangé."
+            },
+            {
+              "ask": "La banque vous écrit : un de vos chèques est revenu impayé, vous avez un court délai pour régulariser. Que faites-vous ?",
+              "o": [
+                {
+                  "t": "J’attends, ça finira par s’arranger",
+                  "fb": "Le délai passé, l’interdiction tombe et le dossier peut partir en justice."
+                },
+                {
+                  "t": "Je demande au bénéficiaire de déchirer le chèque",
+                  "fb": "Le refus de paiement est déjà enregistré par la banque. Déchirer le papier n’efface rien."
+                },
+                {
+                  "t": "Je remets l’argent sur le compte tout de suite et je vais voir ma banque",
+                  "fb": "Oui. Régulariser dans le délai, c’est la porte de sortie prévue par la loi. Demandez à votre banque le délai exact et la marche à suivre."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "En Algérie, émettre de mauvaise foi un chèque sans provision est puni par l’article 374 du Code pénal (un à cinq ans de prison), et un chèque se paie à sa présentation, même avant la date écrite (Algerie360). Le « chèque de garantie » reste courant pour une location ou un achat à crédit : refusez-le si votre compte ne couvre pas le montant aujourd’hui. Les délais exacts se demandent à votre banque ; ailleurs, les règles du chèque changent d’un pays à l’autre.",
+          "q": "Un chèque daté dans trois mois, présenté demain, est…",
+          "a": [
+            "Refusé jusqu’à la date",
+            "Payable tout de suite",
+            "Sans valeur"
+          ],
+          "ok": "Oui. La date écrite ne retient pas la banque : seul l’argent sur le compte compte."
         }
       ]
     },
@@ -12149,8 +12514,8 @@
       ]
     },
     "fin": {
-      "t": "Six modules sur huit : bravo.",
-      "d": "Les deux suivants arrivent : les virements et les appareils. Votre carnet vous attendra ici."
+      "t": "Sept modules sur huit : bravo.",
+      "d": "Le dernier arrive : vos appareils et vos connexions. Votre carnet vous attendra ici."
     },
     "refs": {
       "kicker": "/ SOURCES",

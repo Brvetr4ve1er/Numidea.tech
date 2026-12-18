@@ -1523,7 +1523,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 78.2 * MB; // 2026-12-18: 77.7 -> 78.2 MB (measured 78.14), the banking course's module 6: its four games and five pictures
+  const TOTAL = 78.7 * MB; // 2026-12-18: 78.2 -> 78.7 MB (measured 78.59), the banking course's module 2: its four games and five pictures
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
