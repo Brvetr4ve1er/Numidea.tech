@@ -800,7 +800,7 @@
     "see": "Voir aussi",
     "bible": "La bible (en anglais)",
     "codex": {
-      "k": "/ LE CODEX · ONZE ENTRÉES",
+      "k": "/ LE CODEX · TREIZE ENTRÉES",
       "aria": "Le codex du studio",
       "lead": "Les noms qui reviennent sur ce site, et ce qu’ils désignent. Ouvrez une entrée ; chacune mène à l’endroit où la chose existe.",
       "e": {
@@ -866,6 +866,18 @@
           "t": "CARNET",
           "d": "Le projet qui tient la bible des personnages : un rig de vingt images, douze visages, six poses. Ce que Yasser et Kūro ont le droit d’être y est écrit.",
           "go": "La bible des personnages (en anglais)"
+        },
+        "fil": {
+          "n": "Le fil d’or",
+          "t": "MYTHE",
+          "d": "Chaque travail est un fil, de l’idée à la livraison. Il ne brille que pour qui le tient d’un bout à l’autre ; passé de main en main, il casse. Tiens le fil.",
+          "go": "Le lire dans l’épisode 0"
+        },
+        "calam": {
+          "n": "Les calamités",
+          "t": "RUMEUR",
+          "d": "Un travail abandonné ne disparaît pas : il descend sous la ville et attend. On ne le combat pas. On le comprend, puis on le renoue.",
+          "go": "Les chercher sur la carte"
         }
       }
     },

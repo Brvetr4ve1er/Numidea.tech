@@ -800,7 +800,7 @@
     "see": "See also",
     "bible": "The bible (in English)",
     "codex": {
-      "k": "/ THE CODEX · ELEVEN ENTRIES",
+      "k": "/ THE CODEX · THIRTEEN ENTRIES",
       "aria": "The studio’s codex",
       "lead": "The names that keep coming back on this site, and what they stand for. Open an entry; each one leads to the place where the thing lives.",
       "e": {
@@ -866,6 +866,18 @@
           "t": "NOTEBOOK",
           "d": "The project that holds the character bible: a rig of twenty frames, twelve faces, six poses. What Yasser and Kūro are allowed to be is written there.",
           "go": "The character bible (in English)"
+        },
+        "fil": {
+          "n": "The golden thread",
+          "t": "MYTH",
+          "d": "Every work is a thread, from the idea to the delivery. It shines only for whoever holds it end to end; passed hand to hand, it snaps. Hold the thread.",
+          "go": "Read it in episode 0"
+        },
+        "calam": {
+          "n": "The calamities",
+          "t": "RUMOUR",
+          "d": "Abandoned work doesn’t disappear: it sinks under the city and waits. You don’t fight it. You understand it, then tie it back.",
+          "go": "Look for them on the map"
         }
       }
     },
