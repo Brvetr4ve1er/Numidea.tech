@@ -392,7 +392,7 @@ const SYS_CEIL = {   // [hex, breakpoints], measured 2026-11-28; 2026-11-30: bre
   'hub/style.css': [0, 5], 'hub/css/studio.css': [0, 0], 'hub/css/monde.css': [0, 2], 'hub/css/manuel.css': [0, 1], 'hub/css/web3-labs.css': [0, 0],   /* 2026-11-30: the Studio's sheet cut in five (scripts/lib/studio-sheets.mjs): its 7 shared out, 8 now because one 1200 query holds rules of both the shell and Le monde's piece, so it is written in each */
   'assets/styles.css': [3, 12],   /* 2026-11-30: 1500 joined the system (the wide-screen step), so 1500 and 1499 stop counting: 15 -> 12 (374, navbar round two's phone tab labels, still counts) */
   'comptoir/comptoir.css': [3, 0],
-  'assets/menu/menu.css': [2, 0], 'hub/css/lanterne.css': [45, 2], 'hub/css/carte.css': [6, 4], 'hub/css/episode.css': [12, 0],
+  'assets/menu/menu.css': [2, 0], 'hub/css/lanterne.css': [45, 2], 'hub/css/carte.css': [6, 4], 'hub/css/episode.css': [12, 0], 'hub/css/season.css': [0, 0],
 };
 for (const [sheet, [hexCeil, bpCeil]] of Object.entries(SYS_CEIL)) {
   const css = readFileSync(join(ROOT, sheet), 'utf8').replace(/\/\* @tokens begin[\s\S]*?\/\* @tokens end \*\//, '').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -415,7 +415,7 @@ for (const [sheet, [hexCeil, bpCeil]] of Object.entries(SYS_CEIL)) {
 const SHAPE_CEIL = {   // [drop px, radius px], measured 2026-11-30 when the drops and corners moved onto tokens
   'hub/style.css': [2, 2], 'hub/css/studio.css': [0, 12], 'hub/css/monde.css': [0, 0], 'hub/css/manuel.css': [0, 3], 'hub/css/web3-labs.css': [0, 0],   /* 2026-11-30: the Studio's [2, 17] shared out by the split */
   'assets/styles.css': [1, 9], 'comptoir/comptoir.css': [0, 1],
-  'assets/menu/menu.css': [10, 2], 'hub/css/lanterne.css': [39, 6], 'hub/css/carte.css': [14, 7], 'hub/css/episode.css': [0, 16],
+  'assets/menu/menu.css': [10, 2], 'hub/css/lanterne.css': [39, 6], 'hub/css/carte.css': [14, 7], 'hub/css/episode.css': [0, 16], 'hub/css/season.css': [0, 0],
 };
 for (const [sheet, [dropCeil, radCeil]] of Object.entries(SHAPE_CEIL)) {
   const css = readFileSync(join(ROOT, sheet), 'utf8').replace(/\/\* @tokens begin[\s\S]*?\/\* @tokens end \*\//, '').replace(/\/\*[\s\S]*?\*\//g, '');

@@ -6545,6 +6545,7 @@
       "lore": "Free courses: brand, money, web3, nomad life, games. The Lantern is a night bookshop in the world of Numidea, and each atlas there is a course: you pick a district, settle a situation, do the exercise, and the decision goes into the journal. Nothing leaves here until you press.",
       "fiction": "The Lantern is an invented bookshop: it exists only at night, on this site.",
       "heroCta": "See the free courses",
+      "seasonCta": "New: Season 01, knowledge you play",
       "heroStart": "First visit? Start here: your brand, before the logo.",
       "heroAlt": "The Lantern Bookshop at night: under the red-and-cream striped awning, a giant open book on the counter and a lit lantern; Yasser sits reading an atlas by the stall, Kūro sleeps on the counter, the town’s towers under a starry sky.",
       "rayonsK": "/ THE SHELVES",
@@ -9860,6 +9861,158 @@
       "lead": "Short episodes with Kūro in the studio. Each one finished earns Encre.",
       "noscript": "This episode needs JavaScript. The Librairie’s books read without it.",
       "skip": "Skip to the episode"
+    },
+    "season": {
+      "title": "Season 01 · CRYPTO / NEW GAME+ · The Lanterne Bookshop",
+      "desc": "Playable knowledge: each episode is a four-page casebook where you act. Episodes 00 and 06: trusting a payment, and scams that imitate a voice, a face or a service. Free.",
+      "mast": "Season 01",
+      "skip": "Go to the episode",
+      "kicker": "Lanterne · Season 01 · CRYPTO / NEW GAME+",
+      "h1": "Playable knowledge",
+      "lead": "Each episode is a casebook: four pages, and each one makes you act. A card is earned at the test, never by a click. Everything is simulated: no wallet, no real transaction.",
+      "noscript": "The tests are played with JavaScript. Each episode’s pages can be read without it.",
+      "ui": {
+        "eps": "Episodes",
+        "soon": "Soon",
+        "pages": "Pages",
+        "cards": "Cards",
+        "passed": "passed",
+        "pageN": "Page",
+        "prev": "Previous page",
+        "next": "Next page",
+        "print": "Print the episode’s manual",
+        "case": "The card case",
+        "caseLead": "One card per episode. You earn it at the casebook’s test, and keep it on this device.",
+        "manual": "Field manual",
+        "method": "The method",
+        "model": "Kūro’s answer",
+        "recall": "To remember",
+        "def": "Key idea",
+        "locked": "To earn",
+        "got": "Earned",
+        "kuroAlt": "Kūro, the bookshop’s cat, stamps a file."
+      },
+      "law": {
+        "h": "What the law says in Algeria",
+        "p1": "According to the Algerian press of 29 July 2025, Law no. 25-10 of 24 July 2025 bans issuing, buying, selling, holding and using crypto-assets, mining them and promoting them. Reported penalties go up to one year in prison and a fine.",
+        "p2": "This season does not teach you to buy or to trade. It teaches you to recognise the traps, which arrive by SMS, by phone and by video.",
+        "note": "A press summary, not legal advice. Sources read on 14/12/2026:"
+      },
+      "ep": {
+        "00": {
+          "sub": "Money, trust and digital literacy",
+          "card": "Field Pass",
+          "cardDef": "A payment has gone through when the money shows up in the receiving account, not when someone says they sent it.",
+          "cardRecall": "A client shows you a « payment sent » screenshot. Where do you look before you deliver?",
+          "cardLock": "Pass the test on page 2, The Trust Problem."
+        },
+        "06": {
+          "sub": "Scams, phishing and manipulation",
+          "card": "Scam Radar",
+          "cardDef": "A real request never needs your code, a secret or your money right now. You check through a path you chose.",
+          "cardRecall": "You’re pressed to pay or give a code: where do you check?",
+          "cardLock": "Pass the test on page 4, Phantom Hunt."
+        },
+        "01": {
+          "sub": "Blockchain and shared ledgers"
+        },
+        "02": {
+          "sub": "Bitcoin, mining and consensus"
+        },
+        "03": {
+          "sub": "Ethereum and smart contracts"
+        },
+        "04": {
+          "sub": "Wallets, private keys and custody"
+        },
+        "05": {
+          "sub": "Exchanges, stablecoins and markets"
+        },
+        "07": {
+          "sub": "Risk management and final test"
+        }
+      },
+      "p": {
+        "00-1": {
+          "t": "Get your field notebook.",
+          "b1": "An episode is a four-page casebook. Each page makes you do something: sort, check, decide. A mistake costs nothing: you read what would happen, then why.",
+          "b2": "At the end of an episode, a test with no hints. Pass it and you get the episode’s card and Encre, once. The field manual fills with what you learned, and prints.",
+          "b3": "Start with the calibration (page 3) if you don’t know where to begin."
+        },
+        "00-2": {
+          "t": "A payment « sent » is not a payment received: learn to check it."
+        },
+        "00-3": {
+          "t": "Five questions, no penalty: they tell you where to start.",
+          "go00": "Start with page 2, The Trust Problem: checking that a payment really went through.",
+          "go06": "Start with episode 06, Ghost Signal: scams come before everything else.",
+          "goAll": "You have the basics: go straight to the tests.",
+          "score": "Right answers"
+        },
+        "00-4": {
+          "t": "Earn the card and print your manual.",
+          "b1": "The Field Pass card is earned at the test on page 2. Your manual holds each passed test’s method and Kūro’s answer."
+        },
+        "06-1": {
+          "t": "A message pretends to be a service: sort it."
+        },
+        "06-2": {
+          "t": "Spot the scam before the click: urgency, fake gains, a link that imitates the real one."
+        },
+        "06-3": {
+          "t": "A copied voice, face or logo: look at the request, not the picture."
+        },
+        "06-4": {
+          "t": "The chapter’s test: the first ten minutes after a scam."
+        }
+      },
+      "cal": {
+        "0": {
+          "ask": "A client shows a « payment sent » screenshot. Has the payment gone through?",
+          "o": {
+            "0": "Yes, the screenshot proves it",
+            "1": "When the money is in my account",
+            "2": "Yes, if there’s a reference"
+          },
+          "why": "A screenshot can be faked; only your account counts."
+        },
+        "1": {
+          "ask": "Who keeps the ledger of your bank account?",
+          "o": {
+            "0": "You, with your receipts",
+            "1": "Nobody, it’s automatic",
+            "2": "The bank"
+          },
+          "why": "The bank keeps the ledger: that is the trust you place in it."
+        },
+        "2": {
+          "ask": "Sending 10,000 DA costs a 2% fee, taken from the amount. How much does the other person get?",
+          "o": {
+            "0": "9,800 DA",
+            "1": "10,000 DA",
+            "2": "9,980 DA"
+          },
+          "why": "2% of 10,000 is 200 DA taken off."
+        },
+        "3": {
+          "ask": "An SMS: your account will be blocked in an hour, with a link. First move?",
+          "o": {
+            "0": "I click to check",
+            "1": "I open my bank’s app myself",
+            "2": "I reply STOP to the SMS"
+          },
+          "why": "You check through a path you chose, never the link."
+        },
+        "4": {
+          "ask": "Your brother’s voice asks for the code you got by SMS. You…",
+          "o": {
+            "0": "Give the code, it’s his voice",
+            "1": "Ask him for a password",
+            "2": "Call him back on his number"
+          },
+          "why": "A voice can be copied; a code is never given."
+        }
+      }
     }
   },
   "door": {
