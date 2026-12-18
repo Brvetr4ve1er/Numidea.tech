@@ -596,7 +596,8 @@ console.log('offer: the h1 and its two buttons inside the screen, fr/en/ar at 32
    to 1250 on an iPad in landscape; the hero and the plate left the home); (b) the home's height, fr, fonts loaded, held at what was
    measured plus 5%: phone 390 and tablet 768 (a ceiling to lower, never to raise); (c) no sideways scroll at
    the tablet widths; (d) the fixed + sticky chrome at most 25% of a 390x664 phone with the estimator open */
-const HOME_H = { 390: 14698, 768: 13820 };   // 2026-12-07 (owner's choice): 768 for the case stack's scroll runway (its nine cases pinned for 340svh): measured 13,778, + 40px. Before: 12,327
+const HOME_H = { 390: 19917, 768: 15535 };   // 2026-12-18 (owner's choice): owner's home picks (open FAQ cards, services bento, logos, contact card) + HUD bar: measured 19,877 and 15,495 after the 7aqpy0 merge, + 40px. Before: 14,698 / 13,820
+// (was:) const HOME_H = { 390: 14698, 768: 13820 };   // 2026-12-07 (owner's choice): 768 for the case stack's scroll runway (its nine cases pinned for 340svh): measured 13,778, + 40px. Before: 12,327
 // (was:) const HOME_H = { 390: 14698, 768: 12327 };   // 2026-12-06 (owner's choice): the new home hero (title card, terminal, letter) and the dawn prologue under it: measured 14,658 and 12,287, + 40px. Before: 14,146 / 11,689
 // (was:) 2026-11-30: 768 + 7px, the rewritten premise copy (owner's voice) and navbar round two; 2026-11-29: + the Tr4velerz shop window under the portals (owner pick, store survey round 2; stacked on phones like the gates): measured 14,106 and 11,642, + 40px. Before: 13,600 / 11,290
 // (was:) 2026-11-29: measured 13,556 and 11,246 (+44px) with the dock cast in the page flow under 960 (review) and the tablet hero; before: 13,370 / 11,221
