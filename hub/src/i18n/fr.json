@@ -1,7 +1,7 @@
 {
   "ui": {
-    "title": "Studio web et logiciel à Bordj Bou Arréridj | Numidea Labs",
-    "desc": "Numidea Labs, studio à Bordj Bou Arréridj : sites, applications, automatisations et identités, conçus et codés par les mêmes mains. L’Aperçu est gratuit.",
+    "title": "L’Atelier, le studio créatif | Numidea Labs",
+    "desc": "Les coulisses de Numidea Labs : marques, illustrations, personnages et dossiers clients. Prix, Aperçu et contact : à la porte principale.",
     "skip": "Aller au contenu",
     "ogAlt": "Numidea Labs — le studio : une illustration d’un toit à l’aube, un homme avec sa tasse de café et un chat noir"
   },
@@ -34,13 +34,13 @@
     "skipL": "Passer l’intro"
   },
   "hero": {
-    "kicker": "/ STUDIO WEB ET LOGICIEL · BORDJ BOU ARRÉRIDJ · FR·EN·AR",
-    "h1a": "Votre idée.",
-    "h1b": "Une seule main.",
-    "h1c": "Votre logiciel.",
-    "sub": "Sites, applications, automatisations et identités, conçus et codés par les mêmes mains. L’Aperçu : votre page d’accueil, avant de payer.",
-    "cta1": "Demander mon Aperçu gratuit",
-    "cta2": "Estimer mon projet",
+    "kicker": "/ L’ATELIER · LE STUDIO CRÉATIF · BORDJ BOU ARRÉRIDJ",
+    "h1a": "Des marques.",
+    "h1b": "Des images.",
+    "h1c": "Des histoires.",
+    "sub": "Ici, le studio montre comment il crée : identités, illustrations, personnages et dossiers clients, pièce par pièce. Pour commander un site, c’est la porte principale.",
+    "cta1": "Voir les travaux",
+    "cta2": "La porte principale",
     "aside": "nuit courte. travail net.",
     "mood": "/ HUMEUR DU JOUR",
     "live": "● EN DIRECT",
@@ -725,9 +725,9 @@
     "winAlt": "Kūro assis sur une pile de papiers pliés près d’une fenêtre de nuit, à côté d’un tampon rouge et d’un café."
   },
   "contact": {
-    "kicker": "/ 11 · ON EN PARLE · PAR ÉCRIT",
-    "title": "La porte est ouverte. Écrivez.",
-    "lead": "Choisissez votre canal. Réponse le jour ouvré suivant. L’Aperçu, lui, est prêt cinq jours ouvrés après réception de votre contenu.",
+    "kicker": "/ 11 · POUR COMMANDER",
+    "title": "Un projet ? Par ici.",
+    "lead": "Devis, Aperçu gratuit et contact se font sur la page d’accueil du studio : une seule adresse à retenir. Réponse le jour ouvré suivant.",
     "hours": "Dimanche–jeudi, 9h–18h · messages seulement : la visio de l’Aperçu se fixe par message",
     "waK": "WHATSAPP · +213 672 41 25 78",
     "wa": "WhatsApp",
@@ -739,7 +739,9 @@
     "sign": "salut.",
     "aside": "Kūro lit aussi les messages.",
     "place": "LA PORTE",
-    "sceneAlt": "La porte de l’atelier ouverte la nuit : Yasser, dans l’encadrement, lève une pancarte ; Kūro attend sur le seuil."
+    "sceneAlt": "La porte de l’atelier ouverte la nuit : Yasser, dans l’encadrement, lève une pancarte ; Kūro attend sur le seuil.",
+    "main": "Aller à la porte principale",
+    "mainK": "NUMEDIALAB.DEV · LA PORTE PRINCIPALE"
   },
   "doors": {
     "aria": "Trois chemins dans le studio",
@@ -748,8 +750,8 @@
     "a": {
       "k": "01 · LE JOUR",
       "t": "Je veux un site",
-      "d": "Un Aperçu gratuit avant de payer, les prix publiés, des travaux livrés, un contact direct.",
-      "go": "Demander mon Aperçu gratuit",
+      "d": "Prix publiés, Aperçu gratuit avant de payer, contact direct : tout se passe à la porte principale du studio.",
+      "go": "Aller à la porte principale",
       "preview": "L’Aperçu",
       "pricing": "Les prix",
       "work": "Les travaux",
@@ -777,7 +779,7 @@
       "buyBrand": "la marque",
       "buyWeb3": "le web3"
     },
-    "title": "Trois portes. Laquelle est la vôtre ?"
+    "title": "Par où commencer ?"
   },
   "start": {
     "kicker": "/ COMMENCER ICI",
