@@ -33,3 +33,8 @@
 .logos{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
 .logos li{display:grid;place-items:center;padding:10px 14px;background:#fff;border:1.5px solid var(--line)}
 .logos img{width:auto;height:44px}
+.bs-logo{width:min(100%,260px);height:auto;border:0}
+.sw--red{background:#C1272D;color:#fff}
+.sw--steel{background:#3D3F42;color:#fff}
+.sw--grey{background:#A7AEB5;color:#1E2023}
+.sw--pale{background:#F2F3F5;color:#1E2023}
