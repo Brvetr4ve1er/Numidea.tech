@@ -577,6 +577,8 @@ const REF_HOSTS = new Set(['doi.org',
   'help.figma.com', 'www.postgresql.org',
   // the banking course's sources (2026-11-21): the Algerian press and agency pages that report Algérie Poste's and the DGSN's warnings
   'observalgerie.com', 'www.algerie360.com', 'www.aps.dz',
+  // its module 6 (2026-12-18): Apple's own list of the countries where Apple Pay is offered
+  'support.apple.com',
   // the web3 expansion's nine source lists (2026-11-21, web3x/SPEC.md §6: every URL fetched on 2026-11-20/21; documentation
   // pages, standards, regulators, the projects' own docs as cited, never a product or trading page)
   'a16zfrontier.com', 'aave.com', 'bitcoin.org', 'blog.ethereum.org', 'cosmwasm.github.io', 'csrc.nist.gov', 'developer.bitcoin.org',

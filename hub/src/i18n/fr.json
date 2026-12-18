@@ -9914,6 +9914,7 @@
       "m1": "01 Débuter",
       "m3": "03 Défenses",
       "m5": "05 Arnaques",
+      "m6": "06 Acheter",
       "m7": "07 Réagir",
       "m8": "08 Le bilan",
       "refs": "Sources",
@@ -10004,9 +10005,9 @@
         {
           "t": "Achats en ligne et carte",
           "l": [
-            "Débit, crédit, virtuelle",
-            "Portefeuilles numériques",
-            "Payer sans piège",
+            "La bonne carte pour payer",
+            "Qui voit votre carte ?",
+            "La boutique trop belle",
             "Bloquer, plafonner"
           ]
         },
@@ -11062,6 +11063,391 @@
         }
       ]
     },
+    "m6": {
+      "kicker": "/ MODULE 06 · ACHETER",
+      "title": "Acheter en ligne, garder sa carte.",
+      "lead": "Un prix trop beau, un vendeur pressé, une carte qui touche tout votre salaire. Vous allez choisir la bonne carte, voir ce que le marchand reçoit vraiment, déjouer une fausse boutique et régler votre carte avant d’en avoir besoin.",
+      "sceneAlt": "La nuit, Yasser devant une boutique en ligne sur son ordinateur hésite, une carte à la main ; Kūro, assis sur un colis, lève la patte comme pour dire « attends ».",
+      "tabs": "Les quatre leçons du module 6",
+      "l": [
+        {
+          "t": "La bonne carte pour payer",
+          "alt": "Kūro à côté d’une balance : d’un côté une grosse carte enchaînée à un coffre, de l’autre une petite carte avec une bourse ; il montre la petite.",
+          "d": "Toutes les cartes paient. Elles ne perdent pas toutes la même chose quand ça tourne mal.",
+          "steps": [
+            {
+              "ask": "Deux amies se font voler 30 000 DA sur leur carte, le même jour. Sara paie avec une carte de débit, Nour avec une carte de crédit. La banque enquête deux semaines. Laquelle n’a plus de quoi payer son loyer ?",
+              "o": [
+                {
+                  "t": "Nour, la carte de crédit",
+                  "fb": "L’inverse. La carte de crédit dépense d’abord l’argent de la banque ; Nour conteste avant d’avoir payé quoi que ce soit."
+                },
+                {
+                  "t": "Sara, la carte de débit",
+                  "fb": "Oui. Une carte de débit prend votre argent tout de suite : pendant l’enquête, c’est votre compte qui est vide. Avec une carte de crédit, c’est d’abord l’argent de la banque qui manque."
+                },
+                {
+                  "t": "Les deux pareil",
+                  "fb": "Le vol est le même, pas l’attente. Pendant l’enquête, une seule des deux a son propre argent bloqué."
+                }
+              ]
+            },
+            {
+              "ask": "Vous avez deux cartes : celle du compte où tombe le salaire, et une carte « tampon » sur laquelle vous ne mettez que le montant de l’achat. Laquelle pour chaque paiement ?",
+              "lab": {
+                "real": "Carte du salaire",
+                "scam": "Carte tampon"
+              },
+              "o": [
+                {
+                  "t": "Les courses à la caisse de la supérette",
+                  "why": "Vous êtes là, la carte ne quitte pas votre main, le code reste dans votre tête."
+                },
+                {
+                  "t": "Un casque à 4 900 DA sur un site découvert ce soir",
+                  "why": "Un site inconnu : si ça tourne mal, il ne trouve que les 4 900 DA que vous y avez mis."
+                },
+                {
+                  "t": "Un « essai gratuit » qui demande votre carte",
+                  "why": "Gratuit, puis payant tous les mois si vous oubliez. Sur une carte presque vide, l’abonnement oublié échoue au lieu de vous vider."
+                },
+                {
+                  "t": "La facture d’électricité sur le site officiel, adresse tapée vous-même",
+                  "why": "Un service que vous connaissez, une adresse que vous avez tapée : la carte habituelle convient."
+                },
+                {
+                  "t": "Des pièces pour un jeu, depuis un lien vu dans une pub",
+                  "why": "Un lien de pub, un vendeur inconnu, un achat impulsif : exactement le cas du tampon."
+                }
+              ],
+              "done": "La règle : là où vous connaissez le vendeur, la carte habituelle ; partout ailleurs, une carte qui ne peut pas perdre plus que l’achat."
+            },
+            {
+              "ask": "Votre carte tampon : combien d’argent y laissez-vous ?",
+              "o": [
+                {
+                  "t": "Beaucoup, pour ne jamais rater un achat",
+                  "fb": "Alors ce n’est plus un tampon : c’est une deuxième carte du salaire, avec les mêmes risques."
+                },
+                {
+                  "t": "Juste le montant du prochain achat, versé juste avant",
+                  "fb": "Oui. Une carte presque vide déçoit l’escroc : il n’y a rien à prendre."
+                },
+                {
+                  "t": "Rien, et je donne son numéro au vendeur par message",
+                  "fb": "Un numéro de carte ne s’envoie jamais par message, même vide. Le jour où vous la rechargez, il sert."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "En Algérie, la carte Edahabia puise directement dans le compte CCP, et la plupart des cartes CIB dans le compte bancaire : ce sont des cartes de débit. Le tampon se fait donc à la main, avec un second compte ou une seconde carte presque vide. Ailleurs, une carte de crédit ou une carte virtuelle à usage unique joue ce rôle.",
+          "q": "Pour un premier achat sur un site inconnu, la carte la plus sûre est…",
+          "a": [
+            "Celle du salaire, elle a toujours assez",
+            "Une carte sur laquelle il n’y a que le prix de l’achat",
+            "Une photo de la carte envoyée au vendeur"
+          ],
+          "ok": "Oui. Ce qui n’est pas sur la carte ne peut pas être volé."
+        },
+        {
+          "t": "Qui voit votre carte ?",
+          "alt": "Kūro tient un téléphone dont l’écran montre un motif carré noir et blanc ; derrière lui, une carte reste rangée dans un petit portefeuille fermé.",
+          "d": "Chaque façon de payer donne quelque chose au marchand. Certaines lui donnent votre carte entière.",
+          "steps": [
+            {
+              "ask": "Touchez une façon de payer, puis ce que le marchand reçoit.",
+              "pairs": [
+                {
+                  "a": "Carte tapée sur un site",
+                  "b": "Le numéro, la date et le code au dos"
+                },
+                {
+                  "a": "Téléphone posé sur le terminal (portefeuille numérique)",
+                  "b": "Un numéro de remplacement, jamais le vrai"
+                },
+                {
+                  "a": "QR code du magasin scanné dans votre appli",
+                  "b": "Un paiement confirmé, sans votre carte"
+                },
+                {
+                  "a": "Photo de la carte envoyée sur WhatsApp",
+                  "b": "Tout, pour toujours, et à qui il veut"
+                },
+                {
+                  "a": "Paiement à la livraison",
+                  "b": "Des billets, rien sur votre compte"
+                }
+              ],
+              "colA": "Vous payez avec…",
+              "colB": "Le marchand reçoit…",
+              "done": "Cinq sur cinq. Moins le marchand reçoit de votre carte, moins il y a à voler chez lui.",
+              "no": "Pas cette paire. Réessayez."
+            },
+            {
+              "ask": "À la pharmacie, on vous propose de payer par QR code. Qui scanne quoi ?",
+              "o": [
+                {
+                  "t": "Le pharmacien photographie ma carte pour l’enregistrer",
+                  "fb": "Ce n’est plus un paiement par QR : c’est votre carte entière dans le téléphone d’un autre."
+                },
+                {
+                  "t": "Je scanne le code du magasin dans mon appli officielle, puis je confirme",
+                  "fb": "Oui. Vous voyez le nom du marchand et le montant dans votre propre appli, et c’est vous qui validez. Votre carte reste dans la poche."
+                },
+                {
+                  "t": "Je lui dicte le code reçu par SMS pour qu’il valide",
+                  "fb": "Le code de confirmation est pour vous seul. Celui qui l’a peut valider n’importe quel montant à votre place."
+                }
+              ]
+            },
+            {
+              "ask": "Le lendemain, ce SMS arrive. Que faites-vous ?",
+              "sms": {
+                "f": "PAIEMENT-QR",
+                "b": "Activez le paiement par QR code avant ce soir : renvoyez le code que vous allez recevoir à ce numéro."
+              },
+              "o": [
+                {
+                  "t": "Je renvoie le code, c’est pour activer le service",
+                  "fb": "Ce code valide une opération sur votre compte, choisie par l’escroc. Aucun service ne s’active en renvoyant un code à un numéro."
+                },
+                {
+                  "t": "Je ne réponds pas et je regarde dans mon appli officielle",
+                  "fb": "Oui. Un nouveau service se découvre dans l’appli ou au guichet, jamais par un SMS qui demande un code."
+                },
+                {
+                  "t": "J’appelle ce numéro pour vérifier",
+                  "fb": "Vous appelleriez l’escroc lui-même. On vérifie toujours par un numéro qu’on a trouvé soi-même."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "Apple Pay n’est pas proposé en Algérie (sa liste de pays, lue le 18 décembre 2026, ne la cite pas) ; il l’est au Maroc ou en Égypte. Chez nous, payer avec le téléphone passe par le QR code : depuis juin 2025, Baridi Pay dans BaridiMob, confirmé par un code reçu par SMS, et les applis de certaines banques.",
+          "q": "Quand vous payez par QR code dans votre appli, le marchand reçoit…",
+          "a": [
+            "Votre numéro de carte complet",
+            "Un paiement confirmé, pas votre carte",
+            "Votre code secret"
+          ],
+          "ok": "Oui. Votre carte ne quitte pas votre poche, ni votre appli."
+        },
+        {
+          "t": "La boutique trop belle",
+          "alt": "Kūro observe d’un air méfiant une pile de colis ; celui du dessus est ouvert et vide, un hameçon pend juste au-dessus.",
+          "d": "La boutique a de belles photos et des prix fous. Avant de payer, regardez comment elle veut être payée.",
+          "steps": [
+            {
+              "ask": "Vous faites défiler les boutiques sur Instagram et Facebook. Lesquelles vous laissez une chance, lesquelles vous fuyez ?",
+              "lab": {
+                "real": "Une chance",
+                "scam": "Je fuis"
+              },
+              "o": [
+                {
+                  "t": "Téléphone neuf dernier modèle : 35 000 DA. Stock limité, virement CCP avant l’envoi.",
+                  "why": "Prix impossible, urgence, paiement d’avance à un inconnu : les trois signes ensemble."
+                },
+                {
+                  "t": "Boutique active depuis des années, avis de clients avec photos, paiement à la livraison",
+                  "why": "Pas une garantie, mais les bons signes : un passé, des clients, et vous payez quand vous avez le colis."
+                },
+                {
+                  "t": "Page créée il y a 6 jours, -70 % sur tout, commentaires désactivés",
+                  "why": "Une page neuve qui cache les commentaires ne veut pas que vous lisiez les victimes précédentes."
+                },
+                {
+                  "t": "« Livraison EMS : réglez 1 500 DA de frais par CCP avant l’expédition »",
+                  "why": "EMS a prévenu : des escrocs utilisent son nom, et lui ne propose que le paiement à la livraison."
+                },
+                {
+                  "t": "Site marchand qui vous envoie sur la page de paiement de votre banque, code reçu par SMS",
+                  "why": "Le paiement passe par votre banque et c’est vous qui confirmez. Vérifiez quand même l’adresse de la page (module 5)."
+                }
+              ],
+              "done": "Le tri tient en une question : qui prend le risque ? Si c’est toujours vous, et d’avance, passez votre chemin."
+            },
+            {
+              "ask": "Le vendeur d’une belle boutique vous écrit en privé. Que faites-vous ?",
+              "acct": {
+                "l": "Votre compte",
+                "in": "Commande : une veste, 6 500 DA"
+              },
+              "chat": "Pour réserver la veste, envoyez une photo de votre carte Edahabia recto verso, puis le code que vous allez recevoir. C’est la procédure 🙏",
+              "who": "Le vendeur",
+              "o": [
+                {
+                  "t": "J’envoie la photo et le code, il est poli",
+                  "fb": "Avec la carte et le code, il paie ce qu’il veut à votre place. La veste n’a jamais existé."
+                },
+                {
+                  "t": "J’envoie seulement le recto, sans le code",
+                  "fb": "Le recto porte déjà le numéro et la date. Il lui manque peu, et il saura vous le redemander."
+                },
+                {
+                  "t": "Je propose le paiement à la livraison ; s’il refuse, j’abandonne",
+                  "fb": "Oui. Aucune vraie boutique n’a besoin de la photo de votre carte ni de votre code. Son refus vous a fait gagner 46 000 DA."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "22 h 10 : paiement en ligne de 19 900 DA"
+                },
+                {
+                  "t": "22 h 14 : paiement en ligne de 19 900 DA"
+                },
+                {
+                  "t": "22 h 20 : le compte du vendeur a disparu"
+                }
+              ]
+            },
+            {
+              "ask": "Vous commandez à une boutique sérieuse. Elle vous envoie un numéro de suivi par WhatsApp. Où le vérifiez-vous ?",
+              "o": [
+                {
+                  "t": "Sur le lien de suivi envoyé avec",
+                  "fb": "Un faux lien affichera un faux suivi, et parfois des « frais de dédouanement » à payer."
+                },
+                {
+                  "t": "Sur le site ou l’appli du transporteur, que j’ouvre moi-même",
+                  "fb": "Oui. C’est d’ailleurs ce que demande EMS : vérifier le numéro chez lui, pas ailleurs."
+                },
+                {
+                  "t": "Je fais confiance à la capture d’écran",
+                  "fb": "Une capture d’écran se fabrique en deux minutes. Seul le site du transporteur dit où est le colis."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "En Algérie, beaucoup d’achats en ligne se paient à la livraison, et EMS rappelle qu’il ne demande jamais de paiement d’avance. Ailleurs, la protection vient plutôt de la carte (on conteste un achat auprès de sa banque) ou de la plateforme. Partout, le point faible est le même : de l’argent envoyé d’avance à un inconnu, sans recours.",
+          "q": "Un vendeur en ligne propose un prix imbattable, mais veut un virement CCP avant l’envoi. Le plus sûr ?",
+          "a": [
+            "Payer vite avant la fin du stock",
+            "Demander le paiement à la livraison, ou passer mon tour",
+            "Envoyer la moitié maintenant"
+          ],
+          "ok": "Oui. Un vendeur honnête accepte d’être payé quand vous avez le colis."
+        },
+        {
+          "t": "Bloquer, plafonner",
+          "alt": "Kūro tourne d’une patte un gros cadran de coffre réglé bas ; à côté, une carte porte un petit cadenas en laiton.",
+          "d": "Les réglages de la carte se font en temps calme. Le jour du problème, il est trop tard pour les chercher.",
+          "steps": [
+            {
+              "ask": "Ce matin, plus de carte Edahabia dans votre portefeuille. Elle est peut-être tombée à la maison… ou au café. Vous faites quoi ?",
+              "acct": {
+                "l": "Votre compte CCP",
+                "in": "Carte introuvable depuis ce matin"
+              },
+              "o": [
+                {
+                  "t": "J’attends ce soir, je la retrouverai sûrement",
+                  "fb": "Si quelqu’un l’a ramassée, la journée lui suffit. Attendre ne coûte rien… sauf quand la carte n’est pas chez vous."
+                },
+                {
+                  "t": "Je fais opposition maintenant, dans l’appli ou au 1530",
+                  "fb": "Oui. Faites le compte : l’opposition coûte 30 DA et une nouvelle carte 350 DA. Un compte vidé coûte tout le reste."
+                },
+                {
+                  "t": "Je publie un message sur Facebook pour la retrouver, avec une photo de la carte",
+                  "fb": "Vous venez de publier votre numéro de carte pour tout le monde. Et les escrocs lisent aussi les avis de recherche."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "11 h : retrait au distributeur, 15 000 DA"
+                },
+                {
+                  "t": "14 h : achat en magasin, 18 000 DA"
+                },
+                {
+                  "t": "19 h : la carte était au café"
+                }
+              ]
+            },
+            {
+              "ask": "Jour calme. Réglez votre carte pour qu’un vol fasse le moins de dégâts possible.",
+              "slots": [
+                {
+                  "l": "Plafond des paiements en ligne",
+                  "o": [
+                    {
+                      "t": "Le maximum, pour ne jamais être bloqué"
+                    },
+                    {
+                      "t": "Un peu plus que mes achats habituels"
+                    },
+                    {
+                      "t": "Je ne sais pas où il est"
+                    }
+                  ]
+                },
+                {
+                  "l": "Les alertes",
+                  "o": [
+                    {
+                      "t": "Aucune"
+                    },
+                    {
+                      "t": "Le relevé une fois par mois"
+                    },
+                    {
+                      "t": "Un SMS à chaque opération"
+                    }
+                  ]
+                },
+                {
+                  "l": "Le numéro de téléphone lié",
+                  "o": [
+                    {
+                      "t": "Une ancienne puce que je n’utilise plus"
+                    },
+                    {
+                      "t": "Celui d’un proche, plus pratique"
+                    },
+                    {
+                      "t": "Mon numéro actif, à mon nom"
+                    }
+                  ]
+                }
+              ],
+              "meter": "Protection",
+              "preview": "Vos réglages",
+              "more": "Un voleur aurait encore de la marge. Resserrez un réglage.",
+              "done": "Carte réglée. Un plafond bas limite le vol, l’alerte vous prévient dans la minute, et le code de paiement arrive sur votre téléphone, pas sur celui d’un autre."
+            },
+            {
+              "ask": "Un « conseiller » vous appelle : « Pour recevoir votre remboursement, augmentez d’abord le plafond de votre carte au maximum. » Vous faites quoi ?",
+              "o": [
+                {
+                  "t": "J’augmente le plafond, sinon le remboursement bloque",
+                  "fb": "Un plafond limite ce qui sort, pas ce qui entre. L’escroc vient de faire sauter votre seule barrière."
+                },
+                {
+                  "t": "Je raccroche : recevoir de l’argent ne demande jamais de toucher au plafond",
+                  "fb": "Oui. Celui qui veut que vous montiez votre plafond prépare la sortie, pas l’entrée."
+                },
+                {
+                  "t": "Je lui donne le code pour qu’il le fasse lui-même",
+                  "fb": "Pire encore : avec le code, il n’a plus besoin de plafond, ni de vous."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "Chez Algérie Poste, l’opposition sur la carte Edahabia se fait au guichet, au 1530 ou dans BaridiMob ; l’opposition coûte 30 DA et une nouvelle carte 350 DA (tarifs 2026). Les plafonds et le numéro lié se règlent selon la carte et la banque : dans l’appli, sur le site ou au guichet. Ailleurs, beaucoup d’applis ajoutent un verrou temporaire qu’on ouvre et ferme d’un geste.",
+          "q": "Le bon plafond de paiement en ligne, c’est…",
+          "a": [
+            "Le plus haut possible, pour être tranquille",
+            "Un peu au-dessus de ce que je dépense vraiment",
+            "Celui qu’un conseiller au téléphone me conseille"
+          ],
+          "ok": "Oui. Le plafond, c’est le maximum qu’un voleur peut prendre : gardez-le à votre taille."
+        }
+      ]
+    },
     "m7": {
       "kicker": "/ MODULE 07 · RÉAGIR",
       "title": "Surveiller, réagir, récupérer.",
@@ -11763,13 +12149,13 @@
       ]
     },
     "fin": {
-      "t": "Cinq modules sur huit : bravo.",
-      "d": "Les trois suivants arrivent : virements, appareils et achats en ligne. Votre carnet vous attendra ici."
+      "t": "Six modules sur huit : bravo.",
+      "d": "Les deux suivants arrivent : les virements et les appareils. Votre carnet vous attendra ici."
     },
     "refs": {
       "kicker": "/ SOURCES",
       "title": "D’où viennent les faits.",
-      "lead": "Les numéros et les règles cités viennent de ces pages, lues le 21 novembre 2026. Les messages des exercices sont inventés.",
+      "lead": "Les numéros et les règles cités viennent de ces pages, lues le 21 novembre et le 18 décembre 2026. Les messages des exercices sont inventés.",
       "newTab": "(nouvel onglet)"
     }
   }

@@ -92,6 +92,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <a href="#m1" data-i18n="bank.nav.m1">01 البداية</a>
 <a href="#m3" data-i18n="bank.nav.m3">03 الدفاعات</a>
 <a href="#m5" data-i18n="bank.nav.m5">05 الاحتيال</a>
+<a href="#m6" data-i18n="bank.nav.m6">06 الشراء</a>
 <a href="#m7" data-i18n="bank.nav.m7">07 التصرّف</a>
 <a href="#m8" data-i18n="bank.nav.m8">08 الحصيلة</a>
 </div>
@@ -131,7 +132,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <li><a class="bq-seal" href="#m3" data-bq-seal="m3"><span class="bq-seal__k" aria-hidden="true" lang="ja">盾</span><span class="bq-seal__n" dir="ltr">03</span><span class="st-sr" data-i18n="bank.map.mods.2.t">دفاعات قوية لحسابك</span></a></li>
 <li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">機</span><span class="bq-seal__n" dir="ltr">04</span><span class="bq-seal__soon" data-i18n="bank.hud.soon">قريبًا</span></span></li>
 <li><a class="bq-seal" href="#m5" data-bq-seal="m5"><span class="bq-seal__k" aria-hidden="true" lang="ja">非</span><span class="bq-seal__n" dir="ltr">05</span><span class="st-sr" data-i18n="bank.map.mods.4.t">التعرّف على الاحتيال</span></a></li>
-<li><span class="bq-seal is-soon"><span class="bq-seal__k" aria-hidden="true" lang="ja">市</span><span class="bq-seal__n" dir="ltr">06</span><span class="bq-seal__soon" data-i18n="bank.hud.soon">قريبًا</span></span></li>
+<li><a class="bq-seal" href="#m6" data-bq-seal="m6"><span class="bq-seal__k" aria-hidden="true" lang="ja">市</span><span class="bq-seal__n" dir="ltr">06</span><span class="st-sr" data-i18n="bank.map.mods.5.t">التسوق عبر الإنترنت وبطاقتك</span></a></li>
 <li><a class="bq-seal" href="#m7" data-bq-seal="m7"><span class="bq-seal__k" aria-hidden="true" lang="ja">直</span><span class="bq-seal__n" dir="ltr">07</span><span class="st-sr" data-i18n="bank.map.mods.6.t">المراقبة والتصرّف والاسترجاع</span></a></li>
 <li><a class="bq-seal" href="#m8" data-bq-seal="m8"><span class="bq-seal__k" aria-hidden="true" lang="ja">最</span><span class="bq-seal__n" dir="ltr">08</span><span class="st-sr" data-i18n="bank.map.mods.7.t">الحصيلة والعادات الآمنة</span></a></li>
 </ol>
@@ -186,12 +187,12 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <ul class="bq-map__l"><li data-i18n="bank.map.mods.4.l.0">التصيّد بالبريد والرسائل والهاتف</li><li data-i18n="bank.map.mods.4.l.1">الاستعجال والخوف</li><li data-i18n="bank.map.mods.4.l.2">عائلات الاحتيال</li><li data-i18n="bank.map.mods.4.l.3">أغلق الخط ثم اتصل بنفسك</li></ul>
 <a class="bq-map__go" href="#m5"><span data-i18n="bank.map.open">افتح</span><span class="st-sr" data-i18n="bank.map.mods.4.t">التعرّف على الاحتيال</span><span aria-hidden="true">&nbsp;→</span></a>
 </li>
-<li class="bq-map__m is-soon" style="--i:5">
+<li class="bq-map__m" data-bq-card="m6" style="--i:5">
 <p class="bq-map__n" dir="ltr" aria-hidden="true">06</p>
 <span class="bq-map__seal" aria-hidden="true" lang="ja">市</span>
 <h3 class="bq-map__t" data-i18n="bank.map.mods.5.t">التسوق عبر الإنترنت وبطاقتك</h3>
-<ul class="bq-map__l"><li data-i18n="bank.map.mods.5.l.0">بطاقة دفع أم ائتمان أم افتراضية</li><li data-i18n="bank.map.mods.5.l.1">المحافظ الرقمية</li><li data-i18n="bank.map.mods.5.l.2">الدفع دون فخ</li><li data-i18n="bank.map.mods.5.l.3">التجميد والسقف</li></ul>
-<p class="bq-map__soon" data-i18n="bank.hud.soon">قريبًا</p>
+<ul class="bq-map__l"><li data-i18n="bank.map.mods.5.l.0">البطاقة المناسبة للدفع</li><li data-i18n="bank.map.mods.5.l.1">من يرى بطاقتك؟</li><li data-i18n="bank.map.mods.5.l.2">المتجر الأجمل من اللازم</li><li data-i18n="bank.map.mods.5.l.3">التجميد والسقف</li></ul>
+<a class="bq-map__go" href="#m6"><span data-i18n="bank.map.open">افتح</span><span class="st-sr" data-i18n="bank.map.mods.5.t">التسوق عبر الإنترنت وبطاقتك</span><span aria-hidden="true">&nbsp;→</span></a>
 </li>
 <li class="bq-map__m" data-bq-card="m7" style="--i:6">
 <p class="bq-map__n" dir="ltr" aria-hidden="true">07</p>
@@ -1407,6 +1408,481 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 </div>
 </section>
 
+<section class="st-sec bq-mod" id="m6" aria-labelledby="m6-h" data-bq-mod="m6">
+<div class="st-wrap">
+<header class="bq-mod__head">
+<div class="bq-mod__copy">
+<p class="bq-mod__num" aria-hidden="true" dir="ltr">06</p>
+<p class="st-kick"><span class="st-seal st-seal--red" aria-hidden="true" lang="ja">市</span><span data-i18n="bank.m6.kicker">/ الوحدة 06 · الشراء</span></p>
+<h2 class="st-h2 bq-mod__h" id="m6-h" data-i18n="bank.m6.title">اشترِ عبر الإنترنت، واحتفظ ببطاقتك.</h2>
+<p class="st-lead" data-i18n="bank.m6.lead">سعر أجمل من أن يكون حقيقيًا، وبائع مستعجل، وبطاقة تصل إلى راتبك كله. ستختار البطاقة المناسبة، وترى ما يصل إلى التاجر فعلًا، وتُفشل متجرًا مزيّفًا، وتضبط بطاقتك قبل أن تحتاج إلى ذلك.</p>
+</div>
+<figure class="bq-mod__fig"><img src="../../hub/img/studio/bank/m6.webp" srcset="../../hub/img/studio/bank/m6-800.webp 800w, ../../hub/img/studio/bank/m6.webp 1600w" sizes="(min-width:1100px) 560px, 100vw" data-i18n-alt="bank.m6.sceneAlt" alt="ليلًا، يتردّد ياسر أمام متجر إلكتروني على حاسوبه وبطاقة في يده، وكورو جالس على طرد يرفع مخلبه كأنه يقول «انتظر»." loading="lazy" decoding="async"></figure>
+</header>
+<div class="st-ls bq-ls" data-ls="bank6" data-ls-bar style="--k:4">
+<div class="st-ls__head">
+<div>
+<p class="st-label" data-i18n="bank.common.hud">كل إجابة صحيحة: ختم و100 نقطة. وكل تمرين ناجح: 50 نقطة إضافية.</p>
+</div>
+<p class="st-ls__pass" data-ls-pass><b data-ls-count>0</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span> <span data-i18n="money.ls.pass">أختام</span></p>
+</div>
+<div class="bq-ls__bar" aria-hidden="true"><i></i></div>
+<div class="st-ls__tabs" role="tablist" data-i18n-aria="bank.m6.tabs" aria-label="دروس الوحدة 6 الأربعة">
+<button type="button" class="st-ls__tab" role="tab" id="ls-t-k61" aria-controls="ls-p-k61" aria-selected="true" data-ls-tab="k61">
+<img src="../../hub/img/studio/bank/l6-1-240.webp" alt="" loading="lazy" decoding="async">
+<span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">6.1</bdi></span>
+<span class="st-ls__t" data-i18n="bank.m6.l.0.t">البطاقة المناسبة للدفع</span>
+<span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>درس مختوم</span>
+</button>
+<button type="button" class="st-ls__tab" role="tab" id="ls-t-k62" aria-controls="ls-p-k62" aria-selected="false" data-ls-tab="k62">
+<img src="../../hub/img/studio/bank/l6-2-240.webp" alt="" loading="lazy" decoding="async">
+<span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">6.2</bdi></span>
+<span class="st-ls__t" data-i18n="bank.m6.l.1.t">من يرى بطاقتك؟</span>
+<span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>درس مختوم</span>
+</button>
+<button type="button" class="st-ls__tab" role="tab" id="ls-t-k63" aria-controls="ls-p-k63" aria-selected="false" data-ls-tab="k63">
+<img src="../../hub/img/studio/bank/l6-3-240.webp" alt="" loading="lazy" decoding="async">
+<span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">6.3</bdi></span>
+<span class="st-ls__t" data-i18n="bank.m6.l.2.t">المتجر الأجمل من اللازم</span>
+<span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>درس مختوم</span>
+</button>
+<button type="button" class="st-ls__tab" role="tab" id="ls-t-k64" aria-controls="ls-p-k64" aria-selected="false" data-ls-tab="k64">
+<img src="../../hub/img/studio/bank/l6-4-240.webp" alt="" loading="lazy" decoding="async">
+<span class="st-ls__n" aria-hidden="true"><bdi class="bq-num" dir="ltr">6.4</bdi></span>
+<span class="st-ls__t" data-i18n="bank.m6.l.3.t">التجميد والسقف</span>
+<span class="st-ls__stamp" data-ls-stamp aria-hidden="true" lang="ja" hidden>印</span><span class="st-sr" data-ls-done data-i18n="money.ls.done" hidden>درس مختوم</span>
+</button>
+</div>
+<div class="st-ls__panels">
+<div class="st-ls__panel bq-p" id="ls-p-k61" role="tabpanel" aria-labelledby="ls-t-k61" tabindex="0" data-ls-panel="k61">
+<div class="bq-p__top">
+<figure class="bq-p__fig"><img src="../../hub/img/studio/bank/l6-1.webp" srcset="../../hub/img/studio/bank/l6-1-240.webp 240w, ../../hub/img/studio/bank/l6-1.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m6.l.0.alt" alt="كورو بجانب ميزان: في كفّة بطاقة كبيرة مقيّدة بخزنة، وفي الأخرى بطاقة صغيرة مع كيس نقود صغير، وهو يشير إلى الصغيرة." loading="lazy" decoding="async"></figure>
+<div class="bq-p__txt">
+<h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">6.1</span> <span data-i18n="bank.m6.l.0.t">البطاقة المناسبة للدفع</span></h3>
+<p class="st-ls__d" data-i18n="bank.m6.l.0.d">كل البطاقات تدفع، لكنها لا تخسر الشيء نفسه حين تسوء الأمور.</p>
+</div>
+</div>
+<div class="bq-w bq-run" data-bq="run" data-bq-id="k61" style="--k:4">
+<div class="bq-run__top">
+<ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+<p class="bq-run__n"><span data-i18n="bank.common.run.step">الخطوة</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+</div>
+<div class="bq-st" data-step="0" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m6.l.0.steps.0.ask">صديقتان تُسرق من بطاقة كل منهما 30 000 دج في اليوم نفسه. سارة تدفع ببطاقة خصم، ونور ببطاقة ائتمان. يحقّق البنك أسبوعين. أيّهما لم يعد لديها ما تدفع به الإيجار؟</p>
+<div class="bq-chs" role="group" data-i18n-aria="bank.m6.l.0.steps.0.ask" aria-label="صديقتان تُسرق من بطاقة كل منهما 30 000 دج في اليوم نفسه. سارة تدفع ببطاقة خصم، ونور ببطاقة ائتمان. يحقّق البنك أسبوعين. أيّهما لم يعد لديها ما تدفع به الإيجار؟">
+<button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m6.l.0.steps.0.o.0.t">نور، بطاقة الائتمان</button>
+<button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m6.l.0.steps.0.o.1.t">سارة، بطاقة الخصم</button>
+<button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m6.l.0.steps.0.o.2.t">الاثنتان سواء</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m6.l.0.steps.0.o.0.fb">العكس. بطاقة الائتمان تصرف مال البنك أولًا، فتعترض نور قبل أن تدفع أي شيء.</p>
+<p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m6.l.0.steps.0.o.1.fb">صحيح. بطاقة الخصم تأخذ مالك فورًا: أثناء التحقيق يكون حسابك أنت الفارغ. أما مع بطاقة الائتمان فمال البنك هو الذي ينقص أولًا.</p>
+<p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m6.l.0.steps.0.o.2.fb">السرقة واحدة، لكن الانتظار ليس كذلك. أثناء التحقيق، واحدة فقط منهما مالها الخاص محجوز.</p>
+</div>
+</div>
+<div class="bq-st" data-step="1" data-st="sort">
+<p class="bq-st__ask" data-i18n="bank.m6.l.0.steps.1.ask">لديك بطاقتان: بطاقة الحساب الذي يصل إليه راتبك، وبطاقة «احتياط» لا تضع فيها إلا مبلغ الشراء. أيّهما لكل عملية دفع؟</p>
+<ol class="bq-links">
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m6.l.0.steps.1.o.0.t">المشتريات عند صندوق المتجر</p>
+<div class="bq-vote" data-v="real">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m6.l.0.steps.1.lab.real">بطاقة الراتب</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m6.l.0.steps.1.lab.scam">بطاقة الاحتياط</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">أحسنت.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">أخطأت.</b> <span data-i18n="bank.m6.l.0.steps.1.o.0.why">أنت حاضر، والبطاقة لا تفارق يدك، والرقم السري يبقى في رأسك.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m6.l.0.steps.1.o.1.t">سمّاعة بـ4 900 دج على موقع اكتشفته الليلة</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m6.l.0.steps.1.lab.real">بطاقة الراتب</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m6.l.0.steps.1.lab.scam">بطاقة الاحتياط</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">أحسنت.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">أخطأت.</b> <span data-i18n="bank.m6.l.0.steps.1.o.1.why">موقع مجهول: إن ساءت الأمور فلن يجد إلا 4 900 دج التي وضعتها.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m6.l.0.steps.1.o.2.t">«تجربة مجانية» تطلب بطاقتك</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m6.l.0.steps.1.lab.real">بطاقة الراتب</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m6.l.0.steps.1.lab.scam">بطاقة الاحتياط</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">أحسنت.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">أخطأت.</b> <span data-i18n="bank.m6.l.0.steps.1.o.2.why">مجانية ثم مدفوعة كل شهر إن نسيت. على بطاقة شبه فارغة يفشل الاشتراك المنسي بدل أن يستنزفك.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m6.l.0.steps.1.o.3.t">فاتورة الكهرباء على الموقع الرسمي، والعنوان كتبته بنفسك</p>
+<div class="bq-vote" data-v="real">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m6.l.0.steps.1.lab.real">بطاقة الراتب</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m6.l.0.steps.1.lab.scam">بطاقة الاحتياط</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">أحسنت.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">أخطأت.</b> <span data-i18n="bank.m6.l.0.steps.1.o.3.why">خدمة تعرفها وعنوان كتبته بنفسك: البطاقة المعتادة مناسبة.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m6.l.0.steps.1.o.4.t">عملات للعبة من رابط ظهر في إعلان</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m6.l.0.steps.1.lab.real">بطاقة الراتب</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m6.l.0.steps.1.lab.scam">بطاقة الاحتياط</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">أحسنت.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">أخطأت.</b> <span data-i18n="bank.m6.l.0.steps.1.o.4.why">رابط إعلان، وبائع مجهول، وشراء متسرّع: هذه بالضبط حالة بطاقة الاحتياط.</span></p>
+</li>
+</ol>
+<p class="bq-rule" data-st-done hidden data-i18n="bank.m6.l.0.steps.1.done">القاعدة: حيث تعرف البائع، البطاقة المعتادة؛ وفي كل مكان آخر، بطاقة لا يمكن أن تخسر أكثر من ثمن الشراء.</p>
+</div>
+<div class="bq-st" data-step="2" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m6.l.0.steps.2.ask">بطاقة الاحتياط: كم من المال تتركه فيها؟</p>
+<div class="bq-chs" role="group" data-i18n-aria="bank.m6.l.0.steps.2.ask" aria-label="بطاقة الاحتياط: كم من المال تتركه فيها؟">
+<button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m6.l.0.steps.2.o.0.t">الكثير، حتى لا يفوتني أي شراء</button>
+<button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m6.l.0.steps.2.o.1.t">مبلغ الشراء القادم فقط، أضعه قبله مباشرة</button>
+<button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m6.l.0.steps.2.o.2.t">لا شيء، وأرسل رقمها للبائع في رسالة</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m6.l.0.steps.2.o.0.fb">حينها لم تعد بطاقة احتياط، بل بطاقة راتب ثانية بالمخاطر نفسها.</p>
+<p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m6.l.0.steps.2.o.1.fb">صحيح. البطاقة شبه الفارغة تخيّب المحتال: لا شيء فيها يُؤخذ.</p>
+<p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m6.l.0.steps.2.o.2.fb">رقم البطاقة لا يُرسل أبدًا في رسالة، حتى لو كانت فارغة. يوم تعبّئها سيُستعمل.</p>
+</div>
+</div>
+<div class="bq-st bq-st--q" data-step="3" data-st="q">
+<p class="bq-st__kick" data-i18n="bank.common.run.last">الخطوة الأخيرة: السؤال الذي يمنحك الختم.</p>
+<div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">عندنا وفي أماكن أخرى</span></p><p data-i18n="bank.m6.l.0.where">في الجزائر، تأخذ بطاقة الذهبية مباشرة من الحساب البريدي الجاري، وتأخذ أغلب بطاقات CIB من الحساب البنكي: إنها بطاقات خصم. لذلك تُصنع بطاقة الاحتياط يدويًا، بحساب ثانٍ أو بطاقة ثانية شبه فارغة. وفي بلدان أخرى تؤدّي بطاقة الائتمان أو البطاقة الافتراضية ذات الاستعمال الواحد هذا الدور.</p></div>
+<div class="st-ls__q" data-ls-q>
+<p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">السؤال</span><span data-i18n="bank.m6.l.0.q">لأول شراء على موقع مجهول، البطاقة الأكثر أمانًا هي…</span></p>
+<div class="st-ls__as">
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m6.l.0.a.0">بطاقة الراتب، فيها دائمًا ما يكفي</button>
+<button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m6.l.0.a.1">بطاقة لا يوجد فيها إلا ثمن الشراء</button>
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m6.l.0.a.2">صورة البطاقة مرسلة إلى البائع</button>
+</div>
+<div class="st-ls__fb" aria-live="polite">
+<p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m6.l.0.ok">صحيح. ما ليس على البطاقة لا يمكن سرقته.</p>
+<p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>ليس تماماً. أعد القراءة ثم حاول مجدداً.</p>
+</div>
+</div>
+</div>
+<div class="bq-run__nav">
+<button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">متابعة</button>
+</div>
+<p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">نجحت في التمرين: +50 نقطة.</span></p>
+</div>
+</div>
+<div class="st-ls__panel bq-p" id="ls-p-k62" role="tabpanel" aria-labelledby="ls-t-k62" tabindex="0" data-ls-panel="k62">
+<div class="bq-p__top">
+<figure class="bq-p__fig"><img src="../../hub/img/studio/bank/l6-2.webp" srcset="../../hub/img/studio/bank/l6-2-240.webp 240w, ../../hub/img/studio/bank/l6-2.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m6.l.1.alt" alt="كورو يرفع هاتفًا تُظهر شاشته نقشًا مربّعًا بالأبيض والأسود، وخلفه بطاقة محفوظة في محفظة صغيرة مغلقة." loading="lazy" decoding="async"></figure>
+<div class="bq-p__txt">
+<h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">6.2</span> <span data-i18n="bank.m6.l.1.t">من يرى بطاقتك؟</span></h3>
+<p class="st-ls__d" data-i18n="bank.m6.l.1.d">كل طريقة دفع تعطي التاجر شيئًا. وبعضها يعطيه بطاقتك كاملة.</p>
+</div>
+</div>
+<div class="bq-w bq-run" data-bq="run" data-bq-id="k62" style="--k:4">
+<div class="bq-run__top">
+<ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+<p class="bq-run__n"><span data-i18n="bank.common.run.step">الخطوة</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+</div>
+<div class="bq-st" data-step="0" data-st="pairs">
+<p class="bq-st__ask" data-i18n="bank.m6.l.1.steps.0.ask">المس طريقة دفع، ثم ما يصل إلى التاجر.</p>
+<div class="bq-pairs__cols">
+<div class="bq-pairs__col">
+<p class="st-label" data-i18n="bank.m6.l.1.steps.0.colA">تدفع بـ…</p>
+<button type="button" class="bq-pair bq-pair--a" data-pa="0" aria-pressed="false" data-i18n="bank.m6.l.1.steps.0.pairs.0.a">بطاقة مكتوبة في موقع</button>
+<button type="button" class="bq-pair bq-pair--a" data-pa="1" aria-pressed="false" data-i18n="bank.m6.l.1.steps.0.pairs.1.a">هاتف يُقرَّب من جهاز الدفع (محفظة رقمية)</button>
+<button type="button" class="bq-pair bq-pair--a" data-pa="2" aria-pressed="false" data-i18n="bank.m6.l.1.steps.0.pairs.2.a">رمز QR الخاص بالمتجر تمسحه في تطبيقك</button>
+<button type="button" class="bq-pair bq-pair--a" data-pa="3" aria-pressed="false" data-i18n="bank.m6.l.1.steps.0.pairs.3.a">صورة البطاقة مرسلة عبر واتساب</button>
+<button type="button" class="bq-pair bq-pair--a" data-pa="4" aria-pressed="false" data-i18n="bank.m6.l.1.steps.0.pairs.4.a">الدفع عند الاستلام</button>
+</div>
+<div class="bq-pairs__col">
+<p class="st-label" data-i18n="bank.m6.l.1.steps.0.colB">يصل إلى التاجر…</p>
+<button type="button" class="bq-pair bq-pair--b" data-pb="3" aria-pressed="false" data-i18n="bank.m6.l.1.steps.0.pairs.3.b">كل شيء، وإلى الأبد، ولمن يشاء</button>
+<button type="button" class="bq-pair bq-pair--b" data-pb="0" aria-pressed="false" data-i18n="bank.m6.l.1.steps.0.pairs.0.b">الرقم والتاريخ والرمز الموجود في الخلف</button>
+<button type="button" class="bq-pair bq-pair--b" data-pb="4" aria-pressed="false" data-i18n="bank.m6.l.1.steps.0.pairs.4.b">أوراق نقدية، ولا شيء عن حسابك</button>
+<button type="button" class="bq-pair bq-pair--b" data-pb="1" aria-pressed="false" data-i18n="bank.m6.l.1.steps.0.pairs.1.b">رقم بديل، وليس الرقم الحقيقي أبدًا</button>
+<button type="button" class="bq-pair bq-pair--b" data-pb="2" aria-pressed="false" data-i18n="bank.m6.l.1.steps.0.pairs.2.b">دفعة مؤكَّدة، دون بطاقتك</button>
+</div>
+</div>
+<p class="bq-meter"><b data-bq-n>0</b><span aria-hidden="true"> / 5</span><span class="st-sr"> / 5</span></p>
+<p class="bq-pairs__fb" aria-live="polite"><span data-pairs-no hidden data-i18n="bank.m6.l.1.steps.0.no">ليس هذا الزوج. حاول مجددًا.</span><span data-pairs-done hidden data-i18n="bank.m6.l.1.steps.0.done">خمسة من خمسة. كلما قلّ ما يصل إلى التاجر من بطاقتك، قلّ ما يمكن سرقته من عنده.</span></p>
+</div>
+<div class="bq-st" data-step="1" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m6.l.1.steps.1.ask">في الصيدلية يُعرض عليك الدفع برمز QR. من يمسح ماذا؟</p>
+<div class="bq-chs" role="group" data-i18n-aria="bank.m6.l.1.steps.1.ask" aria-label="في الصيدلية يُعرض عليك الدفع برمز QR. من يمسح ماذا؟">
+<button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m6.l.1.steps.1.o.0.t">الصيدلي يصوّر بطاقتي ليحفظها</button>
+<button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m6.l.1.steps.1.o.1.t">أمسح رمز المتجر في تطبيقي الرسمي ثم أؤكّد</button>
+<button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m6.l.1.steps.1.o.2.t">أُملي عليه الرمز الذي وصلني في رسالة ليؤكّد هو</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m6.l.1.steps.1.o.0.fb">هذا لم يعد دفعًا برمز QR: إنها بطاقتك كاملة في هاتف شخص آخر.</p>
+<p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m6.l.1.steps.1.o.1.fb">صحيح. ترى اسم التاجر والمبلغ في تطبيقك أنت، وأنت من يؤكّد. وتبقى بطاقتك في جيبك.</p>
+<p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m6.l.1.steps.1.o.2.fb">رمز التأكيد لك وحدك. من يملكه يستطيع تأكيد أي مبلغ مكانك.</p>
+</div>
+</div>
+<div class="bq-st" data-step="2" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m6.l.1.steps.2.ask">في اليوم التالي تصلك هذه الرسالة. ماذا تفعل؟</p>
+<div class="bq-sms bq-sms--sm">
+<p class="bq-msg__top"><span class="bq-msg__ch"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="bank.common.channels.sms">رسالة نصية</span></span><b class="bq-msg__from" data-i18n="bank.m6.l.1.steps.2.sms.f">PAIEMENT-QR</b></p>
+<p class="bq-msg__b" data-i18n="bank.m6.l.1.steps.2.sms.b">فعّل الدفع برمز QR قبل هذا المساء: أعد إرسال الرمز الذي سيصلك إلى هذا الرقم.</p>
+</div>
+<div class="bq-chs" role="group" data-i18n-aria="bank.m6.l.1.steps.2.ask" aria-label="في اليوم التالي تصلك هذه الرسالة. ماذا تفعل؟">
+<button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m6.l.1.steps.2.o.0.t">أعيد إرسال الرمز، إنه لتفعيل الخدمة</button>
+<button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m6.l.1.steps.2.o.1.t">لا أردّ وأتحقّق في تطبيقي الرسمي</button>
+<button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m6.l.1.steps.2.o.2.t">أتصل بهذا الرقم لأتحقّق</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m6.l.1.steps.2.o.0.fb">هذا الرمز يؤكّد عملية على حسابك اختارها المحتال. لا تُفعَّل أي خدمة بإعادة إرسال رمز إلى رقم.</p>
+<p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m6.l.1.steps.2.o.1.fb">صحيح. الخدمة الجديدة تجدها في التطبيق أو عند الشباك، لا في رسالة تطلب رمزًا.</p>
+<p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m6.l.1.steps.2.o.2.fb">ستتصل بالمحتال نفسه. التحقّق يكون دائمًا عبر رقم وجدته بنفسك.</p>
+</div>
+</div>
+<div class="bq-st bq-st--q" data-step="3" data-st="q">
+<p class="bq-st__kick" data-i18n="bank.common.run.last">الخطوة الأخيرة: السؤال الذي يمنحك الختم.</p>
+<div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">عندنا وفي أماكن أخرى</span></p><p data-i18n="bank.m6.l.1.where">خدمة Apple Pay غير متوفّرة في الجزائر (قائمة بلدانها، المقروءة في 18 ديسمبر 2026، لا تذكرها)، بينما هي متوفّرة في المغرب ومصر. عندنا، يمرّ الدفع بالهاتف عبر رمز QR: منذ جوان 2025 بخدمة بريدي باي في تطبيق بريدي موب، مع تأكيد برمز يصل في رسالة، وعبر تطبيقات بعض البنوك.</p></div>
+<div class="st-ls__q" data-ls-q>
+<p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">السؤال</span><span data-i18n="bank.m6.l.1.q">حين تدفع برمز QR في تطبيقك، يصل إلى التاجر…</span></p>
+<div class="st-ls__as">
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m6.l.1.a.0">رقم بطاقتك كاملًا</button>
+<button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m6.l.1.a.1">دفعة مؤكَّدة، لا بطاقتك</button>
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m6.l.1.a.2">رقمك السري</button>
+</div>
+<div class="st-ls__fb" aria-live="polite">
+<p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m6.l.1.ok">صحيح. بطاقتك لا تغادر جيبك ولا تطبيقك.</p>
+<p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>ليس تماماً. أعد القراءة ثم حاول مجدداً.</p>
+</div>
+</div>
+</div>
+<div class="bq-run__nav">
+<button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">متابعة</button>
+</div>
+<p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">نجحت في التمرين: +50 نقطة.</span></p>
+</div>
+</div>
+<div class="st-ls__panel bq-p" id="ls-p-k63" role="tabpanel" aria-labelledby="ls-t-k63" tabindex="0" data-ls-panel="k63">
+<div class="bq-p__top">
+<figure class="bq-p__fig"><img src="../../hub/img/studio/bank/l6-3.webp" srcset="../../hub/img/studio/bank/l6-3-240.webp 240w, ../../hub/img/studio/bank/l6-3.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m6.l.2.alt" alt="كورو ينظر بريبة إلى كومة طرود؛ أعلاها مفتوح وفارغ، وفوقه مباشرة صنّارة متدلّية." loading="lazy" decoding="async"></figure>
+<div class="bq-p__txt">
+<h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">6.3</span> <span data-i18n="bank.m6.l.2.t">المتجر الأجمل من اللازم</span></h3>
+<p class="st-ls__d" data-i18n="bank.m6.l.2.d">للمتجر صور جميلة وأسعار مذهلة. قبل أن تدفع، انظر كيف يريد أن يُدفع له.</p>
+</div>
+</div>
+<div class="bq-w bq-run" data-bq="run" data-bq-id="k63" style="--k:4">
+<div class="bq-run__top">
+<ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+<p class="bq-run__n"><span data-i18n="bank.common.run.step">الخطوة</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+</div>
+<div class="bq-st" data-step="0" data-st="sort">
+<p class="bq-st__ask" data-i18n="bank.m6.l.2.steps.0.ask">تتصفّح المتاجر على إنستغرام وفيسبوك. أيّها تمنحه فرصة، وأيّها تهرب منه؟</p>
+<ol class="bq-links">
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m6.l.2.steps.0.o.0.t">هاتف جديد آخر طراز: 35 000 دج. الكمية محدودة، والتحويل إلى الحساب البريدي قبل الإرسال.</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m6.l.2.steps.0.lab.real">فرصة</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m6.l.2.steps.0.lab.scam">أهرب</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">أحسنت.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">أخطأت.</b> <span data-i18n="bank.m6.l.2.steps.0.o.0.why">سعر مستحيل، واستعجال، ودفع مسبق لمجهول: العلامات الثلاث معًا.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m6.l.2.steps.0.o.1.t">متجر نشط منذ سنوات، وآراء زبائن مع صور، والدفع عند الاستلام</p>
+<div class="bq-vote" data-v="real">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m6.l.2.steps.0.lab.real">فرصة</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m6.l.2.steps.0.lab.scam">أهرب</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">أحسنت.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">أخطأت.</b> <span data-i18n="bank.m6.l.2.steps.0.o.1.why">ليس ضمانًا، لكنها العلامات الصحيحة: تاريخ، وزبائن، وأنت تدفع بعد استلام الطرد.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m6.l.2.steps.0.o.2.t">صفحة أُنشئت قبل 6 أيام، تخفيض 70% على كل شيء، والتعليقات معطّلة</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m6.l.2.steps.0.lab.real">فرصة</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m6.l.2.steps.0.lab.scam">أهرب</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">أحسنت.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">أخطأت.</b> <span data-i18n="bank.m6.l.2.steps.0.o.2.why">صفحة جديدة تُخفي التعليقات لا تريدك أن تقرأ ما كتبه ضحاياها السابقون.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m6.l.2.steps.0.o.3.t">«توصيل EMS: ادفع 1 500 دج رسوم إرسال بتحويل بريدي قبل الشحن»</p>
+<div class="bq-vote" data-v="scam">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m6.l.2.steps.0.lab.real">فرصة</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m6.l.2.steps.0.lab.scam">أهرب</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">أحسنت.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">أخطأت.</b> <span data-i18n="bank.m6.l.2.steps.0.o.3.why">حذّرت EMS: محتالون يستعملون اسمها، وهي لا تعتمد إلا الدفع عند الاستلام.</span></p>
+</li>
+<li class="bq-card bq-link" data-card>
+<p class="bq-link__u bq-link__u--t" data-i18n="bank.m6.l.2.steps.0.o.4.t">متجر إلكتروني يحوّلك إلى صفحة الدفع الخاصة ببنكك، مع رمز يصل في رسالة</p>
+<div class="bq-vote" data-v="real">
+<button type="button" class="bq-vote__b bq-vote__b--real" data-vote="real" aria-pressed="false" data-i18n="bank.m6.l.2.steps.0.lab.real">فرصة</button>
+<button type="button" class="bq-vote__b bq-vote__b--scam" data-vote="scam" aria-pressed="false" data-i18n="bank.m6.l.2.steps.0.lab.scam">أهرب</button>
+</div>
+<p class="bq-verdict" aria-live="polite" data-verdict hidden><b class="bq-verdict__ok" data-vr-ok hidden data-i18n="bank.common.right">أحسنت.</b><b class="bq-verdict__no" data-vr-no hidden data-i18n="bank.common.miss">أخطأت.</b> <span data-i18n="bank.m6.l.2.steps.0.o.4.why">الدفع يمرّ عبر بنكك وأنت من يؤكّد. ومع ذلك تحقّق من عنوان الصفحة (الوحدة 5).</span></p>
+</li>
+</ol>
+<p class="bq-rule" data-st-done hidden data-i18n="bank.m6.l.2.steps.0.done">الفرز يتلخّص في سؤال واحد: من يتحمّل الخطر؟ إن كنت أنت دائمًا، ومسبقًا، فامضِ في طريقك.</p>
+</div>
+<div class="bq-st" data-step="1" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m6.l.2.steps.1.ask">بائع متجر جميل يراسلك على الخاص. ماذا تفعل؟</p>
+<div class="bq-acct">
+<div class="bq-acct__bal"><p class="st-label" data-i18n="bank.m6.l.2.steps.1.acct.l">حسابك</p><p class="bq-acct__v"><bdi dir="ltr"><span data-bal="46000">46 000</span> DA</bdi></p></div>
+<p class="bq-acct__in" data-i18n="bank.m6.l.2.steps.1.acct.in">الطلب: سترة، 6 500 دج</p>
+</div>
+
+<div class="bq-chat"><p class="bq-bub bq-bub--them"><b class="bq-bub__who" data-i18n="bank.m6.l.2.steps.1.who">البائع</b> <span data-i18n="bank.m6.l.2.steps.1.chat">لحجز السترة أرسل صورة بطاقة الذهبية من الجهتين، ثم الرمز الذي سيصلك. هذا هو الإجراء 🙏</span></p></div>
+<div class="bq-chs" role="group" data-i18n-aria="bank.m6.l.2.steps.1.ask" aria-label="بائع متجر جميل يراسلك على الخاص. ماذا تفعل؟">
+<button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m6.l.2.steps.1.o.0.t">أرسل الصورة والرمز، إنه مهذّب</button>
+<button type="button" class="bq-ch" data-o="1" aria-pressed="false" data-i18n="bank.m6.l.2.steps.1.o.1.t">أرسل الوجه الأمامي فقط، دون الرمز</button>
+<button type="button" class="bq-ch" data-o="2" data-ok aria-pressed="false" data-i18n="bank.m6.l.2.steps.1.o.2.t">أقترح الدفع عند الاستلام، وإن رفض أتراجع</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m6.l.2.steps.1.o.0.fb">بالبطاقة والرمز يدفع ما يشاء مكانك. والسترة لم تكن موجودة أصلًا.</p>
+<p class="bq-fb bq-fb--no" data-fb="1" hidden data-i18n="bank.m6.l.2.steps.1.o.1.fb">الوجه الأمامي يحمل الرقم والتاريخ. لا ينقصه الكثير، وسيعرف كيف يطلبه منك مجددًا.</p>
+<p class="bq-fb bq-fb--ok" data-fb="2" hidden data-i18n="bank.m6.l.2.steps.1.o.2.fb">صحيح. لا يحتاج أي متجر حقيقي إلى صورة بطاقتك ولا إلى رمزك. رفضه وفّر عليك 46 000 دج.</p>
+</div>
+<div class="bq-fx bq-ledger" data-fx-el="ledger" hidden>
+<ol class="bq-ledger__l">
+<li data-seq data-to="26100"><span data-i18n="bank.m6.l.2.steps.1.ledger.0.t">22:10: دفع إلكتروني بـ19 900 دج</span></li>
+<li data-seq data-to="6200"><span data-i18n="bank.m6.l.2.steps.1.ledger.1.t">22:14: دفع إلكتروني بـ19 900 دج</span></li>
+<li data-seq data-to="6200"><span data-i18n="bank.m6.l.2.steps.1.ledger.2.t">22:20: اختفى حساب البائع</span></li>
+</ol>
+<button type="button" class="bq-again" data-rewind data-i18n="bank.common.run.rewind">ارجع وأعد المحاولة</button>
+</div>
+</div>
+<div class="bq-st" data-step="2" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m6.l.2.steps.2.ask">تطلب من متجر جادّ، فيرسل لك رقم تتبّع عبر واتساب. أين تتحقّق منه؟</p>
+<div class="bq-chs" role="group" data-i18n-aria="bank.m6.l.2.steps.2.ask" aria-label="تطلب من متجر جادّ، فيرسل لك رقم تتبّع عبر واتساب. أين تتحقّق منه؟">
+<button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m6.l.2.steps.2.o.0.t">في رابط التتبّع المرسل معه</button>
+<button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m6.l.2.steps.2.o.1.t">في موقع شركة النقل أو تطبيقها، أفتحه بنفسي</button>
+<button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m6.l.2.steps.2.o.2.t">أثق في لقطة الشاشة</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m6.l.2.steps.2.o.0.fb">الرابط المزيّف سيُظهر تتبّعًا مزيّفًا، وأحيانًا «رسوم جمركية» للدفع.</p>
+<p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m6.l.2.steps.2.o.1.fb">صحيح. وهذا بالضبط ما تطلبه EMS: التحقّق من الرقم عندها، لا في مكان آخر.</p>
+<p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m6.l.2.steps.2.o.2.fb">لقطة الشاشة تُزوَّر في دقيقتين. وحده موقع شركة النقل يقول أين الطرد.</p>
+</div>
+</div>
+<div class="bq-st bq-st--q" data-step="3" data-st="q">
+<p class="bq-st__kick" data-i18n="bank.common.run.last">الخطوة الأخيرة: السؤال الذي يمنحك الختم.</p>
+<div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">عندنا وفي أماكن أخرى</span></p><p data-i18n="bank.m6.l.2.where">في الجزائر، يُدفع كثير من المشتريات الإلكترونية عند الاستلام، وتذكّر EMS بأنها لا تطلب أبدًا دفعًا مسبقًا. وفي بلدان أخرى تأتي الحماية غالبًا من البطاقة (تعترض على عملية شراء لدى بنكك) أو من المنصّة. وفي كل مكان نقطة الضعف واحدة: مال يُرسل مسبقًا إلى مجهول، دون أي سبيل لاسترجاعه.</p></div>
+<div class="st-ls__q" data-ls-q>
+<p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">السؤال</span><span data-i18n="bank.m6.l.2.q">بائع على الإنترنت يعرض سعرًا لا يُقاوم لكنه يريد تحويلًا بريديًا قبل الإرسال. ما الأكثر أمانًا؟</span></p>
+<div class="st-ls__as">
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m6.l.2.a.0">أدفع بسرعة قبل نفاد الكمية</button>
+<button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m6.l.2.a.1">أطلب الدفع عند الاستلام، أو أتراجع</button>
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m6.l.2.a.2">أرسل النصف الآن</button>
+</div>
+<div class="st-ls__fb" aria-live="polite">
+<p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m6.l.2.ok">صحيح. البائع الصادق يقبل أن يُدفع له بعد أن تستلم الطرد.</p>
+<p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>ليس تماماً. أعد القراءة ثم حاول مجدداً.</p>
+</div>
+</div>
+</div>
+<div class="bq-run__nav">
+<button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">متابعة</button>
+</div>
+<p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">نجحت في التمرين: +50 نقطة.</span></p>
+</div>
+</div>
+<div class="st-ls__panel bq-p" id="ls-p-k64" role="tabpanel" aria-labelledby="ls-t-k64" tabindex="0" data-ls-panel="k64">
+<div class="bq-p__top">
+<figure class="bq-p__fig"><img src="../../hub/img/studio/bank/l6-4.webp" srcset="../../hub/img/studio/bank/l6-4-240.webp 240w, ../../hub/img/studio/bank/l6-4.webp 480w" sizes="(min-width:900px) 180px, 112px" data-i18n-alt="bank.m6.l.3.alt" alt="كورو يدير بمخلبه قرصًا كبيرًا لخزنة مضبوطًا على مستوى منخفض، وبجانبه بطاقة عليها قفل نحاسي صغير." loading="lazy" decoding="async"></figure>
+<div class="bq-p__txt">
+<h3 class="st-ls__h"><span class="bq-p__n" dir="ltr">6.4</span> <span data-i18n="bank.m6.l.3.t">التجميد والسقف</span></h3>
+<p class="st-ls__d" data-i18n="bank.m6.l.3.d">إعدادات البطاقة تُضبط في يوم هادئ. ويوم المشكلة يكون الوقت قد فات للبحث عنها.</p>
+</div>
+</div>
+<div class="bq-w bq-run" data-bq="run" data-bq-id="k64" style="--k:4">
+<div class="bq-run__top">
+<ol class="bq-run__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+<p class="bq-run__n"><span data-i18n="bank.common.run.step">الخطوة</span> <b data-run-i dir="ltr">1</b><span aria-hidden="true"> / 4</span><span class="st-sr"> / 4</span></p>
+</div>
+<div class="bq-st" data-step="0" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m6.l.3.steps.0.ask">هذا الصباح لم تعد بطاقة الذهبية في محفظتك. ربما سقطت في البيت… أو في المقهى. ماذا تفعل؟</p>
+<div class="bq-acct">
+<div class="bq-acct__bal"><p class="st-label" data-i18n="bank.m6.l.3.steps.0.acct.l">حسابك البريدي</p><p class="bq-acct__v"><bdi dir="ltr"><span data-bal="38000">38 000</span> DA</bdi></p></div>
+<p class="bq-acct__in" data-i18n="bank.m6.l.3.steps.0.acct.in">البطاقة مفقودة منذ هذا الصباح</p>
+</div>
+
+<div class="bq-chs" role="group" data-i18n-aria="bank.m6.l.3.steps.0.ask" aria-label="هذا الصباح لم تعد بطاقة الذهبية في محفظتك. ربما سقطت في البيت… أو في المقهى. ماذا تفعل؟">
+<button type="button" class="bq-ch" data-o="0" data-fx="ledger" aria-pressed="false" data-i18n="bank.m6.l.3.steps.0.o.0.t">أنتظر حتى المساء، سأجدها حتمًا</button>
+<button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m6.l.3.steps.0.o.1.t">أجمّدها الآن، في التطبيق أو بالاتصال بـ1530</button>
+<button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m6.l.3.steps.0.o.2.t">أنشر في فيسبوك للعثور عليها، مع صورة البطاقة</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m6.l.3.steps.0.o.0.fb">إن التقطها أحد فيومٌ واحد يكفيه. الانتظار لا يكلّف شيئًا… إلا حين لا تكون البطاقة في بيتك.</p>
+<p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m6.l.3.steps.0.o.1.fb">صحيح. احسبها: التجميد يكلّف 30 دج والبطاقة الجديدة 350 دج. أما الحساب الذي يُفرَغ فيكلّف كل الباقي.</p>
+<p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m6.l.3.steps.0.o.2.fb">لقد نشرت رقم بطاقتك للجميع. والمحتالون يقرؤون إعلانات المفقودات أيضًا.</p>
+</div>
+<div class="bq-fx bq-ledger" data-fx-el="ledger" hidden>
+<ol class="bq-ledger__l">
+<li data-seq data-to="23000"><span data-i18n="bank.m6.l.3.steps.0.ledger.0.t">11:00: سحب من الموزّع، 15 000 دج</span></li>
+<li data-seq data-to="5000"><span data-i18n="bank.m6.l.3.steps.0.ledger.1.t">14:00: شراء في متجر، 18 000 دج</span></li>
+<li data-seq data-to="5000"><span data-i18n="bank.m6.l.3.steps.0.ledger.2.t">19:00: كانت البطاقة في المقهى</span></li>
+</ol>
+<button type="button" class="bq-again" data-rewind data-i18n="bank.common.run.rewind">ارجع وأعد المحاولة</button>
+</div>
+</div>
+<div class="bq-st" data-step="1" data-st="build">
+<p class="bq-st__ask" data-i18n="bank.m6.l.3.steps.1.ask">يوم هادئ. اضبط بطاقتك حتى تُحدث السرقة أقلّ ضرر ممكن.</p>
+<div class="bq-build">
+<div class="bq-build__slots">
+<div class="bq-slot" role="group" data-i18n-aria="bank.m6.l.3.steps.1.slots.0.l" aria-label="سقف الدفع عبر الإنترنت" data-slot="0">
+<p class="st-label" aria-hidden="true" data-i18n="bank.m6.l.3.steps.1.slots.0.l">سقف الدفع عبر الإنترنت</p>
+<button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m6.l.3.steps.1.slots.0.o.0.t">الحدّ الأقصى، حتى لا أُمنع أبدًا</button>
+<button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="1" data-i18n="bank.m6.l.3.steps.1.slots.0.o.1.t">أكثر قليلًا من مشترياتي المعتادة</button>
+<button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="2" data-i18n="bank.m6.l.3.steps.1.slots.0.o.2.t">لا أعرف أين هو</button>
+</div>
+<div class="bq-slot" role="group" data-i18n-aria="bank.m6.l.3.steps.1.slots.1.l" aria-label="التنبيهات" data-slot="1">
+<p class="st-label" aria-hidden="true" data-i18n="bank.m6.l.3.steps.1.slots.1.l">التنبيهات</p>
+<button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m6.l.3.steps.1.slots.1.o.0.t">لا شيء</button>
+<button type="button" class="bq-slot__o" aria-pressed="false" data-w="1" data-j="1" data-i18n="bank.m6.l.3.steps.1.slots.1.o.1.t">الكشف مرة في الشهر</button>
+<button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m6.l.3.steps.1.slots.1.o.2.t">رسالة عند كل عملية</button>
+</div>
+<div class="bq-slot" role="group" data-i18n-aria="bank.m6.l.3.steps.1.slots.2.l" aria-label="رقم الهاتف المرتبط" data-slot="2">
+<p class="st-label" aria-hidden="true" data-i18n="bank.m6.l.3.steps.1.slots.2.l">رقم الهاتف المرتبط</p>
+<button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="0" data-i18n="bank.m6.l.3.steps.1.slots.2.o.0.t">شريحة قديمة لم أعد أستعملها</button>
+<button type="button" class="bq-slot__o" aria-pressed="false" data-w="0" data-j="1" data-i18n="bank.m6.l.3.steps.1.slots.2.o.1.t">رقم أحد الأقارب، أسهل</button>
+<button type="button" class="bq-slot__o" aria-pressed="false" data-w="2" data-j="2" data-i18n="bank.m6.l.3.steps.1.slots.2.o.2.t">رقمي المستعمل، باسمي</button>
+</div>
+</div>
+<div class="bq-build__out">
+<p class="bq-meter"><span data-i18n="bank.m6.l.3.steps.1.meter">الحماية</span> <b data-bq-n>0</b><span aria-hidden="true"> / 6</span><span class="st-sr"> / 6</span></p>
+<div class="bq-gauge bq-gauge--heat" aria-hidden="true"><i></i></div>
+<div class="bq-sms bq-sms--sm bq-build__msg">
+<p class="st-label" data-i18n="bank.m6.l.3.steps.1.preview">إعداداتك</p>
+<p class="bq-msg__b"><span data-out="0">…</span> <span data-out="1">…</span> <span data-out="2">…</span></p>
+</div>
+</div>
+</div>
+<p class="bq-press__fb" aria-live="polite"><span data-build-more hidden data-i18n="bank.m6.l.3.steps.1.more">ما زال للسارق هامش. شدّ أحد الإعدادات.</span><span data-build-done hidden data-i18n="bank.m6.l.3.steps.1.done">البطاقة مضبوطة. السقف المنخفض يحدّ من السرقة، والتنبيه يُعلمك خلال دقيقة، ورمز الدفع يصل إلى هاتفك لا إلى هاتف غيرك.</span></p>
+</div>
+<div class="bq-st" data-step="2" data-st="pick">
+<p class="bq-st__ask" data-i18n="bank.m6.l.3.steps.2.ask">«مستشار» يتصل بك: «لكي تستلم استرجاع مالك، ارفع أولًا سقف بطاقتك إلى الحدّ الأقصى.» ماذا تفعل؟</p>
+<div class="bq-chs" role="group" data-i18n-aria="bank.m6.l.3.steps.2.ask" aria-label="«مستشار» يتصل بك: «لكي تستلم استرجاع مالك، ارفع أولًا سقف بطاقتك إلى الحدّ الأقصى.» ماذا تفعل؟">
+<button type="button" class="bq-ch" data-o="0" aria-pressed="false" data-i18n="bank.m6.l.3.steps.2.o.0.t">أرفع السقف، وإلا تعطّل الاسترجاع</button>
+<button type="button" class="bq-ch" data-o="1" data-ok aria-pressed="false" data-i18n="bank.m6.l.3.steps.2.o.1.t">أقطع المكالمة: استلام المال لا يتطلّب أبدًا لمس السقف</button>
+<button type="button" class="bq-ch" data-o="2" aria-pressed="false" data-i18n="bank.m6.l.3.steps.2.o.2.t">أعطيه الرمز ليفعل ذلك بنفسه</button>
+</div>
+<div class="bq-st__fb" aria-live="polite">
+<p class="bq-fb bq-fb--no" data-fb="0" hidden data-i18n="bank.m6.l.3.steps.2.o.0.fb">السقف يحدّ مما يخرج، لا مما يدخل. لقد أزال المحتال للتو حاجزك الوحيد.</p>
+<p class="bq-fb bq-fb--ok" data-fb="1" hidden data-i18n="bank.m6.l.3.steps.2.o.1.fb">صحيح. من يريدك أن ترفع السقف يُعدّ لخروج المال، لا لدخوله.</p>
+<p class="bq-fb bq-fb--no" data-fb="2" hidden data-i18n="bank.m6.l.3.steps.2.o.2.fb">أسوأ من ذلك: بالرمز لم يعد بحاجة إلى السقف، ولا إليك.</p>
+</div>
+</div>
+<div class="bq-st bq-st--q" data-step="3" data-st="q">
+<p class="bq-st__kick" data-i18n="bank.common.run.last">الخطوة الأخيرة: السؤال الذي يمنحك الختم.</p>
+<div class="bq-where"><p class="bq-where__l"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i18n="bank.common.whereL">عندنا وفي أماكن أخرى</span></p><p data-i18n="bank.m6.l.3.where">لدى بريد الجزائر، تُجمَّد بطاقة الذهبية عند الشباك أو بالاتصال بـ1530 أو في تطبيق بريدي موب؛ والتجميد يكلّف 30 دج والبطاقة الجديدة 350 دج (تسعيرة 2026). أما السقف والرقم المرتبط فيُضبطان بحسب البطاقة والبنك: في التطبيق أو الموقع أو عند الشباك. وفي بلدان أخرى تضيف تطبيقات كثيرة قفلًا مؤقتًا يُفتح ويُغلق بلمسة.</p></div>
+<div class="st-ls__q" data-ls-q>
+<p class="st-ls__ask"><span class="st-label" data-i18n="money.ls.q">السؤال</span><span data-i18n="bank.m6.l.3.q">السقف المناسب للدفع عبر الإنترنت هو…</span></p>
+<div class="st-ls__as">
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m6.l.3.a.0">أعلى ما يمكن، لأرتاح</button>
+<button type="button" class="st-ls__a" data-ls-a="ok" data-i18n="bank.m6.l.3.a.1">أكثر قليلًا مما أصرفه فعلًا</button>
+<button type="button" class="st-ls__a" data-ls-a data-i18n="bank.m6.l.3.a.2">ما ينصحني به مستشار على الهاتف</button>
+</div>
+<div class="st-ls__fb" aria-live="polite">
+<p class="st-ls__ok" data-ls-ok hidden data-i18n="bank.m6.l.3.ok">صحيح. السقف هو أقصى ما يمكن أن يأخذه السارق: اجعله على مقاسك.</p>
+<p class="st-ls__no" data-ls-no data-i18n="money.ls.wrong" hidden>ليس تماماً. أعد القراءة ثم حاول مجدداً.</p>
+</div>
+</div>
+</div>
+<div class="bq-run__nav">
+<button type="button" class="bq-run__next" data-run-next disabled data-i18n="bank.common.run.next">متابعة</button>
+</div>
+<p class="bq-done" data-bq-done hidden><span class="bq-done__seal" aria-hidden="true">✓</span><span data-i18n="bank.common.widgetDone">نجحت في التمرين: +50 نقطة.</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
 <section class="st-sec bq-mod" id="m7" aria-labelledby="m7-h" data-bq-mod="m7">
 <div class="st-wrap">
 <header class="bq-mod__head">
@@ -2300,7 +2776,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <section class="st-sec bq-fin" aria-labelledby="fin-h" data-bq-fin hidden>
 <div class="st-wrap bq-fin__in">
 <span class="bq-fin__seal" aria-hidden="true" lang="ja">最</span>
-<div><h2 class="st-h2" id="fin-h" data-i18n="bank.fin.t">خمس وحدات من ثمانٍ: أحسنت.</h2><p class="st-lead" data-i18n="bank.fin.d">الوحدات الثلاث التالية قادمة: التحويلات، والأجهزة، والتسوق عبر الإنترنت. دفترك سينتظرك هنا.</p></div>
+<div><h2 class="st-h2" id="fin-h" data-i18n="bank.fin.t">ست وحدات من ثمانٍ: أحسنت.</h2><p class="st-lead" data-i18n="bank.fin.d">الوحدتان التاليتان قادمتان: التحويلات والأجهزة. دفترك سينتظرك هنا.</p></div>
 </div>
 </section>
 
@@ -2308,13 +2784,17 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <div class="st-wrap"><div class="st-fabrefs__card">
 <p class="st-kick"><span data-i18n="bank.refs.kicker">/ المصادر</span></p>
 <h2 class="st-h3" id="refs-h" data-i18n="bank.refs.title">من أين جاءت المعلومات.</h2>
-<p class="st-fabrefs__note" data-i18n="bank.refs.lead">الأرقام والقواعد المذكورة مأخوذة من هذه الصفحات، وقد قُرئت في 21 نوفمبر 2026. أما رسائل التمارين فمختلقة.</p>
+<p class="st-fabrefs__note" data-i18n="bank.refs.lead">الأرقام والقواعد المذكورة مأخوذة من هذه الصفحات، وقد قُرئت في 21 نوفمبر و18 ديسمبر 2026. أما رسائل التمارين فمختلقة.</p>
 <ol class="st-fabrefs__list">
 <li id="ref-dgsn"><cite lang="fr" dir="ltr">Observ’Algérie, 25 octobre 2026. Arnaques bancaires en Algérie : la DGSN alerte sur le vol des codes.</cite> <a data-ref href="https://observalgerie.com/2026/10/25/faits-divers/arnaques-bancaires-en-algerie-la-dgsn-alerte-sur-le-vol-des-codes/" target="_blank" rel="noopener" dir="ltr">observalgerie.com<span class="st-sr" data-i18n="bank.refs.newTab">(علامة تبويب جديدة)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
 <li id="ref-otp"><cite lang="fr" dir="ltr">Algérie360. DGSN : arnaques électroniques, banques et codes OTP.</cite> <a data-ref href="https://www.algerie360.com/dgsn-arnaques-electroniques-banques-otp/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(علامة تبويب جديدة)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
 <li id="ref-aps"><cite lang="fr" dir="ltr">APS, 15 novembre 2025. Algérie Poste met en garde ses clients contre le partage de toute information personnelle liée à la carte classique.</cite> <a data-ref href="https://www.aps.dz/fr/algerie/education-et-technologie/mi0k8xv1-algerie-poste-met-en-garde-ses-clients-contre-le-partage-de-toute-information-personnelle-liee-a-la-carte-classique" target="_blank" rel="noopener" dir="ltr">aps.dz<span class="st-sr" data-i18n="bank.refs.newTab">(علامة تبويب جديدة)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
 <li id="ref-edahabia"><cite lang="fr" dir="ltr">Algérie360, 17 septembre 2024. Carte Edahabia : que faire en cas de perte ou de vol.</cite> <a data-ref href="https://www.algerie360.com/carte-edahabia-que-faire-en-cas-de-perte-ou-de-vol/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(علامة تبويب جديدة)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
 <li id="ref-baridimob"><cite lang="fr" dir="ltr">Algérie360, 5 septembre 2026. Compte BaridiMob piraté : les 3 gestes d’urgence.</cite> <a data-ref href="https://www.algerie360.com/compte-baridimob-pirate-voici-les-3-gestes-durgence-a-faire-immediatement/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(علامة تبويب جديدة)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
+<li id="ref-ems"><cite lang="fr" dir="ltr">Algérie360, 10 décembre 2024. Arnaques répétitives à la livraison : la société EMS alerte les adeptes de l’achat en ligne.</cite> <a data-ref href="https://www.algerie360.com/arnaques-repetitives-a-la-livraison-la-societe-ems-alerte-les-adeptes-de-lachat-en-ligne/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(علامة تبويب جديدة)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
+<li id="ref-baridipay"><cite lang="fr" dir="ltr">Algérie360, juin 2025. Algérie Poste lance Baridi Pay, une nouvelle solution de paiement mobile par QR code.</cite> <a data-ref href="https://www.algerie360.com/algerie-poste-lance-baridi-pay-une-nouvelle-solution-paiement-mobile-par-qr-code/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(علامة تبويب جديدة)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
+<li id="ref-frais"><cite lang="fr" dir="ltr">Algérie360, 26 octobre 2026. Carte Edahabia et BaridiMob : tous les frais d’Algérie Poste en 2026.</cite> <a data-ref href="https://www.algerie360.com/frais-carte-edahabia-baridimob-2026/" target="_blank" rel="noopener" dir="ltr">algerie360.com<span class="st-sr" data-i18n="bank.refs.newTab">(علامة تبويب جديدة)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
+<li id="ref-applepay"><cite lang="fr" dir="ltr">Apple. Pays et régions compatibles avec Apple Pay (lu le 18 décembre 2026).</cite> <a data-ref href="https://support.apple.com/fr-afri/102775" target="_blank" rel="noopener" dir="ltr">support.apple.com<span class="st-sr" data-i18n="bank.refs.newTab">(علامة تبويب جديدة)</span><span aria-hidden="true">&nbsp;↗</span></a></li>
 </ol>
 </div></div>
 </section>
@@ -2383,6 +2863,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <a href="#m1"><span class="st-menu__n" aria-hidden="true" lang="ja">始</span><span data-i18n="bank.nav.m1">01 البداية</span></a>
 <a href="#m3"><span class="st-menu__n" aria-hidden="true" lang="ja">盾</span><span data-i18n="bank.nav.m3">03 الدفاعات</span></a>
 <a href="#m5"><span class="st-menu__n" aria-hidden="true" lang="ja">非</span><span data-i18n="bank.nav.m5">05 الاحتيال</span></a>
+<a href="#m6"><span class="st-menu__n" aria-hidden="true" lang="ja">市</span><span data-i18n="bank.nav.m6">06 الشراء</span></a>
 <a href="#m7"><span class="st-menu__n" aria-hidden="true" lang="ja">直</span><span data-i18n="bank.nav.m7">07 التصرّف</span></a>
 <a href="#m8"><span class="st-menu__n" aria-hidden="true" lang="ja">最</span><span data-i18n="bank.nav.m8">08 الحصيلة</span></a>
 <a href="#refs"><span class="st-menu__n" aria-hidden="true" lang="ja">見</span><span data-i18n="bank.nav.refs">المصادر</span></a>

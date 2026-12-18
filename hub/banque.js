@@ -17,8 +17,8 @@
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var KEY = 'numidea-bank', CARD = 'numidea-bank-card';
-  var SETS = { m1: ['bank1', ['k11', 'k12', 'k13', 'k14']], m3: ['bank3', ['k31', 'k32', 'k33', 'k34']], m5: ['bank5', ['k51', 'k52', 'k53', 'k54']], m7: ['bank7', ['k71', 'k72', 'k73', 'k74']], m8: ['bank8', ['k81', 'k82', 'k83']] };
-  var RANKS = [0, 500, 1200, 2000, 2700]; // 19 lessons: 1,900 + 950 + 120 at most (2026-11-30)
+  var SETS = { m1: ['bank1', ['k11', 'k12', 'k13', 'k14']], m3: ['bank3', ['k31', 'k32', 'k33', 'k34']], m5: ['bank5', ['k51', 'k52', 'k53', 'k54']], m6: ['bank6', ['k61', 'k62', 'k63', 'k64']], m7: ['bank7', ['k71', 'k72', 'k73', 'k74']], m8: ['bank8', ['k81', 'k82', 'k83']] };
+  var RANKS = [0, 600, 1450, 2400, 3250]; // 23 lessons: 2,300 + 1,150 + 120 at most (2026-12-18, module 6)
   var BADGE = ['始', '注', '要', '盾', '鍵'];
 
   var load = function (k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
@@ -547,7 +547,7 @@
   if (reset && sure) {
     reset.addEventListener('click', function () { sure.hidden = false; sure.focus(); });
     sure.addEventListener('click', function () {
-      try { [KEY, CARD, 'numidea-lessons-bank1', 'numidea-lessons-bank3', 'numidea-lessons-bank5', 'numidea-lessons-bank7', 'numidea-lessons-bank8'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+      try { [KEY, CARD, 'numidea-lessons-bank1', 'numidea-lessons-bank3', 'numidea-lessons-bank5', 'numidea-lessons-bank6', 'numidea-lessons-bank7', 'numidea-lessons-bank8'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
       location.reload();
     });
   }
