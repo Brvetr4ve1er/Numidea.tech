@@ -1523,7 +1523,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 77.8 * MB; // 2026-12-18: 77.7 -> 77.8 MB (measured 77.79): the English character bible at hub/bible/en/ (design sweep item 04)
+  const TOTAL = 80.3 * MB; // 2026-12-18: 77.8 -> 80.3 MB (measured 80.2x, owner pick A): the archive books (studio, bordjsteel, campagnes) + bible 07c, 360 px pictures
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
@@ -1672,8 +1672,12 @@ for (const spec of [
   { page: 'hub/bible/en/index.html', sheet: 'hub/bible/style.css', base: 'hub/bible/en', DIRS: ['hub/bible/art'], name: 'the bible (EN)' },
   // the three brand books (R09): one sheet, each page's own img folder
   { page: 'hub/brand/almaflow/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/almaflow', DIRS: ['hub/brand/almaflow/img'], extra: ['hub/brand/almaflow/social.css'], name: 'the AlmaFlow brand book' },
-  { page: 'hub/brand/alliance/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/alliance', DIRS: ['hub/brand/alliance/img'], extra: ['hub/brand/alliance/alliance.css'], name: 'the Alliance Travel brand book' },
+  { page: 'hub/brand/alliance/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/alliance', DIRS: ['hub/brand/alliance/img'], extra: ['hub/brand/alliance/alliance.css', 'hub/brand/archive.css'], name: 'the Alliance Travel brand book' },
   { page: 'hub/brand/traveler/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/traveler', DIRS: ['hub/brand/traveler/img'], extra: ['hub/brand/traveler/social.css'], name: 'the Traveler codex' },
+  // the archive books (2026-12-18, "show all of the work"): every finished piece, small, on hub/brand/archive.css
+  { page: 'hub/brand/studio/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/studio', DIRS: ['hub/brand/studio/img'], extra: ['hub/brand/archive.css'], name: 'the Studio archive' },
+  { page: 'hub/brand/bordjsteel/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/bordjsteel', DIRS: [], extra: ['hub/brand/archive.css'], name: 'the Bordj Steel brand book' },
+  { page: 'hub/brand/campagnes/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/campagnes', DIRS: ['hub/brand/campagnes/img'], extra: ['hub/brand/archive.css'], name: 'the campaign proposals' },
   { page: 'hub/brand/numidea/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/numidea', DIRS: [], extra: ['hub/brand/numidea/social.css'], name: 'the Numidea brand identity' },
 ]) {
   const { MOTION_MS } = await import('./hub-art-data.mjs');

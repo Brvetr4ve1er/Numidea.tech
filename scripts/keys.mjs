@@ -196,6 +196,9 @@ const SPEC = {
   'hub/brand/almaflow/index.html': { langs: ['fr'], tests: [], only: 'French only (a client brand book, a plate set of the Studio)' },
   'hub/brand/alliance/index.html': { langs: ['fr'], tests: [], only: 'French only (a client brand book, a plate set of the Studio)' },
   'hub/brand/traveler/index.html': { langs: ['fr'], tests: [], only: 'French only (the codex of a personal project, a plate set of the Studio)' },
+  'hub/brand/studio/index.html': { langs: ['fr'], tests: [], only: 'French only (the Studio archive: every finished piece, small; 2026-12-18)' },
+  'hub/brand/bordjsteel/index.html': { langs: ['fr'], tests: [], only: 'French only (a client brand book, a plate set of the Studio)' },
+  'hub/brand/campagnes/index.html': { langs: ['fr'], tests: [], only: 'French only (the Studio campaign proposals, a plate set of the Studio)' },
   // the books are French-first with an English version beside them (design sweep 04, 2026-12-13)
   'hub/brand/numidea/index.html': { langs: ['en'], tests: [], only: 'English only (the studio identity rulebook, a plate set of the Studio)' },
   'workspacehq/index.html': { langs: ['en'], tests: ['embeds'], only: 'English only (the product page)' },
