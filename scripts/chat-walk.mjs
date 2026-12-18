@@ -21,7 +21,9 @@ async function visitor(name, viewport) {
   const ctx = await b.newContext({ viewport, hasTouch: viewport.width < 640, isMobile: viewport.width < 640 });
   const plan = []; const bodies = [];
   await ctx.route('**/api/yasser', async (r) => {
-    bodies.push(JSON.parse(r.request().postData() || '{}'));
+    const sent = JSON.parse(r.request().postData() || '{}');
+    bodies.push(sent);
+    if (sent.event) return r.fulfill({ status: 204, body: '' });   // a tap reported for the logs: no reply, no step used
     const step = plan.shift() || { status: 200, line: 'Réponse de test.' };
     const out = { line: step.line, emotion: 'joy', act: 'none', kuro: 'loaf', ...(step.extra || {}) };
     // the route's streamed form (api/yasser.js, chat: true + stream: true): pieces of the line, then the whole reply
@@ -98,6 +100,35 @@ async function visitor(name, viewport) {
   const wa = await p.locator('.nc-wa').getAttribute('href').catch(() => '');
   ok(/wa\.me\/213672412578\?text=.*boutique/.test(decodeURIComponent(wa || '')), `${name}: a paused route offers WhatsApp with the question`);
   await shot('6-paused');
+
+  // 4b. the architect pass (2026-12-14): « Yasser · IA » in the head; ready to start = the handoff card, editable, under
+  // his reply; « Continuer avec l'IA » closes it; a rating is one event; a reply he wasn't sure of offers two readings
+  ok(/·\s*(IA)$/.test(await p.locator('.nc-h').textContent()) && /vrai Yasser.*WhatsApp/.test(await p.locator('.nc-real').textContent()), `${name}: the head says it is an AI and where the real Yasser answers`);
+  plan.push({ status: 200, stream: true, line: 'Parfait. Le mieux maintenant : le vrai Yasser lance votre Aperçu.', extra: { memo: 'Restaurant à BBA, site vitrine, prêt à commencer.', next: [], go: [], job: 'project', outcome: 'handoff', handoff: { why: 'ready', now: false }, state: { job: 'project', hint: 0, unsure: 0, off: 0 } } });
+  await p.fill('.nc-in', 'On peut commencer cette semaine ?'); await p.press('.nc-in', 'Enter');
+  await p.locator('.nc-hand').waitFor({ timeout: 5000 }).catch(() => {});
+  const hand = await p.evaluate(() => { const t = document.querySelector('.nc-hand-in'); return t && { text: t.value, wa: document.querySelector('.nc-gobtn--hand').href, form: document.querySelector('.nc-gobtn--alt').getAttribute('href') }; });
+  ok(await p.locator('.nc-chips').isHidden(), `${name}: while the card is open, no chips compete with it`);
+  await p.evaluate(() => { const l = document.querySelector('.nc-log'); l.scrollTop = l.scrollHeight; }); await shot('6a-handoff-card');
+  ok(hand && /prêt à commencer/.test(hand.text) && /commencer cette semaine/.test(hand.text), `${name}: the handoff card holds his notes and the visitor's last questions`);
+  await p.fill('.nc-hand-in', 'Restaurant à BBA, je veux démarrer lundi.');
+  const wa2 = decodeURIComponent(await p.locator('.nc-gobtn--hand').getAttribute('href'));
+  ok(/wa\.me\/213672412578\?text=.*démarrer lundi/s.test(wa2) && hand.form, `${name}: the edited brief is what WhatsApp sends; the contact form is the other door`);
+  await shot('6b-handoff');
+  await p.click('.nc-hand-stay');
+  ok(await p.locator('.nc-hand').count() === 0 && await p.locator('.nc-rate-b').count() === 2, `${name}: « Continuer avec l'IA » closes the card; the rating shows`);
+  const nEv = bodies.filter((x) => x.event).length;
+  await p.locator('.nc-rate-b').first().click(); await p.waitForTimeout(300);
+  const ev = bodies.filter((x) => x.event);
+  ok(ev.length === nEv + 1 && ev[ev.length - 1].event === 'rate' && ev[ev.length - 1].val === 'up' && ev.some((x) => x.event === 'handoff_stay' && x.why === 'ready'), `${name}: the stay and the rating each send one event, no text`);
+  plan.push({ status: 200, line: 'Vous parlez du site vitrine ou de la boutique en ligne ?', extra: { next: ['Le site vitrine', 'La boutique en ligne'], job: 'project', outcome: 'clarify', state: { job: 'project', hint: 0, unsure: 1, off: 0 } } }, { status: 200, line: 'Le site vitrine : la formule Essentiel.' });
+  await p.fill('.nc-in', 'Et le truc avec le panier ?'); await p.press('.nc-in', 'Enter');
+  await p.locator('.nc-chip--pick').first().waitFor({ timeout: 5000 }).catch(() => {});
+  ok(await p.locator('.nc-chip--pick').count() === 2, `${name}: not sure: two readings to tap`);
+  await p.locator('.nc-chip--pick').first().click();
+  await p.locator('.nc-m.y', { hasText: 'Essentiel' }).waitFor({ timeout: 5000 }).catch(() => {}); await p.waitForTimeout(200);
+  const last2 = bodies.filter((x) => !x.event).pop();
+  ok(last2.state && last2.state.unsure === 1 && bodies.some((x) => x.event === 'clarify_pick'), `${name}: the pick is asked with the router's state, and counted`);
   await p.keyboard.press('Escape');
   ok(!(await p.locator('.nc-panel').isVisible()), `${name}: Escape closes the panel`);
 
