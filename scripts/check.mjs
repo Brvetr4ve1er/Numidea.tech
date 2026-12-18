@@ -1085,7 +1085,7 @@ back.length ? bad('retired claims are back: ' + back.join(', ')) : ok('retired c
 const kbErr = [];
 const KB_PRIVATE = [/\/tmp\//, /scratchpad/i, /claude\.ai\/(?:code\/)?artifact/, /copy-gulf-(?:ar|en)|outreach-fr|prospects-template/,
   /^type:\s*(?:competitor|market|decision-log|self-audit|design-direction|review|timeline)\s*$/m];
-const KB_EMAILS = new Set(['hamissemohamedyasser@gmail.com', 'hello@numidealabs.com']);   // the contact; the archive's old placeholder
+const KB_EMAILS = new Set(['hamissemedyasser@numedialab.dev', 'hamissemohamedyasser@gmail.com', 'hello@numidealabs.com']);   // the contact; the archive's old Gmail and placeholder
 const kbWalk = (d) => readdirSync(join(ROOT, d)).flatMap((e) => (statSync(join(ROOT, d, e)).isDirectory() ? kbWalk(d + '/' + e) : [d + '/' + e]));
 if (existsSync(join(ROOT, 'knowledge-base'))) {
   for (const f of kbWalk('knowledge-base').filter((p) => /\.(md|json|canvas|html|txt)$/.test(p))) {

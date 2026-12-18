@@ -255,7 +255,7 @@ keeps them in step with the links on the page.
 
 ## Contact
 
-**hamissemohamedyasser@gmail.com** · WhatsApp +213 672 41 25 78 (messages only) · Bordj Bou Arréridj, DZ
+**hamissemedyasser@numedialab.dev** · WhatsApp +213 672 41 25 78 (messages only) · Bordj Bou Arréridj, DZ
 · a reply the next working day (Sunday to Thursday, 9h–18h), in French, English or Arabic.
 
 ---
