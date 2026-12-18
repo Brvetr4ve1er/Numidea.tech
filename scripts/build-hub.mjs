@@ -673,6 +673,9 @@ for (const o of LPAGES) for (const m of o.html.matchAll(/\scontent="https:\/\/[^
 // Kūro's episodes (hub/kuro/*.json, scripts/lib/kuro.mjs) name their scene's objects by path: hub/img/<art>.webp counts
 if (existsSync(join(HUB, 'kuro'))) for (const f of readdirSync(join(HUB, 'kuro')).filter((x) => x.endsWith('.json')))
   for (const m of readFileSync(join(HUB, 'kuro', f), 'utf8').matchAll(/"(?:art|swap)":\s*"([a-z0-9/-]+)"/g)) refs.add(`hub/img/${m[1]}.webp`);
+// the home page borrows some of the Studio's pictures (the FAQ's night window, kept there when the FAQ left this page,
+// 2026-12-18): what it names under hub/img is referenced too
+for (const m of readFileSync(join(ROOT, 'index.html'), 'utf8').matchAll(/(?:src="|srcset="|, )(hub\/img\/[^"?#\s,]+)/g)) refs.add(m[1]);
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [relative(ROOT, p)]; });
 const unref = existsSync(join(HUB, 'img')) ? walk(join(HUB, 'img')).filter((f) => !refs.has(f) && !refs.has(f.replace(/\.full\.webp$/, '.webp'))) : [];
 // while a book of the Librairie still waits for its atlas file (the migration's steps, SPEC §6.1), the courses' art it will

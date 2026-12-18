@@ -84,9 +84,17 @@ html[dir="rtl"] .ws-ix-h{letter-spacing:0;text-transform:none}
 .proj-ws .actions{margin-top:auto;display:flex;flex-direction:column}
 .proj-ws .actions a{color:var(--nl-cream);font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #3d3631;padding:0 var(--s-1)}
 .ws-ctl{display:flex;gap:var(--s-2)}
+/* desktop: the panel keeps one height and Préc./Suiv. one place whatever the project (a longer dossier pushed them below the
+   panel's fold, where a click landed on the frame: 2026-12-17); a long dossier scrolls inside its own box */
+@media (min-width:720px){
+  .ws--on .ws-dossier{overflow:hidden}
+  .ws--on .ws-dossier>.proj-ws.ws-now{min-height:0;overflow:auto;scrollbar-width:thin}
+  .ws--on .ws-dossier>.ws-ctl{flex:none}
+}
+.ws-ctl button[aria-disabled="true"]{opacity:.4;cursor:default}
 .ws-ctl[hidden]{display:none}
 .ws-ctl button{flex:1;min-height:44px;border-radius:var(--rad-2);border:1px solid #4a423b;background:#24201d;color:var(--nl-cream);font:700 var(--t-label)/1 var(--font-mono);letter-spacing:.06em;cursor:pointer}
-@media (hover:hover){.proj-ws .actions a:hover,.proj-ws h3 a:hover{color:var(--nl-amber)}.ws-ctl button:hover{border-color:var(--nl-amber);color:var(--nl-amber)}}
+@media (hover:hover){.proj-ws .actions a:hover,.proj-ws h3 a:hover{color:var(--nl-amber)}.ws-ctl button:not([aria-disabled="true"]):hover{border-color:var(--nl-amber);color:var(--nl-amber)}}
 html[dir="rtl"] .proj-ws h3{font-family:var(--font-ar-display)}
 @media (max-width:1020px){.ws--on .ws-mon{grid-template-columns:minmax(0,1fr) minmax(0,260px)}.ws--on .ws-index{display:none}}
 @media (max-width:719px){

@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NM5R2P76"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-dEIsVKbCW8XsEUMroaGQkt47UFreJPsh2DUfM7mmRpc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EGX+qDR3HhmMKM01Hb5sBBypTeZvbmz5/GeDtjXFBoI=' 'sha256-GwInl6ybStYsUvmthzrTPXi64GfR8qXCDaIddlSule4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action mailto:">
 <title data-i18n="tarifs.title">The price of a website in Algeria (2026) — Numidea Labs</title>
 <meta name="description" content="How much does a website cost in Algeria in 2026? Our packages from 90,000 DZD, an estimator, and typical rates in Algeria, France and the United States." data-i18n-content="tarifs.desc">
 <meta name="theme-color" content="#211E1B">
@@ -52,31 +52,14 @@
     /* each theme's page colour (themes.css --void), for the browser's own
        bar until app.js reads it from the tokens */
     var VOID = { arcanum: '#211E1B', daylight: '#D8CBB8' };
-    /* LEGACY THEME (owner, 2026-11-28): the site as it was on 2026-11-26,
-       frozen under classique/ for clients who want it plain. Its button (the
-       .idbar link below the skip link) goes there with ?identity=classique,
-       which that page stores as 'numidea-identity'; while it is stored, every
-       home, price guide and case page goes to its classique/ twin here,
-       before the stylesheets, with the rest of the address kept. The way
-       back, classique/'s « Identité Numidea », arrives with
-       ?identity=numidea, which clears it. LEGACY is this page's twin,
-       written per page by build-lang.mjs (bakeLang). */
-    var LEGACY = '../../classique/en/tarifs/', toLegacy = false;
-    /* the redirect itself waits until after the French page's language
-       block: there, a language named in the address or stored sends a LEGACY visitor
-       straight to classique/en/ or classique/ar/, one hop instead of two
-       (review 2026-11-28) */
+    /* The legacy theme (classique/) was removed on 2026-12-18 (owner: one studio front door); its addresses
+       redirect here (vercel.json). A choice of it stored before then is dropped, with the ?identity= its links
+       added, so nothing points a visitor at a page that is gone. */
     try {
+      localStorage.removeItem('numidea-identity');
       var iu = new URL(location.href);
-      if (iu.searchParams.get('identity') === 'numidea') {
-        localStorage.removeItem('numidea-identity');
-        iu.searchParams.delete('identity');
-        history.replaceState(null, '', iu.pathname + iu.search + iu.hash);
-      } else if (localStorage.getItem('numidea-identity') === 'classique') {
-        toLegacy = true;
-      }
+      if (iu.searchParams.has('identity')) { iu.searchParams.delete('identity'); history.replaceState(null, '', iu.pathname + iu.search + iu.hash); }
     } catch (e) {}
-    if (toLegacy) { location.replace(LEGACY + location.search + location.hash); return; }
     /* Theme: the visitor's stored choice if it is one of the two. A stored
        name from a retired theme (noir, mono, altneon, engineering) becomes
        Arcanum and is written back. With nothing valid stored, the OS decides:
@@ -139,7 +122,6 @@
 <body>
 
 <a class="skip" href="#main" data-i18n="ui.skip">Skip to content</a>
-<nav class="idbar" aria-label="Site theme" data-i18n-aria="identity.nav"><a class="idbar-a" href="../../classique/en/tarifs/?identity=classique" aria-label="LEGACY THEME: see the site in its former theme, clean and professional" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></nav>
 <div class="progress" aria-hidden="true"></div>
 
 
@@ -185,7 +167,6 @@
     </div>
     <button type="button" class="close" aria-label="Close" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <p class="menu-look"><span data-i18n="identity.look">Appearance</span> <a class="legacy-link" href="../../classique/en/tarifs/?identity=classique" aria-label="LEGACY THEME: see the site in its former theme, clean and professional" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a></p>
   <button type="button" class="jump-row js-only" data-jump><svg class="jump-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span data-i18n="ui.searchRow">Search for a page</span></button>
   <nav aria-label="Sections" data-i18n-aria="ui.sections">
   <a href="../#work" class="menu-door"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="menu.travaux.label">Work</span><small data-i18n="menu.travaux.sub">Sites I shipped</small></a>
@@ -590,7 +571,6 @@
       <a href="../hub/lanterne/" data-i18n="nav.librairie">The Lantern</a>
       <a href="../hub/monde.html" data-i18n="nav.monde">The world</a>
       <a href="../../workspacehq/" data-i18n="footer.whq">WorkspaceHQ, our tool</a>
-      <a class="legacy-link" href="../../classique/en/tarifs/?identity=classique" aria-label="LEGACY THEME: see the site in its former theme, clean and professional" data-i18n-aria="identity.legacyAria"><span lang="en">LEGACY THEME</span></a>
     </nav>
     <address class="foot-reach">
       <a class="wa-link" href="https://wa.me/213672412578?text=Hello%20Numidea%20Labs%20%E2%80%94%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener"><span class="foot-k" data-i18n="footer.wa">WhatsApp</span> <bdi dir="ltr">+213 672 41 25 78</bdi></a>
