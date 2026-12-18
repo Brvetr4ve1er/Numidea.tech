@@ -139,20 +139,6 @@
 .st-pos-diorama{object-position:40% 35%}
 .st-svc__aside{margin:0 18px 22px}
 /* ---------------- 04 aperçu ---------------- */
-.st-preview{position:relative;overflow:hidden;background:var(--red);color:var(--cream);border-top:0}
-.st-preview__mark{position:absolute;inset-inline-end:-2%;top:-6%;font-family:var(--f-jp);font-weight:900;font-size:var(--fs-art-preview);line-height:1;color:var(--ink);opacity:.12;pointer-events:none}
-.st-preview__in{position:relative;display:flex;flex-direction:column;gap:48px}
-.st-preview__row{display:flex;flex-wrap:wrap;align-items:center;gap:32px 56px}
-.st-preview__copy{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px}
-.st-preview__lead{font-size:var(--t-lead);line-height:1.6;max-width:32em}
-.st-preview .st-h2--mega{font-size:clamp(2.5rem,6.4vw,7rem);line-height:1}
-:lang(ar) .st-preview .st-h2--mega{line-height:1.15}
-.st-preview .st-aside{font-size:var(--fs-h4);align-self:center}
-.st-preview__art{flex:1 1 360px;min-width:0;position:relative;display:flex;justify-content:center}
-.st-preview__img{display:block;width:min(100%,560px);height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 30%;border:3px solid var(--ink);box-shadow:var(--shadow-l)}
-.st-preview__seal{position:absolute;top:2%;inset-inline-start:4%;width:112px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:4px solid var(--cream);border-radius:50%;background:var(--red);transform:rotate(-12deg);text-align:center}
-.st-preview__seal span:first-child{font-family:var(--f-jp);font-weight:900;font-size:1.75rem;line-height:1}
-.st-preview__seal span:last-child{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.16em}
 .st-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:2px solid var(--cream)}
 .st-steps li{display:flex;flex-direction:column;gap:10px;padding:24px 20px 8px 0;border-inline-end:2px solid rgba(243,236,225,.35)}
 .st-steps li:last-child{border-inline-end:0}
@@ -160,7 +146,6 @@
 .st-steps__n{font-family:"Archivo",sans-serif;font-weight:900;font-size:3.5rem;line-height:1;color:var(--cream)}
 .st-steps__t{font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h4);line-height:1.05;text-transform:uppercase}
 .st-steps p{font-size:var(--t-card);line-height:1.55;max-width:24em}
-.st-preview__terms{font-size:var(--t-small);line-height:1.5;max-width:52em;padding-top:4px}
 @media (max-width:599px) {
   .st-steps li{border-inline-end:0;border-bottom:2px solid rgba(243,236,225,.35);padding-inline-end:0}
   .st-steps li:last-child{border-bottom:0}
@@ -580,35 +565,10 @@ html[lang="ar"] .st-founder__motto{display:none}
 }
 /* ---------------- 12 faq ---------------- */
 /* the answers keep their measure but start on the page's own left edge, as every other section does (2026-11-23) */
-.st-wrap--faq > .st-faq__head,.st-wrap--faq > .st-qa{max-width:1000px}
 /* Kūro's window beside the answers, from 1100 (below it, the phone figure by the heading) */
-.st-faq__win{display:none}
 @media (min-width:960px) {
   .st-wrap--faq{display:grid;grid-template-columns:minmax(0,880px) clamp(220px,22vw,300px);justify-content:start;column-gap:clamp(28px,3vw,48px)}
-  .st-wrap--faq > .st-faq__head,.st-wrap--faq > .st-qa{grid-column:1}
   .st-actor--faq{display:none}
-  .st-faq__win{display:block;grid-column:2;grid-row:1 / span 2;position:sticky;top:96px;align-self:start;margin:0;aspect-ratio:4/5;overflow:hidden;border:2px solid var(--ink);box-shadow:var(--shadow);background:var(--nl-navy)}
-  .st-faq__win img{display:block;width:100%;height:100%;object-fit:cover}
-}
-@media (prefers-reduced-motion:no-preference) {
-  .st-faq__win.st-rv.is-in img{animation:m-unroll var(--m-beat) var(--m-ease-move) calc(var(--d,0ms) + var(--m-step)) backwards}
-}
-.st-qa{border-bottom:2px solid var(--ink)}
-.st-qa__item{border-top:2px solid var(--ink)}
-.st-qa h3{font:inherit}
-.st-qa button{width:100%;min-height:68px;display:flex;align-items:center;gap:18px;padding:14px 0;border:0;background:transparent;color:var(--ink);font-family:var(--f-body);font-weight:600;font-size:clamp(1rem,1.7vw,1.5rem);line-height:1.3;text-align:start;cursor:pointer}
-.st-qa button:hover{color:var(--red-text)}
-.st-qa button > span:nth-child(2){flex:1;text-wrap:balance}
-.st-qa__n{flex:none;font-family:var(--f-mono);font-size:var(--t-mono);color:var(--red-text)}
-.st-qa__s{flex:none;width:24px;font-family:var(--f-mono);font-size:var(--fs-h4);text-align:center}
-.st-qa__s::before{content:"+"}
-.st-qa button[aria-expanded="true"] .st-qa__s::before{content:"−"}
-.st-qa__a{padding:0 42px 24px}
-.st-qa__a p{font-size:var(--fs-body);line-height:1.6;max-width:40em}
-.st-qa__a a{color:var(--red-text)}
-@media (max-width:599.98px) {
-  .st-qa__a{padding-inline:0}
-  .st-faq__head{padding-inline-end:0}
 }
 /* ---------------- 13 contact ---------------- */
 .st-contact{padding:clamp(24px,4vw,56px) 0 48px}
@@ -899,15 +859,9 @@ html[lang="ar"] .st-founder__motto{display:none}
   .st-proc__n{padding-top:0}
   .st-proc p{font-size:var(--fs-body);line-height:1.5}
   /* the Aperçu band */
-  .st-preview__in{gap:24px}
-  .st-preview__row{gap:20px}
-  .st-preview__copy{gap:14px}
-  .st-preview__img{aspect-ratio:16/9;object-position:50% 8%;box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink)}
   /* (the head under the top edge, 2026-11-18) */
-  .st-preview__seal{width:84px;height:84px;border-width:3px;top:-8%;inset-inline-start:auto;inset-inline-end:-2%}
   /* (over the shelves, not his hair) */
   .st-pos-brain2{object-position:60% 12%}
-  .st-preview__seal span:first-child{font-size:var(--fs-h4)}
   .st-steps{grid-template-columns:1fr}
   .st-steps li,[dir="rtl"] .st-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;padding:12px 0 12px}
   .st-steps__n{grid-row:1 / 3;min-width:2ch;font-size:2.375rem}
@@ -1067,8 +1021,6 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
   .st-plate__cap .st-label{letter-spacing:.1em;line-height:1.5}
   .st-founder__poster .st-h2{font-size:1.75rem}
   /* the answers and the card */
-  .st-qa button{min-height:60px;gap:12px;padding:10px 0;font-size:var(--fs-body)}
-  .st-qa__a{padding-bottom:16px}
   .st-contact{padding:12px 0 28px}
   .st-contact__card{padding:20px 16px;gap:18px}
   .st-contact__copy{gap:14px}
@@ -1173,21 +1125,27 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
 @media (max-width:959.98px) {
   .nl-menu.st-menu-hero,.st-menu-hero .nl-stage{min-height:0}
 }
-/* ---- the intro on the desktop too: no second large Yasser (owner, sales page audit 2026-12-09: « the hero section is
-   repeated »). The game menu above already shows him full length, so from 960 px the intro is the phone's layout
-   turned sideways: the words, and beside them the short red stage with Kūro (he still answers a click), the day's
-   mood and its replay. The rig's Yasser stays in the markup, hidden, so the script and its frames are untouched
-   (his eighteen frames only load on a touch, which can't happen now). ---- */
-@media (min-width:960px) {
-  .st-intro .st-rig{display:none}
-  .st-intro .st-hero__in{align-items:center}
-  .st-intro .st-hero__stage{flex:0 1 520px;height:clamp(300px,26vw,380px)}
-  .st-intro .st-hero__block{left:0;right:0;top:10%;bottom:12%}
-  .st-intro .st-hero__line,.st-intro .st-hero__floor{left:0}
-  .st-intro .st-rig__k{inset-inline-start:auto;inset-inline-end:max(124px,26%);bottom:calc(6% - 6px);width:clamp(130px,12vw,170px)}
-  .st-intro .st-hero__kana{top:14%;inset-inline-end:5%;font-size:var(--fs-lead);letter-spacing:.16em}
-  .st-intro .st-hero__stamp{bottom:2%}
-  .st-intro .st-hero__stamp{inset-inline-end:5%}
-  [dir="rtl"] .st-intro .st-hero__kana{right:auto}
-  .st-intro .st-mood{display:flex;top:18%;inset-inline-start:5%;width:auto;max-width:min(52%,260px)}
+/* ---- one opening section (owner, 2026-12-17): the intro carries on the game menu's dark scene with no seam; its own
+   stage (Kūro, mood card) steps out, the menu above already has Yasser and Kūro (this also retires 2026-12-09's desktop stage) ---- */
+.st-intro{background:repeating-linear-gradient(-62deg,transparent 0 22px,rgb(163 65 53/.15) 22px 26px),var(--nl-ink);color:var(--nl-cream);padding:clamp(28px,3.5vw,48px) 0 clamp(36px,4.5vw,64px);margin-top:0;border-top:0}
+.st-intro .st-hero__stage{display:none}
+.st-intro .st-hero__mark{color:var(--nl-cream);opacity:.05;top:auto;bottom:-10%}
+.st-intro .st-hero__kicker{color:var(--nl-kraft)}
+.st-intro .st-hero__h1{color:var(--nl-cream);text-shadow:3px 3px 0 var(--nl-red-deep)}
+.st-intro .st-hero__h1 .st-red{color:var(--nl-red-on-ink);text-shadow:3px 3px 0 var(--nl-red-deep)}
+.st-intro .st-hero__sub{color:var(--nl-on-dark)}
+.st-intro .st-hero__aside{color:var(--nl-amber)}
+.st-intro .st-btn--primary{background:var(--nl-red);color:var(--nl-cream);box-shadow:6px 6px 0 var(--nl-cream)}
+.st-intro .st-btn--ghost{border-color:var(--nl-cream);color:var(--nl-cream);background:transparent}
+/* the Atelier's title (2026-12-18, owner: « I do not tolerate this typography »): three words, one per line, never
+   broken inside a line, tight leading; the size follows the column so the longest word always fits */
+.st-intro .st-hero__h1{line-height:.92;letter-spacing:-.01em}
+.st-intro .st-hero__h1>span{display:block;white-space:nowrap}
+@media (min-width:960px){
+  .st-intro .st-hero__copy{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"k k" "h s" "h a" "h x";column-gap:clamp(32px,5vw,80px);row-gap:18px;align-items:start}
+  .st-intro .st-hero__kicker{grid-area:k}
+  .st-intro .st-hero__h1{grid-area:h;font-size:clamp(2.75rem,1rem + 3.6vw,4.75rem);align-self:center}
+  .st-intro .st-hero__sub{grid-area:s;margin:0}
+  .st-intro .st-actions{grid-area:a}
+  .st-intro .st-hero__aside{grid-area:x;margin:0}
 }
