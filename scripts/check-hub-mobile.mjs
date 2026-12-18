@@ -104,11 +104,12 @@ for (const lang of ['fr', 'en', 'ar']) {
         if (b.on && (b.l < 0 || b.r > 390)) note(`${lang} 390: the rig's bubble is at ${Math.round(b.l)}..${Math.round(b.r)}, off the screen`);
       } else if (!(await p.locator('.st-rig__k').isVisible())) {
         // 2026-12-18 (owner's choice): the Studio intro's stage left on purpose (egxwji); « the menu above already has Yasser
-        // and Kūro », so the game menu's Yasser (.nl-cut-slot) or Kūro (.nl-kuro .nl-cat) on screen answers too; none anywhere
+        // and Kūro », so the game menu's Yasser (full length .nl-fig, the portrait .nl-por-face, the cut-out .nl-cut-slot; at 390
+        // the first two show) or Kūro (.nl-kuro .nl-cat) on screen answers too; none anywhere
         // still fails. (was: the intro alone, .st-rig__y or .st-rig__k)
         const menuCast = await p.evaluate(async () => {
           document.documentElement.style.scrollBehavior = 'auto';
-          for (const s of ['.nl-cut-slot img[data-base]', '.nl-kuro .nl-cat']) {
+          for (const s of ['.st-menu-hero .nl-fig', '.st-menu-hero .nl-por-face', '.st-menu-hero .nl-cut-slot img[data-base]', '.st-menu-hero .nl-kuro .nl-cat']) {
             const el = document.querySelector(s); if (!el) continue;
             el.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 150));
             const r = el.getBoundingClientRect(); let o = 1;
