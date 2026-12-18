@@ -230,15 +230,7 @@ h2.sec em{font-family:inherit;font-style:normal;color:var(--crimson-text)}
    frame) and the 1px rule: 73px, the measured --nav-h at every width (it
    was 18px around 30px controls, 72px, until the switch grew to 44) */
 .navbar .bar{display:flex;align-items:center;justify-content:space-between;max-width:var(--max);margin:0 auto;padding:13px var(--gutter)}
-.navbar .nav-inner{border-bottom:1px solid transparent;transition:border-color var(--t-enter)}   /* with the bar's own fill, on one clock */
-/* opaque once the page moves under it (96%: it was 78% glass, the copy
-   scrolling through it read as a smear behind the links) */
-.navbar.scrolled{background:var(--nav-glass)}
-.navbar.scrolled .nav-inner{border-color:var(--hairline)}
-/* without scripts nothing adds .scrolled: the bar is opaque from the start, so the page never runs under clear
-   links (html.js is set by the head's first inline script, so a scripted visit keeps its clear top) */
-html:not(.js) .navbar{background:var(--nav-glass)}
-html:not(.js) .navbar .nav-inner{border-color:var(--hairline)}
+/* the bar's fill and rule: the HUD bar at the end of this sheet (night ink at every scroll, in every theme) */
 /* the wordmark is drawn (scripts/lib/wordmark.mjs: Cinzel 700 as paths, the
    same on every page and in every theme). Its height is the cap height the
    typed mark had at this font size (.734em, the N's overshoot included), so
@@ -252,8 +244,6 @@ html:not(.js) .navbar .nav-inner{border-color:var(--hairline)}
 .logo .cursor{flex:none}   /* a flex item: under 400px the squeezed mark took its width (0.375px at 390) */
 
 .nav-links{display:flex;gap:var(--s-5);align-items:center}
-.nav-links a{font-family:var(--font-mono);font-size:var(--t-small);color:var(--muted);text-decoration:none;transition:color var(--t-hover)}
-@media (hover:hover){.nav-links a:hover{color:var(--teal-text)}}
 .nav-right{display:flex;align-items:center;gap:var(--s-4)}
 /* The switch is three links on the home page (the French page, en/, ar/:
    the current one carries aria-current) and three buttons on the pages that
@@ -2278,18 +2268,7 @@ main.wrap>section.proof{padding-block:clamp(48px,5.5vw,84px)}
 
 
 
-/* ---- Wayfinding: the section you are in ---- */
-.nav-links a[aria-current="true"]{color:var(--ice)}
-.nav-links a{position:relative}
-/* the mark under the current link is always there, drawn from the reading
-   start when the section becomes current (250), so it never flips on in
-   one frame */
-.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:var(--rad-1);background:var(--crimson);
-  transform:scaleX(0);transform-origin:0 50%;opacity:0;transition:transform var(--t-hover),opacity var(--t-hover)}
-html[dir="rtl"] .nav-links a::after{transform-origin:100% 50%}
-.nav-links a[aria-current="true"]::after{transform:none;opacity:1}
-/* with reduced motion the mark is there or not, drawn by nothing */
-@media (prefers-reduced-motion:reduce){.nav-links a::after{transition:none}}
+/* ---- Wayfinding: the section you are in (the door's mark: the HUD bar at the end of this sheet) ---- */
 /* phones: the links are folded into the menu, so a breadcrumb names the section */
 .crumb{display:none;align-items:center;gap:var(--s-2);min-width:0;font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
   opacity:0;transition:opacity var(--t-hover)}
@@ -3644,7 +3623,6 @@ html[dir="rtl"] .prev-paid .ptl-zero{font-family:var(--font-ar-display);font-wei
 @media (max-width:1279px){
   :root{--nav-h:56px}
   .navbar .bar{padding-block:4.5px}
-  .navbar.scrolled{background:var(--void)}
   /* the close button's 44px, wherever the menu is shown (it was set under 960px only: 24x39 on an iPad in landscape) */
   .mobile-menu .close{width:44px;height:44px;display:grid;place-items:center}
 }
@@ -4501,9 +4479,6 @@ html[dir="rtl"]{--dx:-1}
 .logo .cursor,.cursor{width:9px;height:20px;background:var(--mr-red);box-shadow:none;border-radius:0}
 
 /* ---------- header (every page on this sheet) ---------- */
-.navbar,.navbar.scrolled,html:not(.js) .navbar{background:var(--void)}   /* 2026-11-28 mobile pass: solid at every width (the glass made it see-through below 1280, REPORT P2) */
-.navbar .nav-inner{border-bottom:2px solid transparent}
-.navbar.scrolled .nav-inner,html:not(.js) .navbar .nav-inner{border-color:var(--edge)}
 .logo .wm-accent{fill:currentColor}
 /* the lockup, the Studio's (hub .st-wm): NUMIDEA LABS as text in Archivo 900
    capitals, LABS in red, the static cursor block, and from 1200px the kana in
@@ -4523,11 +4498,6 @@ html[dir="rtl"]{--dx:-1}
 .logo .cursor{margin-inline-start:6px;height:.9em;width:.42em;transform:none}
 .navbar .logo{margin-inline-end:var(--s-5)}
 .nav-links{gap:var(--s-4)}
-.nav-links a{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;
-  padding-block:6px;background:linear-gradient(var(--mr-red),var(--mr-red)) 0 100%/0 3px no-repeat}
-.nav-links a[aria-current="true"],.nav-links a[aria-current="page"]{color:var(--ice);background-size:100% 3px}
-@media (hover:hover){.nav-links a:hover{color:var(--ice)}}
-html[dir="rtl"] .nav-links a{letter-spacing:0;text-transform:none;background-position:100% 100%}
 .lang{border:2px solid var(--edge);border-radius:0;gap:0}
 .lang :is(a,button){font-family:var(--font-mono);font-weight:700;letter-spacing:.06em;color:var(--ice);border-radius:0}
 .lang :is(a,button)+:is(a,button){border-inline-start:2px solid var(--edge)}
@@ -5230,33 +5200,7 @@ html[dir="rtl"] #founder .fd-bar{letter-spacing:0;text-transform:none;font-famil
   html[dir="rtl"] .tier .t-range b{font-size:min(var(--t-title),2.75vw - 4.5px)}   /* the Arabic range is 9.5em wide */
   .tier .t-range .cur{display:block;margin-top:var(--s-1)}
 }
-=======
-/* ---- Command bar (thread "navbar for all ages", 2026-11-28) ----
-   The header's five doors as slanted slabs, the shape of the home menu card,
-   named as the menu names them. Readable first: the words are not skewed
-   (only the plate behind them is), 17px condensed bold in the language's own
-   face, 44px tall. The current section is the crimson plate, not a colour of
-   the text alone. .cmd-slab and .cmd-key become aliases of the kit's .k-slab
-   and .k-key when the style-system PR lands (tokens.css, components.css). */
-.cmd-bar{gap:var(--s-3)}
-.cmd-bar .cmd-slab{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-4);
-  font-family:var(--f-cond);font-weight:800;font-size:var(--fs-lead);line-height:1;letter-spacing:.02em;text-transform:none;
-  color:var(--ice);text-decoration:none;white-space:nowrap}
-.cmd-bar .cmd-slab::before{content:"";position:absolute;inset:4px 0;z-index:-1;background:var(--navy);border:2px solid var(--edge);
-  box-shadow:var(--drop-3) var(--drop-3) 0 var(--edge);transform:skewX(-10deg);transition:transform var(--t-hover),box-shadow var(--t-hover),background-color var(--t-hover)}
-html[dir="rtl"] .cmd-bar .cmd-slab::before{transform:skewX(10deg);box-shadow:calc(var(--drop-3) * -1) var(--drop-3) 0 var(--edge)}
-.cmd-bar .cmd-slab::after{display:none}   /* the old underline mark: the plate says it now */
-.cmd-bar .cmd-slab[aria-current]{color:var(--on-crimson)}
-.cmd-bar .cmd-slab[aria-current]::before{background:var(--crimson)}
-@media (hover:hover){
-  .cmd-bar .cmd-slab:hover{color:var(--ice)}
-  .cmd-bar .cmd-slab:hover::before{transform:skewX(-10deg) translate(-1px,-2px);box-shadow:var(--drop-6) var(--drop-6) 0 var(--edge)}
-  html[dir="rtl"] .cmd-bar .cmd-slab:hover::before{transform:skewX(10deg) translate(1px,-2px);box-shadow:calc(var(--drop-6) * -1) var(--drop-6) 0 var(--edge)}
-  .cmd-bar .cmd-slab[aria-current]:hover{color:var(--on-crimson)}
-}
-.cmd-bar .cmd-slab:focus-visible{outline:3px solid var(--crimson);outline-offset:3px}
-html[dir="rtl"] .cmd-bar .cmd-slab{letter-spacing:0;font-size:var(--fs-body)}   /* Reem Kufi runs larger */
-@media (prefers-reduced-motion:reduce){.cmd-bar .cmd-slab::before{transition:none}}
+/* the command bar's doors: the HUD bar at the end of this sheet draws them (2026-12-17; they were slanted plates, navbar thread 2026-11-28) */
 
 /* the menu button says "Menu" (an icon alone is missed by many, older
    visitors most); the word goes only where a 320 bar has no room for it */
@@ -5505,16 +5449,9 @@ html[dir="rtl"] #services .svc-bento>.capabilities>summary>span:not(.hint):not(.
    is one « FR ▾ » button at every width. */
 @media (min-width:1280px){
   .cmd-bar{gap:var(--s-1)}
-  .cmd-bar .cmd-slab{font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);letter-spacing:0;padding:0 var(--s-3);color:var(--muted)}
-  .cmd-bar .cmd-slab::before,html[dir="rtl"] .cmd-bar .cmd-slab::before{display:none}
   .cmd-bar .cmd-slab .di{display:none}
-  .cmd-bar .cmd-slab[aria-current]{color:var(--ice);box-shadow:inset 0 -2px 0 var(--crimson)}
-  .cmd-bar .cmd-slab[href$="#contact"]{display:none}
+  .navbar .cmd-bar .cmd-slab[href$="#contact"]{display:none}
   html.js .navbar .nav-right>.jump-btn,html.js .navbar .nav-right>.theme-switch{display:none}
-  html[dir="rtl"] .cmd-bar .cmd-slab{font-family:var(--font-ar-body)}
-}
-@media (min-width:1280px) and (hover:hover){
-  .cmd-bar .cmd-slab:hover,.cmd-bar .cmd-slab[aria-current]:hover{color:var(--ice)}
 }
 /* footer (21st pick 6, B, droppable): the wordmark set huge across the foot,
    cut at the bottom edge; decoration only (aria-hidden), the logo above stays the link */
@@ -5525,3 +5462,43 @@ html[dir="rtl"] .footer .foot-wm{direction:ltr;letter-spacing:-.03em!important}
 @media (min-width:1100px){.footer .foot-wm{font-size:var(--fs-index-wm)}}
 @media (max-width:599px){.footer .foot-wm{display:none}}   /* the phone tab bar sits over the foot */
 /* <<< 21st picks */
+
+/* ═══ HUD bar (owner, 2026-12-17): la Galerie's chrome on the home header; night ink in every theme, words 14px, targets 44px ═══ */
+.navbar{--ha:#F0B05A;--hl:color-mix(in srgb,#E4DACB 22%,transparent);--hg:1px 0 #5FE3D6,-1px 0 #D9406E;--nlb-on:#16141A}
+.navbar,.navbar.scrolled,html:not(.js) .navbar{background:#16141A;color:#E4DACB}
+.navbar .nav-inner,.navbar.scrolled .nav-inner,html:not(.js) .navbar .nav-inner{position:relative;border-bottom:1px solid var(--hl);background:repeating-linear-gradient(0deg,transparent 0 2px,#E4DACB08 2px 3px)}
+.navbar .nav-inner::before,.navbar .nav-inner::after{content:"";position:absolute;bottom:-1px;left:6px;width:14px;height:14px;border:solid var(--ha);border-width:0 0 2px 2px;pointer-events:none}
+.navbar .nav-inner::after{left:auto;right:6px;border-width:0 2px 2px 0}
+.navbar .logo{color:#E4DACB}
+.navbar .logo .wm-l{color:var(--ha)}
+.navbar .logo .wm-kana{color:#5FE3D6}
+.navbar .logo .cursor{background:var(--ha)}
+.navbar .crumb{color:#A89B8B;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.14em}
+.navbar .crumb b{color:var(--ha)}
+.navbar .cmd-bar .cmd-slab{position:relative;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap;font:500 .875rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#A89B8B;padding:0 var(--s-3);box-shadow:none;background:linear-gradient(var(--ha),var(--ha)) no-repeat 50% 100%/0 2px}
+html[dir="rtl"] .navbar .cmd-bar .cmd-slab{font:600 var(--fs-body)/1 var(--font-ar-body);letter-spacing:0;text-transform:none}
+.navbar .cmd-bar .cmd-slab::before,.navbar .cmd-bar .cmd-slab::after{display:block;content:"";position:absolute;inset:8px auto auto 2px;width:7px;height:7px;border:solid var(--ha);border-width:1px 0 0 1px;opacity:0;transition:opacity .2s,inset .2s}
+.navbar .cmd-bar .cmd-slab::after{inset:auto 2px 8px auto;border-width:0 1px 1px 0}
+.navbar .cmd-bar .cmd-slab .di{color:#5FE3D6}
+.navbar .cmd-bar .cmd-slab[aria-current]{color:var(--ha);text-shadow:var(--hg);box-shadow:none;background-size:calc(100% - 2 * var(--s-3)) 2px}
+html[dir="rtl"] .navbar .cmd-bar .cmd-slab[aria-current]{text-shadow:none}
+.navbar .cmd-bar .cmd-slab[aria-current]::before,.navbar .cmd-bar .cmd-slab[aria-current]::after{opacity:1}
+.navbar .cmd-bar .cmd-slab:focus-visible{outline:2px solid var(--ha);outline-offset:2px}
+.navbar :is(.jump-btn,.theme-btn,.menu-toggle,.lang>a){background:transparent;color:#E4DACB;border:1px solid var(--hl);border-radius:0;font-family:var(--font-mono);letter-spacing:.14em;text-transform:uppercase}
+.navbar .menu-toggle .menu-word{color:inherit;font:500 .875rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase}
+html[dir="rtl"] .navbar .menu-toggle .menu-word{font:600 var(--fs-body)/1 var(--font-ar-body);letter-spacing:0}
+.navbar .lang{border:0;border-radius:0;background:none}
+.navbar .lang>a[aria-current],html.js .navbar .lang>a[aria-current]{color:var(--ha);background:none}
+.navbar .lang>a:not([aria-current]){background:#26222A}
+.navbar :is(.jump-btn,.theme-btn,.menu-toggle,.lang>a,.nav-cta):focus-visible{outline:2px solid var(--ha);outline-offset:3px}
+.navbar .nav-cta,.navbar .nav-cta.btn,html.js .navbar .nav-cta{background:var(--ha);color:#16141A;border:1px solid var(--ha);border-radius:0;box-shadow:none;font:600 .875rem/1 var(--font-mono)!important;letter-spacing:.12em;text-transform:uppercase}
+html[dir="rtl"] .navbar .nav-cta,html[dir="rtl"] .navbar .nav-cta.btn{font:600 var(--fs-body)/1 var(--font-ar-body)!important;letter-spacing:0}
+@media (hover:hover){
+  .navbar .logo:hover .wm-t{text-shadow:var(--hg)}
+  .navbar .cmd-bar .cmd-slab:hover,.navbar .cmd-bar .cmd-slab[aria-current]:hover{color:#E4DACB}
+  .navbar .cmd-bar .cmd-slab:hover::before{opacity:1;inset:5px auto auto 0}
+  .navbar .cmd-bar .cmd-slab:hover::after{opacity:1;inset:auto 0 5px auto}
+  .navbar .cmd-bar .cmd-slab:hover span{animation:hud-jit .3s steps(2) 2}
+  .navbar :is(.jump-btn,.theme-btn,.menu-toggle,.lang>a):hover,.navbar .nav-cta.btn:hover{border-color:var(--ha);color:var(--ha);text-shadow:var(--hg);background:transparent;box-shadow:none;transform:none}
+}
+@keyframes hud-jit{50%{translate:1.5px 0}}
