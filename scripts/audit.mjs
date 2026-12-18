@@ -496,7 +496,10 @@ const phone=async(label,path,{to},again=false)=>{
     await time('menu open',()=>p.tap('.menu-toggle'),menuOpen);
     await time('menu close',()=>p.tap('.mobile-menu .close'),()=>!document.querySelector('.mobile-menu').classList.contains('open'));
     await settle('.faq-item summary');
-    await time('FAQ',()=>p.locator('.faq-item summary').first().tap(),()=>document.querySelector('.faq-item').open);
+    // 2026-12-18: the FAQ cards start open since the owner's home pick (886622ac), so the tap must flip the first
+    // card's state (open -> closed then), whichever it starts in; a tap that changes nothing still fails. (was: must open it)
+    const faqWas=await p.evaluate(()=>document.querySelector('.faq-item').open);
+    await time('FAQ',()=>p.locator('.faq-item summary').first().tap(),was=>document.querySelector('.faq-item').open!==was,faqWas);
     await settle('.price-est>summary');
     await time('estimator open',()=>p.locator('.price-est>summary').tap(),()=>document.querySelector('.price-est').open);
     await settle('#est-size');

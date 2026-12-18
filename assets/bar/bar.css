@@ -49,6 +49,7 @@
 @media (max-width:440px){.nlb-hud{padding-inline:6px}.nlb-hud>a:not(.nlb a){letter-spacing:.02em}}
 .nlb-hud :is(.bc a,.bc li){color:var(--hud-on-2)}
 .nlb-hud .bc [aria-current]{color:var(--hud-amber)}
+.nlb-hud .bc-std{color:var(--hud-cyan)}   /* the Bible's « .std » suffix: its paper red reads 2.2:1 on the night ink (sweep) */
 .nlb-hud .ct-read span+span::before{color:var(--hud-amber)}
 .nlb-hud .ct-cur{background:var(--hud-amber)}
 .nlb-hud :is(.nlb-lang,.ct-lang){border:0;gap:0}
