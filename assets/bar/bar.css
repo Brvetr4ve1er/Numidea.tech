@@ -89,3 +89,11 @@
 }
 .nlb-hud .lang{border:0;border-radius:0;gap:0;background:none}
 .nlb-hud .hud-more a{color:var(--hud-on-2)}
+/* the Menu that opens from a HUD bar: the same night panel (it was the paper card with the crimson drop), corner brackets, amber on the hovered door */
+.nlb-hud .nlb-panel{background:linear-gradient(var(--hud-amber),var(--hud-amber)) left 0 top 0/12px 2px no-repeat,linear-gradient(var(--hud-amber),var(--hud-amber)) left 0 top 0/2px 12px no-repeat,
+  linear-gradient(var(--hud-amber),var(--hud-amber)) right 0 bottom 0/12px 2px no-repeat,linear-gradient(var(--hud-amber),var(--hud-amber)) right 0 bottom 0/2px 12px no-repeat,var(--hud-ink-2);
+  color:var(--hud-on);border:1px solid var(--hud-line);box-shadow:0 12px 32px rgb(0 0 0 / .45)}
+.nlb-hud .nlb-panel a{color:var(--hud-on);font-family:var(--f-mono,var(--mono,ui-monospace,monospace));font-weight:500;font-size:.875rem;letter-spacing:.12em;text-transform:uppercase}
+[dir=rtl] .nlb-hud .nlb-panel a,.nlb-hud .nlb-panel[dir=rtl] a{font-family:'NL Arabic',var(--font-ar-body,system-ui),system-ui,sans-serif;font-size:1rem;letter-spacing:0;text-transform:none}
+.nlb-hud .nlb-panel a:focus-visible{outline:2px solid var(--hud-amber);outline-offset:-2px}
+@media (hover:hover){.nlb-hud .nlb-panel a:hover{background:transparent;color:var(--hud-amber);text-shadow:var(--hud-glitch)}}
