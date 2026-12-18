@@ -561,8 +561,7 @@
      The round face (head, pill, phone tab) is the dock's own sprite of the 13 head-rig drawings (yasser.webp, framed
      on the face in chat.css: no new bytes), so the chat and the dock show one Yasser: the rig's skin, no hairsticks (BRAND.md).
      Anime limited animation, the dock's timing table: listen 6 fps, think 5, talk 8 (on threes), react 12 (on twos).
-     The mouth uses the dock's text track (cast.js __castMouth) when the dock is on the page, else a plain half/open
-     alternation. Reduced motion: the faces still change with the state, the mouth does not flap. */
+     The mouth follows the words (the dock's text track, now in this file: track() below). Reduced motion: the faces still change with the state, the mouth does not flap. */
   var HF = ['base', 'blink', 'talk-a', 'talk-b', 'glance', 'glance-r', 'smirk', 'laugh', 'yawn', 'half', 'up', 'sip', 'glasses'];
   var HEMO = { neutral: 'base', joy: 'laugh', smug: 'smirk', thinking: 'glasses', focus: 'up', surprised: 'up', annoyed: 'glance', angry: 'glance-r', tired: 'half', sleepy: 'yawn', embarrassed: 'glasses', decisive: 'smirk' };
   var HACT = { coffee: 'sip', nap: 'yawn', celebrate: 'laugh', inspect: 'glasses', shrug: 'glance' };
@@ -574,11 +573,26 @@
     if (el.tab) { var t = el.tab.querySelector('.nc-face'); if (t) t.style.setProperty('--f', i); }
   }
   function quiet() { clearTimeout(faceT); clearInterval(mouthI); mouthI = 0; }
+  /* the mouth follows the words (the dock's text track, cast.js mouthTrack, carried here on 2026-12-15 when the hidden
+     dock stopped loading: the chat's face kept using it). Three drawings: a vowel opens, a consonant half-opens, a space
+     closes, a full stop closes and holds one more tick; two opens in a row become open, half; a third half closes. */
+  var VOW = /[aeiouyàâäéèêëîïôöùûüœæاآأإويى]/i, VOWG = /[aeiouyàâäéèêëîïôöùûüœæاآأإويى]/gi, LET = /[a-zÀ-ɏ؀-ۿ]/i, STOP = /[.!?…؟]/;
   function track(text, per) {
     if (W.__castMouth) return W.__castMouth(text, per);
-    var n = Math.max(1, Math.round(String(text || '').length * per / HT.talk)), out = [];
-    for (var i = 0; i < n; i++) out.push(i % 3 === 2 ? 'base' : i % 2 ? 'talk-a' : 'talk-b');
-    out.push('base'); return out;
+    var ch = Array.from ? Array.from(String(text || '')) : String(text || '').split(''), out = [], i = 0, prev = 'base';
+    var n = Math.max(1, Math.round(HT.talk / Math.max(1, per)));   // letters typed in one tick
+    while (i < ch.length) {
+      var w = ch.slice(i, i + n).join(''), f, v;
+      i += n;
+      if (STOP.test(w)) { out.push('base', 'base'); prev = 'base'; continue; }
+      v = (w.match(VOWG) || []).length;
+      f = n === 1 ? (v ? 'talk-b' : LET.test(w) ? 'talk-a' : 'base') : v >= 2 ? 'talk-b' : v === 1 ? 'talk-a' : 'base';
+      if (f === 'talk-b' && prev === 'talk-b') f = 'talk-a';
+      else if (f === 'talk-a' && prev === 'talk-a' && out[out.length - 2] === 'talk-a') f = 'base';
+      out.push(f); prev = f;
+    }
+    out.push('base');
+    return out;
   }
   W.__chatFace = function () { return faceNow; };
   W.addEventListener('numidea:chat', function (e) {

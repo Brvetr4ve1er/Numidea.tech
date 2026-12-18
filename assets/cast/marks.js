@@ -10,9 +10,13 @@
    The glance: when the visitor has been still for a while, Yasser's eyes turn
    toward a mark that is on screen and not yet found, or else toward a link to
    a page of the site this device has not opened yet. Once per target and per
-   visit, never while he talks, never while the dock is away.
+   visit, never while he talks, never while the dock is away. Only where a dock
+   answers W.__castLook (cast.js): since 2026-12-15 no page loads the dock, so
+   the glance waits, idle.
 
-   Loaded by cast.js (the dock, PR 52) on every page it runs on. Marks sit in
+   Loaded by assets/carry.js once the page is idle (cast.js loaded it before
+   2026-12-15, when the hidden dock stopped loading), with its own sheet,
+   marks.css, fetched only where a mark or the passport is. Marks sit in
    the document's own coordinates (absolute children of <body>), so they move
    nothing in the page. Saved in localStorage `numidea-marks` {v:1, f:{id:t}};
    pages seen in `numidea-pages` {v:1, p:{path:1}}.
@@ -21,6 +25,8 @@
   var d = document, W = window, html = d.documentElement;
   if (W.__numideaMarks) return; W.__numideaMarks = 1;
   if (!d.body || !d.querySelector) return;
+  var me = d.currentScript || d.querySelector('script[src*="cast/marks.js"]');
+  var SHEET = (me ? me.src : '/assets/cast/marks.js').replace(/marks\.js(\?.*)?$/, 'marks.css$1');
 
   var store = function (k, v) { try { if (v === undefined) return JSON.parse(W.localStorage.getItem(k) || 'null'); W.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
   var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -85,7 +91,15 @@
     } catch (e) {}
   }
 
-  /* the look of the marks lives in cast.css (.ck-*) */
+  /* the look of the marks lives in marks.css (.ck-*): asked for once, and the marks go in when it has come (or failed),
+     never as bare buttons before it */
+  function sheet(then) {
+    var l = d.querySelector('link[href*="cast/marks.css"]');
+    if (l && (l.sheet || l.__done)) return then();
+    if (!l) { l = d.createElement('link'); l.rel = 'stylesheet'; l.href = SHEET; d.head.appendChild(l); }
+    var once = function () { l.__done = 1; if (once.done) return; once.done = 1; then(); };
+    l.addEventListener('load', once); l.addEventListener('error', once);
+  }
   var live = null, here = [];
   function say(text) {
     if (!live) { live = d.createElement('p'); live.className = 'ck-live'; live.setAttribute('aria-live', 'polite'); d.body.appendChild(live); }
@@ -128,7 +142,7 @@
       if (h.b.hidden) h.b.hidden = false;
       var x = rtl ? 1 - h.m.x : h.m.x;
       /* kept 8px inside the page edge: a mark past it (tilted, it spans ~45px) would make a phone scroll sideways.
-         2026-11-28: the button is a 44px target now (cast.css, the 32px drawing inside a 6px pad, vbugs SMALLTAP), so the
+         2026-11-28: the button is a 44px target now (marks.css, the 32px drawing inside a 6px pad, vbugs SMALLTAP), so the
          centre stays where the drawing was and the clamp leaves room for the tilted 44px box (about 62px, 9px past the box on
          each side: 2026-11-29, at 8px from the start edge it ran 1px past an Arabic phone's edge, audit « scene ar m ») */
       var vw = html.clientWidth;
@@ -172,8 +186,9 @@
     p.classList.toggle('is-all', n === MARKS.length);
   }
 
-  MARKS.forEach(function (m) { if (m.page === path && !got.f[m.id]) place(m); });
-  put(); tally();
+  var mine = MARKS.filter(function (m) { return m.page === path && !got.f[m.id]; });
+  var start = function () { mine.forEach(place); put(); tally(); };
+  if (mine.length || d.getElementById('passeport')) sheet(start); else start();
   var pT = 0, again = function () { if (pT) return; pT = setTimeout(function () { pT = 0; put(); }, 120); };
   W.addEventListener('resize', again, { passive: true });
   if (W.ResizeObserver) new ResizeObserver(again).observe(d.body);
