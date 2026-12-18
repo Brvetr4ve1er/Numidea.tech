@@ -1523,7 +1523,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 80.3 * MB; // 2026-12-18: 77.8 -> 80.3 MB (measured 80.2x, owner pick A): the archive books (studio, bordjsteel, campagnes) + bible 07c, 360 px pictures
+  const TOTAL = 80.7 * MB; // 2026-12-18: 77.8 -> 80.7 MB (measured 80.60, owner pick A): the archive books (studio incl. banking, bordjsteel, campagnes) + bible 07c, 360 px
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
