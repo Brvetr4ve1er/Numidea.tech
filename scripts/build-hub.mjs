@@ -729,7 +729,21 @@ const fabPage = withCsp(withGtag(tidy(fab)), cspKind('hub/fabrique.html'));
 const storyPage = withCsp(withGtag(tidy(story)), cspKind('hub/histoire.html'));
 const bqPage = withCsp(withGtag(tidy(bq)), cspKind('hub/banque.html'));
 const lantPages = LPAGES.map((o) => [o.file, withCsp(withGtag(tidy(o.html)), cspKind(o.file))]);
-const l10nPages = LPRE.map(([f, h]) => [f, withCsp(withGtag(tidy(h)), cspKind(f))]);
+/* the English and Arabic pages' pictures carry their sizes too (2026-12-18): rules() writes width and height on the French
+   pages only, and the en/ and ar/ copies are made from the templates before it, so their <img> had none (ar/hub/banque.html:
+   1 of 46) and each lesson picture opened from 0 to 175px as it loaded under the reader; the audit's Arabic banque run
+   failed its CLS whenever one landed on screen. The same sizes, read from the files, resolved from the copy's own folder. */
+function sizeImgs(h, dir) {
+  return h.replace(/<img\b([^>]*)>/g, (all, a) => {
+    if (/\swidth="/.test(a) || /\sheight="/.test(a)) return all;
+    const src = (/\ssrc="([^"]+)"/.exec(a) || [])[1];
+    if (!src || /^(https?:|data:)?\/\//.test(src) || /^data:/.test(src)) return all;
+    const file = join(dir, decodeURI(src.split(/[?#]/)[0]));
+    const size = existsSync(file) && imageSize(file);
+    return size ? `<img${a.replace(/\ssrc="[^"]+"/, (x) => `${x} width="${size[0]}" height="${size[1]}"`)}>` : all;
+  });
+}
+const l10nPages = LPRE.map(([f, h]) => [f, withCsp(withGtag(tidy(sizeImgs(h, join(ROOT, dirname(f))))), cspKind(f))]);
 /* each page of the Librairie gets its own English and Arabic dictionary (hub/lanterne/i18n/<page>.<lang>.js): the keys its
    markup names and the ones its scripts write (scripts/lib/lanterne.mjs), so an English reader of one atlas does not
    load the Studio's whole dictionary; French is baked, and its runtime lines ride in the page's #hub-fr block */
