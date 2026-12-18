@@ -456,36 +456,6 @@ function fill(html, name, lang = 'fr') {
   if (lang === 'fr') PAGE_KEYS[name] = mine;
   return html;
 }
-/* a mission's card baked in its slot (2026-12-18): hub/lesson.js wrote the whole card when the missions file arrived, once
-   the slot neared the screen, and the act head grew under the reader (≈250px on a 390 phone: the web3 atlas in Arabic
-   failed the audit's CLS in about one run in four, whenever the file landed while the head was on screen). The card is
-   now in the markup, in the page's language and as lesson.js paints it for a reader with no progress yet, so its height
-   is held from the first paint; lesson.js writes the same card again over it. Source: hub/src/lanterne/missions/<book>.<lang>.json. */
-const MS_CACHE = {};
-const msBook = (book, lang) => {
-  const k = `${book}.${lang}`;
-  if (!(k in MS_CACHE)) { const f = join(SRC, 'lanterne', 'missions', `${k}.json`); MS_CACHE[k] = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null; }
-  return MS_CACHE[k];
-};
-function bakeMs(h, lang) {
-  if (!h.includes(' data-ms="')) return h;
-  let slug = null; try { slug = JSON.parse((/<script type="application\/json" id="lant-data">([\s\S]*?)<\/script>/.exec(h) || [])[1] || '{}').slug || null; } catch (e) { /* no atlas data: only slots that name their book */ }
-  const put = (s, v) => String(s == null ? '' : s).replace(/\{(\w+)\}/g, (m, a) => (v && v[a] != null ? v[a] : m));
-  return h.replace(/(<div class="ms js-only" data-ms="([^"]+)"(?: data-ms-book="([^"]+)")?>)(<p hidden data-ms-label[^>]*>([^<]*)<\/p>)<\/div>/g, (all, open, id, book, label, act) => {
-    const L = msBook(book || slug, lang), m = L && L.missions[id];
-    if (!m) return all;
-    const U = L.ui, dec = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
-    let src = '';
-    if (m.src && m.src.length) {
-      const dts = m.src.map((x) => x.d).sort();
-      src = `<p class="ms-card__src"><b>${esc(put(U.srcK, { d: dts[dts.length - 1] }) + ' ')}</b>${m.src.map((x) => esc(x.t)).join(' · ')}</p>`;   // the sources' names only: their links are lesson.js's (the markup's outbound links keep to the hub's allow-list)
-    }
-    const chips = (m.final ? [2] : [0, 1, 2]).map((s) => `<li class="ms-chip">${m.final ? '' : `<b>${s + 1}. </b>`}${esc(U.steps[s] + ' · ' + U.st.todo)}</li>`).join('');
-    return `${open}${label}<div class="ms-card"><p class="ms-card__k">${esc(put(U.k, { act: dec(act) }))}</p><h3 class="ms-card__h" id="ms-${id}-h" tabindex="-1">${esc(m.title)}</h3>`
-      + `<p class="ms-card__goal"><b>${esc(U.goal + ' ')}</b>${esc(m.goal)}</p>${src}<div class="ms-card__meta"><span class="ms-card__min">${esc(put(U.min, { n: m.min }))}</span><ol class="ms-chips">${chips}</ol></div>`
-      + `<p class="ms-card__st" aria-live="polite" hidden></p><button class="btn btn--amber ms-card__go" type="button" aria-expanded="false">${esc(U.start)}</button></div></div>`;
-  });
-}
 /* one page per language (2026-11-28): the Studio, the world, la fabrique and every page of the Librairie are written again
    under en/ and ar/ (en/hub/, ar/hub/lanterne/…) with the text baked in that language, so a search engine or an answer
    engine that runs no script reads each language at its own address. The templates are kept before the French fill. */
@@ -496,7 +466,7 @@ monde = fill(monde, 'monde.html');
 fab = fill(fab, 'fabrique.html');
 story = fill(story, 'histoire.html');
 bq = fill(bq, 'banque.html');
-for (const o of LPAGES) o.html = bakeMs(fill(o.html, o.name), 'fr');
+for (const o of LPAGES) o.html = fill(o.html, o.name);
 const L10N = ['en', 'ar'];
 const LOCALIZED = new Set(['index.html', 'tarifs/index.html', ...PRE.map(([f]) => f)]);   // the pages that exist in the three languages
 const urlOf = (lang, f) => (lang === 'fr' ? '' : lang + '/') + f.replace(/(^|\/)index\.html$/, '$1');
@@ -568,7 +538,7 @@ function localize(h, frFile, lang) {
   return relink(h, frFile, lang);
 }
 for (const [f] of PRE) for (const l of L10N) GENERATED.add(`../${l}/${f}`);   // relative to hub/, as gen() reads them
-const LPRE = PRE.flatMap(([f, name, tpl]) => L10N.map((lang) => [`${lang}/${f}`, localize(bakeMs(fill(tpl, name, lang), lang), f, lang)]));
+const LPRE = PRE.flatMap(([f, name, tpl]) => L10N.map((lang) => [`${lang}/${f}`, localize(fill(tpl, name, lang), f, lang)]));
 for (const o of LPAGES) o.html = relink(o.html, o.file, 'fr');
 // (la carte's WhatsApp lines are named by data-carte-wa, which hub/app.js 14b reads)
 for (const k of Object.keys(DICT.fr)) if (!used.has(k) && !RUNTIME.test(k) && !/^cases\./.test(k) && !W3X_LATER.test(k) && !/^carte\.(items\.[a-z]+|blanche|form\.[a-z]+)\.wa$/.test(k))
