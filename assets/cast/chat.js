@@ -21,12 +21,7 @@
      a memo, his notes about the visitor (their project, what he advised), on this device with the talk and sent back each
      turn; his last reply may carry two buttons (a place on the site, or WhatsApp with the memo as the brief) and two
      follow-up questions that take the chips' place. « Nouvelle conversation » clears the memo too.
-   · Architect pass (2026-12-14, owner's « Full architect rebuild »; blueprint https://claude.ai/artifact/JFee3ghuCcL6TZqh7KR4t8):
-     the head says « Yasser · IA » and where the real one answers; the route's router (api/_chatflow.js) may answer,
-     clarify (two readings as chips with a red edge) or hand off: a card under his reply with his notes and the visitor's
-     last questions, editable, then WhatsApp or the contact form, or « Continuer avec l'IA ». The router's state rides
-     in the memory ({st}) and goes back each turn. Under his last reply, « Utile / Pas utile ». Taps are reported to the
-     route as events (report()), never the conversation.
+   · Architect pass (2026-12-14): « Yasser · IA » head, clarify chips, handoff card, « Utile / Pas utile »; rules in api/_chatflow.js.
    · The dock cast (cast.js) hears it: 'numidea:chat' events ({state: think | reply | fail, emotion, act, kuro}; also listen / idle while typing, talk {text} / done as a line shows) drive his
      face, a pose and Kūro's reaction. Its own card opens this panel.
    API for other parts of the site: NumideaChat.open(prompt?), .close(), .toggle(), .context(fn), .isOpen().
@@ -294,11 +289,7 @@
     chips();
     el.log.scrollTop = el.log.scrollHeight;
   }
-  /* ---------- the handoff (owner's architect pass, 2026-12-14) ----------
-     The route decided the real Yasser should take over (asked for, frustration, a complaint, ready to start, unsure
-     twice, a loop, a personal case). The card shows what goes to him: his notes (the memo) and the visitor's last three
-     questions, in a box the visitor can edit; nothing leaves until they tap WhatsApp or the contact form. « Continuer
-     avec l'IA » closes the card. Each tap is one event in the logs. */
+  /* ---------- the handoff: his notes + last questions, editable, then WhatsApp or the form ---------- */
   function lastQs() { return mem.m.filter(function (x) { return x.r === 'u'; }).slice(-3).map(function (x) { return x.c; }); }
   function brief() {
     var qs = lastQs(), h = s('hand');
@@ -545,7 +536,7 @@
       clearTimeout(roll); roll = setTimeout(function () { el.root.classList.remove('is-rolling'); }, 700);
     };
     W.addEventListener('scroll', function () { fold(); rolling(); lift(); clearTimeout(settle); settle = setTimeout(lift, 100); }, { passive: true });
-    W.addEventListener('resize', function () { beside(); lift(); room(); }, { passive: true });
+    W.addEventListener('resize', function () { lift(); room(); }, { passive: true });
     room(); W.addEventListener('load', room);
     // a card that arrives on its own (the cookie card, 25 s in or on the second page) is a child of the body: the launcher
     // steps above it at once, with no scroll needed (2026-12-08: it sat on the card until the visitor scrolled)
@@ -553,12 +544,10 @@
     var tick = function () {
       var q = playing();
       if (q !== el.root.classList.contains('is-quiet')) el.root.classList.toggle('is-quiet', q);
-      beside(); lift();
+      lift();
     };
     tick(); setInterval(tick, 1000);
     if (W.MutationObserver) new MutationObserver(tick).observe(html, { attributes: true, attributeFilter: ['class'] });
-    // the dock (cast.js) arrives a moment after load: seat the launcher beside it as it appears, not on the next tick
-    if (W.MutationObserver) new MutationObserver(function () { if (!dockSeen && d.querySelector('.cast-dock')) beside(); }).observe(d.body, { childList: true });
   }
   // above any bar fixed to the bottom of the screen under the launcher's corner (the phone's « Accès rapide » tabs, the
   // Studio's bar, a cookie card, the arcade's controls): the corner is probed, so a bar added later is found too; pages
@@ -571,25 +560,9 @@
   function fixedOf(e) {
     for (var i = 0; e && e !== d.body && e !== html && i < 10; i++, e = e.parentElement) {
       if (el.root.contains(e)) return null;
-      if (e.classList && e.classList.contains('cast-dock')) return null;   // the dock sits beside the launcher, not under it
       var cs = getComputedStyle(e); if (cs.position === 'fixed' || (cs.position === 'sticky' && cs.bottom !== 'auto')) return e;   // a bottom-sticky bar, not a top-sticky block passing the corner
     }
     return null;
-  }
-  // beside the dock figure (cast.js, from 960 px): its buttons' box, read whenever the dock steps in or out
-  var dockSeen = null;
-  function beside() {
-    var dk = d.querySelector('.cast-dock');
-    if (dk && dk !== dockSeen && W.MutationObserver) { dockSeen = dk; new MutationObserver(beside).observe(dk, { attributes: true, attributeFilter: ['class', 'hidden'] }); new MutationObserver(beside).observe(dk, { childList: true, subtree: true }); }
-    var on = false, off = 0;
-    if (dk && innerWidth >= 960 && !dk.hidden && !dk.classList.contains('is-away')) {
-      var lo = Infinity, hi = -Infinity;
-      [].forEach.call(dk.querySelectorAll('button,a[href]'), function (b) { var r = b.getBoundingClientRect(); if (r.width && r.height) { lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); } });
-      if (hi > lo) { on = true; off = Math.round(rtl() ? hi + 10 : innerWidth - lo + 10); }
-    }
-    var v = off + 'px';
-    if (on !== el.root.classList.contains('is-beside')) el.root.classList.toggle('is-beside', on);
-    if (on && el.root.style.getPropertyValue('--nc-beside') !== v) el.root.style.setProperty('--nc-beside', v);
   }
   // and room at the foot of the page (same pick): on a page with no bottom bar, the last block of the page grows by the
   // launcher's height, in its own colour, so the last line, a counter or a footer link is never left under it
@@ -611,7 +584,6 @@
     var tb = tabOn();
     if (tb !== el.root.classList.contains('is-tabbed')) { el.root.classList.toggle('is-tabbed', tb); room(); }
     var up = 0, vw = innerWidth, vh = innerHeight, w = Math.min(230, vw - 32), x0 = rtl() ? 16 : vw - 16 - w, x1 = x0 + w;
-    if (el.root.classList.contains('is-beside')) { var pr = el.pill.getBoundingClientRect(); if (pr.width) { x0 = pr.left; x1 = pr.right; } }
     var seen = [];
     var take = function (b) {
       if (!b || seen.indexOf(b) >= 0) return; seen.push(b);

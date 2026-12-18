@@ -161,14 +161,6 @@
   html.nc-lock,html.nc-lock body{overflow:hidden}
 }
 @keyframes ncUp{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
-/* wide screens: when the dock figure is in the corner, the launcher sits beside it (chat.js sets is-beside and the
-   offset from the dock's own box); when the dock steps out, the launcher takes the corner.
-   The move is a transform from its 16px corner, not a new inset-inline-end: the dock steps in and out as the page
-   scrolls, and a fixed box whose inset changes is a layout shift each time (192px sideways, 0.003 a hop, 0.06 over
-   the Studio's scroll, 2026-12-05), where a transform is not counted */
-@media (min-width:960px){.nc.is-beside{transform:translateX(calc(16px - var(--nc-beside,16px)))}
-  .nc.is-beside[dir=rtl]{transform:translateX(calc(var(--nc-beside,16px) - 16px))}
-  html.nc-open .cast-dock{opacity:0;visibility:hidden}}   /* while the panel is open it is the one Yasser in the corner */
 @media (prefers-reduced-motion:reduce){.nc,.nc *{transition:none!important;animation:none!important}}
 @media print{.nc{display:none}}
 
