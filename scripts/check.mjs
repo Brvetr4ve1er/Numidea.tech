@@ -1169,6 +1169,18 @@ runtimeDeps.length
   ? bad('package.json declares a runtime dependency; the site has none, tools go in devDependencies: ' + runtimeDeps.join(', '))
   : ok(`no runtime dependency in package.json (${Object.keys(pkg.devDependencies || {}).length} dev tools only)`);
 
+/* 15d — the retired personal Gmail stays retired */
+// The studio's contact is hamissemedyasser@numedialab.dev (owner, 2026-12-18).
+// Drafts cut before the swap still carry the old Gmail, and a page a draft
+// adds (an EN Bible, say) would bring it back on merge. Only the archive (the
+// knowledge base's history) and this file may name it; <wbr> and zero-width
+// spaces are ignored so a broken-up address is still found.
+const OLD_MAIL = 'hamissemohamedyasser@gmail.com';
+const oldMail = tracked.filter((f) => !/^knowledge-base\/archive\//.test(f) && f !== 'scripts/check.mjs' && !binary.some((g) => g.re.test(f)))
+  .filter((f) => { try { const b = readFileSync(join(ROOT, f)); return !b.includes(0) && b.toString('utf8').replace(/<wbr\s*\/?>|\u200b/gi, '').toLowerCase().includes(OLD_MAIL); } catch { return false; } });
+oldMail.length ? bad(`the retired Gmail is back in ${oldMail.length} files; use hamissemedyasser@numedialab.dev: ` + oldMail.slice(0, 12).join(', '))
+  : ok('the retired Gmail appears nowhere outside the knowledge-base archive');
+
 /* 16 — content security policy */
 // Every page carries the policy scripts/lib/csp.mjs computes for it: one meta
 // right after the viewport meta, script-src naming the sha256 of each inline
