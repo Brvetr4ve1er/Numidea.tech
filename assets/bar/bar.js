@@ -52,3 +52,17 @@
   d.addEventListener('click', function (e) { if (!panel.hidden && !host.contains(e.target)) set(false); });
   panel.addEventListener('focusout', function (e) { if (!panel.hidden && e.relatedTarget && !host.contains(e.relatedTarget)) set(false); });
 })();
+
+/* the HUD bar's live layer (2026-12-18): hud-fx.css + .js beside this file, once the page is idle (carry.js asks the same) */
+(function () {
+  var me = document.currentScript;
+  if (!me || !me.src || !document.querySelector('.nlb-hud')) return;
+  var u = function (x) { return me.src.replace(/bar\.js(\?|$)/, 'hud-fx.' + x + '$1'); };
+  var go = function () {
+    if (window.nlbFxL) return; window.nlbFxL = 1;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u('css'); document.head.appendChild(l);
+    var s = document.createElement('script'); s.src = u('js'); document.head.appendChild(s);
+  };
+  var idle = function () { (window.requestIdleCallback || setTimeout)(go, { timeout: 2e3 }); };
+  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+})();
