@@ -465,6 +465,9 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 .st-case__bar-p i{position:absolute;inset:0;background:var(--c-accent);transform-origin:left center;transform:scaleX(var(--p,0))}
 .st-badge{position:absolute;top:8px;inset-inline-end:8px;z-index:2;padding:3px 7px;background:var(--c-accent);color:var(--c-on-accent);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.12em;pointer-events:none;transition:background-color var(--m-hover) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter)}
 .st-badge.is-seen{background:var(--c-dark);color:var(--c-on-dark)}
+/* the stamp (1.6x) grows from the tile's top end corner: from its centre it stood 7px past the tile (vbugs cn-cover 483>476) */
+.st-badge{transform-origin:100% 0}
+:root[dir="rtl"] .st-badge{transform-origin:0 0}
 .st-zoom{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
 @media (hover:hover) {
   .st-case__track > * img{transition:transform var(--m-reveal) var(--m-ease-enter)}

@@ -43,7 +43,6 @@
     "chat:walk": "node scripts/chat-walk.mjs",
     "chat:review": "node scripts/chat-review.mjs",
     "chat:live": "node scripts/chat-live.mjs",
-    "cast:anim": "node scripts/cast-anim-test.mjs",
     "chat:face": "node scripts/chat-face-test.mjs",
     "pay:test": "node scripts/pay-test.mjs",
     "cloudflare": "node scripts/build-cloudflare.mjs",
