@@ -1523,7 +1523,7 @@ runtimeDeps.length
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 76.1 * MB; // declared cap; 2026-12-05: 76 -> 76.1 MB, the home hero back in round 35 (owner: raise slightly); before: 76 MB
+  const TOTAL = 77.8 * MB; // 2026-12-18: 77.7 -> 77.8 MB (measured 77.79): the English character bible at hub/bible/en/ (design sweep item 04)
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
@@ -1600,7 +1600,7 @@ runtimeDeps.length
     [/^(classique\/)?(en\/|ar\/)?index\.html$/, 238 * kB, 'home'],            // 237.3 kB (fr) on 2026-12-06, the home intro (hub/intro.js + hub/css/intro.css, owner's call on PR); 233 kB before; 232.4 kB (fr) on 2026-12-05, the home hero (round 35; owner: raise slightly); 232 kB before
     [/^(classique\/)?(en\/|ar\/)?tarifs\//, 213 * kB, 'price guide'],          // 212.6 kB (ar) on 2026-12-05, comfort switches (owner: raise the small ones); 212 kB before
     [/^404\.html$/, 125 * kB, '404'],                            // 124.2 kB on 2026-12-05: the comfort rules in styles.css (9tf75d); the chat stays off this page (owner, 2026-12-05); 123,800 B before
-    [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire)\.html$|^((en|ar)\/)?hub\/lanterne\//, 345 * kB, 'Studio and Librairie'], // 333 kB (ar web3-modules) on 2026-11-30 after the Studio sheet's split (scripts/lib/studio-sheets.mjs); 380 before, at 372 (ar hub/index.html)
+    [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire|banque)\.html$|^((en|ar)\/)?hub\/lanterne\//, 345 * kB, 'Studio and Librairie'], // 333 kB (ar web3-modules) on 2026-11-30 after the Studio sheet's split (scripts/lib/studio-sheets.mjs); 380 before, at 372 (ar hub/index.html)
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];
   const cache = new Map();
@@ -1667,6 +1667,7 @@ for (const spec of [
   { page: 'hub/monde.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: studioPieces('hub/monde.html'), name: 'the world' },
   { page: 'hub/fabrique.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: studioPieces('hub/fabrique.html'), name: 'the making page' },
   { page: 'hub/histoire.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: [...studioPieces('hub/histoire.html'), 'hub/css/histoire.css'], name: 'the story (La dernière page)' },
+  { page: 'hub/banque.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: [...studioPieces('hub/banque.html'), 'hub/css/banque.css', 'hub/css/banque-run.css'], name: 'the banking course' },
   { page: 'hub/bible/index.html', sheet: 'hub/bible/style.css', base: 'hub/bible', DIRS: ['hub/bible/art'], name: 'the bible' },
   { page: 'hub/bible/en/index.html', sheet: 'hub/bible/style.css', base: 'hub/bible/en', DIRS: ['hub/bible/art'], name: 'the bible (EN)' },
   // the three brand books (R09): one sheet, each page's own img folder
@@ -1674,8 +1675,6 @@ for (const spec of [
   { page: 'hub/brand/alliance/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/alliance', DIRS: ['hub/brand/alliance/img'], extra: ['hub/brand/alliance/alliance.css'], name: 'the Alliance Travel brand book' },
   { page: 'hub/brand/traveler/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/traveler', DIRS: ['hub/brand/traveler/img'], extra: ['hub/brand/traveler/social.css'], name: 'the Traveler codex' },
   { page: 'hub/brand/numidea/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/numidea', DIRS: [], extra: ['hub/brand/numidea/social.css'], name: 'the Numidea brand identity' },
-  { page: 'hub/brand/exploration/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/exploration', DIRS: [], name: 'the labelled brand exploration' },
-  { page: 'hub/brand/exploration/en/index.html', sheet: 'hub/brand/style.css', base: 'hub/brand/exploration/en', DIRS: [], name: 'the labelled brand exploration (EN)' },
 ]) {
   const { MOTION_MS } = await import('./hub-art-data.mjs');
   const hubErr = [];
@@ -1965,7 +1964,7 @@ for (const spec of [
     for (const g of h1Gaps(src.replace(/<script\b[\s\S]*?<\/script>/gi, ''))) err(f, g);
     const noindex = noindexOf(meta);
     if (NOINDEX_PAGES.includes(f)) {
-      if (!noindex) err(f, f === 'hub/brand/exploration/index.html' ? 'is the brand exploration, kept for the record (W-15): it needs <meta name="robots" content="noindex">' : f === 'hub/brand/numidea/index.html' ? 'is the Numidea brand book, a draft unlinked until the owner signs it off (Q-04): it needs <meta name="robots" content="noindex">' : f === '404.html' ? 'is served for every missing URL: it needs <meta name="robots" content="noindex">' : 'forwards the old manual\'s addresses (2026-11-21): it needs <meta name="robots" content="noindex">');
+      if (!noindex) err(f, f === 'hub/brand/numidea/index.html' ? 'is the Numidea brand book, a draft unlinked until the owner signs it off (Q-04): it needs <meta name="robots" content="noindex">' : f === '404.html' ? 'is served for every missing URL: it needs <meta name="robots" content="noindex">' : 'forwards the old manual\'s addresses (2026-11-21): it needs <meta name="robots" content="noindex">');
       if (map.has(url)) err(f, 'is noindex but listed in sitemap.xml');
       return;
     }

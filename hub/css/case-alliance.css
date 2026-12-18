@@ -90,7 +90,8 @@
 .case-alliance .st-badge{top:8px;inset-inline-end:8px;padding:3px 8px;border-radius:999px;font-weight:600;line-height:1.2}
 .case-alliance .st-badge.is-seen{background:var(--c-accent);color:var(--c-on-accent)}
 .case-alliance .ca-badge--site{top:46px;inset-inline-end:10px}
-.case-alliance .ca-badge--start{top:10px;inset-inline-start:10px;inset-inline-end:auto}
+.case-alliance .ca-badge--start{top:10px;inset-inline-start:10px;inset-inline-end:auto;transform-origin:0 0}
+:root[dir="rtl"] .case-alliance .ca-badge--start{transform-origin:100% 0}
 .case-alliance .ca-badge--sand,.case-alliance .ca-badge--sand.is-seen{background:var(--c-bg)}
 .case-alliance .ca-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--c-accent);color:var(--c-on-accent);font-family:var(--c-font-disp);font-weight:800;font-size:13px;letter-spacing:.04em;text-decoration:none;white-space:nowrap;transition:background-color var(--m-hover) var(--m-ease-enter)}
 .case-alliance .ca-btn:hover{background:var(--c-accent-2)}

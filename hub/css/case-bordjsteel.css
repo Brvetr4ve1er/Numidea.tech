@@ -82,7 +82,8 @@
 .case-bordjsteel .cb-card > .cb-k:first-child{padding-inline-end:76px}
 .case-bordjsteel .st-badge{top:8px;inset-inline-end:8px;border-radius:3px;line-height:1.2}
 .case-bordjsteel .cb-badge--site{top:46px;inset-inline-end:10px}
-.case-bordjsteel .cb-badge--start{top:10px;inset-inline-start:10px;inset-inline-end:auto}
+.case-bordjsteel .cb-badge--start{top:10px;inset-inline-start:10px;inset-inline-end:auto;transform-origin:0 0}
+:root[dir="rtl"] .case-bordjsteel .cb-badge--start{transform-origin:100% 0}
 .case-bordjsteel .cb-badge--flow{position:static}
 .case-bordjsteel .cb-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:3px;background:var(--c-accent);color:var(--c-on-accent);font-family:var(--c-font-disp);font-weight:800;font-size:13px;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;white-space:nowrap;transition:background-color var(--m-hover) var(--m-ease-enter)}
 .case-bordjsteel .cb-btn:hover{background:var(--c-accent-2)}

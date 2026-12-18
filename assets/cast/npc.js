@@ -1,5 +1,6 @@
 /* Numidea Labs · the game menu's big Yasser as a talking NPC (2026-11-28).
-   cast.js loads this file, only on a page with the game menu (.nl-menu: the Studio's first screen since 2b0f95e). It reads the "npc" tree in lines.json.
+   assets/carry.js loads this file once the page is idle (cast.js did before 2026-12-15), only on a page with the game menu
+   (.nl-menu: the Studio's first screen since 2b0f95e). It reads the "npc" tree in lines.json and brings its own sheet, npc.css.
    One figure, one owner: the menu's rig (assets/menu/menu.js, root.__big) draws the big figure. This file never runs its
    own animation on it: it holds the rig while the dialogue is open and sets the frames through it (the mouth while a
    line types, the line's face), so the big Yasser and the portrait in the box always show the same face.
@@ -37,9 +38,19 @@
   var mk = function (tag, cls, parent) { var n = d.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; };
   var now = Date.now;
 
-  var N = null, el = {}, seen = store('numidea-npc-seen') || {}, pokes = 0, typeT = 0, flapT = 0, queue = [], line = null, busy = false;
-  fetch(BASE + 'lines.json' + Q).then(function (r) { return r.json(); }).then(function (L) {
+  var N = null, LL = function () { return null; }, el = {}, seen = store('numidea-npc-seen') || {}, pokes = 0, typeT = 0, flapT = 0, queue = [], line = null, busy = false;
+  // its look is npc.css (the NPC's and the rooms' rules, out of cast.css since 2026-12-15): one link for npc.js and rooms.js
+  var sheet = new Promise(function (ok) {
+    var l = d.querySelector('link[href*="cast/npc.css"]');
+    if (l && (l.sheet || l.__done)) return ok();   // already there, or already failed (then the parts come unstyled, as before)
+    if (!l) { l = d.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'npc.css' + Q; d.head.appendChild(l); }
+    var end = function () { l.__done = 1; ok(); };
+    l.addEventListener('load', end); l.addEventListener('error', end);
+  });
+  Promise.all([fetch(BASE + 'lines.json' + Q).then(function (r) { return r.json(); }), sheet]).then(function (a) {
+    var L = a[0];
     N = function () { return (L[lang()] || L.fr).npc; };
+    LL = function (k) { return (L[lang()] || L.fr)[k]; };
     if (N()) build();
   }).catch(function () {});
 
@@ -129,7 +140,8 @@
     var cat = root.querySelector('.nl-cat'), say = root.querySelector('.nl-kuro-say');
     if (!k || !cat) return;
     cat.src = cat.src.replace(/kuro\/react\/[^\/]*$/, 'kuro/react/' + k + '.webp');
-    var L = W.__castKr && W.__castKr();
+    // Kūro's reaction words: the lines' own ui.kr (the dock's W.__castKr read the same table; the dock no longer loads, 2026-12-15)
+    var L = (LL('ui') || {}).kr || (W.__castKr && W.__castKr());
     if (say && L && L[k]) say.textContent = L[k];
     var card = root.querySelector('.nl-tarot');
     if (card && !RM) { card.classList.remove('npc-kr'); void card.offsetWidth; card.classList.add('npc-kr'); }
@@ -174,7 +186,7 @@
     if (root.__big) root.__big.hold(true);
     el.hit.setAttribute('aria-expanded', 'true');
     el.dlg.focus({ preventScroll: true });
-    // phones (< 600): the box is a sheet pinned to the bottom of the screen (cast.css, PR #55), the page stays where it is;
+    // phones (< 600): the box is a sheet pinned to the bottom of the screen (npc.css, PR #55), the page stays where it is;
     // tablets (600 to 959): the stacked box sits under the cards, so bring it into view
     if (innerWidth < 600) html.classList.add('npc-sheet');
     else if (innerWidth < 960) el.dlg.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
@@ -278,7 +290,8 @@
     var talk = store('numidea-cast-talk') || [];
     talk.push({ role: 'user', content: q }); talk = talk.slice(-12);
     el.form.hidden = true; el.text.textContent = '…'; face('glasses'); emote('dots', M(40));
-    var T = W.__castLine || function () { return null; };
+    // the slow / offline lines, from the lines this file already read (the dock's W.__castLine did the same before 2026-12-15)
+    var T = W.__castLine || function (k) { var x = LL(k); return x && x.length ? x[Math.floor(Math.random() * x.length)] : null; };
     fetch('/api/yasser', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ history: talk, page: /^\/(?:(?:en|ar)\/)?hub\//.test(location.pathname) ? 'studio' : 'home', lang: lang() }) })
       .then(function (r) {
         if (r.status === 429) { var s = T('slow'); return s ? { line: s[0], face: s[1], kuro: s[2], local: 1 } : null; }

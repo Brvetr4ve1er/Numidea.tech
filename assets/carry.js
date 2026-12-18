@@ -177,23 +177,38 @@
   document.addEventListener('focusin', function (e) { if (!pressed) fetchPage(target(e)); });
 })();
 
-/* The dock cast (assets/cast/cast.js: Yasser and Kūro in the corner of every page). carry.js is the one script every
-   page that links to another already loads, so it brings the cast along instead of a tag on each page: once the page
-   has loaded and the browser is idle, never before the first paint, and with this file's own ?v= stamp. The cast
-   decides by itself where it does not appear (WorkspaceHQ, the legal page, Kūro's episode). */
+/* What the cast brought that shows (owner, 2026-12-15: "trim the hidden dock on the Studio and Librairie too"). The dock
+   itself (assets/cast/cast.js, Yasser and Kūro in the corner) no longer loads: the site chat below runs on every page
+   this file serves (cast/chat.js stops only on WorkspaceHQ, the legacy theme and /embed/, where the dock never ran either),
+   and where the chat runs the dock was display:none (owner, 2026-12-07: cast.css html:has(.nc)), so cast.js, cast.css and
+   the dock's lines were fetched for nothing on every page (about 96 KB; the Studio still reads lines.json, for the NPC and
+   the rooms). cast.js, cast.css and the dock's art stay in the repo, unloaded. What the dock used to bring in that
+   does show now comes from here, under the same conditions and with this file's own ?v= stamp, once the page has loaded
+   and the browser is idle, never before the first paint:
+   - Kūro's marks (cast/marks.js, with its own sheet): every page the dock ran on;
+   - the arcade (arcade/arcade.js): its game doors, the rack, the passport's room; not on the price guide or the counter;
+   - where the game menu is (.nl-menu, the Studio), its big Yasser (cast/npc.js) and the « En scène » rooms (cast/rooms.js).
+   Not on the home and the price guide (fr, en/, ar/; owner, 2026-12-15: "stop loading hidden things"): nothing there
+   shows (no game door on those pages, and Kūro's marks there went with the cast, owner approved). Not on WorkspaceHQ,
+   the legal page, the legacy theme, /embed/, Kūro's episode or the story, as the cast never was. */
 (function () {
   var me = document.currentScript;
-  if (!me || !me.src || window.__numideaCast) return;
-  var src = me.src.replace(/carry\.js(\?|$)/, 'cast/cast.js$1');
+  if (!me || !me.src) return;
+  var url = function (p) { return me.src.replace(/carry\.js(\?|$)/, p + '$1'); };
+  var P = location.pathname, path = P.replace(/^\/(en|ar)(\/|$)/, '/');
+  var bare = /^\/(index\.html)?$/.test(path) || /^\/tarifs(\/|$)/.test(path)
+    || /^\/(workspacehq|legal|classique)\//.test(P) || /\/embed\//.test(P) || /\/hub\/(lanterne\/kuro|histoire)(\.html)?$/.test(P);
+  var add = function (p) { var s = document.createElement('script'); s.src = url(p); s.async = true; document.head.appendChild(s); };
   var go = function () {
-    var s = document.createElement('script'); s.src = src; s.async = true; document.head.appendChild(s);
+    if (bare || window.__numideaCast || !window.fetch || !window.IntersectionObserver || !document.body) return;
+    window.__numideaCast = 1;   // the old dock's guard: a stray cast.js tag would not run a second set on top of these
+    add('cast/marks.js');
+    if (!/^\/(tarifs|comptoir)\//.test(path) && !window.NumideaArcade) add('arcade/arcade.js');
+    if (document.querySelector('.nl-menu')) { add('cast/npc.js'); add('cast/rooms.js'); }
   };
   // the chat launcher (cast/chat.js, « Parler à Yasser ») comes in at load, before the idle wait: it must be there from
   // the first screen (owner survey, 2026-11-30); it is small and never runs before the first paint
-  var chat = function () {
-    if (window.NumideaChat) return;
-    var c = document.createElement('script'); c.src = me.src.replace(/carry\.js(\?|$)/, 'cast/chat.js$1'); c.async = true; document.head.appendChild(c);
-  };
+  var chat = function () { if (!window.NumideaChat) add('cast/chat.js'); };
   var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(go, { timeout: 4000 }); };
   if (document.readyState === 'complete') { chat(); idle(); } else window.addEventListener('load', function () { chat(); idle(); });
 })();

@@ -71,6 +71,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/histoire.html"/>
   </url>
   <url>
+    <loc>https://www.numedialab.dev/en/hub/banque.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/banque.html"/>
+  </url>
+  <url>
     <loc>https://www.numedialab.dev/en/hub/lanterne/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/lanterne/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/lanterne/"/>
@@ -181,6 +188,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/histoire.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/histoire.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/histoire.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/ar/hub/banque.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/banque.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/ar/hub/lanterne/</loc>
@@ -377,6 +391,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/histoire.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/histoire.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/histoire.html"/>
+  </url>
+  <url>
+    <loc>https://www.numedialab.dev/hub/banque.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.numedialab.dev/hub/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.numedialab.dev/en/hub/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.numedialab.dev/ar/hub/banque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numedialab.dev/hub/banque.html"/>
   </url>
   <url>
     <loc>https://www.numedialab.dev/hub/bible/</loc>
