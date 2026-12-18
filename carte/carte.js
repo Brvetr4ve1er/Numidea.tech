@@ -206,7 +206,7 @@
   {
     const sheet = $('ct-sheet'), mapEl = $('ct-map'), bIn = document.querySelector('[data-z="in"]'), bOut = document.querySelector('[data-z="out"]');
     let z = 1, tx = 0, ty = 0, moved = false;
-    const MAX = 3, pts = new Map(); let g = null;
+    const MAX = 12, pts = new Map(); let g = null;   // 12×: down to a single street (owner, 2026-12-18: « zoomable au maximum »)
     const set = (nz, cx, cy) => {   // nz around the point (cx, cy) in the sheet's own pixels
       const w = mapEl.offsetWidth, h = mapEl.offsetHeight;
       nz = Math.min(MAX, Math.max(1, nz));
@@ -241,6 +241,13 @@
     // a drag or a pinch is not a tap on a seal
     mapEl.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
     addEventListener('resize', () => set(z, 0, 0));
+    // a mouse or a trackpad: a pinch (ctrl + wheel) always zooms at the pointer; a plain wheel zooms once the map is
+    // zoomed, so at 1× the page still scrolls past it; a double click zooms in at the point
+    mapEl.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey && !e.metaKey && z === 1) return;
+      e.preventDefault(); const p = local(e); set(z * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), p.x, p.y);
+    }, { passive: false });
+    mapEl.addEventListener('dblclick', (e) => { if (e.target.closest('.ct-pin')) return; const p = local(e); set(z * 2, p.x, p.y); });
     // 名: the plates step aside so the drawing shows; a seal still names itself on hover, focus or choice (remembered here)
     const bare = document.querySelector('[data-z="labels"]');
     const setBare = (on) => { sheet.classList.toggle('is-bare', on); bare.setAttribute('aria-pressed', String(on)); };
