@@ -15,7 +15,7 @@ what the Studio page changed from your design).
 | 2 | Client quotes, with consent | None yet | `scripts/voices-data.mjs` |
 | 3 | Founder photo | Closed 2026-11-24 (wave 3): no photo ("thats me and id like to use animated ones or artworks instead"). The drawn Yasser is the founder's face: the night plate on the home's founder card, the rig on the Studio. The `.fd-photo` slot, its CSS and the "photo awaited" notes are gone | `index.html` #founder (nothing to supply) |
 | 4 | Team names and photos; the team-size claim | Answered 2026-10-30 and applied on 2026-11-03: one founder, with freelancers when a project calls for them (section 17). The page shows one team row, no initials and no photos | `index.html` #founder, `assets/i18n/*.js` (`team.*`) |
-| 5 | A studio email on its own domain | Personal Gmail in use; it stays for now (owner, 2026-10-30; no answer again on 2026-11-24, so it stays) | everywhere one address appears |
+| 5 | A studio email on its own domain | DONE 2026-12-18: hamissemedyasser@numedialab.dev (the owner set up Google Workspace on the domain); the old Gmail is gone from every page | everywhere one address appears |
 | 6 | Clients' permission to appear in paid ads | Not asked yet | campaign kit (not in this repo) |
 | 7 | Nomara Voyages: client or not? | Answered 2026-11-24 (wave 3): a delivered client site. The fourth everywhere: the home, its sheet on /scene/ (sheet 04), its case on the Studio (client file 04) | `index.html`, `scripts/scene-data.mjs`, `hub/src/cases/nomara.html` |
 | 8 | Arabic native review | Pending; every Arabic string added or changed on 2026-10-31, 2026-11-03, 2026-11-06, 2026-11-07, 2026-11-08, 2026-11-11, 2026-11-14, 2026-11-19 and 2026-11-21 (the recovery's new Studio, brand-book and home keys; the theme toggle's two labels; the Studio page and its five cases above all; on 2026-11-19 the two client courses, la fabrique and the alt texts of the owner's placed artworks, §38 to §41; on 2026-11-21 the courses' critique fixes and the web3 course's nine modules, 1,770 strings, §42; on 2026-11-22 and 2026-11-23 the Librairie's volume 2, toolbox and night cases; on 2026-11-24 the audit fix pass, 95 strings, then wave 3's work, founder and services strings, listed at the end of this file) is listed in section 8 and awaits it | `assets/i18n/ar.js`, `scripts/scene-data.mjs`, `scripts/build-og.mjs`, `404.html` |
@@ -115,7 +115,7 @@ supply: there is no team to show. The hub's line "an agency of one" stays as
 the owner chose on 2026-10-28; it no longer contradicts the home page.
 
 ## 5. Studio email on its own domain
-Today every contact point uses `hamissemohamedyasser@gmail.com`. Once a domain
+Today every contact point uses `hamissemedyasser@numedialab.dev`. Once a domain
 mailbox exists, replace the address in `index.html` (links, text and the
 JSON-LD), `assets/app.js` (the form's mailto) and `hub/index.html`, then
 `npm run check`. It fails until all of them match. The domain also gives a

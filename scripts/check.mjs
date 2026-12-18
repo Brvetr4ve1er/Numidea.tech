@@ -1085,7 +1085,7 @@ back.length ? bad('retired claims are back: ' + back.join(', ')) : ok('retired c
 const kbErr = [];
 const KB_PRIVATE = [/\/tmp\//, /scratchpad/i, /claude\.ai\/(?:code\/)?artifact/, /copy-gulf-(?:ar|en)|outreach-fr|prospects-template/,
   /^type:\s*(?:competitor|market|decision-log|self-audit|design-direction|review|timeline)\s*$/m];
-const KB_EMAILS = new Set(['hamissemohamedyasser@gmail.com', 'hello@numidealabs.com']);   // the contact; the archive's old placeholder
+const KB_EMAILS = new Set(['hamissemedyasser@numedialab.dev', 'hamissemohamedyasser@gmail.com', 'hello@numidealabs.com']);   // the contact; the archive's old Gmail and placeholder
 const kbWalk = (d) => readdirSync(join(ROOT, d)).flatMap((e) => (statSync(join(ROOT, d, e)).isDirectory() ? kbWalk(d + '/' + e) : [d + '/' + e]));
 if (existsSync(join(ROOT, 'knowledge-base'))) {
   for (const f of kbWalk('knowledge-base').filter((p) => /\.(md|json|canvas|html|txt)$/.test(p))) {
@@ -1168,6 +1168,18 @@ const runtimeDeps = ['dependencies', 'optionalDependencies', 'peerDependencies',
 runtimeDeps.length
   ? bad('package.json declares a runtime dependency; the site has none, tools go in devDependencies: ' + runtimeDeps.join(', '))
   : ok(`no runtime dependency in package.json (${Object.keys(pkg.devDependencies || {}).length} dev tools only)`);
+
+/* 15d — the retired personal Gmail stays retired */
+// The studio's contact is hamissemedyasser@numedialab.dev (owner, 2026-12-18).
+// Drafts cut before the swap still carry the old Gmail, and a page a draft
+// adds (an EN Bible, say) would bring it back on merge. Only the archive (the
+// knowledge base's history) and this file may name it; <wbr> and zero-width
+// spaces are ignored so a broken-up address is still found.
+const OLD_MAIL = 'hamissemohamedyasser@gmail.com';
+const oldMail = tracked.filter((f) => !/^knowledge-base\/archive\//.test(f) && f !== 'scripts/check.mjs' && !binary.some((g) => g.re.test(f)))
+  .filter((f) => { try { const b = readFileSync(join(ROOT, f)); return !b.includes(0) && b.toString('utf8').replace(/<wbr\s*\/?>|\u200b/gi, '').toLowerCase().includes(OLD_MAIL); } catch { return false; } });
+oldMail.length ? bad(`the retired Gmail is back in ${oldMail.length} files; use hamissemedyasser@numedialab.dev: ` + oldMail.slice(0, 12).join(', '))
+  : ok('the retired Gmail appears nowhere outside the knowledge-base archive');
 
 /* 16 — content security policy */
 // Every page carries the policy scripts/lib/csp.mjs computes for it: one meta

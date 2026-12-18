@@ -202,7 +202,7 @@ function body(lang, d, preview, served) {
     <h3>Le formulaire de contact</h3>
     <p>Il demande votre nom, votre e-mail et votre message (qui peut contenir l'estimation préparée avec l'estimateur, et la langue de la page). ${supa
       ? `<strong>Quand vous cliquez sur «\u202fDémarrer un projet\u202f», le site enregistre votre nom, votre e-mail, votre message et la langue de la page dans une base de données Supabase (région ${supa})</strong>, puis ouvre votre messagerie avec un e-mail pré-rempli adressé au studio, et c'est votre messagerie qui l'envoie.`
-      : `<strong>Le site ne transmet rien lui-même</strong>\u202f: «\u202fDémarrer un projet\u202f» ouvre votre messagerie avec un e-mail pré-rempli adressé au studio, et c'est votre messagerie qui l'envoie.`} Il est reçu sur une boîte Gmail (Google).</p>
+      : `<strong>Le site ne transmet rien lui-même</strong>\u202f: «\u202fDémarrer un projet\u202f» ouvre votre messagerie avec un e-mail pré-rempli adressé au studio, et c'est votre messagerie qui l'envoie.`} Il est reçu sur une messagerie Google Workspace (Google).</p>
     <p>Si vous écrivez sur WhatsApp, l'échange passe par WhatsApp (Meta).</p>
     ${adSection('Si vous arrivez par une publicité', `Le studio diffuse des publicités sur Facebook et Instagram (Meta). Meta traite les données liées à leur affichage selon sa propre politique\u202f; ce site n'a ni pixel Meta ni traceur publicitaire. Le lien d'une publicité peut contenir un code de campagne (<code>ref</code>, <code>utm_*</code>) et un identifiant de clic ajouté par Meta (<code>fbclid</code>) ou Google (<code>gclid</code>). Le code <code>ref</code> est placé dans le texte pré-rempli des liens WhatsApp dès l'ouverture de la page («\u202f[code]\u202f»). L'e-mail préparé par le formulaire porte une ligne «\u202fSource\u202f: …\u202f» avec ce code, les paramètres <code>utm_*</code> et la seule mention qu'un identifiant de clic était présent, jamais sa valeur. Ces paramètres restent dans l'adresse quand vous passez d'une page du site à l'autre. Ils servent à savoir quelle annonce vous a amené\u202f; le site ne les enregistre nulle part et ils ne partent qu'avec le message que vous envoyez vous-même, et avec l'adresse de la page vue dans la mesure d'audience décrite plus bas.`,
       `Une conversation WhatsApp démarrée depuis une annonce arrive dans l'application WhatsApp Business du studio.`)}
@@ -213,7 +213,7 @@ function body(lang, d, preview, served) {
     <h3>Qui y a accès</h3><p>Le studio, et les prestataires qui traitent ce que leur service exige :</p>
     <ul>
       <li><b>Vercel Inc.</b> (États-Unis) — héberge le site et ses fonctions (paiement, Yasser) ; journaux de connexion techniques (dont l'adresse IP) et la trace des commandes PayPal ; Vercel Web Analytics, sans cookie.</li>
-      <li><b>Google</b> (Google LLC, États-Unis ; Google Ireland Ltd pour l'Europe) — la boîte Gmail qui reçoit vos e-mails ; Google Tag Manager et Google Analytics 4 pour la mesure d'audience décrite plus bas.</li>
+      <li><b>Google</b> (Google LLC, États-Unis ; Google Ireland Ltd pour l'Europe) — la messagerie Google Workspace qui reçoit vos e-mails ; Google Tag Manager et Google Analytics 4 pour la mesure d'audience décrite plus bas.</li>
       <li><b>Meta</b> (WhatsApp) — vos conversations WhatsApp, si vous l'utilisez${adsClause(', et les publicités')}.</li>
       <li><b>PayPal</b> — le paiement, si vous le choisissez, en responsable distinct.</li>
       <li><b>Anthropic PBC</b> (États-Unis) — les répliques de Yasser, si vous lui parlez.</li>
@@ -245,7 +245,7 @@ function body(lang, d, preview, served) {
     <h3>The contact form</h3>
     <p>It asks for your name, your email and your message (which may include the estimate prepared with the estimator, and the page language). ${supa
       ? `<strong>When you click "Start a project", the site stores your name, your email, your message and the page language in a Supabase database (region ${supa})</strong>, then opens your email app with a pre-filled email to the studio, and your email app sends it.`
-      : `<strong>The site sends nothing itself</strong>: "Start a project" opens your email app with a pre-filled email to the studio, and your email app sends it.`} It is received in a Gmail (Google) mailbox.</p>
+      : `<strong>The site sends nothing itself</strong>: "Start a project" opens your email app with a pre-filled email to the studio, and your email app sends it.`} It is received in a Google Workspace (Google) mailbox.</p>
     <p>If you write on WhatsApp, the conversation goes through WhatsApp (Meta).</p>
     ${adSection('If you arrive from an ad', `The studio runs ads on Facebook and Instagram (Meta). Meta processes the data tied to showing them under its own policy; this site has no Meta pixel and no advertising tracker. An ad's link may carry a campaign code (<code>ref</code>, <code>utm_*</code>) and a click identifier added by Meta (<code>fbclid</code>) or Google (<code>gclid</code>). The <code>ref</code> code is placed in the pre-filled text of the WhatsApp links as soon as the page opens ("[code]"). The email the form prepares carries a "Source: …" line with that code, the <code>utm_*</code> parameters and only the fact that a click identifier was present, never its value. These parameters stay in the address as you move between the site's pages. They tell the studio which ad brought you; the site stores them nowhere and they leave only with the message you send yourself, and with the address of the page viewed in the audience measurement described below.`,
       `A WhatsApp conversation started from an ad arrives in the studio's WhatsApp Business app.`)}
@@ -256,7 +256,7 @@ function body(lang, d, preview, served) {
     <h3>Who has access</h3><p>The studio, and the providers that process what their service needs:</p>
     <ul>
       <li><b>Vercel Inc.</b> (United States) — hosts the site and its functions (payment, Yasser); technical connection logs (including IP addresses) and the PayPal order trace; Vercel Web Analytics, cookieless.</li>
-      <li><b>Google</b> (Google LLC, United States; Google Ireland Ltd in Europe) — the Gmail mailbox that receives your emails; Google Tag Manager and Google Analytics 4 for the audience measurement described below.</li>
+      <li><b>Google</b> (Google LLC, United States; Google Ireland Ltd in Europe) — the Google Workspace mailbox that receives your emails; Google Tag Manager and Google Analytics 4 for the audience measurement described below.</li>
       <li><b>Meta</b> (WhatsApp) — your WhatsApp conversations, if you use it${adsClause(', and the ads')}.</li>
       <li><b>PayPal</b> — the payment, if you choose it, as a separate controller.</li>
       <li><b>Anthropic PBC</b> (United States) — Yasser's replies, if you talk to him.</li>
@@ -288,7 +288,7 @@ function body(lang, d, preview, served) {
     <h3>استمارة الاتصال</h3>
     <p>تطلب اسمك وبريدك الإلكتروني ورسالتك (وقد تتضمّن التقدير المُعدّ بالحاسبة، ولغة الصفحة). ${supa
       ? `<strong>عند النقر على زر «ابدأ مشروعاً»، يحفظ الموقع اسمك وبريدك الإلكتروني ورسالتك ولغة الصفحة في قاعدة بيانات Supabase (المنطقة ${supa})</strong>، ثم يفتح تطبيق بريدك برسالة جاهزة موجّهة إلى الاستوديو، وتطبيق بريدك هو من يُرسلها.`
-      : `<strong>الموقع لا يُرسل شيئاً بنفسه</strong>: زر «ابدأ مشروعاً» يفتح تطبيق بريدك برسالة جاهزة موجّهة إلى الاستوديو، وتطبيق بريدك هو من يُرسلها.`} تصل إلى صندوق Gmail ‏(Google).</p>
+      : `<strong>الموقع لا يُرسل شيئاً بنفسه</strong>: زر «ابدأ مشروعاً» يفتح تطبيق بريدك برسالة جاهزة موجّهة إلى الاستوديو، وتطبيق بريدك هو من يُرسلها.`} تصل إلى صندوق Google Workspace ‏(Google).</p>
     <p>إن راسلتنا عبر واتساب، فالمحادثة تمرّ عبر واتساب (Meta).</p>
     ${adSection('إن وصلت عبر إعلان', `ينشر الاستوديو إعلانات على Facebook وInstagram ‏(Meta). تعالج Meta البيانات المرتبطة بعرضها وفق سياستها الخاصة، ولا يحتوي هذا الموقع على بكسل Meta ولا على أداة تتبّع إعلانية. قد يحمل رابط الإعلان رمز حملة (<code>ref</code>، <code>utm_*</code>) ومعرّف نقرة تضيفه Meta ‏(<code>fbclid</code>) أو Google ‏(<code>gclid</code>). يُوضع الرمز <code>ref</code> في النص المُعدّ مسبقاً لروابط واتساب منذ فتح الصفحة («[الرمز]»). ويحمل البريد الذي تُعدّه الاستمارة سطر «المصدر: …» فيه هذا الرمز ومعاملات <code>utm_*</code> ومجرّد الإشارة إلى وجود معرّف نقرة، لا قيمته أبداً. وتبقى هذه المعاملات في العنوان حين تنتقل بين صفحات الموقع. الغرض منها معرفة الإعلان الذي أوصلك؛ لا يحفظها الموقع في أي مكان، ولا تخرج إلا مع الرسالة التي ترسلها أنت، ومع عنوان الصفحة المعروضة في قياس الزيارات المذكور أدناه.`,
       `وتصل محادثة واتساب التي تبدأ من إعلان إلى تطبيق WhatsApp Business الخاص بالاستوديو.`)}
@@ -299,7 +299,7 @@ function body(lang, d, preview, served) {
     <h3>من يطّلع عليها</h3><p>الاستوديو، والمزوّدون الذين يعالجون ما تحتاجه خدمتهم:</p>
     <ul>
       <li><b>Vercel Inc.</b> (الولايات المتحدة) — تستضيف الموقع ووظائفه (الدفع، ياسر)؛ سجلّات الاتصال التقنية (منها عنوان IP) وأثر طلبات PayPal؛ وVercel Web Analytics دون ملفات تعريف ارتباط.</li>
-      <li><b>Google</b> ‏(Google LLC، الولايات المتحدة؛ Google Ireland Ltd في أوروبا) — صندوق Gmail الذي يستقبل رسائلك؛ وGoogle Tag Manager وGoogle Analytics 4 لقياس الزيارات المذكور أدناه.</li>
+      <li><b>Google</b> ‏(Google LLC، الولايات المتحدة؛ Google Ireland Ltd في أوروبا) — صندوق Google Workspace الذي يستقبل رسائلك؛ وGoogle Tag Manager وGoogle Analytics 4 لقياس الزيارات المذكور أدناه.</li>
       <li><b>Meta</b> (واتساب) — محادثاتك على واتساب إن استعملته${adsClause('، والإعلانات')}.</li>
       <li><b>PayPal</b> — الدفع إن اخترته، بصفتها مسؤولاً مستقلاً.</li>
       <li><b>Anthropic PBC</b> (الولايات المتحدة) — ردود ياسر إن تحدّثت إليه.</li>

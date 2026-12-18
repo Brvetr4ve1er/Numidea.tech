@@ -1033,7 +1033,7 @@
         if (!ok) { var bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return; }
 
         // Static site, no backend: hand the lead off to the visitor's mail client,
-        // pre-filled to hamissemohamedyasser@gmail.com. Only show success after the handoff.
+        // pre-filled to hamissemedyasser@numedialab.dev. Only show success after the handoff.
         /* The subject names the way in — the Aperçu button, the estimator
            (this page's, or the price guide's scope carried over), or a plain
            contact — while the text that way wrote still opens the message:
@@ -1056,7 +1056,7 @@
         if (waAlt && WA) { waAlt.waText = body; waAlt.href = waUrl(body); }
         // counted as a contact (assets/carry.js), like a click on a mail link
         if (window.numideaGo) window.numideaGo('form');
-        window.location.href = 'mailto:hamissemohamedyasser@gmail.com'
+        window.location.href = 'mailto:hamissemedyasser@numedialab.dev'
           + '?subject=' + encodeURIComponent(subject)
           + '&body=' + encodeURIComponent(body);
         form.style.display = 'none';
