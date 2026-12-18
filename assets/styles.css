@@ -5426,6 +5426,12 @@ html[dir="rtl"] .proof .cl-sec{letter-spacing:0;text-transform:none}
 #services .svc-bento>.svc-row h3{padding-inline-end:0}
 #services .svc-bento>.svc-row .brief{max-width:40em}
 #services .svc-bento>.svc-row .fam{order:-1;margin:0!important;align-self:flex-start;text-align:start}
+/* proof chip (offers round 2, 2026-12-18): who the service was done for, under the promise */
+#services .svc-bento .svc-proof{align-self:flex-start;display:inline-block;min-height:32px;padding:6px 10px;border:2px solid var(--edge);background:var(--nl-cream);color:var(--nl-ink);font-size:var(--t-small);font-weight:600;line-height:1.2;text-decoration:none}
+#services .svc-bento .svc-proof::after{content:" \2197";margin-inline-start:.35em}
+html[dir="rtl"] #services .svc-bento .svc-proof::after{content:" \2196"}
+@media (hover:hover){#services .svc-bento .svc-proof:hover{background:var(--nl-ink);color:var(--nl-cream)}}
+#services .svc-bento .svc-proof:focus-visible{outline:3px solid var(--nl-cream);outline-offset:2px}
 /* the five others: the last tile, in the section's red; open, it takes the whole row */
 #services .svc-bento>.capabilities{display:flex;flex-direction:column;margin:0;border:2px solid var(--edge)!important;border-radius:0;background:var(--crimson)!important;color:var(--nl-cream);overflow:hidden}
 #services .svc-bento>.capabilities>summary{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--s-4);min-height:240px;padding:var(--s-5);color:var(--nl-cream)}
