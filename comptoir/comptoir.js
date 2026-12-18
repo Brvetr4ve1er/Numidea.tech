@@ -8,7 +8,11 @@
       title: 'Le comptoir · Numidea Labs', skip: 'Aller aux articles', home: '← Numidea Labs', kicker: 'Boutique · prix fixes', h: 'Le comptoir',
       say0: 'Choisis ton butin. Kūro tient la caisse.', sayAdd: 'Bon choix. Dans le sac.', sayCombo: 'COMBO ! −5 000 DA, Kūro offre la remise.',
       sayLvl: 'Niveau atteint : l’acompte 40\u00a0% est débloqué.', sayEmpty: 'Sac vidé. On recommence ?', sayPaid: 'Le sceau est posé. Merci !',
-      pick: 'Rayons', all: 'Tout', cats: { services: 'Services', cours: 'Cours', produits: 'Produits' },
+      pick: 'Les étals', all: 'Tout', cats: { services: 'Services', cours: 'Cours', produits: 'Produits' },
+      fams: { marque: ['Identité', 'Le visage d’une marque : logo, mascotte, illustration.'], ecrans: ['Écrans', 'Sites et apps : la maquette avant le code, ou l’audit de ce qui existe.'],
+        reseaux: ['Réseaux et pitch', 'Ce qu’on publie et ce qu’on présente.'], imprime: ['Imprimé', 'Ce qui se tient en main : papier, boîte, stickers.'],
+        argent: ['L’argent, sans jargon', 'Un appel, une mise en place ou des guides pour tes comptes de freelance.'] },
+      lead: (a, b, u) => `Livré en ${a === b ? a : `${a} à ${b}`} ${u === 'd' ? 'jours' : b > 1 ? 'semaines' : 'semaine'}`, upTo: (n) => `jusqu’à ${n} au sac`,
       rar: { common: 'Commun', rare: 'Rare', epic: 'Épique' },
       add: 'Ajouter', remove: 'Retirer', inBag: 'Dans le sac', less: 'Un de moins', more: 'Un de plus',
       live: (n, tot) => (n ? `Sac : ${n} article${n > 1 ? 's' : ''}, total ${tot}` : 'Ton sac est vide'), bag: 'Ton sac', empty: 'Ton sac est vide. Ajoute une carte pour commencer.', total: 'Total',
@@ -46,8 +50,6 @@
       sandbox: 'Mode test (sandbox) : aucun argent réel ne circule.',
       offline: 'Le paiement en ligne n’est pas disponible pour le moment. Commandez en dinars sur WhatsApp, ou écrivez-nous.',
       down: 'Le comptoir ne répond pas pour le moment. Écrivez-nous sur WhatsApp : on prend la commande à la main.',
-      waItem: 'Commander sur WhatsApp', waItemAria: (n) => `Commander « ${n} » sur WhatsApp`,
-      waItemMsg: (n, p) => `Salam ! Je voudrais commander au comptoir :\n• ${n} : ${p}\nComment je règle (CCP, BaridiMob ou virement) ?`,
       sayWa: 'Le paiement en ligne arrive. En attendant, chaque article se commande sur WhatsApp : Kūro répond.',
       cancel: 'Paiement annulé : rien n’a été débité. Ton sac t’attend.',
       wait: 'Confirmation du paiement…', fail: 'Le paiement n’a pas abouti et rien n’a été débité. Réessaie, ou écris-nous.',
@@ -62,7 +64,11 @@
       title: 'The counter · Numidea Labs', skip: 'Skip to the items', home: '← Numidea Labs', kicker: 'Shop · fixed prices', h: 'The counter',
       say0: 'Pick your loot. Kūro runs the till.', sayAdd: 'Good pick. In the bag.', sayCombo: 'COMBO! −5,000 DA, on Kūro.',
       sayLvl: 'Level up: the 40% deposit is unlocked.', sayEmpty: 'Bag emptied. Again?', sayPaid: 'Seal stamped. Thank you!',
-      pick: 'Aisles', all: 'All', cats: { services: 'Services', cours: 'Lessons', produits: 'Products' },
+      pick: 'The stalls', all: 'All', cats: { services: 'Services', cours: 'Lessons', produits: 'Products' },
+      fams: { marque: ['Identity', 'The face of a brand: logo, mascot, illustration.'], ecrans: ['Screens', 'Sites and apps: the mock-up before the code, or an audit of what exists.'],
+        reseaux: ['Social and pitch', 'What you post and what you present.'], imprime: ['Print', 'Things you hold: paper, boxes, stickers.'],
+        argent: ['Money, minus the jargon', 'A call, a guided setup or guides for your freelance accounts.'] },
+      lead: (a, b, u) => `Delivered in ${a === b ? a : `${a}–${b}`} ${u === 'd' ? 'days' : b > 1 ? 'weeks' : 'week'}`, upTo: (n) => `up to ${n} in the bag`,
       rar: { common: 'Common', rare: 'Rare', epic: 'Epic' },
       add: 'Add', remove: 'Remove', inBag: 'In the bag', less: 'One fewer', more: 'One more',
       live: (n, tot) => (n ? `Bag: ${n} item${n > 1 ? 's' : ''}, total ${tot}` : 'Your bag is empty'), bag: 'Your bag', empty: 'Your bag is empty. Add a card to start.', total: 'Total',
@@ -100,8 +106,6 @@
       sandbox: 'Test mode (sandbox): no real money moves.',
       offline: 'Online payment is not available right now. Order in dinars on WhatsApp, or write to us.',
       down: 'The counter is not answering right now. Write to us on WhatsApp and we take the order by hand.',
-      waItem: 'Order on WhatsApp', waItemAria: (n) => `Order “${n}” on WhatsApp`,
-      waItemMsg: (n, p) => `Hello! I'd like to order from the counter:\n• ${n}: ${p}\nHow do I pay (bank transfer, CCP or BaridiMob)?`,
       sayWa: 'Online payment is on its way. Meanwhile, every item can be ordered on WhatsApp: Kūro answers.',
       cancel: 'Payment cancelled: nothing was charged. Your bag is waiting.',
       wait: 'Confirming the payment…', fail: 'The payment did not go through and nothing was charged. Try again, or write to us.',
@@ -116,7 +120,11 @@
       title: 'الكونتوار · Numidea Labs', skip: 'انتقل إلى المنتجات', home: 'Numidea Labs →', kicker: 'متجر · أسعار ثابتة', h: 'الكونتوار',
       say0: 'اختر غنيمتك. كورو على الصندوق.', sayAdd: 'اختيار موفّق. في الحقيبة.', sayCombo: 'كومبو! ⁦−5 000 DA⁩ هدية من كورو.',
       sayLvl: 'مستوى جديد: العربون ⁦40\u00a0%⁩ متاح الآن.', sayEmpty: 'أُفرغت الحقيبة. نبدأ من جديد؟', sayPaid: 'خُتم العقد. شكرًا لك!',
-      pick: 'الأقسام', all: 'الكل', cats: { services: 'خدمات', cours: 'دروس', produits: 'منتجات' },
+      pick: 'الأكشاك', all: 'الكل', cats: { services: 'خدمات', cours: 'دروس', produits: 'منتجات' },
+      fams: { marque: ['الهوية', 'وجه العلامة: شعار، شخصية، رسم.'], ecrans: ['الشاشات', 'مواقع وتطبيقات: النموذج قبل البرمجة، أو تدقيق ما هو موجود.'],
+        reseaux: ['التواصل والعرض', 'ما تنشره وما تقدّمه.'], imprime: ['المطبوعات', 'ما يُمسك باليد: ورق، علبة، ملصقات.'],
+        argent: ['المال بلا تعقيد', 'مكالمة أو إعداد مرافَق أو أدلة لحسابات المستقل.'] },
+      lead: (a, b, u) => `التسليم خلال ${a === b ? a : `${a}–${b}`} ${u === 'd' ? 'أيام' : 'أسبوع'}`, upTo: (n) => `حتى ${n} في الحقيبة`,
       rar: { common: 'عادي', rare: 'نادر', epic: 'ملحمي' },
       add: 'أضف', remove: 'أزل', inBag: 'في الحقيبة', less: 'واحد أقل', more: 'واحد أكثر',
       live: (n, tot) => (n ? `الحقيبة: عدد العناصر ${n}، المجموع ${tot}` : 'حقيبتك فارغة'), bag: 'حقيبتك', empty: 'حقيبتك فارغة. أضف بطاقة للبدء.', total: 'المجموع',
@@ -154,8 +162,6 @@
       sandbox: 'وضع تجريبي (sandbox): لا تتحرك أموال حقيقية.',
       offline: 'الدفع عبر الإنترنت غير متاح حاليًا. اطلب بالدينار على واتساب، أو راسلنا.',
       down: 'الكونتوار لا يستجيب حاليًا. راسلنا على واتساب ونأخذ طلبك يدويًا.',
-      waItem: 'اطلب عبر واتساب', waItemAria: (n) => `اطلب «${n}» عبر واتساب`,
-      waItemMsg: (n, p) => `السلام عليكم! أريد الطلب من الكونتوار:\n• ${n}: ${p}\nكيف أدفع (CCP أو بريدي موب أو تحويل بنكي)؟`,
       sayWa: 'الدفع عبر الإنترنت قريبًا. في الأثناء، كل منتج يُطلب عبر واتساب: كورو يردّ.',
       cancel: 'أُلغي الدفع: لم يُخصم أي مبلغ. حقيبتك بانتظارك.',
       wait: 'جارٍ تأكيد الدفع…', fail: 'لم يتم الدفع ولم يُخصم أي مبلغ. أعد المحاولة، أو راسلنا.',
@@ -285,20 +291,38 @@
     const codeOf = (v) => { const c = String(v || '').trim().toUpperCase(); return codes[c] ? c : null; };
     const fromLink = codeOf(q.get('code'));
     code = fromLink || codeOf(code);
-    if (add) tab = add.cat;
+    if (add) tab = FAM[add.id] || 'all';
     // where the bag came from (a Lanterne book, the shelf…): one count per landing, as /go/game/shop-from-<src>
     const src = q.get('from');
     if (add && src && /^[a-z]{2,10}$/.test(src)) track(`from-${src}`);
     const name = (i) => i.n[lang] || i.n.fr;
-    const rarity = (da) => (da > 50000 ? 'epic' : da > 15000 ? 'rare' : 'common');
+    /* 2026-12-18 redesign (owner: "horribly illustrated"): every item has its own picture, one of Kūro's navy panels
+       already shipped with the courses and case studies (hub/img/studio/*), so no new bytes. FAM: the stall it sits
+       on; LEAD: the lead time the Studio's carte states (assets/app.js ESTIMATE DESIGN weeks/days), none for the
+       money lessons, which are booked. Keep both in step with api/_shop.js when an item is added. */
+    const ART = { 'logo-ess': 'brandc/bk-6', 'logo-sig': 'brandc/bk-7', mascotte: 'brandc/bk-2', illu: 'brandc/bk-5',
+      landing: 'nomade/nm-1', site5: 'nomade/nm-2', app10: 'web3c/wk-5', 'audit-x': 'bank/l1-3-240', 'audit-p': 'web3c/wk-2',
+      social: 'brandc/bk-3', 'social-a': 'brandc/bk-4', deck: 'brandc/bk-1',
+      carte: 'brandc/bk-8', flyer: 'nomade/nm-3', papeterie: 'web3c/wk-4', pack1: 'web3c/wk-3', stickers: 'web3c/wk-7',
+      appel: 'bank/l5-1-240', setup: 'nomade/nm-5', pack: 'nomade/nm-8', guides: 'web3c/wk-6' };
+    const FAMS = ['marque', 'ecrans', 'reseaux', 'imprime', 'argent'];
+    const FAM = { 'logo-ess': 'marque', 'logo-sig': 'marque', mascotte: 'marque', illu: 'marque',
+      landing: 'ecrans', site5: 'ecrans', app10: 'ecrans', 'audit-x': 'ecrans', 'audit-p': 'ecrans',
+      social: 'reseaux', 'social-a': 'reseaux', deck: 'reseaux',
+      carte: 'imprime', flyer: 'imprime', papeterie: 'imprime', pack1: 'imprime', stickers: 'imprime',
+      appel: 'argent', setup: 'argent', pack: 'argent', guides: 'argent' };
+    const LEAD = { 'logo-ess': [1, 2], 'logo-sig': [1, 2], mascotte: [1, 3], illu: [1, 3], landing: [1, 1], site5: [1, 2], app10: [2, 3],
+      'audit-x': [1, 1], 'audit-p': [1, 1], social: [1, 2], 'social-a': [1, 2], deck: [1, 2],
+      carte: [3, 5, 'd'], flyer: [3, 5, 'd'], papeterie: [3, 5, 'd'], pack1: [1, 3], stickers: [1, 1] };
+    const famOf = (i) => FAM[i.id] || (i.cat === 'services' ? 'marque' : 'argent');
     const fxOf = (da, c) => Math.max(1, Math.round(da / cat.fx[c]));
 
     /* category chips, with counts */
     const tabs = $('c-tabs');
-    [['all', items.length], ...cat.cats.map((c) => [c, items.filter((i) => i.cat === c).length])].forEach(([id, n]) => {
+    [['all', items.length], ...FAMS.map((f) => [f, items.filter((i) => famOf(i) === f).length]).filter(([, n]) => n)].forEach(([id, n]) => {
       const b = el('button', 'c-chip');
       b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.tab = id;
-      b.append(el('span', '', id === 'all' ? t.all : t.cats[id] || id), el('span', 'c-chip__n c-num', String(n)));
+      b.append(el('span', '', id === 'all' ? t.all : t.fams[id][0]), el('span', 'c-chip__n c-num', String(n)));
       b.addEventListener('click', () => { tab = id; paintTabs(); paintGrid(); track(`tab-${id}`); });
       tabs.append(b);
     });
@@ -316,51 +340,65 @@
       [...tabs.children].forEach((b) => { const on = b.dataset.tab === tab; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
     }
 
-    /* loot cards */
+    /* the stalls: one shelf per family (all of them under « Tout », one when a chip picks it), each item a row with
+       its own picture, its name, its price, its lead time and one labelled button. No rarity tags any more: the
+       price already says what « épique » said (owner, 2026-12-18 sweep: "not readable or ergonomic"). */
     const grid = $('c-grid');
+    function card(i, newId) {
+      const n = bag.get(i.id) || 0;
+      const li = el('li', `c-card${n ? ' is-in' : ''}${newId === i.id && !still ? ' is-new' : ''}`);
+      li.dataset.id = i.id;
+      const art = el('div', 'c-art'), pic = el('img');
+      pic.src = `../hub/img/studio/${ART[i.id] || 'web3c/wk-3'}.webp`; pic.alt = ''; pic.loading = 'lazy'; pic.decoding = 'async';
+      pic.width = 120; pic.height = 120;
+      art.append(pic);
+      const b = el('div', 'c-card__b');
+      const price = el('p', 'c-price');
+      price.append(el('span', 'c-da c-num', fmtDA(i.da)), el('span', 'c-fx c-num', `≈ ${fmtCur(fxOf(i.da, cur), cur)}`));
+      b.append(el('h4', 'c-name', name(i)), price);
+      const L = LEAD[i.id];
+      const meta = [L ? t.lead(L[0], L[1], L[2]) : null, i.max > 1 ? t.upTo(i.max) : null].filter(Boolean);
+      if (meta.length) b.append(el('p', 'c-meta', meta.join(' · ')));
+      if (i.cat === 'cours') b.append(el('p', 'c-edu', t.edu));
+      const foot = el('div', 'c-card__f');
+      if (i.max > 1 && n) {
+        const st = el('div', 'c-step');
+        const minus = el('button', '', '−'), plus = el('button', '', '+'), out = el('output', 'c-num', String(n));
+        minus.type = plus.type = 'button';
+        minus.setAttribute('aria-label', `${t.less} · ${name(i)}`); plus.setAttribute('aria-label', `${t.more} · ${name(i)}`);
+        plus.disabled = n >= i.max;
+        minus.addEventListener('click', () => set(i.id, n - 1, `[data-id="${i.id}"] .c-step button:first-child`));
+        plus.addEventListener('click', () => set(i.id, n + 1, `[data-id="${i.id}"] .c-step button:last-child`));
+        st.append(minus, out, plus);
+        foot.append(st);
+      } else {
+        // the button says what it does, in words: « Ajouter », then « Dans le sac ✓ » (press again to take it out)
+        const add = el('button', 'c-add');
+        add.type = 'button';
+        add.setAttribute('aria-pressed', String(!!n));
+        add.setAttribute('aria-label', `${n ? t.remove : t.add} · ${name(i)}`);
+        add.append(el('span', 'c-add__i', n ? '✓' : '+'), el('span', 'c-add__t', n ? t.inBag : t.add));
+        add.addEventListener('click', () => set(i.id, n ? 0 : 1, `[data-id="${i.id}"] .c-add, [data-id="${i.id}"] .c-step button:last-child`));
+        foot.append(add);
+      }
+      li.append(art, b, foot);
+      return li;
+    }
     function paintGrid(newId) {
       grid.textContent = '';
-      items.filter((i) => tab === 'all' || i.cat === tab).forEach((i) => {
-        const n = bag.get(i.id) || 0, r = rarity(i.da);
-        const li = el('li', `c-card${n ? ' is-in' : ''}${newId === i.id && !still ? ' is-new' : ''}`);
-        li.dataset.r = r;
-        const b = el('div', 'c-card__b');
-        const price = el('div', 'c-price');
-        price.append(el('span', 'c-da c-num', fmtDA(i.da)), el('span', 'c-fx c-num', `≈ ${fmtCur(fxOf(i.da, cur), cur)}`));
-        b.append(el('span', 'c-rar', `${t.rar[r]} · ${t.cats[i.cat]}`), el('h3', 'c-name', name(i)), price);
-        if (i.cat === 'cours') b.append(el('p', 'c-edu', t.edu));
-        const foot = el('div', 'c-card__f');
-        if (i.max > 1 && n) {
-          const st = el('div', 'c-step');
-          const minus = el('button', '', '−'), plus = el('button', '', '+'), out = el('output', 'c-num', String(n));
-          minus.type = plus.type = 'button';
-          minus.setAttribute('aria-label', `${t.less} · ${name(i)}`); plus.setAttribute('aria-label', `${t.more} · ${name(i)}`);
-          plus.disabled = n >= i.max;
-          minus.addEventListener('click', () => set(i.id, n - 1, `[data-id="${i.id}"] .c-step button:first-child`));
-          plus.addEventListener('click', () => set(i.id, n + 1, `[data-id="${i.id}"] .c-step button:last-child`));
-          st.append(minus, out, plus);
-          foot.append(st);
-        } else {
-          const add = el('button', 'c-add', n ? t.remove : t.add);
-          add.type = 'button';
-          add.setAttribute('aria-pressed', String(!!n));
-          add.setAttribute('aria-label', `${n ? t.remove : t.add} · ${name(i)}`);
-          add.addEventListener('click', () => set(i.id, n ? 0 : 1, `[data-id="${i.id}"] .c-add, [data-id="${i.id}"] .c-step button:last-child`));
-          foot.append(add);
-        }
-        // PayPal off: one prefilled WhatsApp order per item, beside « Ajouter » (the bag still works for a mixed order)
-        if (byHand) {
-          const wa = el('a', 'c-wa-i', t.waItem);
-          wa.href = `${WA}?text=${encodeURIComponent(t.waItemMsg(name(i), fmtDA(i.da)))}`;
-          wa.rel = 'noopener'; wa.target = '_blank';
-          wa.setAttribute('aria-label', t.waItemAria(name(i)));
-          wa.addEventListener('click', () => track(`wa-item-${i.id}`));
-          foot.append(wa);
-        }
-        li.dataset.id = i.id;
-        li.append(b, foot);
-        if (n) li.append(el('span', 'c-stamp', i.max > 1 ? `${t.inBag} ×${n}` : t.inBag));
-        grid.append(li);
+      FAMS.filter((f) => tab === 'all' || tab === f).forEach((f) => {
+        const list = items.filter((i) => famOf(i) === f);
+        if (!list.length) return;
+        const sec = el('section', 'c-shelf');
+        sec.dataset.fam = f;
+        sec.setAttribute('aria-labelledby', `c-h-${f}`);
+        const head = el('div', 'c-shelf__h'), h = el('h3', 'c-shelf__t', t.fams[f][0]);
+        h.id = `c-h-${f}`;
+        head.append(h, el('p', 'c-shelf__p', t.fams[f][1]));
+        const ul = el('ul', 'c-row');
+        list.forEach((i) => ul.append(card(i, newId)));
+        sec.append(head, ul);
+        grid.append(sec);
       });
     }
 

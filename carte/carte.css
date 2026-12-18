@@ -258,6 +258,9 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 .ct-dos__head .ct-lab{color:#6B5A4C;margin-top:6px}
 .ct-seal--lg{width:64px;height:64px;font-size:var(--fs-h3);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink),calc(4px * var(--dx)) 5px 0 5px var(--ink)}
 .ct-dos__p{margin:0;font-size:var(--fs-body);line-height:1.5}
+.ct-rumour{position:relative;margin:0;padding-inline-start:20px;font-size:var(--fs-micro);line-height:1.5;font-style:italic}
+.ct-rumour::before{content:"";position:absolute;inset-inline-start:2px;top:.45em;width:9px;height:9px;border-radius:50%;background:#1B1712;box-shadow:0 0 0 2px #E9B949}
+.ct-rumour:empty{display:none}
 .ct-legend{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .ct-legend li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;font-size:var(--fs-small);line-height:1.4}
 .ct-lg{justify-self:center}
@@ -315,16 +318,27 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 .ct-carnet__h{margin:0;font:900 var(--fs-h3)/1 var(--f-cond);text-transform:uppercase}
 :lang(ar) .ct-carnet__h{text-transform:none}
 .ct-carnet__s{margin:0;color:var(--dim)}
-.ct-log{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0;border-top:2px solid var(--ink-2)}
-.ct-log>li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 16px;align-items:center;padding:16px 0;border-bottom:2px solid var(--ink-2)}
-.ct-log .ct-seal{grid-row:span 2;width:44px;height:44px;font-size:var(--fs-lead);box-shadow:0 0 0 2px var(--paper)}
-.ct-log>li[data-city="hq"] .ct-seal{background:var(--ink-2)}
-.ct-log__t b{font:900 var(--fs-h4)/1.1 var(--f-cond);text-transform:uppercase;margin-inline-end:10px}
+/* 2026-12-18 redesign (owner on the sweep board, the phone inventory: "make it look better"): each city is a district
+   card with its own street on top (a Lanterne plate), its seal and name, then its places as tiles. A place's kind sits
+   on its own line above its title, so « Étude de cas » can no longer wrap beside the title and push it out of line. */
+.ct-log{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+@media (min-width:960px){.ct-log{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ct-log>li{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px 14px;align-items:center;padding:0 16px 16px;background:var(--ink-2);border:2px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--red);overflow:hidden}
+:lang(ar) .ct-log>li{box-shadow:-6px 6px 0 var(--red)}
+.ct-log__art{grid-column:1/-1;display:block;width:calc(100% + 32px);height:140px;margin:0 -16px;object-fit:cover;object-position:50% 35%;border-bottom:2px solid var(--ink);filter:saturate(.85) brightness(.82)}
+.ct-log .ct-seal{grid-row:auto;width:48px;height:48px;margin-top:-36px;font-size:var(--fs-lead);box-shadow:0 0 0 3px var(--ink-2),0 0 0 5px var(--paper)}
+.ct-log>li[data-city="hq"] .ct-seal{background:var(--ink)}
+.ct-log__t{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
+.ct-log__t b{font:900 var(--fs-h4)/1.1 var(--f-cond);text-transform:uppercase;margin:0;color:var(--paper)}
 :lang(ar) .ct-log__t b{text-transform:none}
 .ct-log__n{font:500 var(--fs-micro)/1 var(--f-mono);color:var(--dim)}
-.ct-log__l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--fs-small);color:var(--paper-2)}
-.ct-log__l a{color:var(--paper);text-underline-offset:3px;display:inline-flex;gap:6px;align-items:baseline;min-height:24px}
-.ct-log__l .ct-k{font:500 var(--fs-micro)/1 var(--f-mono);color:var(--dim)}
+.ct-log__l{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;font-size:var(--fs-small)}
+@media (min-width:600px){.ct-log__l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ct-log__l a{display:grid;gap:3px;align-content:start;height:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--paper) 18%,transparent);border-radius:6px;background:color-mix(in srgb,var(--deep) 55%,transparent);color:var(--paper);text-decoration:none;font:600 var(--fs-small)/1.3 var(--f-body)}
+.ct-log__l .ct-k{font:500 var(--fs-micro)/1.2 var(--f-mono);letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--red-text)}
+:lang(ar) .ct-log__l .ct-k{text-transform:none}
+@media (hover:hover){.ct-log__l a:hover{border-color:var(--paper);background:var(--ink)}}
+.ct-log__l a:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
 .ct-note{margin:16px 0 0;font:500 var(--fs-micro)/1.4 var(--f-mono);color:var(--dim)}
 .ct-note::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:10px;background:var(--red)}
 

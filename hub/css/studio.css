@@ -185,17 +185,7 @@
 .st-proc li > div{display:flex;flex-direction:column;gap:10px;transition:opacity var(--m-reveal) var(--m-ease-enter)}
 .st-proc p{font-size:var(--t-body);line-height:1.6;max-width:28em}
 @media (min-width:960px) {
-  .st-proc-card__frame{aspect-ratio:4/3}
-  /* the five steps in one row beside the card (2026-11-23: one under the other they took 1 700 px for five short
-     steps); the card shows the step under the pointer (hub/app.js 5) */
-  .st-process__row{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:clamp(28px,3vw,48px);align-items:start}
-  .st-proc-card{max-width:none}
-  .st-proc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(14px,1.6vw,24px)}
-  .st-proc li{flex-direction:column;gap:10px;padding:18px 0 0}
-  .st-proc__n{padding-top:0}
   .st-proc p{font-size:var(--fs-body);line-height:1.55}
-  /* the smaller card's caption: the step count on one line, the step's word on the next, full width (S-18) */
-  .st-proc-card__now{flex-direction:column;align-items:flex-start;gap:4px}
 }
 /* the console and Kuro, drawn: a small poster pinned beside the title */
 .st-pricing__card{flex:none;width:clamp(120px,15vw,210px);height:auto;aspect-ratio:1;border:2px solid var(--ink);box-shadow:var(--shadow);transform:rotate(3deg);margin-inline-end:10px}
@@ -1191,3 +1181,41 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
   [dir="rtl"] .st-intro .st-hero__kana{right:auto}
   .st-intro .st-mood{display:flex;top:18%;inset-inline-start:5%;width:auto;max-width:min(52%,260px)}
 }
+
+/* >>> 21st picks */
+/* 21st picks (owner, 2026-12-17): quest B (8bit-timeline2) and tech B (stats-bento), from 960 */
+@media (min-width:960px){
+.st-quest{display:block}
+.st-quest .st-proc-card{display:none}
+.st-quest .st-proc{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:16px}
+.st-quest .st-proc li{position:relative;flex-direction:column;align-items:center;gap:16px;padding:0 12px;border:0;text-align:center}
+.st-quest .st-proc li::before{content:"";position:absolute;top:34px;inset-inline-start:50%;width:100%;border-top:3px dashed var(--line)}
+.st-quest .st-proc li:last-child::before{display:none}
+.st-quest .st-proc li:has(~ li.is-active)::before{border-top-style:solid;border-top-color:var(--red)}
+.st-quest .st-proc__n{position:relative;z-index:1;display:grid;place-items:center;width:68px;height:68px;padding:0;
+background:var(--paper);border:3px solid var(--ink);font-family:var(--f-disp);font-weight:900;font-size:var(--fs-lead);letter-spacing:0;color:var(--ink);
+transition:background-color var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter)}
+.st-quest .st-proc li:has(~ li.is-active) .st-proc__n{background:var(--red);border-color:var(--red);color:var(--cream)}
+.st-quest .st-proc li.is-active .st-proc__n{background:var(--cream);box-shadow:0 0 0 5px var(--paper),0 0 0 8px var(--red)}
+.st-quest .st-proc li>div{align-items:center;gap:8px}
+.st-quest .st-proc p{max-width:16em;margin-inline:auto}
+}
+@media (min-width:960px){
+.st-bento.st-grid--tech{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto;gap:18px}
+.st-bento>.st-tcard{box-shadow:var(--shadow-s)}
+.st-bento>.st-tcard:first-child{grid-row:span 2;background:var(--ink);color:var(--cream)}
+.st-bento>.st-tcard:first-child :is(.st-h3,p){color:var(--cream)}
+.st-bento>.st-tcard:first-child .st-tcard__foot{border-top-color:var(--on-dark-2);color:var(--on-dark-2)}
+.st-bento>.st-tcard:first-child .st-speed__ticks{color:var(--on-dark-2)}
+.st-bento>.st-tcard:first-child .st-speed__ticks span{border-top-color:var(--on-dark-2)}
+.st-bento>.st-tcard:first-child .st-aside{color:var(--cream)}
+.st-bento>.st-tcard:first-child .st-speed{flex:1;justify-content:center;gap:12px}
+.st-bento>.st-tcard:first-child .st-speed__bar{height:44px;border-color:var(--cream)}
+.st-bento>.st-tcard:nth-child(2) .st-tcard__foot{order:-1;margin:0 0 4px;padding:0 0 14px;border-top:0;border-bottom:2px solid var(--ink)}
+.st-bento>.st-tcard:nth-child(2) .st-aside{order:-2}
+.st-bento>.st-tcard--stat{justify-content:center}
+.st-bento>.st-tcard--stat .st-tcard__foot{flex-direction:column;align-items:flex-start;gap:8px;margin:0;padding:0;border:0;font-size:var(--fs-body)}
+.st-bento>.st-tcard:last-child{grid-column:span 2}
+.st-bento .st-stat{font-size:var(--t-mega);line-height:.9}
+}
+/* <<< 21st picks */

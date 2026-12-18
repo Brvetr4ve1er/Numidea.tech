@@ -230,7 +230,7 @@
      rig waits for the first one only. The head script paints its first
      frame before anything else (html.st-sting-pending); this takes that
      cover away once the sting is on screen, or at once when it will not
-     play. The old still ('sting-169.webp' and 'sting-916.webp' in
+     play. The old still ('sting-169.webp' in
      img/motion) is no longer loaded here; it stays as the source of the
      social card (scripts/build-og.mjs), and naming it keeps the build's
      unreferenced-file check quiet. */

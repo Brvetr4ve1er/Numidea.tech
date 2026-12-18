@@ -595,7 +595,9 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
       <p class="st-kick"><span class="st-seal" aria-hidden="true" lang="ja">道</span><span data-i18n="process.kicker"></span></p>
       <h2 class="st-h2" id="process-h" data-i18n="process.title"></h2>
     </div>
-    <div class="st-process__row">
+    <!-- 2026-12-17 (21st pick "quest" B, after theorcdev 8bit-timeline2): from 960 the five steps are a quest line,
+         the step in focus (hub/app.js 5) lit; the picture card stays for phones -->
+    <div class="st-process__row st-quest">
       <div class="st-proc-card" data-proc-card>
         <div class="st-proc-card__frame">
           <img class="is-active st-pos-brain2" data-frame="0" src="img/studio/m/brain.webp" data-i18n-alt="process.steps.0.alt" loading="lazy" decoding="async">
@@ -802,7 +804,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
       <p class="st-kick"><span class="st-seal" aria-hidden="true" lang="ja">速</span><span data-i18n="tech.kicker"></span></p>
       <h2 class="st-h2 st-h2--narrow" id="tech-h" data-i18n="tech.title"></h2>
     </div>
-    <div class="st-grid st-grid--tech" data-row>
+    <div class="st-grid st-grid--tech st-bento" data-row>
       <article class="st-tcard" data-reveal>
         <p class="st-label st-label--red">/ 01 · <span data-i18n="tech.items.0.k"></span></p>
         <h3 class="st-h3" data-i18n="tech.items.0.t"></h3>
@@ -819,13 +821,16 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
         <p class="st-tcard__foot"><b class="st-stat" dir="ltr" data-i18n-html="tech.items.1.stat"></b><span data-i18n="tech.items.1.statL"></span></p>
         <p class="st-aside st-aside--teal st-tcard__aside" data-i18n="tech.items.1.aside"></p>
       </article>
+      <!-- 2026-12-17 (21st pick "tech" B, after uilayout stats-bento): the SEO card's figure stands on its own tile -->
+      <div class="st-tcard st-tcard--stat" data-reveal>
+        <p class="st-tcard__foot"><b class="st-stat" dir="ltr" data-i18n-html="tech.items.2.stat"></b><span data-i18n="tech.items.2.statL"></span></p>
+      </div>
       <article class="st-tcard" data-reveal>
         <p class="st-label st-label--red">/ 03 · <span data-i18n="tech.items.2.k"></span></p>
         <h3 class="st-h3" data-i18n="tech.items.2.t"></h3>
         <p data-i18n="tech.items.2.d"></p>
         <p class="st-rank__ex" aria-hidden="true" data-i18n="tech.items.2.ex"></p>
         <ol class="st-rank" aria-hidden="true"><li class="is-you"><span>01</span><b data-i18n="tech.items.2.you"></b><span>★</span></li><li><span>02</span><span data-i18n="tech.items.2.other"></span></li><li><span>03</span><span data-i18n="tech.items.2.other"></span></li></ol>
-        <p class="st-tcard__foot"><b class="st-stat" dir="ltr" data-i18n-html="tech.items.2.stat"></b><span data-i18n="tech.items.2.statL"></span></p>
         <p class="st-aside st-aside--teal st-tcard__aside" data-i18n="tech.items.2.aside"></p>
       </article>
     </div>
