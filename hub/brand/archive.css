@@ -1,7 +1,7 @@
 /* The archive plates (2026-12-18, "show all of the work"): every finished
-   piece as a small picture, in a column wall. Used by the Studio, Bordj Steel
+   piece in a column wall, each with its label (a title, then what it shows). Used by the Studio, Bordj Steel
    and Campagnes books and by the « Tout le reste » plate of the client books.
-   The pictures are 360 px wide; a column is never wider than that. */
+   The new pictures are 720 px wide, cropped from the originals. */
 .bk-ar{--d-bg:#141210;--d-fg:#F3ECE1;--d-sub:#D7CCBD;--d-mut:#A99C8C;--d-line:#3B332C;--d-acc:#E07A62;
   --l-bg:#F3ECE1;--l-fg:#211E1B;--l-sub:#3B332C;--l-mut:#5E5045;--l-line:#C9BBA7;--l-acc:#8A3127;
   --n-bg:#0E1626;--n-fg:#EEF1F5;--n-sub:#C9D1DC;--n-mut:#8E9AAB;--n-line:#2A3548;--n-acc:#7FB2FF;
@@ -13,12 +13,13 @@
   --h-bg:#C1272D;--h-fg:#FFFFFF;--h-sub:#FBEDEE;--h-mut:#F3C9CB;--h-line:#D9575C;--h-acc:#FFFFFF;
   --p-disp:"Montserrat","Archivo",sans-serif}
 .bk-bs .plate{font-family:"Montserrat",var(--f-body),sans-serif}
-.arc{columns:4 200px;column-gap:14px;margin:0;padding:0;list-style:none}
-.arc--3{columns:3 220px}
-.arc__i{break-inside:avoid;margin:0 0 14px;display:grid;gap:6px;max-width:360px}
+.arc{columns:3 260px;column-gap:18px;margin:0;padding:0;list-style:none}
+.arc--3{columns:3 240px}
+.arc__i{break-inside:avoid;margin:0 0 22px;display:grid;gap:8px}
 .arc__i img{display:block;width:100%;height:auto;border:1.5px solid var(--line);background:var(--bg)}
-.arc__i figcaption,.arc__c{font:500 12px/1.45 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.arc__c b{color:var(--sub);font-weight:500}
+.arc__i figcaption{font:400 15px/1.45 var(--f-body);color:var(--sub);text-wrap:pretty}
+.arc__i figcaption b{display:block;margin-bottom:2px;font:500 12px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg)}
+.arc__i figcaption .chip{margin-bottom:6px}
 .chip{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border:1.5px dashed var(--acc);font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);justify-self:start}
 .count{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px;margin:0;padding:0;list-style:none}
 .count li{display:grid;gap:2px;padding:12px 14px;border:1.5px solid var(--line)}
