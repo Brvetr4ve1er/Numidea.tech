@@ -31,23 +31,77 @@
     $$('[data-s1-bar]').forEach(function (n) { n.style.setProperty('--s1-fill', all.length ? (done / all.length) : 0); });
   }
 
-  /* ---- one episode, one page ---- */
-  var cur = null;
+  /* ---- one episode, its pages as a zine: a two-page spread that turns at the spine on wide screens, one page per
+     screen in a swipe strip on phones, one page at a time in between ---- */
+  var cur = null, wideQ = matchMedia('(min-width:1100px)'), phoneQ = matchMedia('(max-width:959px)'), still = matchMedia('(prefers-reduced-motion:reduce)');
+  var rtl = d.documentElement.dir === 'rtl';
+  var mode = function () { return wideQ.matches ? 'spread' : phoneQ.matches ? 'strip' : 'page'; };
+  /* the leaf: the outgoing page folds to the spine, then the incoming one unfolds from it (no page is copied, so missions keep their state) */
+  function turn(out, inn, fwd, done) {
+    if (still.matches || !out || !inn || !out.animate) { done(); return; }
+    var sgn = (fwd ? -1 : 1) * (rtl ? -1 : 1), ease = 'cubic-bezier(.3,.1,.2,1)';
+    out.style.transformOrigin = (fwd !== rtl) ? 'left center' : 'right center';
+    var a = out.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(' + (90 * sgn) + 'deg)' }], { duration: 260, easing: ease });
+    a.onfinish = function () {
+      out.style.transformOrigin = '';
+      done();
+      inn.style.transformOrigin = (fwd !== rtl) ? 'right center' : 'left center';
+      var b = inn.animate([{ transform: 'rotateY(' + (-90 * sgn) + 'deg)' }, { transform: 'rotateY(0deg)' }], { duration: 300, easing: ease });
+      b.onfinish = function () { inn.style.transformOrigin = ''; };
+    };
+  }
+  function mark(sec, ep, pg) {
+    $$('[data-s1-page]', sec).forEach(function (a) { var on = a.getAttribute('data-s1-page') === ep + '-' + pg; if (on) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+  }
   function show(ep, pg, focus) {
     if (ids.indexOf(ep) < 0) { ep = ids[0]; pg = 1; }
-    var sec = d.getElementById('ep' + ep), pages = $$('.s1-page', sec);
+    var sec = d.getElementById('ep' + ep), box = $('.s1-pages', sec), pages = $$('.s1-page', sec), m = mode();
     if (!(pg >= 1 && pg <= pages.length)) pg = 1;
+    var prev = cur;
     eps.forEach(function (e) { e.hidden = e !== sec; });
-    pages.forEach(function (p, i) { p.hidden = i !== pg - 1; });
+    box.classList.toggle('is-spread', m === 'spread'); box.classList.toggle('is-strip', m === 'strip');
+    var apply = function () {
+      pages.forEach(function (p, i) {
+        p.classList.remove('is-l', 'is-r', 'is-alone');
+        if (m === 'strip') { p.hidden = false; return; }
+        var pv = $('.s1-pnav a.btn:not(.btn--amber)', p); if (pv) { pv.hidden = false; pv.setAttribute('href', '#ep' + ep + '-p' + i); }
+        if (m === 'spread') {
+          var s0 = pg - ((pg - 1) % 2); p.hidden = !(i === s0 - 1 || i === s0); if (!p.hidden) p.classList.add(i === s0 - 1 ? 'is-l' : 'is-r'); if (i === s0 - 1 && s0 === pages.length) p.classList.add('is-alone');
+          /* a spread turns two pages at a time: the right page's « previous » goes back a whole spread */
+          if (i === s0 && pv) { if (s0 > 1) pv.setAttribute('href', '#ep' + ep + '-p' + (s0 - 2)); else pv.hidden = true; }
+          return;
+        }
+        p.hidden = i !== pg - 1;
+      });
+    };
+    if (m === 'spread' && prev && prev.ep === ep && prev.m === 'spread') {
+      var a0 = prev.pg - ((prev.pg - 1) % 2), b0 = pg - ((pg - 1) % 2);
+      if (a0 !== b0) { var fwd = b0 > a0; turn(pages[fwd ? Math.min(a0, pages.length - 1) : a0 - 1], pages[fwd ? b0 - 1 : Math.min(b0, pages.length - 1)], fwd, apply); }
+      else apply();
+    } else apply();
     $$('[data-s1-tab]').forEach(function (t) {
       var on = t.getAttribute('data-s1-tab') === ep; if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
       /* a phone's tab row scrolls: the open episode's tab is brought to the middle of it, the page itself not moved */
       if (on) { var nav = t.parentNode, a = t.getBoundingClientRect(), r = nav.getBoundingClientRect(); nav.scrollLeft += a.left - r.left - (r.width - a.width) / 2; }
     });
-    $$('[data-s1-page]', sec).forEach(function (a) { var on = a.getAttribute('data-s1-page') === ep + '-' + pg; if (on) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
-    cur = { ep: ep, pg: pg };
+    mark(sec, ep, pg);
+    cur = { ep: ep, pg: pg, m: m };
+    if (m === 'strip') { var tgt = pages[pg - 1]; box.scrollTo({ left: tgt.offsetLeft - box.offsetLeft - (box.clientWidth - tgt.offsetWidth) / 2, behavior: still.matches || !prev ? 'auto' : 'smooth' }); }
     if (focus) { var h = $('.s1-page__h', pages[pg - 1]); if (h) { h.focus({ preventScroll: true }); var top = sec.getBoundingClientRect().top + scrollY - 16; if (top < scrollY) window.scrollTo({ top: top }); } }
   }
+  /* a swipe in the strip moves the address and the page list, not the page */
+  $$('.s1-pages').forEach(function (box) {
+    var t = 0;
+    box.addEventListener('scroll', function () {
+      if (!box.classList.contains('is-strip')) return;
+      clearTimeout(t); t = setTimeout(function () {
+        var sec = box.closest('.s1-ep'), ep = sec.getAttribute('data-s1-ep'), pages = $$('.s1-page', box), mid = box.scrollLeft + box.clientWidth / 2, best = 0, bd = 1e9;
+        pages.forEach(function (p, i) { var c = p.offsetLeft - box.offsetLeft + p.offsetWidth / 2, dd = Math.abs(c - mid); if (dd < bd) { bd = dd; best = i; } });
+        if (cur && cur.ep === ep && cur.pg !== best + 1) { cur.pg = best + 1; mark(sec, ep, best + 1); history.replaceState(null, '', '#ep' + ep + '-p' + (best + 1)); }
+      }, 120);
+    }, { passive: true });
+  });
+  [wideQ, phoneQ].forEach(function (q) { (q.addEventListener ? q.addEventListener('change', function () { if (cur) show(cur.ep, cur.pg, false); }) : q.addListener(function () { if (cur) show(cur.ep, cur.pg, false); })); });
   function route(focus) {
     var m = /^#ep(\d\d)(?:-p(\d))?$/.exec(location.hash);
     if (m) return show(m[1], +(m[2] || 1), focus);

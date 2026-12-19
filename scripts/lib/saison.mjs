@@ -43,7 +43,7 @@ export function saison(h) {
   };
   const k = (s) => need(`lant.season.${s}`, 'the season page');
   for (const s of ['title', 'desc', 'mast', 'skip', 'kicker', 'h1', 'lead', 'noscript']) k(s);
-  for (const s of ['eps', 'soon', 'pages', 'cards', 'passed', 'pageN', 'prev', 'next', 'print', 'case', 'caseLead', 'manual', 'method', 'model', 'recall', 'def', 'locked', 'got', 'kuroAlt']) k('ui.' + s);
+  for (const s of ['eps', 'soon', 'pages', 'cards', 'passed', 'pageN', 'of', 'prev', 'next', 'print', 'case', 'caseLead', 'manual', 'method', 'model', 'recall', 'def', 'locked', 'got', 'kuroAlt']) k('ui.' + s);
   if (!Array.isArray(S.eps) || S.eps.length !== 8) fail(`${at}: a season has eight episodes, 00 to 07`);
   const open = S.eps.filter((e) => e.pages);
   const T = (s) => `<bdi dir="ltr" lang="en">${esc(s)}</bdi>`;
@@ -105,7 +105,7 @@ export function saison(h) {
     const side = e.pages.map((p, i) => `<li><a href="#ep${e.n}-p${i + 1}" data-s1-page="${e.n}-${i + 1}"${p.kind === 'ms' ? ` data-book="${p.book}" data-ms="${p.ms}"` : ''}><span class="s1-side__n" dir="ltr">${i + 1}</span> ${T(p.title)} <span class="s1-ok" hidden>✓ <span class="sr" data-i18n="lant.season.ui.passed"></span></span></a></li>`).join('\n          ');
     const pages = e.pages.map((p, i) => `
       <article class="s1-page" id="ep${e.n}-p${i + 1}" data-kind="${p.kind}" aria-labelledby="ep${e.n}-p${i + 1}-h">
-        <p class="s1-page__n"><span data-i18n="lant.season.ui.pageN"></span> <span dir="ltr">${i + 1} / ${e.pages.length}</span></p>
+        <p class="s1-page__n"><span data-i18n="lant.season.ui.pageN"></span> ${i + 1} <span data-i18n="lant.season.ui.of"></span> ${e.pages.length}</p>
         <h3 class="s1-page__h" id="ep${e.n}-p${i + 1}-h" tabindex="-1">${T(p.title)}</h3>
         ${pageBody(e, p, i)}
         <p class="s1-pnav js-only">${i ? `<a class="btn" href="#ep${e.n}-p${i}" data-i18n="lant.season.ui.prev"></a>` : ''}${i < e.pages.length - 1 ? ` <a class="btn btn--amber" href="#ep${e.n}-p${i + 2}" data-i18n="lant.season.ui.next"></a>` : ''}</p>
