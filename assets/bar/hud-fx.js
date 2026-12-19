@@ -34,8 +34,9 @@
     t.querySelector('b').textContent = ar ? 'NUMIDEA' : here(bar);
     bar.appendChild(t); ticks.push(t);
   });
+  var t0 = Date.now();   // the live mark blinks for the first 5 s only, then holds (every animation ends within 5 s)
   var tickClock = function () {
-    var c = clock(), on = !still();
+    var c = clock(), on = !still() && Date.now() - t0 < 5000;
     ticks.forEach(function (t) { t.querySelector('.hx-clk').textContent = c; t.querySelector('i').style.opacity = on && (Date.now() / 1000 | 0) % 2 ? '.25' : '1'; });
   };
   tickClock(); setInterval(tickClock, 1000);

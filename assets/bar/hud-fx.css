@@ -19,13 +19,13 @@
 .mast>.hx-tick{display:none}   /* the Librairie masthead is two full rows: no free rule for it */
 @media (max-width:1099px){.hx-tick{display:none}}
 
-/* the light that passes: one slow scan across the bar every few seconds */
+/* the light that passes: one slow scan across the bar, once, after arrival (every animation ends within 5 s, owner's rule) */
 .hx-sweep{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
-.hx-sweep::before{content:"";position:absolute;inset:0 auto 0 0;width:22%;background:linear-gradient(90deg,transparent,#5FE3D612 45%,#F0B05A1f 55%,transparent);mix-blend-mode:screen;transform:translateX(-110%);animation:hx-sweep 11s cubic-bezier(.5,0,.5,1) 2s infinite}
+.hx-sweep::before{content:"";position:absolute;inset:0 auto 0 0;width:22%;background:linear-gradient(90deg,transparent,#5FE3D612 45%,#F0B05A1f 55%,transparent);mix-blend-mode:screen;transform:translateX(-110%);animation:hx-sweep 4.5s cubic-bezier(.5,0,.5,1) 2s 1 both}
 @keyframes hx-sweep{0%{transform:translateX(-110%)}22%,100%{transform:translateX(560%)}}
 
-/* the wordmark glitches now and then, as the seal does on la Galerie */
-:is(.navbar .logo .wm-t,.st-nav .st-wm__t,.mast .st-wm__t,.nlb-hud :is(.wm-t,.ct-home,.c-home),.bar.nlb-hud .wm){animation:hx-gl 9s steps(1) 4s infinite}
+/* the wordmark glitches once, as the seal does on la Galerie (one finite run, 5 s) */
+:is(.navbar .logo .wm-t,.st-nav .st-wm__t,.mast .st-wm__t,.nlb-hud :is(.wm-t,.ct-home,.c-home),.bar.nlb-hud .wm){animation:hx-gl 5s steps(1) 4s 1}
 @keyframes hx-gl{0%,95.9%,97.6%,100%{text-shadow:none;translate:0}96%{text-shadow:2px 0 #5FE3D6,-2px 0 #D9406E;translate:1px 0}96.8%{text-shadow:-2px 0 #5FE3D6,2px 0 #D9406E;translate:-1px 0}}
 
 /* the icon buttons: la Galerie's corner brackets close in on hover, the box rule fades */
