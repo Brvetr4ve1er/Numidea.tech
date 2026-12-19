@@ -103,4 +103,6 @@ export const NOT_DEPLOYED = ['.git', '.github', '.claude', '.tmp', '.netlify', '
   'legal-preview', 'terms-preview', 'legal', 'BRAND.md', 'README.md', 'RELEASE.md', 'CLOUDFLARE.md', 'IMPROVEMENTS.md', 'LICENSE', 'NOTICE.md', 'OWNER-CONTENT.md', 'package.json', 'package-lock.json',
   // api/: Vercel serverless functions (api/yasser.js, the bible's « talk to him »), built by Vercel from the repo root, never copied to _site
   'api',
+  // tools/: the motion lab (npm run motion:lab), the dev-only tuning editor for assets/motion/presets
+  'tools',
   'netlify.toml', 'vercel.json', '.gitattributes', '.gitignore', '.nvmrc', '.graphifyignore', 'graphify-out'];

@@ -28,13 +28,22 @@
   var FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var raf = window.requestAnimationFrame.bind(window);
 
-  /* 1. Yasser breathes: once at 2 s, once when the pointer reaches him */
+  /* 0. the arrival: one preset, played by the motion player (both after this script; none of it under reduced motion) */
+  if (!RM && me && me.src) {
+    var mURL = function (p) { return me.src.replace(/hero\/hero\.js(\?|$)/, p + '$1'); };
+    var go = function () {
+      window.NLMotion.load(mURL('motion/presets/hero-arrival.json')).then(function (p) { window.NLMotion.create(hero, p); }).catch(function () {});
+    };
+    if (window.NLMotion) go();
+    else { var ms = document.createElement('script'); ms.src = mURL('motion/motion.js'); ms.async = true; ms.onload = go; document.head.appendChild(ms); }
+  }
+
+  /* 1. Yasser breathes when the pointer reaches him (on arrival, the preset breathes him) */
   var yas = hero.querySelector('.nh-base .nh-yas');
   function breath() {
     if (RM || !yas) return;
     yas.classList.remove('is-breath'); void yas.offsetWidth; yas.classList.add('is-breath');
   }
-  setTimeout(breath, 2000);
 
   /* 2. the ink spotlight and the depth: wide screens with a fine pointer only */
   var fig = hero.querySelector('.nh-fig');
@@ -118,7 +127,6 @@
     tabs.forEach(function (b) { b.addEventListener('click', function () { auto = false; tab(b.getAttribute('data-t')); }); });
     fill();
     data.slice(1).forEach(function (d) { var p = new Image(); p.src = img.getAttribute('src').replace(/crt\/[a-z]+\./, 'crt/' + d.k + '.'); });
-    setTimeout(function () { replay('on'); }, 900);
     var cycle = function () {
       if (RM) return;
       setTimeout(function () {
@@ -129,10 +137,10 @@
     setTimeout(cycle, 2600);
   }
 
-  /* 4. the letter: the greeting writes itself once, then the wax seal presses; the button (or a tap) pulls out the contract */
+  /* 4. the letter (its greeting and its seal arrive with the preset): the button (or a tap) pulls out the contract */
   var letter = hero.querySelector('.nh-letter');
   if (letter) {
-    var seal = letter.querySelector('.nh-seal'), invB = letter.querySelector('.nh-inv-b');
+    var invB = letter.querySelector('.nh-inv-b');
     var invShut = invB.textContent;   // the button names what it does: « Voir les conditions » / « Masquer les conditions » (hero.invBx)
     var setInv = function (on) {
       letter.classList.toggle('is-inv', on); invB.setAttribute('aria-expanded', String(on));
@@ -141,16 +149,6 @@
     invB.addEventListener('click', function () { setInv(!letter.classList.contains('is-inv')); });
     letter.addEventListener('keydown', function (e) { if (e.key === 'Escape' && letter.classList.contains('is-inv')) { setInv(false); invB.focus(); } });
     document.addEventListener('pointerdown', function (e) { if (letter.classList.contains('is-inv') && !letter.contains(e.target)) setInv(false); }, { passive: true });
-    if (!RM) {
-      var greet = letter.querySelector('.nh-lg'), text = greet.textContent, n = 0;
-      greet.textContent = '\u00a0'; seal.style.opacity = '0';
-      var step = function () {
-        n++; greet.textContent = text.slice(0, n);
-        if (n < text.length) setTimeout(step, 40 + Math.random() * 40);
-        else setTimeout(function () { seal.style.opacity = ''; seal.classList.add('is-on'); }, 380);
-      };
-      setTimeout(step, 1700);
-    }
   }
 
   /* 5. the ASCII rain on the paper: about 4.5 s at 20 fps, then it settles into a still grid;

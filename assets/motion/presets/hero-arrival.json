@@ -1,0 +1,68 @@
+{
+  "format": "nl-motion/1",
+  "id": "hero-arrival",
+  "root": ".nh",
+  "duration": 4700,
+  "seed": 7,
+  "guard": [".offer-cta a"],
+  "note": "The home hero's arrival, after the CSS entrance (hero.css): the terminal powers on, the greeting writes itself, Yasser breathes, the wax seal presses and Kūro jumps at the thump. Tune it with npm run motion:lab.",
+  "tracks": [
+    {"target": ".nt-boot", "prop": "sy", "enter": true, "note": "the CRT opens from a line", "keys": [
+      {"t":0,"v":0.01},
+      {"t":1145,"v":0.01},
+      {"t":1355,"v":1,"ease":"snap"}
+    ]},
+    {"target": ".nt-boot", "prop": "opacity", "enter": true, "keys": [
+      {"t":0,"v":0},
+      {"t":900,"v":0},
+      {"t":1145,"v":1}
+    ]},
+    {"target": ".nt-boot", "prop": "brightness", "enter": true, "keys": [
+      {"t":0,"v":8},
+      {"t":900,"v":8},
+      {"t":1145,"v":4},
+      {"t":1355,"v":1.8},
+      {"t":1600,"v":1,"ease":"out"}
+    ]},
+    {"target": ".nh-lg", "prop": "clip", "enter": true, "note": "the greeting writes itself: a stepped reveal, so the text never changes and nothing reflows", "keys": [
+      {"t":0,"v":0},
+      {"t":1700,"v":0},
+      {"t":2700,"v":1,"ease":{"steps":18}}
+    ]},
+    {"target": ".nh-base .nh-yas", "prop": "sy", "keys": [
+      {"t":0,"v":1},
+      {"t":2000,"v":1},
+      {"t":3215,"v":1.012,"ease":"inOut"},
+      {"t":4700,"v":1,"ease":"inOut"}
+    ]},
+    {"target": ".nh-base .nh-yas", "prop": "sx", "keys": [
+      {"t":0,"v":1},
+      {"t":2000,"v":1},
+      {"t":3215,"v":1.004,"ease":"inOut"},
+      {"t":4700,"v":1,"ease":"inOut"}
+    ]},
+    {"target": ".nh-seal", "prop": "opacity", "enter": true, "keys": [
+      {"t":0,"v":0},
+      {"t":3000,"v":0},
+      {"t":3100,"v":1}
+    ]},
+    {"target": ".nh-seal", "prop": "scale", "enter": true, "note": "the press: in from above, a squash, then still", "keys": [
+      {"t":0,"v":1.6},
+      {"t":3000,"v":1.6},
+      {"t":3250,"v":0.94,"ease":"enter"},
+      {"t":3420,"v":1,"ease":"out"}
+    ]},
+    {"target": ".nh-kuro", "prop": "y", "note": "Kūro jumps at the thump", "keys": [
+      {"t":0,"v":0},
+      {"t":3250,"v":0},
+      {"t":3400,"v":-8,"ease":"out"},
+      {"t":3600,"v":0,"ease":"in"}
+    ]},
+    {"target": ".nh-kuro", "prop": "rotate", "keys": [
+      {"t":0,"v":0},
+      {"t":3250,"v":0},
+      {"t":3400,"v":-4,"ease":"out"},
+      {"t":3650,"v":0,"ease":"inOut"}
+    ]}
+  ]
+}
