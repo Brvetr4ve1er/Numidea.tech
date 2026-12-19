@@ -10076,8 +10076,10 @@
       "aria": "The online banking course",
       "map": "The path",
       "m1": "01 Start",
+      "m2": "02 Everyday",
       "m3": "03 Defenses",
       "m5": "05 Scams",
+      "m6": "06 Buying",
       "m7": "07 Respond",
       "m8": "08 Capstone",
       "refs": "Sources",
@@ -10117,7 +10119,7 @@
     "map": {
       "kicker": "/ THE PATH",
       "title": "Eight modules, one habit per lesson.",
-      "lead": "Five modules are open: the start, the defenses, the scams, responding and the capstone. The other three are on their way.",
+      "lead": "Seven modules are open. The last one, devices and connections, is on its way.",
       "open": "Open",
       "mods": [
         {
@@ -10132,10 +10134,10 @@
         {
           "t": "Everyday digital money",
           "l": [
-            "Transfers between your accounts",
-            "Paying someone without mistakes",
-            "Bills and direct debits",
-            "Cheques, safely"
+            "The transfer that doesn’t come back",
+            "Between friends, without getting fooled",
+            "Bills without a trap",
+            "A cheque is not a toy"
           ]
         },
         {
@@ -10168,10 +10170,10 @@
         {
           "t": "Shopping online and your card",
           "l": [
-            "Debit, credit, virtual",
-            "Digital wallets",
-            "Checking out safely",
-            "Lock and limit"
+            "The right card to pay with",
+            "Who sees your card?",
+            "The shop that’s too good",
+            "Block it, cap it"
           ]
         },
         {
@@ -10829,6 +10831,370 @@
         }
       ]
     },
+    "m2": {
+      "kicker": "/ MODULE 02 · EVERYDAY MONEY",
+      "title": "Everyday money, without a wrong note.",
+      "lead": "Rent to transfer, a friend asking for a hand, a bill coming in, a cheque someone wants “as a guarantee”. You’ll send to the right account, spot the fake friend, pay a bill without a trapped link and see what a cheque really commits you to.",
+      "sceneAlt": "In the evening, Yasser checks an account number written on a slip of paper against his phone; Kūro, on the desk, puts a paw on the paper, digit by digit.",
+      "tabs": "The four lessons of module 2",
+      "l": [
+        {
+          "t": "The transfer that doesn’t come back",
+          "alt": "Kūro, on the edge of a cliff, reaches out to a winged envelope already flying out of reach.",
+          "d": "A transfer leaves in seconds. If it goes to the wrong account, it may never come back.",
+          "steps": [
+            {
+              "ask": "Your landlord reads you his account number over the phone, fast, between two calls. You typed it. Before you confirm the rent, what do you do?",
+              "acct": {
+                "l": "Your CCP account",
+                "in": "Rent to send: 15,000 DA"
+              },
+              "o": [
+                {
+                  "t": "I confirm, I listened carefully",
+                  "fb": "One digit misheard, and the rent is with a stranger. The landlord is still waiting, and you have to pay a second time."
+                },
+                {
+                  "t": "I ask for his account slip (RIP) in writing and compare it digit by digit",
+                  "fb": "Yes. A written number can be compared; a dictated one is guessed. Two minutes of checking against 15,000 DA."
+                },
+                {
+                  "t": "I use an old number a friend once sent me “for this landlord”",
+                  "fb": "A second-hand number may be old, miscopied, or someone else’s. You ask the person who’s receiving."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "Transfer of 15,000 DA to an unknown account"
+                },
+                {
+                  "t": "The landlord: “I haven’t received anything”"
+                },
+                {
+                  "t": "Second rent transfer, to the right account"
+                }
+              ]
+            },
+            {
+              "ask": "Your RIP is for receiving money. Your code is for getting money out. Who gets what?",
+              "lab": {
+                "real": "I give it",
+                "scam": "Never"
+              },
+              "o": [
+                {
+                  "t": "My RIP to my employer, for my salary",
+                  "why": "That’s what it’s for: receiving. Hand it to the person paying, not to a go-between."
+                },
+                {
+                  "t": "The code from my text, to the “agent” who calls me",
+                  "why": "That code approves an operation. Whoever has it can move your money out."
+                },
+                {
+                  "t": "My RIP to the buyer who wants to pay for my bike",
+                  "why": "To get paid, you have to say where. Still, don’t post it on a public page."
+                },
+                {
+                  "t": "My BaridiMob password, to a friend who “knows about these things”",
+                  "why": "With the password, nobody helps: they take your place. Set the app up side by side, phone in your hand, giving nothing away."
+                },
+                {
+                  "t": "A photo of my Edahabia card, to “receive a transfer”",
+                  "why": "To receive, the RIP is enough. Whoever asks for the card wants to pay with it, not to pay you."
+                }
+              ],
+              "done": "The rule: the RIP lets money in, codes and the card let it out. Give the first to whoever pays you, the others to no one."
+            },
+            {
+              "ask": "Too late: the transfer went to the wrong account. First move?",
+              "o": [
+                {
+                  "t": "I send it again, I’ll deal with it later",
+                  "fb": "The rent gets paid, yes, but every hour lost makes the first transfer harder to catch."
+                },
+                {
+                  "t": "I contact the post office or bank right away, with the transfer receipt",
+                  "fb": "Yes. Only the institution can reach the account that received it. Nothing is guaranteed, but the faster you are, the better the odds."
+                },
+                {
+                  "t": "I post the RIP on Facebook to find the person",
+                  "fb": "The first to answer will be scammers who “recover the money” for a fee."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "In Algeria, BaridiMob sends money from one CCP account to another, from 500 DA, with a fee of 12 to 24 DA depending on the amount (Algerie360, 2026). Transfers to a bank account go through other services, and Algérie Poste warns that fake pages on social media promise them. Elsewhere, some banks show the account holder’s name before you confirm: when your app shows it, read it.",
+          "q": "The recipient’s account number, you take it…",
+          "a": [
+            "Read out over the phone, it’s faster",
+            "In writing, from the person themselves, compared digit by digit",
+            "From an old conversation"
+          ],
+          "ok": "Yes. A transfer is checked before, because afterwards it’s out of your hands."
+        },
+        {
+          "t": "Between friends, without getting fooled",
+          "alt": "Kūro passes a gold coin from one phone to the other, his eye fixed on the one receiving it.",
+          "d": "Scammers don’t only rob strangers. They borrow your friends’ faces.",
+          "steps": [
+            {
+              "ask": "Someone asks you for money. Do you send, or check first?",
+              "lab": {
+                "real": "I send",
+                "scam": "I check first"
+              },
+              "o": [
+                {
+                  "t": "Your brother, standing in front of you, gives you his RIP for 2,000 DA",
+                  "why": "You see the person, you see the number: nothing to guess."
+                },
+                {
+                  "t": "A friend on WhatsApp: “urgent, send 10,000 to this new account, I’ll explain later”",
+                  "why": "Urgency, a new account, no explanation: call him on his usual number first."
+                },
+                {
+                  "t": "The buyer of your phone: “send me 500 DA to check your account exists”",
+                  "why": "He’s the one who should pay. A seller never sends money to get paid."
+                },
+                {
+                  "t": "A text: “It’s me, your cousin, new number. Can you help me tonight?”",
+                  "why": "A new number asking for money in its first message: call the old one."
+                },
+                {
+                  "t": "Splitting dinner with a colleague who handed you his RIP at work",
+                  "why": "You know who he is and where the number came from: the money goes to the right place."
+                }
+              ],
+              "done": "The test: if the request comes through a new channel, a new number or a new account, check through the old one."
+            },
+            {
+              "ask": "You’re selling your phone. The buyer, very polite, offers to pay by “cardless withdrawal”. He writes:",
+              "acct": {
+                "l": "Your CCP account",
+                "in": "Sale: a phone, 30,000 DA"
+              },
+              "chat": "Make a cardless withdrawal in your app and send me the operation number and the PIN you receive. That way the payment is secure 👍",
+              "who": "The buyer",
+              "o": [
+                {
+                  "t": "I send both, he seems serious",
+                  "fb": "A cardless withdrawal takes money out of YOUR account. With both codes, he withdraws at the ATM, and keeps your phone."
+                },
+                {
+                  "t": "I only send the operation number",
+                  "fb": "He’s missing the code, he’ll ask for it, with a good excuse. This service isn’t for receiving money."
+                },
+                {
+                  "t": "I refuse: a transfer to my RIP or cash in hand",
+                  "fb": "Yes. To get paid, all you need is your RIP. Whoever asks you for a code wants to take, not give."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "7:02 pm: cardless withdrawal at the ATM, 20,000 DA"
+                },
+                {
+                  "t": "7:05 pm: the buyer stops answering"
+                }
+              ]
+            },
+            {
+              "ask": "Your friend Samir’s Facebook account writes: “send me 5,000 DA on BaridiMob, I’ll pay you back tomorrow, I can’t talk”. What do you do?",
+              "o": [
+                {
+                  "t": "I send it, it’s Samir, I know his photo",
+                  "fb": "The photo belongs to the account, not to whoever is typing. A hacked account writes to the whole friend list at once."
+                },
+                {
+                  "t": "I call him on his usual phone number",
+                  "fb": "Yes. “I can’t talk” is there precisely to stop that call. If it’s really him, he’ll thank you for the warning."
+                },
+                {
+                  "t": "I ask him a question by message to test him",
+                  "fb": "Better than nothing, but a hacker has read all your old conversations. Switch channels: the phone."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "In Algeria, BaridiMob’s cardless withdrawal creates an operation number and a PIN by text, to withdraw up to 20,000 DA at Algérie Poste ATMs (Algerie360, 2024): it’s for taking out your own money, never for receiving money. Elsewhere, person-to-person apps have other names; the rule stays the same: check through another channel before sending.",
+          "q": "A buyer asks you for a code “to pay you”. That’s…",
+          "a": [
+            "Normal, it’s for security",
+            "A trap: to get paid, the RIP is enough",
+            "Normal if it’s a small amount"
+          ],
+          "ok": "Yes. A code moves money out; you don’t give it to the person who should be paying in."
+        },
+        {
+          "t": "Bills without a trap",
+          "alt": "Kūro studies a long bill through a magnifying glass; next to him, a lit bulb, a dripping tap and a ringing phone.",
+          "d": "Paying a bill from your phone is handy. For scammers too.",
+          "steps": [
+            {
+              "ask": "Two texts on the same day. Which one is a trap?",
+              "two": [
+                {
+                  "f": "Electricity",
+                  "b": "Your quarterly bill is ready. You can pay it in your usual app."
+                },
+                {
+                  "f": "Electricity-Info",
+                  "b": "Power cut tonight at 6 pm. Pay 3,850 DA here: elec-paiement-dz.com"
+                }
+              ],
+              "o": [
+                {
+                  "t": "Message A",
+                  "fb": "A doesn’t rush you and gives no link: it sends you to your own app. Look at B."
+                },
+                {
+                  "t": "Message B",
+                  "fb": "B: a cut “tonight”, an amount, a link. Fear of the dark to get you to type your card on a fake site. Even with A, you pay by opening the app yourself."
+                }
+              ]
+            },
+            {
+              "ask": "Pay the bill with no trap. Tap the moves in order.",
+              "meter": "Moves placed",
+              "o": [
+                {
+                  "t": "Open the official app myself, never from a link"
+                },
+                {
+                  "t": "Pick the biller from the app’s list",
+                  "w": "First be in the real app: a fake page has a list of billers too."
+                },
+                {
+                  "t": "Type the reference printed on the paper bill",
+                  "w": "The reference is typed once the right biller is picked."
+                },
+                {
+                  "t": "Check the biller’s name and the amount",
+                  "w": "You check what appears after typing the reference, just before confirming."
+                },
+                {
+                  "t": "Confirm, then keep the receipt",
+                  "w": "The last move: you only confirm once everything is checked."
+                }
+              ],
+              "done": "Open it yourself, pick, type, check, confirm. The receipt is your proof if the bill comes back."
+            },
+            {
+              "ask": "The doorbell rings. A man in a vest says he’s come to “collect the late bill”, in cash, right now. He has no official receipt.",
+              "o": [
+                {
+                  "t": "I pay to avoid the cut",
+                  "fb": "Without a receipt, nothing proves you paid. And the bill is still owed."
+                },
+                {
+                  "t": "I refuse politely and pay through the app or at the office",
+                  "fb": "Yes. You pay through a route you know, and you keep the proof. If in doubt, call the office on the number printed on the bill."
+                },
+                {
+                  "t": "I give him my card to pay on his terminal",
+                  "fb": "Your card in a stranger’s hand, out of your sight: the worst of the three."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "In Algeria, electricity and gas bills can be paid in BaridiMob with the Edahabia card (Algerie360, 2025), and in some banks’ apps. Elsewhere, there’s direct debit: handy, as long as you read what leaves your account every month.",
+          "q": "A text announces a cut tonight with a link to pay. You…",
+          "a": [
+            "Click fast, there’s little time left",
+            "Ignore the link and open your app yourself",
+            "Reply to ask for more time"
+          ],
+          "ok": "Yes. A real bill waits for you in the app; a fake link waits for you in the text."
+        },
+        {
+          "t": "A cheque is not a toy",
+          "alt": "Kūro, tongue between his teeth, draws a fountain-pen line that closes the empty space on a cheque; a stamp waits beside him.",
+          "d": "A cheque isn’t a promise: it’s money, payable the day it’s presented.",
+          "steps": [
+            {
+              "ask": "For the deposit, the landlord wants a “guarantee” cheque dated three months from now. You only have 9,000 DA in the account. He cashes it tomorrow. What happens?",
+              "acct": {
+                "l": "Your account",
+                "in": "Cheque for 45,000 DA, dated three months ahead"
+              },
+              "o": [
+                {
+                  "t": "The bank waits for the written date",
+                  "fb": "No. The cheque is paid when it’s presented, even before the date. “Three months from now” doesn’t protect you."
+                },
+                {
+                  "t": "It’s payable right away: without funds, it’s a bounced cheque",
+                  "fb": "Yes. And a bounced cheque means a banking ban and, in bad faith, a criminal case. Never write a cheque the account can’t cover."
+                },
+                {
+                  "t": "Nothing, a guarantee cheque can’t be cashed",
+                  "fb": "“Guarantee” only exists in the conversation. For the bank, it’s a cheque like any other."
+                }
+              ]
+            },
+            {
+              "ask": "With a chequebook: what you do, what you never do.",
+              "lab": {
+                "real": "Yes",
+                "scam": "Never"
+              },
+              "o": [
+                {
+                  "t": "Write the amount in figures and in words, then cross out the empty space",
+                  "why": "An empty space is room to add a zero."
+                },
+                {
+                  "t": "Sign a blank cheque “so he can fill in the right amount”",
+                  "why": "You’re signing for an amount you don’t know."
+                },
+                {
+                  "t": "Write a cheque today for a salary that arrives on Thursday",
+                  "why": "If it’s presented on Wednesday, it bounces. The cheque follows the money, never the other way round."
+                },
+                {
+                  "t": "Note every cheque on the stub: date, amount, to whom",
+                  "why": "You know what can still leave the account, and when."
+                },
+                {
+                  "t": "Leave the chequebook in the car’s glovebox",
+                  "why": "A stolen chequebook means a signature to copy and cheques in your name."
+                }
+              ],
+              "done": "A cheque is signed money. Treat it like banknotes: filled in fully, noted, put away."
+            },
+            {
+              "ask": "The bank writes to you: one of your cheques came back unpaid, and you have a short time to put it right. What do you do?",
+              "o": [
+                {
+                  "t": "I wait, it’ll sort itself out",
+                  "fb": "Once the time is up, the ban kicks in and the case can go to court."
+                },
+                {
+                  "t": "I ask the payee to tear up the cheque",
+                  "fb": "The bank has already recorded the refusal. Tearing the paper erases nothing."
+                },
+                {
+                  "t": "I put the money back in the account right away and go see my bank",
+                  "fb": "Yes. Putting it right in time is the way out the law provides. Ask your bank for the exact deadline and the steps."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "In Algeria, writing a cheque without funds in bad faith is punished by Article 374 of the Penal Code (one to five years in prison), and a cheque is paid when it’s presented, even before the date written on it (Algerie360). The “guarantee cheque” is still common for a rental or an instalment purchase: refuse it if your account can’t cover the amount today. Ask your bank for the exact deadlines; elsewhere, cheque rules change from country to country.",
+          "q": "A cheque dated three months ahead, presented tomorrow, is…",
+          "a": [
+            "Refused until the date",
+            "Payable right away",
+            "Worthless"
+          ],
+          "ok": "Yes. The written date doesn’t hold the bank back: only the money in the account counts."
+        }
+      ]
+    },
     "m5": {
       "kicker": "/ MODULE 05 · SCAMS",
       "title": "Recognising scams.",
@@ -11223,6 +11589,391 @@
             "Yes, if they know my address"
           ],
           "ok": "Yes. The display can lie; the number you dial can’t."
+        }
+      ]
+    },
+    "m6": {
+      "kicker": "/ MODULE 06 · BUYING",
+      "title": "Shop online, keep your card.",
+      "lead": "A price too good to be true, a seller in a hurry, a card that reaches your whole salary. You’ll pick the right card, see what the shop really gets, beat a fake store and set up your card before you need to.",
+      "sceneAlt": "At night, Yasser hesitates in front of an online shop on his laptop, a card in his hand; Kūro, sitting on a parcel, raises a paw as if to say “wait”.",
+      "tabs": "The four lessons of module 6",
+      "l": [
+        {
+          "t": "The right card to pay with",
+          "alt": "Kūro next to a scale: on one side a big card chained to a safe, on the other a small card with a coin pouch; he points to the small one.",
+          "d": "Every card pays. They don’t all lose the same thing when it goes wrong.",
+          "steps": [
+            {
+              "ask": "Two friends each lose 30,000 DA from their card on the same day. Sara pays with a debit card, Nour with a credit card. The bank investigates for two weeks. Which one can’t pay her rent?",
+              "o": [
+                {
+                  "t": "Nour, the credit card",
+                  "fb": "The other way round. A credit card spends the bank’s money first; Nour disputes before she has paid anything."
+                },
+                {
+                  "t": "Sara, the debit card",
+                  "fb": "Yes. A debit card takes your money right away: during the investigation, it’s your account that’s empty. With a credit card, it’s the bank’s money that’s missing first."
+                },
+                {
+                  "t": "Both the same",
+                  "fb": "The theft is the same, the wait isn’t. During the investigation, only one of them has her own money stuck."
+                }
+              ]
+            },
+            {
+              "ask": "You have two cards: the one on the account your salary lands in, and a “buffer” card you only load with the amount of the purchase. Which one for each payment?",
+              "lab": {
+                "real": "Salary card",
+                "scam": "Buffer card"
+              },
+              "o": [
+                {
+                  "t": "Groceries at the corner shop till",
+                  "why": "You’re there, the card never leaves your hand, the PIN stays in your head."
+                },
+                {
+                  "t": "Headphones for 4,900 DA on a site you found tonight",
+                  "why": "An unknown site: if it goes wrong, it only finds the 4,900 DA you put there."
+                },
+                {
+                  "t": "A “free trial” that asks for your card",
+                  "why": "Free, then paid every month if you forget. On a nearly empty card, the forgotten subscription fails instead of draining you."
+                },
+                {
+                  "t": "The electricity bill on the official site, address typed yourself",
+                  "why": "A service you know, an address you typed: the usual card is fine."
+                },
+                {
+                  "t": "Game coins from a link seen in an ad",
+                  "why": "An ad link, an unknown seller, an impulse buy: exactly what the buffer is for."
+                }
+              ],
+              "done": "The rule: where you know the seller, the usual card; everywhere else, a card that can’t lose more than the purchase."
+            },
+            {
+              "ask": "Your buffer card: how much money do you leave on it?",
+              "o": [
+                {
+                  "t": "A lot, so you never miss a purchase",
+                  "fb": "Then it’s no longer a buffer: it’s a second salary card, with the same risks."
+                },
+                {
+                  "t": "Just the amount of the next purchase, topped up right before",
+                  "fb": "Yes. A nearly empty card disappoints the scammer: there’s nothing to take."
+                },
+                {
+                  "t": "Nothing, and I send its number to the seller by message",
+                  "fb": "A card number is never sent by message, even an empty one. The day you top it up, it gets used."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "In Algeria, the Edahabia card draws straight from the CCP account, and most CIB cards from the bank account: they are debit cards. So the buffer is made by hand, with a second account or a second card kept nearly empty. Elsewhere, a credit card or a single-use virtual card plays that role.",
+          "q": "For a first purchase on an unknown site, the safest card is…",
+          "a": [
+            "The salary card, it always has enough",
+            "A card that only holds the price of the purchase",
+            "A photo of the card sent to the seller"
+          ],
+          "ok": "Yes. What isn’t on the card can’t be stolen."
+        },
+        {
+          "t": "Who sees your card?",
+          "alt": "Kūro holds up a phone whose screen shows a square black-and-white pattern; behind him, a card stays tucked in a small closed wallet.",
+          "d": "Every way of paying hands the shop something. Some hand over your whole card.",
+          "steps": [
+            {
+              "ask": "Tap a way of paying, then what the shop receives.",
+              "pairs": [
+                {
+                  "a": "Card typed on a website",
+                  "b": "The number, the date and the code on the back"
+                },
+                {
+                  "a": "Phone held to the terminal (digital wallet)",
+                  "b": "A stand-in number, never the real one"
+                },
+                {
+                  "a": "The shop’s QR code scanned in your app",
+                  "b": "A confirmed payment, without your card"
+                },
+                {
+                  "a": "Photo of the card sent on WhatsApp",
+                  "b": "Everything, forever, to share with anyone"
+                },
+                {
+                  "a": "Cash on delivery",
+                  "b": "Banknotes, nothing about your account"
+                }
+              ],
+              "colA": "You pay with…",
+              "colB": "The shop receives…",
+              "done": "Five out of five. The less of your card the shop gets, the less there is to steal from it.",
+              "no": "Not that pair. Try again."
+            },
+            {
+              "ask": "At the pharmacy, you’re offered to pay by QR code. Who scans what?",
+              "o": [
+                {
+                  "t": "The pharmacist photographs my card to save it",
+                  "fb": "That’s no longer a QR payment: it’s your whole card in someone else’s phone."
+                },
+                {
+                  "t": "I scan the shop’s code in my official app, then confirm",
+                  "fb": "Yes. You see the shop’s name and the amount in your own app, and you’re the one who confirms. Your card stays in your pocket."
+                },
+                {
+                  "t": "I read him the code from my text so he can confirm",
+                  "fb": "The confirmation code is for you alone. Whoever has it can confirm any amount in your place."
+                }
+              ]
+            },
+            {
+              "ask": "The next day, this text arrives. What do you do?",
+              "sms": {
+                "f": "QR-PAYMENT",
+                "b": "Activate QR code payment before tonight: send the code you’re about to receive to this number."
+              },
+              "o": [
+                {
+                  "t": "I send the code back, it’s to activate the service",
+                  "fb": "That code confirms an operation on your account, picked by the scammer. No service is activated by sending a code back to a number."
+                },
+                {
+                  "t": "I don’t reply and I check in my official app",
+                  "fb": "Yes. A new service shows up in the app or at the counter, never through a text asking for a code."
+                },
+                {
+                  "t": "I call that number to check",
+                  "fb": "You’d be calling the scammer himself. You always check through a number you found yourself."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "Apple Pay isn’t offered in Algeria (its country list, read on 18 December 2026, doesn’t include it); it is in Morocco or Egypt. In Algeria, paying with your phone goes through QR codes: since June 2025, Baridi Pay in BaridiMob, confirmed with a code sent by text, and some banks’ apps.",
+          "q": "When you pay by QR code in your app, the shop receives…",
+          "a": [
+            "Your full card number",
+            "A confirmed payment, not your card",
+            "Your PIN"
+          ],
+          "ok": "Yes. Your card never leaves your pocket, or your app."
+        },
+        {
+          "t": "The shop that’s too good",
+          "alt": "Kūro eyes a stack of parcels suspiciously; the top one is open and empty, a fishing hook dangling just above it.",
+          "d": "The shop has lovely photos and crazy prices. Before you pay, look at how it wants to be paid.",
+          "steps": [
+            {
+              "ask": "You scroll through shops on Instagram and Facebook. Which do you give a chance, which do you run from?",
+              "lab": {
+                "real": "A chance",
+                "scam": "I run"
+              },
+              "o": [
+                {
+                  "t": "Latest new phone: 35,000 DA. Limited stock, CCP transfer before shipping.",
+                  "why": "An impossible price, urgency, payment up front to a stranger: all three signs at once."
+                },
+                {
+                  "t": "Shop active for years, customer reviews with photos, cash on delivery",
+                  "why": "Not a guarantee, but the right signs: a history, customers, and you pay once you have the parcel."
+                },
+                {
+                  "t": "Page created 6 days ago, 70% off everything, comments turned off",
+                  "why": "A brand-new page hiding its comments doesn’t want you to read the previous victims."
+                },
+                {
+                  "t": "“EMS delivery: pay 1,500 DA in fees by CCP transfer before shipping”",
+                  "why": "EMS has warned: scammers use its name, and it only offers cash on delivery."
+                },
+                {
+                  "t": "Online shop that sends you to your bank’s payment page, code received by text",
+                  "why": "The payment goes through your bank and you’re the one confirming. Still check the page address (module 5)."
+                }
+              ],
+              "done": "The sort comes down to one question: who takes the risk? If it’s always you, and up front, walk away."
+            },
+            {
+              "ask": "The seller of a nice-looking shop messages you privately. What do you do?",
+              "acct": {
+                "l": "Your account",
+                "in": "Order: a jacket, 6,500 DA"
+              },
+              "chat": "To reserve the jacket, send a photo of both sides of your Edahabia card, then the code you’re about to get. That’s the procedure 🙏",
+              "who": "The seller",
+              "o": [
+                {
+                  "t": "I send the photo and the code, he’s polite",
+                  "fb": "With the card and the code, he pays for whatever he likes in your place. The jacket never existed."
+                },
+                {
+                  "t": "I send only the front, without the code",
+                  "fb": "The front already shows the number and the date. He’s missing little, and he’ll find a way to ask again."
+                },
+                {
+                  "t": "I offer cash on delivery; if he refuses, I drop it",
+                  "fb": "Yes. No real shop needs a photo of your card or your code. His refusal just saved you 46,000 DA."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "10:10 pm: online payment of 19,900 DA"
+                },
+                {
+                  "t": "10:14 pm: online payment of 19,900 DA"
+                },
+                {
+                  "t": "10:20 pm: the seller’s account has vanished"
+                }
+              ]
+            },
+            {
+              "ask": "You order from a reliable shop. It sends you a tracking number on WhatsApp. Where do you check it?",
+              "o": [
+                {
+                  "t": "On the tracking link sent with it",
+                  "fb": "A fake link will show fake tracking, and sometimes “customs fees” to pay."
+                },
+                {
+                  "t": "On the carrier’s own site or app, which I open myself",
+                  "fb": "Yes. That’s exactly what EMS asks: check the number with them, nowhere else."
+                },
+                {
+                  "t": "I trust the screenshot",
+                  "fb": "A screenshot takes two minutes to fake. Only the carrier’s site says where the parcel is."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "In Algeria, many online purchases are paid on delivery, and EMS reminds customers that it never asks for payment up front. Elsewhere, protection tends to come from the card (you dispute a purchase with your bank) or from the platform. Everywhere, the weak point is the same: money sent up front to a stranger, with no way back.",
+          "q": "An online seller offers an unbeatable price but wants a CCP transfer before shipping. The safest move?",
+          "a": [
+            "Pay fast before stock runs out",
+            "Ask for cash on delivery, or walk away",
+            "Send half now"
+          ],
+          "ok": "Yes. An honest seller agrees to be paid once you have the parcel."
+        },
+        {
+          "t": "Block it, cap it",
+          "alt": "Kūro turns a big safe dial set low with one paw; next to it, a card has a small brass padlock on it.",
+          "d": "Card settings are done on a calm day. On the day of trouble, it’s too late to look for them.",
+          "steps": [
+            {
+              "ask": "This morning, your Edahabia card isn’t in your wallet. Maybe it fell at home… or at the café. What do you do?",
+              "acct": {
+                "l": "Your CCP account",
+                "in": "Card missing since this morning"
+              },
+              "o": [
+                {
+                  "t": "I’ll wait till tonight, I’ll surely find it",
+                  "fb": "If someone picked it up, a day is all they need. Waiting costs nothing… except when the card isn’t at home."
+                },
+                {
+                  "t": "I block it now, in the app or by calling 1530",
+                  "fb": "Yes. Do the maths: blocking costs 30 DA and a new card 350 DA. An emptied account costs everything else."
+                },
+                {
+                  "t": "I post on Facebook to find it, with a photo of the card",
+                  "fb": "You’ve just published your card number for everyone. And scammers read lost-and-found posts too."
+                }
+              ],
+              "ledger": [
+                {
+                  "t": "11 am: ATM withdrawal, 15,000 DA"
+                },
+                {
+                  "t": "2 pm: in-store purchase, 18,000 DA"
+                },
+                {
+                  "t": "7 pm: the card was at the café"
+                }
+              ]
+            },
+            {
+              "ask": "A calm day. Set up your card so a theft does as little damage as possible.",
+              "slots": [
+                {
+                  "l": "Online payment limit",
+                  "o": [
+                    {
+                      "t": "The maximum, so I’m never blocked"
+                    },
+                    {
+                      "t": "A little above my usual spending"
+                    },
+                    {
+                      "t": "I don’t know where it is"
+                    }
+                  ]
+                },
+                {
+                  "l": "Alerts",
+                  "o": [
+                    {
+                      "t": "None"
+                    },
+                    {
+                      "t": "The statement once a month"
+                    },
+                    {
+                      "t": "A text for every operation"
+                    }
+                  ]
+                },
+                {
+                  "l": "The linked phone number",
+                  "o": [
+                    {
+                      "t": "An old SIM I no longer use"
+                    },
+                    {
+                      "t": "A relative’s, it’s handier"
+                    },
+                    {
+                      "t": "My own active number"
+                    }
+                  ]
+                }
+              ],
+              "meter": "Protection",
+              "preview": "Your settings",
+              "more": "A thief would still have room. Tighten one setting.",
+              "done": "Card set. A low limit caps the theft, the alert tells you within the minute, and the payment code lands on your phone, not someone else’s."
+            },
+            {
+              "ask": "An “adviser” calls: “To receive your refund, first raise your card limit to the maximum.” What do you do?",
+              "o": [
+                {
+                  "t": "I raise the limit, or the refund will get stuck",
+                  "fb": "A limit caps what goes out, not what comes in. The scammer just took down your only barrier."
+                },
+                {
+                  "t": "I hang up: receiving money never requires touching the limit",
+                  "fb": "Yes. Whoever wants you to raise your limit is preparing money to go out, not come in."
+                },
+                {
+                  "t": "I give him the code so he can do it himself",
+                  "fb": "Even worse: with the code, he no longer needs a limit, or you."
+                }
+              ]
+            },
+            {}
+          ],
+          "where": "At Algérie Poste, an Edahabia card is blocked at the counter, by calling 1530 or in BaridiMob; blocking costs 30 DA and a new card 350 DA (2026 prices). Limits and the linked number are set depending on the card and the bank: in the app, on the website or at the counter. Elsewhere, many apps add a temporary lock you switch on and off with one tap.",
+          "q": "The right online payment limit is…",
+          "a": [
+            "As high as possible, for peace of mind",
+            "A little above what I really spend",
+            "Whatever an adviser on the phone suggests"
+          ],
+          "ok": "Yes. The limit is the most a thief can take: keep it your size."
         }
       ]
     },
@@ -11927,13 +12678,13 @@
       ]
     },
     "fin": {
-      "t": "Five modules out of eight: well done.",
-      "d": "The next three are coming: transfers, devices and shopping online. Your logbook will wait for you here."
+      "t": "Seven modules out of eight: well done.",
+      "d": "The last one is coming: your devices and connections. Your logbook will wait for you here."
     },
     "refs": {
       "kicker": "/ SOURCES",
       "title": "Where the facts come from.",
-      "lead": "The numbers and rules quoted come from these pages, read on 21 November 2026. The exercise messages are made up.",
+      "lead": "The numbers and rules quoted come from these pages, read on 21 November and 18 December 2026. The exercise messages are made up.",
       "newTab": "(new tab)"
     }
   }
