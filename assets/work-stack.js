@@ -89,7 +89,7 @@
   var S = { roll: 0, target: 0, cw: 400, ch: 260, front: -1 };
   var STEP = 30;   // vh of page scroll per project (the owner's "more compact", 2026-12-07)
 
-  /* restraint pass (2026-12-13, owner: "Claude's picks"): the slanted 3D pile, the hover lift and the monitor's
+  /* restraint pass (2026-12-13, owner: "the recommended picks"): the slanted 3D pile, the hover lift and the monitor's
      HUD are gone. The stage shows one flat capture, the chosen project's, as large as the screen allows;
      the page scroll still walks the projects while the section is pinned, and the index and dossier stay. */
   function size() {

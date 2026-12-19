@@ -58,7 +58,7 @@ const handoffs = turns.filter((t) => t.out === 'handoff');
 const taps = count(ev.filter((e) => /^handoff_/.test(e.ev)), 'ev');
 const rates = ev.filter((e) => e.ev === 'rate');
 const dates = ev.map((e) => e.at).filter(Boolean).sort();
-// Claude Haiku 5.5 list price, as api/yasser.js states it: $0.10 / $0.50 per million tokens; cache reads at a tenth
+// the chat model's list price, as api/yasser.js states it: $0.10 / $0.50 per million tokens; cache reads at a tenth
 const cost = model.reduce((s, t) => s + ((t.tin || 0) * 0.10 + (t.tcache || 0) * 0.01 + (t.tout || 0) * 0.50) / 1e6, 0);
 const ms = model.map((t) => t.ms || 0).sort((a, b) => a - b), med = ms.length ? ms[Math.floor(ms.length / 2)] : 0, p90 = ms.length ? ms[Math.floor(ms.length * 0.9)] : 0;
 const gaps = Object.entries(count(turns.filter((t) => t.gap), (t) => t.gap.toLowerCase().replace(/[?!.…]+$/, '').trim())).sort((a, b) => b[1] - a[1]);

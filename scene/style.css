@@ -814,7 +814,7 @@ html[dir="rtl"] .hud-nav.cmd-bar .cmd-slab::before{transform:skewX(10deg);box-sh
 .hud-nav.cmd-bar .cmd-slab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (hover:hover){.hud-nav.cmd-bar .cmd-slab:hover::before{transform:skewX(-10deg) translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}}
 
-/* ---- restraint pass (2026-12-13, owner: "Claude's picks"): a sheet reads problem → decision → evidence.
+/* ---- restraint pass (2026-12-13, owner: "the recommended picks"): a sheet reads problem → decision → evidence.
    The client's situation opens it, then what we built, then the capture and what the site must make possible;
    the inventory (facts, deliverables) is folded into the fact sheet. The page opens on the work: no second
    nav row, the index is one line of names. ---- */

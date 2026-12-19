@@ -3,7 +3,7 @@
  * after the model, as plain rules that can be tested without it. api/yasser.js uses it in chat mode only; the leading
  * underscore keeps it from being a route.
  *
- * Three jobs, the only things the chat is built to do well (blueprint: https://claude.ai/artifact/JFee3ghuCcL6TZqh7KR4t8):
+ * Three jobs, the only things the chat is built to do well (from the chat blueprint):
  *   project  pick a service or package and get to the free Aperçu (then the real Yasser, with a brief)
  *   lesson   explain the section of a course on screen, check it was understood, never answer an exercise
  *   game     rules and controls, then a hint ladder (where to look, what to try, then encouragement only)
