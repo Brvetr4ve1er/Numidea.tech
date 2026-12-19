@@ -21,6 +21,7 @@
      a memo, his notes about the visitor (their project, what he advised), on this device with the talk and sent back each
      turn; his last reply may carry two buttons (a place on the site, or WhatsApp with the memo as the brief) and two
      follow-up questions that take the chips' place. « Nouvelle conversation » clears the memo too.
+   · Architect pass (2026-12-14): « Yasser · IA » head, clarify chips, handoff card, « Utile / Pas utile »; rules in api/_chatflow.js.
    · The dock cast (cast.js) hears it: 'numidea:chat' events ({state: think | reply | fail, emotion, act, kuro}; also listen / idle while typing, talk {text} / done as a line shows) drive his
      face, a pose and Kūro's reaction. Its own card opens this panel.
    API for other parts of the site: NumideaChat.open(prompt?), .close(), .toggle(), .context(fn), .isOpen().
@@ -49,7 +50,11 @@
       here: 'Vous êtes sur : ',
       pill: 'Parler à Yasser', name: 'Yasser', fresh: 'Nouvelle conversation', close: 'Fermer',
       ph: 'Posez votre question…', send: 'Envoyer', think: 'Yasser réfléchit…',
-      hello: 'Salut. Une question sur cette page, un cours, un jeu ou ton projet ? Vas-y.',
+      hello: 'Salut, ici la version IA de Yasser. Je t’aide à choisir une formule pour ton projet, à comprendre une leçon ou à avancer dans un jeu, sans spoiler. Pour le vrai Yasser, c’est WhatsApp.',
+      ai: 'IA', real: 'Le vrai Yasser : sur WhatsApp',
+      hand: { t: 'Pour le vrai Yasser', lead: 'Ce que je lui transmets, modifiable :', wa: 'Envoyer sur WhatsApp', form: 'Formulaire de contact', stay: 'Continuer avec l’IA', wait: 'Il répond lui-même, au plus tard le jour ouvré suivant.', qs: 'Mes questions : ', label: 'Message pour Yasser' },
+      rate: { up: 'Utile', down: 'Pas utile', ask: 'Cette réponse vous a aidé ?', thanks: 'Merci, c’est noté.' },
+      jobs: ['Choisir une formule pour mon projet', 'M’expliquer cette page', 'Un indice pour un jeu'],
       err: 'La réponse n’est pas arrivée. Votre message est toujours là.',
       slow: 'Trop de messages d’un coup. Patientez une minute, puis réessayez.',
       off: 'Le chat est en pause. Écrivez-nous sur WhatsApp : réponse le jour ouvré suivant.',
@@ -70,7 +75,11 @@
       here: 'You are on: ',
       pill: 'Talk to Yasser', name: 'Yasser', fresh: 'New conversation', close: 'Close',
       ph: 'Ask your question…', send: 'Send', think: 'Yasser is thinking…',
-      hello: 'Hey. A question about this page, a lesson, a game or your project? Go ahead.',
+      hello: 'Hi, this is Yasser’s AI version. I can help you pick a package for your project, understand a lesson, or get unstuck in a game without spoilers. For the real Yasser, use WhatsApp.',
+      ai: 'AI', real: 'The real Yasser: on WhatsApp',
+      hand: { t: 'For the real Yasser', lead: 'What I pass on to him (you can edit it):', wa: 'Send on WhatsApp', form: 'Contact form', stay: 'Keep going with the AI', wait: 'He answers himself, by the next working day.', qs: 'My questions: ', label: 'Message for Yasser' },
+      rate: { up: 'Helpful', down: 'Not helpful', ask: 'Did this answer help?', thanks: 'Thanks, noted.' },
+      jobs: ['Pick a package for my project', 'Explain this page to me', 'A hint for a game'],
       err: 'The answer didn’t arrive. Your message is still here.',
       slow: 'Too many messages at once. Wait a minute, then try again.',
       off: 'The chat is paused. Message us on WhatsApp: we reply the next working day.',
@@ -91,7 +100,11 @@
       here: 'أنت الآن في: ',
       pill: 'كلّم ياسر', name: 'ياسر', fresh: 'محادثة جديدة', close: 'إغلاق',
       ph: 'اكتب سؤالك…', send: 'إرسال', think: 'ياسر يفكّر…',
-      hello: 'أهلاً. عندك سؤال عن هذه الصفحة أو درس أو لعبة أو مشروعك؟ تفضّل.',
+      hello: 'أهلاً، هذه نسخة ياسر بالذكاء الاصطناعي. أساعدك في اختيار باقة لمشروعك، أو فهم درس، أو التقدّم في لعبة من دون حرق الحلّ. لياسر الحقيقي: واتساب.',
+      ai: 'ذكاء اصطناعي', real: 'ياسر الحقيقي: على واتساب',
+      hand: { t: 'إلى ياسر الحقيقي', lead: 'هذا ما سأنقله إليه، ويمكنك تعديله:', wa: 'أرسل على واتساب', form: 'نموذج التواصل', stay: 'أكمل مع الذكاء الاصطناعي', wait: 'يردّ بنفسه، في يوم العمل التالي على الأكثر.', qs: 'أسئلتي: ', label: 'رسالة إلى ياسر' },
+      rate: { up: 'مفيد', down: 'غير مفيد', ask: 'هل أفادك هذا الردّ؟', thanks: 'شكراً، سُجّل.' },
+      jobs: ['اختيار باقة لمشروعي', 'اشرح لي هذه الصفحة', 'تلميح للعبة'],
       err: 'لم يصل الردّ. رسالتك ما زالت هنا.',
       slow: 'رسائل كثيرة دفعة واحدة. انتظر دقيقة ثم أعد المحاولة.',
       off: 'الدردشة متوقّفة الآن. راسلنا على واتساب، نردّ في يوم العمل التالي.',
@@ -158,7 +171,7 @@
   /* ---------- memory: this device, 7 days ---------- */
   var mem = (function () {
     try { var v = JSON.parse(W.localStorage.getItem(KEY) || 'null'); if (v && v.m && Date.now() - (v.t || 0) < DAYS * 864e5) return v; } catch (e) {}
-    return { t: Date.now(), m: [], memo: '' };
+    return { t: Date.now(), m: [], memo: '', st: {} };
   })();
   // where a button of his reply leads (api/yasser.js GO), in the page's language where the page has one
   function goHref(g) {
@@ -201,7 +214,9 @@
     var head = el.head = mk('div', 'nc-head', pan);
     mk('span', 'nc-face nc-face--head', head).setAttribute('aria-hidden', 'true');
     var hb = mk('div', 'nc-hb', head);
-    var h = mk('h2', 'nc-h', hb, s('name')); h.id = 'nc-h'; mk('span', '', h, ' · 夜').setAttribute('aria-hidden', 'true');
+    // honest about what it is (owner's architect pass, 2026-12-14): « Yasser · IA », and where the real one answers
+    var h = mk('h2', 'nc-h', hb, s('name') + ' · ' + s('ai')); h.id = 'nc-h';
+    mk('p', 'nc-real', hb, s('real'));
     el.ctx = mk('p', 'nc-ctx', hb);
     el.fresh = mk('button', 'nc-hbtn nc-fresh', head); el.fresh.type = 'button'; el.fresh.setAttribute('aria-label', s('fresh')); el.fresh.title = s('fresh');
     el.fresh.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>';
@@ -265,11 +280,55 @@
           if (g === 'whatsapp') { a.target = '_blank'; a.rel = 'noopener'; } else a.addEventListener('click', function () { hide(false); });
         });
       }
+      if (x.r === 'y' && i === lastY && !busy) {
+        if (x.h && !x.h.done) handCard(x); else if (x.j) rateRow(x);
+      }
     });
     if (busy) el.live = bubble('y is-think', s('think'));
     else if (pending()) errRow(lastErr || 'err');
     chips();
     el.log.scrollTop = el.log.scrollHeight;
+  }
+  /* ---------- the handoff: his notes + last questions, editable, then WhatsApp or the form ---------- */
+  function lastQs() { return mem.m.filter(function (x) { return x.r === 'u'; }).slice(-3).map(function (x) { return x.c; }); }
+  function brief() {
+    var qs = lastQs(), h = s('hand');
+    return ((mem.memo ? mem.memo + '\n\n' : '') + (qs.length ? h.qs + '\n- ' + qs.join('\n- ') : '')).slice(0, 900);
+  }
+  function handCard(x) {
+    var h = s('hand'), box = mk('div', 'nc-hand' + (x.h.now ? ' is-now' : ''), el.log);
+    box.setAttribute('role', 'group'); box.setAttribute('aria-label', h.t);
+    mk('p', 'nc-hand-t', box, h.t);
+    mk('p', 'nc-hand-lead', box, h.lead);
+    var ta = mk('textarea', 'nc-hand-in', box); ta.rows = 5; ta.maxLength = 900; ta.value = x.h.text || brief(); ta.setAttribute('aria-label', h.label);
+    var row = mk('div', 'nc-hand-row', box);
+    var wa = mk('a', 'nc-gobtn nc-gobtn--hand', row, h.wa); wa.target = '_blank'; wa.rel = 'noopener';
+    var href = function () { wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(s('brief') + '\n' + ta.value); };
+    href();
+    ta.addEventListener('input', function () { x.h.text = ta.value; href(); save(); });
+    wa.addEventListener('click', function () { report('handoff_wa', { why: x.h.why, job: x.j }); x.h.done = 1; save(); setTimeout(render, 0); });
+    var f = mk('a', 'nc-gobtn nc-gobtn--alt', row, h.form); f.href = el.tabHref || goHref('apercu');
+    f.addEventListener('click', function () { report('handoff_form', { why: x.h.why, job: x.j }); x.h.done = 1; save(); hide(false); });
+    var stay = mk('button', 'nc-hand-stay', row, h.stay); stay.type = 'button';
+    stay.addEventListener('click', function () { report('handoff_stay', { why: x.h.why, job: x.j }); x.h.done = 1; save(); render(); el.input.focus({ preventScroll: true }); });
+    mk('p', 'nc-hand-wait', box, h.wait);
+  }
+  // under his last reply: was it useful? one tap, one log line, then a thank-you in its place
+  function rateRow(x) {
+    var r = s('rate'), row = mk('div', 'nc-rate', el.log);
+    if (x.rt) { mk('span', '', row, r.thanks); return; }
+    row.setAttribute('role', 'group'); row.setAttribute('aria-label', r.ask);
+    ['up', 'down'].forEach(function (v) {
+      var b = mk('button', 'nc-rate-b', row, r[v]); b.type = 'button';
+      b.addEventListener('click', function () { x.rt = v; save(); report('rate', { val: v, job: x.j }); render(); });
+    });
+  }
+  // a fire-and-forget event for the logs: the panel's taps, never the conversation
+  function report(event, o) {
+    try {
+      var b = { event: event, page: kind(), lang: lang() }; for (var k in o) if (o[k] != null) b[k] = o[k];
+      fetch('/api/yasser', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).catch(function () {});
+    } catch (e) {}
   }
   function errRow(k) {
     var box = mk('div', 'nc-err', el.log); box.setAttribute('role', 'status');
@@ -286,14 +345,18 @@
   }
   function chips() {
     el.chips.textContent = '';
-    if (busy || pending()) { el.chips.hidden = true; return; }
+    var lastT = mem.m.filter(function (x) { return x.r !== 'p'; }).pop();
+    // busy, a question waiting, or the handoff card open: the card (or the retry) is the one thing to do
+    if (busy || pending() || (lastT && lastT.h && !lastT.h.done)) { el.chips.hidden = true; return; }
     el.chips.hidden = false;
     var c = s('chips'), k = kind(), list = c[k] || c.any;
     var last = mem.m.filter(function (x) { return x.r !== 'p'; }).pop();   // a page mark doesn't hide his follow-ups
     if (last && last.r === 'y' && last.n && last.n.length) list = last.n;   // his own follow-ups, fitted to the talk
+    if (last && last.r === 'y' && last.s) list = s('jobs');   // two turns off his three jobs: offer them again
+    var clar = last && last.r === 'y' && last.o === 'clarify';
     list.forEach(function (q) {
-      var b = mk('button', 'nc-chip', el.chips, q); b.type = 'button';
-      b.addEventListener('click', function () { ask(q); });
+      var b = mk('button', 'nc-chip' + (clar ? ' nc-chip--pick' : ''), el.chips, q); b.type = 'button';
+      b.addEventListener('click', function () { if (clar) report('clarify_pick', { job: last.j }); ask(q); });
     });
     if (el.tab && el.tabHref) { var f = mk('a', 'nc-chip', el.chips, s('form')); f.href = el.tabHref; f.addEventListener('click', function () { hide(false); }); }
     var h = mk('a', 'nc-chip nc-chip--wa', el.chips, s('human'));
@@ -328,7 +391,7 @@
     if (busy || !pending()) return;
     busy = true; lastErr = ''; el.form.setAttribute('aria-busy', 'true'); el.log.setAttribute('aria-busy', 'true'); render();   // the log is read once the line is whole, not piece by piece
     emit({ state: 'think' });
-    var body = JSON.stringify({ history: history(), page: kind(), lang: lang(), title: title(), note: note(), memo: mem.memo || '', chat: true, stream: true });
+    var body = JSON.stringify({ history: history(), page: kind(), lang: lang(), title: title(), note: note(), memo: mem.memo || '', state: mem.st || {}, chat: true, stream: true });
     var ctl = W.AbortController ? new AbortController() : null, timer = 0;
     var arm = function () { clearTimeout(timer); timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000); };   // 20 s of silence, not 20 s in all
     arm();
@@ -366,7 +429,13 @@
         var turn = { r: 'y', c: line };
         if (res.go && res.go.length) turn.g = res.go.slice(0, 2);
         if (res.next && res.next.length) turn.n = res.next.slice(0, 2);
-        mem.m.forEach(function (x) { delete x.g; delete x.n; });   // only the last reply keeps its buttons and follow-ups
+        // the router's outcome (api/_chatflow.js): the job, clarify or handoff, and the state that comes back next turn
+        if (res.job) turn.j = res.job;
+        if (res.outcome && res.outcome !== 'answer') turn.o = res.outcome;
+        if (res.handoff && res.handoff.why) turn.h = { why: String(res.handoff.why).slice(0, 20), now: !!res.handoff.now };
+        if (res.steer) turn.s = 1;
+        if (res.state && typeof res.state === 'object') mem.st = res.state;
+        mem.m.forEach(function (x) { delete x.g; delete x.n; delete x.s; if (x.h) x.h.done = 1; });   // only the last reply keeps its buttons, follow-ups and card
         mem.m.push(turn);
         if (typeof res.memo === 'string') mem.memo = res.memo.slice(0, 320);
         save();
@@ -413,7 +482,7 @@
     el.pill.addEventListener('click', function () { open ? hide(true) : show(); });
     el.close.addEventListener('click', function () { hide(true); });
     el.scrim.addEventListener('click', function () { hide(true); });
-    el.fresh.addEventListener('click', function () { mem.m = []; mem.memo = ''; fails = 0; lastErr = ''; save(); render(); el.input.focus({ preventScroll: true }); });
+    el.fresh.addEventListener('click', function () { mem.m = []; mem.memo = ''; mem.st = {}; fails = 0; lastErr = ''; save(); render(); el.input.focus({ preventScroll: true }); });
     el.form.addEventListener('submit', function (e) { e.preventDefault(); var q = el.input.value; if (!q.trim() || busy) return; el.input.value = ''; grow(); clearTimeout(listenT); listening = false; ask(q); });
     el.input.addEventListener('input', function () {
       grow();
@@ -467,7 +536,7 @@
       clearTimeout(roll); roll = setTimeout(function () { el.root.classList.remove('is-rolling'); }, 700);
     };
     W.addEventListener('scroll', function () { fold(); rolling(); lift(); clearTimeout(settle); settle = setTimeout(lift, 100); }, { passive: true });
-    W.addEventListener('resize', function () { beside(); lift(); room(); }, { passive: true });
+    W.addEventListener('resize', function () { lift(); room(); }, { passive: true });
     room(); W.addEventListener('load', room);
     // a card that arrives on its own (the cookie card, 25 s in or on the second page) is a child of the body: the launcher
     // steps above it at once, with no scroll needed (2026-12-08: it sat on the card until the visitor scrolled)
@@ -475,12 +544,10 @@
     var tick = function () {
       var q = playing();
       if (q !== el.root.classList.contains('is-quiet')) el.root.classList.toggle('is-quiet', q);
-      beside(); lift();
+      lift();
     };
     tick(); setInterval(tick, 1000);
     if (W.MutationObserver) new MutationObserver(tick).observe(html, { attributes: true, attributeFilter: ['class'] });
-    // the dock (cast.js) arrives a moment after load: seat the launcher beside it as it appears, not on the next tick
-    if (W.MutationObserver) new MutationObserver(function () { if (!dockSeen && d.querySelector('.cast-dock')) beside(); }).observe(d.body, { childList: true });
   }
   // above any bar fixed to the bottom of the screen under the launcher's corner (the phone's « Accès rapide » tabs, the
   // Studio's bar, a cookie card, the arcade's controls): the corner is probed, so a bar added later is found too; pages
@@ -493,25 +560,9 @@
   function fixedOf(e) {
     for (var i = 0; e && e !== d.body && e !== html && i < 10; i++, e = e.parentElement) {
       if (el.root.contains(e)) return null;
-      if (e.classList && e.classList.contains('cast-dock')) return null;   // the dock sits beside the launcher, not under it
       var cs = getComputedStyle(e); if (cs.position === 'fixed' || (cs.position === 'sticky' && cs.bottom !== 'auto')) return e;   // a bottom-sticky bar, not a top-sticky block passing the corner
     }
     return null;
-  }
-  // beside the dock figure (cast.js, from 960 px): its buttons' box, read whenever the dock steps in or out
-  var dockSeen = null;
-  function beside() {
-    var dk = d.querySelector('.cast-dock');
-    if (dk && dk !== dockSeen && W.MutationObserver) { dockSeen = dk; new MutationObserver(beside).observe(dk, { attributes: true, attributeFilter: ['class', 'hidden'] }); new MutationObserver(beside).observe(dk, { childList: true, subtree: true }); }
-    var on = false, off = 0;
-    if (dk && innerWidth >= 960 && !dk.hidden && !dk.classList.contains('is-away')) {
-      var lo = Infinity, hi = -Infinity;
-      [].forEach.call(dk.querySelectorAll('button,a[href]'), function (b) { var r = b.getBoundingClientRect(); if (r.width && r.height) { lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); } });
-      if (hi > lo) { on = true; off = Math.round(rtl() ? hi + 10 : innerWidth - lo + 10); }
-    }
-    var v = off + 'px';
-    if (on !== el.root.classList.contains('is-beside')) el.root.classList.toggle('is-beside', on);
-    if (on && el.root.style.getPropertyValue('--nc-beside') !== v) el.root.style.setProperty('--nc-beside', v);
   }
   // and room at the foot of the page (same pick): on a page with no bottom bar, the last block of the page grows by the
   // launcher's height, in its own colour, so the last line, a counter or a footer link is never left under it
@@ -533,7 +584,6 @@
     var tb = tabOn();
     if (tb !== el.root.classList.contains('is-tabbed')) { el.root.classList.toggle('is-tabbed', tb); room(); }
     var up = 0, vw = innerWidth, vh = innerHeight, w = Math.min(230, vw - 32), x0 = rtl() ? 16 : vw - 16 - w, x1 = x0 + w;
-    if (el.root.classList.contains('is-beside')) { var pr = el.pill.getBoundingClientRect(); if (pr.width) { x0 = pr.left; x1 = pr.right; } }
     var seen = [];
     var take = function (b) {
       if (!b || seen.indexOf(b) >= 0) return; seen.push(b);
