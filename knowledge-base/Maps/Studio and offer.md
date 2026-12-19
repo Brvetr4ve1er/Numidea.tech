@@ -17,7 +17,7 @@ Numidea Labs is a development studio in Bordj Bou Arréridj, Algeria, that desig
 | Languages | French (default), English, Arabic with a mirrored right-to-left layout | README.md › Features |
 | Reply time | Within 24 working hours, in French, English or Arabic | README.md › Contact |
 | Time zone | UTC+1 (Paris time in winter, one hour less in summer) | index.html › #contact (contact.vTz) |
-| Contact | hamissemohamedyasser@gmail.com, WhatsApp +213 672 41 25 78 | README.md › Contact |
+| Contact | hamissemedyasser@numedialab.dev, WhatsApp +213 672 41 25 78 | README.md › Contact |
 
 - The contact address is a personal Gmail; a mailbox on the studio's own domain is an open owner item (OWNER-CONTENT.md › 5).
 - `check.mjs` fails if any mailto or JSON-LD email on the site differs from the one contact address (README.md › Commands; scripts/check.mjs › block 8g, "One contact address everywhere").
