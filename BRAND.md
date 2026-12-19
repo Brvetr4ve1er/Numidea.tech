@@ -4328,31 +4328,12 @@ The whole-site audit's fix plan, by page. Each line is a rule the page keeps now
   left empty. The masters (HUB_STUDIO_DIR) still carry the number: retouch
   them the same way before `build-hub-img.mjs` runs again.
 
-## Legacy theme: /classique/ (owner, 2026-11-28)
+## Legacy theme: retired (owner, 2026-12-18)
 
-The owner asked for « a button at the very top called LEGACY THEME, so clients who do not want my identity see the default
-page, clean and professional ». The main pages (home, price guide, case pages, in the three languages) open with a 28 px
-band (`.idbar`) holding one link, labelled « LEGACY THEME » in every language (the owner's name for it; its accessible
-name is translated, `identity.legacyAria`). It leads to `classique/`: the same pages as they were live at 9c3f0d6
-(2026-11-26), navy and brass (Arcanum) or paper and brass (Daylight), headings in Cinzel and the swash in Cinzel
-Decorative. That is the one place Cinzel stays outside the Lanterne, by the owner's explicit choice. The choice is
-remembered (`numidea-identity` = `classique`, stored by classique/'s head script from `?identity=classique`); while it
-is stored, every main page sends the visitor to its twin before the first paint. classique/'s own band, « Identité
-Numidea », goes back with `?identity=numidea`, which clears it. The light/dark toggle keeps meaning light or dark
-inside either identity (same `numidea-theme` key).
-
-classique/ is frozen: `scripts/freeze-classique.mjs` wrote it once from git and nothing rebuilds it. It is never
-edited except for the band, the two Lanterne strings (`nav.librairie`, `work.own`), today's Google tag and consent
-card (shared `assets/carry.js`) and the cache stamp. Everything it shares with the main site by path (fonts,
-captures, client logos, scene/app.js…) is held to its frozen bytes by check.mjs 8i (`scripts/classique-manifest.json`):
-change one of those files and freeze the 9c3f0d6 copy into classique/ instead. The pages are noindex, follow, with a
-canonical to the main page, no hreflang and no structured data, and are not in the sitemap.
-
-The rule: the band is the first focusable thing after the skip link on every main page and on every classique page,
-it never moves into a menu, and it carries no art or character. It is 28 px on a desktop and 45 px on a phone or a
-touch screen (`(max-width:680px),(pointer:coarse)`), so its link is a 44 px tap target; its label uses the type scale
-(`--fs-micro`) and its hover lives under `@media (hover:hover)` (design-check). The navbar offset reads `--idbar-h`,
-never a literal.
+The « LEGACY THEME » band and its frozen copy of the site (`classique/`, 2026-11-28) are gone: the owner chose one studio
+front door, `/`. Every `/classique/…` address answers a permanent redirect to the same path on the main site
+(vercel.json), and the home, price guide and case pages drop a `numidea-identity` choice stored before then. Cinzel now
+lives on the Lanterne only.
 
 ## Yasser alive: the portrait in the game menu (2026-11-28)
 

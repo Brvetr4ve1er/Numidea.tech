@@ -80,6 +80,16 @@
       "permanent": true
     },
     {
+      "source": "/classique",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/classique/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
       "source": "/shop",
       "destination": "https://tr4velerz.studio/?from=numidea",
       "permanent": false

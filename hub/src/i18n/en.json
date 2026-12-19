@@ -1,7 +1,7 @@
 {
   "ui": {
-    "title": "Web and software studio in Bordj Bou Arréridj | Numidea Labs",
-    "desc": "Numidea Labs, a studio in Bordj Bou Arréridj: sites, apps, automations and identities, designed and coded by the same hands. The Preview is free.",
+    "title": "The Workshop, the creative studio | Numidea Labs",
+    "desc": "Behind the scenes at Numidea Labs: brands, illustrations, characters and client files. Prices, the Preview and contact: at the main door.",
     "skip": "Skip to content",
     "ogAlt": "Numidea Labs — the studio: an illustration of a rooftop at dawn, a man with his coffee cup and a black cat"
   },
@@ -34,13 +34,13 @@
     "skipL": "Skip the intro"
   },
   "hero": {
-    "kicker": "/ WEB AND SOFTWARE STUDIO · BORDJ BOU ARRÉRIDJ · FR·EN·AR",
-    "h1a": "Your idea.",
-    "h1b": "One pair of hands.",
-    "h1c": "Your product.",
-    "sub": "Sites, apps, automations and identities, designed and coded by the same hands. The Preview: your homepage, before you pay.",
-    "cta1": "Request my free Preview",
-    "cta2": "Estimate my project",
+    "kicker": "/ THE WORKSHOP · THE CREATIVE STUDIO · BORDJ BOU ARRÉRIDJ",
+    "h1a": "Brands.",
+    "h1b": "Images.",
+    "h1c": "Stories.",
+    "sub": "This is where the studio shows how it creates: identities, illustrations, characters and client files, piece by piece. To order a website, use the main door.",
+    "cta1": "See the work",
+    "cta2": "The main door",
     "aside": "tired eyes. big ideas.",
     "mood": "/ TODAY’S MOOD",
     "live": "● LIVE",
@@ -726,9 +726,9 @@
     "winAlt": "Kūro sits on a stack of folded notes by a night window, beside a red stamp and a coffee."
   },
   "contact": {
-    "kicker": "/ 11 · LET’S TALK · IN WRITING",
-    "title": "The door is open. Write.",
-    "lead": "Pick your channel. A reply the next working day. The Preview itself is ready five working days after your content arrives.",
+    "kicker": "/ 11 · TO ORDER",
+    "title": "A project? This way.",
+    "lead": "Quotes, the free Preview and contact all happen on the studio’s home page: one address to remember. A reply the next working day.",
     "hours": "Sunday–Thursday, 9am–6pm · messages only: the Preview video call is set by message",
     "waK": "WHATSAPP · +213 672 41 25 78",
     "wa": "WhatsApp",
@@ -740,7 +740,9 @@
     "sign": "hi.",
     "aside": "Kūro reads the messages too.",
     "place": "THE DOOR",
-    "sceneAlt": "The workshop door open at night: Yasser, in the doorway, holds up a sign; Kūro waits on the step."
+    "sceneAlt": "The workshop door open at night: Yasser, in the doorway, holds up a sign; Kūro waits on the step.",
+    "main": "Go to the main door",
+    "mainK": "NUMEDIALAB.DEV · THE MAIN DOOR"
   },
   "doors": {
     "aria": "Three ways into the studio",
@@ -749,8 +751,8 @@
     "a": {
       "k": "01 · THE DAY",
       "t": "I want a website",
-      "d": "A free Preview before you pay, published prices, delivered work, a direct line.",
-      "go": "Request my free Preview",
+      "d": "Published prices, a free Preview before you pay, a direct line: it all happens at the studio’s main door.",
+      "go": "Go to the main door",
       "preview": "The Preview",
       "pricing": "Prices",
       "work": "The work",
@@ -778,7 +780,7 @@
       "buyBrand": "your brand",
       "buyWeb3": "web3"
     },
-    "title": "Three doors. Which one is yours?"
+    "title": "Where to start?"
   },
   "start": {
     "kicker": "/ START HERE",

@@ -468,10 +468,9 @@ const html = withCsp(withGtag(`<!DOCTYPE html>
      applied (slow network: the 1.5 s backstop), the baked French is shown
      left to right; lang keeps the chosen language, so page-i18n.js still
      applies it when it arrives.
-     LEGACY THEME (2026-11-28): first, the identity the home page's head script
-     explains: a stored 'numidea-identity' of classique sends this page to its
-     frozen twin, ../classique/scene/; ?identity=numidea clears it. -->
-<script>(function(){var iu;try{iu=new URL(location.href);if(iu.searchParams.get('identity')==='numidea'){localStorage.removeItem('numidea-identity');iu.searchParams.delete('identity');history.replaceState(null,'',iu.pathname+iu.search+iu.hash);}else if(localStorage.getItem('numidea-identity')==='classique'){location.replace('../classique/scene/'+location.search+location.hash);return;}}catch(e){}
+     First, a legacy-theme choice stored before classique/ was removed
+     (2026-12-18) is dropped, as on the home page. -->
+<script>(function(){var iu;try{localStorage.removeItem('numidea-identity');iu=new URL(location.href);if(iu.searchParams.has('identity')){iu.searchParams.delete('identity');history.replaceState(null,'',iu.pathname+iu.search+iu.hash);}}catch(e){}
 var d=document.documentElement,T=${JSON.stringify(THEMES)},V=${JSON.stringify(VOID)},G=${JSON.stringify(LIGHT)},L=['fr','en','ar'],th='arcanum',l='fr',q=null;
 try{q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase()||null;}catch(e){}
 var st=null;try{st=localStorage.getItem('numidea-theme');l=localStorage.getItem('numidea-lang')||l;}catch(e){}
@@ -511,8 +510,6 @@ if(!i||!i.complete||!i.naturalWidth)return;i.style.viewTransitionName='case-shot
 </head>
 <body>
 <a class="skip" href="#sheets" ${T('ui.skip')}>${esc(ui('skip'))}</a>
-<!-- LEGACY THEME (the home page's: see index.html), before the masthead -->
-<nav class="idbar" aria-label="${esc(ui('nav'))}" ${T('ui.nav', '-aria')}><a class="idbar-a" href="../classique/scene/?identity=classique" aria-label="${esc(ui('legacyAria'))}" ${T('ui.legacyAria', '-aria')}><span lang="en">LEGACY THEME</span></a></nav>
 
 <!-- the home page's masthead, on this page's sheet: the wordmark and where
      you are, the home page's sections from 1360px (where they fit beside
