@@ -576,3 +576,21 @@ main:focus{outline:none}   /* focused by the skip link (tabindex=-1), not a cont
   .motion-btn{padding:0;width:44px;justify-content:center}
   .motion-tx{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+
+/* ═══ HUD bar (owner, 2026-12-18: "update them all to the new hud model"): la Galerie's chrome, as on every other
+   section (assets/bar/bar.css styles .nlb-hud and its .cmd-bar doors; hud-fx adds the live layer). The page below
+   keeps its pixel console; only the bar changes: night ink, scanlines, mono capitals at 14px, amber corner brackets. */
+.nav.nlb-hud,.nav.nlb-hud.stuck{background:#16141A repeating-linear-gradient(0deg,transparent 0 2px,#E4DACB08 2px 3px);border-bottom:1px solid color-mix(in srgb,#E4DACB 22%,transparent);color:#E4DACB;--nlb-on:#16141A}
+.nav.nlb-hud::before,.nav.nlb-hud::after{content:"";position:absolute;bottom:-1px;left:6px;width:14px;height:14px;border:solid #F0B05A;border-width:0 0 2px 2px;pointer-events:none}
+.nav.nlb-hud::after{left:auto;right:6px;border-width:0 2px 2px 0}
+.nlb-hud .brand{font:600 .875rem/1 var(--mono);letter-spacing:.14em;color:#E4DACB}
+.nlb-hud .brand span{color:#F0B05A}
+.nlb-hud .nav-links{column-gap:2px;font:inherit;line-height:normal;align-items:center}
+.nlb-hud .nav-links .cmd-slab{color:#A89B8B}
+.nlb-hud .nav-end .btn{font:500 .875rem/1 var(--mono);letter-spacing:.12em;min-height:44px;border-radius:0;box-shadow:none}
+.nlb-hud .nav-end .btn--primary{background:#F0B05A;color:#16141A;border:1px solid #F0B05A}
+.nlb-hud .nav-end .btn--ghost{background:transparent;color:#E4DACB;border:1px solid color-mix(in srgb,#E4DACB 22%,transparent)}
+@media (hover:hover){
+  .nlb-hud .nav-end .btn--primary:hover{background:transparent;color:#F0B05A;text-shadow:1px 0 #5FE3D6,-1px 0 #D9406E}
+  .nlb-hud .nav-end .btn--ghost:hover{border-color:#F0B05A;color:#F0B05A}
+}

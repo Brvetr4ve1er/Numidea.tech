@@ -1,0 +1,41 @@
+/* assets/bar/hud-fx.css — the HUD bar's live layer (owner, 2026-12-18: the bar "feels like it's lacking something").
+   La Galerie's chrome is alive: numbered channels, codes that decode, a readout, a light that passes. The bar had
+   the colours and none of the life. This sheet comes after the page is idle (carry.js, bar.js), so it costs no
+   first load; nothing here moves a word on arrival. Every HUD bar: the home's .navbar, the Studio's .st-nav, the
+   Librairie's .mast, the sections' .nlb-hud. No motion under reduced motion or the comfort switch « moins de
+   mouvement »; no numbers in Arabic glyph runs (the doors keep their words). */
+:is(.navbar,.st-nav,.mast,.nlb-hud){--hx-a:#F0B05A;--hx-c:#5FE3D6;--hx-h:#D9406E}
+
+/* channel numbers: 01–05 over each door, as la Galerie numbers its series (decoration, out of the reading) */
+:is(.navbar,.st-nav,.mast,.nlb-hud) .cmd-bar{counter-reset:hx}
+:is(.navbar,.st-nav,.mast,.nlb-hud) .cmd-bar .cmd-slab{counter-increment:hx}
+:is(.navbar,.st-nav,.mast,.nlb-hud) .cmd-bar .cmd-slab>span:last-child::before{content:"0" counter(hx) / "";position:absolute;top:1px;inset-inline-start:var(--s-3,12px);font:500 .75rem/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.1em;color:var(--hx-c);opacity:.6;transition:opacity .2s,color .2s}
+:is(.navbar,.st-nav,.mast,.nlb-hud) .cmd-bar .cmd-slab:is(:hover,[aria-current])>span:last-child::before{opacity:1;color:var(--hx-a)}
+
+/* the readout on the bar's bottom rule: where you are, Algiers time, a live mark (hud-fx.js writes it) */
+.hx-tick{position:absolute;z-index:2;bottom:0;inset-inline-end:28px;transform:translateY(50%);display:flex;gap:.6em;align-items:center;padding:0 6px;background:#16141A;color:var(--hx-c);font:500 .75rem/1.5 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;pointer-events:none;direction:ltr}
+.hx-tick b{font-weight:500;color:#E4DACB}
+.hx-tick i{font-style:normal;color:var(--hx-a)}
+.mast>.hx-tick{display:none}   /* the Librairie masthead is two full rows: no free rule for it */
+@media (max-width:1099px){.hx-tick{display:none}}
+
+/* the light that passes: one slow scan across the bar every few seconds */
+.hx-sweep{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.hx-sweep::before{content:"";position:absolute;inset:0 auto 0 0;width:22%;background:linear-gradient(90deg,transparent,#5FE3D612 45%,#F0B05A1f 55%,transparent);mix-blend-mode:screen;transform:translateX(-110%);animation:hx-sweep 11s cubic-bezier(.5,0,.5,1) 2s infinite}
+@keyframes hx-sweep{0%{transform:translateX(-110%)}22%,100%{transform:translateX(560%)}}
+
+/* the wordmark glitches now and then, as the seal does on la Galerie */
+:is(.navbar .logo .wm-t,.st-nav .st-wm__t,.mast .st-wm__t,.nlb-hud :is(.wm-t,.ct-home,.c-home),.bar.nlb-hud .wm){animation:hx-gl 9s steps(1) 4s infinite}
+@keyframes hx-gl{0%,95.9%,97.6%,100%{text-shadow:none;translate:0}96%{text-shadow:2px 0 #5FE3D6,-2px 0 #D9406E;translate:1px 0}96.8%{text-shadow:-2px 0 #5FE3D6,2px 0 #D9406E;translate:-1px 0}}
+
+/* the icon buttons: la Galerie's corner brackets close in on hover, the box rule fades */
+@media (hover:hover){
+  :is(.navbar,.st-nav,.mast,.nlb-hud) :is(.jump-btn,.theme-btn,.menu-toggle,.menu-btn,.nlb-btn){background-image:linear-gradient(var(--hx-a),var(--hx-a)),linear-gradient(var(--hx-a),var(--hx-a)),linear-gradient(var(--hx-a),var(--hx-a)),linear-gradient(var(--hx-a),var(--hx-a));background-repeat:no-repeat;background-size:0 1px,1px 0,0 1px,1px 0;background-position:6px 6px,6px 6px,calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) calc(100% - 6px);transition:background-size .2s,background-position .2s,border-color .2s,color .2s}
+  :is(.navbar,.st-nav,.mast,.nlb-hud) :is(.jump-btn,.theme-btn,.menu-toggle,.menu-btn,.nlb-btn):hover{border-color:transparent!important;background-size:9px 2px,2px 9px,9px 2px,2px 9px;background-position:0 0,0 0,100% 100%,100% 100%}
+}
+/* the decoding word (hud-fx.js): keep its box while the letters run */
+.hx-run{display:inline-block;color:var(--hx-c)}
+
+@media (prefers-reduced-motion:reduce){.hx-sweep{display:none}:is(.navbar,.st-nav,.mast,.nlb-hud) *{animation:none!important}}
+html[data-calm] .hx-sweep{display:none}
+html[data-calm] :is(.navbar,.st-nav,.mast,.nlb-hud) *{animation:none!important}

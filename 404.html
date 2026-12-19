@@ -136,6 +136,9 @@
   .e404 .cta>[lang],.e404 .sr-only>[lang]{display:none}
   html[lang="fr"] .e404 :is(.cta,.sr-only)>[lang="fr"],html[lang="en"] .e404 :is(.cta,.sr-only)>[lang="en"],html[lang="ar"] .e404 :is(.cta,.sr-only)>[lang="ar"]{display:inline}
   .e404 .brand{position:fixed;top:calc(var(--s-6) + env(safe-area-inset-top));left:50%;transform:translateX(-50%)}
+  /* the HUD plate (owner, 2026-12-18: every page on the HUD model): night ink, scanlines, amber corner brackets */
+  .e404 .brand{padding:12px 20px;background:linear-gradient(#F0B05A,#F0B05A) 0 0/14px 2px,linear-gradient(#F0B05A,#F0B05A) 0 0/2px 14px,linear-gradient(#F0B05A,#F0B05A) 100% 100%/14px 2px,linear-gradient(#F0B05A,#F0B05A) 100% 100%/2px 14px,repeating-linear-gradient(0deg,transparent 0 2px,#E4DACB08 2px 3px) #16141A;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat;color:#E4DACB}
+  .e404 .brand .wm-l{color:#F0B05A}.e404 .brand .wm-kana{color:#5FE3D6}.e404 .brand .cursor{background:#F0B05A}
   /* On a short viewport the fixed brand is out of flow, so centred content
      scrolled straight underneath it — the 404 numeral vanished behind the
      wordmark at 844x390. Put the brand back in the flow and stop centring. */
