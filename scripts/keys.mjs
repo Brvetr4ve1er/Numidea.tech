@@ -191,10 +191,15 @@ const SPEC = {
   'hub/fabrique.html': { langs: ['fr', 'en', 'ar'], base: 'fr', tests: ['hits'] },
   'hub/histoire.html': { langs: ['fr', 'en', 'ar'], base: 'fr', tests: ['hits'] },
   'hub/banque.html': { langs: ['fr', 'en', 'ar'], base: 'fr', tests: ['hits'] },
-  'hub/bible/index.html': { langs: ['en'], tests: ['rig', 'hits'], only: "English only (the character bible, a project of the studio)" },
+  'hub/bible/index.html': { langs: ['fr'], tests: ['rig', 'hits'], only: "French (the character bible, a project of the studio; English at en/)" },
+  'hub/bible/en/index.html': { langs: ['en'], tests: ['rig', 'hits'], only: "English (the character bible; French at ../)" },
   'hub/brand/almaflow/index.html': { langs: ['fr'], tests: [], only: 'French only (a client brand book, a plate set of the Studio)' },
   'hub/brand/alliance/index.html': { langs: ['fr'], tests: [], only: 'French only (a client brand book, a plate set of the Studio)' },
   'hub/brand/traveler/index.html': { langs: ['fr'], tests: [], only: 'French only (the codex of a personal project, a plate set of the Studio)' },
+  'hub/brand/studio/index.html': { langs: ['fr'], tests: [], only: 'French only (the Studio archive: every finished piece, small; 2026-12-18)' },
+  'hub/brand/bordjsteel/index.html': { langs: ['fr'], tests: [], only: 'French only (a client brand book, a plate set of the Studio)' },
+  'hub/brand/campagnes/index.html': { langs: ['fr'], tests: [], only: 'French only (the Studio campaign proposals, a plate set of the Studio)' },
+  // the books are French-first with an English version beside them (design sweep 04, 2026-12-13)
   'hub/brand/numidea/index.html': { langs: ['en'], tests: [], only: 'English only (the studio identity rulebook, a plate set of the Studio)' },
   'workspacehq/index.html': { langs: ['en'], tests: ['embeds'], only: 'English only (the product page)' },
   // the counter (2026-11-26): the shop's chips and cards are plain buttons; ?lang= picks the language

@@ -36,7 +36,6 @@
   var reduced = function () { return mq.matches; };
   var pad = function (i) { return (i < 9 ? '0' : '') + (i + 1); };
   var N = pad(n - 1);
-  var rtl = document.documentElement.getAttribute('dir') === 'rtl';
 
   /* the cards and the index, from the articles */
   var titleOf = function (a) { var t = a.querySelector('.ws-t'); return t ? t.textContent : a.id; };
@@ -87,56 +86,25 @@
   root.classList.add('ws--on');
   nav.hidden = false; crt.hidden = false; if (ctl) ctl.hidden = false;
 
-  var S = { roll: 0, target: 0, hover: -1, lifts: cards.map(function () { return 0; }), cw: 400, ch: 260, front: -1 };
+  var S = { roll: 0, target: 0, cw: 400, ch: 260, front: -1 };
   var STEP = 30;   // vh of page scroll per project (the owner's "more compact", 2026-12-07)
 
-  /* where card k sits: the owner's cardPose, without the wrap (the page scroll runs one way) */
-  function pose(k) {
-    var s = k - S.roll, y, z, rot;
-    if (s >= 0) { y = -s * 0.15 - s * s * 0.003; z = -s * 0.15; rot = Math.min(s, 1) * 13; }
-    else { y = -s * 0.75; z = -s * 0.04; rot = 0; }
-    var h = S.hover, lift = h >= 0 ? S.lifts[h] : 0;
-    if (h >= 0 && lift > 0) {
-      if (k === h) { rot *= 1 - lift; y -= lift * 0.1; z += lift * 0.08; }
-      else if (s < h - S.roll) y += lift * 0.62;
-      else y -= lift * 0.05;
-    }
-    var back = n - 1.6;
-    var op = s < -1 ? Math.max(0, (s + 1.6) / 0.6) : s > back - 1.5 ? Math.max(0, (back - s) / 1.5) : 1;
-    return { y: y, z: z, rot: rot, op: op, s: s };
-  }
+  /* restraint pass (2026-12-13, owner: "Claude's picks"): the slanted 3D pile, the hover lift and the monitor's
+     HUD are gone. The stage shows one flat capture, the chosen project's, as large as the screen allows;
+     the page scroll still walks the projects while the section is pinned, and the index and dossier stay. */
   function size() {
     var w = stage.clientWidth, h = stage.clientHeight;
-    S.cw = Math.max(160, Math.min(w * 0.86, (h * 0.58 * 16) / 10));
-    var tab = Math.max(18, Math.round(S.cw * 0.055));
+    var tab = 30;
+    S.cw = Math.max(160, Math.min(w, ((h - tab) * 16) / 10));
     S.ch = S.cw * 10 / 16 + tab;
     crt.style.setProperty('--ws-cw', S.cw + 'px'); crt.style.setProperty('--ws-ch', S.ch + 'px'); crt.style.setProperty('--ws-tab', tab + 'px');
     root.style.setProperty('--ws-run', 'calc(100svh + ' + ((n - 1) * STEP) + 'svh)');
   }
-  var ruler = root.querySelector('.ws-ruler i'), tc = root.querySelector('.ws-tc');
-  function place() {
-    for (var k = 0; k < n; k++) {
-      var p = pose(k), el = cards[k];
-      el.style.transform = 'translate3d(-50%,' + (p.y * S.ch).toFixed(2) + 'px,' + (p.z * S.ch).toFixed(2) + 'px) rotateX(' + (-p.rot).toFixed(2) + 'deg)';
-      el.style.opacity = p.op.toFixed(3);
-      el.style.zIndex = String(Math.round(1000 - p.s * 10));
-      el.style.visibility = p.op <= 0 ? 'hidden' : 'visible';
-      el.style.setProperty('--ws-shade', Math.min(0.4, Math.max(0, (p.s - 2) * 0.06)).toFixed(3));
-    }
-    ruler.style.setProperty('--p', (S.roll / (n - 1)).toFixed(4));
-    var t = Math.max(0, S.roll) * 7.3;
-    tc.textContent = '00:' + ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + Math.floor(t % 60)).slice(-2);
-  }
-  var ch = root.querySelector('.ws-ch'), host = root.querySelector('.ws-host');
   function show() {
-    // the dossier, the index and the HUD follow the front project only: a hovered card lifts but does not swap the dossier
-    // (it did: the panel changed height under the pointer and Préc./Suiv. jumped away from it, 2026-12-17)
     var i = Math.max(0, S.front);
-    ch.textContent = 'CH ' + pad(i) + '/' + N;
-    host.textContent = arts[i].getAttribute('data-host') || titleOf(arts[i]);
+    cards.forEach(function (c, k) { c.classList.toggle('ws-on', k === i); });
     arts.forEach(function (a, k) { a.classList.toggle('ws-now', k === i); });
     items.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-    crt.classList.toggle('ws-lifting', S.hover >= 0 && S.hover === S.front);
     var w = want >= 0 ? want : i;
     if (ctl) { ctlP.setAttribute('aria-disabled', w <= 0 ? 'true' : 'false'); ctlN.setAttribute('aria-disabled', w >= n - 1 ? 'true' : 'false'); }
   }
@@ -148,26 +116,9 @@
   var ctlP = ctl && ctl.querySelector('.ws-prev'), ctlN = ctl && ctl.querySelector('.ws-next');
   function tick() {
     raf = 0;
-    S.target = scrollTarget();
-    var e = reduced() ? 1 : 0.14;
-    S.roll += (S.target - S.roll) * e;
-    if (Math.abs(S.target - S.roll) < 0.0005) S.roll = S.target;
-    var moving = S.roll !== S.target;
-    for (var k = 0; k < n; k++) {
-      var g = k === S.hover ? 1 : 0;
-      S.lifts[k] += (g - S.lifts[k]) * (reduced() ? 1 : 0.16);
-      if (Math.abs(g - S.lifts[k]) < 0.002) S.lifts[k] = g; else moving = true;
-    }
+    S.roll = S.target = scrollTarget();
     var f = Math.min(n - 1, Math.max(0, Math.round(S.roll)));
-    if (f !== S.front) {
-      var first = S.front < 0;
-      S.front = f;
-      if (f === want) want = -1;
-      show();
-      if (!first && !reduced()) { crt.classList.remove('ws-blip'); void crt.offsetWidth; crt.classList.add('ws-blip'); }
-    }
-    place();
-    if (moving && onScreen) raf = requestAnimationFrame(tick);
+    if (f !== S.front) { S.front = f; if (f === want) want = -1; show(); }
   }
   var kick = function () { if (!raf && onScreen) raf = requestAnimationFrame(tick); };
   new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; kick(); }).observe(root);
@@ -176,10 +127,10 @@
   var drop = function (e) { if (want >= 0 && !(e.target.closest && e.target.closest('.ws-ctl,.ws-ix,.ws-card'))) { want = -1; show(); } };   // a tap on the controls is not a swipe
   window.addEventListener('wheel', drop, { passive: true });
   window.addEventListener('touchstart', drop, { passive: true });
-  window.addEventListener('resize', function () { size(); place(); kick(); });
-  if ('ResizeObserver' in window) new ResizeObserver(function () { size(); place(); }).observe(stage);
+  window.addEventListener('resize', function () { size(); kick(); });
+  if ('ResizeObserver' in window) new ResizeObserver(size).observe(stage);
 
-  /* go to project k: scroll the page to its place in the run (the scroll rolls the stack) */
+  /* go to project k: scroll the page to its place in the run */
   function go(k, instant) {
     k = Math.min(n - 1, Math.max(0, k));
     want = k === S.front ? -1 : k;
@@ -204,27 +155,9 @@
     ctlP.addEventListener('click', function () { go(at() - 1); });
     ctlN.addEventListener('click', function () { go(at() + 1); });
   }
-
-  /* the mouse lifts a card out to face you; a click on a card behind brings it to the front, on the front one opens its sheet */
-  var setLift = function (k) {
-    S.hover = k; crt.classList.toggle('ws-lifting', k >= 0 && k === S.front);   // the « Voir le projet » bubble: only the front card opens its sheet
-    cards.forEach(function (c, i) { c.classList.toggle('ws-on', i === k); });
-    kick();
-  };
+  /* a click on the capture opens the project's sheet */
   cards.forEach(function (c, k) {
-    c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') setLift(k); });
-    c.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && S.hover === k) setLift(-1); });
-    c.addEventListener('click', function () {
-      // a card behind comes to the front (with a mouse too: the hover lifted it, so this test used to open its sheet instead)
-      if (k !== S.front) { go(k); return; }
-      var a = arts[k].querySelector('h3 a'); if (a) a.click();
-    });
-  });
-  var cur = root.querySelector('.ws-cur');
-  crt.addEventListener('pointermove', function (e) {
-    if (e.pointerType !== 'mouse') return;
-    var r = crt.getBoundingClientRect();
-    cur.style.transform = 'translate(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px)';
+    c.addEventListener('click', function () { var a = arts[k].querySelector('h3 a'); if (a) a.click(); });
   });
 
   /* #w-<slug> (the proof band's client logos, an old link) selects that project */
@@ -241,5 +174,4 @@
   if (start > 0) go(start, true);
   S.roll = S.target = scrollTarget();
   tick(); show();
-  void rtl;
 })();

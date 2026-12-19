@@ -195,7 +195,7 @@ var I18N = {
   'price.lnUpTo': 'الباقة، حتى', 'price.lnStudio': 'تطبيق باقة الاستوديو', 'price.lnRush': 'معجَّل، +25%', 'price.lnTotal': 'المجموع',
   'price.tyMotion': 'موشن ديزاين', 'price.uSecs': 'ثوانٍ', 'price.uSecs.n': 'ثانية|ثانيتان|ثوانٍ|ثانية|ثانية', 'price.oAnim': 'حركات الموقع',
   'price.tyMoney': 'استشارات ومال', 'price.uCalls': 'مكالمات', 'price.uCalls.n': 'مكالمة|مكالمتان|مكالمات|مكالمة|مكالمة', 'price.oSetup': 'إعداد بمرافقتنا', 'price.oPack': 'حزمة انطلاق المستقل', 'price.oGuides': 'الأدلة والنماذج، المجموعة', 'price.lnKit': 'عُدّة المستقل المتنقّل',
-  'price.estHello': 'مرحباً، هذا مشروعي:',
+  'price.estHello': 'مرحباً، هذا مشروعي (نطاق تقديري من دليل الأسعار، وليس عرض سعر):',
   'price.paceStd': 'عادي', 'price.paceRush': 'مستعجل',
   'price.uPages': 'صفحات', 'price.uPages.n': 'صفحة|صفحتان|صفحات|صفحة|صفحة', 'price.uScreens': 'شاشات', 'price.uScreens.n': 'شاشة|شاشتان|شاشات|شاشة|شاشة', 'price.uProducts': 'منتجات', 'price.uProducts.n': 'منتج|منتجان|منتجات|منتجاً|منتج', 'price.uFlows': 'مسارات', 'price.uFlows.n': 'مسار|مساران|مسارات|مساراً|مسار', 'price.uSupports': 'عناصر', 'price.uSupports.n': 'عنصر|عنصران|عناصر|عنصراً|عنصر',
   'price.estimate': 'التقدير', 'price.weeks': 'أسابيع', 'price.weeks.n': 'أسبوع|أسبوعان|أسابيع|أسبوعاً|أسبوع',

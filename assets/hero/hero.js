@@ -138,7 +138,7 @@
   }
 
   /* 4. the letter (its greeting and its seal arrive with the preset): the button (or a tap) pulls out the contract */
-  var letter = hero.querySelector('.nh-letter');
+  var letter = document.querySelector('.nh-letter');   // in the contact section since the restraint pass (2026-12-13)
   if (letter) {
     var invB = letter.querySelector('.nh-inv-b');
     var invShut = invB.textContent;   // the button names what it does: « Voir les conditions » / « Masquer les conditions » (hero.invBx)

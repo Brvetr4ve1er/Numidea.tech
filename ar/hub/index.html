@@ -76,7 +76,7 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <a class="st-wm" href="../" data-i18n-aria="nav.home" aria-label="نوميديا لابس، الموقع" dir="ltr"><span class="st-wm__t"><span>NUMIDEA</span> <span class="st-wm__l">LABS</span></span><span class="st-wm__kana" aria-hidden="true" lang="ja">ヌミディア・ラボ</span></a>
 <nav class="st-nav__links cmd-bar" data-i18n-aria="door.aria" aria-label="التنقّل الرئيسي">
 <a class="cmd-slab" href="#work"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="door.travaux.label">الأعمال</span></a>
-<a class="cmd-slab" href="#pricing"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="door.tarifs.label">الأسعار</span></a>
+<a class="cmd-slab" href="../tarifs/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="door.tarifs.label">الأسعار</span></a>
 <a class="cmd-slab" href="lanterne/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="door.lanterne.label">الفانوس</span></a>
 <a class="cmd-slab" href="./" aria-current="page"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="door.atelier.label">الورشة</span></a>
 <a class="cmd-slab" href="#contact"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="door.contact.label">تواصل</span></a>
@@ -118,45 +118,24 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <div class="nl-abs nl-hud nl-kuro" aria-hidden="true"><div class="nl-tarot"><img class="nl-t-sky" src="../../assets/menu/tarot-sky.svg" alt="" width="150" height="255" loading="lazy" decoding="async"><span class="nl-t-rays"></span><img class="nl-t-city" src="../../assets/menu/tarot-city.svg" alt="" width="150" height="255" loading="lazy" decoding="async"><span class="nl-catw"><img class="nl-cat" data-kit="kuro" src="../../assets/kit/art/kuro/react/judge.webp" width="240" height="194" alt="" loading="lazy" decoding="async"><img class="nl-ear" src="../../assets/kit/art/kuro/react/judge-ear.webp" alt="" width="240" height="194" loading="lazy" decoding="async"></span><img class="nl-tarot-frame" src="../../assets/menu/tarot-frame.svg" alt="" width="150" height="255" loading="lazy" decoding="async"><span class="nl-t-num">VIII</span><span class="nl-t-title" data-i18n="menu.arcana">العدالة</span><span class="nl-t-foil"></span></div><span class="nl-tag"><span data-i18n="menu.kuroName">كورو</span> : <span class="nl-kuro-say" data-i18n="menu.tarifs.kuro">يدقّق</span></span></div>
 
 <nav data-i18n-aria="menu.nav" aria-label="قائمة الاستوديو"><ul class="nl-nav">
-<li><a class="nl-item l big on" href="#pricing" data-id="tarifs" data-rig="glasses" data-face="focus" data-hand="pen" data-kuro="judge" data-pose="yasser/pose/receipt" data-prop="fineliner">
+<li><a class="nl-item l big on" href="../tarifs/" data-id="tarifs" data-rig="glasses" data-face="focus" data-hand="pen" data-kuro="judge" data-pose="yasser/pose/receipt" data-prop="fineliner">
 <span class="nl-pr"><span class="nl-sh"></span><span class="nl-face"></span>
-<span class="nl-tx"><span class="nl-lab" data-i18n="menu.tarifs.label">الأسعار</span></span>
-<span class="nl-sub" data-i18n="menu.tarifs.sub">سعر ثابت، مكتوب مسبقًا</span>
+<span class="nl-tx"><span class="nl-lab" data-i18n="menu.hire.label">مشروعي</span></span>
+<span class="nl-sub" data-i18n="menu.hire.sub">الأسعار، المعاينة، التواصل</span>
 </span>
 <span class="nl-d" data-k="say" hidden data-i18n="menu.tarifs.say">السومة مكتوبة قبل ما نبداو. ما كاش مفاجآت.</span><span class="nl-d" data-k="kuro" hidden data-i18n="menu.tarifs.kuro">يدقّق</span>
 </a></li>
-<li><a class="nl-item r big wa-link" href="https://wa.me/213672412578?text=Bonjour%20Numidea%20Labs%20%E2%80%94%20j'aimerais%20parler%20d'un%20projet." data-id="contact" data-rig="smirk" data-face="grin" data-hand="phone" data-kuro="smug" data-pose="yasser/action/phone-a" data-prop="scooter" data-wa-key target="_blank" rel="noopener">
+<li><a class="nl-item r big" href="lanterne/" data-id="lanterne" data-rig="up" data-face="laugh" data-hand="palm" data-kuro="loaf" data-pose="yasser/action/pointup-a" data-prop="sketchbook">
 <span class="nl-pr"><span class="nl-sh"></span><span class="nl-face"></span>
-<span class="nl-tx"><span class="nl-lab" data-i18n="menu.contact.label">تواصل</span></span>
-<span class="nl-sub" data-i18n="menu.contact.sub">واتساب، معي مباشرة</span>
-</span>
-<span class="nl-d" data-k="say" hidden data-i18n="menu.contact.say">ما كاش وسيط. تكتبلي، وأنا اللي نردّ عليك.</span><span class="nl-d" data-k="kuro" hidden data-i18n="menu.contact.kuro">موافق</span><span class="nl-d" data-k="wa" hidden data-i18n="menu.contact.wa">السلام عليكم، أودّ الحديث معكم عن مشروع.</span>
-</a></li>
-<li><a class="nl-item l small" href="#work" data-id="travaux" data-rig="laugh" data-face="smirk" data-hand="fist" data-kuro="stamp" data-pose="yasser/action/win-a" data-prop="box-open">
-<span class="nl-pr"><span class="nl-sh"></span><span class="nl-face"></span>
-<span class="nl-tx"><span class="nl-lab" data-i18n="menu.travaux.label">الأعمال</span></span>
-<span class="nl-sub" data-i18n="menu.travaux.sub">المواقع المسلَّمة</span>
-</span>
-<span class="nl-d" data-k="say" hidden data-i18n="menu.travaux.say">مواقع حقيقية، راهي على الإنترنت. اضغط وشوف.</span><span class="nl-d" data-k="kuro" hidden data-i18n="menu.travaux.kuro">يوافق</span>
-</a></li>
-<li><a class="nl-item l small" href="../#apercu" data-id="apercu" data-rig="glance-r" data-face="scheming" data-hand="point" data-kuro="peek" data-pose="yasser/action/sketch-a" data-prop="laptop">
-<span class="nl-pr"><span class="nl-sh"></span><span class="nl-face"></span>
-<span class="nl-tx"><span class="nl-lab" data-i18n="menu.apercu.label">المعاينة</span></span>
-<span class="nl-sub" data-i18n="menu.apercu.sub">صفحتك قبل الدفع</span>
-</span>
-<span class="nl-d" data-k="say" hidden data-i18n="menu.apercu.say">الصفحة الرئيسية تاعك الأول، بالمحتوى تاعك، في 5 أيام خدمة. بلاش.</span><span class="nl-d" data-k="kuro" hidden data-i18n="menu.apercu.kuro">ينتظر</span>
-</a></li>
-<li><a class="nl-item r small" href="lanterne/" data-id="lanterne" data-rig="up" data-face="laugh" data-hand="palm" data-kuro="loaf" data-pose="yasser/action/pointup-a" data-prop="sketchbook">
-<span class="nl-pr"><span class="nl-sh"></span><span class="nl-face"></span>
-<span class="nl-tx"><span class="nl-lab" data-i18n="menu.lanterne.label">الفانوس</span></span>
-<span class="nl-sub" data-i18n="menu.lanterne.sub">الدروس</span>
+<span class="nl-tx"><span class="nl-lab" data-i18n="menu.learn.label">تعلّم</span></span>
+<span class="nl-sub" data-i18n="menu.learn.sub">دروس مجانية في الفانوس</span>
 </span>
 <span class="nl-d" data-k="say" hidden data-i18n="menu.lanterne.say">واش تعلّمت، رتّبتو باش تتعلّمو أنت أسرع.</span><span class="nl-d" data-k="kuro" hidden data-i18n="menu.lanterne.kuro">يستريح</span>
 </a></li>
-<li><a class="nl-item r small" href="../../hub/bible/" data-id="bible" data-rig="half" data-face="tender" data-hand="pen" data-kuro="love" data-pose="yasser/turn/front" data-prop="fountain-pen">
+<li><a class="nl-item l small" href="monde.html" data-id="bible" data-rig="half" data-face="tender" data-hand="pen" data-kuro="love" data-pose="yasser/turn/front" data-prop="fountain-pen">
 <span class="nl-pr"><span class="nl-sh"></span><span class="nl-face"></span>
-<span class="nl-tx"><span class="nl-lab" data-i18n="menu.bible.label">الدفتر</span></span>
-<span class="nl-sub" data-i18n="menu.bible.sub">من أنا، والقط</span>
+<span class="nl-tx"><span class="nl-lab" data-i18n="menu.explore.label">استكشف العالم</span></span>
+<span class="nl-sub" data-i18n="menu.explore.sub">الدفتر، MERCURY، الفهرس</span>
 </span>
 <span class="nl-d" data-k="say" hidden data-i18n="menu.bible.say">أنا، وكورو، وقواعد الرسم. تقدر حتى تهدر معايا.</span><span class="nl-d" data-k="kuro" hidden data-i18n="menu.bible.kuro">يحبّك</span>
 </a></li>
@@ -288,7 +267,7 @@ sizes="(min-width:1100px) 34vw, (min-width:700px) 46vw, 92vw" alt="" width="1200
 <li><a href="monde.html#mercury" dir="ltr">MERCURY</a></li>
 <li><a href="monde.html#histoire" data-i18n="doors.b.story">الصفحة الأخيرة</a></li>
 <li><a href="#case-traveler" dir="ltr">tr4veler.exe</a></li>
-<li><a href="../../hub/bible/" data-i18n="doors.b.bible">الدفتر</a></li>
+<li><a href="../../hub/bible/?lang=ar" data-i18n="doors.b.bible">الدفتر</a></li>
 <li><a href="../../carte/" data-i18n="doors.b.map">خريطة العالم</a></li>
 <li><a href="https://tr4velerz.studio/?from=numidea" target="_blank" rel="noopener" data-i18n="doors.b.shops">متاجر Tr4velerz ↗</a></li>
 </ul>
@@ -536,7 +515,7 @@ sizes="(min-width:1100px) 25vw, (min-width:700px) 46vw, 92vw" alt="" width="1000
 <span class="tag__stamp" lang="ja">印</span>
 </div>
 </div>
-<div class="cc__cap"><span class="cc__capk" data-i18n="carte.items.mascotte.cap.k">من الورشة</span><b class="cc__capw" data-i18n="carte.items.mascotte.cap.w">دليل الشخصيات</b><a class="cc__sec" href="../../hub/bible/" data-i18n="carte.kuro">شاهد بطاقة كورو ←</a></div>
+<div class="cc__cap"><span class="cc__capk" data-i18n="carte.items.mascotte.cap.k">من الورشة</span><b class="cc__capw" data-i18n="carte.items.mascotte.cap.w">دليل الشخصيات</b><a class="cc__sec" href="../../hub/bible/?lang=ar" data-i18n="carte.kuro">شاهد بطاقة كورو ←</a></div>
 <div class="cc__head"><h5 class="cc__n" id="cc-mascotte-h" data-i18n="carte.items.mascotte.name">شخصية ورسوم</h5><p class="cc__p" data-i18n="carte.items.mascotte.pr">شخصية تحمل علامتك حيث لا يصل الشعار: ملصقات، تغليف، صفحة 404.</p></div>
 <ul class="cc__gets"><li data-i18n="carte.items.mascotte.gets.0">بطاقة الشخصية: أمام، جانب، خلف</li><li data-i18n="carte.items.mascotte.gets.1">ثلاثة تعابير · حقوق تجارية</li></ul>
 <details class="cc__more" open><summary class="cc__sum"><span data-i18n="carte.more">التفاصيل والباقات</span></summary><p class="cc__p cc__p--more" data-i18n="carte.items.mascotte.pr">شخصية تحمل علامتك حيث لا يصل الشعار: ملصقات، تغليف، صفحة 404.</p><div class="cc__tiers"><table class="tt"><caption class="st-sr" data-i18n="carte.tiersCap">الباقات والأسعار</caption><tbody><tr><td><span data-i18n="carte.items.mascotte.t.0">رسم منفرد</span></td><td><bdi data-price="design:illu.spot" data-lo="12000" data-hi="12000" data-i18n="carte.items.mascotte.t.0.fig">⁦12 000⁩ دج</bdi></td></tr><tr class="is-lead"><td><span aria-hidden="true">★ </span><span data-i18n="carte.items.mascotte.t.1">شخصية مميزة</span> <span class="st-sr" data-i18n="carte.leadSr">(موصى بها)</span></td><td><bdi data-price="design:illu.mascotte" data-lo="55000" data-hi="55000" data-i18n="carte.items.mascotte.t.1.fig">⁦55 000⁩ دج</bdi></td></tr></tbody></table><p class="cc__mk"><span data-i18n="carte.items.mascotte.mk">في السوق، في الولايات المتحدة، شخصية لدى مستقل: ⁦250 –⁠ 800⁩ $</span> <a href="#carte-src-2" class="cc__ref" data-i18n-aria="carte.items.mascotte.refA" aria-label="المصدر 2" dir="ltr">2</a></p></div></details>
@@ -879,7 +858,7 @@ sizes="(min-width:1100px) 25vw, (min-width:700px) 46vw, 92vw" alt="" width="1000
 <span class="tag__stamp" lang="ja">印</span>
 </div>
 </div>
-<div class="cc__cap"><span class="cc__capk" data-i18n="carte.items.stick.cap.k">من الورشة</span><b class="cc__capw" data-i18n="carte.items.stick.cap.w">كورو</b><a class="cc__sec" href="../../hub/bible/" data-i18n="carte.kuro">شاهد بطاقة كورو ←</a></div>
+<div class="cc__cap"><span class="cc__capk" data-i18n="carte.items.stick.cap.k">من الورشة</span><b class="cc__capw" data-i18n="carte.items.stick.cap.w">كورو</b><a class="cc__sec" href="../../hub/bible/?lang=ar" data-i18n="carte.kuro">شاهد بطاقة كورو ←</a></div>
 <div class="cc__head"><h5 class="cc__n" id="cc-stick-h" data-i18n="carte.items.stick.name">ملصقات ومنتجات</h5><p class="cc__p" data-i18n="carte.items.stick.pr">رسومات يرغب الناس فعلًا في لصقها على حواسيبهم.</p></div>
 <ul class="cc__gets"><li data-i18n="carte.items.stick.gets.0">ملفات قصّ جاهزة</li><li data-i18n="carte.items.stick.gets.1">ملف لكل طريقة طباعة</li></ul>
 <details class="cc__more" open><summary class="cc__sum"><span data-i18n="carte.more">التفاصيل والباقات</span></summary><p class="cc__p cc__p--more" data-i18n="carte.items.stick.pr">رسومات يرغب الناس فعلًا في لصقها على حواسيبهم.</p><div class="cc__tiers"><table class="tt"><caption class="st-sr" data-i18n="carte.tiersCap">الباقات والأسعار</caption><tbody><tr class="is-lead"><td><span aria-hidden="true">★ </span><span data-i18n="carte.items.stick.t.0">تصميم لوحة من 6 ملصقات</span> <span class="st-sr" data-i18n="carte.leadSr">(موصى بها)</span></td><td><bdi data-price="design:stick.planche6" data-lo="25000" data-hi="25000" data-i18n="carte.items.stick.t.0.fig">⁦25 000⁩ دج</bdi></td></tr><tr><td><span data-i18n="carte.items.stick.t.1">تصميم قميص أو حقيبة</span></td><td><bdi data-price="design:stick.tshirt" data-lo="12000" data-hi="30000" data-i18n="carte.items.stick.t.1.fig">⁦12 000 –⁠ 30 000⁩ دج</bdi></td></tr></tbody></table><p class="cc__mk"><span data-i18n="carte.items.stick.mk">في السوق، في الولايات المتحدة، تصميم قميص لدى مستقل: ⁦100 –⁠ 400⁩ $</span> <a href="#carte-src-8" class="cc__ref" data-i18n-aria="carte.items.stick.refA" aria-label="المصدر 8" dir="ltr">8</a></p></div></details>
@@ -3121,7 +3100,7 @@ sizes="(min-width:1100px) 25vw, (min-width:700px) 46vw, 92vw" alt="" width="1000
 <p class="st-label st-label--red st-founder__eyebrow" data-i18n="founder.eyebrow">فنان · مصمّم · مطوّر</p>
 <p class="st-body" data-i18n="founder.bio">مطوّر ومصمم. كود، صورة وأنظمة، وقط أسود يحكم على كل تعديل.</p>
 <div class="st-founder__linkrow">
-<p class="st-links"><a href="../../hub/bible/" data-i18n="founder.bible">دفتر الشخصية ←</a><a href="../../assets/cv_yasser_hamisse_2026.pdf" data-i18n="founder.cv">السيرة الذاتية (PDF) ↓</a></p>
+<p class="st-links"><a href="../../hub/bible/?lang=ar" data-i18n="founder.bible">دفتر الشخصية ←</a><a href="../../assets/cv_yasser_hamisse_2026.pdf" data-i18n="founder.cv">السيرة الذاتية (PDF) ↓</a></p>
 </div>
 </div>
 <div class="st-founder__copy st-founder__copy--team">
@@ -3205,7 +3184,7 @@ sizes="(min-width:1100px) 25vw, (min-width:700px) 46vw, 92vw" alt="" width="1000
 <a href="lanterne/" data-i18n="nav.manual">الفانوس</a>
 <a href="fabrique.html" data-i18n="nav.fab">الصنعة</a>
 <a href="monde.html" data-i18n="nav.world">العالم</a>
-<a href="../../hub/bible/" data-i18n="footer.bible">الدفتر · VOIDSPLUNKER.std</a>
+<a href="../../hub/bible/?lang=ar" data-i18n="footer.bible">الدفتر · VOIDSPLUNKER.std (ملخّص بالعربية، والكتاب بالفرنسية)</a>
 <a href="https://www.instagram.com/stick_itty/" target="_blank" rel="noopener">Instagram <span class="st-sr" data-i18n="case.newTab">(علامة تبويب جديدة)</span></a>
 <a href="https://www.behance.net/br4vetr4aveler1" target="_blank" rel="noopener">Behance <span class="st-sr" data-i18n="case.newTab">(علامة تبويب جديدة)</span></a>
 </nav>
@@ -3223,10 +3202,10 @@ sizes="(min-width:1100px) 25vw, (min-width:700px) 46vw, 92vw" alt="" width="1000
 <nav class="st-menu__nav" data-i18n-aria="nav.menu" aria-label="القائمة">
 <a class="st-menu__home" href="../"><span class="st-menu__n" aria-hidden="true">←</span><span data-i18n="nav.accueil">الرئيسية</span></a>
 <a class="st-menu__door" href="#work"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="door.travaux.label">الأعمال</span><small data-i18n="door.travaux.sub">المواقع المسلَّمة</small></a>
-<a class="st-menu__door" href="#pricing"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="door.tarifs.label">الأسعار</span><small data-i18n="door.tarifs.sub">سعر ثابت، مكتوب مسبقًا</small></a>
+<a class="st-menu__door" href="../tarifs/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="door.tarifs.label">الأسعار</span><small data-i18n="door.tarifs.sub">سعر ثابت، مكتوب مسبقًا</small></a>
 <a class="st-menu__door" href="lanterne/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="door.lanterne.label">الفانوس</span><small data-i18n="door.lanterne.sub">الدروس</small></a>
 <a class="st-menu__door" href="./" aria-current="page"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="door.atelier.label">الورشة</span><small data-i18n="door.atelier.sub">أدوات، عروض، كواليس</small></a>
-<a class="st-menu__door" href="../../hub/bible/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-book"/></svg><span data-i18n="door.bible.label">الدفتر</span><small data-i18n="door.bible.sub">من أنا، والقط</small></a>
+<a class="st-menu__door" href="../../hub/bible/?lang=ar"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-book"/></svg><span data-i18n="door.bible.label">الدفتر</span><small data-i18n="door.bible.sub">من أنا، والقط</small></a>
 <a class="st-menu__door" href="#contact"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="door.contact.label">تواصل</span><small data-i18n="door.contact.sub">واتساب، معي مباشرة</small></a>
 <p class="st-menu__g st-label" data-i18n="nav.groupSite">أريد موقعًا</p>
 <a href="#services"><span class="st-menu__n" aria-hidden="true" lang="ja">技</span><span data-i18n="nav.services">الخدمات</span></a>
@@ -3279,6 +3258,6 @@ sizes="(min-width:1100px) 25vw, (min-width:700px) 46vw, 92vw" alt="" width="1000
 <script src="../../assets/kit/kit.js?v=202612181625" defer></script>
 <script src="../../assets/menu/menu.js?v=202612181625" defer></script>
 <script src="../../assets/carry.js?v=202612181625" defer></script>
-<nav class="m-tabs" data-i18n-aria="door.tabAria" aria-label="وصول سريع"><a class="m-tab" href="#work"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="door.travaux.label">الأعمال</span></a><a class="m-tab" href="#pricing"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="door.tarifs.label">الأسعار</span></a><a class="m-tab" href="lanterne/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="door.tabLanterne">الفانوس</span></a><a class="m-tab" href="./" aria-current="page"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="door.tabAtelier">الورشة</span></a><a class="m-tab m-tab--go" href="#contact"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="door.contact.label">تواصل</span></a></nav>
+<nav class="m-tabs" data-i18n-aria="door.tabAria" aria-label="وصول سريع"><a class="m-tab" href="#work"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-work"/></svg><span data-i18n="door.travaux.label">الأعمال</span></a><a class="m-tab" href="../tarifs/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-price"/></svg><span data-i18n="door.tarifs.label">الأسعار</span></a><a class="m-tab" href="lanterne/"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-lamp"/></svg><span data-i18n="door.tabLanterne">الفانوس</span></a><a class="m-tab" href="./" aria-current="page"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-pen"/></svg><span data-i18n="door.tabAtelier">الورشة</span></a><a class="m-tab m-tab--go" href="#contact"><svg class="di" aria-hidden="true" focusable="false"><use href="#di-chat"/></svg><span data-i18n="door.contact.label">تواصل</span></a></nav>
 </body>
 </html>

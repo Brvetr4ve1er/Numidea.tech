@@ -189,12 +189,14 @@ function parts(p, kinds = { page: 'page', phone: 'phone' }) {
         </div>
       </section>`;
 
-  return { k, t, statusTxt, ext, visit, rows, deliv, main, mainAlt, pages, phones, sw, gv };
+  return { k, t, statusTxt, ext, visit, rows, deliv, main, mainAlt, pages, phones, sw, gv, ctxL, ctx: put(`${k}.ctx`, p.context) };
 }
 
 function sheet(p, i) {
   const n = pad(i + 1);
-  const { k, t, statusTxt, ext, visit, rows, deliv, main, mainAlt, pages, phones, sw, gv } = parts(p);
+  const { k, t, statusTxt, ext, visit, rows, deliv, main, mainAlt, pages, phones, sw, gv: gvAll, ctxL, ctx } = parts(p);
+  // the client's context opens the sheet (the problem), so the gains block below keeps only the list
+  const gv = gvAll.replace(/\n\s*<p class="gv-ctx">.*?<\/p>/, '');
   // the founder's own work on the same client (`identity`): after the
   // deliverables and named as his, never among them (it is not the site's)
   // the same client on the Studio: its case (hub/#case-<slug>) and, where
@@ -267,14 +269,20 @@ function sheet(p, i) {
 
       <div class="sh-body">
         <div class="sh-spec">
-          <p class="sh-sum" ${T(`${k}.summary`)}>${esc(t('summary'))}</p>
-          <dl class="tblock">
-          ${rows}
-          </dl>
-          <h3 class="sh-h" ${T('ui.deliverables')}>${esc(ui('deliverables'))}</h3>
-          <ul class="deliv">
-            ${deliv}
-          </ul>${ident}${studio}
+          <!-- restraint pass (2026-12-13): the sheet reads problem → decision → evidence (the capture, then what
+               the site must make possible); the inventory (facts, deliverables) is folded into the fact sheet -->
+          <p class="sh-ctx"><b ${T('ui.ctxL.' + p.status)}>${esc(ctxL)}</b><span ${T(`${k}.ctx`)}>${esc(ctx)}</span></p>
+          <p class="sh-sum"><b ${T('ui.built')}>${esc(ui('built'))}</b><span ${T(`${k}.summary`)}>${esc(t('summary'))}</span></p>${ident}${studio}
+          <details class="sh-facts">
+            <summary ${T('ui.tech')}>${esc(ui('tech'))}</summary>
+            <dl class="tblock">
+            ${rows}
+            </dl>
+            <h3 class="sh-h" ${T('ui.deliverables')}>${esc(ui('deliverables'))}</h3>
+            <ul class="deliv">
+              ${deliv}
+            </ul>
+          </details>
         </div>
         <figure class="sh-main">
           <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">${esc(shownHost(p.url))}</span></div>
@@ -538,20 +546,13 @@ if(!i||!i.complete||!i.naturalWidth)return;i.style.viewTransitionName='case-shot
     <div class="nlb" data-nlb="none" data-nlb-tight data-root="../"></div>
   </div>
   </div>
-  <!-- the home's other sections, kept reachable under the doors (2026-11-29, owner's decision on the command bar:
-       the bar went from seven links to five doors, Services, Aperçu gratuit, Fondateur and FAQ stay one tap away), from 1360px
-       with the doors, as the seven links were -->
-  <nav class="hud-more" aria-label="${esc(home('ui.sections'))}" ${T('ui.sections', '-aria')}><div class="hud-more__in">
-    ${[['../#services', 'nav.services'], ['../#apercu', 'nav.about'], ['../#founder', 'nav.team'], ['../#faq', 'nav.faq']]
-      .map(([h, key]) => `<a href="${h}" ${T(key)}>${esc(home(key))}</a>`).join('\n    ')}
-  </div></nav>
+  <!-- restraint pass (2026-12-13): the second row (Services, Aperçu gratuit, Fondateur, FAQ) is gone; the Menu holds them -->
 </header>
 
 <main id="sheets" tabindex="-1">
   <header class="intro">
     <p class="kicker" ${T('ui.kicker')}>${esc(ui('kicker'))}</p>
     <h1 ${T('ui.h1', '-html')}>${ui('h1')}</h1>
-    <p class="lead" ${T('ui.lead')}>${esc(ui('lead'))}</p>
     <nav class="index" ${T('ui.index', '-aria')} aria-label="${esc(ui('index'))}">
       <ol>
         ${index}

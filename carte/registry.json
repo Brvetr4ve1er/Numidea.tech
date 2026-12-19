@@ -139,6 +139,39 @@
     },
     {
       "city": "hq",
+      "kind": "case",
+      "page": "hub/brand/studio/index.html",
+      "href": "../hub/brand/studio/",
+      "t": {
+        "fr": "Le Studio, tout le travail en petit",
+        "en": "The Studio, all the work, small",
+        "ar": "الاستوديو، كل الأعمال بحجم صغير"
+      }
+    },
+    {
+      "city": "hq",
+      "kind": "case",
+      "page": "hub/brand/bordjsteel/index.html",
+      "href": "../hub/brand/bordjsteel/",
+      "t": {
+        "fr": "Bordj Steel, le pack de marque",
+        "en": "Bordj Steel, the brand pack",
+        "ar": "Bordj Steel، حزمة الهوية"
+      }
+    },
+    {
+      "city": "hq",
+      "kind": "case",
+      "page": "hub/brand/campagnes/index.html",
+      "href": "../hub/brand/campagnes/",
+      "t": {
+        "fr": "Campagnes : Condor et CMF Buds",
+        "en": "Campaigns: Condor and CMF Buds",
+        "ar": "حملات: Condor و CMF Buds"
+      }
+    },
+    {
+      "city": "hq",
       "kind": "page",
       "page": "#contact",
       "href": "../#contact",
@@ -283,6 +316,17 @@
     {
       "city": "ghardaia",
       "kind": "book",
+      "page": "hub/banque.html",
+      "href": "../hub/banque.html",
+      "t": {
+        "fr": "La banque en ligne, le cours",
+        "en": "Online banking, the course",
+        "ar": "البنك الإلكتروني، الدورة"
+      }
+    },
+    {
+      "city": "ghardaia",
+      "kind": "book",
       "page": "hub/lanterne/route.html",
       "href": "../hub/lanterne/route.html",
       "t": {
@@ -384,6 +428,7 @@
     "404.html": "the error page",
     "hub/manuel.html": "a forwarding stub to the Lanterne",
     "carte/index.html": "the map itself",
+    "hub/bible/en/index.html": "the English version of the character bible (its pin is the French page)",
     "legal/index.html": "the legal notice, linked from every footer (once published)",
     "comptoir/conditions/index.html": "the counter's terms of sale, linked from the counter (once published)"
   }

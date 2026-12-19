@@ -262,7 +262,7 @@ export function lanterne(ctx) {
      Studio's command bar (hub/src/page.html, .cmd-bar in hub/style.css) on the masthead's first row beside the mark,
      the Lanterne's door lit; the page's own links (mast__back, mast__title, mast__nav) are the row under it. Under
      960px the bar gives way to the Menu, whose sheet opens on the same doors with their plain lines. */
-  const DOORS = [['../#work', 'travaux'], ['../#pricing', 'tarifs'], ['./', 'lanterne'], ['../', 'atelier'], ['../#contact', 'contact']];
+  const DOORS = [['../#work', 'travaux'], ['../../tarifs/', 'tarifs'], ['./', 'lanterne'], ['../', 'atelier'], ['../#contact', 'contact']];
   const doorBar = `<nav class="cmd-bar lt-doors" data-i18n-aria="door.aria">${DOORS.map(([href, k]) => `<a class="cmd-slab" href="${href}"${k === 'lanterne' ? ' aria-current="true"' : ''} data-i18n="door.${k}.label"></a>`).join('')}</nav>`;
   const doorList = `<ul class="menu__doors">${[...DOORS.slice(0, 4), ['../bible/', 'bible'], DOORS[4]].map(([href, k]) => `<li><a class="menu__door" href="${href}"${k === 'lanterne' ? ' aria-current="true"' : ''}><span data-i18n="door.${k}.label"></span><small data-i18n="door.${k}.sub"></small></a></li>`).join('')}</ul>`;
   const WM = `<a class="st-wm mast__word" href="../../" data-i18n-aria="nav.home" dir="ltr"><span class="st-wm__t"><span>NUMIDEA</span> <span class="st-wm__l">LABS</span></span><span class="st-wm__kana" aria-hidden="true" lang="ja">ヌミディア・ラボ</span></a>
@@ -274,7 +274,7 @@ export function lanterne(ctx) {
       <a href="./" data-i18n="lant.ui.library"></a>`}
       <a href="../" data-i18n="manual.nav.studio"></a>
       <a href="../monde.html" data-i18n="nav.world"></a>
-      <a href="../#pricing" data-i18n="nav.pricing"></a>
+      <a href="../../tarifs/" data-i18n="nav.pricing"></a>
       <a href="${WA}"${ext}><span data-i18n="lant.ui.wa"></span><span class="st-sr" data-i18n="case.newTab"></span></a>
     </nav>`;
   const stFoot = (before) => `<footer class="st-foot lt-sfoot">

@@ -139,7 +139,7 @@
      grid: the elements are moved into the fold on a phone and put back where
      they were (a comment marks each place) when the screen turns or widens. */
   var folds = [];
-  var TECH = '.sh-spec > :is(.tblock, .sh-h, .deliv, .sh-ident), .sh-pgs, .sh-sys, .sheet > .sh-block:not(.sh-pgs):not(.gv):not(.sh-vq)';
+  var TECH = '.sh-facts > :is(.tblock, .sh-h, .deliv), .sh-spec > .sh-ident, .sh-pgs, .sh-sys, .sheet > .sh-block:not(.sh-pgs):not(.gv):not(.sh-vq)';
   var fold = function (on) {
     document.querySelectorAll('.sheet:not(.sh-card)').forEach(function (sh) {
       if (on && !sh.querySelector(':scope > .sh-tech')) {

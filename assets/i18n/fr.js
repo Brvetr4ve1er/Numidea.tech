@@ -192,7 +192,7 @@ var I18N = {
   'price.lnUpTo': 'Forfait, jusqu’à', 'price.lnStudio': 'Formule Studio appliquée', 'price.lnRush': 'Accéléré, +25\u00a0%', 'price.lnTotal': 'Total',
   'price.tyMotion': 'Motion design', 'price.uSecs': 'secondes', 'price.uSecs.n': 'seconde|secondes', 'price.oAnim': 'Animations du site',
   'price.tyMoney': 'Coaching & argent', 'price.uCalls': 'appels', 'price.uCalls.n': 'appel|appels', 'price.oSetup': 'Mise en place accompagnée', 'price.oPack': 'Pack de départ freelance', 'price.oGuides': 'Guides et modèles, la collection', 'price.lnKit': 'Kit nomade',
-  'price.estHello': 'Bonjour, voici mon projet :',
+  'price.estHello': 'Bonjour, voici mon projet (fourchette indicative du guide des prix, pas un devis) :',
   'price.paceStd': 'Standard', 'price.paceRush': 'Accéléré',
   'price.uPages': 'pages', 'price.uPages.n': 'page|pages', 'price.uScreens': 'écrans', 'price.uScreens.n': 'écran|écrans', 'price.uProducts': 'produits', 'price.uProducts.n': 'produit|produits', 'price.uFlows': 'flux', 'price.uFlows.n': 'flux|flux', 'price.uSupports': 'supports', 'price.uSupports.n': 'support|supports',
   'price.estimate': 'Estimation', 'price.weeks': 'semaines', 'price.weeks.n': 'semaine|semaines',

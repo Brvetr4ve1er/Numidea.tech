@@ -94,6 +94,18 @@
       "sub": "Your page, before you pay",
       "say": "Your home page first, with your content, in 5 working days. Free.",
       "kuro": "waits"
+    },
+    "hire": {
+      "label": "Hire us",
+      "sub": "Prices, preview, contact"
+    },
+    "learn": {
+      "label": "Learn",
+      "sub": "Free courses, the Lantern"
+    },
+    "explore": {
+      "label": "Explore the world",
+      "sub": "The bible, MERCURY, the codex"
     }
   },
   "rig": {
@@ -800,7 +812,7 @@
       "go": "The Last Page, a story in nine pictures"
     },
     "see": "See also",
-    "bible": "The bible (in English)",
+    "bible": "The bible",
     "codex": {
       "k": "/ THE CODEX · THIRTEEN ENTRIES",
       "aria": "The studio’s codex",
@@ -921,7 +933,7 @@
           "fam": "THE CALL",
           "name": "1:1 call",
           "meta": "60 MIN · VIDEO",
-          "line": "One hour on your situation: getting paid from abroad, choosing accounts, setting prices, first steps in crypto."
+          "line": "One hour on your situation: getting paid from abroad, choosing accounts and setting prices."
         },
         {
           "fam": "THE SETUP",
@@ -944,7 +956,8 @@
       ],
       "each": "per guide",
       "all": "the set",
-      "bag": "Put it in the bag →"
+      "bag": "Put it in the bag →",
+      "terms": "Payment and time slot are agreed on WhatsApp before we start. Nothing is paid online on this site for now."
     },
     "kit": {
       "k": "NOMAD KIT",
@@ -6586,9 +6599,9 @@
       "title": "The Lantern Bookshop · free lessons | Numidea Labs",
       "desc": "The night bookshop of the world of Numidea: every course is an atlas played district by district. Free lessons, keepsakes to earn.",
       "name": "The Lantern Bookshop",
-      "navAtlases": "The atlases",
-      "navPassport": "The passport",
-      "navComptoir": "The counter",
+      "navAtlases": "Courses",
+      "navPassport": "My progress",
+      "navComptoir": "Paid help",
       "navRonde": "The night round",
       "cta": "Start a course",
       "heroK": "/ THE BOOKSHOP · THE WORLD OF NUMIDEA",
