@@ -1405,7 +1405,7 @@ html[dir="rtl"] .tier h3{font-family:var(--font-ar-display)}
 .t-for{color:var(--body-strong);font-size:var(--fs-small);line-height:1.55;margin-bottom:var(--s-5)}
 .t-range{font-family:var(--font-display);font-size:clamp(1.25rem,2.2vw,1.5rem);letter-spacing:-.02em;
   color:var(--ice);margin-bottom:var(--s-1)}
-.t-range b{font-weight:700}
+.t-range b,.t-range.t-quote{font-weight:700}
 .t-range .cur,.eo-range .cur{font-family:var(--font-mono);font-size:var(--fs-small);letter-spacing:.08em;
   color:var(--teal-text);margin-inline-start:var(--s-1)}
 .t-time{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;
@@ -1422,6 +1422,8 @@ html[dir="rtl"] .tier h3{font-family:var(--font-ar-display)}
   border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);
   transform:rotate(45deg)}
 
+.price-incl{font-size:var(--t-body);line-height:1.6;max-width:52em;margin:var(--s-6) 0 var(--s-4);padding:var(--s-3) var(--s-4);border-inline-start:3px solid currentColor}
+.price-incl b{font-weight:700}
 .price-note{color:var(--muted);font-size:var(--fs-small);line-height:1.6;max-width:52em;margin-bottom:var(--s-8)}
 
 /* ---------- estimator ---------- */
@@ -2374,11 +2376,11 @@ html[dir="rtl"]{--t-label:var(--fs-micro);--t-small:var(--fs-small);--t-body:var
 .eo-range b,.eo-range .eo-dash{font-size:clamp(1.25rem,1.9vw,1.5rem);font-weight:inherit}
 /* the tier's price is its feature (24px up to the feature size) and its name
    the card title */
-.t-range b{font-size:clamp(1.5rem,2.4vw,1.75rem)}
+.t-range b,.t-range.t-quote{font-size:clamp(1.5rem,2.4vw,1.75rem)}
 /* three abreast (961px up) the figure follows the card's width: untracked
    tabular figures run wider than the old tracked ones, and at 2.4vw the "DA"
    of "450 000 – 1 200 000" fell to its own line at 1024 */
-@media (min-width:960px){.t-range b{font-size:min(2.4vw - 4.5px,var(--t-feature))}}
+@media (min-width:960px){.t-range b,.t-range.t-quote{font-size:min(2.4vw - 4.5px,var(--t-feature))}}
 .t-range .cur,.eo-range .cur,.mk-table .cur{font-size:var(--t-small);letter-spacing:.06em}
 /* Figures read as figures: lining and tabular, and untracked (the -.02em
    tracking closed the digit groups to 2.8px at 30px, "1 200 000" read as
@@ -4776,7 +4778,7 @@ html[dir="rtl"] :is(.pr-cur legend,.est-field legend,.est-lab label){letter-spac
 .tier-pop::before{display:none!important}
 .tier h3{font-family:var(--f-cond)!important;font-weight:900;text-transform:uppercase;letter-spacing:0;font-size:var(--t-title);line-height:1;color:var(--ice)}
 html[dir="rtl"] .tier h3{font-weight:700!important;text-transform:none}
-.tier .t-range b{word-spacing:.12em;font-family:var(--f-cond);font-weight:900;font-size:var(--t-display);line-height:1;letter-spacing:0;color:var(--ice);font-variant-numeric:tabular-nums}
+.tier .t-range b,.tier .t-range.t-quote{word-spacing:.12em;font-family:var(--f-cond);font-weight:900;font-size:var(--t-display);line-height:1;letter-spacing:0;color:var(--ice);font-variant-numeric:tabular-nums}
 /* 2026-11-27: in Arabic --f-cond is the Arabic stack, whose Latin figures run wide; the range is one unbreakable line (no-break spaces round the dash) and "450 000 – 1 200 000" ran 90px past its card at 1024 and 1280 (vbugs ESCAPES). One step down, on the scale; no Latin condensed face fetched for it (the Arabic font budget) */
 html[dir="rtl"] .tier .t-range b{font-size:var(--t-title)}
 .tier .t-range .cur{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;color:var(--muted)}

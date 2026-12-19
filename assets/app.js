@@ -1203,7 +1203,8 @@
       return CURS.indexOf(s) !== -1 ? s : 'DZD';
     })();
     var renderPrices = function () {
-      document.querySelectorAll('.t-range[data-tier]').forEach(function (p) {
+      // a tier « sur devis » (.t-quote) names no figure: its words stay
+      document.querySelectorAll('.t-range[data-tier]:not(.t-quote)').forEach(function (p) {
         var m = PRICE_MODEL[p.getAttribute('data-tier')];
         p.querySelector('b').textContent = rangeText(m.base[0], m.base[1], CUR);
         p.querySelector('.cur').textContent = post(CUR);
@@ -1716,7 +1717,7 @@
         var floor = function () {
           var low = null, nm = '';
           cards.forEach(function (c) {
-            var r = c.querySelector('.t-range[data-tier]'), m = r && PRICE_MODEL[r.getAttribute('data-tier')], h = c.querySelector('h3');
+            var r = c.querySelector('.t-range[data-tier]:not(.t-quote)'), m = r && PRICE_MODEL[r.getAttribute('data-tier')], h = c.querySelector('h3');
             if (m && (low === null || m.base[0] < low)) { low = m.base[0]; nm = h ? h.textContent : ''; }
           });
           from.hidden = low === null;
