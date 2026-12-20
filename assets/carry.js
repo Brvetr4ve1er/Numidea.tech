@@ -273,13 +273,18 @@
   if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
 })();
 
-/* HUD bar live layer (2026-12-18): bar/hud-fx.css+js at idle (bar.js too) */
+/* HUD bar live layer (2026-12-18): bar/hud-fx.css+js at idle (bar.js too). The home and the price guide (.navbar) carry
+   the layer's rules in styles.css, so their first screen (home-first.css) paints it: there only the script comes, and now,
+   so the readout is in the bar by the time the page has loaded (and the first paint is the same with or without it) */
 (function (d, w, m) {
   if (!m || !d.querySelector('.navbar,.st-nav,.mast,.nlb-hud')) return;
-  var u = function (x) { return m.src.replace(/carry\.js/, 'bar/hud-fx.' + x); }, go = function () {
+  var u = function (x) { return m.src.replace(/carry\.js/, 'bar/hud-fx.' + x); }, js = function () {
+    d.head.appendChild(d.createElement('script')).src = u('js');
+  }, go = function () {
     if (w.nlbFxL) return; w.nlbFxL = 1;
     var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = u('css'); d.head.appendChild(l);
-    d.head.appendChild(d.createElement('script')).src = u('js');
+    js();
   };
+  if (d.querySelector('.navbar')) { if (!w.nlbFxL) { w.nlbFxL = 1; js(); } return; }
   w.addEventListener('load', function () { (w.requestIdleCallback || setTimeout)(go, { timeout: 2e3 }); });
 })(document, window, document.currentScript);

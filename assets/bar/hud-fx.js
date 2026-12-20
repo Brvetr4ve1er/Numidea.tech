@@ -30,7 +30,7 @@
     if (getComputedStyle(bar).position === 'static') bar.style.position = 'relative';
     bar.appendChild(mk('span', 'hx-sweep'));
     var t = mk('span', 'hx-tick');
-    t.innerHTML = '<span>NMD //</span><b></b><i>▪</i><span class="hx-clk"></span><span>ALG</span>';
+    t.innerHTML = '<span>NMD //</span><b></b><i></i><span class="hx-clk"></span><span>ALG</span>';   // <i>: the live mark, a square drawn in CSS
     t.querySelector('b').textContent = ar ? 'NUMIDEA' : here(bar);
     bar.appendChild(t); ticks.push(t);
   });

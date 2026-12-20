@@ -5490,6 +5490,32 @@ html[dir="rtl"] .navbar .nav-cta,html[dir="rtl"] .navbar .nav-cta.btn{font:600 v
   .navbar :is(.jump-btn,.theme-btn,.menu-toggle,.lang>a):hover,.navbar .nav-cta.btn:hover{border-color:var(--ha);color:var(--ha);text-shadow:var(--hg);background:transparent;box-shadow:none;transform:none}
 }
 @keyframes hud-jit{50%{translate:1.5px 0}}
+/* the HUD bar's live layer on the home and the price guide (2026-12-18, the same as assets/bar/hud-fx.css, which the
+   other bars load at idle; keep the two in step). Here it is part of this sheet, so home-first.css (npm run first) paints
+   the bar as the full sheet does; carry.js brings only hud-fx.js on these pages, before the page has loaded, for the
+   readout and the light. Channel numbers over the doors, a readout on the bar's bottom rule (Algiers time), one light
+   that passes (from 2 s, over by 5 s), one wordmark glitch (from 4 s, over by 5 s); nothing moves under reduced motion
+   or « moins de mouvement ». The faces are the bar's own: in Arabic the mono face is Plex Arabic (no Geist Mono fetch). */
+.navbar .cmd-bar{counter-reset:hx}
+.navbar .cmd-bar .cmd-slab{counter-increment:hx}
+.navbar .cmd-bar .cmd-slab>span:last-child::before{content:"0" counter(hx) / "";position:absolute;top:1px;inset-inline-start:var(--s-3);font:500 .75rem/1 var(--font-mono);letter-spacing:.1em;color:var(--nl-hud-cyan);opacity:.6;transition:opacity .2s,color .2s}
+html[dir="rtl"] .navbar .cmd-bar .cmd-slab>span:last-child::before{letter-spacing:0}
+.navbar .cmd-bar .cmd-slab[aria-current]>span:last-child::before{opacity:1;color:var(--ha)}
+@media (hover:hover){.navbar .cmd-bar .cmd-slab:hover>span:last-child::before{opacity:1;color:var(--ha)}}
+.navbar .hx-tick{position:absolute;z-index:2;bottom:0;inset-inline-end:28px;transform:translateY(50%);display:flex;gap:.6em;align-items:center;padding:0 6px;background:var(--nl-hud-ink);color:var(--nl-hud-cyan);font:500 .75rem/1.5 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;pointer-events:none;direction:ltr;font-variant-numeric:tabular-nums}
+html[dir="rtl"] .navbar .hx-tick{letter-spacing:.04em}
+.navbar .hx-tick b{font-weight:500;color:var(--nl-on-dark)}
+.navbar .hx-tick i{display:inline-block;width:.45em;height:.45em;background:var(--ha)}
+@media (max-width:1099px){.navbar .hx-tick{display:none}}
+.navbar .hx-sweep{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.navbar .hx-sweep::before{content:"";position:absolute;inset:0 auto 0 0;width:22%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--nl-hud-cyan) 7%,transparent) 45%,color-mix(in srgb,var(--nl-amber) 12%,transparent) 55%,transparent);mix-blend-mode:screen;transform:translateX(-110%);animation:hx-sweep 3s cubic-bezier(.5,0,.5,1) 2s 1 both}
+@keyframes hx-sweep{0%{transform:translateX(-110%)}33%,100%{transform:translateX(560%)}}
+.navbar .logo .wm-t{animation:hx-gl 1s steps(1) 4s 1}
+@keyframes hx-gl{0%,79.9%,88%,100%{text-shadow:none;translate:0}80%{text-shadow:2px 0 var(--nl-hud-cyan),-2px 0 var(--nl-hud-magenta);translate:1px 0}84%{text-shadow:-2px 0 var(--nl-hud-cyan),2px 0 var(--nl-hud-magenta);translate:-1px 0}}
+.navbar .hx-run{display:inline-block;color:var(--nl-hud-cyan)}
+@media (prefers-reduced-motion:reduce){.navbar .hx-sweep{display:none}.navbar .logo .wm-t{animation:none}}
+html[data-calm] .navbar .hx-sweep{display:none}
+html[data-calm] .navbar .logo .wm-t{animation:none}
 /* Arabic: every price range reads low to high, left to right, as one isolated run (design sweep 07, 2026-12-13): the
    cards' « 90 000 – 160 000 » showed as 160 000 – 90 000 in a right-to-left line while the phone bar showed it the
    other way. Western digits stay; the currency stays outside the run (the estimator's pair is a <bdi dir=ltr>). */
