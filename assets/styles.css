@@ -3898,6 +3898,10 @@ html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
   .contact-side{display:contents}
   .contact .sub{order:-2;margin:0}
   .contact-main{order:-1}
+  /* and the phone's stacked rhythm: the note right over the buttons, the fields 12px apart */
+  .form .field{margin-bottom:var(--s-3)}
+  .form-acts{margin-top:var(--s-3)}
+  .form .form-note{margin:var(--s-3) 0 0}
 }
 @media (max-width:599px){
   .contact-grid{display:flex;flex-direction:column;gap:var(--s-4)}
@@ -5422,6 +5426,15 @@ html[dir="rtl"] #services .svc-bento>.capabilities>summary>span:not(.hint):not(.
 @media (min-width:960px){
   #contact .contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
   #contact .contact-main{border-top:0;border-inline-start:2px solid var(--hairline)}
+}
+/* 600–959px stacks like the phone (restraint pass): the same card insets for the line and the ways, which
+   display:contents took from them, and the four ways two by two, so the stacked card stays short (2026-12-20) */
+@media (min-width:600px) and (max-width:959px){
+  #contact .contact-grid{gap:0}
+  #contact .contact-side{padding:0}
+  #contact .sub{padding:var(--card-pad) var(--card-pad) 0}
+  #contact .contact-main{padding-top:var(--s-3)}
+  #contact .channels{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3) var(--s-5);padding:0 var(--card-pad) var(--card-pad);margin:0}
 }
 @media (max-width:599px){
   #contact .contact-grid{gap:0}
