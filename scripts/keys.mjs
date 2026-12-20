@@ -850,7 +850,7 @@ async function dialog(p, kind) {
    direction follow, FR is set back), the rig's two buttons (Yasser answers
    with a line), the estimator (a type, the range, an option, the pace, the
    maintenance line: each moves a figure and an aria-pressed), the brand's
-   four layers, the questions (aria-expanded and the answer's hidden) and a
+   four layers, the questions where there are any (aria-expanded and the answer's hidden) and a
    case's track (its buttons move it). Each control is reached with the
    keyboard first: a control the pointer alone could use is a failure. */
 async function studio(p, lang) {
@@ -860,6 +860,9 @@ async function studio(p, lang) {
     const el = p.locator(sel).first();
     await el.scrollIntoViewIfNeeded().catch(() => {});
     await el.focus();
+    // a control that cannot take focus (hidden, inert) is a failure, and the key is not sent: it would go to
+    // whatever still held the focus (2026-12-20: Enter meant for a hidden Kūro opened the menu card left focused)
+    if (!(await el.evaluate((e) => e === document.activeElement))) { bad.push(`${sel} cannot take the focus`); return; }
     await p.keyboard.press(k);
     await p.waitForTimeout(120);
   };
@@ -884,9 +887,12 @@ async function studio(p, lang) {
   else {
     if (new Set(menuTx).size !== menuTx.length) bad.push(`the game menu's speech box or first card did not follow the three languages: ${menuTx.join(' / ')}`);
     // its cards: an arrow key moves the focus to the next card, and the box answers that card
+    // (2026-12-20: the next card is read from the page; the restraint pass, e1b5a3f9, left three doors, tarifs then
+    // the Lanterne, where it had been tarifs then contact)
+    const next = await p.evaluate(() => { const it = [...document.querySelectorAll('.nl-menu .nl-item')]; return it[1] && it[1].getAttribute('data-id'); });
     await key('.nl-item[data-id="tarifs"]', 'ArrowDown');
-    const m = await p.evaluate(() => { const a = document.activeElement; const c = document.querySelector('.nl-item[data-id="contact"] [data-k="say"]'); return { id: a && a.getAttribute('data-id'), box: document.querySelector('.nl-say-box').textContent === (c && c.textContent) }; });
-    if (m.id !== 'contact') bad.push(`ArrowDown on the game menu's first card left the focus on ${m.id}`);
+    const m = await p.evaluate((next) => { const a = document.activeElement; const c = document.querySelector(`.nl-item[data-id="${next}"] [data-k="say"]`); return { id: a && a.getAttribute('data-id'), box: document.querySelector('.nl-say-box').textContent === (c && c.textContent) }; }, next);
+    if (m.id !== next) bad.push(`ArrowDown on the game menu's first card left the focus on ${m.id}, not on the next card (${next})`);
     else if (!m.box) bad.push('the game menu\'s box does not answer the card the arrow key reached');
   }
   // the rig: Yasser and Kūro each answer
@@ -901,7 +907,11 @@ async function studio(p, lang) {
     const s1 = await said();
     if (!s1 || s1 === s0) bad.push('Space on Yasser says nothing new');
   }
-  await key('.st-rig__k');
+  // (2026-12-20: since the one opening section, b0457c4b, the intro's own stage steps out at every width and the game
+  // menu above carries Yasser and Kūro; Enter is sent only to a Kūro on screen: one hidden cannot take focus, and the
+  // key went to the menu card still focused, which now opens the Lanterne and left the page)
+  if (await p.locator('.st-rig__k').isVisible()) await key('.st-rig__k');
+  await p.evaluate(() => { document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
   // the estimator (enabled once the script runs)
   await p.waitForFunction(() => document.querySelector('[data-type]') && !document.querySelector('[data-type]').disabled, null, { timeout: 5000 }).catch(() => bad.push('the estimator stays disabled'));
   const fig = () => p.evaluate(() => [...document.querySelectorAll('[data-est-dz],[data-est-w]')].map((o) => o.textContent).join('|'));
@@ -928,14 +938,16 @@ async function studio(p, lang) {
   await key('[data-layer="1"]');
   const lay = await p.evaluate(() => [...document.querySelectorAll('[data-layer]')].map((b) => b.getAttribute('aria-pressed')).join());
   if (lay !== 'false,true,false,false') bad.push(`the brand layers after Enter on the second: ${lay}`);
-  // the questions
+  // the questions, where the page has them (2026-12-18, 32e0b7c5: the owner took the FAQ off /hub/, the Atelier, to the home)
   const qb = '.st-qa__item button[aria-expanded]';
-  const open0 = await p.locator(qb).first().getAttribute('aria-expanded');
-  await key(qb);
-  const open1 = await p.locator(qb).first().getAttribute('aria-expanded');
-  const hid = await p.evaluate(() => { const b = document.querySelector('.st-qa__item button[aria-expanded]'); return document.getElementById(b.getAttribute('aria-controls')).hidden; });
-  if (open0 === open1) bad.push('Enter on a question does not change aria-expanded');
-  if (hid !== (open1 === 'false')) bad.push(`a question reads aria-expanded=${open1} but its answer is ${hid ? 'hidden' : 'shown'}`);
+  if (await p.locator(qb).count()) {
+    const open0 = await p.locator(qb).first().getAttribute('aria-expanded');
+    await key(qb);
+    const open1 = await p.locator(qb).first().getAttribute('aria-expanded');
+    const hid = await p.evaluate(() => { const b = document.querySelector('.st-qa__item button[aria-expanded]'); return document.getElementById(b.getAttribute('aria-controls')).hidden; });
+    if (open0 === open1) bad.push('Enter on a question does not change aria-expanded');
+    if (hid !== (open1 === 'false')) bad.push(`a question reads aria-expanded=${open1} but its answer is ${hid ? 'hidden' : 'shown'}`);
+  }
   // a case's track
   const tr = await p.evaluate(() => { const t = document.querySelector('[data-track]'); return t ? { l: t.scrollLeft, w: t.scrollWidth - t.clientWidth, i: t.hasAttribute('tabindex') } : null; });
   if (tr && tr.w > 8) {
@@ -1035,7 +1047,9 @@ async function hits(p) {
     // (a control inside a closed <details> is not shown either, though it keeps a box: only its <summary> is there to press)
     // (nor a picture's alias that takes no press on purpose: aria-hidden, out of the tab order and pointer-events:none,
     // like a case tile's small « Ouvrir ↗ », whose control is the case's 44 px « Ouvrir le site », 2026-11-24, S-20)
-    const els = [...document.querySelectorAll('a[href],button')].filter((e) => e.offsetParent !== null && !e.closest('dialog') && !(e.closest('details:not([open])') && !e.closest('summary')) && !(e.matches('[aria-hidden="true"][tabindex="-1"]') && getComputedStyle(e).pointerEvents === 'none'));
+    // (nor one hidden by visibility, which keeps its box but takes no click and no focus: Season 01's spread keeps the
+    // left page's « next page » row so both footers line up, the right page's is the one shown, 6cd222a5, 2026-12-20)
+    const els = [...document.querySelectorAll('a[href],button')].filter((e) => e.offsetParent !== null && getComputedStyle(e).visibility === 'visible' && !e.closest('dialog') && !(e.closest('details:not([open])') && !e.closest('summary')) && !(e.matches('[aria-hidden="true"][tabindex="-1"]') && getComputedStyle(e).pointerEvents === 'none'));
     for (const e of els) {
       // a control inside a track is reached as the keyboard reaches it: by focus, which brings its tile whole to the track's snap point
       if (e.closest('[data-track]')) e.focus({ preventScroll: true });
