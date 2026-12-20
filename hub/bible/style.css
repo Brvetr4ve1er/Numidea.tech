@@ -559,6 +559,7 @@ html:not(.js) .ctrls{display:none}
 /* (Q-15, 2026-11-24) the French opening under the name: a framed note, so it reads as the page's door for a French
    reader and not as part of the English copy; on a phone it comes right after the drawing */
 .cover .fr{margin:2px 0 4px;padding:10px 14px;max-width:52ch;border:2px solid var(--ink);background:var(--cream);font-size:15px;line-height:1.5;text-wrap:pretty}
+.cover .fr a{white-space:nowrap}
 .cover .fr b{font:600 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red-text);margin-inline-end:6px}
 .sh+.lede{margin-top:14px}
 .sec>.lede+.outs{margin-top:16px}
