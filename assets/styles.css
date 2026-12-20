@@ -5520,4 +5520,6 @@ html[data-calm] .navbar .logo .wm-t{animation:none}
    cards' « 90 000 – 160 000 » showed as 160 000 – 90 000 in a right-to-left line while the phone bar showed it the
    other way. Western digits stay; the currency stays outside the run (the estimator's pair is a <bdi dir=ltr>). */
 html[dir=rtl] :is(.t-range>b,.mk-num,#est-weeks){direction:ltr;unicode-bidi:isolate}
+/* « حسب عرض السعر » (the Moteur on quote, 2026-12-18) is words, not a range: the Arabic face, not the Latin display one */
+html[dir=rtl] .t-range.t-quote{font-family:var(--font-ar-display)}
 html[dir=rtl] td[data-mk]{direction:ltr;unicode-bidi:isolate;text-align:right}
