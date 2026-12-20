@@ -273,9 +273,8 @@
   if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
 })();
 
-/* HUD bar live layer (2026-12-18): bar/hud-fx.css+js at idle (bar.js too). The home and the price guide (.navbar) carry
-   the layer's rules in styles.css, so their first screen (home-first.css) paints it: there only the script comes, and now,
-   so the readout is in the bar by the time the page has loaded (and the first paint is the same with or without it) */
+/* HUD bar live layer (2026-12-18): bar/hud-fx.css+js at idle (bar.js too); on .navbar pages styles.css has the rules
+   (home-first.css paints them) and only the script comes, before load */
 (function (d, w, m) {
   if (!m || !d.querySelector('.navbar,.st-nav,.mast,.nlb-hud')) return;
   var u = function (x) { return m.src.replace(/carry\.js/, 'bar/hud-fx.' + x); }, js = function () {

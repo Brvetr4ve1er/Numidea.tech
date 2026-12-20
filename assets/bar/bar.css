@@ -118,8 +118,7 @@
 .nl-logo__t{font:900 19px/1 "Archivo","Arial Black",sans-serif;letter-spacing:-.01em;white-space:nowrap;text-transform:none}
 .nl-logo__l{color:var(--red-text,#A34135)}
 .nl-logo:focus-visible{outline:3px solid var(--red-text,#A34135);outline-offset:3px}
-/* on a HUD bar's night ink (the Bible's and the books' breadcrumb bar): the HUD's words, LABS in its amber, as on the home
-   (the paper red read 2.2:1 there, sweep 2026-12-20) */
+/* on a HUD bar: LABS in amber (its red read 2.2:1 on the ink) */
 .nlb-hud .nl-logo{color:var(--hud-on)}
 .nlb-hud .nl-logo__l{color:var(--hud-amber)}
 .nlb-hud .nl-logo:focus-visible{outline-color:var(--hud-amber)}
