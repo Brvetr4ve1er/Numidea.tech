@@ -134,20 +134,6 @@
 .rm-stamp.slam{animation:rmSlam 333ms cubic-bezier(.7,0,.84,0) 950ms both}
 @keyframes rmSlam{from{opacity:0;transform:rotate(-12deg) scale(2.4)}to{opacity:1;transform:rotate(-12deg) scale(1)}}
 [dir=rtl] .rm-receipt{left:auto;right:30px}[dir=rtl] .rm-stamp{right:auto;left:6px;letter-spacing:0;font-family:'NL Arabic',var(--font-ar-body,system-ui),sans-serif}
-/* atelier */
-.rm-window{position:absolute;left:0;top:0;width:auto;height:150px;border:2px solid var(--paper);box-shadow:4px 4px 0 var(--red)}
-.rm-lap{position:absolute;right:4px;top:22px;width:150px}
-.rm-scr{position:relative;height:96px;padding:8px;background:#141110;border:3px solid var(--paper-2);border-radius:6px 6px 0 0;display:flex;flex-direction:column;gap:5px;overflow:hidden}
-.rm-code{display:block;width:calc(var(--w) * 1ch);max-width:100%;overflow:hidden;white-space:nowrap;color:#E3C27E;font:500 12px/1.2 var(--mono)}
-.rm-code:nth-child(2){color:#E07A68}.rm-code:nth-child(3){color:var(--paper)}
-.rm-scr.type .rm-code{animation:rmType 900ms steps(18,end) calc(var(--n) * 1000ms) both}
-@keyframes rmType{from{width:0}}
-.rm-caret{width:7px;height:12px;background:var(--paper);animation:rmBlink 667ms steps(1) 6}
-@keyframes rmBlink{50%{opacity:0}}
-.rm-base{height:8px;margin:0 -12px;background:var(--paper-2);border-radius:0 0 8px 8px}
-.r-atelier .rm-cap{left:auto;right:0}
-[dir=rtl] .rm-window{left:auto;right:0}[dir=rtl] .rm-lap{right:auto;left:4px}[dir=rtl] .r-atelier .rm-cap{right:auto;left:0}
-[dir=rtl] .rm-scr{direction:ltr}
 /* lanterne */
 .rm-fan{position:absolute;left:50%;top:6px;width:0;height:130px}
 .rm-book{position:absolute;left:-44px;top:0;width:88px;max-width:none;height:auto;border:2px solid var(--paper);box-shadow:4px 4px 0 var(--ink);transform-origin:50% 120%}
@@ -184,7 +170,7 @@
 @keyframes rmMsg{from{opacity:0;transform:translateY(8px) scale(.9)}}
 [dir=rtl] .rm-phone{right:auto;left:16px}
 [dir=rtl] .rm-b,[dir=rtl] .rm-ptop{font-family:'NL Arabic',var(--font-ar-body,system-ui),sans-serif;font-size:13px}
-@media (prefers-reduced-motion:reduce){.nl-room,.nl-room.on{transition:none}.rm-shot.pan,.rm-receipt.print,.rm-stamp.slam,.rm-scr.type .rm-code,.rm-caret,.rm-fan.open .rm-book,.rm-track i.grow,.rm-b{animation:none}}
+@media (prefers-reduced-motion:reduce){.nl-room,.nl-room.on{transition:none}.rm-shot.pan,.rm-receipt.print,.rm-stamp.slam,.rm-fan.open .rm-book,.rm-track i.grow,.rm-b{animation:none}}
 /* drawn icon: the dialogue's close button (no glyph falls back to a system face in Arabic); cast.css keeps its own copy */
 .ic-x{display:inline-block;vertical-align:middle;pointer-events:none}
 .ic-x{width:14px;height:14px;background:linear-gradient(45deg,transparent calc(50% - 1.2px),currentColor calc(50% - 1.2px) calc(50% + 1.2px),transparent calc(50% + 1.2px)),linear-gradient(-45deg,transparent calc(50% - 1.2px),currentColor calc(50% - 1.2px) calc(50% + 1.2px),transparent calc(50% + 1.2px))}

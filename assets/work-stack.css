@@ -127,7 +127,7 @@ html[dir="rtl"] .proj-ws h3{font-family:var(--font-ar-display)}
 .ws-tab em{color:var(--nl-ink)}
 .ws-card::after{inset:var(--ws-tab) 0 0}
 /* ============================================================
-   Restraint pass (2026-12-13, owner: "the recommended picks for everything"). The critique: the console
+   Restraint pass (2026-12-13, the owner took the recommended picks for everything). The critique: the console
    (Rec, channel, timecode, bars, scanlines, ruler, a slanted pile) stood between the visitor and
    the work. The screen is now a plain dark frame holding one flat capture of the chosen project,
    as large as it fits; the index and the dossier stay as they were.

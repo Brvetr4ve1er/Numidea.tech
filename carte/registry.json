@@ -316,17 +316,6 @@
     {
       "city": "ghardaia",
       "kind": "book",
-      "page": "hub/banque.html",
-      "href": "../hub/banque.html",
-      "t": {
-        "fr": "La banque en ligne, le cours",
-        "en": "Online banking, the course",
-        "ar": "البنك الإلكتروني، الدورة"
-      }
-    },
-    {
-      "city": "ghardaia",
-      "kind": "book",
       "page": "hub/lanterne/route.html",
       "href": "../hub/lanterne/route.html",
       "t": {

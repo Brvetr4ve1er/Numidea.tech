@@ -1,11 +1,11 @@
 /* Numidea Labs · the game menu's "En scène" card as a live preview of the room you point at (2026-11-28).
    assets/carry.js loads this file where the game menu is (the Studio's first screen since 2b0f95e), once the page is idle
    (cast.js did before 2026-12-15); its rules are in npc.css, which it asks for if npc.js has not yet.
-   The Studio's « L'Aperçu » card plays the atelier room. Each room moves for at most 5 s after a pick, then rests
+   (The atelier room went with the Studio's « L'Aperçu » card and the night window art, 2026-12-20.) Each room moves for at most 5 s after a pick, then rests
    on its last frame (the site's motion cap); picking the card again plays it again. Until then (and without it) the card keeps
    the kit's pose and prop. Each room is built the first time it is picked, from art the site already has:
      travaux  a browser window cycling real client screens     tarifs   a receipt printing the three packages, a stamp
-     atelier  the night window and a laptop typing code         lanterne three book covers fanning out, the visitor's rank
+     lanterne three book covers fanning out, the visitor's rank
      bible    the five-view turnaround turning                   contact  a phone where a message arrives and he answers
    No prices anywhere (the home never types an amount). Words come from lines.json ("rooms"). Desktop only: the
    stacked layout hides the card. Reduced motion: every room shows its last frame, nothing cycles. */
@@ -55,7 +55,6 @@
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function every(fn, ms) { var t = setInterval(fn, ms); timers.push(t); timers.push(setTimeout(function () { clearInterval(t); }, 5000 - ms)); }   // the 5 s cap
   function show(id) {
-    if (id === 'apercu') id = 'atelier';
     if (!BUILD[id] || id === cur) return;
     cur = id; timers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); timers = [];
     Object.keys(rooms).forEach(function (k) { rooms[k].classList.remove('on'); });
@@ -96,18 +95,6 @@
         r.stamp = mk('span', 'rm-stamp', r, t.stamp);
       },
       play: function (r) { restart(r.rc, 'print'); restart(r.stamp, 'slam'); }
-    },
-    /* the night window, and a laptop typing */
-    atelier: {
-      make: function (r, t) {
-        var w = img('hub/img/studio/night/kuro-window-360.webp', 'rm-window', r); w.width = 360; w.height = 450;
-        var lap = mk('div', 'rm-lap', r), scr = r.scr = mk('div', 'rm-scr', lap);
-        (t.code || []).forEach(function (c, i) { var l = mk('span', 'rm-code', scr, c); l.style.setProperty('--n', i); l.style.setProperty('--w', c.length); });
-        mk('i', 'rm-caret', scr);
-        mk('div', 'rm-base', lap);
-        mk('span', 'rm-cap', r, t.cap);
-      },
-      play: function (r) { restart(r.scr, 'type'); if (!RM) every(function () { restart(r.scr, 'type'); }, 4200); }
     },
     /* three covers fan out; the visitor's rank, read from the game's save */
     lanterne: {
