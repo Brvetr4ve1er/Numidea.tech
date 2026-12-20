@@ -1464,7 +1464,7 @@ oldMail.length ? bad(`the retired Gmail is back in ${oldMail.length} files; use 
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 78.0 * MB; // 77.92 on 2026-12-17 merged (21st picks, la Galerie, Lanterne Season 01): 77.7 -> 78.0 MB, owner's choice 2026-12-17
+  const TOTAL = 85.0 * MB; // 84.92 on 2026-12-20 round dec19 (archive books, banking module 2, classique removed): 78.0 -> 85.0 MB, owner's choice 2026-12-20
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
@@ -1541,7 +1541,7 @@ oldMail.length ? bad(`the retired Gmail is back in ${oldMail.length} files; use 
     [/^(en\/|ar\/)?index\.html$/, 239 * kB, 'home'],            // 238,015 B (fr) on 2026-12-17 merged (21st picks, their CLS and contrast fixes): 238 -> 239 kB, owner's choice 2026-12-17
     [/^(en\/|ar\/)?tarifs\//, 213 * kB, 'price guide'],          // 212.6 kB (ar) on 2026-12-05, comfort switches (owner: raise the small ones); 212 kB before
     [/^404\.html$/, 125 * kB, '404'],                            // 124.2 kB on 2026-12-05: the comfort rules in styles.css (9tf75d); the chat stays off this page (owner, 2026-12-05); 123,800 B before
-    [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire|banque)\.html$|^((en|ar)\/)?hub\/lanterne\//, 345 * kB, 'Studio and Librairie'], // 333 kB (ar web3-modules) on 2026-11-30 after the Studio sheet's split (scripts/lib/studio-sheets.mjs); 380 before, at 372 (ar hub/index.html)
+    [/^((en|ar)\/)?hub\/(index|monde|fabrique|histoire|banque)\.html$|^((en|ar)\/)?hub\/lanterne\//, 346 * kB, 'Studio and Librairie'], // 345.5 kB (ar web3-modules) on 2026-12-20 round dec19: 345 -> 346 kB, owner's choice 2026-12-20
     [/./, 170 * kB, 'other pages'],                                // 152 kB (hub/bible)
   ];
   const cache = new Map();
