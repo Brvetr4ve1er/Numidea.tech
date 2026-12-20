@@ -114,6 +114,9 @@ ol,ul{padding:0;list-style:none}
 /* ---------------- the page around the book ---------------- */
 .bar{display:flex;align-items:center;min-height:56px;gap:12px}
 .bar>.nlb{margin-inline-start:auto}
+/* the Menu, language and search buttons arrive with assets/bar/bar.js (deferred): until then the slot holds their
+   width (142px at phone width), so the bar wraps to its second row at the first paint, not under the page */
+.bar>.nlb[data-nlb-tight]:not([data-on]){min-width:142px;min-height:44px}
 .bc{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .bc li{display:flex;align-items:center;min-height:44px}
 .bc li:not(:last-child)::after{content:"/";margin-left:12px}
