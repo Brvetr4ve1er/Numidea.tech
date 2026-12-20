@@ -166,7 +166,8 @@ body.zine-on .zn-in{display:none}
 .zn__strip .zp__toc b,.zn__strip .zp__title small{font-size:max(3cqi,12px)}
 .zn__strip .zp__toc span{font-size:max(4.4cqi,14px)}
 .zn__strip .zp__toc button{min-height:44px;align-items:center}
-.zn__strip .zp--ar .nl-ar__k{font-size:max(2.8cqi,13px)}
+.zn__strip .zp--ar .nl-ar__k,.zn__strip .zp--ar .zp__rh{font-size:max(2.8cqi,13px)}
+.zn__strip .zp--cover .seal{width:max(6cqi,24px);height:max(6cqi,24px);font-size:max(3.2cqi,12px)}
 .zn__strip .zp--cover .lede,.zn__strip .zp--end .bk-next__p{font-size:max(3.6cqi,14px)}
 .zn__strip .zp--end .btn{display:inline-flex;align-items:center;min-height:44px;font-size:max(2.6cqi,13px)}
 .zn__strip .zp__fig figcaption .chip{font-size:max(2.2cqi,12px)}
