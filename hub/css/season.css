@@ -128,3 +128,16 @@ html[lang="ar"] :is(.s1-head__k,.s1-side__h,.s1-page__n){font-size:var(--fs-micr
 .s1-pages.is-strip::-webkit-scrollbar{display:none}
 .s1-pages.is-strip .s1-page{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;min-height:70svh}
 @media (prefers-reduced-motion:reduce){.s1-pages.is-strip{scroll-behavior:auto}}
+/* before season.js has laid an episode out (.is-set), the first paint already shows what it will show without a hash:
+   pages 1 and 2 as a spread, page 1 alone, or the strip; nothing moves when the script arrives (CLS 0.08 otherwise) */
+@media (min-width:1100px){
+  .js .s1-pages:not(.is-set){display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
+  .js .s1-pages:not(.is-set)>.s1-page{display:flex;flex-direction:column;min-height:min(48rem,80svh);border-radius:0}
+  .js .s1-pages:not(.is-set)>.s1-page:nth-child(n+3){display:none}
+  .js .s1-pages:not(.is-set) .s1-pnav{margin-top:auto}
+}
+@media (min-width:960px) and (max-width:1099.98px){.js .s1-pages:not(.is-set)>.s1-page:nth-child(n+2){display:none}}
+@media (max-width:959.98px){
+  .js .s1-pages:not(.is-set){display:flex;gap:var(--s-3);overflow-x:auto;scrollbar-width:none;padding-bottom:var(--s-2);align-items:start}
+  .js .s1-pages:not(.is-set)>.s1-page{flex:0 0 100%;min-height:70svh}
+}

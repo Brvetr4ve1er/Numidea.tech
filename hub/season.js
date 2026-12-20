@@ -59,7 +59,7 @@
     if (!(pg >= 1 && pg <= pages.length)) pg = 1;
     var prev = cur;
     eps.forEach(function (e) { e.hidden = e !== sec; });
-    box.classList.toggle('is-spread', m === 'spread'); box.classList.toggle('is-strip', m === 'strip');
+    box.classList.add('is-set'); box.classList.toggle('is-spread', m === 'spread'); box.classList.toggle('is-strip', m === 'strip');
     var apply = function () {
       pages.forEach(function (p, i) {
         p.classList.remove('is-l', 'is-r', 'is-alone');
