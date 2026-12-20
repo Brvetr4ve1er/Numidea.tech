@@ -129,6 +129,7 @@
   // the reader is a <main> of its own: zine.js gives the hidden attribute to the one not shown
   var z = el('main', 'zn');
   z.id = 'zn';
+  z.tabIndex = -1;   // the skip link's target while the reader is shown: it takes the focus as the plates did
   z.setAttribute('aria-label', T.label);
   z.setAttribute('aria-roledescription', LANG === 'fr' ? 'livre' : 'book');
   var opts = '<option value="0">' + esc(T.cover) + '</option><option value="1">' + esc(T.contents) + '</option>' +
