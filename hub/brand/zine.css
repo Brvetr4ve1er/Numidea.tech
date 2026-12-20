@@ -8,7 +8,12 @@
    ============================================================ */
 .zn{display:none}
 body.zine-on .zn{display:block}
-body.zine-on .head,body.zine-on header>.toc,body.zine-on #ar,body.zine-on #main,body.zine-on .pi-chip{display:none!important}
+body.zine-on header>.toc,body.zine-on #ar,body.zine-on #main>:not(.zn),body.zine-on .pi-chip{display:none!important}
+/* the reader sits inside <main>, and the book's title stays its <h1> for
+   assistive tech while the cover page shows it */
+body.zine-on #main{display:block;max-width:none;padding:0}
+body.zine-on .head{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.zine-on .head>:not(.head__t),body.zine-on .head__t>:not(h1){display:none}
 .zn-in{border-color:var(--red);background:var(--red)}
 body.zine-on .zn-in{display:none}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -76,11 +81,11 @@ body.zine-on .zn-in{display:none}
   background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:3.6cqi;line-height:1.45}
 .zp[data-tone="light"]{--bg:var(--l-bg);--fg:var(--l-fg);--sub:var(--l-sub);--mut:var(--l-mut);--line:var(--l-line);--acc:var(--l-acc)}
 .zp[data-tone="night"]{--bg:var(--n-bg);--fg:var(--n-fg);--sub:var(--n-sub);--mut:var(--n-mut);--line:var(--n-line);--acc:var(--n-acc)}
-.zp[data-tone="hot"]{--bg:var(--h-bg);--fg:var(--h-fg);--sub:var(--h-sub);--mut:var(--h-mut);--line:var(--h-line);--acc:var(--h-acc)}
+.zp[data-tone="hot"]{--bg:var(--h-bg);--fg:var(--h-fg);--sub:var(--h-sub);--mut:var(--h-sub);--line:var(--h-line);--acc:var(--h-acc)}
 .zp>*{position:relative;margin:0}
 .zp__rh{position:absolute;top:4cqi;inset-inline:8cqi;display:flex;justify-content:space-between;gap:3cqi;padding-bottom:1.4cqi;border-bottom:.25cqi solid var(--line);
   font:500 2.3cqi/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
-.zp__rh span:first-child{overflow:hidden;text-overflow:ellipsis}
+.zp__rh span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .zp__no{font-variant-numeric:tabular-nums}
 
 /* the cover */
@@ -145,11 +150,27 @@ body.zine-on .zn-in{display:none}
 .zp--end .bk-next{margin:0;padding:0;background:none;border:0;box-shadow:none;color:var(--fg)}
 .zp--end .bk-next__t{font:900 9cqi/.95 var(--f-disp);text-transform:uppercase}
 .zp--end .bk-next__p{font-size:3.6cqi}
-.zp--end .kick{font:500 2.6cqi var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+.zp--end .kick{font:500 2.6cqi var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
 .zp--end .btn{margin-top:3cqi;min-height:0;padding:2.4cqi 3.4cqi;font-size:2.6cqi}
 
-/* phones: the page is small, the words keep a readable floor */
-.zn__strip .zp__rh{font-size:max(2.3cqi,10px)}
+/* phones and tablets: the page is small, the words keep a readable floor
+   (12px, 13px in Arabic) and the page grows with them instead of cutting
+   them off; the running head is in the flow and wraps, links are 44px tall */
+.zn__strip{align-items:flex-start}
+.zn__strip>.zp{aspect-ratio:auto;height:auto;min-height:calc(var(--mpw) / .72);container-type:inline-size;padding-top:4cqi}
+.zn__strip .zp__rh{position:static;inset:auto;white-space:normal;font-size:max(2.3cqi,12px)}
+.zn__strip .zp__rh span:first-child{overflow:visible}
+.zn__strip .zp__no{flex:none;white-space:nowrap}
+.zn__strip .zp__text{overflow:visible}
+.zn__strip .zp__tag,.zn__strip .zp__toc i,.zn__strip .zp--cover .kick,.zn__strip .zp--end .kick{font-size:max(2.6cqi,12px)}
+.zn__strip .zp__toc b,.zn__strip .zp__title small{font-size:max(3cqi,12px)}
+.zn__strip .zp__toc span{font-size:max(4.4cqi,14px)}
+.zn__strip .zp__toc button{min-height:44px;align-items:center}
+.zn__strip .zp--ar .nl-ar__k{font-size:max(2.8cqi,13px)}
+.zn__strip .zp--cover .lede,.zn__strip .zp--end .bk-next__p{font-size:max(3.6cqi,14px)}
+.zn__strip .zp--end .btn{display:inline-flex;align-items:center;min-height:44px;font-size:max(2.6cqi,13px)}
+.zn__strip .zp__fig figcaption .chip{font-size:max(2.2cqi,12px)}
+.zn__strip .zp__text .count span{font-size:max(2.6cqi,12px)}
 .zn__strip .zp__fig figcaption{font-size:max(3.3cqi,14px)}
 .zn__strip .zp__fig figcaption b{font-size:max(4.6cqi,17px)}
 .zn__strip .zp__text .txt,.zn__strip .zp__text p,.zn__strip .zp__text ul{font-size:max(3.2cqi,13px)}

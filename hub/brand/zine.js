@@ -141,9 +141,10 @@
       '<button type="button" class="zn__b zn__off">' + T.scroll + ' <span aria-hidden="true">↓</span></button>' +
     '</div>' +
     '<div class="zn__stage"><div class="zn__book"><div class="zn__slot zn__slot--a"></div><div class="zn__slot zn__slot--b"></div></div></div>' +
-    '<div class="zn__strip" tabindex="0" aria-label="' + T.strip + '"></div>' +
+    '<div class="zn__strip" tabindex="0" role="region" aria-label="' + T.strip + '"></div>' +
     '<input class="zn__range" type="range" min="1" max="' + N + '" value="1" aria-label="' + T.go + '">';
-  main.parentNode.insertBefore(z, main);
+  // inside <main>: the reader is the page's main content while it is shown
+  main.insertBefore(z, main.firstChild);
   var book = z.querySelector('.zn__book'), slotA = z.querySelector('.zn__slot--a'), slotB = z.querySelector('.zn__slot--b');
   var strip = z.querySelector('.zn__strip'), where = z.querySelector('.zn__where'), sel = z.querySelector('select'), range = z.querySelector('.zn__range');
   var store = el('div', 'zn__store'); store.hidden = true; z.appendChild(store);
@@ -161,6 +162,14 @@
   function pa(k) { return pages[2 * k - 1] || null; }
   function pb(k) { return pages[2 * k] || null; }
   function put(slot, p) { slot.textContent = ''; if (p) slot.appendChild(p); slot.classList.toggle('is-empty', !p); }
+  // a page's text that runs past its page scrolls: it then takes the keyboard focus too
+  function reach() {
+    requestAnimationFrame(function () {
+      [].forEach.call(z.querySelectorAll('.zn__book .zp__text, .zn__strip .zp__text'), function (t) {
+        if (t.scrollHeight > t.clientHeight + 1) t.setAttribute('tabindex', '0'); else t.removeAttribute('tabindex');
+      });
+    });
+  }
 
   function status() {
     var lo = wide ? Math.max(1, 2 * spreadOf(cur)) : cur + 1, hi = wide ? Math.min(N, 2 * spreadOf(cur) + 1) : cur + 1;
@@ -178,7 +187,7 @@
   function drawSpread() {
     var k = spreadOf(cur);
     put(slotA, pa(k)); put(slotB, pb(k));
-    status();
+    status(); reach();
   }
 
   function turn(to) {
@@ -235,7 +244,7 @@
       put(slotA, null); put(slotB, null);
       pages.forEach(function (p) { strip.appendChild(p); });
       if (was !== wide) requestAnimationFrame(function () { var p = pages[cur]; strip.scrollLeft = p.offsetLeft - (strip.clientWidth - p.offsetWidth) / 2; });
-      status();
+      status(); reach();
     }
   }
 
@@ -325,8 +334,11 @@
   }
   window.addEventListener('hashchange', function () { if (B.classList.contains('zine-on')) fromHash(); });
 
+  // the skip link leads to the reader while it is shown, to the first plate otherwise
+  var skip = d.querySelector('a.skip'), skipTo = skip && skip.getAttribute('href');
   function set(on, save) {
     B.classList.toggle('zine-on', on);
+    if (skip) skip.setAttribute('href', on ? '#main' : skipTo);
     if (save) { try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {} }
     if (on) { layout(); }
   }
