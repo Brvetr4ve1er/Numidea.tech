@@ -126,7 +126,9 @@
   if (N < 4) return;
 
   /* ---------- 2. the reader ---------- */
-  var z = el('section', 'zn');
+  // the reader is a <main> of its own: zine.js gives the hidden attribute to the one not shown
+  var z = el('main', 'zn');
+  z.id = 'zn';
   z.setAttribute('aria-label', T.label);
   z.setAttribute('aria-roledescription', LANG === 'fr' ? 'livre' : 'book');
   var opts = '<option value="0">' + esc(T.cover) + '</option><option value="1">' + esc(T.contents) + '</option>' +
@@ -143,8 +145,7 @@
     '<div class="zn__stage"><div class="zn__book"><div class="zn__slot zn__slot--a"></div><div class="zn__slot zn__slot--b"></div></div></div>' +
     '<div class="zn__strip" tabindex="0" role="region" aria-label="' + T.strip + '"></div>' +
     '<input class="zn__range" type="range" min="1" max="' + N + '" value="1" aria-label="' + T.go + '">';
-  // inside <main>: the reader is the page's main content while it is shown
-  main.insertBefore(z, main.firstChild);
+  main.parentNode.insertBefore(z, main);
   var book = z.querySelector('.zn__book'), slotA = z.querySelector('.zn__slot--a'), slotB = z.querySelector('.zn__slot--b');
   var strip = z.querySelector('.zn__strip'), where = z.querySelector('.zn__where'), sel = z.querySelector('select'), range = z.querySelector('.zn__range');
   var store = el('div', 'zn__store'); store.hidden = true; z.appendChild(store);
@@ -338,7 +339,8 @@
   var skip = d.querySelector('a.skip'), skipTo = skip && skip.getAttribute('href');
   function set(on, save) {
     B.classList.toggle('zine-on', on);
-    if (skip) skip.setAttribute('href', on ? '#main' : skipTo);
+    z.hidden = !on; main.hidden = on;
+    if (skip) skip.setAttribute('href', on ? '#zn' : skipTo);
     if (save) { try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {} }
     if (on) { layout(); }
   }
