@@ -1132,6 +1132,9 @@ html .crt .cc__sum,html .crt .cc__p--more{display:none}
    broken inside a line, tight leading; the size follows the column so the longest word always fits */
 .st-intro .st-hero__h1{line-height:.92;letter-spacing:-.01em}
 .st-intro .st-hero__h1>span{display:block;white-space:nowrap}
+/* in Arabic the letters climb and hang further than Latin capitals: at .92 « علامات. » sat on « صور. » (vbugs OVERLAP,
+   2026-12-20), so the Arabic title gets the leading its script needs and no tracking (it would cut the joins) */
+[dir="rtl"] .st-intro .st-hero__h1{line-height:1.4;letter-spacing:normal}
 @media (min-width:960px){
   .st-intro .st-hero__copy{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"k k" "h s" "h a" "h x";column-gap:clamp(32px,5vw,80px);row-gap:18px;align-items:start}
   .st-intro .st-hero__kicker{grid-area:k}
