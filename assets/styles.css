@@ -5363,6 +5363,8 @@ html[dir="rtl"] .proof .cl-sec{letter-spacing:0;text-transform:none}
 html[dir="rtl"] #services .svc-bento .svc-proof::after{content:" \2196"}
 @media (hover:hover){#services .svc-bento .svc-proof:hover{background:var(--nl-ink);color:var(--nl-cream)}}
 #services .svc-bento .svc-proof:focus-visible{outline:3px solid var(--nl-cream);outline-offset:2px}
+/* on a phone the chip is a 44px tap like every other link (vbugs SMALLTAP, 2026-12-20: 33px); the tablet and desktop keep the 33px chip */
+@media (max-width:599px){#services .svc-bento .svc-proof{min-height:44px;padding-block:var(--s-3)}}
 /* the five others: the last tile, in the section's red; open, it takes the whole row */
 #services .svc-bento>.capabilities{display:flex;flex-direction:column;margin:0;border:2px solid var(--edge)!important;border-radius:0;background:var(--crimson)!important;color:var(--nl-cream);overflow:hidden}
 #services .svc-bento>.capabilities>summary{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--s-4);min-height:240px;padding:var(--card-pad);color:var(--nl-cream);background:none}
