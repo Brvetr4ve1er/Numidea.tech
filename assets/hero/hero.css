@@ -41,7 +41,7 @@ main.wrap>section.nh::before{background:var(--nh-wash),url(sky-960.avif) 50% 100
 /* Yasser is drawn to the waist: where the hero is taller than he is, he grows until the floor cuts him */
 .nh-yas{--yw:max(calc(520*var(--u)),calc((var(--nh-h) - var(--nav-h) - 4*var(--u)) / 1.44));display:block;position:absolute;left:calc(680*var(--u) - var(--yw) / 2);top:calc(4*var(--u));width:var(--yw);transform-origin:50% 100%}
 .nh-yas img{display:block;width:100%;height:auto}
-.nh-kuro{position:absolute;z-index:3;right:calc(262*var(--u));top:calc(var(--labs) + 26*var(--u));width:calc(84*var(--u));height:auto;transform:translateY(-96%)}
+.nh-kuro{position:absolute;z-index:3;right:calc(262*var(--u));top:calc(var(--labs) + 26*var(--u));width:calc(84*var(--u));height:auto;transform:translateY(-96%);aspect-ratio:224/361;object-fit:contain}   /* the picture's own ratio held, whatever its box: the arrival tilts it (rotate, hero-arrival.json) and the tilted box must never read as a stretch */
 
 /* the offer, left column; on the Arabic page the composition keeps its sides and only the words run right to left */
 html[dir="rtl"] main.wrap>section.nh{direction:ltr}
