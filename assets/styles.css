@@ -5300,8 +5300,8 @@ html[dir="rtl"] .jump-btn{font-family:var(--font-ar-body)}
 .jump-btn__w{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}   /* hidden to the eye, still the button's name */
 .jump-btn__k{padding:var(--s-1) var(--s-1);border:1px solid var(--hairline-2);font-family:var(--font-mono,ui-monospace,monospace);font-size:var(--fs-label);color:var(--muted)}
 @media (min-width:600px){.jump-btn{display:inline-grid;place-items:center}}
-/* the word and the Ctrl K badge stay hidden at every width (2026-12-20): shown from 1500px they clipped Menu up to
-   1640px, and the next step up was a width off the system's breakpoints; the icon and the button's name stay */
+/* the word and the Ctrl K badge show from 1600px (below that they clipped Menu); one query, one off-system width */
+@media (min-width:1600px){.jump-btn__w{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}.jump-btn__k{display:inline}}
 @media (hover:hover){.jump-btn:hover{border-color:var(--ice)}}
 .jump-row{display:flex;align-items:center;gap:var(--s-3);width:100%;min-height:52px;margin:var(--s-1) 0 var(--s-2);padding:0 var(--s-4);background:transparent;border:2px solid var(--edge);border-radius:0;color:var(--ice);font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);text-align:start;cursor:pointer}
 html[dir="rtl"] .jump-row{font-family:var(--font-ar-body)}
