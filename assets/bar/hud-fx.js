@@ -35,11 +35,19 @@
     bar.appendChild(t); ticks.push(t);
   });
   var t0 = Date.now();   // the live mark blinks for the first 5 s only, then holds (every animation ends within 5 s)
+  /* each write only when its value changes (the readout once ran a write a second); under reduced motion or the
+     comfort switch the clock is not a ticker: it is read once, and again when the page is shown anew */
   var tickClock = function () {
-    var c = clock(), on = !still() && Date.now() - t0 < 5000;
-    ticks.forEach(function (t) { t.querySelector('.hx-clk').textContent = c; t.querySelector('i').style.opacity = on && (Date.now() / 1000 | 0) % 2 ? '.25' : '1'; });
+    var c = clock(), on = !still() && Date.now() - t0 < 5000, o = on && (Date.now() / 1000 | 0) % 2 ? '.25' : '1';
+    ticks.forEach(function (t) {
+      var k = t.querySelector('.hx-clk'), i = t.querySelector('i');
+      if (k.textContent !== c) k.textContent = c;
+      if (i.style.opacity !== o) i.style.opacity = o;
+    });
   };
-  tickClock(); setInterval(tickClock, 1000);
+  tickClock();
+  setInterval(function () { if (!still()) tickClock(); }, 1000);
+  d.addEventListener('visibilitychange', function () { if (!d.hidden) tickClock(); });
 
   /* the decode: letters run from a code alphabet into the word, left to right, in about a third of a second */
   if (ar) return;
