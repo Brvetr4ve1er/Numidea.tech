@@ -5345,7 +5345,7 @@ html[dir="rtl"] .proof .cl-sec{letter-spacing:0;text-transform:none}
   padding:var(--card-pad)!important;border:2px solid var(--edge)!important;border-radius:0;background:var(--navy)!important;overflow:hidden!important;grid-column:auto!important;cursor:auto}
 #services .svc-bento>.svc-row::before{display:none!important}
 #services .svc-bento>.svc-row::after{display:block!important;content:"";position:absolute;inset:0;top:0;width:auto;height:auto;transform:none!important;pointer-events:none;
-  background:linear-gradient(180deg,transparent 18%,color-mix(in srgb,var(--navy) 82%,transparent) 52%,var(--navy) 82%)}
+  background:linear-gradient(180deg,transparent 12%,color-mix(in srgb,var(--navy) 82%,transparent) 40%,var(--navy) 66%)}   /* the proof chip lifted the promise into the art: the full ink starts higher (sweep, 2026-12-20) */
 #services .svc-bento>.svc-row>div{display:flex!important;flex-direction:column;align-items:flex-start;gap:var(--s-2);position:static}
 #services .svc-bento>.svc-row>div>:not(.svc-spot){position:relative;z-index:1;margin:0;grid-column:auto;grid-row:auto}
 #services .svc-bento>.svc-row .svc-spot{display:block!important;position:absolute;inset:0;width:100%!important;height:100%!important;margin:0;object-fit:cover;object-position:50% 30%;
