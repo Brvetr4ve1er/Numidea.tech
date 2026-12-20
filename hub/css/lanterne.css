@@ -1088,8 +1088,8 @@ html:not(.motion-off) .gm-chip--ping{animation:gm-ping 900ms ease-out 1}
   .mast>.mast__back{white-space:nowrap}
   .mast:not(:has(>.mast__nav))>.lang{margin-inline-start:auto}
 }
-/* 960-1199: first link only */
-@media (min-width:960px) and (max-width:1199.98px){
+/* 960-1099: first link only (the system's 1100 step) */
+@media (min-width:960px) and (max-width:1099.98px){
   .mast>.mast__title{display:none}
   .mast>.mast__nav a:not(:first-child):not(.gm-chip){display:none}
 }
