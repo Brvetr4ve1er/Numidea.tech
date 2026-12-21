@@ -394,7 +394,7 @@
     "wkN": "@home:price.weeks.n"
   },
   "brand": {
-    "kicker": "/ 07 · LA MARQUE, EXPLIQUÉE",
+    "kicker": "/ 02 · LA MARQUE, EXPLIQUÉE",
     "title": "Votre logo n’est pas votre marque.",
     "lead": "Le logo, c’est la partie visible. La marque, c’est tout ce qu’il y a dessous : ce que les gens ressentent avant même de lire votre nom.",
     "water": "CE QUE LES GENS VOIENT ↑ · CE QUI FAIT VENDRE ↓",
@@ -427,7 +427,7 @@
     "how": "Les quatre scènes de la fabrique →"
   },
   "tech": {
-    "kicker": "/ 08 · LE WEB, SANS JARGON",
+    "kicker": "/ 03 · LE WEB, SANS JARGON",
     "title": "Vite. Solide. Trouvé.",
     "items": [
       {
@@ -469,7 +469,7 @@
     ]
   },
   "proof": {
-    "kicker": "/ 04 · LES REÇUS · PIÈCES À L’APPUI",
+    "kicker": "/ 01 · LES REÇUS · PIÈCES À L’APPUI",
     "title": "Tout ce qui suit existe.",
     "lead": "Quatre clients livrés et deux travaux du fondateur. Chaque dossier dit ce qui a été fait, pour qui, et où le vérifier.",
     "actor": "Yasser fête une mise en ligne",
@@ -640,7 +640,7 @@
     "more": "Voir les 35 pièces"
   },
   "founder": {
-    "kicker": "/ 09 · LE STUDIO · UNE SEULE MAIN",
+    "kicker": "/ 04 · L’ARTISTE · UNE SEULE MAIN",
     "title": "Assez petit pour tout suivre. Assez rodé pour livrer.",
     "name": "Yasser Hamisse",
     "role": "FONDATEUR · CEO / DIRECTEUR CRÉATIF",
@@ -738,7 +738,7 @@
     "winAlt": "Kūro assis sur une pile de papiers pliés près d’une fenêtre de nuit, à côté d’un tampon rouge et d’un café."
   },
   "contact": {
-    "kicker": "/ 11 · POUR COMMANDER",
+    "kicker": "/ 05 · POUR COMMANDER",
     "title": "Un projet ? Par ici.",
     "lead": "Devis, Aperçu gratuit et contact se font sur la page d’accueil du studio : une seule adresse à retenir. Réponse le jour ouvré suivant.",
     "hours": "Dimanche–jeudi, 9h–18h · messages seulement : la visio de l’Aperçu se fixe par message",

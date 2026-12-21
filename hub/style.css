@@ -214,7 +214,7 @@ button{font:inherit;color:inherit}
 @media (min-width:600px) and (max-width:959.98px) {
   :root:not([data-ui]) #contact{contain-intrinsic-size:auto 1340px}
 }
-.st-process,.st-founder{border-top:0}
+.st-founder{border-top:0}
 /* ---------------- shared pieces ---------------- */
 .st-label{font-family:var(--f-mono);font-size:var(--t-label);line-height:1.4;letter-spacing:.14em;color:var(--muted)}
 .st-label--red{color:var(--red-text)}
@@ -355,8 +355,6 @@ html[lang="ar"] .st-hero__mark,html[lang="ar"] .st-lab__mark{font-family:"Aref R
 .st-plus{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .st-plus li{display:flex;gap:10px;font-size:var(--t-small);line-height:1.4}
 .st-plus li::before{content:"+";flex:none;font-family:var(--f-mono);font-weight:600;color:var(--red-text)}
-/* ---------------- 05 process ---------------- */
-.st-process .st-head{margin-bottom:40px}
 .st-proc-card__now .st-label{letter-spacing:.16em}
 .st-proc-card__bar i.is-on{background:var(--red)}
 @media (min-width:960px) {
@@ -366,8 +364,6 @@ html[lang="ar"] .st-hero__mark,html[lang="ar"] .st-lab__mark{font-family:"Aref R
   :lang(ar) .st-proc .st-h3l{line-height:1.35}
   .st-proc-card__now .st-label{white-space:nowrap;letter-spacing:.1em}
 }
-/* ---------------- 06 pricing ---------------- */
-.st-pricing .st-head{margin-bottom:40px}
 /* ---------------- 05 the console (hub/app.js 6) ----------------
    The calculator as a small machine, DOURO·8: a paper-coloured body on the
    dark band with a night screen (the navy of the night panels), keys that
@@ -563,10 +559,7 @@ html.js .st-pick__k{display:none}
 @media (min-width:960px) {
   .st-founder__poster .st-head{position:relative;z-index:2;align-self:center;justify-self:start;max-width:50%;margin:0;padding-left:clamp(40px,5.6vw,88px);padding-bottom:44px}
 }
-.st-founder__role{font-size:var(--t-mono);letter-spacing:.16em}
-.st-founder__teaml{margin-top:10px;letter-spacing:.18em}
 .st-plate__cap .st-label{color:var(--ink-2);letter-spacing:.16em}
-.st-founder__eyebrow{margin-top:-10px;font-size:var(--t-label);letter-spacing:.16em}
 @media (min-width:960px) {
   .st-faq__head{padding-inline-end:0}
 }
@@ -859,14 +852,14 @@ main:focus{outline:none}
   /* S-09 (2026-11-24): the sections' padding 30 px a side (44 before), the heads 20 px over their content */
   :root{--sec-y:30px;--t-hero:clamp(1.75rem,8.6vw,2.5rem);--t-h2:clamp(1.75rem,7.8vw,2.375rem);--t-mega:clamp(2.375rem,11vw,2.5rem);--t-h3l:clamp(1.5rem,7.4vw,1.75rem);--t-body:var(--fs-body);--t-lead:var(--fs-body)}
   .st-head{margin-bottom:20px;gap:12px 24px}
-  .st-process .st-head,.st-pricing .st-head,.st-tech .st-head{margin-bottom:20px}
+  .st-tech .st-head{margin-bottom:20px}
   .st-kick{gap:12px;letter-spacing:.14em}
   .st-seal{width:36px;height:36px;font-size:var(--fs-lead)}
   /* 19 px bold stays large text (3:1), 18 px would need 4.5:1 */
   .st-btn{letter-spacing:.1em;padding:0 16px}
   .st-label{letter-spacing:.1em}
   /* the labels that carry a fact (a duration, a delay, the hours) read at 13px, not as fine print */
-  .st-svc__body .st-label,.st-chain .st-label,.st-label--dark,.st-est__meta,.st-proj__lang,.st-founder__role,.st-founder__eyebrow{font-size:var(--fs-small);letter-spacing:.06em}
+  .st-svc__body .st-label,.st-chain .st-label,.st-label--dark,.st-est__meta,.st-proj__lang{font-size:var(--fs-small);letter-spacing:.06em}
 }
 /* ---- rows: what is a grid on a desktop swipes on a phone, one card at a time, the next one peeking (hub/app.js 11 adds the counter) ----
    Mobile pass B (2026-11-28, the owner's decision 4): only the long collections swipe (the Lab's 35 pieces, the bestiary's 12,

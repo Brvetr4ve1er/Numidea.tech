@@ -265,8 +265,9 @@ const MARKET = `    <!-- ---------------- market comparison ----------------
     <div class="models" id="models">
       <span class="t-pl" aria-hidden="true"></span>
       <h2 class="sec font-swap-display" id="md-h" data-i18n="md.h">Comment un projet est chiffré</h2>
-      <!-- the Studio's price console, framed at the head of the models (W06b): one link to it -->
-      <a class="t-console" href="hub/#pricing"><span class="t-console__art"><img src="hub/img/studio/douro-kuro.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="t-console__cap" data-i18n="tarifs.console">@@tarifs.console@@</span></a>
+      <!-- the price console, framed at the head of the models (W06b): one link to it, the home's estimator since
+           L'Atelier stopped carrying prices (plan step 8, 2026-12-21) -->
+      <a class="t-console" href="./#estimator"><span class="t-console__art"><img src="hub/img/studio/douro-kuro.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="t-console__cap" data-i18n="tarifs.console">@@tarifs.console@@</span></a>
       <p class="sec-lead" data-i18n="md.p">Il y a quatre façons de facturer un projet. Chacune est la norme quelque part.</p>
       <div class="md-grid">
         <article class="md-card md-ours">

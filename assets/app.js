@@ -1416,6 +1416,13 @@
       /* Units and option labels are translated, so rebuild on language change. */
       document.addEventListener('numidea:lang', function () { syncSize(true); compute(); });
       document.addEventListener('numidea:cur', compute);
+      // a scene's quote button on /hub/ (hub/app.js 13c) left its estimate in sessionStorage
+      try {
+        var cr = JSON.parse(sessionStorage.getItem('numidea-est')), cb = est.querySelector('[value="' + cr.k + '"]'), cm = PRICE_MODEL[cr.k];
+        sessionStorage.removeItem('numidea-est'); cb.checked = true; syncSize(false);
+        cb = est.querySelector('[data-opt="' + cr.pick + '"]'); if (cb && !cb.disabled) cb.checked = cb.dataset.user = 1;
+        if (cr.n >= cm.min && cr.n <= cm.max) eSize.value = cr.n;
+      } catch (e) {}
       syncSize(true);
       compute();
     }

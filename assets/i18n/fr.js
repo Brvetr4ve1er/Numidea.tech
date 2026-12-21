@@ -204,7 +204,7 @@ var I18N = {
   'tarifs.desc': 'Combien coûte un site web en Algérie en 2026 ? Nos formules dès 90 000 DA, un estimateur, et les tarifs courants en Algérie, en France et aux États-Unis.',
   'tarifs.ogAlt': 'Numidea Labs — Guide des prix\u202f: «\u202fDès 90\u202f000 DA.\u202f» Prix publiés, estimateur en ligne, fourchettes indicatives, devant une gravure de l’arc de Trajan à Timgad',
   'tarifs.crumbAria': 'Fil d’Ariane', 'tarifs.kicker': 'Tarifs\u00a0· guide 2026',
-  'tarifs.seal': 'Prix publié', 'tarifs.console': 'DOURO·8\u00a0· La console du Studio',
+  'tarifs.seal': 'Prix publié', 'tarifs.console': 'DOURO·8\u00a0· L’estimateur',
   'tarifs.h1': 'Prix d’un site web <em>en\u00a0Algérie, en 2026.</em>',
   'tarifs.lead': 'Nos trois formules et la maintenance, en dinars, en euros ou en dollars ; l’estimateur pour ce que les formules ne chiffrent pas ; puis les tarifs courants en\u00a0Algérie, en France et aux États-Unis, sources à l’appui.',
   'tarifs.jTiers': 'Formules', 'tarifs.jEst': 'Estimateur', 'tarifs.jMk': 'Marchés', 'tarifs.jMd': 'Modèles', 'tarifs.jFaq': 'FAQ',
