@@ -1,4 +1,4 @@
-/* Numidea Labs — a Lanterne season (hub/css/season.css, 2026-12-14): the casebook of hub/lanterne/saison-01.html
+/* Numedia Labs — a Lanterne season (hub/css/season.css, 2026-12-14): the casebook of hub/lanterne/saison-01.html
    (scripts/lib/saison.mjs, hub/season.js). The owner's reference: a dark journal with tabs and a case list, cream pages
    pinned inside, a card case. Colours, sizes, spaces, corners and drops are the system's tokens (assets/tokens.css). */
 .s1{display:grid;gap:var(--s-6);padding-block:var(--s-6) var(--s-8)}

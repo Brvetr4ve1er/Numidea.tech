@@ -1,5 +1,5 @@
 /* ============================================================
-   NUMIDEA LABS — the French dictionary (one language per file).
+   NUMEDIA LABS — the French dictionary (one language per file).
    index.html loads fr.js, en/ loads en.js, ar/ loads ar.js, each just
    before assets/app.js, which reads window.I18N for the strings it builds
    at runtime (the estimator's labels, the WhatsApp opening line, the
@@ -11,12 +11,12 @@
    ============================================================ */
 var I18N = {
   dir: 'ltr',
-  title: 'Création de sites web en Algérie | Numidea Labs',
+  title: 'Création de sites web en Algérie | Numedia Labs',
   'meta.desc': 'Création de sites web en français, anglais et arabe, dès 90\u202f000\u00a0DA. Voyez votre page d’accueil avant de payer. Studio à Bordj Bou Arréridj, Algérie.',
-  'meta.ogTitle': 'Numidea Labs — Voyez votre page d’accueil avant de payer',
+  'meta.ogTitle': 'Numedia Labs — Voyez votre page d’accueil avant de payer',
   'meta.ogDesc': 'Studio web à Bordj Bou Arréridj. Pour une entreprise immatriculée, avant tout paiement, nous construisons la page d’accueil de votre nouveau site, avec votre contenu, en 5 jours ouvrés — 4 par mois au maximum. Sites en français, anglais et arabe.',
   'meta.twDesc': 'Votre page d’accueil, avec votre contenu, en 5 jours ouvrés. Gratuit et sans engagement, pour les entreprises immatriculées, 4 par mois au maximum.',
-  'meta.ogAlt': 'Numidea Labs — «\u202fVotre site, avant de payer.\u202f» L’Aperçu\u202f: votre page d’accueil avant de payer, devant une gravure de l’arc de Trajan à Timgad',
+  'meta.ogAlt': 'Numedia Labs — «\u202fVotre site, avant de payer.\u202f» L’Aperçu\u202f: votre page d’accueil avant de payer, devant une gravure de l’arc de Trajan à Timgad',
   'nav.about': 'Aperçu gratuit', 'nav.services': 'Services', 'nav.work': 'Réalisations',
   'nav.team': 'Fondateur', 'nav.faq': 'FAQ', 'nav.contact': 'Contact',
   'offer.kicker': 'Création de sites web\u00a0· Bordj\u00a0Bou\u00a0Arréridj, Algérie',
@@ -106,11 +106,11 @@ var I18N = {
   'form.copy': 'Copier mon message',
   'form.copied': 'Message copié. Collez-le dans un nouvel email, à l’adresse ci-dessus.',
   'form.copyFail': 'La copie n’a pas fonctionné : votre message est sélectionné, copiez-le vous-même.',
-  'form.subjPrev': 'Numidea Labs · Aperçu · ', 'form.subjEst': 'Numidea Labs · Estimation · ', 'form.subj': 'Numidea Labs · Contact · ', 'form.subjBriefB': 'Numidea Labs · Fiche de marque · ', 'form.subjBriefW': 'Numidea Labs · Fiche web3 · ',
+  'form.subjPrev': 'Numedia Labs · Aperçu · ', 'form.subjEst': 'Numedia Labs · Estimation · ', 'form.subj': 'Numedia Labs · Contact · ', 'form.subjBriefB': 'Numedia Labs · Fiche de marque · ', 'form.subjBriefW': 'Numedia Labs · Fiche web3 · ',
   'founder.frPill': 'FR C2', 'founder.enPill': 'EN C1',
   'theme.arcanum': 'Arcanum', 'theme.daylight': 'Daylight', 'theme.toArcanum': 'Passer en Arcanum (sombre)', 'theme.toDaylight': 'Passer en Daylight (clair)',
   'ui.newTab': ' (nouvel onglet)',
-  'footer.rights': '© 2026 Numidea Labs',
+  'footer.rights': '© 2026 Numedia Labs',
   'footer.tag': 'Enraciné en Numidie\u00a0· bâti sur des idées',
   /* ---- Services catalog + trust strip strings (EXTRA in app.js until the split; merged here) ---- */
   'mk.h': 'Un projet, trois marchés',
@@ -150,7 +150,7 @@ var I18N = {
   'md.d5h': 'Le contenu', 'md.d5p': 'Textes, photos et vidéos : fournis par vous, ou à produire.',
   'md.d6h': 'Le délai', 'md.d6p': 'Un calendrier compressé coûte plus cher : +25 % dans notre estimateur.',
   'nav.pricing': 'Tarifs',
-  'wa.hello': 'Bonjour Numidea Labs, j’aimerais vous parler d’un projet.',
+  'wa.hello': 'Bonjour Numedia Labs, j’aimerais vous parler d’un projet.',
   'footer.wa': 'WhatsApp',
   'price.kicker': 'Tarifs', 'price.title': 'Un prix <em>avant le devis.</em>',
   'price.lead': 'Nos prix, publiés en DA, € ou $. Détail et comparaison : le guide des prix.',
@@ -200,9 +200,9 @@ var I18N = {
   'price.estCta': 'Demander mon prix ferme <span aria-hidden="true">→</span>',
   'price.moreSum': 'Comment on chiffre',
   /* ---- the price guide (tarifs/, scripts/build-tarifs.mjs): its head, its own lines, the home's links to it ---- */
-  'tarifs.title': 'Prix d’un site web en Algérie (2026) — Numidea Labs',
+  'tarifs.title': 'Prix d’un site web en Algérie (2026) — Numedia Labs',
   'tarifs.desc': 'Combien coûte un site web en Algérie en 2026 ? Nos formules dès 90 000 DA, un estimateur, et les tarifs courants en Algérie, en France et aux États-Unis.',
-  'tarifs.ogAlt': 'Numidea Labs — Guide des prix\u202f: «\u202fDès 90\u202f000 DA.\u202f» Prix publiés, estimateur en ligne, fourchettes indicatives, devant une gravure de l’arc de Trajan à Timgad',
+  'tarifs.ogAlt': 'Numedia Labs — Guide des prix\u202f: «\u202fDès 90\u202f000 DA.\u202f» Prix publiés, estimateur en ligne, fourchettes indicatives, devant une gravure de l’arc de Trajan à Timgad',
   'tarifs.crumbAria': 'Fil d’Ariane', 'tarifs.kicker': 'Tarifs\u00a0· guide 2026',
   'tarifs.seal': 'Prix publié', 'tarifs.console': 'DOURO·8\u00a0· La console du Studio',
   'tarifs.h1': 'Prix d’un site web <em>en\u00a0Algérie, en 2026.</em>',
@@ -211,7 +211,7 @@ var I18N = {
   'tarifs.link': 'Voir le guide des prix 2026 <span aria-hidden="true">→</span>', 'tarifs.navLink': 'Guide des prix',
   'svc.lead': 'Ce que vous obtenez : un site qui donne envie de vous écrire, une image qui rassure, du temps rendu à votre métier. Un seul interlocuteur, du premier message à la mise en ligne.',
   'prev.tag': 'Offre signature', 'prev.name': "L’Aperçu", 'prev.promise': 'Vous voyez le résultat avant de payer.',
-  'prev.more': 'Le détail des étapes', 'prev.terms': 'Gratuit et sans engagement\u00a0· réservé aux entreprises immatriculées\u00a0· 4 Aperçus par mois au maximum, tous clients confondus.', 'prev.cta': 'Demander mon Aperçu gratuit <span aria-hidden="true">→</span>', 'prev.wa': 'Écrire sur WhatsApp', 'prev.msg': 'Bonjour, je souhaite voir l’Aperçu gratuit de mon futur site.\nEntreprise\u202f: \nTéléphone / WhatsApp\u202f: \nSite actuel (s’il existe)\u202f: \nCe dont j’ai besoin\u202f: ', 'prev.waText': 'Bonjour Numidea Labs, je souhaite l’Aperçu gratuit de mon futur site.\nEntreprise : \nActivité et ville : \nSite actuel (s’il existe) : ', 'form.source': 'Source', 'contact.waNote': 'messages seulement\u202f: la visio de l’Aperçu se fixe par écrit\u00a0· appli gratuite',
+  'prev.more': 'Le détail des étapes', 'prev.terms': 'Gratuit et sans engagement\u00a0· réservé aux entreprises immatriculées\u00a0· 4 Aperçus par mois au maximum, tous clients confondus.', 'prev.cta': 'Demander mon Aperçu gratuit <span aria-hidden="true">→</span>', 'prev.wa': 'Écrire sur WhatsApp', 'prev.msg': 'Bonjour, je souhaite voir l’Aperçu gratuit de mon futur site.\nEntreprise\u202f: \nTéléphone / WhatsApp\u202f: \nSite actuel (s’il existe)\u202f: \nCe dont j’ai besoin\u202f: ', 'prev.waText': 'Bonjour Numedia Labs, je souhaite l’Aperçu gratuit de mon futur site.\nEntreprise : \nActivité et ville : \nSite actuel (s’il existe) : ', 'form.source': 'Source', 'contact.waNote': 'messages seulement\u202f: la visio de l’Aperçu se fixe par écrit\u00a0· appli gratuite',
   'f1.name': 'Sites & applications web',
   'f1.brief': 'Sites et applications web sur mesure — rapides, bien référencés, pensés pour convertir, du front-end au cloud. Pas de modèle acheté puis maquillé : on dessine votre site de zéro.',
   'f2.name': 'Identité & systèmes visuels',
@@ -337,9 +337,9 @@ var I18N = {
   'tr4win.3.name': "L’Arcade<span class=\"sr-only\"> (nouvel onglet)</span>",
   'tr4win.3.chip': "Bientôt",
   /* tr4-window:end */
-  'menu.aria': 'Numidea Labs, menu',
+  'menu.aria': 'Numedia Labs, menu',
   'menu.nav': 'Menu du studio',
-  'menu.line': 'Numidea Labs · le studio de nuit',
+  'menu.line': 'Numedia Labs · le studio de nuit',
   'menu.skip': 'Passer l’intro',
   'menu.replay': 'Rejouer l’intro',
   'menu.cut': 'En scène',

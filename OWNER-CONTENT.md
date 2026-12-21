@@ -28,7 +28,7 @@ what the Studio page changed from your design).
 | 15 | Hub: your character bible (you and Kūro) | Rebuilt on 2026-11-06 from your own design page; 6 points for your review (the character facts, the day's scenarios, your name's spelling, the "2 a.m." line, the coat's patch, Kūro); the earlier diary points closed with the diary | `hub/index.html`, `hub/app.js` (the rig's lines) |
 | 16 | Commercial terms (payment, ownership, hosting, revisions, support, contract, the Aperçu rules) | On the page since 2026-11-03 as FAQ entries, drafted on your instruction of 2026-10-31; yours to change at any time | section 16; `faq3`, `faq7`, `faq8` in `assets/i18n/fr.js` |
 | 17 | Team and contact facts | Answered 2026-10-30, on the page since 2026-11-03 | section 17 |
-| 18 | The names (person, artist handle, studio, characters) | Closed 2026-11-15 with the set you approved: the person is Yasser Hamisse; the artist handle is br4vetr4veler everywhere (b4vetrave1er.exe retired); the studio is Numidea Labs, Instagram @stick_itty; VOIDSPLUNKER.std is the character-bible project only; tr4veler.exe is the traveler world, Instagram @yass3r.0. The Arabic spelling of the founder's name is now «ياسر حميس» on the Studio (`founder.name` in `hub/src/i18n/ar.json`), AR review; the home's Arabic hero lede still shows the Latin spelling in a `<bdi>` | `hub/src/i18n/*.json`, `hub/bible/index.html`, `hub/brand/numidea/index.html`, `assets/i18n/ar.js` (`hero.lede`); BRAND.md "Night Shift Poster" |
+| 18 | The names (person, artist handle, studio, characters) | Closed 2026-11-15 with the set you approved: the person is Yasser Hamisse; the artist handle is br4vetr4veler everywhere (b4vetrave1er.exe retired); the studio is Numedia Labs, Instagram @stick_itty; VOIDSPLUNKER.std is the character-bible project only; tr4veler.exe is the traveler world, Instagram @yass3r.0. The Arabic spelling of the founder's name is now «ياسر حميس» on the Studio (`founder.name` in `hub/src/i18n/ar.json`), AR review; the home's Arabic hero lede still shows the Latin spelling in a `<bdi>` | `hub/src/i18n/*.json`, `hub/bible/index.html`, `hub/brand/numidea/index.html`, `assets/i18n/ar.js` (`hero.lede`); BRAND.md "Night Shift Poster" |
 | 19 | The UX pass's questions | 16 asked on 2026-11-06 (IMPROVEMENTS decisions 28 to 43, the recommended option first), plus the sharper captures that need the live sites; nothing changes until you answer | section 19 |
 | 20 | Copy proposals (I4): one claim per section heading, ledes that claim, the service taglines, a "je" version of the offer and the FAQ | Proposals only, each beside the current string; nothing on the pages changed (IMPROVEMENTS decisions 46, 47) | section 20 |
 | 21 | The Studio page (/hub/): what changed from your design, the pictures it lacks, the claims to confirm | Built 2026-11-07, then the lost content of your old page recovered 2026-11-11 (Behance dossier, "Ce que je fais", plate, diary, three brand books, links from the home); the copy deviations are listed for your yes; 8 kinds of pictures still stand in; the Brand Enhancement question; Arabic unreviewed | section 21; section 8 |
@@ -73,7 +73,7 @@ The hosts list names GitHub only. If the Netlify or Vercel mirror is public,
 add `'netlify'` / `'vercel'` to `hosts` so the privacy page names every host
 that serves the site.
 
-The footer shows only "© 2026 Numidea Labs". It used to add "Tous droits
+The footer shows only "© 2026 Numedia Labs". It used to add "Tous droits
 réservés", but the repository's LICENSE is CC0 (public domain), and the two
 contradicted each other. Choose with `ip.licence`: `cc0` keeps the LICENSE as
 it is; `reserved` means changing the LICENSE (for example to cover the code
@@ -312,7 +312,7 @@ the new French, none read by a native speaker; key names only). By area:
   `crumb`, `lead`, `group`, `act`, `by`, `index`, `sheet`, `skip`, and the
   Bordj Steel sheet's `identity` line.
 Choices to check in them: the founder's name stays in Latin script in
-`hero.lede` (item 18); the brand is "Numidea Labs" in Latin script in
+`hero.lede` (item 18); the brand is "Numedia Labs" in Latin script in
 `footer.rights`, `wa.hello` and `prev.waText`; «اليورو» replaces «الأورو»
 in the money sentences (this answers the earlier question about Maghreb usage); the CV
 dates are numbered months (`fx1.when` and the three after it), no longer the
@@ -768,7 +768,7 @@ Written or changed on 2026-11-23, **« Les enquêtes de nuit »** (§47), all ne
 `hub/src/i18n/ar.json`: 794 new keys, the whole subtree `lant.enq.*`, none of them read by a native speaker.
 The page's name first: « تحقيقات الليل » (`lant.enq.mast`, `shelf.go`, `ui.door.title` and inside `title`), proposed,
 not confirmed. Then, by family: the search title and description (`title`, `desc`); the way in from the shelf
-(`shelf.k`, `.t`, `.go`); the door (`ui.door.*`, 7: « NUMIDEA LABS GAMES تقدّم », « الموسم الأول: عشرة أسهم »,
+(`shelf.k`, `.t`, `.go`); the door (`ui.door.*`, 7: « NUMEDIA LABS GAMES تقدّم », « الموسم الأول: عشرة أسهم »,
 « أشعِل الفانوس », « افتح الكشك », the line and the painting's description); the interface (`ui.*`, 96 more: the bars, the buttons « قصاصة الليلة », « الجدول », « البطاقة », the crew's facts `ui.fact.*`, the end card
 `ui.end.*`, the 15 step tags `ui.tag.*`, and the four verdict words `ui.opt.*`: صحيح · نصف صحيح · غير صحيح · كلام
 بائع); the three rings of the painting with their look lines (`ring.<id>.*`, 12); the crew's 23 lines (`v.<who>.*`:
@@ -790,7 +790,7 @@ and Samia's lines to her member, in the feminine (`c.brave.d3.say.*`). Words to 
 (sticker), رقعة (pastille), خانة (case), الحصيلة (le décompte), متتبِّع (traceur), ملفات تعريف الارتباط (cookies),
 بين المواقع (intersites), رمز رقمي (jeton), أصل مشفّر (crypto-actif), المورّد (le prestataire), منخرطة (adhérente),
 الصانع (l’éditeur), شبيه (sosie), كشك (l’étal). Product and world names stay in Latin letters (Chrome, Brave, Google,
-Chromium, Shields, Rewards, Wallet, Sync, the chart's names, NUMIDEA LABS GAMES, Raven, Techno Pigeon, Ratman);
+Chromium, Shields, Rewards, Wallet, Sync, the chart's names, NUMEDIA LABS GAMES, Raven, Techno Pigeon, Ratman);
 ياسر, كورو and سامية are written as elsewhere in the Librairie. The build holds French and English to the word limits
 (a prompt, a reason, a hint, a slip and a reveal 20 words; a bubble 12; Kūro 1 to 3; a wrong part's reply 5; a look
 line 25; the sticker's back 60); in Arabic the same limits are notes until this review, and all of them hold today.
@@ -1083,7 +1083,7 @@ are yours to confirm, because only you can:
 - **the scenarios of "A day on Studio"**: eight beats (the sting at dawn,
   the hero, services, pricing, work, FAQ, contact, after 23:00) describe how
   the character would behave on a studio site: mug steam that writes
-  NUMIDEA LABS, a marker note "c'est tout." beside the price total, Kūro
+  NUMEDIA LABS, a marker note "c'est tout." beside the price total, Kūro
   loafing on the case tile you hover, a face change on each FAQ answer, a
   pointer at the field being typed in. None of it exists on the home page
   today. Confirm they are shown as a design idea, not a feature, or say
@@ -1295,7 +1295,7 @@ pushed or deployed.
 
 | Where | The design said | The page says | Reason |
 |---|---|---|---|
-| Wordmark | Archivo "NUMIDEA LABS" text | the site's drawn wordmark, the accent in the Studio's red, the kana beside it | one wordmark everywhere (F34) |
+| Wordmark | Archivo "NUMEDIA LABS" text | the site's drawn wordmark, the accent in the Studio's red, the kana beside it | one wordmark everywhere (F34) |
 | FR nav, CTAs | "Preview" | "Aperçu" ("Demander un Aperçu", "Demander mon Aperçu"); English keeps "Preview" | the offer's French name |
 | Rig | a line "Il est tard ? Je réponds quand même." | dropped (five lines remain) | a response promise outside the published hours |
 | Hero mood badge | ● LIVE | ● EN DIRECT (FR); at rest ● AU REPOS / ● AT REST / ● ساكن | French; the rig rests under reduced motion |
@@ -1319,7 +1319,7 @@ pushed or deployed.
 | Sizes | 8.5 to 11px mono labels, 40×36 language buttons, 28px range | 12px (13px in Arabic), 44×44, 44px | targets and legibility |
 | Fonts | Arabic watermarks in Aref Ruqaa on every page | system serif outside the Arabic page; the nav's ع drawn | no Arabic face fetched for a decoration |
 | Share card | a Studio card | the Aperçu card (`assets/og.jpg`) until a Studio card exists | open |
-| Page title | | "Numidea Labs — le studio : sites, applications et marques" | 70 and 160-character limits |
+| Page title | | "Numedia Labs — le studio : sites, applications et marques" | 70 and 160-character limits |
 
 **Cases: changed from the design**
 
@@ -1334,7 +1334,7 @@ pushed or deployed.
 | AlmaFlowClim | one quote summary line "TOWN · n × SERVICE"; tile click advances a post | separate service and town tabs and a stepper; an explicit "Post suivant" button; posts reworded and MAQUETTE | the shell's hooks |
 | Traveler | "Cliquer pour sauter." on the atlas; a Codex tile (12 plates, "Ouvrir le codex"); a fake ISBN; an iframe of WorkspaceHQ with LV 27 / 7240 XP / 9/20 / 22j | atlas dots not interactive; "PLANCHE XII · AFFICHE / Anatomy of Peace" opening in the viewer; "Colophon" and "VOL.04"; a link tile to ../workspacehq/ with bars and no numbers; since 2026-11-11 the poster tile also carries "Ouvrir le codex ↗" to `/hub/brand/traveler/` (the 12-plate codex, a static page ported from your design) and "Codex" ends the closing list | the first build said the codex file did not exist; it does (`brand/Traveler Brand Book.dc.html`) and is ported; no invented figures |
 | Traveler | merch pictures labelled only on the store | every staged merch picture tagged MAQUETTE; brick marker text #8E382E (the colophon swatch keeps #A34135) | honesty; 4.8:1 |
-| Heetch | kicker "HEETCH DZ × NUMIDEA"; "TEMPS PLEIN" chip; "Heetch Pro" launch; a copy-the-code button (ERKEB50); "EN INTERNE · RÉEL"; "Le même rythme pour vous"; "le rapport qualité/vitesse d'une équipe produit" | "YASSER × HEETCH"; tag "Campagnes + réseaux"; "Chez Heetch depuis mai 2026" (the CV); no Pro claim; the code as plain type; "PUBLIÉ"; "Le même soin pour vous"; "du brief à la publication." | F-21, F-22, F-26: only what the CV says |
+| Heetch | kicker "HEETCH DZ × NUMEDIA"; "TEMPS PLEIN" chip; "Heetch Pro" launch; a copy-the-code button (ERKEB50); "EN INTERNE · RÉEL"; "Le même rythme pour vous"; "le rapport qualité/vitesse d'une équipe produit" | "YASSER × HEETCH"; tag "Campagnes + réseaux"; "Chez Heetch depuis mai 2026" (the CV); no Pro claim; the code as plain type; "PUBLIÉ"; "Le même soin pour vous"; "du brief à la publication." | F-21, F-22, F-26: only what the CV says |
 
 **Pictures the design could not supply**
 
@@ -1995,10 +1995,10 @@ page; I stopped there so you can judge the voice before it goes further.
   counts or heading order, so I did not.
 - **What changed for search**:
   - the Studio's title now says what it is and where: "Studio web et logiciel
-    à Bordj Bou Arréridj | Numidea Labs" (it was "Numidea Labs — le studio :
+    à Bordj Bou Arréridj | Numedia Labs" (it was "Numedia Labs — le studio :
     sites, applications et marques");
   - the manual's title now says what a searcher gets: "Manuel du freelance
-    nomade : 22 leçons gratuites | Numidea Labs" (it was "Le manuel — gagner
+    nomade : 22 leçons gratuites | Numedia Labs" (it was "Le manuel — gagner
     sa vie de loin");
   - the third door on the Studio still said "six leçons courtes"; it now says
     twenty-two and names the three sets;
@@ -2168,7 +2168,7 @@ only.
   above still reads "/ STUDIO LOGICIEL · BORDJ BOU ARRÉRIDJ · FR·EN·AR", the
   line below still reads "Sites, applications, automatisations et identités,
   conçus et codés par les mêmes mains.", and the page's title, the one Google
-  shows, is unchanged: "Studio web et logiciel à Bordj Bou Arréridj | Numidea
+  shows, is unchanged: "Studio web et logiciel à Bordj Bou Arréridj | Numedia
   Labs".
 - **The honest caveat**: this is the first thing a visitor reads, and it is
   now a claim about how you work more than a description of what you sell.
@@ -2269,7 +2269,7 @@ the workshop diary. It opens on the premise you approved and one plain line:
   the diary), the traveler dossier's "voir aussi", and the character bible's
   ways back, which now say "The world".
 - **The page's title and heading**: the title is plain ("Le monde de Yasser
-  et Kūro : bible, MERCURY, codex | Numidea Labs"); the heading is the
+  et Kūro : bible, MERCURY, codex | Numedia Labs"); the heading is the
   world's ("Derrière la porte de nuit."), with the label "/ LE MONDE ·
   PROJETS PERSONNELS" above it. Both are mine; change them freely.
 - **One clip of the reel is out of date**: "Les personnages" was recorded
@@ -2437,7 +2437,7 @@ and the MARK service card.
   (chain and base) use crops of the two course scenes instead
   (`brandc/bk-9.webp`: Kūro's paw on the red stamp; `web3c/wk-8.webp`: the
   three cubes beside the cardboard boxes). Say if you want them drawn.
-- **The A4 reward** (`brandc/fiche-kuro.webp`): the generated "NUMIDEA LABS"
+- **The A4 reward** (`brandc/fiche-kuro.webp`): the generated "NUMEDIA LABS"
   lettering and the generated seal were painted out with the paper's colour
   and replaced by the site's wordmark (the Cinzel paths of
   `scripts/lib/wordmark.mjs`) and a true 印 from the Studio's own Japanese
@@ -2573,7 +2573,7 @@ is now on the site and what was decided for you:
 
 **Changed on integration**
 - La fabrique's French search title was 79 characters, over the validator's 70:
-  it is now « Identité, design system, campagne, motion : la méthode | Numidea
+  it is now « Identité, design system, campagne, motion : la méthode | Numedia
   Labs » (English and Arabic unchanged). Its scenes section is named by its own
   label (« Les scènes »), not by the page heading, and the crop scene's caption
   is the figure's last element (shown in the same place).
@@ -3100,7 +3100,7 @@ committed or deployed; the cache-bust stamp waits for `npm run bump`.
 
 **The defaults taken with your decision**, each one yours to change:
 
-- **The door's label**: « NUMIDEA LABS GAMES présente », on the door only. A costume for one page, not a second brand.
+- **The door's label**: « NUMEDIA LABS GAMES présente », on the door only. A costume for one page, not a second brand.
 - **The start phrase**: « ALLUMER LA LANTERNE » ("LIGHT THE LANTERN"); on a return visit, « OUVRIR L’ÉTAL ».
 - **Names are text**: Chrome, Brave and Google in the levels, and the makers' words Chromium, Shields, Rewards, Wallet
   and Sync; the chart's other names on the chart only. No logo, no brand colour: Shields is a plain button with the
@@ -3292,7 +3292,7 @@ File: `hub/src/i18n/ar.json`, subtree `lant.enq.*` (794 keys). **Since the seaso
 - **The law 25-10 line is not in this list**: the page prints the existing key `lant.tools.risk.crypto` word for word. `c.brave.d2.token.p.rewards.why` only points at it (« السطر أدناه يذكر ما يمنعه القانون 25-10 في الجزائر »), and `ui.lawK` is « القانون 25-10 ».
 - **Words to confirm**: تحقيق (une enquête, a case) · قصاصة (le billet, the slip) · الجدول (le tableau, the chart) · سهم / أسهم (flèche, an arrow of the chart) · البطاقة (le livret, the card) · العمق (profondeur, depth) · شعلة (flamme) · ملصق (sticker) · رقعة (pastille, a chip of a built sentence) · خانة (case, a slot; also used for a tile and for a login box) · قطعة (morceau, a piece of an address) · الحصيلة (le décompte, the tally) · متتبِّع (traceur, tracker) · ملفات تعريف الارتباط (cookies) · بين المواقع (intersites, cross-site) · رمز رقمي (jeton, token; as in the web3 atlas) · أصل مشفّر (crypto-actif) · محفظة (portefeuille) · المورّد (le prestataire) · منخرطة (adhérente) · الصانع (l'éditeur, the maker) · شبيه (sosie, a look-alike address) · كشك (l'étal, the stall) · المنضدة (le comptoir).
 - **XP is written « نقطة / نقاط »** in Arabic (French and English keep « XP »), so that no Latin abbreviation stands in an Arabic sentence. « بلا نقاط » is « Sans points » (unscored).
-- **Names in Latin letters**: Chrome, Brave, Google, Chromium, Shields, Rewards, Wallet, Sync, the chart's names (`season.*.pair`), NUMIDEA LABS GAMES, Raven, Techno Pigeon, Ratman; ياسر, كورو and سامية are in Arabic letters, as elsewhere in the Librairie. Addresses (brave.com, the `.example` ones) stay as typed. `clair.lead` prints « JavaScript », as `lant.ui.noJs` already does.
+- **Names in Latin letters**: Chrome, Brave, Google, Chromium, Shields, Rewards, Wallet, Sync, the chart's names (`season.*.pair`), NUMEDIA LABS GAMES, Raven, Techno Pigeon, Ratman; ياسر, كورو and سامية are in Arabic letters, as elsewhere in the Librairie. Addresses (brave.com, the `.example` ones) stay as typed. `clair.lead` prints « JavaScript », as `lant.ui.noJs` already does.
 - **Shields is treated as a feminine plural** (« Shields مفعَّلة », « موقوفة »), Rewards as masculine (« متوقّف »), Wallet as feminine (« متوقّفة », after محفظة). Say if one reads wrong.
 - **« web3 » is « ويب 3 »** inside « », as in the web3 atlas.
 - **Where the Arabic departs from the French on purpose**: `c.brave.d1.shield.prompt` says « بجانب العنوان » (beside the address) where the French says « à droite de l'adresse », because the page mirrors in Arabic (seen in a browser on 2026-11-23: the buttons sit to the left of the address); the three built sentences whose first chip changes gender are framed so that any chip fits (`d3.tracker.frame` « … هو {1}، وعمله أنه {2} », `d3.boss.r.frame` « المشترك: {1}. المختلف: {2}. الاختياري: {3}. », `d3.rewards.r.frame` with colons); Samia's lines to her member are in the feminine (`d3.say.*`: « يجعلكِ », « أوقِفي », « شغّلي »); the player is addressed in the masculine singular, as on the rest of the site.
@@ -3310,7 +3310,7 @@ File: `hub/src/i18n/ar.json`, subtree `lant.enq.*` (794 keys). **Since the seaso
 | `shelf.t` | Une affirmation sur le « web3 » attend. Vous pointez la preuve. | ادّعاء عن «ويب 3» ينتظر. وأنت تشير إلى الدليل. |
 | `title` | Les enquêtes de nuit : pointez la preuve · La Librairie Lanterne | تحقيقات الليل: أشِر إلى الدليل · مكتبة الفانوس |
 | `ui.door.alt` | L’étal de la Lanterne, la nuit : Yasser lit, Kūro dort sur le comptoir près d’une lanterne allumée, un grand livre ouvert. | كشك الفانوس ليلاً: ياسر يقرأ، وكورو نائم على المنضدة بجانب فانوس مضاء، وكتاب كبير مفتوح. |
-| `ui.door.label` | NUMIDEA LABS GAMES présente | NUMIDEA LABS GAMES تقدّم |
+| `ui.door.label` | NUMEDIA LABS GAMES présente | NUMEDIA LABS GAMES تقدّم |
 | `ui.door.line` | Une affirmation sur le « web3 » attend. Vous pointez la preuve. | ادّعاء عن «ويب 3» ينتظر. وأنت تشير إلى الدليل. |
 | `ui.door.open` | OUVRIR L’ÉTAL | افتح الكشك |
 | `ui.door.season` | Saison un : Dix flèches | الموسم الأول: عشرة أسهم |
@@ -11332,8 +11332,8 @@ fact was invented. BRAND.md carries the rules that changed.
   be read).
 - **Q-04, the Numidea brand book** (draft 0.1) is no longer linked from any page: the Studio's brand section (the
   button « Notre propre marque, planche par planche → », EN « Our own brand, plate by plate → », AR « هويتنا الخاصة،
-  لوحةً لوحة ← »), the Numidea card in the brand atlas's character picker (« Ouvrir le livret de marque de Numidea
-  Labs », EN « Open the Numidea Labs brand book », AR « افتح كتيّب علامة Numidea Labs ») and the exploration page
+  لوحةً لوحة ← »), the Numidea card in the brand atlas's character picker (« Ouvrir le livret de marque de Numedia
+  Labs », EN « Open the Numedia Labs brand book », AR « افتح كتيّب علامة Numedia Labs ») and the exploration page
   (its links now go to the Studio, and plate 16 to the character bible). The book stays at its address
   (`/hub/brand/numidea/`) with `noindex` and out of the sitemap, as the exploration is. To re-link once you sign it
   off: put those strings and links back, and remove it from `NOINDEX_PAGES` (`scripts/build-sitemap.mjs`) and its
@@ -12203,7 +12203,7 @@ Questions for you (each has a default already applied, reversible):
 - On phones and upright tablets the « EN SCÈNE » box is gone, since the big figure acts the card out itself.
 - The menu now fits under the Studio's top bar on laptops (1280×720, 1440×900): the speech box and portrait are on
   the first screen.
-- The menu's « NUMIDEA LABS » is now the page's main heading. The intro band
+- The menu's « NUMEDIA LABS » is now the page's main heading. The intro band
   under it keeps its words under a second-level heading.
 - La Bible's card now raises the pen hand.
 

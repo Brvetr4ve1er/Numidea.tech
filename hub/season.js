@@ -1,4 +1,4 @@
-/* Numidea Labs — a Lanterne season (hub/season.js, 2026-12-14, thread « Make the Lanterne courses really teach »).
+/* Numedia Labs — a Lanterne season (hub/season.js, 2026-12-14, thread « Make the Lanterne courses really teach »).
    The casebook of hub/lanterne/saison-01.html (built by scripts/lib/saison.mjs): one episode and one page at a time, the
    address saying which (#ep06-p3; #ep06 is its first page), the pages' passed tests ticked, the cards of the case earned,
    the calibration's five questions (no score kept: they only say where to start), and the printed field manual.

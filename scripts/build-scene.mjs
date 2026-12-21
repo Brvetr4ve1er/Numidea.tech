@@ -445,13 +445,13 @@ const html = withCsp(withGtag(`<!DOCTYPE html>
 <meta property="og:title" content="${esc(UI.fr.title)}">
 <meta property="og:description" content="${esc(UI.fr.desc)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Numidea Labs">
+<meta property="og:site_name" content="Numedia Labs">
 <meta property="og:locale" content="fr_FR">
 <!-- the page's own card, drawn in its drafting-sheet look (scripts/build-og.mjs) -->
 <meta property="og:image" content="${BASE}scene/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(UI.fr.kicker)} — Numidea Labs : une planche de projet, son cadre coté 1440 px, sur le papier à dessin de la page">
+<meta property="og:image:alt" content="${esc(UI.fr.kicker)} — Numedia Labs : une planche de projet, son cadre coté 1440 px, sur le papier à dessin de la page">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(UI.fr.title)}">
 <meta name="twitter:description" content="${esc(UI.fr.desc)}">
@@ -514,7 +514,7 @@ if(!i||!i.complete||!i.naturalWidth)return;i.style.viewTransitionName='case-shot
 <link rel="stylesheet" href="../assets/themes.css?v=${stamp}">
 <link rel="stylesheet" href="style.css?v=${stamp}">
 <link rel="stylesheet" href="../assets/bar/bar.css?v=${stamp}">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Numidea Labs","item":"${BASE}"},{"@type":"ListItem","position":2,"name":"${esc(UI.fr.crumb)}","item":"${BASE}scene/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Numedia Labs","item":"${BASE}"},{"@type":"ListItem","position":2,"name":"${esc(UI.fr.crumb)}","item":"${BASE}scene/"}]}</script>
 </head>
 <body>
 <a class="skip" href="#sheets" ${T('ui.skip')}>${esc(ui('skip'))}</a>
@@ -527,7 +527,7 @@ if(!i||!i.complete||!i.naturalWidth)return;i.style.viewTransitionName='case-shot
 <header class="hud nlb-hud">
   <div class="hud-bar">
   <nav class="bc" aria-label="${esc(ui('crumbNav'))}" ${T('ui.crumbNav', '-aria')}><ol>
-    <li><a href="../" class="hud-logo" aria-label="Numidea Labs">${LOCKUP}</a></li>
+    <li><a href="../" class="hud-logo" aria-label="Numedia Labs">${LOCKUP}</a></li>
     <li aria-current="page"><span ${T('ui.crumb')}>${esc(ui('crumb'))}</span></li>
   </ol></nav>
   <!-- the site's five doors (2026-11-28, thread "navbar for all ages"), named as the home's command bar names them -->

@@ -1,4 +1,4 @@
-/* Numidea Labs — the arcade's shell (assets/arcade/arcade.js): the doors, the start and result cards, the dialog.
+/* Numedia Labs — the arcade's shell (assets/arcade/arcade.js): the doors, the start and result cards, the dialog.
    The cards wear the game-UI kit (paper, ink, red stamp) on every game so the arcade reads as one place; each
    game's own screen has its own look (owner's pick, 2026-11-29). Own tokens, so it sits on any page's sheet. */
 .arc-modal,.arc-inline{--a-paper:#f3e8d2;--a-card:#fbf4e4;--a-ink:#1d1712;--a-mute:#5e4f40;--a-red:#c0392b;--a-red-ink:#fff7ec;--a-line:#d4c09e;--a-ok:#2f6b3a;

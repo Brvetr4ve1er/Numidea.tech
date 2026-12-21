@@ -1,4 +1,4 @@
-# Numidea Labs
+# Numedia Labs
 
 **Rooted in Numidia, built on ideas.**
 

@@ -1,4 +1,4 @@
-/* Numidea Labs · intro + navigation menu (no framework, no dependencies).
+/* Numedia Labs · intro + navigation menu (no framework, no dependencies).
    Works on the markup in hub/src/page.html (the Studio's first screen since
    2026-11-28; it was the home's, index.html, from 2026-11-27). Without this
    file the menu still shows in its resting state and every card is a normal

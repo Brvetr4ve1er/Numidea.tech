@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs: the books on a phone or a tablet (brand books and bible).
+   Numedia Labs: the books on a phone or a tablet (brand books and bible).
    Loaded with `defer` by hub/bible/ and each hub/brand/<slug>/ page, after
    book.css. Nothing here is needed to read a page: without it the plates
    keep their desktop-shaped, single-column layout.

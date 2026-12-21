@@ -1,5 +1,5 @@
 /* ============================================================
-   NUMIDEA LABS — interactions
+   NUMEDIA LABS — interactions
    i18n (the page's one language, assets/i18n/<lang>.js), nav, scroll
    progress, reveal-on-scroll, mobile menu, contact form states.
    No dependencies. Respects prefers-reduced-motion.

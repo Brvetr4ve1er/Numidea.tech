@@ -1,4 +1,4 @@
-/* Numidea Labs — the motion lab (2026-12-18): the tuning editor for assets/motion/ presets.
+/* Numedia Labs — the motion lab (2026-12-18): the tuning editor for assets/motion/ presets.
    Dev only (npm run motion:lab); never published. It loads a real page with ?motionlab in a frame,
    takes over that page's player (window.NLMotion.players[id]) and drives its clock. Every edit is
    validated (validate.js, the same rules npm run check applies) and, when valid, pushed live with

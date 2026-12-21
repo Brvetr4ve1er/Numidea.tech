@@ -1,4 +1,4 @@
-/* Numidea Labs — Kūro's marks and the passport's tally (marks.js loads this sheet itself; moved out of cast.css on
+/* Numedia Labs — Kūro's marks and the passport's tally (marks.js loads this sheet itself; moved out of cast.css on
    2026-12-15 with the dock: the marks stay on the pages, the hidden dock no longer loads). */
 /* Kūro's marks (marks.js, the Zelda-feel plan Z2): small felt-tip oddities in the margins; a tap finds one */
 .ck-mark{position:absolute;z-index:40;box-sizing:border-box;width:44px;height:44px;padding:6px;margin:0;border:0;background:none;color:#211E1B;opacity:.42;cursor:pointer;transform:rotate(var(--ck-r,0deg));-webkit-tap-highlight-color:transparent}

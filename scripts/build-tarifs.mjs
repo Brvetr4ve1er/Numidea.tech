@@ -399,7 +399,7 @@ export function renderTemplate(lang, home = read('index.html'), dicts = loadDict
   const fr = dicts.fr, st = stamp(home);
   const u = versions('tarifs/index.html');
   const crumbs = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Numidea Labs', item: BASE + u[lang].replace(/tarifs\/index\.html$/, '') },
+    { '@type': 'ListItem', position: 1, name: 'Numedia Labs', item: BASE + u[lang].replace(/tarifs\/index\.html$/, '') },
     { '@type': 'ListItem', position: 2, name: dicts[lang]['nav.pricing'], item: BASE + u[lang].replace(/index\.html$/, '') },
   ] }).replace(/</g, '\\u003c');
   const tiers = slot(home, 'tiers'), estimator = unfold(slot(home, 'estimator'));
@@ -433,7 +433,7 @@ export function renderTemplate(lang, home = read('index.html'), dicts = loadDict
 <title data-i18n="tarifs.title">${toMarkup(fr['tarifs.title'])}</title>
 <meta name="description" content="${esc(fr['tarifs.desc'])}" data-i18n-content="tarifs.desc">
 <meta name="theme-color" content="#211E1B">
-<meta name="author" content="Numidea Labs">
+<meta name="author" content="Numedia Labs">
 
 <!-- Open Graph / social — absolute URLs, no scripts run: this page's language.
      Its texts name their own keys (tarifs.*: data-i18n-content; the share card
@@ -441,7 +441,7 @@ export function renderTemplate(lang, home = read('index.html'), dicts = loadDict
      dictionary as it writes the page. og:url, og:locale, the canonical and
      the card follow the language (scripts/build-lang.mjs). -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Numidea Labs">
+<meta property="og:site_name" content="Numedia Labs">
 <meta property="og:url" content="${BASE}tarifs/">
 <link rel="alternate" hreflang="fr" href="${BASE}tarifs/">
 <link rel="alternate" hreflang="en" href="${BASE}en/tarifs/">

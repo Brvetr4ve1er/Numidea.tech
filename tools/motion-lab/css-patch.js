@@ -1,4 +1,4 @@
-/* Numidea Labs — the motion lab's CSS writer (2026-12-18). Node only (scripts/motion-lab.mjs and its test).
+/* Numedia Labs — the motion lab's CSS writer (2026-12-18). Node only (scripts/motion-lab.mjs and its test).
    The lab edits a page's motion live through the browser's CSSOM; "Save" sends the rule it edited
    ({selector, media, props}) and this file writes those properties into the stylesheet's text, in that
    rule's own block: an existing longhand is replaced, a missing one is appended after everything else in

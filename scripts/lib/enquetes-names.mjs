@@ -41,7 +41,7 @@ export const TERMS = { ens: ['eth', 'org', 'Price Cooldown', 'Domain Privacy'], 
    cases' tokens map-facts.md names (PRE, AUDIO, FTM, FIL, and LBRY's Credits), and the short forms LBC and SNT kept off
    too for cases 4 and 5, case-sensitive, so that the words « pre » or « audio » are not caught */
 export const NEVER = '\\b(Brave Search|Brave Ads|Wikip[eé]dia|Wi-?Fi|BAT|Basic Attention Token|OpenSea|Ethlance|Bitcoin|BTC|ETH|Ether|USDT|USDC|Tether|Binance|Coinbase|PRE|AUDIO|FTM|FIL|LBC|LBRY Credits?|SNT)\\b';
-export const PLAIN = ['NUMIDEA', 'LABS', 'GAMES', 'XP', 'web3', 'JavaScript'];
+export const PLAIN = ['NUMIDEA', 'NUMEDIA', 'LABS', 'GAMES', 'XP', 'web3', 'JavaScript'];
 /* the invented addresses, whole (brave.com.get-browser.example) or spelled piece by piece for a screen reader; the
    pieces of cases 2 to 5 added with the season (2026-11-23): presearch.com.search-login.example and its kin */
 /* cases 6 to 13 (2026-11-24): the shortened hex addresses (0x4f2…b81), the shortened content addresses (bafy…k4q,

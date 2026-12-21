@@ -524,7 +524,7 @@ main:focus{outline:none}   /* focused by the skip link (tabindex=-1), not a cont
   .poster{display:none!important}
 }
 
-/* breadcrumb: Numidea Labs › WorkspaceHQ */
+/* breadcrumb: Numedia Labs › WorkspaceHQ */
 .bc ol{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;padding:0;list-style:none;
   font-family:var(--px);font-size:var(--fs-px-min);letter-spacing:.06em;line-height:1.8;color:var(--muted)}
 .bc li{display:flex;align-items:center;gap:8px}

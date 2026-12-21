@@ -73,7 +73,7 @@
     document.addEventListener('keydown', onKey, true);
     el.addEventListener('click', onClick);
 
-    if (rm || !v || !v.getAttribute('src')) {
+    if (rm || !v || !(v.getAttribute('src') || v.querySelector('source[src]'))) {
       if (bar) bar.style.transform = 'scaleX(1)';
       timer = setTimeout(function () { end(false); }, still);
       return;

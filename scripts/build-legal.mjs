@@ -54,18 +54,18 @@ const frTypo = (html) => html.replace(/(^|>)([^<]+)/g, (m, gt, text) =>
     .replace(/(\d) (?=\p{L}|%)/gu, '$1\u00a0'));
 
 const UI = {
-  fr: { title: 'Mentions légales et confidentialité · Numidea Labs', h1: 'Mentions légales <em>et confidentialité</em>',
-        mentions: 'Mentions légales', privacy: 'Confidentialité', back: '← Retour à Numidea Labs', updated: 'Dernière mise à jour',
+  fr: { title: 'Mentions légales et confidentialité · Numedia Labs', h1: 'Mentions légales <em>et confidentialité</em>',
+        mentions: 'Mentions légales', privacy: 'Confidentialité', back: '← Retour à Numedia Labs', updated: 'Dernière mise à jour',
         skip: 'Aller au contenu', lang: 'Langue', sep: '\u202f: ', and: ' et ',
-        desc: 'Éditeur, hébergement, propriété intellectuelle et données personnelles de Numidea Labs.' },
-  en: { title: 'Legal notice and privacy · Numidea Labs', h1: 'Legal notice <em>and privacy</em>',
-        mentions: 'Legal notice', privacy: 'Privacy', back: '← Back to Numidea Labs', updated: 'Last updated',
+        desc: 'Éditeur, hébergement, propriété intellectuelle et données personnelles de Numedia Labs.' },
+  en: { title: 'Legal notice and privacy · Numedia Labs', h1: 'Legal notice <em>and privacy</em>',
+        mentions: 'Legal notice', privacy: 'Privacy', back: '← Back to Numedia Labs', updated: 'Last updated',
         skip: 'Skip to content', lang: 'Language', sep: ': ', and: ' and ',
-        desc: 'Publisher, hosting, intellectual property and personal data of Numidea Labs.' },
-  ar: { title: 'الإشعار القانوني والخصوصية · Numidea Labs', h1: 'الإشعار القانوني <em>والخصوصية</em>',
-        mentions: 'الإشعار القانوني', privacy: 'الخصوصية', back: '→ العودة إلى Numidea Labs', updated: 'آخر تحديث',
+        desc: 'Publisher, hosting, intellectual property and personal data of Numedia Labs.' },
+  ar: { title: 'الإشعار القانوني والخصوصية · Numedia Labs', h1: 'الإشعار القانوني <em>والخصوصية</em>',
+        mentions: 'الإشعار القانوني', privacy: 'الخصوصية', back: '→ العودة إلى Numedia Labs', updated: 'آخر تحديث',
         skip: 'انتقل إلى المحتوى', lang: 'اللغة', sep: ': ', and: ' و',
-        desc: 'الناشر والاستضافة والملكية الفكرية والبيانات الشخصية لـ Numidea Labs.' },
+        desc: 'الناشر والاستضافة والملكية الفكرية والبيانات الشخصية لـ Numedia Labs.' },
 };
 
 /* The language buttons are named by their endonym, and the name keeps the
@@ -341,7 +341,7 @@ export function renderLegal(data = LEGAL, { preview = false } = {}) {
 <meta property="og:title" content="${esc(UI.fr.title)}">
 <meta property="og:description" content="${esc(UI.fr.desc)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Numidea Labs">
+<meta property="og:site_name" content="Numedia Labs">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:image" content="${BASE}assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -396,7 +396,7 @@ for(k in S)for(j in S[k])if(S[k][j]===x&&S[k][l]!==x)history.replaceState(null,'
 <a class="skip" href="#lg-main" data-i18n="ui.skip">${esc(UI.fr.skip)}</a>
 <div class="lg-page">
   <header class="lg-top">
-    <a class="logo" href="../" aria-label="Numidea Labs">${LOCKUP}</a>
+    <a class="logo" href="../" aria-label="Numedia Labs">${LOCKUP}</a>
     <div class="lang" role="group" aria-label="${esc(UI.fr.lang)}" data-i18n-aria="ui.lang">
       ${LANG_BUTTONS.map((b) => `<button type="button" data-lang="${b.l}" aria-pressed="${b.l === 'fr'}"${b.drawn ? '' : ` lang="${b.l}"`} aria-label="${esc(b.name)}">${b.text}</button>`).join('\n      ')}
     </div>

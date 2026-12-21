@@ -1,4 +1,4 @@
-/* Numidea Labs — the arcade: « La route de Kūro » (the 404's game, assets/arcade/arcade.js). Level 2, 2026-11-30.
+/* Numedia Labs — the arcade: « La route de Kūro » (the 404's game, assets/arcade/arcade.js). Level 2, 2026-11-30.
    The lost page ran off through the Casbah at night; Kūro runs after it, to the workshop that stayed open.
    The choice is the game (owner, 2026-11-30: « voir un joueur décider de monter sur les toits parce qu'il a compris ce
    qu'il pouvait y gagner »). Three times the street forks under a market awning: land on the awning and it throws Kūro

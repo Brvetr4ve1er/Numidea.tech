@@ -1,4 +1,4 @@
-/* Numidea Labs — the dock cast: Yasser and Kūro in the corner of every page (assets/cast/cast.js builds it).
+/* Numedia Labs — the dock cast: Yasser and Kūro in the corner of every page (assets/cast/cast.js builds it).
    Numidea palette only; times on the site's 90 BPM grid (beat 667 ms, eighth 83 ms). */
 .cast-dock{--ink:#211E1B;--paper:#F3ECE1;--paper-2:#D8CBB8;--red:#A34135;--e8:83ms;--d3:250ms;--d5:420ms;--out:cubic-bezier(.16,1,.3,1);--snap:cubic-bezier(.34,1.56,.64,1);
   position:fixed;z-index:60;inset-inline-end:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));

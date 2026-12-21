@@ -1413,6 +1413,7 @@ oldMail.length ? bad(`the retired Gmail is back in ${oldMail.length} files; use 
   };
   const FILES = {
     'assets/intro/home.mp4': 1321 * kB,  // 1,200,570 on 2026-12-07: the home intro, 4 s 1920x1080 H.264 CRF 22, silent (owner: full quality), +10%
+    'assets/intro/home-portrait.mp4': 638 * kB,  // 580,030 on 2026-12-20: the home intro's 9:16 cut for phones (owner's clip), 4 s 1080x1920 H.264 CRF 28 tune animation, silent, +10%
     'assets/cv_yasser_hamisse_2026.pdf': 378 * kB,   // 343,053 on 2026-10-31
     // the Librairie's shell and kit, its sheet and the radio moved out of hub/app.js (2026-11-21, measured + 10%)
     'hub/lanterne.js': 63 * kB,        // 2026-12-05: 62,269, the Menu's comfort switches (9tf75d; owner: raise the small ones); before: 61 kB at 60,302
@@ -1464,7 +1465,7 @@ oldMail.length ? bad(`the retired Gmail is back in ${oldMail.length} files; use 
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 85.0 * MB; // 84.92 on 2026-12-20 round dec19 (archive books, banking module 2, classique removed): 78.0 -> 85.0 MB, owner's choice 2026-12-20
+  const TOTAL = 85.6 * MB; // round dec21 adds the home intro's 9:16 phone cut (0.62 MB): 85.0 -> 85.6 MB, owner's choice 2026-12-21
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
