@@ -139,6 +139,39 @@
     },
     {
       "city": "hq",
+      "kind": "case",
+      "page": "hub/brand/studio/index.html",
+      "href": "../hub/brand/studio/",
+      "t": {
+        "fr": "Le Studio, tout le travail en petit",
+        "en": "The Studio, all the work, small",
+        "ar": "الاستوديو، كل الأعمال بحجم صغير"
+      }
+    },
+    {
+      "city": "hq",
+      "kind": "case",
+      "page": "hub/brand/bordjsteel/index.html",
+      "href": "../hub/brand/bordjsteel/",
+      "t": {
+        "fr": "Bordj Steel, le pack de marque",
+        "en": "Bordj Steel, the brand pack",
+        "ar": "Bordj Steel، حزمة الهوية"
+      }
+    },
+    {
+      "city": "hq",
+      "kind": "case",
+      "page": "hub/brand/campagnes/index.html",
+      "href": "../hub/brand/campagnes/",
+      "t": {
+        "fr": "Campagnes : Condor et CMF Buds",
+        "en": "Campaigns: Condor and CMF Buds",
+        "ar": "حملات: Condor و CMF Buds"
+      }
+    },
+    {
+      "city": "hq",
       "kind": "page",
       "page": "#contact",
       "href": "../#contact",
