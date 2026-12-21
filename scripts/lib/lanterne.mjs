@@ -951,7 +951,9 @@ ${scripts([...(A.app ? ['../app.js'] : []), '../radio.js', '../lanterne.js', ...
     const first = books.find((b) => b.start && ATLAS[b.slug]);
     holes['lant.shelf.heroStart'] = first ? `<a class="hero__start" href="${first.slug}.html" data-i18n="${need('lant.shelf.heroStart', 'the shelf')}"></a>` : '';
     holes['lant.shelf.rayons'] = rayons;
-    holes['lant.shelf.passport'] = (GAME ? '<div class="gm-bag js-only" data-gm-bag hidden></div>\n' : '') + tree + passport;
+    /* the passeport (2026-12-21): the save on the server behind a code, drawn by assets/passeport.js (loaded by carry.js
+       when it sees this slot); stays hidden when the server has no database */
+    holes['lant.shelf.passport'] = (GAME ? '<div class="gm-bag js-only" data-gm-bag hidden></div>\n<div class="js-only" data-passeport hidden></div>\n' : '') + tree + passport;
     holes['lant.shelf.passTotal'] = `<p class="hud" data-lt-pass-total="${total}" data-lt-books="${books.length}">${esc(pt(total))}</p>` + (GAME ? '\n<p class="gm-reset js-only" data-gm-reset></p>' : '');
     holes['lant.radio'] = radioJson;
     const client = { books: books.map((b) => { const A = ATLAS[b.slug]; const ids = A ? A.acts.flatMap((a) => a.districts) : b.ids;

@@ -15,7 +15,7 @@
  * checks to make on a preview deployment).
  */
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -227,7 +227,9 @@ await t('the generated worker is one file, with node: imports only, and the same
   const imports = w.split('\n').filter((l) => /^import\b/.test(l));
   assert.ok(imports.length >= 1 && imports.every((l) => /from 'node:[a-z]+';$/.test(l)), imports.join('\n'));
   assert.ok(!/\bimport\(|import\.meta|\brequire\(/.test(w));
-  assert.deepEqual(built.api, ['csp-report', 'pay', 'pay-hook', 'yasser']);
+  // every handler file of api/ (no leading underscore), and the four the worker was first written for among them
+  assert.deepEqual(built.api, readdirSync(join(ROOT, 'api')).filter((f) => /^[^_].*\.js$/.test(f)).map((f) => f.slice(0, -3)).sort());
+  for (const n of ['csp-report', 'pay', 'pay-hook', 'yasser']) assert.ok(built.api.includes(n), n);
   assert.equal(buildCloudflare({ root: ROOT, site }).files['_worker.js'], w);
   assert.equal(buildCloudflare({ root: ROOT, site, bypass: false }).files['_headers'], undefined);
   assert.deepEqual(JSON.parse(buildCloudflare({ root: ROOT, site, bypass: false }).files['_routes.json']).exclude, []);

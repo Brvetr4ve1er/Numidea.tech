@@ -66,7 +66,10 @@ export async function runNode(handler, request, env, ctx) {
 
   const got = await readBody(request);
   if (got.tooBig) return new Response(null, { status: 413 });
-  const req = { method: request.method, headers, body: parseBody(got.text, headers['content-type']), url: new URL(request.url).pathname };
+  const u = new URL(request.url);
+  /* url carries the query, as on Vercel (api/order.js GET ?ref=&k=). env is the Worker's own env, bindings included
+     (the D1 database DB, the static assets ASSETS): process.env only takes strings. */
+  const req = { method: request.method, headers, body: parseBody(got.text, headers['content-type']), url: u.pathname + u.search, env: env || {} };
 
   const out = new Headers();
   let status = 200, answered = false, writer = null, tail = Promise.resolve(), settle;
