@@ -628,7 +628,7 @@
       track(`click-${k.p}`);
       checkout(btn, { op: 'create', mode: 'cart', lang, cur, part: k.p, startOk: $('c-ok').checked, bag: k.lines.map((l) => ({ id: l.id, qty: l.n })), ...(k.off ? { code: k.off.id } : {}) }, t.payX(fmtCur(k.due, cur)));
     });
-    $('c-wa').addEventListener('click', (e) => { if (!blocked(e)) track(`wa-${route}`); });
+    $('c-wa').addEventListener('click', (e) => { if (!blocked(e)) { track(`wa-${route}`); try { window.numideaEvent && window.numideaEvent('order', `wa-${route}`); } catch { /* analytics never blocks */ } } });
     $('c-pp').addEventListener('click', (e) => { if (!blocked(e)) track('paylink'); });
     $('c-copy').addEventListener('click', () => {
       if (blocked()) return;

@@ -1059,6 +1059,7 @@
         if (waAlt && WA) { waAlt.waText = body; waAlt.href = waUrl(body); }
         // counted as a contact (assets/carry.js), like a click on a mail link
         if (window.numideaGo) window.numideaGo('form');
+        if (window.numideaEvent) window.numideaEvent('quote', way === 'est' || way === 'carried' ? 'estimator' : way === 'prev' || way === 'tier' ? 'apercu' : way.indexOf('brief') === 0 ? 'brief' : 'message');
         window.location.href = 'mailto:hamissemedyasser@numedialab.dev'
           + '?subject=' + encodeURIComponent(subject)
           + '&body=' + encodeURIComponent(body);

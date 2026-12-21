@@ -468,5 +468,32 @@ await t('/api/ through the worker: unknown names are the 404 page, the slash for
   assert.equal((await call(`${WWW}/api/pay`, { method: 'OPTIONS' })).status, 405);
 });
 
+await t('/api/ev: the five events reach Analytics Engine, anything else is a silent 204 that writes nothing', async () => {
+  const got = [];
+  const EVENTS = { writeDataPoint: (pt) => got.push(pt) };
+  const post = (body, headers = {}) => call(`${WWW}/api/ev`, { method: 'POST', headers: { 'content-type': 'text/plain', ...headers }, body }, { EVENTS });
+  const ok = await post(JSON.stringify({ e: 'order', w: 'wa-ccp', p: '/comptoir/', l: 'fr' }), { origin: WWW, 'sec-fetch-site': 'same-origin' });
+  assert.equal(ok.status, 204);
+  assert.deepEqual(got, [{ indexes: ['order'], blobs: ['order', 'wa-ccp', '/comptoir/', 'fr', ''], doubles: [1] }]);
+  for (const e of ['chat', 'quote', 'episode', 'card']) assert.equal((await post(JSON.stringify({ e, w: 'x' }))).status, 204);
+  assert.equal(got.length, 5);
+  // refused, each still a 204 with no body and no write
+  for (const [body, h] of [
+    [JSON.stringify({ e: 'pageview', w: 'x' }), {}],                       // not one of the five
+    [JSON.stringify({ e: 'chat', w: 'Free Text!' }), {}],                  // what is not a slug
+    [JSON.stringify({ e: 'chat', w: 'x', pad: 'y'.repeat(600) }), {}],     // too long
+    ['not json', {}],
+    [JSON.stringify({ e: 'chat', w: 'x' }), { origin: 'https://evil.example' }],
+    [JSON.stringify({ e: 'chat', w: 'x' }), { 'sec-fetch-site': 'cross-site' }],
+  ]) { const r = await post(body, h); assert.equal(r.status, 204); assert.equal(await r.text(), ''); }
+  assert.equal(got.length, 5);
+  // a path that is not a plain path is stored as '/', a language outside fr/en/ar as ''
+  await post(JSON.stringify({ e: 'card', w: 'banque-m1', p: '/x?y=<z>', l: 'de' }));
+  assert.deepEqual(got[5].blobs, ['card', 'banque-m1', '/', '', '']);
+  // GET is 405, and no binding (a Pages deploy) is still a 204
+  assert.equal((await call(`${WWW}/api/ev`)).status, 405);
+  assert.equal((await call(`${WWW}/api/ev`, { method: 'POST', body: JSON.stringify({ e: 'chat', w: 'x' }) })).status, 204);
+});
+
 rmSync(tmp, { recursive: true, force: true });
 logs.log(`\n✓ ${n} checks: the Cloudflare worker answers as vercel.json and api/ do`);

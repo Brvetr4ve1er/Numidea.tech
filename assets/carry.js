@@ -86,6 +86,15 @@
     if (!LIVE) return;
     window.va('pageview', { route: '/go/' + kind + '/' + what, path: '/go/' + kind + '/' + what + location.pathname });
   };
+  /* the five Monday numbers (plan step 15), also sent to the Worker's /api/ev (scripts/cloudflare/events.mjs) */
+  var EV = /^(chat|quote|episode|card|order)$/, sent = {};
+  window.numideaEvent = function (name, what) {
+    var k = name + '/' + what;
+    if (!EV.test(name) || !SLUG.test(what) || sent[k]) return;
+    sent[k] = 1;
+    window.numideaTrack(name, what);
+    if (LIVE || /\.workers\.dev$/.test(location.hostname)) try { navigator.sendBeacon('/api/ev', JSON.stringify({ e: name, w: what, p: location.pathname.slice(0, 80), l: document.documentElement.lang })); } catch (x) {}
+  };
   var went = 0;
   window.numideaGo = function (channel) {
     if (Date.now() - went < 1000) return;   // one count per gesture

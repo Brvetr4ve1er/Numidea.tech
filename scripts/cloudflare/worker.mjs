@@ -8,7 +8,9 @@
  * do not apply to what a worker answers.
  *
  *   1. redirects, in vercel.json's order (host, ?lang= …), the query of the request kept
- *   2. /api/<name> (name = a file of api/ without a leading underscore): the Vercel handler, through adapter.mjs
+ *   2. /api/<name> (name = a file of api/ without a leading underscore): the Vercel handler, through adapter.mjs;
+ *      /api/ev, the five Monday events, is the worker's own (events.mjs): it needs the EVENTS binding, which a Vercel
+ *      handler never sees
  *   3. a path with no slash that names a folder: 308 to the folder (trailingSlash: true)
  *   4. /scene/ with ?lang=en|ar: the file scene/<lang>.html (middleware.js on Vercel)
  *   5. the file; when there is none, vercel.json's rewrite (/en/x → /x, /ar/x → /x) if that one exists; else 404.html
@@ -21,6 +23,7 @@
 import { CONFIG } from './rules.generated.mjs';
 import { API } from './api.generated.mjs';
 import { runNode } from './adapter.mjs';
+import { handleEvent } from './events.mjs';
 
 const REDIRECTS = CONFIG.redirects.map((r) => ({ ...r, re: new RegExp(r.re), has: r.has.map((h) => ({ ...h, re: h.re && new RegExp(h.re) })) }));
 const REWRITES = CONFIG.rewrites.map((r) => ({ ...r, re: new RegExp(r.re) }));
@@ -99,6 +102,8 @@ async function route(request, env, ctx) {
 
   const rd = redirectFor(url);
   if (rd) return rd;
+
+  if (path === '/api/ev' || path === '/api/ev/') return handleEvent(request, env);
 
   const api = API_PATH.exec(path);
   if (api) return runNode(API[api[1]], request, env, ctx);
