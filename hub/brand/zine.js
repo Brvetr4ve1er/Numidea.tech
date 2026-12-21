@@ -26,11 +26,11 @@
   var LANG = (root.lang || 'fr').slice(0, 2);
   var TX = {
     fr: { read: 'Feuilleter le livre', scroll: 'Défiler', prev: 'Page précédente', next: 'Page suivante', go: 'Aller à', contents: 'Sommaire',
-          cover: 'Couverture', page: 'p.', of: ' sur ', label: 'Le livre, page par page', strip: 'Faites glisser pour tourner les pages', end: 'Fin du livre', all: 'Toutes les pages', close: 'Fermer', start: 'Début', here: 'Vous êtes ici' },
+          cover: 'Couverture', page: 'p.', of: ' sur ', label: 'Le livre, page par page', strip: 'Faites glisser pour tourner les pages', end: 'Fin du livre', all: 'Toutes les pages', close: 'Fermer', start: 'Début', here: 'Vous êtes ici', keysW: 'pour tourner', keysF: 'Faites glisser pour tourner', keysG: 'toutes les pages' },
     en: { read: 'Leaf through the book', scroll: 'Scroll', prev: 'Previous page', next: 'Next page', go: 'Go to', contents: 'Contents',
-          cover: 'Cover', page: 'p.', of: ' of ', label: 'The book, page by page', strip: 'Swipe to turn the pages', end: 'End of the book', all: 'All the pages', close: 'Close', start: 'Start', here: 'You are here' },
+          cover: 'Cover', page: 'p.', of: ' of ', label: 'The book, page by page', strip: 'Swipe to turn the pages', end: 'End of the book', all: 'All the pages', close: 'Close', start: 'Start', here: 'You are here', keysW: 'to turn', keysF: 'Swipe to turn', keysG: 'all the pages' },
     ar: { read: 'تصفّح الكتاب', scroll: 'تمرير', prev: 'الصفحة السابقة', next: 'الصفحة التالية', go: 'انتقل إلى', contents: 'الفهرس',
-          cover: 'الغلاف', page: 'ص.', of: ' من ', label: 'الكتاب صفحةً صفحة', strip: 'اسحب لتقليب الصفحات', end: 'نهاية الكتاب', all: 'كل الصفحات', close: 'إغلاق', start: 'البداية', here: 'أنت هنا' }
+          cover: 'الغلاف', page: 'ص.', of: ' من ', label: 'الكتاب صفحةً صفحة', strip: 'اسحب لتقليب الصفحات', end: 'نهاية الكتاب', all: 'كل الصفحات', close: 'إغلاق', start: 'البداية', here: 'أنت هنا', keysW: 'للتقليب', keysF: 'اسحب للتقليب', keysG: 'كل الصفحات' }
   };
   var T = TX[LANG] || TX.en;
   var KEY = 'numidea.zine';
@@ -56,6 +56,7 @@
     p.setAttribute('data-tone', tone || 'dark');
     p.innerHTML = '<p class="zp__rh"><span>' + esc(run || bookName) + '</span><span class="zp__no"></span></p>';
     if (extra) p.appendChild(extra);
+    p.appendChild(el('i', 'zp__curl'));
     pages.push(p);
     return p;
   }
@@ -140,9 +141,10 @@
       '<button type="button" class="zn__b zn__next" aria-label="' + T.next + '"><span aria-hidden="true">' + (RTL ? '←' : '→') + '</span></button></div>' +
       '<button type="button" class="zn__b zn__off">' + T.scroll + ' <span aria-hidden="true">↓</span></button>' +
     '</div>' +
-    '<div class="zn__stage"><div class="zn__book"><div class="zn__slot zn__slot--a"></div><div class="zn__slot zn__slot--b"></div></div></div>' +
+    '<div class="zn__stage"><div class="zn__book"><i class="zn__stack zn__stack--a" aria-hidden="true"></i><i class="zn__stack zn__stack--b" aria-hidden="true"></i><div class="zn__slot zn__slot--a"></div><div class="zn__slot zn__slot--b"></div></div></div>' +
     '<div class="zn__strip" tabindex="0" aria-label="' + T.strip + '"></div>' +
-    '<input class="zn__range" type="range" min="1" max="' + N + '" value="1" aria-label="' + T.go + '">';
+    '<input class="zn__range" type="range" min="1" max="' + N + '" value="1" aria-label="' + T.go + '">' +
+    '<p class="zn__keys" aria-hidden="true"><span class="wide"><kbd>←</kbd> <kbd>→</kbd> ' + T.keysW + ' · </span><span class="flat">' + T.keysF + ' · </span><kbd>G</kbd> ' + T.keysG + '</p>';
   main.parentNode.insertBefore(z, main);
   var book = z.querySelector('.zn__book'), slotA = z.querySelector('.zn__slot--a'), slotB = z.querySelector('.zn__slot--b');
   var strip = z.querySelector('.zn__strip'), where = z.querySelector('.zn__where'), sel = z.querySelector('select'), range = z.querySelector('.zn__range');
@@ -171,6 +173,9 @@
     sel.value = String(at);
     z.querySelector('.zn__prev').disabled = cur <= 0;
     z.querySelector('.zn__next').disabled = wide ? 2 * spreadOf(cur) >= N - 1 : cur >= N - 1;
+    var k = spreadOf(cur), before = Math.max(0, 2 * k - 1), after = Math.max(0, N - 1 - 2 * k);
+    book.style.setProperty('--sa', Math.min(12, Math.ceil(before / 6)) + 'px');
+    book.style.setProperty('--sb', Math.min(12, Math.ceil(after / 6)) + 'px');
     book.toggleAttribute('data-first', wide && spreadOf(cur) === 0);
     book.toggleAttribute('data-last', wide && !pb(spreadOf(cur)));
   }
@@ -227,7 +232,7 @@
     wide = wideQ.matches;
     // the space left under the site's bar, for the page size
     var top = z.getBoundingClientRect().top + window.scrollY;
-    z.style.setProperty('--avail', Math.max(320, window.innerHeight - Math.min(top, 160) - 120) + 'px');
+    z.style.setProperty('--avail', Math.max(320, window.innerHeight - Math.min(top, 160) - 150) + 'px');
     if (wide) {
       pages.forEach(function (p) { if (p.parentNode === strip) store.appendChild(p); });
       drawSpread();

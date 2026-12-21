@@ -196,3 +196,24 @@ body.zine-on .zn-in{display:none}
   .zn__book,.zn__leaf{transition:none!important}
   .zn__face::after{animation:none!important}
 }
+
+/* the printed object (owner's reference zine, 2026-12-21): paper grain, the stack of pages
+   left on each side, a corner that lifts under the pointer, the keys under the book */
+.zp::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:multiply;opacity:.16;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(90,60,30,.18) 100%)}
+.zn__book>.zn__stack{position:absolute;top:.6%;bottom:.6%;width:0;z-index:0;transition:width var(--turn);
+  background:repeating-linear-gradient(90deg,#F3EADA 0 2px,#C9BBA3 2px 3px);box-shadow:0 6px 12px rgba(0,0,0,.25)}
+.zn__stack--a{inset-inline-end:100%;width:var(--sa,0)!important}
+.zn__stack--b{inset-inline-start:100%;width:var(--sb,0)!important}
+.zn__book[data-first] .zn__stack--b{inset-inline-start:100%}
+.zn__slot .zp>.zp__curl{position:absolute;bottom:0;width:0;height:0;z-index:6;pointer-events:none;transition:width .25s ease,height .25s ease;filter:drop-shadow(-1px -1px 2px rgba(0,0,0,.3))}
+.zn__slot--b .zp__curl{inset-inline-end:0;background:linear-gradient(315deg,transparent 50%,#EFE4CF 50%,#FBF4E6 72%,#E2D4BB 100%)}
+.zn__slot--a .zp__curl{inset-inline-start:0;background:linear-gradient(45deg,transparent 50%,#EFE4CF 50%,#FBF4E6 72%,#E2D4BB 100%)}
+[dir="rtl"] .zn__slot--b .zp__curl{background:linear-gradient(45deg,transparent 50%,#EFE4CF 50%,#FBF4E6 72%,#E2D4BB 100%)}
+[dir="rtl"] .zn__slot--a .zp__curl{background:linear-gradient(315deg,transparent 50%,#EFE4CF 50%,#FBF4E6 72%,#E2D4BB 100%)}
+@media (hover:hover){.zn__slot:hover .zp__curl{width:8cqi;height:8cqi}}
+.zn__keys{margin:10px 0 0;text-align:center;font:500 12px var(--f-mono);letter-spacing:.06em;color:var(--ink);opacity:.7}
+.zn__keys kbd{font:inherit;font-weight:700;border:1.5px solid currentColor;border-bottom-width:3px;padding:0 5px}
+.zn__keys .flat{display:none}
+@media (max-width:899px),(max-height:559px){.zn__keys .wide{display:none}.zn__keys .flat{display:inline}}
+@media (prefers-reduced-motion:reduce){.zn__stack,.zp__curl{transition:none!important}}
