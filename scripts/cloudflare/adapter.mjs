@@ -5,6 +5,8 @@
  * process.env, and this is the whole of what they use of either (read from the files, not assumed):
  *   req.method, req.headers (a plain object, lower-case keys), req.body
  *   res.setHeader, res.status(n).json(o), res.status(n).end(), res.statusCode = n, res.write(s), res.end()
+ *   req.env (Cloudflare only, 2026-12-21): the Worker's own env, for the bindings process.env cannot carry (D1 as
+ *     req.env.DB, the send_email binding as req.env.EMAIL). Undefined on Vercel, so a handler must check it.
  * Nothing else is implemented, so a handler that starts to use more fails loudly here, in scripts/cloudflare/test.mjs.
  *
  * What is decided here, and why:
@@ -66,7 +68,7 @@ export async function runNode(handler, request, env, ctx) {
 
   const got = await readBody(request);
   if (got.tooBig) return new Response(null, { status: 413 });
-  const req = { method: request.method, headers, body: parseBody(got.text, headers['content-type']), url: new URL(request.url).pathname };
+  const req = { method: request.method, headers, body: parseBody(got.text, headers['content-type']), url: new URL(request.url).pathname, env: env || {} };
 
   const out = new Headers();
   let status = 200, answered = false, writer = null, tail = Promise.resolve(), settle;

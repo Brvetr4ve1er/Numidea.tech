@@ -52,7 +52,7 @@ const CEILING = {
   'worker-src': () => ["'none'"],
   'object-src': () => ["'none'"],
   'base-uri': () => ["'self'"],
-  'form-action': () => ['mailto:'],
+  'form-action': () => ["'self'", 'mailto:'],
 };
 // directives that must be there, with exactly this value ('' = any allowed one)
 const REQUIRED = { 'default-src': "'self'", 'script-src': '', 'object-src': "'none'", 'base-uri': "'self'" };

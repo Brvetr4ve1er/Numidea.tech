@@ -52,7 +52,8 @@
     "cloudflare": "node scripts/build-cloudflare.mjs",
     "cloudflare:test": "node scripts/cloudflare/test.mjs",
     "pay:link": "node scripts/pay-link.mjs",
-    "tokens": "node scripts/build-tokens.mjs"
+    "tokens": "node scripts/build-tokens.mjs",
+    "contact:test": "node --no-warnings scripts/contact-test.mjs"
   },
   "devDependencies": {
     "axe-core": "~4.14.1",

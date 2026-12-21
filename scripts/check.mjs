@@ -550,7 +550,18 @@ if (supaOn) {
   if (!LEGAL_PUBLISHED || !LEGAL.privacy.supabaseRegion || notes.some((n) => KEEPS_NOTHING.test(n)))
     bad('the Supabase lead store is on: publish legal/, set privacy.supabaseRegion in scripts/legal-data.mjs, and rewrite form.note in fr, en and ar');
   else ok('Supabase store on, with the legal page, its region and an honest form note');
-} else ok('form store off; form.note ("the site keeps nothing") holds');
+} else {
+  /* 2026-12-21: the form posts to /api/contact, which keeps every message in D1 (api/contact.js), so the note must say
+     it is kept and may not promise the opposite, in any language or in the French baked into index.html. */
+  const KEEPS_NOTHING = /ne conserve pas|does not keep|keeps nothing|لا يحتفظ|لا يحفظ/;
+  const KEPT = /enregistré|stored|تُحفظ/;
+  const notes = ['fr', 'en', 'ar'].map((l) => DICT[l]['form.note'] || '');
+  notes.push((/data-i18n="form\.note">([^<]*)</.exec(html) || [])[1] || '');
+  const action = (/<form\b[^>]*\bid="contact-form"[^>]*\baction="([^"]*)"/.exec(html) || [])[1] || '';
+  if (action !== '/api/contact' || !existsSync(join(ROOT, 'api/contact.js'))) bad(`the contact form posts to ${action || 'nothing'}: it must post to /api/contact (api/contact.js)`);
+  else if (notes.some((n) => KEEPS_NOTHING.test(n) || !KEPT.test(n))) bad('form.note must say the message is stored (D1 on Cloudflare) in fr, en, ar and the baked French');
+  else ok('contact form posts to /api/contact and form.note says the message is kept');
+}
 /* 8c — prices */
 // Prices have one source. The tier cards and the maintenance line carry their
 // dinar figures in the markup (scripts off); they must equal PRICE_MODEL and

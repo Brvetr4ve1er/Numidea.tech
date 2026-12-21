@@ -227,7 +227,7 @@ await t('the generated worker is one file, with node: imports only, and the same
   const imports = w.split('\n').filter((l) => /^import\b/.test(l));
   assert.ok(imports.length >= 1 && imports.every((l) => /from 'node:[a-z]+';$/.test(l)), imports.join('\n'));
   assert.ok(!/\bimport\(|import\.meta|\brequire\(/.test(w));
-  assert.deepEqual(built.api, ['csp-report', 'pay', 'pay-hook', 'yasser']);
+  assert.deepEqual(built.api, ['contact', 'csp-report', 'pay', 'pay-hook', 'yasser']);
   assert.equal(buildCloudflare({ root: ROOT, site }).files['_worker.js'], w);
   assert.equal(buildCloudflare({ root: ROOT, site, bypass: false }).files['_headers'], undefined);
   assert.deepEqual(JSON.parse(buildCloudflare({ root: ROOT, site, bypass: false }).files['_routes.json']).exclude, []);
