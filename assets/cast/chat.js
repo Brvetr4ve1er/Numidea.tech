@@ -60,7 +60,7 @@
       off: 'Le chat est en pause. Écrivez-nous sur WhatsApp : réponse le jour ouvré suivant.',
       retry: 'Réessayer', wa: 'Écrire plutôt sur WhatsApp', human: 'Parler à un humain (WhatsApp)',
       ctx: 'Sur cette page : ', form: 'Formulaire de contact', brief: 'Bonjour Yasser, je viens du chat du site. Mon projet : ',
-      go: { apercu: 'Demander mon Aperçu gratuit', tarifs: 'Voir les tarifs', travaux: 'Voir les réalisations', studio: 'Ouvrir le Studio', services: 'Les 18 services et leurs prix', lanterne: 'Les cours gratuits', banque: 'Cours : Ma banque sans piège', marque: 'Cours : Le logo vient après', web3: 'Cours : Le web3 sans fumée', argent: 'Cours : Gagner sa vie de loin', route: 'Cours : Le carnet de route', soir: 'Cours : Le cours du soir', outils: 'La boîte à outils', jeu: 'Jouer au jeu de la foire', enquetes: 'Les enquêtes de nuit', kuro: 'Les épisodes de Kūro', carte: 'Ouvrir La Carte', whatsapp: 'Envoyer mon projet sur WhatsApp' }, tab: 'Contact : parler à Yasser', note: 'Réponses écrites par une voix IA. N’y mettez pas de données personnelles.',
+      go: { apercu: 'Demander mon Aperçu gratuit', tarifs: 'Voir les tarifs', travaux: 'Voir les réalisations', studio: 'Ouvrir le Studio', services: 'Les 18 services et leurs prix', lanterne: 'Les cours gratuits', banque: 'Cours : Ma banque sans piège', marque: 'Cours : Le logo vient après', web3: 'Cours : Le web3 sans fumée', argent: 'Cours : Gagner sa vie de loin', route: 'Cours : Le carnet de route', soir: 'Cours : Le cours du soir', outils: 'La boîte à outils', jeu: 'Jouer au jeu de la foire', enquetes: 'Les enquêtes de nuit', kuro: 'Les épisodes de Kūro', carte: 'Ouvrir La Carte', comptoir: 'Dépenser mon Encre au comptoir', passeport: 'Garder ma progression (passeport)', whatsapp: 'Envoyer mon projet sur WhatsApp' }, tab: 'Contact : parler à Yasser', note: 'Réponses écrites par une voix IA. N’y mettez pas de données personnelles.',
       waText: 'Bonjour Numidea Labs, ma question depuis le site : ',
       chips: {
         course: ['Explique-moi cette leçon simplement', 'Donne-moi un exemple concret'],
@@ -85,7 +85,7 @@
       off: 'The chat is paused. Message us on WhatsApp: we reply the next working day.',
       retry: 'Try again', wa: 'Message us on WhatsApp instead', human: 'Talk to a human (WhatsApp)',
       ctx: 'On this page: ', form: 'Contact form', brief: 'Hello Yasser, I come from the site chat. My project: ',
-      go: { apercu: 'Ask for my free Preview', tarifs: 'See the prices', travaux: 'See the work', studio: 'Open the Studio', services: 'The 18 services and their prices', lanterne: 'The free courses', banque: 'Course: My bank, no traps', marque: 'Course: The logo comes later', web3: 'Course: Web3 without smoke', argent: 'Course: Earning from afar', route: 'Course: The road notebook', soir: 'Course: The evening class', outils: 'The toolbox', jeu: 'Play the fair game', enquetes: 'The night investigations', kuro: 'Kūro’s episodes', carte: 'Open the Map', whatsapp: 'Send my project on WhatsApp' }, tab: 'Contact: talk to Yasser', note: 'Answers are written by an AI voice. Don’t share personal data.',
+      go: { apercu: 'Ask for my free Preview', tarifs: 'See the prices', travaux: 'See the work', studio: 'Open the Studio', services: 'The 18 services and their prices', lanterne: 'The free courses', banque: 'Course: My bank, no traps', marque: 'Course: The logo comes later', web3: 'Course: Web3 without smoke', argent: 'Course: Earning from afar', route: 'Course: The road notebook', soir: 'Course: The evening class', outils: 'The toolbox', jeu: 'Play the fair game', enquetes: 'The night investigations', kuro: 'Kūro’s episodes', carte: 'Open the Map', comptoir: 'Spend my Encre at the counter', passeport: 'Keep my progress (passport)', whatsapp: 'Send my project on WhatsApp' }, tab: 'Contact: talk to Yasser', note: 'Answers are written by an AI voice. Don’t share personal data.',
       waText: 'Hello Numidea Labs, my question from the website: ',
       chips: {
         course: ['Explain this lesson simply', 'Give me a concrete example'],
@@ -110,7 +110,7 @@
       off: 'الدردشة متوقّفة الآن. راسلنا على واتساب، نردّ في يوم العمل التالي.',
       retry: 'أعد المحاولة', wa: 'أو راسلنا على واتساب', human: 'كلّم شخصاً (واتساب)',
       ctx: 'في هذه الصفحة: ', form: 'نموذج التواصل', brief: 'مرحباً ياسر، أكتب لك من دردشة الموقع. مشروعي: ',
-      go: { apercu: 'اطلب معاينتي المجانية', tarifs: 'شاهد الأسعار', travaux: 'شاهد الأعمال', studio: 'افتح الاستوديو', services: 'الخدمات الـ18 وأسعارها', lanterne: 'الدروس المجانية', banque: 'درس: بنكي بلا فخاخ', marque: 'درس: الشعار يأتي لاحقاً', web3: 'درس: الويب 3 بلا دخان', argent: 'درس: الكسب عن بُعد', route: 'درس: دفتر الطريق', soir: 'درس: الدرس المسائي', outils: 'صندوق الأدوات', jeu: 'العب لعبة السوق', enquetes: 'تحقيقات الليل', kuro: 'حلقات كورو', carte: 'افتح الخريطة', whatsapp: 'أرسل مشروعي على واتساب' }, tab: 'تواصل: كلّم ياسر', note: 'الردود تكتبها أداة ذكاء اصطناعي. لا تشارك بيانات شخصية.',
+      go: { apercu: 'اطلب معاينتي المجانية', tarifs: 'شاهد الأسعار', travaux: 'شاهد الأعمال', studio: 'افتح الاستوديو', services: 'الخدمات الـ18 وأسعارها', lanterne: 'الدروس المجانية', banque: 'درس: بنكي بلا فخاخ', marque: 'درس: الشعار يأتي لاحقاً', web3: 'درس: الويب 3 بلا دخان', argent: 'درس: الكسب عن بُعد', route: 'درس: دفتر الطريق', soir: 'درس: الدرس المسائي', outils: 'صندوق الأدوات', jeu: 'العب لعبة السوق', enquetes: 'تحقيقات الليل', kuro: 'حلقات كورو', carte: 'افتح الخريطة', comptoir: 'أنفق حبري في الكونتوار', passeport: 'احفظ تقدّمي (جواز السفر)', whatsapp: 'أرسل مشروعي على واتساب' }, tab: 'تواصل: كلّم ياسر', note: 'الردود تكتبها أداة ذكاء اصطناعي. لا تشارك بيانات شخصية.',
       waText: 'مرحباً Numidea Labs، سؤالي من الموقع: ',
       chips: {
         course: ['اشرح لي هذا الدرس ببساطة', 'أعطني مثالاً ملموساً'],
@@ -179,7 +179,7 @@
     var map = { apercu: L + '/#contact', tarifs: L + '/tarifs/', travaux: L + '/#work', studio: L + '/hub/', services: L + '/hub/#carte', lanterne: L + '/hub/lanterne/',
       banque: L + '/hub/lanterne/banque.html', marque: L + '/hub/lanterne/marque.html', web3: L + '/hub/lanterne/web3.html', argent: L + '/hub/lanterne/argent.html',
       route: L + '/hub/lanterne/route.html', soir: L + '/hub/lanterne/cours-du-soir.html', outils: L + '/hub/lanterne/outils.html', jeu: L + '/hub/lanterne/jeu.html',
-      enquetes: L + '/hub/lanterne/enquetes.html', kuro: L + '/hub/lanterne/kuro.html', carte: '/carte/',
+      enquetes: L + '/hub/lanterne/enquetes.html', kuro: L + '/hub/lanterne/kuro.html', carte: '/carte/', comptoir: '/comptoir/' + (L ? '?lang=' + lang() : ''), passeport: L + '/hub/lanterne/#passeport',
       whatsapp: 'https://wa.me/' + WA + '?text=' + encodeURIComponent(s('brief') + (mem.memo || (lastU() || '')).slice(0, 400)) };
     return map[g] || '';
   }
@@ -387,11 +387,25 @@
     mem.m.push({ r: 'u', c: q }); save();
     send();
   }
+  /* the game master (2026-12-21, plan step 13): the player goes with each turn, as the passeport's code when this device
+     keeps one (the server reads the save and the Encre wallet from it), otherwise as this device's progress keys (the
+     same keys a passeport saves; never preferences, never the chat's own memory). Nothing when they have not played. */
+  var PLAY = /^numidea-(save|seals|arcade|marks|pages|card|bank|bank-card|npc-seen|npc-met|carte-stamps|carte-quest|counted|lanterne-[a-z0-9-]{1,60}|lessons(-[a-z0-9]{1,40})?|ep-[a-z0-9-]{1,60})$/;
+  function withPlayer(o) {
+    try {
+      var ls = W.localStorage, code = ls.getItem('numidea-passeport');
+      if (code) { o.passeport = code; return o; }
+      var k = {}, n = 0, size = 0;
+      for (var i = 0; i < ls.length; i++) { var key = ls.key(i); if (key && PLAY.test(key)) { var v = ls.getItem(key) || ''; if (v.length > 16384) continue; k[key] = v; n++; size += key.length + v.length; } }
+      if (n && n <= 120 && size <= 48000) o.play = k;
+    } catch (e) {}
+    return o;
+  }
   function send() {
     if (busy || !pending()) return;
     busy = true; lastErr = ''; el.form.setAttribute('aria-busy', 'true'); el.log.setAttribute('aria-busy', 'true'); render();   // the log is read once the line is whole, not piece by piece
     emit({ state: 'think' });
-    var body = JSON.stringify({ history: history(), page: kind(), lang: lang(), title: title(), note: note(), memo: mem.memo || '', state: mem.st || {}, chat: true, stream: true });
+    var body = JSON.stringify(withPlayer({ history: history(), page: kind(), lang: lang(), title: title(), note: note(), memo: mem.memo || '', state: mem.st || {}, chat: true, stream: true }));
     var ctl = W.AbortController ? new AbortController() : null, timer = 0;
     var arm = function () { clearTimeout(timer); timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000); };   // 20 s of silence, not 20 s in all
     arm();

@@ -33,7 +33,7 @@ export function normCode(c) {
 export const idOf = (code) => createHash('sha256').update('numidea-passeport:' + code).digest('hex');
 
 /* which localStorage keys travel: progress, never preferences (language, theme, sound, contrast, chat history) */
-export const SYNC_KEY = /^numidea-(save|seals|arcade|marks|pages|card|bank|bank-card|npc-seen|npc-met|carte-stamps|carte-quest|lanterne-[a-z0-9-]{1,60}|lessons(-[a-z0-9]{1,40})?|ep-[a-z0-9-]{1,60})$/;
+export const SYNC_KEY = /^numidea-(save|seals|arcade|marks|pages|card|bank|bank-card|npc-seen|npc-met|carte-stamps|carte-quest|counted|lanterne-[a-z0-9-]{1,60}|lessons(-[a-z0-9]{1,40})?|ep-[a-z0-9-]{1,60})$/;
 export const MAX_KEYS = 120, MAX_VALUE = 16 * 1024, MAX_TOTAL = 48 * 1024;
 
 /* the snapshot as sent, filtered to progress keys; null when it is not an object of strings or too big */
