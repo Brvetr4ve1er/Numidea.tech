@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — Kūro lives on the shelf of the Librairie Lanterne (hub/lanterne/; the manual until 2026-11-21)
+   Numedia Labs — Kūro lives on the shelf of the Librairie Lanterne (hub/lanterne/; the manual until 2026-11-21)
    vanilla, no deps; loaded after app.js, on that page only
 
    One sprite (hub/img/studio/life/kuro.webp: 47 cells cut from five short

@@ -2,7 +2,7 @@
 
 Claude Code loads every folder here that holds a `SKILL.md` in each session on this repository, and offers them when a request is creative: visuals, posters, carousels, motion, video, brand. Nothing in `.claude/` is published with the site (`NOT_DEPLOYED` in `scripts/site.mjs`).
 
-These are third-party skills, copied as they were on 27 October 2026. They advise; the studio's own rules still win. When a skill and the Numidea Labs Design System disagree, follow the design system and `claims.md`: its palette, type, safe zones, the honesty rules, and what never appears.
+These are third-party skills, copied as they were on 27 October 2026. They advise; the studio's own rules still win. When a skill and the Numedia Labs Design System disagree, follow the design system and `claims.md`: its palette, type, safe zones, the honesty rules, and what never appears.
 
 ## Sources and licences
 

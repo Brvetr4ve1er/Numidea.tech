@@ -53,7 +53,7 @@
       "ref": "source {n}",
       "play": "▶ Voir l’ouverture",
       "playSr": "Lire l’ouverture du Studio, 2,7 secondes, une fois (MP4, {kb} ko)",
-      "waMsg": "Bonjour Numidea, je voudrais : {s} ({p}).",
+      "waMsg": "Bonjour Numedia, je voudrais : {s} ({p}).",
       "see": "Voir les services ↓",
       "seeEst": "Chiffrer dans la console ↓",
       "form": {
@@ -102,7 +102,7 @@
         "q": "Votre idée ici.",
         "capK": "Sur demande",
         "capW": "Ce qui n’est pas sur la carte",
-        "wa": "Bonjour Numidea, je voudrais : (votre idée)"
+        "wa": "Bonjour Numedia, je voudrais : (votre idée)"
       },
       "build": {
         "bar": "Le code",
@@ -323,7 +323,7 @@
             "k": "Exemple",
             "w": "aux couleurs de Numidea"
           },
-          "alt": "Exemple : une lettre d’information aux couleurs de Numidea Labs, sur ordinateur et sur téléphone",
+          "alt": "Exemple : une lettre d’information aux couleurs de Numedia Labs, sur ordinateur et sur téléphone",
           "mk": "sur Dribbble, un modèle d’e-mail sur mesure (un freelance) : {v}"
         },
         "pack": {
@@ -400,7 +400,7 @@
             "k": "Exemple",
             "w": "aux couleurs de Numidea"
           },
-          "alt": "Exemple : une slide de Numidea Labs avec ses prix de départ en graphique",
+          "alt": "Exemple : une slide de Numedia Labs avec ses prix de départ en graphique",
           "mk": "aux États-Unis, un deck sur mesure de 15 à 20 slides : {v}"
         },
         "info": {
@@ -561,7 +561,7 @@
       "ref": "source {n}",
       "play": "▶ Watch the opening",
       "playSr": "Play the Studio’s opening, 2.7 seconds, once (MP4, {kb} kB)",
-      "waMsg": "Hello Numidea, I would like: {s} ({p}).",
+      "waMsg": "Hello Numedia, I would like: {s} ({p}).",
       "see": "See the services ↓",
       "seeEst": "Price it in the console ↓",
       "form": {
@@ -610,7 +610,7 @@
         "q": "Your idea here.",
         "capK": "On request",
         "capW": "What is not on the menu",
-        "wa": "Hello Numidea, I would like: (your idea)"
+        "wa": "Hello Numedia, I would like: (your idea)"
       },
       "build": {
         "bar": "The code",
@@ -831,7 +831,7 @@
             "k": "Example",
             "w": "in Numidea’s colours"
           },
-          "alt": "Example: a newsletter in Numidea Labs’ colours, on a computer and on a phone",
+          "alt": "Example: a newsletter in Numedia Labs’ colours, on a computer and on a phone",
           "mk": "on Dribbble, a custom e-mail template (one freelancer): {v}"
         },
         "pack": {
@@ -908,7 +908,7 @@
             "k": "Example",
             "w": "in Numidea’s colours"
           },
-          "alt": "Example: a Numidea Labs slide charting its starting prices",
+          "alt": "Example: a Numedia Labs slide charting its starting prices",
           "mk": "in the United States, a custom deck of 15 to 20 slides: {v}"
         },
         "info": {

@@ -7,7 +7,7 @@
   const STORE = 'https://tr4velerz.studio/';
   const T = {
     fr: {
-      title: 'La Carte · Numidea Labs', skip: 'Aller à la carte', home: '← Numidea Labs', readMap: 'LA CARTE', readSheet: 'FEUILLE 1', langNav: 'Langue',
+      title: 'La Carte · Numedia Labs', skip: 'Aller à la carte', home: '← Numedia Labs', readMap: 'LA CARTE', readSheet: 'FEUILLE 1', langNav: 'Langue',
       kicker: 'Le monde Numidea', h: 'La Carte',
       lede: 'Tout le monde Numidea tient sur une feuille : le studio au nord, et trois boutiques au bout des routes. Choisis une ville.',
       pass: 'Passeport', passHint: 'Un tampon par ville visitée. Le QG te l’offre : tu y es.', passDone: 'Quatre tampons : tu as fait le tour de la carte.',
@@ -24,7 +24,7 @@
       sea: 'MER MÉDITERRANÉE', sahara: 'SAHARA', ergW: 'Grand Erg Occidental', ergE: 'Grand Erg Oriental', tassili: 'Tassili n’Ajjer', hoggar: 'Hoggar', atlasS: 'Atlas saharien',
       fogA: 'TERRES À VENIR', fogB: 'TERRES À VENIR', nbMa: 'MAROC', nbTn: 'TUNISIE', nbLy: 'LIBYE', nbMl: 'MALI', nbNe: 'NIGER',
       alger: 'Alger', inSalah: 'In Salah', meniaa: 'El Meniaa', cartK: 'ATLAS DU STUDIO', cartS: 'Numidea · feuille 1',
-      hqCity: 'Bordj Bou Arréridj', hqName: 'Le QG', hqWhat: 'Le studio Numidea',
+      hqCity: 'Bordj Bou Arréridj', hqName: 'Le QG', hqWhat: 'Le studio Numedia',
       hqP: 'On l’appelle la capitale de l’électronique. Tout ce que le studio vend et raconte part d’ici.',
       oranCity: 'Oran', oranName: 'Le Vestiaire', oranWhat: 'Vêtements, mangas, stickers',
       oranP: 'La ville du raï. Le merch de Yasser et Kūro : vêtements, mangas imprimés, stickers.', oranGo: 'Entrer au Vestiaire',
@@ -52,7 +52,7 @@
       passSecret: 'Quatre tampons : une cinquième ville vient d’apparaître sur la carte.',
     },
     en: {
-      title: 'The Map · Numidea Labs', skip: 'Skip to the map', home: '← Numidea Labs', readMap: 'THE MAP', readSheet: 'SHEET 1', langNav: 'Language',
+      title: 'The Map · Numedia Labs', skip: 'Skip to the map', home: '← Numedia Labs', readMap: 'THE MAP', readSheet: 'SHEET 1', langNav: 'Language',
       kicker: 'The Numidea world', h: 'The Map',
       lede: 'The whole Numidea world fits on one sheet: the studio up north, and three stores at the end of the roads. Pick a city.',
       pass: 'Passport', passHint: 'One stamp for each city you visit. The HQ gives you its own: you are here.', passDone: 'Four stamps: you have toured the whole map.',
@@ -69,7 +69,7 @@
       sea: 'MEDITERRANEAN SEA', sahara: 'SAHARA', ergW: 'Great Western Erg', ergE: 'Great Eastern Erg', tassili: 'Tassili n’Ajjer', hoggar: 'Hoggar', atlasS: 'Saharan Atlas',
       fogA: 'LANDS TO COME', fogB: 'LANDS TO COME', nbMa: 'MOROCCO', nbTn: 'TUNISIA', nbLy: 'LIBYA', nbMl: 'MALI', nbNe: 'NIGER',
       alger: 'Algiers', inSalah: 'In Salah', meniaa: 'El Meniaa', cartK: 'THE STUDIO ATLAS', cartS: 'Numidea · sheet 1',
-      hqCity: 'Bordj Bou Arréridj', hqName: 'The HQ', hqWhat: 'The Numidea studio',
+      hqCity: 'Bordj Bou Arréridj', hqName: 'The HQ', hqWhat: 'The Numedia studio',
       hqP: 'They call it the electronics capital. Everything the studio sells and tells starts here.',
       oranCity: 'Oran', oranName: 'The Wardrobe', oranWhat: 'Clothing, mangas, stickers',
       oranP: 'The city of raï. Yasser and Kūro’s merch: clothing, printed mangas, stickers.', oranGo: 'Enter the Wardrobe',

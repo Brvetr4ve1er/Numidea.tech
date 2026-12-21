@@ -1,5 +1,5 @@
 /* ============================================================
-   NUMIDEA LABS — Réalisations as a case stack (2026-12-07, owner)
+   NUMEDIA LABS — Réalisations as a case stack (2026-12-07, owner)
    The owner's "Case Stack Scroll" (a React + GSAP component) rebuilt
    without either: the projects filed like folders in a drawer, the nearest
    facing you and the ones behind showing only their kraft tab, inside a CRT

@@ -46,7 +46,7 @@ function val(path, l, preview) {
 
 const T = {
   fr: {
-    h: 'Conditions de vente et remboursements', lead: 'Ce qui s’applique quand vous commandez au comptoir de Numidea Labs.',
+    h: 'Conditions de vente et remboursements', lead: 'Ce qui s’applique quand vous commandez au comptoir de Numedia Labs.',
     s: [
       ['Le vendeur', (v) => `<p>${v('legal.publisher/name')}, ${v('legal.publisher/legalForm')}, ${v('legal.registration/label')} ${v('legal.registration/number')}. Adresse : ${v('legal.publisher/address')}. Contact : <a href="mailto:${v('legal.publisher/email')}">${v('legal.publisher/email')}</a>, WhatsApp +213 672 41 25 78.</p>`],
       ['Ce que vend le comptoir', () => `<p>Des services du studio à prix fixe (design, maquettes, audits), des appels « L’argent, sans jargon » et des produits (guides numériques, planches de stickers). D’autres objets (vêtements, stickers, livres) se vendent aussi sur la boutique Tr4velerz Studio, tr4velerz.studio, sous ses propres conditions. Les prix sont en dinars ; les montants en euros et en dollars sont convertis au taux affiché (1 € = ${FX.EUR} DA, 1 $ = ${FX.USD} DA). Le montant dû est celui du bon de commande. Les projets dont le prix est une fourchette ne se vendent pas ici : ils font l’objet d’un devis. Les appels et les cours sont de l’éducation : ni conseil financier, ni conseil en placement, ni gestion de fonds, et aucune recommandation de produit, de plateforme ou de crypto-actif ; vos décisions restent les vôtres.</p>`],
@@ -61,7 +61,7 @@ const T = {
     upd: 'Mise à jour',
   },
   en: {
-    h: 'Terms of sale and refunds', lead: 'What applies when you order at the Numidea Labs counter.',
+    h: 'Terms of sale and refunds', lead: 'What applies when you order at the Numedia Labs counter.',
     s: [
       ['The seller', (v) => `<p>${v('legal.publisher/name')}, ${v('legal.publisher/legalForm')}, ${v('legal.registration/label')} ${v('legal.registration/number')}. Address: ${v('legal.publisher/address')}. Contact: <a href="mailto:${v('legal.publisher/email')}">${v('legal.publisher/email')}</a>, WhatsApp +213 672 41 25 78.</p>`],
       ['What the counter sells', () => `<p>The studio’s fixed-price services (design, mock-ups, audits), the “Money, minus the jargon” calls, and products (digital guides, sticker sheets). Other goods (clothing, stickers, books) are also sold on the Tr4velerz Studio store, tr4velerz.studio, under its own terms. Prices are in Algerian dinars; euro and dollar amounts are converted at the rate shown (€1 = ${FX.EUR} DA, $1 = ${FX.USD} DA). The amount due is the one on the order slip. Projects priced as a range are not sold here: they get a quote. The calls and lessons are education: not financial or investment advice, no fund management, and no recommendation of any product, platform or crypto-asset; your decisions stay yours.</p>`],
@@ -112,8 +112,8 @@ ${L.s.map(([h, f]) => `  <h3>${h}</h3>\n  ${f(v)}`).join('\n')}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
-<title>Conditions de vente · Le comptoir · Numidea Labs</title>
-<meta name="description" content="Conditions de vente et remboursements du comptoir de Numidea Labs, en français, anglais et arabe.">
+<title>Conditions de vente · Le comptoir · Numedia Labs</title>
+<meta name="description" content="Conditions de vente et remboursements du comptoir de Numedia Labs, en français, anglais et arabe.">
 <link rel="canonical" href="https://www.numedialab.dev/comptoir/conditions/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>

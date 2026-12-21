@@ -1,14 +1,14 @@
 {
   "ui": {
-    "title": "L’Atelier, le studio créatif | Numidea Labs",
-    "desc": "Les coulisses de Numidea Labs : marques, illustrations, personnages et dossiers clients. Prix, Aperçu et contact : à la porte principale.",
+    "title": "L’Atelier, le studio créatif | Numedia Labs",
+    "desc": "Les coulisses de Numedia Labs : marques, illustrations, personnages et dossiers clients. Prix, Aperçu et contact : à la porte principale.",
     "skip": "Aller au contenu",
-    "ogAlt": "Numidea Labs — le studio : une illustration d’un toit à l’aube, un homme avec sa tasse de café et un chat noir"
+    "ogAlt": "Numedia Labs — le studio : une illustration d’un toit à l’aube, un homme avec sa tasse de café et un chat noir"
   },
   "nav": {
     "aria": "Sections du studio",
     "accueil": "Accueil",
-    "home": "Numidea Labs, le site",
+    "home": "Numedia Labs, le site",
     "services": "Services",
     "preview": "Aperçu",
     "pricing": "Prix",
@@ -149,7 +149,7 @@
       "Dev sous-traité"
     ],
     "theirsR": "DÉLAI : 3 MOIS · RÉPONSES : LENTES",
-    "oursL": "NUMIDEA",
+    "oursL": "NUMEDIA",
     "ours": [
       "Vous",
       "Le bâtisseur"
@@ -800,7 +800,7 @@
     "aria": "Les trois couches du monde",
     "day": {
       "k": "LE JOUR",
-      "d": "Yasser, Numidea Labs, les clients, la vraie ville. Ce qui fait bouillir la marmite."
+      "d": "Yasser, Numedia Labs, les clients, la vraie ville. Ce qui fait bouillir la marmite."
     },
     "night": {
       "k": "LA NUIT",
@@ -821,7 +821,7 @@
         "yasser": {
           "n": "Yasser",
           "t": "BÂTISSEUR",
-          "d": "Fondateur de Numidea Labs, à Bordj Bou Arréridj. Il cadre, conçoit, code et livre de la même main ; c’est lui qui répond à vos messages. On le reconnaît à son café, rarement le premier de la journée.",
+          "d": "Fondateur de Numedia Labs, à Bordj Bou Arréridj. Il cadre, conçoit, code et livre de la même main ; c’est lui qui répond à vos messages. On le reconnaît à son café, rarement le premier de la journée.",
           "go": "Le studio et son fondateur"
         },
         "kuro": {
@@ -901,7 +901,7 @@
   },
   "footer": {
     "line": "Construit à Bordj Bou Arréridj. Café noir, JavaScript.",
-    "rights": "© 2026 NUMIDEA LABS",
+    "rights": "© 2026 NUMEDIA LABS",
     "site": "Accueil",
     "bible": "Bible · VOIDSPLUNKER.std",
     "nav": "Liens du pied de page"
@@ -1161,7 +1161,7 @@
   },
   "manual": {
     "ui": {
-      "title": "Manuel du freelance nomade : 71 leçons gratuites | Numidea Labs",
+      "title": "Manuel du freelance nomade : 71 leçons gratuites | Numedia Labs",
       "desc": "71 leçons courtes : se faire payer de l’étranger, fixer son tarif, préparer sa marque, voir clair dans le web3, travailler de partout. Quatre services."
     },
     "kicker": "/ LE MANUEL",
@@ -1744,8 +1744,8 @@
   },
   "world": {
     "ui": {
-      "title": "Le monde de Yasser et Kūro : bible, MERCURY, codex | Numidea Labs",
-      "desc": "Les projets personnels du fondateur de Numidea Labs : la bible des personnages, le court-métrage MERCURY, les affiches, le Lab et le journal d’atelier."
+      "title": "Le monde de Yasser et Kūro : bible, MERCURY, codex | Numedia Labs",
+      "desc": "Les projets personnels du fondateur de Numedia Labs : la bible des personnages, le court-métrage MERCURY, les affiches, le Lab et le journal d’atelier."
     },
     "kicker": "/ LE MONDE · PROJETS PERSONNELS",
     "title": "Derrière la porte de nuit.",
@@ -1796,7 +1796,7 @@
       }
     ],
     "ui": {
-      "title": "La dernière page, épisode 0 du Fil d’or | Numidea Labs",
+      "title": "La dernière page, épisode 0 du Fil d’or | Numedia Labs",
       "desc": "À Numidea, tout ce qui passe de main en main finit par casser. Yasser fait tout seul, jusqu’à ce que son chat lui tende un fil d’or."
     },
     "pg": {
@@ -2215,7 +2215,7 @@
           "feel": [
             "AlmaFlowClim : clair, net, frais. Deux couleurs pour le froid et le chaud, une typographie ronde et sûre.",
             "tr4veler.exe : la nuit, l’encre, une couleur qui crie. Des capitales serrées, des sceaux, un ton de terminal.",
-            "Numidea Labs : le papier, l’encre, un rouge de sceau. Une lettre lourde, une note au marqueur."
+            "Numedia Labs : le papier, l’encre, un rouge de sceau. Une lettre lourde, une note au marqueur."
           ],
           "go": [
             "Ouvrir le livret de marque d’AlmaFlowClim",
@@ -2545,7 +2545,7 @@
     ],
     "brief": {
       "title": "FICHE DE MARQUE",
-      "hello": "Bonjour Numidea Labs, voici ma fiche de marque (cours « Le logo vient après ») :",
+      "hello": "Bonjour Numedia Labs, voici ma fiche de marque (cours « Le logo vient après ») :",
       "l": {
         "biz": "Activité",
         "link": "Existant",
@@ -3324,7 +3324,7 @@
     ],
     "brief": {
       "title": "FICHE WEB3",
-      "hello": "Bonjour Numidea Labs, voici ma fiche web3 (cours « Le web3, sans fumée ») :",
+      "hello": "Bonjour Numedia Labs, voici ma fiche web3 (cours « Le web3, sans fumée ») :",
       "l": {
         "goal": "Mon idée",
         "has": "J’ai déjà",
@@ -3339,7 +3339,7 @@
         "site": "Site existant",
         "resell": "Revente par les membres",
         "plan": "À prévoir sur la chaîne",
-        "ours": "Chez Numidea Labs",
+        "ours": "Chez Numedia Labs",
         "lines": "Lignes de budget prévues",
         "missing": "Lignes non prévues",
         "warn": "Prévenir les utilisateurs",
@@ -3408,7 +3408,7 @@
           "Verdict de l’arbre : pas besoin de blockchain",
           "Route ordinaire : des points de fidélité et un espace membres, ajoutés au site existant",
           "Ma décision : je prends la route ordinaire",
-          "Chez Numidea Labs : à chiffrer au cadrage, pas de prix publié",
+          "Chez Numedia Labs : à chiffrer au cadrage, pas de prix publié",
           "Utilisatrices : en Algérie",
           "Pour quand : dans deux mois · Qui décide : Samia, la gérante"
         ]
@@ -5768,7 +5768,7 @@
   },
   "fab": {
     "ui": {
-      "title": "Identité, design system, campagne, motion : la méthode | Numidea Labs",
+      "title": "Identité, design system, campagne, motion : la méthode | Numedia Labs",
       "desc": "Quatre scènes de notre travail de design, ce que vous recevez à nos prix publiés, et deux chantiers de six leçons : une application et un reçu vérifiable."
     },
     "nav": {
@@ -5849,7 +5849,7 @@
           "start": "départ",
           "settle": "pose"
         },
-        "alt": "L’ouverture du Studio : le nom NUMIDEA LABS, le sceau rouge et Yasser dans son cadre",
+        "alt": "L’ouverture du Studio : le nom NUMEDIA LABS, le sceau rouge et Yasser dans son cadre",
         "why": "La courbe de vitesse, c’est là qu’on décide à quelle vitesse un mouvement accélère et avec quelle douceur il se pose. Ce rythme peut porter un logo animé et une série de courtes boucles pour les réseaux.",
         "gets": "Un logo animé, des boucles pour les réseaux, et des règles de rythme réutilisables.",
         "go": "Chiffrer une animation avec la console →",
@@ -6509,7 +6509,7 @@
         "comT": "Vous avez fini « {b} ». Le studio fait la même chose pour de vrai, pour vous.",
         "comPrice": "Voir les tarifs",
         "comTalk": "En parler sur WhatsApp",
-        "comWa": "Bonjour Numidea Labs, je viens de finir « {b} » à la Librairie et j’aimerais en parler pour mon projet.",
+        "comWa": "Bonjour Numedia Labs, je viens de finir « {b} » à la Librairie et j’aimerais en parler pour mon projet.",
         "reset": "Effacer ma partie (rang et épisodes)",
         "resetAsk": "Effacer le rang et les épisodes ? Les atlas, les enquêtes et les sceaux restent.",
         "resetYes": "Oui, effacer",
@@ -6596,7 +6596,7 @@
       "and": " et "
     },
     "shelf": {
-      "title": "La Librairie Lanterne · leçons gratuites | Numidea Labs",
+      "title": "La Librairie Lanterne · leçons gratuites | Numedia Labs",
       "desc": "La librairie de nuit du monde de Numidea : chaque cours est un atlas qu’on joue quartier par quartier. Leçons gratuites, souvenirs à gagner.",
       "name": "La Librairie Lanterne",
       "navAtlases": "Les cours",
@@ -6671,7 +6671,7 @@
         "kind": "LE CAS DE LA LANTERNE · DU BRIEF AU LANCEMENT",
         "pitch": "La Librairie Lanterne a un cours du soir à remplir. Suivez Yasser et l’équipe, d’une enveloppe écrite à la main jusqu’à une réservation qui marche.",
         "caseLabel": "Chez la Lanterne · librairie inventée",
-        "search": "Le cours du soir · La Librairie Lanterne | Numidea Labs",
+        "search": "Le cours du soir · La Librairie Lanterne | Numedia Labs",
         "desc": "Le cas de la Lanterne en dix quartiers : du brief écrit à la main à une réservation qui marche. Un atlas de terrain, gratuit.",
         "coverAlt": "L’étal de livres de Numidea sous un ciel bleu, un auvent rayé et un grand livre ouvert ; devant : Yasser assis, Kūro et un anneau doré.",
         "act": {
@@ -6689,7 +6689,7 @@
           "home": {
             "name": "Chez nous",
             "sub": "L’atelier d’Argent",
-            "alt": "Affiche « HOME · YASSER & KURO » de Numidea Labs : Yasser debout dans l’atelier, entre une lampe, des livres et des plans ; Kūro sur une pile de livres, un deuxième chat endormi, un pigeon, un corbeau et un rat.",
+            "alt": "Affiche « HOME · YASSER & KURO » de Numedia Labs : Yasser debout dans l’atelier, entre une lampe, des livres et des plans ; Kūro sur une pile de livres, un deuxième chat endormi, un pigeon, un corbeau et un rat.",
             "lore": "Une enveloppe de la Librairie Lanterne arrive à l’atelier d’Argent. La libraire ouvre un cours du soir de gravure et en a assez de compter les places dans ses messages. Kūro s’installe sur le seul papier qui compte : la date du premier cours.",
             "rule": "Un brief de projet peut commencer par un problème, une personne et un résultat.",
             "q": "Avant le premier cours du soir, la libraire demande « quelque chose de numérique ». Par où Yasser commence-t-il ?",
@@ -7066,7 +7066,7 @@
         "kind": "COURS CLIENT · LA MARQUE, AVANT LE LOGO",
         "title1": "Le logo",
         "title2": "vient après.",
-        "search": "Le logo vient après · Librairie Lanterne | Numidea Labs",
+        "search": "Le logo vient après · Librairie Lanterne | Numedia Labs",
         "desc": "Neuf quartiers pour préparer sa marque avant de payer un designer : public, promesse, caractère, fichiers, nom, et une fiche pour le Studio.",
         "conclusion": "La fiche de Nadia est complète ; la vôtre aussi, case par case.",
         "act": {
@@ -7145,7 +7145,7 @@
         "title2": "de loin.",
         "pitch": "Se faire payer de l’étranger, lire les frais, fixer un tarif, tenir sa trésorerie, garder ses clés : l’argent du travail à distance, quartier par quartier.",
         "caseLabel": "Chez Selma · exemple inventé",
-        "search": "Gagner sa vie de loin · Librairie Lanterne | Numidea Labs",
+        "search": "Gagner sa vie de loin · Librairie Lanterne | Numedia Labs",
         "desc": "Être payé de l’étranger, comparer les frais, fixer son tarif, tenir sa trésorerie et garder ses clés : un atlas gratuit, sans conseil financier.",
         "conclusion": "Selma sait par où passe l’argent, ce qu’il lui coûte, combien demander et combien garder de côté.",
         "act": {
@@ -7280,7 +7280,7 @@
         "title1": "Le carnet",
         "title2": "de route.",
         "caseLabel": "Selma sur la route · exemple inventé",
-        "search": "Le carnet de route · Librairie Lanterne | Numidea Labs",
+        "search": "Le carnet de route · Librairie Lanterne | Numedia Labs",
         "desc": "Trouver ses clients, chiffrer, tenir le décalage horaire, protéger ses fichiers et préparer un départ : un atlas gratuit pour travailler de partout.",
         "conclusion": "Selma rentre avec ses comptes tenus et un passeport plein.",
         "act": {
@@ -7406,7 +7406,7 @@
         "title1": "Le jeu",
         "title2": "juste.",
         "caseLabel": "La carte de la Lanterne · exemple inventé",
-        "search": "Le jeu juste · Librairie Lanterne | Numidea Labs",
+        "search": "Le jeu juste · Librairie Lanterne | Numedia Labs",
         "desc": "La gamification sans poudre aux yeux : ce que c’est, ce que dit la recherche, ce que ça rapporte, quand ça abîme, et les règles de ce site. Un atlas gratuit.",
         "conclusion": "La Lanterne a sa carte : huit cases, une voix, un dessin à la fin. Rien ne la force.",
         "act": {
@@ -7774,7 +7774,7 @@
         "title1": "Le web3,",
         "title2": "sans fumée.",
         "pitch": "On vous a vendu une chaîne ; vous vouliez peut-être juste des clients fidèles. Huit étapes pour trier l’outil du résultat, et repartir avec une fiche qu’on peut chiffrer. Parfois une chaîne est le bon outil ; ce cours aide à savoir quand. C’est de l’éducation : aucun conseil en placement, aucun signal, aucune promesse de gain.",
-        "search": "Le web3, sans fumée · Librairie Lanterne | Numidea Labs",
+        "search": "Le web3, sans fumée · Librairie Lanterne | Numedia Labs",
         "desc": "Huit quartiers pour savoir s’il faut une blockchain avant de payer : les mots, l’arbre des six questions, les coûts, les arnaques, la loi, une fiche.",
         "conclusion": "Samia garde la route ordinaire ; votre fiche dit la vôtre.",
         "act": {
@@ -7851,7 +7851,7 @@
         "title2": "Les neuf modules.",
         "kicker": "/ VOL. 2 · COMPRENDRE LE WEB3, MODULE PAR MODULE",
         "pitch": "Du web qu’on lit aux ponts entre chaînes : chaque quartier explique une idée, la met dans un schéma à manipuler et démonte une idée reçue, ses sources dans la phrase. C’est de l’éducation : aucun conseil en placement, aucun signal, aucune promesse de gain.",
-        "search": "Le web3, les neuf modules · Librairie Lanterne | Numidea Labs",
+        "search": "Le web3, les neuf modules · Librairie Lanterne | Numedia Labs",
         "desc": "Le web3 module par module, pour comprendre sans acheter : fondations, blocs, clés, jetons, contrats, infrastructure, DeFi, DAO, sécurité. Un schéma par étape.",
         "conclusion": "Samia a ses dix-huit questions pour le prestataire. Les vôtres sont dans votre fiche.",
         "keep": "Un tampon vers le sceau du module",
@@ -7969,7 +7969,7 @@
         "kicker": "/ DOUZE QUARTIERS · LA BANQUE EN LIGNE",
         "pitch": "Ouvrir son accès, lire son solde, allumer les alertes, puis démonter les arnaques qui visent le CCP, BaridiMob, Edahabia et la CIB : la banque en ligne, quartier par quartier.",
         "caseLabel": "Le téléphone de Lina · exemple inventé",
-        "search": "Ma banque, sans piège · Librairie Lanterne | Numidea Labs",
+        "search": "Ma banque, sans piège · Librairie Lanterne | Numedia Labs",
         "desc": "Banque en ligne et arnaques en Algérie : lire son solde, allumer les alertes, démasquer un faux lien, raccrocher et rappeler, garder sa carte d’urgence.",
         "conclusion": "Lina lit son compte, voit la ficelle avant le cadeau, et sa carte d’urgence attend sur le frigo.",
         "act": {
@@ -7984,7 +7984,7 @@
           "b3": "Acte III",
           "bx": "Traverse"
         },
-        "legal1": "Ce livre est de l’éducation, pas un conseil bancaire, financier ou juridique. Numidea Labs n’est lié à aucune banque ni à Algérie Poste.",
+        "legal1": "Ce livre est de l’éducation, pas un conseil bancaire, financier ou juridique. Numedia Labs n’est lié à aucune banque ni à Algérie Poste.",
         "legal2": "Les messages, noms, montants et liens des exercices sont inventés. Pour un vrai numéro ou une vraie démarche, passez par l’appli ou le site officiel de votre banque, ou par le guichet.",
         "toArgent": "Être payé de l’étranger et comparer les frais : c’est dans « Gagner sa vie de loin ».",
         "toArgentGo": "Ouvrir le livre",
@@ -9092,13 +9092,13 @@
     },
     "book": {},
     "stub": {
-      "title": "Le manuel est devenu la Librairie Lanterne | Numidea Labs",
-      "desc": "Le manuel de Numidea Labs a déménagé : ses cours sont maintenant les atlas de la Librairie Lanterne. Vous y êtes conduit.",
+      "title": "Le manuel est devenu la Librairie Lanterne | Numedia Labs",
+      "desc": "Le manuel de Numedia Labs a déménagé : ses cours sont maintenant les atlas de la Librairie Lanterne. Vous y êtes conduit.",
       "t": "Le manuel a déménagé : ses cours sont maintenant les atlas de la Librairie Lanterne.",
       "go": "Entrer dans la Lanterne"
     },
     "tools": {
-      "title": "La boîte à outils · Librairie Lanterne | Numidea Labs",
+      "title": "La boîte à outils · Librairie Lanterne | Numedia Labs",
       "desc": "Les services dont parlent nos atlas : à quoi ils servent, pour qui, ce qu’il faut vérifier, l’option gratuite. Les liens partenaires sont marqués.",
       "kicker": "/ OUTILS · LA BOÎTE",
       "h1a": "La boîte",
@@ -9511,7 +9511,7 @@
         "depth": "Profondeur {n}",
         "door": {
           "alt": "L’étal de la Lanterne, la nuit : Yasser lit, Kūro dort sur le comptoir près d’une lanterne allumée, un grand livre ouvert.",
-          "label": "NUMIDEA LABS GAMES présente",
+          "label": "NUMEDIA LABS GAMES présente",
           "line": "Une affirmation sur le « web3 » attend. Vous pointez la preuve.",
           "open": "OUVRIR L’ÉTAL",
           "kept": "Un billet laissé ouvert reprend à la première question. Les profondeurs closes et les XP restent.",
@@ -10124,7 +10124,7 @@
   },
   "bank": {
     "ui": {
-      "title": "La banque en ligne, sans piège : le cours | Numidea Labs",
+      "title": "La banque en ligne, sans piège : le cours | Numedia Labs",
       "desc": "Un cours gratuit et interactif pour utiliser votre banque en ligne et votre carte sans tomber dans les arnaques. Huit modules, sans compte."
     },
     "nav": {

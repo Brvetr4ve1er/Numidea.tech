@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — the dock cast: Yasser and Kūro live in the corner of every page.
+   Numedia Labs — the dock cast: Yasser and Kūro live in the corner of every page.
    vanilla, no deps. Loaded by assets/carry.js once the page is idle (so no page pays for it before it paints);
    it fetches its own sheet (cast.css) and lines (lines.json) from this folder.
    NOT LOADED since 2026-12-15 (owner: "trim the hidden dock on the Studio and Librairie too"): the site chat runs on

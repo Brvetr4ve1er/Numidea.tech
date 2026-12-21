@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs: the books as a zine you leaf through.
+   Numedia Labs: the books as a zine you leaf through.
    Loaded with `defer` by a book whose <body> carries data-zine, after
    book.js. Without it (or with "Défiler") the book is the long page of
    plates it always was; this file only reads that page and lays the same

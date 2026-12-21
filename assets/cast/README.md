@@ -20,7 +20,7 @@ The dock is a small companion card in the corner of every page. Yasser breathes,
 ## Canon (the persona sheet the lines, the route and the art all follow)
 
 **Yasser**
-- Founder of Numidea Labs, a one-person web and design studio in Bordj Bou Arréridj.
+- Founder of Numedia Labs, a one-person web and design studio in Bordj Bou Arréridj.
 - Always artwork, never a photo.
 - Deep brown skin, black hair worn loose or tied up (locs or strands), round glasses, black turtleneck, cream coat with red patches.
 - A night owl with black coffee. Deadpan, warm, a little dry. He ships more than he talks.

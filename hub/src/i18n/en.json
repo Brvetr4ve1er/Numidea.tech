@@ -1,14 +1,14 @@
 {
   "ui": {
-    "title": "The Workshop, the creative studio | Numidea Labs",
-    "desc": "Behind the scenes at Numidea Labs: brands, illustrations, characters and client files. Prices, the Preview and contact: at the main door.",
+    "title": "The Workshop, the creative studio | Numedia Labs",
+    "desc": "Behind the scenes at Numedia Labs: brands, illustrations, characters and client files. Prices, the Preview and contact: at the main door.",
     "skip": "Skip to content",
-    "ogAlt": "Numidea Labs — the studio: an illustration of a rooftop at dawn, a man with his coffee cup and a black cat"
+    "ogAlt": "Numedia Labs — the studio: an illustration of a rooftop at dawn, a man with his coffee cup and a black cat"
   },
   "nav": {
     "aria": "Studio sections",
     "accueil": "Home",
-    "home": "Numidea Labs, the site",
+    "home": "Numedia Labs, the site",
     "services": "Services",
     "preview": "Preview",
     "pricing": "Pricing",
@@ -149,7 +149,7 @@
       "Outsourced dev"
     ],
     "theirsR": "TIMELINE: 3 MONTHS · REPLIES: SLOW",
-    "oursL": "NUMIDEA",
+    "oursL": "NUMEDIA",
     "ours": [
       "You",
       "The builder"
@@ -800,7 +800,7 @@
     "aria": "The three layers of the world",
     "day": {
       "k": "THE DAY",
-      "d": "Yasser, Numidea Labs, the clients, the real city. What pays for the coffee."
+      "d": "Yasser, Numedia Labs, the clients, the real city. What pays for the coffee."
     },
     "night": {
       "k": "THE NIGHT",
@@ -821,7 +821,7 @@
         "yasser": {
           "n": "Yasser",
           "t": "BUILDER",
-          "d": "Founder of Numidea Labs, in Bordj Bou Arréridj. He scopes, designs, codes and ships with the same hands; he is the one who answers your messages. You will know him by his coffee, rarely the first of the day.",
+          "d": "Founder of Numedia Labs, in Bordj Bou Arréridj. He scopes, designs, codes and ships with the same hands; he is the one who answers your messages. You will know him by his coffee, rarely the first of the day.",
           "go": "The studio and its founder"
         },
         "kuro": {
@@ -901,7 +901,7 @@
   },
   "footer": {
     "line": "Built in Bordj Bou Arréridj, with black coffee and JavaScript.",
-    "rights": "© 2026 NUMIDEA LABS",
+    "rights": "© 2026 NUMEDIA LABS",
     "site": "Home",
     "bible": "Bible · VOIDSPLUNKER.std",
     "nav": "Footer links"
@@ -1161,7 +1161,7 @@
   },
   "manual": {
     "ui": {
-      "title": "The nomad freelancer’s manual: 71 free lessons | Numidea Labs",
+      "title": "The nomad freelancer’s manual: 71 free lessons | Numedia Labs",
       "desc": "71 short lessons: getting paid from abroad, setting your rate, preparing your brand, seeing web3 clearly, working from anywhere. Four services."
     },
     "kicker": "/ THE MANUAL",
@@ -1744,8 +1744,8 @@
   },
   "world": {
     "ui": {
-      "title": "The world of Yasser and Kūro: bible, MERCURY, codex | Numidea Labs",
-      "desc": "The personal projects of Numidea Labs’ founder: the character bible, the MERCURY short film, the posters, the Lab and the workshop diary."
+      "title": "The world of Yasser and Kūro: bible, MERCURY, codex | Numedia Labs",
+      "desc": "The personal projects of Numedia Labs’ founder: the character bible, the MERCURY short film, the posters, the Lab and the workshop diary."
     },
     "kicker": "/ THE WORLD · PERSONAL PROJECTS",
     "title": "Behind the night door.",
@@ -1796,7 +1796,7 @@
       }
     ],
     "ui": {
-      "title": "The last page, episode 0 of The Golden Thread | Numidea Labs",
+      "title": "The last page, episode 0 of The Golden Thread | Numedia Labs",
       "desc": "In Numidea, everything passed from hand to hand ends up breaking. Yasser works alone, until his cat hands him the end of a golden thread."
     },
     "pg": {
@@ -2215,7 +2215,7 @@
           "feel": [
             "AlmaFlowClim: clear, clean, cool. Two colours for cold and heat, a round and confident typeface.",
             "tr4veler.exe: night, ink, one colour that shouts. Tight capitals, seals, a terminal’s tone.",
-            "Numidea Labs: paper, ink, a seal red. A heavy letter, a marker note."
+            "Numedia Labs: paper, ink, a seal red. A heavy letter, a marker note."
           ],
           "go": [
             "Open the AlmaFlowClim brand book",
@@ -2545,7 +2545,7 @@
     ],
     "brief": {
       "title": "BRAND BRIEF",
-      "hello": "Hello Numidea Labs, here is my brand brief (course “The logo comes later”):",
+      "hello": "Hello Numedia Labs, here is my brand brief (course “The logo comes later”):",
       "l": {
         "biz": "Business",
         "link": "What exists",
@@ -3324,7 +3324,7 @@
     ],
     "brief": {
       "title": "WEB3 BRIEF",
-      "hello": "Hello Numidea Labs, here is my web3 brief (course “Web3, without the smoke”):",
+      "hello": "Hello Numedia Labs, here is my web3 brief (course “Web3, without the smoke”):",
       "l": {
         "goal": "My idea",
         "has": "I already have",
@@ -3339,7 +3339,7 @@
         "site": "Existing website",
         "resell": "Resale by members",
         "plan": "To plan for on the chain",
-        "ours": "At Numidea Labs",
+        "ours": "At Numedia Labs",
         "lines": "Budget lines planned",
         "missing": "Lines not planned",
         "warn": "Warn users",
@@ -3408,7 +3408,7 @@
           "The flowchart’s verdict: no blockchain needed",
           "Ordinary route: loyalty points and a members’ area, added to the existing site",
           "My decision: I take the ordinary route",
-          "At Numidea Labs: priced when we scope, no published price",
+          "At Numedia Labs: priced when we scope, no published price",
           "Users: in Algeria",
           "By when: in two months · Who decides: Samia, the manager"
         ]
@@ -5768,7 +5768,7 @@
   },
   "fab": {
     "ui": {
-      "title": "Identity, design system, campaign, motion: how we work | Numidea Labs",
+      "title": "Identity, design system, campaign, motion: how we work | Numedia Labs",
       "desc": "Four scenes from our design work, what you get at our published prices, and two six-lesson builds: an application and a verifiable receipt."
     },
     "nav": {
@@ -5849,7 +5849,7 @@
           "start": "start",
           "settle": "settle"
         },
-        "alt": "The Studio’s opening: the name NUMIDEA LABS, the red seal and Yasser in his frame",
+        "alt": "The Studio’s opening: the name NUMEDIA LABS, the red seal and Yasser in his frame",
         "why": "The speed graph is where we decide how rapidly motion accelerates and how gently it settles. That pacing can carry through a logo sting and a set of social loops.",
         "gets": "Logo reveal, social loops and reusable timing rules.",
         "go": "Price an animation with the console →",
@@ -6509,7 +6509,7 @@
         "comT": "You finished “{b}”. The studio does the same thing for real, for you.",
         "comPrice": "See the prices",
         "comTalk": "Talk about it on WhatsApp",
-        "comWa": "Hello Numidea Labs, I just finished “{b}” at the Library and I’d like to talk about it for my project.",
+        "comWa": "Hello Numedia Labs, I just finished “{b}” at the Library and I’d like to talk about it for my project.",
         "reset": "Erase my game (rank and episodes)",
         "resetAsk": "Erase the rank and the episodes? The atlases, the cases and the seals stay.",
         "resetYes": "Yes, erase",
@@ -6596,7 +6596,7 @@
       "and": " and "
     },
     "shelf": {
-      "title": "The Lantern Bookshop · free lessons | Numidea Labs",
+      "title": "The Lantern Bookshop · free lessons | Numedia Labs",
       "desc": "The night bookshop of the world of Numidea: every course is an atlas played district by district. Free lessons, keepsakes to earn.",
       "name": "The Lantern Bookshop",
       "navAtlases": "Courses",
@@ -6671,7 +6671,7 @@
         "kind": "THE LANTERN CASE · FROM BRIEF TO LAUNCH",
         "pitch": "Lantern Bookshop has a night class to fill. Follow Yasser and the crew as they take it from a handwritten brief to a working booking system.",
         "caseLabel": "At the Lantern · an invented bookshop",
-        "search": "The night class · The Lantern Bookshop | Numidea Labs",
+        "search": "The night class · The Lantern Bookshop | Numedia Labs",
         "desc": "The Lantern case in ten districts: from a handwritten brief to a working booking system. A free field atlas.",
         "coverAlt": "The Numidea bookstall under a blue sky, a striped awning and a large open book; in front: Yasser sitting, Kūro and a golden ring.",
         "act": {
@@ -6689,7 +6689,7 @@
           "home": {
             "name": "Home",
             "sub": "The Argent Workshop",
-            "alt": "Numidea Labs poster “HOME · YASSER & KURO”: Yasser standing in the workshop among a lamp, books and plans; Kūro on a pile of books, a second cat asleep, a pigeon, a raven and a rat.",
+            "alt": "Numedia Labs poster “HOME · YASSER & KURO”: Yasser standing in the workshop among a lamp, books and plans; Kūro on a pile of books, a second cat asleep, a pigeon, a raven and a rat.",
             "lore": "An envelope from Lantern Bookshop lands at the Argent Workshop. Its owner is opening a night printmaking class and is tired of counting seats in messages. Kūro settles on the only slip that matters: the date of the first class.",
             "rule": "A project brief can start with one problem, one person, and one result.",
             "q": "Lantern’s owner asks for “something digital” before the first night class. Where should Yasser start?",
@@ -7066,7 +7066,7 @@
         "kind": "CLIENT COURSE · YOUR BRAND, BEFORE THE LOGO",
         "title1": "The logo",
         "title2": "comes later.",
-        "search": "The logo comes later · Lantern Bookshop | Numidea Labs",
+        "search": "The logo comes later · Lantern Bookshop | Numedia Labs",
         "desc": "Nine districts to prepare your brand before you pay a designer: audience, promise, character, files, name, and a brief for the Studio.",
         "conclusion": "Nadia’s brief is complete; yours is too, box by box.",
         "act": {
@@ -7145,7 +7145,7 @@
         "title2": "from far away.",
         "pitch": "Getting paid from abroad, reading the fees, setting a rate, keeping enough cash, guarding your keys: the money side of remote work, district by district.",
         "caseLabel": "At Selma’s · an invented example",
-        "search": "Earning from far away · Lantern Bookshop | Numidea Labs",
+        "search": "Earning from far away · Lantern Bookshop | Numedia Labs",
         "desc": "Getting paid from abroad, comparing fees, setting your rate, keeping cash in hand and guarding your keys: a free atlas, not financial advice.",
         "conclusion": "Selma knows which way the money comes, what it costs her, what to charge and how much to keep aside.",
         "act": {
@@ -7280,7 +7280,7 @@
         "title1": "The road",
         "title2": "book.",
         "caseLabel": "Selma on the road · an invented example",
-        "search": "The road book · Lantern Bookshop | Numidea Labs",
+        "search": "The road book · Lantern Bookshop | Numedia Labs",
         "desc": "Finding clients, pricing, living with time zones, protecting your files and preparing to leave: a free atlas for working from anywhere.",
         "conclusion": "Selma comes home with her books kept and a full passport.",
         "act": {
@@ -7406,7 +7406,7 @@
         "title1": "Fair",
         "title2": "play.",
         "caseLabel": "The Lantern’s card · an invented example",
-        "search": "Fair play · Lantern Bookshop | Numidea Labs",
+        "search": "Fair play · Lantern Bookshop | Numedia Labs",
         "desc": "Gamification without the smoke: what it is, what research says, what it brings, when it harms, and this site’s own rules. A free atlas.",
         "conclusion": "The Lantern has its card: eight boxes, a voice, a drawing at the end. Nothing forces it.",
         "act": {
@@ -7774,7 +7774,7 @@
         "title1": "Web3,",
         "title2": "without the smoke.",
         "pitch": "You were sold a chain; perhaps all you wanted was loyal customers. Eight steps to tell the tool from the result, and leave with a brief that can be priced. Sometimes a chain is the right tool; this course helps you tell when. This is education: no investment advice, no signals, no promise of gain.",
-        "search": "Web3, without the smoke · Lantern Bookshop | Numidea Labs",
+        "search": "Web3, without the smoke · Lantern Bookshop | Numedia Labs",
         "desc": "Eight districts to find out whether you need a blockchain before you pay: the words, the six-question tree, costs, scams, the law, a brief.",
         "conclusion": "Samia keeps the ordinary route; your brief says which is yours.",
         "act": {
@@ -7851,7 +7851,7 @@
         "title2": "The nine modules.",
         "kicker": "/ VOL. 2 · UNDERSTANDING WEB3, MODULE BY MODULE",
         "pitch": "From the web you read to bridges between chains: each district explains one idea, puts it in a diagram to work, and takes apart one misconception, its sources in the sentence. It is education: no investment advice, no signals, no promise of gains.",
-        "search": "Web3, the nine modules · Lantern Bookshop | Numidea Labs",
+        "search": "Web3, the nine modules · Lantern Bookshop | Numedia Labs",
         "desc": "Web3 module by module, to understand without buying: foundations, blocks, keys, tokens, contracts, infrastructure, DeFi, DAOs, security. One diagram per step.",
         "conclusion": "Samia has her eighteen questions for the supplier. Yours are in your brief.",
         "keep": "A stamp toward the module’s seal",
@@ -7969,7 +7969,7 @@
         "kicker": "/ TWELVE DISTRICTS · ONLINE BANKING",
         "pitch": "Open your access, read your balance, switch on alerts, then take apart the scams aimed at CCP, BaridiMob, Edahabia and CIB users: online banking, district by district.",
         "caseLabel": "Lina’s phone · an invented example",
-        "search": "My bank, no traps · Lanterne Library | Numidea Labs",
+        "search": "My bank, no traps · Lanterne Library | Numedia Labs",
         "desc": "Online banking and scams in Algeria: read your balance, switch on alerts, unmask a fake link, hang up and call back, prepare your emergency card. A free atlas.",
         "conclusion": "Lina reads her account, sees the string before the gift, and her emergency card waits on the fridge.",
         "act": {
@@ -7984,7 +7984,7 @@
           "b3": "Act III",
           "bx": "Side path"
         },
-        "legal1": "This book is education, not banking, financial or legal advice. Numidea Labs is not linked to any bank or to Algérie Poste.",
+        "legal1": "This book is education, not banking, financial or legal advice. Numedia Labs is not linked to any bank or to Algérie Poste.",
         "legal2": "The messages, names, amounts and links in the exercises are invented. For a real number or a real procedure, go through your bank’s official app or website, or the counter.",
         "toArgent": "Getting paid from abroad and comparing fees: that’s in “Earning a living from afar”.",
         "toArgentGo": "Open the book",
@@ -9091,13 +9091,13 @@
       }
     },
     "stub": {
-      "title": "The manual is now the Lantern Bookshop | Numidea Labs",
-      "desc": "The Numidea Labs manual has moved: its courses are now the atlases of the Lantern Bookshop. You are being taken there.",
+      "title": "The manual is now the Lantern Bookshop | Numedia Labs",
+      "desc": "The Numedia Labs manual has moved: its courses are now the atlases of the Lantern Bookshop. You are being taken there.",
       "t": "The manual has moved: its courses are now the atlases of the Lantern Bookshop.",
       "go": "Enter the Lantern"
     },
     "tools": {
-      "title": "The toolbox · Lantern Bookshop | Numidea Labs",
+      "title": "The toolbox · Lantern Bookshop | Numedia Labs",
       "desc": "The services our atlases mention: what they do, who they are for, what to check, the free option. Partner links are marked.",
       "kicker": "/ TOOLS · THE BOX",
       "h1a": "The",
@@ -9510,7 +9510,7 @@
         "depth": "Depth {n}",
         "door": {
           "alt": "The Lantern bookstall at night: Yasser reading, Kūro asleep on the counter beside a lit lantern, a giant open book.",
-          "label": "NUMIDEA LABS GAMES presents",
+          "label": "NUMEDIA LABS GAMES presents",
           "line": "A claim about \"web3\" waits. You point at the proof.",
           "open": "OPEN THE STALL",
           "kept": "A slip left open starts again at its first question. Closed depths and XP stay.",
@@ -10123,7 +10123,7 @@
   },
   "bank": {
     "ui": {
-      "title": "Online banking without the traps: the course | Numidea Labs",
+      "title": "Online banking without the traps: the course | Numedia Labs",
       "desc": "A free, interactive course on using online banking and your card without falling for scams. Eight modules, no sign-up."
     },
     "nav": {

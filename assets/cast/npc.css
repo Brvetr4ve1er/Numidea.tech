@@ -1,4 +1,4 @@
-/* Numidea Labs — the game menu's big Yasser (npc.js) and its « En scène » rooms (rooms.js), on the Studio's first screen.
+/* Numedia Labs — the game menu's big Yasser (npc.js) and its « En scène » rooms (rooms.js), on the Studio's first screen.
    Moved out of cast.css on 2026-12-15 (owner: "trim the hidden dock on the Studio and Librairie too"): the dock no longer
    loads, and these two load this sheet themselves. Numidea palette only; times on the site's 90 BPM grid. */
 /* ---- the game menu's big Yasser as a talking NPC (npc.js, 2026-11-28; the menu is the Studio's first screen) ---- */

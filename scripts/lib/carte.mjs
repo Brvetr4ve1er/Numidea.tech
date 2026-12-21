@@ -298,7 +298,7 @@ export function carte({ ESTIMATE, PRICES, DICT, LANGS, fail, esc, attr, HUB }) {
         </div>
         <div class="o tl" style="${P(6, 79, 40)}" dir="ltr"><span class="tl__bar"><i style="--k:0%"></i><i style="--k:48%"></i><i style="--k:100%"></i></span><span class="tl__t">0 · 1,3 · 2,7 s</span></div>`;
       case 'email': {
-        const mail = (cls) => `<div class="mail${cls}"><div class="mail__h" dir="ltr">NUMIDEA <b>LABS</b></div>${img('img/studio/night/skyline-kuro-1320.webp', 'mail__hero')}<span class="mail__t" data-i18n="carte.mock.mailT"></span><span class="mail__p" data-i18n="carte.mock.mailP"></span><span class="mail__b" data-i18n="carte.mock.mailB"></span></div>`;
+        const mail = (cls) => `<div class="mail${cls}"><div class="mail__h" dir="ltr">NUMEDIA <b>LABS</b></div>${img('img/studio/night/skyline-kuro-1320.webp', 'mail__hero')}<span class="mail__t" data-i18n="carte.mock.mailT"></span><span class="mail__p" data-i18n="carte.mock.mailP"></span><span class="mail__b" data-i18n="carte.mock.mailB"></span></div>`;
         return `
         ${win(P(28, 5, 66), `<div class="inbox"><div class="inbox__side"><span data-i18n="carte.mock.inbox"></span><i class="on"></i><i></i><i></i></div>${mail('')}</div>`)}
         ${phone(P(5, 12, 21), mail(' mail--ph'))}`;
@@ -315,7 +315,7 @@ export function carte({ ESTIMATE, PRICES, DICT, LANGS, fail, esc, attr, HUB }) {
         // a slide charting the studio's own start prices, read from PRICE_MODEL
         const ks = ['vitrine', 'surmesure', 'ecommerce', 'app'], max = Math.max(...ks.map((k) => PM[k].base[0]));
         return `
-        <div class="o sh slide slide--cover t-a" style="${P(4, 4, 34)}"><span class="cover__bar"></span><span class="cover__t" dir="ltr">NUMIDEA<br>LABS</span><span class="cover__seal" lang="ja">印</span></div>
+        <div class="o sh slide slide--cover t-a" style="${P(4, 4, 34)}"><span class="cover__bar"></span><span class="cover__t" dir="ltr">NUMEDIA<br>LABS</span><span class="cover__seal" lang="ja">印</span></div>
         ${lap(P(22, 12, 73), `<div class="sld"><span class="sld__k" data-i18n="carte.mock.sldK"></span><span class="sld__h" ${hook(BASE('vitrine'))} data-i18n="carte.mock.sldH"></span><span class="sld__c" dir="ltr">${ks.map((k, i) => `<span class="sld__b"><b ${hook(BASE(k))}>${Math.round(PM[k].base[0] / 1000)}k</b><i style="--h:${(PM[k].base[0] / max * 100).toFixed(1)}%"${i === 0 ? ' class="on"' : ''}></i><em data-i18n="carte.mock.bars.${i}"></em></span>`).join('')}</span><span class="sld__s" data-i18n="carte.mock.sldS"></span><span class="sld__seal" lang="ja">印</span></div>`)}`;
       }
       case 'info': {

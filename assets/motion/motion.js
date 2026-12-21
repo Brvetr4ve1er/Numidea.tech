@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — the motion player (2026-12-18). One reusable component:
+   Numedia Labs — the motion player (2026-12-18). One reusable component:
    a sequence is a JSON preset (assets/motion/presets/<id>.json), a list of
    tracks that move one paint-only property of one element through timed
    keys; this file plays it.

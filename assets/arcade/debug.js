@@ -1,4 +1,4 @@
-/* Numidea Labs — the arcade: « Débug express » (the Scène's game, assets/arcade/arcade.js).
+/* Numedia Labs — the arcade: « Débug express » (the Scène's game, assets/arcade/arcade.js).
    A real page from the Scène, as it went live, with five bugs slipped in: a block pushed out of line, a colour
    gone wrong, an element missing, one duplicated, a picture gone blurry or mirrored. Find them before Kūro does:
    he walks over the screen and puts his paw on one every few seconds. Hold « Maquette » (or Space) to see the page
