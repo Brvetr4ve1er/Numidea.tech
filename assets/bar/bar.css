@@ -142,11 +142,19 @@
   body:has(>.m-tabs) .pi-chip{bottom:calc(86px + env(safe-area-inset-bottom))}
 }
 /* one header on every page (site plan step 6, 2026-12-21): the five doors bar.js adds to a HUD bar that has none.
-   From 1100px; the Menu holds them below. La Galerie's chrome is full, so there from 1400px, its seal centred in what is left. */
+   From 1100px; the Menu holds them below. La Galerie's chrome is full, so there from 1280px (its back link gives way below 1400px), its seal centred in what is left. */
 .gx-top{--hud-on:#E4DACB;--hud-on-2:#A89B8B;--hud-amber:#F0B05A}
 .nlb-doors{display:none}
 @media (min-width:1100px){.nlb-hud .nlb-doors{display:flex;align-items:center;gap:2px;margin-inline:auto}}
-@media (min-width:1400px){.gx-top.has-doors{grid-template-columns:auto 1fr auto}.gx-top .nlb-doors{display:flex;align-items:center;gap:2px;margin-inline-end:12px}}
+@media (min-width:1280px){.gx-top.has-doors{grid-template-columns:auto 1fr auto}.gx-top .nlb-doors{display:flex;align-items:center;gap:2px;margin-inline-end:12px}}
+@media (min-width:1280px) and (max-width:1399.98px){.gx-top.has-doors .gx-back{display:none}}   /* the doors hold the way back */
+/* la Galerie's switch and Menu wear the bar's HUD too (they were a filled cream tab) */
+.gx-top{--hud-line:color-mix(in srgb,#E4DACB 22%,transparent);--hud-glitch:1px 0 #5FE3D6,-1px 0 #D9406E}
+.gx-top .nlb-lang{border:0;gap:0}
+.gx-top .nlb-lang a,.gx-top .nlb-btn{border:1px solid var(--hud-line);background:transparent;color:var(--hud-on);-webkit-text-fill-color:currentColor}
+.gx-top .nlb-lang a+a{border-inline-start:0}
+.gx-top .nlb-lang a[aria-current]{color:var(--hud-amber);box-shadow:inset 0 -2px 0 var(--hud-amber)}
+@media (hover:hover){.gx-top :is(.nlb-lang a,.nlb-btn):hover{border-color:var(--hud-amber);color:var(--hud-amber);background:transparent;text-shadow:var(--hud-glitch)}}
 /* the same chassis everywhere: full width, at the very top. La Carte's and the Comptoir's bars live in a centred
    column, so their ink runs out to the edges (shadow, clipped to the bar's own height plus its rule); the Bible and
    the brand books moved theirs out of the cover, before the page. */
@@ -162,3 +170,4 @@ body>.bar.nlb-hud{min-height:64px;padding-inline:clamp(12px,3vw,40px);flex-wrap:
   .c-top.nlb-hud{flex-wrap:nowrap}
   .nlb-hud>a:not(.nlb a):is(.ct-home,.c-home){font-size:1rem;white-space:nowrap}
 }
+.gx-top .nlb-lang a[aria-current] .nlb-ayn{stroke:currentColor}

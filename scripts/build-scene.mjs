@@ -533,7 +533,7 @@ if(!i||!i.complete||!i.naturalWidth)return;i.style.viewTransitionName='case-shot
   <!-- the site's five doors (2026-11-28, thread "navbar for all ages"), named as the home's command bar names them -->
   <nav class="hud-nav cmd-bar" aria-label="${esc(home('ui.navPrimary'))}" ${T('ui.navPrimary', '-aria')}>
     ${[['../#work', 'menu.travaux.label'], ['../tarifs/', 'nav.pricing'], ['../hub/lanterne/', 'menu.lanterne.label'], ['../hub/', 'menu.atelier.label'], ['../#contact', 'nav.contact']]
-      .map(([h, key]) => `<a class="cmd-slab" href="${h}" ${T(key)}>${esc(home(key))}</a>`).join('\n    ')}
+      .map(([h, key]) => `<a class="cmd-slab" href="${h}"><span ${T(key)}>${esc(home(key))}</span></a>`).join('\n    ')}
   </nav>
   <div class="hud-end">
     <div class="lang" role="group" aria-label="${esc(ui('langs'))}" ${T('ui.langs', '-aria')}>
