@@ -9930,7 +9930,7 @@
     },
     "season": {
       "title": "Saison 01 · CRYPTO / NEW GAME+ · La Librairie Lanterne",
-      "desc": "Le savoir qui se joue, en dossiers de quatre pages. Épisodes 00 et 06 : se fier à un paiement, et les arnaques qui imitent une voix ou un visage. Gratuit.",
+      "desc": "Le savoir qui se joue, en dossiers de quatre pages : se fier à un paiement, déjouer les applis pyramidales et les arnaques qui imitent une voix. Gratuit.",
       "mast": "Saison 01",
       "skip": "Aller à l’épisode",
       "kicker": "Lanterne · Saison 01 · CRYPTO / NEW GAME+",
@@ -9981,7 +9981,11 @@
           "cardLock": "Passez l’épreuve de la page 4, Phantom Hunt."
         },
         "01": {
-          "sub": "Blockchain et registres partagés"
+          "sub": "Blockchain et registres partagés",
+          "card": "Chain Breaker",
+          "cardDef": "Si les gains des anciens viennent des dépôts des nouveaux, c’est une pyramide. Un solde que seul l’opérateur tient n’est qu’une ligne dans sa base.",
+          "cardRecall": "Une appli paie un bonus pour chaque proche inscrit. Quelle question posez-vous avant de déposer ?",
+          "cardLock": "Passez l’épreuve de la page 4, Chain Reaction."
         },
         "02": {
           "sub": "Bitcoin, minage et consensus"
@@ -10031,6 +10035,45 @@
         },
         "06-4": {
           "t": "L’épreuve du chapitre : les dix premières minutes après une arnaque."
+        },
+        "01-1": {
+          "t": "Un message dans le groupe famille : une appli qui double votre argent.",
+          "say": "Kūro a vu ce message passer dans trois groupes cette semaine. Il ne bouge pas une moustache.",
+          "from": "Groupe famille · Lina · exemple inventé",
+          "msg": "« Appli d’investissement, 3 % par jour, sur la blockchain ! Dépôt minimum 10 000 DA, et 500 DA de bonus pour chaque personne que tu inscris. Moi, j’ai déjà retiré. Inscris-toi avec mon code ! »",
+          "b1": "En février 2025, l’association de consommateurs APOCE alertait sur ces applis qui promettent de doubler l’argent en quinze jours : les gains des premiers sont payés avec les dépôts des suivants, jusqu’à l’effondrement. En janvier 2026, les victimes d’une plateforme qui se disait filiale d’une société américaine racontaient la même fin : bureaux fermés, contact coupé.",
+          "b2": "Dans ce dossier : savoir quand une « blockchain » est vraiment une chaîne (page 2), casser un registre de vos mains pour voir ce que prouve une empreinte (page 3), puis l’épreuve sans indice (page 4) : reconnaître la pyramide avant de déposer ou d’inscrire un proche.",
+          "b3": "Commencer : chaîne ou base de données ?"
+        },
+        "01-2": {
+          "t": "Avant de croire « c’est sur la blockchain », demandez qui écrit le registre."
+        },
+        "01-3": {
+          "t": "Cassez un registre de vos mains : ce que prouve une empreinte, et ce qu’elle ne prouve pas.",
+          "say": "Voici le registre de l’appli de Lina. Chaque bloc porte l’empreinte du précédent. Changez votre dépôt, pour voir.",
+          "say2": "Tout ce qui suit devient rouge : chaque empreinte dépend de la précédente. Une seule ligne changée, et la cassure se voit.",
+          "say3": "Votre copie est verte à nouveau. Mais les deux autres gardent l’ancienne empreinte : sur une vraie chaîne partagée, elles refusent votre version.",
+          "say4": "Et dans l’appli de la pyramide ? Il n’y a qu’une copie : la leur. Ils réécrivent votre solde quand ils veulent, et personne ne peut refuser.",
+          "amtL": "Votre dépôt",
+          "fix": "Recalculer toute ma copie",
+          "mine": "La copie de l’opérateur, celle que l’appli vous montre :",
+          "wit": "Deux autres copies du même registre, tenues par d’autres :",
+          "witA": "Copie de Karim",
+          "witB": "Copie publique",
+          "ok": "d’accord",
+          "bad": "refuse",
+          "refused": "Votre copie est refusée par 2 copies sur 3.",
+          "b1": "À retenir : « sur la blockchain » ne prouve rien si vous ne pouvez pas lire une copie vous-même. Un solde que seul l’opérateur tient est une ligne dans sa base de données.",
+          "blk": [
+            "Dépôt de Lina",
+            "Votre dépôt",
+            "Bonus : vous avez inscrit Karim",
+            "Solde affiché dans l’appli"
+          ],
+          "cur": "DA"
+        },
+        "01-4": {
+          "t": "L’épreuve : reconnaître la pyramide avant de déposer ou de recruter."
         }
       },
       "cal": {
