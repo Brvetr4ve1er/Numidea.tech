@@ -32,5 +32,9 @@
     "run_worker_first": ["/*", "!/hub/bible/art/*", "!/hub/img/*", "!/workspacehq/embed/*"]
   },
   "vars": { "ORIGIN_HOSTS": "numidea-tech.brvetr4veler.workers.dev" },
+  // Worker Previews (2026-12-21): branch builds run `npx wrangler preview` (Previews Base config in the dashboard), which
+  // refuses to run without this block. Secrets never go here: a preview that needs the chat key gets it with
+  // `wrangler preview secret put`. Production (`wrangler deploy` on trunk) does not read this block.
+  "previews": { "vars": { "ORIGIN_HOSTS": "numidea-tech.brvetr4veler.workers.dev" } },
   "observability": { "enabled": true }
 }
