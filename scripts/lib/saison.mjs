@@ -43,7 +43,7 @@ export function saison(h) {
   };
   const k = (s) => need(`lant.season.${s}`, 'the season page');
   for (const s of ['title', 'desc', 'mast', 'skip', 'kicker', 'h1', 'lead', 'noscript']) k(s);
-  for (const s of ['eps', 'soon', 'pages', 'cards', 'passed', 'pageN', 'of', 'prev', 'next', 'print', 'case', 'caseLead', 'manual', 'method', 'model', 'recall', 'def', 'locked', 'got', 'kuroAlt']) k('ui.' + s);
+  for (const s of ['eps', 'soon', 'more', 'pages', 'cards', 'passed', 'pageN', 'of', 'prev', 'next', 'print', 'case', 'caseLead', 'manual', 'method', 'model', 'recall', 'def', 'locked', 'got', 'kuroAlt']) k('ui.' + s);
   if (!Array.isArray(S.eps) || S.eps.length !== 8) fail(`${at}: a season has eight episodes, 00 to 07`);
   const open = S.eps.filter((e) => e.pages);
   const T = (s) => `<bdi dir="ltr" lang="en">${esc(s)}</bdi>`;
@@ -90,13 +90,14 @@ export function saison(h) {
       </aside>`;
   };
 
-  const tabs = S.eps.map((e) => {
-    if (!/^0[0-7]$/.test(e.n) || !e.title) fail(`${at}: an episode needs n (00-07) and a title`);
+  /* episodes not written yet are one quiet line after the open tabs, not a row of locked doors (owner's plan, 2026-12-21:
+     a door is shown only if it opens); their titles stay in the season file */
+  for (const e of S.eps) if (!/^0[0-7]$/.test(e.n) || !e.title) fail(`${at}: an episode needs n (00-07) and a title`);
+  const later = S.eps.filter((e) => !e.pages).length;
+  const tabs = S.eps.filter((e) => e.pages).map((e) => {
     k(`ep.${e.n}.sub`);
-    return e.pages
-      ? `<a class="s1-tab" href="#ep${e.n}" data-s1-tab="${e.n}"><b dir="ltr">${e.n}</b> ${T(e.title)}</a>`
-      : `<span class="s1-tab is-soon" aria-disabled="true"><b dir="ltr">${e.n}</b> ${T(e.title)} <small data-i18n="lant.season.ui.soon"></small></span>`;
-  }).join('\n      ');
+    return `<a class="s1-tab" href="#ep${e.n}" data-s1-tab="${e.n}"><b dir="ltr">${e.n}</b> ${T(e.title)}</a>`;
+  }).concat(later ? [`<span class="s1-more"><b dir="ltr">+${later}</b> <span data-i18n="lant.season.ui.more"></span></span>`] : []).join('\n      ');
 
   const eps = open.map((e) => {
     if (e.pages.length !== 4) fail(`${at}: EP.${e.n} has ${e.pages.length} pages, four expected`);

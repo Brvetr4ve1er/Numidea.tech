@@ -18,6 +18,9 @@
 .s1-tab[aria-current="page"] b{color:var(--nl-red-text)}
 .s1-tab.is-soon{opacity:.55;font-weight:400}
 .s1-tab small{font-size:var(--fs-micro)}
+/* the episodes still being written: one quiet line after the open tabs (2026-12-21) */
+.s1-more{align-self:center;white-space:nowrap;flex:none;padding-inline:var(--s-2);font-size:var(--fs-small);color:var(--nl-on-dark)}
+.s1-more b{color:var(--nl-brass)}
 .s1-tab:focus-visible{outline:2px solid var(--nl-amber);outline-offset:2px}
 @media (max-width:959px){.s1-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:var(--s-1)}.s1-tab{white-space:nowrap;flex:none}.s1-tab.is-soon small{display:none}.s1-tab:focus-visible{outline-offset:-2px}}
 
