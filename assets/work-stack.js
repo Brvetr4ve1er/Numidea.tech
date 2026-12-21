@@ -22,6 +22,11 @@
    ============================================================ */
 (function () {
   'use strict';
+  /* data-shot paths are written from the site root (assets/work/…); /en/ and /ar/ share this file, so resolve them
+     against the folder above this script (2026-12-21: on /en/ and /ar/ every capture 404ed and the CRT stayed black) */
+  var me = document.currentScript && document.currentScript.src;
+  var site = me ? new URL('../', me) : null;
+  var at = function (p) { return p && site && !/^(\/|[a-z]+:)/i.test(p) ? new URL(p, site).href : p; };
   var root = document.getElementById('ws');
   if (!root || !('IntersectionObserver' in window) || !window.requestAnimationFrame) return;
   var dossier = root.querySelector('.ws-dossier');
@@ -51,7 +56,7 @@
     var img = document.createElement('img');
     img.alt = ''; img.width = 720; img.height = 450; img.decoding = 'async'; img.draggable = false;
     img.loading = 'lazy';
-    var s1 = a.getAttribute('data-shot'), s2 = a.getAttribute('data-shot2');
+    var s1 = at(a.getAttribute('data-shot')), s2 = at(a.getAttribute('data-shot2'));
     if (s2) { img.srcset = s1 + ' 720w, ' + s2 + ' 1440w'; img.sizes = '(min-width:720px) 560px, 88vw'; }
     img.src = s1;
     shot.appendChild(img);
