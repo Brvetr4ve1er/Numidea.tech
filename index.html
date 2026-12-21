@@ -299,11 +299,11 @@
 <body>
 <!-- THE HOME INTRO (owner, 2026-12-06): the 4 s rooftop clip, then the hero, on every load of the home only
      (the Studio has none). hub/intro.js plays it: skip from the first frame, a tap or Esc; the page loads underneath;
-     reduced motion shows the first frame for a moment, no clip. The clip ends on the sky that hero.css paints
-     behind the hero (assets/hero/sky-*.avif), so the fade-out lands on the same city. -->
+     reduced motion shows the first frame for a moment, no clip. Two cuts of the same clip (owner, 2026-12-20): 16:9 on
+     landscape screens, the owner's own 9:16 cut on portrait ones (phones), picked once at load by the media queries. -->
 <div class="nx-intro nx-intro--fit" data-intro="home" data-once="always" data-max="9000" data-still="1200" hidden>
-  <img class="nx-intro__poster" src="assets/intro/home-poster.avif" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
-  <video class="nx-intro__v" muted playsinline preload="auto" aria-hidden="true" src="assets/intro/home.mp4"></video>
+  <picture class="nx-intro__pic"><source media="(min-aspect-ratio:1001/1000)" srcset="assets/intro/home-poster.avif" width="1280" height="720"><img class="nx-intro__poster" src="assets/intro/home-portrait-poster.avif" alt="" width="720" height="1280" fetchpriority="high" decoding="async"></picture>
+  <video class="nx-intro__v" muted playsinline preload="auto" aria-hidden="true"><source media="(min-aspect-ratio:1001/1000)" src="assets/intro/home.mp4" type="video/mp4"><source src="assets/intro/home-portrait.mp4" type="video/mp4"></video>
   <button class="nx-intro__skip" type="button" data-intro-skip data-i18n="intro.skip">Passer <span aria-hidden="true">→</span></button>
 </div>
 
