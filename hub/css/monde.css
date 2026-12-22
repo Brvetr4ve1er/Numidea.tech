@@ -900,8 +900,9 @@ html.js .st-chap:not(.is-on),html.js .st-nojs{display:none}
   .st-story__go{font-size:var(--fs-lead)}
 }
 @media (min-width:600px) and (max-width:959.98px){
-  .st-be__art img{aspect-ratio:2;object-fit:cover;object-position:50% 80%}
-  .st-proj__crew img{aspect-ratio:3/2;object-fit:cover}
+  .st-be__art img{aspect-ratio:7/5;object-fit:cover;object-position:50% 100%}
+  .st-proj__crew .st-proj__poster{background:var(--paper)}
+  .st-proj__crew img{aspect-ratio:3/2;object-fit:contain}
 }
 @media (min-width:960px){
   .st-monde .st-mondehead__note{margin:6px 0 0}
