@@ -38,6 +38,8 @@ html[dir="rtl"] #services.band .svc-bento>.svc-row h3{font-family:var(--f-cond);
 /* 1 · billboard */
 #services.band .svc-bento>.svc-row:nth-child(1){--bg:var(--nl-amber);--fg:var(--nl-hud-ink);--hot:var(--nl-cream)}
 #services.band .svc-bento>.svc-row:nth-child(1)>div{gap:var(--s-3) var(--s-6)}
+/* the same dot screen as the client logos' handheld (.fz-lcd in styles.css) */
+#services.band .svc-bento>.svc-row:nth-child(1)>div{background:repeating-linear-gradient(0deg,rgb(33 30 27/.09) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgb(33 30 27/.09) 0 1px,transparent 1px 3px)}
 #services.band .svc-bento>.svc-row:nth-child(1) h3{justify-self:start;margin:calc(-.62em - var(--s-3)) calc(-1 * var(--pad)) 0;padding:.1em .3em .06em var(--pad);background:var(--nl-hud-ink);color:var(--nl-amber);font-size:var(--fs-h2);line-height:.92;
   clip-path:polygon(0 0,100% 0,100% 62%,calc(100% - .32em) 100%,0 100%)}
 html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(1) h3{padding:0 var(--pad) .1em .4em;line-height:1.25;clip-path:polygon(0 0,100% 0,100% 100%,.32em 100%,0 62%)}
