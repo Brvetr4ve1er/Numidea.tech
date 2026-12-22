@@ -459,14 +459,8 @@ html.js .st-pick__k{display:none}
 :lang(ar) .st-ls__title,:lang(ar) .st-mny__kitk{letter-spacing:0;line-height:1.2}
 :lang(ar) .st-pick__k{letter-spacing:0}
 /* ---------------- 08 tech ---------------- */
-.st-tech .st-head{margin-bottom:44px}
-.st-tcard > .st-label{letter-spacing:.18em;padding-inline-end:120px}
-.st-tcard .st-h3{font-size:1.75rem}
 .st-stat{flex:none;font-family:"Archivo",sans-serif;font-weight:900;font-size:var(--t-stat);line-height:1;color:var(--red)}
 .st-stat sup{font-size:var(--fs-lead);vertical-align:.95em;line-height:0}
-@media (max-width:959.98px) {
-  .st-tcard > .st-label{padding-inline-end:0}
-}
 .st-cases{display:flex;flex-direction:column;gap:48px}
 /* The cases' shared shell. Each case is <section class="st-case
    case-<slug>"> and sets its own palette and faces on its scope
@@ -852,7 +846,6 @@ main:focus{outline:none}
   /* S-09 (2026-11-24): the sections' padding 30 px a side (44 before), the heads 20 px over their content */
   :root{--sec-y:30px;--t-hero:clamp(1.75rem,8.6vw,2.5rem);--t-h2:clamp(1.75rem,7.8vw,2.375rem);--t-mega:clamp(2.375rem,11vw,2.5rem);--t-h3l:clamp(1.5rem,7.4vw,1.75rem);--t-body:var(--fs-body);--t-lead:var(--fs-body)}
   .st-head{margin-bottom:20px;gap:12px 24px}
-  .st-tech .st-head{margin-bottom:20px}
   .st-kick{gap:12px;letter-spacing:.14em}
   .st-seal{width:36px;height:36px;font-size:var(--fs-lead)}
   /* 19 px bold stays large text (3:1), 18 px would need 4.5:1 */
@@ -881,7 +874,6 @@ main:focus{outline:none}
   .st-svc__body{padding:14px 14px 8px;gap:8px}
   .st-svc__body .st-h3{font-size:var(--fs-h4)}
   .st-svc__body > p:not(.st-label){font-size:var(--fs-body);line-height:1.5}
-  .st-tcard .st-h3{font-size:var(--fs-h4)}
   .st-chip{padding:8px 12px}
 }
 @media (max-width:599px) {
@@ -938,7 +930,7 @@ main:focus{outline:none}
 /* ---- a fold's cover screen (280px): nothing sets the page wider than the screen ---- */
 @media (max-width:359px) {
   :root{--t-hero:var(--fs-h3)}
-  .st-est__line,.st-parts li,.st-h3l,.st-h3,.st-kick{min-width:0;overflow-wrap:anywhere}
+  .st-est__line,.st-h3l,.st-h3,.st-kick{min-width:0;overflow-wrap:anywhere}
   .st-wm--foot .st-wm__t{font-size:var(--fs-body)}
   .st-foot__in>.st-wm{min-width:0}
   .st-wm--foot .st-wm__kana{font-size:var(--fs-label)}

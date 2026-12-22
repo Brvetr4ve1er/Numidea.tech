@@ -428,14 +428,15 @@
   },
   "tech": {
     "kicker": "/ 03 · THE WEB, NO JARGON",
-    "title": "Fast. Solid. Found.",
+    "title": "Found. Solid. Fast.",
     "items": [
       {
         "k": "SPEED",
         "t": "Load fast",
         "d": "A slow site loses clients before they read a single line.",
         "statL": "Every second of waiting sends clients away: we measure, we trim, we ship fast.",
-        "aside": "Kūro doesn’t wait."
+        "aside": "Kūro doesn’t wait.",
+        "off": "Still loading: the client leaves."
       },
       {
         "k": "HOSTING",
@@ -453,7 +454,8 @@
           "the address",
           "the land",
           "the house"
-        ]
+        ],
+        "off": "A piece is missing: the page won’t open."
       },
       {
         "k": "SEO",
@@ -464,8 +466,17 @@
         "aside": "shh, he’s shelving.",
         "you": "Your site",
         "ex": "example",
-        "other": "Competitor"
+        "other": "Competitor",
+        "off": "Third: the client opens the site above."
       }
+    ],
+    "lead": "Three switches stand between a client and your site. Turn them on and watch what they see.",
+    "screen": "What your client sees",
+    "say": [
+      "All off: the client never arrives.",
+      "One of three. Keep going.",
+      "Two of three. One to go.",
+      "The client is at your door."
     ]
   },
   "proof": {
