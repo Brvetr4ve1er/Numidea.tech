@@ -273,7 +273,7 @@ body{margin:0;min-height:100vh;background:var(--navy);color:var(--on-navy);font:
    light from above, Kūro on the awning. The goods sit on five stalls (Identité, Écrans, Réseaux et pitch, Imprimé,
    L'argent), one row per item: its own picture, a name you can read, the price, the lead time, one button that says
    « Ajouter ». Rarity tags are gone. Contrast: ink on cream 14:1, cream on navy 13:1, amber on navy 8:1. ═══ */
-body{background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--amber) 22%,var(--navy)) 0,var(--navy) 55%) no-repeat,var(--navy)}
+body{background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--amber) 22%,var(--navy)) 0,var(--navy) 55%) 0 0/100% 1200px no-repeat,var(--navy)}
 /* the scene: the street picture, the sign over it */
 .c-scene{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:end;min-height:clamp(260px,36vw,440px);border:2px solid var(--ink);border-radius:var(--rad-3);overflow:hidden;box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink),0 0 0 1px color-mix(in srgb,var(--amber) 35%,transparent)}
 .c-scene__art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 40%}
@@ -335,5 +335,52 @@ body{background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--amb
   .c-art{width:88px}
   .c-card__f,[dir="rtl"] .c-card__f{padding:10px 0 0}
   .c-card__f>*{flex:0 1 auto}
+}
+/* ═══ 2026-12-22, section critique: the same night market, tightened. ═══ */
+/* the sign: lower, so the first goods are on the first screen; the cat and the sellers stay in frame */
+.c-scene{min-height:clamp(260px,27vw,372px)}
+.c-scene__art{object-position:72% 12%}
+.c-how{margin:-8px 0 0;max-width:44em;font:400 var(--fs-body)/1.5 var(--f-body);color:var(--on-navy);text-wrap:pretty}
+/* the stalls stay in reach: 21 goods are several screens long */
+.c-tabs{position:sticky;top:0;z-index:4;background:var(--navy);padding:10px 2px;margin:-10px -2px 0}
+/* a price reads as one figure with its thousands apart (the condensed face swallowed the space) */
+.c-price{margin:0}
+.c-da,.c-big,.c-dock__t,.c-meth__amt{word-spacing:.12em}
+.c-card__b{gap:6px}
+.c-card__f{align-self:end}
+.c-shelf__h .c-edu{color:var(--on-navy);opacity:.85}
+/* the last good of an odd row takes the whole row: no hole beside it */
+@media (min-width:600px){.c-row>.c-card:last-child:nth-child(odd){grid-column:1/-1}}
+/* the count between − and + (it was cream on cream) */
+.c-step output{color:var(--ink)}
+/* the bag */
+.c-bag .c-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.c-bag .c-field legend{margin-bottom:8px}
+.c-bag .c-chip{font:700 var(--fs-small)/1.2 var(--f-body);letter-spacing:0;text-transform:none;min-height:44px;justify-content:center;padding:6px 8px;text-align:center}
+.c-bag #c-wa{font-size:var(--fs-small);line-height:1.3}
+/* waiting for the box to be ticked: a hollow button you can still read, not a faded one */
+[aria-disabled="true"].c-btn{opacity:1;background:transparent;color:var(--paper);border:2px dashed var(--paper);box-shadow:none}
+[aria-disabled="true"].c-btn .c-btn__seal{filter:grayscale(1);opacity:.7}
+@media (min-width:960px){
+  /* the six stalls on one line, nothing cut off at the edge (a longer language wraps) */
+  .c-tabs{flex-wrap:wrap;gap:6px}
+  .c-tabs .c-chip{padding:8px 10px;gap:6px}
+  .c-scene .c-sign__t{padding:28px 32px}
+  /* taller than the window, the bag scrolls inside itself: its last button no longer waits for the end of the page */
+  .c-bag{max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--amber) var(--ink)}
+}
+@media (max-width:599.98px){
+  .c-wrap{padding-bottom:88px}
+  .c-scene{min-height:248px}
+  .c-scene__art{object-position:88% 20%}
+  .c-grid{gap:32px}
+  /* a fade says the chips go on */
+  .c-tabs{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+  /* the fade is painted over the row, not masked out of it: a mask also thinned the row's own ground, and a cream card showed through once stuck */
+  .c-tabs::after{content:"";position:sticky;inset-inline-end:-16px;z-index:1;flex:0 0 32px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--navy))}
+  [dir="rtl"] .c-tabs::after{background:linear-gradient(270deg,transparent,var(--navy))}
+  /* the bag's bar stands on the phone tabs: it was painted under them, so a filled bag had no way to the checkout */
+  body:has(>.m-tabs) .c-dock{bottom:calc(74px + env(safe-area-inset-bottom));padding-bottom:10px}
+  body:has(>.m-tabs):has(.c-dock:not([hidden])) .c-wrap{padding-bottom:96px}
 }
 /* <<< 21st picks */
