@@ -428,14 +428,15 @@
   },
   "tech": {
     "kicker": "/ 03 · LE WEB, SANS JARGON",
-    "title": "Vite. Solide. Trouvé.",
+    "title": "Trouvé. Solide. Rapide.",
     "items": [
       {
         "k": "VITESSE",
         "t": "Charger vite",
         "d": "Un site lent fait fuir vos clients avant qu’ils lisent une ligne.",
         "statL": "On mesure, on allège, on livre rapide.",
-        "aside": "Kūro n’attend pas."
+        "aside": "Kūro n’attend pas.",
+        "off": "Toujours en train de charger : le client repart."
       },
       {
         "k": "HÉBERGEMENT",
@@ -453,7 +454,8 @@
           "l’adresse",
           "le terrain",
           "la maison"
-        ]
+        ],
+        "off": "Il manque une pièce : la page ne s’ouvre pas."
       },
       {
         "k": "SEO",
@@ -464,8 +466,17 @@
         "aside": "chut, il range.",
         "you": "Votre site",
         "ex": "exemple",
-        "other": "Concurrent"
+        "other": "Concurrent",
+        "off": "Troisième : le client ouvre le site du dessus."
       }
+    ],
+    "lead": "Trois interrupteurs entre un client et votre site. Allumez chacun et regardez ce qu’il voit.",
+    "screen": "Ce que voit votre client",
+    "say": [
+      "Tout est éteint : le client n’arrive pas.",
+      "Un sur trois. Continuez.",
+      "Deux sur trois. Plus qu’un.",
+      "Le client est chez vous."
     ]
   },
   "proof": {

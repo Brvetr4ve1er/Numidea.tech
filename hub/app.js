@@ -711,13 +711,31 @@
     board.classList.add('is-armed');
     whenIn(board.previousElementSibling, function (at) { setTimeout(cut, Math.max(0, at + M(6) - now())); });
   });
-  // the stopwatch fills while its own card is in view: half of it on screen, a beat after the card has started to come up
-  var speed = $('[data-speed]'), tcard = speed && speed.closest('.st-tcard');
-  if (speed) once(tcard || speed, .5, function () {
-    var fill = function () { speed.classList.add('is-on'); };
-    if (reduce) { fill(); return; }
-    whenIn(tcard, function (at) { setTimeout(fill, Math.max(0, at + M(8) - now())); });
-  });
+  // the bench (#tech): three switches between a client and a site. The words of both states are in the page; a switch
+  // hides one and the row's class draws the rest (css/studio.css). It starts on one of three, so the first look shows both.
+  var bench = $('[data-bench]');
+  if (bench) (function () {
+    var rows = $$('[data-bench-row]', bench), sw = rows.map(function (r) { return $('button', r); });
+    var draw = function () {
+      var n = 0;
+      rows.forEach(function (r, i) {
+        var on = sw[i].getAttribute('aria-checked') === 'true';
+        if (on) n++;
+        r.classList.toggle('is-off', !on);
+        $$('[data-on]', r).forEach(function (e) { e.hidden = !on; });
+        $('[data-off]', r).hidden = on;
+      });
+      bench.setAttribute('data-n', n);
+      bench.style.setProperty('--n', n);
+      $$('[data-say]', bench).forEach(function (e) { e.hidden = Number(e.getAttribute('data-say')) !== n; });
+    };
+    sw.forEach(function (b, i) {
+      b.hidden = false;
+      b.setAttribute('aria-checked', String(!i));
+      b.addEventListener('click', function () { b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true')); draw(); });
+    });
+    draw();
+  })();
 
   /* ---------------- 5 · process ----------------
      The active step is the last one whose top has crossed 55% of the
