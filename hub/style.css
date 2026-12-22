@@ -1348,6 +1348,10 @@ html[dir="rtl"] .st-here__in li+li::before{content:"‹"}
 :is(.st-nav,.mast) .st-wm__kana{color:var(--nl-hud-cyan)}
 :is(.st-nav,.mast) :is(a,p,span,b){border-color:var(--hl)}
 :is(.st-nav__links,.mast__nav) a,.mast :is(.mast__title,.mast__back),.mast :is(.mast__title,.mast__back) *{color:var(--nl-hud-dim)}
+.mast__nav a,.mast :is(.mast__back,.mast__title){font:500 .8125rem/1 var(--f-mono);letter-spacing:.02em;text-transform:uppercase}.mast__nav a{padding-inline:7px}.mast .menu-btn{flex-shrink:0}
+@media (min-width:960px) and (max-width:1599.98px){.lt-shelf .mast__more{display:none}}
+@media (max-width:1279.98px){.mast__nav a{font-size:.75rem;padding-inline:5px}}
+:lang(ar) .mast__nav a{font:600 1rem/1 var(--f-ar,system-ui);letter-spacing:0;text-transform:none}
 .cmd-bar .cmd-slab{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font:500 .875rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;
   color:var(--nl-hud-dim);white-space:nowrap;text-decoration:none;background:linear-gradient(var(--ha),var(--ha)) no-repeat 50% 100%/0 2px}
 :lang(ar) .cmd-bar .cmd-slab{font:600 var(--fs-body)/1 var(--f-body);letter-spacing:0;text-transform:none}

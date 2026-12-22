@@ -8,9 +8,9 @@
 :is(.navbar,.st-nav,.mast,.nlb-hud){--hx-a:#F0B05A;--hx-c:#5FE3D6;--hx-h:#D9406E}
 
 /* channel numbers: 01–05 over each door, as la Galerie numbers its series (decoration, out of the reading) */
-:is(.navbar,.st-nav,.mast,.nlb-hud) .cmd-bar{counter-reset:hx}
-:is(.navbar,.st-nav,.mast,.nlb-hud) .cmd-bar .cmd-slab{counter-increment:hx}
-:is(.navbar,.st-nav,.mast,.nlb-hud) .cmd-bar .cmd-slab>span:last-child::before{content:"0" counter(hx) / "";position:absolute;top:1px;inset-inline-start:var(--s-3,12px);font:500 .75rem/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.1em;color:var(--hx-c);opacity:.6;transition:opacity .2s,color .2s}
+:is(.navbar,.st-nav,.mast,.nlb-hud,.gx-top) .cmd-bar{counter-reset:hx}
+:is(.navbar,.st-nav,.mast,.nlb-hud,.gx-top) .cmd-bar .cmd-slab{counter-increment:hx}
+:is(.navbar,.st-nav,.mast,.nlb-hud,.gx-top) .cmd-bar .cmd-slab>span:last-child::before{content:"0" counter(hx) / "";position:absolute;top:1px;inset-inline-start:var(--s-3,12px);font:500 .75rem/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.1em;color:var(--hx-c);opacity:.6;transition:opacity .2s,color .2s}
 :is(.navbar,.st-nav,.mast,.nlb-hud) .cmd-bar .cmd-slab[aria-current]>span:last-child::before{opacity:1;color:var(--hx-a)}
 @media (hover:hover){:is(.navbar,.st-nav,.mast,.nlb-hud) .cmd-bar .cmd-slab:hover>span:last-child::before{opacity:1;color:var(--hx-a)}}
 
@@ -41,3 +41,7 @@
 @media (prefers-reduced-motion:reduce){.hx-sweep{display:none}:is(.navbar,.st-nav,.mast,.nlb-hud) *{animation:none!important}}
 html[data-calm] .hx-sweep{display:none}
 html[data-calm] :is(.navbar,.st-nav,.mast,.nlb-hud) *{animation:none!important}
+
+/* one fixed bar at a time on phones: the lesson's bar is stuck on top (hud-fx.js), the tabs step aside */
+.hx-read .m-tabs{transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility 0s .2s}
+.m-tabs{transition:transform .2s}
