@@ -31,6 +31,10 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/*", "!/hub/bible/art/*", "!/hub/img/*", "!/workspacehq/embed/*"]
   },
+  // Workers Analytics Engine (2026-12-21): /api/ev writes the five Monday events here (scripts/cloudflare/events.mjs).
+  // The dataset is created on the first write; free plan: 100,000 points written and 10,000 queries a day. The query
+  // for the Monday health check is in CLOUDFLARE.md ("Monday numbers").
+  "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "numidea_events" }],
   "vars": { "ORIGIN_HOSTS": "numidea-tech.brvetr4veler.workers.dev" },
   // Worker Previews (2026-12-21): branch builds run `npx wrangler preview` (Previews Base config in the dashboard), which
   // refuses to run without this block. Secrets never go here: a preview that needs the chat key gets it with

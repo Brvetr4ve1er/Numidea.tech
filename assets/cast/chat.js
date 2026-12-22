@@ -403,6 +403,7 @@
   }
   function send() {
     if (busy || !pending()) return;
+    try { if (W.numideaEvent) W.numideaEvent('chat', String(kind() || 'page').toLowerCase().replace(/[^a-z0-9-]+/g, '-').slice(0, 24)); } catch (e) {}
     busy = true; lastErr = ''; el.form.setAttribute('aria-busy', 'true'); el.log.setAttribute('aria-busy', 'true'); render();   // the log is read once the line is whole, not piece by piece
     emit({ state: 'think' });
     var body = JSON.stringify(withPlayer({ history: history(), page: kind(), lang: lang(), title: title(), note: note(), memo: mem.memo || '', state: mem.st || {}, chat: true, stream: true }));

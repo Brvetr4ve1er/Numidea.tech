@@ -710,6 +710,7 @@
     $('c-wa').addEventListener('click', (e) => {
       if (blocked(e)) return;
       track(`wa-${route}`);
+      try { window.numideaEvent && window.numideaEvent('order', `wa-${route}`); } catch { /* analytics never blocks */ }
       if (!orderReady) return;
       e.preventDefault();
       const a = $('c-wa'), k = quote(), w = window.open('', '_blank');

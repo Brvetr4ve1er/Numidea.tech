@@ -1052,6 +1052,8 @@
         if (window.numideaGo) window.numideaGo('form');
         var sendBtn = form.querySelector('[type="submit"]');
         function showOutcome(ref) {
+          // one of the five Monday events (assets/carry.js), counted once the message has left, by either way
+          if (window.numideaEvent) window.numideaEvent('quote', way === 'est' || way === 'carried' ? 'estimator' : way === 'prev' || way === 'tier' ? 'apercu' : way.indexOf('brief') === 0 ? 'brief' : 'message');
           // the panel speaks of a receipt (sent) or of the mail app (handoff)
           if (success) {
             success.classList.toggle('is-sent', !!ref);

@@ -167,6 +167,44 @@ creating two new projects:
 and `wrangler pages deployment list --project-name <name>`. Run wrangler
 from npm with `npx`; do not add it to `package.json`.
 
+## 5a. Monday numbers: visits and the five events (2026-12-21)
+
+**Visits** come from Cloudflare Web Analytics, which the owner turned on for the zone numedialab.dev on 2026-12-11
+(automatic setup: Cloudflare's edge adds the beacon to every HTML answer, cookieless, no consent card needed). It read
+zero from 2026-12-13 because each page's own Content-Security-Policy refused the beacon's script host. Since this
+change, `https://static.cloudflareinsights.com` is in script-src on the pages (scripts/lib/csp.mjs `CF_INSIGHTS`, held
+by scripts/lib/csp-floor.mjs); the beacon reports to the site's own `/cdn-cgi/rum/`, which `'self'` covers. Read it in
+the dashboard: Analytics & Logs → Web Analytics → numedialab.dev.
+
+**Five events.** Web Analytics has no custom events, so the pages POST them to the Worker's `/api/ev`
+(scripts/cloudflare/events.mjs), which writes one data point each to Workers Analytics Engine, dataset
+`numidea_events` (binding `EVENTS` in wrangler.jsonc; free plan: 100,000 writes and 10,000 queries a day):
+
+| event (blob1) | when | what (blob2) | where it fires |
+| --- | --- | --- | --- |
+| chat | the first message sent to Yasser on a page | page kind | assets/cast/chat.js |
+| quote | the contact form sends a quote | estimator, apercu, brief, message | assets/app.js |
+| episode | an episode is finished | episode id | hub/episode.js |
+| card | a Saison card earned (test passed at 2/3, first time) | book-mission | hub/lesson.js |
+| order | an order sent on WhatsApp from the Comptoir | wa-<payment route> | comptoir/comptoir.js |
+
+blob3 = page path, blob4 = page language, blob5 = country (two letters). No address, cookie, user agent or id. The same
+five also go to GA4 as `numidea_<event>` through `numideaTrack` (consent-gated there). Only the live host and the
+Worker's workers.dev previews send to `/api/ev`; a Pages deploy without the binding answers 204 and writes nothing.
+
+The weekly query (SQL API, `POST /accounts/<account>/analytics_engine/sql`, body as text):
+
+```sql
+SELECT blob1 AS event, blob2 AS what, SUM(_sample_interval) AS n
+FROM numidea_events
+WHERE timestamp > NOW() - INTERVAL '7' DAY
+GROUP BY event, what
+ORDER BY event, n DESC
+```
+
+Visits for the same week: GraphQL `rumPageloadEventsAdaptiveGroups` with `siteTag` of numedialab.dev
+(7c6cfa2c094f40a0a18a0f023c30c344), `count` grouped by `date`.
+
 ## 6. After a deploy: checks
 
 Replace `$H` with the project's address (`https://<project>.pages.dev`, or
