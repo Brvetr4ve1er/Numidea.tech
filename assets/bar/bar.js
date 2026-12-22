@@ -74,7 +74,7 @@
       if (k[0] === 'atel' && inHub) a.setAttribute('aria-current', 'true');
       dn.appendChild(a);
     });
-    var before = bar.querySelector('.ct-lang') || (bar.querySelector('.gx-tools') || {}).firstElementChild || host;
+    var before = bar.querySelector('.ct-lang') || bar.querySelector('.gx-tools') || host;   // la Galerie's: a grid column of their own (bar.css)
     before.parentNode.insertBefore(dn, before);
     bar.classList.add('has-doors');
   }

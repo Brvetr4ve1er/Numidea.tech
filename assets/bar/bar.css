@@ -163,8 +163,10 @@
   .ct-top.nlb-hud .ct-read{min-width:0;overflow:hidden}
 }
 @media (min-width:1100px) and (max-width:1439.98px) and (scripting:enabled){.ct-top.nlb-hud .ct-read,body>.bar.nlb-hud .bc li:not(:first-child,:last-child){display:none}}
-@media (min-width:1280px){.gx-top.has-doors{grid-template-columns:auto 1fr auto}.gx-top .nlb-doors{display:flex;align-items:center;gap:2px;margin-inline-end:12px}}
-@media (min-width:1280px) and (max-width:1399.98px){.gx-top.has-doors .gx-back{display:none}}   /* the doors hold the way back */
+/* la Galerie: the doors are a column of their own before the tools (bar.js), the seal after the title */
+@media (min-width:1280px) and (scripting:enabled){.gx-top{grid-template-columns:auto 1fr auto auto}.gx-top>.nlb-doors{grid-column:3;display:flex;align-items:center;gap:2px}
+  .gx-top .gx-count{display:inline-block;min-inline-size:12ch}}   /* galerie.js writes the count after the paint: the seal beside it stays put */
+@media (min-width:1280px) and (max-width:1399.98px) and (scripting:enabled){.gx-top .gx-back{display:none}}   /* the doors hold the way back */
 /* la Galerie's switch and Menu wear the bar's HUD too (they were a filled cream tab) */
 .gx-top{--hud-line:color-mix(in srgb,#E4DACB 22%,transparent);--hud-glitch:1px 0 #5FE3D6,-1px 0 #D9406E}
 .gx-top .nlb-lang{border:0;gap:0}
