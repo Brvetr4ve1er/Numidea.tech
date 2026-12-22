@@ -282,14 +282,14 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="assets/fonts.css?v=202612221029">
+<link rel="stylesheet" href="assets/fonts.css?v=202612221903">
 <!-- themes first: theme blocks are :root[data-theme] (0,2,0); styles.css only reads them -->
-<link rel="stylesheet" href="assets/themes.css?v=202612221029">
+<link rel="stylesheet" href="assets/themes.css?v=202612221903">
 <!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
      the full sheet loads right before <main>, below -->
-<link rel="stylesheet" href="assets/home-first.css?v=202612221029">
+<link rel="stylesheet" href="assets/home-first.css?v=202612221903">
 <!-- the home intro's overlay (owner, 2026-12-06): covers the first paint, the page loads under it -->
-<link rel="stylesheet" href="hub/css/intro.css?v=202612221029">
+<link rel="stylesheet" href="hub/css/intro.css?v=202612221903">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -440,8 +440,8 @@
      (the empty script makes Firefox wait too). scripts/build-first.mjs says
      more. (menu.css came again after it until 2026-11-28, when the menu
      moved to the Studio.) -->
-<link rel="stylesheet" href="assets/styles.css?v=202612221029">
-<link rel="stylesheet" href="assets/hero/hero.css?v=202612221029">
+<link rel="stylesheet" href="assets/styles.css?v=202612221903">
+<link rel="stylesheet" href="assets/hero/hero.css?v=202612221903">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -497,20 +497,23 @@
          (scripts/client-logos.mjs), painted in one theme colour by styles.css
          ("r3/b: client logos") and linked to its work card below. Never the
          Glaive demo or WorkspaceHQ: they are not clients. -->
-    <!-- 2026-12-17 (21st pick "logos" B, after shadcnui-blocks logo-cloud-14): a lead card
-         beside the four logos, each on its own tile with its sector (the work cards' ws.*.sector) -->
-    <div class="clients cl-cloud">
+    <!-- 2026-12-22 (owner): one handheld, its screen the four logos, its pad moving the frame (styles.css "a handheld") -->
+    <div class="clients fz">
       <div class="cl-lead">
         <h2 class="cl-lead-h" data-i18n="proof.leadH">Quatre entreprises ont lancé leur site avec nous.</h2>
         <p class="cl-p" data-i18n="proof.leadP">Construction, voyage, climatisation : de vrais sites, en ligne, à consulter.</p>
         <a class="btn btn-primary cl-go" href="#work" data-i18n="proof.cta">Voir les réalisations <span aria-hidden="true">→</span></a>
       </div>
+      <div class="fz-lcd">
+      <p class="fz-bar" aria-hidden="true"><span>NMD-01</span><span class="fz-n">01/04</span><svg viewBox="0 0 22 10" fill="currentColor" shape-rendering="crispEdges"><path d="M2 0h1v1h-1zM9 0h1v1h-1zM2 1h2v1h-2zM8 1h2v1h-2zM2 2h8v1h-8zM1 3h2v1h-2zM4 3h4v1h-4zM9 3h2v1h-2zM19 3h2v1h-2zM1 4h10v1h-10zM20 4h2v1h-2zM1 5h3v1h-3zM5 5h2v1h-2zM8 5h3v1h-3zM20 5h2v1h-2zM2 6h17v1h-17zM20 6h2v1h-2zM3 7h19v1h-19zM3 8h17v1h-17zM3 9h2v1h-2zM7 9h2v1h-2zM12 9h2v1h-2zM16 9h2v1h-2z"/></svg><i></i></p>
       <ul class="cl-row">
         <li><a class="cl cl-bordjsteel" href="#w-bordjsteel"><img src="assets/clients/bordjsteel.svg" alt="Bordj Steel" width="859" height="712" loading="lazy" decoding="async" crossorigin="anonymous"><span class="cl-sec" data-i18n="ws.bordjsteel.sector">Construction métallique · B2B · Algérie</span></a></li>
         <li><a class="cl cl-alliance" href="#w-alliance"><img src="assets/clients/alliance.svg" alt="Alliance Travel" width="427" height="150" loading="lazy" decoding="async" crossorigin="anonymous"><span class="cl-sec" data-i18n="ws.alliance.sector">Agence de voyage · Bordj Bou Arréridj</span></a></li>
         <li><a class="cl cl-almaflow" href="#w-almaflow"><img src="assets/clients/almaflow.webp" alt="AlmaFlowClim" width="324" height="96" loading="lazy" decoding="async" crossorigin="anonymous"><span class="cl-sec" data-i18n="ws.almaflow.sector">Climatisation, chauffage, plomberie · Île-⁠de-⁠France</span></a></li>
         <li><a class="cl cl-nomara" href="#w-nomara"><img src="assets/clients/nomara.webp" alt="Nomara Voyages" width="357" height="96" loading="lazy" decoding="async" crossorigin="anonymous"><span class="cl-sec" data-i18n="ws.nomara.sector">Voyages et Omra · Aïn M’lila</span></a></li>
       </ul>
+      </div>
+      <div class="fz-pad" aria-hidden="true"><i></i><i></i><i></i><i></i><b>OK</b></div>
     </div>
   </section>
 
@@ -1353,11 +1356,11 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="assets/i18n/fr.js?v=202612221029" defer></script>
+<script src="assets/i18n/fr.js?v=202612221903" defer></script>
 
-<script src="assets/app.js?v=202612221029" defer></script>
-<script src="hub/intro.js?v=202612221029" defer></script>
-<script src="assets/carry.js?v=202612221029" defer></script>
+<script src="assets/app.js?v=202612221903" defer></script>
+<script src="hub/intro.js?v=202612221903" defer></script>
+<script src="assets/carry.js?v=202612221903" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">

@@ -18,6 +18,29 @@
   if (me && me.src && !document.querySelector('link[href*="hero/hero-motion.css"]')) {
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = me.src.replace(/hero\.js(\?|$)/, 'hero-motion.css$1'); document.head.appendChild(l);
   }
+  /* the client handheld (styles.css "a handheld"): the pad moves the frame over the two-by-two logos, OK follows the
+     framed link; hover and focus move it too, and the arrow keys once a logo has the focus */
+  var fz = document.querySelector('.fz');
+  if (fz) {
+    var cls = [].slice.call(fz.querySelectorAll('.cl')), no = fz.querySelector('.fz-n'), at = 0;
+    var pick = function (n) { at = n; cls.forEach(function (c, k) { c.classList.toggle('on', k === n); }); no.textContent = '0' + (n + 1) + '/04'; };
+    /* up 0, right 1, down 2, left 3; two by two and wrapping, only the axis counts (so Arabic needs nothing) */
+    var step = function (d) { return at ^ (d % 2 ? 1 : 2); };
+    cls.forEach(function (c, k) {
+      c.addEventListener('pointerenter', function () { pick(k); });
+      c.addEventListener('focus', function () { pick(k); });
+      c.addEventListener('keydown', function (e) {
+        var d = ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'].indexOf(e.key);
+        if (d < 0 || e.altKey || e.ctrlKey || e.metaKey) return;
+        e.preventDefault(); cls[step(d)].focus();
+      });
+    });
+    fz.querySelector('.fz-pad').addEventListener('click', function (e) {
+      if (e.target.tagName === 'B') cls[at].click();
+      else if (e.target.tagName === 'I') pick(step([].indexOf.call(this.children, e.target)));
+    });
+    pick(0);
+  }
   /* the home intro (hub/intro.js) covers the hero first: the motion starts when it ends, not under it */
   var D = document.documentElement;
   if (D.classList.contains('nx-intro-on') || D.classList.contains('nx-intro-pending')) document.addEventListener('intro:done', start, { once: true });
