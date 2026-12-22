@@ -5263,14 +5263,14 @@ main.wrap>section.proof.proof{display:block;padding-block:var(--s-7);background:
 .cl-lead-h{margin:0;font-family:var(--f-cond);font-weight:900;text-transform:uppercase;font-size:var(--t-h2);line-height:1;color:inherit;text-wrap:balance}
 html[dir="rtl"] .cl-lead-h{font-family:var(--font-ar-display);font-weight:700;line-height:1.3}
 .cl-p{margin:0;font-size:var(--t-body);line-height:1.55;color:var(--nl-muted);max-width:36em}
-.fz-lcd{padding:var(--s-2);border:10px solid var(--nl-hud-ink);border-radius:var(--rad-3);box-shadow:0 0 0 2px var(--nl-ink),0 0 0 4px var(--nl-hud-cyan);
+.fz-lcd{border:10px solid var(--nl-hud-ink);border-radius:var(--rad-3);box-shadow:0 0 0 2px var(--nl-ink),0 0 0 4px var(--nl-hud-cyan);
   background:repeating-linear-gradient(0deg,rgb(33 30 27/.09) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgb(33 30 27/.09) 0 1px,transparent 1px 3px),var(--amb)}
-.fz-bar{display:flex;align-items:flex-end;gap:var(--s-3);margin:0 0 var(--s-2);padding:0 var(--s-1);border-bottom:2px solid;font:700 var(--t-label)/1.7 var(--font-mono);letter-spacing:.08em}
+.fz-bar{display:flex;align-items:flex-end;gap:var(--s-3);margin:var(--s-2);padding:0 var(--s-1);border-bottom:2px solid;font:700 var(--t-label)/1.7 var(--font-mono);letter-spacing:.08em}
 .fz-bar svg{width:42px;height:24px;margin-inline-start:auto}
 .fz-bar i{width:26px;height:12px;margin-bottom:6px;border:2px solid;background:linear-gradient(currentColor,currentColor) 2px 50%/14px 4px no-repeat;box-shadow:3px 0 0 -1px}
-.cl-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-1)}
-.cl{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;align-content:center;gap:var(--s-2);height:100%;min-height:104px;padding:var(--s-3) var(--s-2);border:2px solid transparent;border-radius:var(--rad-2);color:var(--nl-ink);text-decoration:none}
-.cl-sec{max-width:100%;font:600 var(--t-label)/1.4 var(--font-mono);text-align:center;overflow-wrap:anywhere}
+.cl-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-1);margin:0 var(--s-2) var(--s-2)}
+.cl{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;align-content:center;gap:var(--s-2);height:100%;min-height:104px;padding:var(--s-3) 0;border:2px solid transparent;border-radius:var(--rad-2);color:var(--nl-ink);text-decoration:none}
+.cl-sec{max-width:100%;box-sizing:border-box;padding-inline:var(--s-2);font:600 var(--t-label)/1.4 var(--font-mono);text-align:center;overflow-wrap:anywhere}
 .cl.on{background:var(--nl-ink);color:var(--amb)}
 .cl:focus-visible{outline:3px solid var(--nl-ink);outline-offset:-1px;box-shadow:inset 0 0 0 3px var(--amb)}
 .fz-pad{position:relative;justify-self:center;align-self:center;width:176px;height:176px;border-radius:50%;background:var(--nl-hud-ink);box-shadow:0 0 0 6px var(--nl-cream),0 0 0 8px var(--nl-ink);direction:ltr;user-select:none;touch-action:manipulation}
@@ -5285,7 +5285,7 @@ html[dir="rtl"] .cl-lead-h{font-family:var(--font-ar-display);font-weight:700;li
 @media (min-width:600px){.fz{grid-template-columns:minmax(0,1fr) 192px;gap:var(--s-5) var(--s-4);padding:var(--s-6) var(--s-5)}.fz-lcd{grid-row:2}}
 @media (min-width:600px) and (max-width:1099px){.cl-lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-2) var(--s-4)}.cl-go{grid-area:1/2/3/3}}
 @media (min-width:1100px){.fz{grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr) 192px}.fz>*{grid-row:1}.fz-lcd{grid-column:2}.cl-lead{grid-column:1}}
-@media (max-width:599px){main.wrap>section.proof.proof{padding-block:var(--s-5)}.fz{gap:var(--s-4)}.fz-lcd{padding:var(--s-1)}.cl{min-height:88px;padding:var(--s-2) 0}.cl img{--cl-s:.8}.fz-pad{width:148px;height:148px}.fz-pad i{padding-bottom:104px}.fz-pad b{inset:46px}}
+@media (max-width:599px){main.wrap>section.proof.proof{padding-block:var(--s-5)}.fz{gap:var(--s-4)}.fz-bar,.cl-row{margin-inline:var(--s-1)}.cl{min-height:88px;padding-block:var(--s-2)}.cl-sec{padding:0}.cl img{--cl-s:.8}.fz-pad{width:148px;height:148px}.fz-pad i{padding-bottom:104px}.fz-pad b{inset:46px}}
 
 /* ---- services B (meschacirung features-8): a bento, the art full bleed under each title ---- */
 #services .svc-bento{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);margin-top:var(--s-6)}
