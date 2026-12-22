@@ -835,7 +835,7 @@ html[dir="rtl"] .field :is(input,textarea){font-family:var(--font-ar-body)}
 .form-success .form-ref b{font-family:var(--font-mono);font-size:var(--t-title);color:var(--teal-text);letter-spacing:.04em}
 .form-success .form-ref small{flex-basis:100%;font-family:var(--font-body);font-size:var(--t-small);color:var(--muted)}
 .form-success.is-sent #form-copy,.form-success.is-sent .fb-mail{display:none}
-.hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.hp-field{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #contact-form [type="submit"][aria-busy="true"]{opacity:.6;pointer-events:none}
 /* the sent message rises into place (500), and the seal is stamped on it
    three eighths of a beat later (250, below) */

@@ -19,7 +19,7 @@
   var here = function (bar) {
     var c = bar.querySelector('.cmd-slab[aria-current] span:last-child, .ct-cur, .bc [aria-current], .mast__title');
     var s = (c && c.textContent) || (d.title || '').split(/[·|—–-]/)[0];
-    return s.replace(/\s+/g, ' ').trim().slice(0, 22) || 'NUMIDEA';
+    return s.replace(/\s+/g, ' ').trim().slice(0, 22) || 'NUMEDIA';
   };
   var clock = function () {
     try { return new Intl.DateTimeFormat('fr-FR', { timeZone: 'Africa/Algiers', hour: '2-digit', minute: '2-digit' }).format(new Date()); }
@@ -32,7 +32,7 @@
     bar.appendChild(mk('span', 'hx-sweep'));
     var t = mk('span', 'hx-tick');
     t.innerHTML = '<span>NMD //</span><b></b><i></i><span class="hx-clk"></span><span>ALG</span>';   // <i>: the live mark, a square drawn in CSS
-    t.querySelector('b').textContent = ar ? 'NUMIDEA' : here(bar);
+    t.querySelector('b').textContent = ar ? 'NUMEDIA' : here(bar);
     bar.appendChild(t); ticks.push(t);
   });
   var t0 = Date.now();   // the live mark blinks for the first 5 s only, then holds (every animation ends within 5 s)

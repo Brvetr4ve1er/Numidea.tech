@@ -603,8 +603,8 @@ export const PROJECTS = [
     ],
     type: ['Space Grotesk', 'Space Mono'],
     context: {
-      fr: "Notre propre boutique : elle commence par un produit, payé à la livraison, et deviendra la maison des vêtements, des mangas, des stickers et des boutiques d’applications et de jeux de Numidea.",
-      en: "Our own store: it starts with one product, paid on delivery, and will become the home of Numidea’s clothing, mangas, stickers and app and game stores.",
+      fr: "Notre propre boutique : elle commence par un produit, payé à la livraison, et deviendra la maison des vêtements, des mangas, des stickers et des boutiques d’applications et de jeux de Numedia.",
+      en: "Our own store: it starts with one product, paid on delivery, and will become the home of Numedia’s clothing, mangas, stickers and app and game stores.",
       ar: "متجرنا الخاص: يبدأ بمنتج واحد يُدفع ثمنه عند الاستلام، وسيصبح بيت ملابس نوميديا ومانغاتها وملصقاتها ومتاجر تطبيقاتها وألعابها.",
     },
     gains: [

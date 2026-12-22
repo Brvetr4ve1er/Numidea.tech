@@ -40,7 +40,7 @@
      ESTIMATE declaration below to the first line that is two spaces and
      the closing of that function call.
 
-     Numidea's own prices, set in dinars. The market table (section 14) puts
+     Numedia's own prices, set in dinars. The market table (section 14) puts
      the Algerian market beside them (Onyxlab Baromètre 2026 grid and the
      2026 DZ agency surveys, from freelance confirmé to agency): some tiers
      sit inside that range and some above its top, and the page says so.
@@ -2009,7 +2009,7 @@
          scale (from 40 000 to 10 000 000 DA, widened if a figure ever falls
          outside; a € or $ range sits where it converts to at the official
          rate, FX), Numidea first and in the accent, the three markets in one
-         neutral, and Numidea's range carried down through each group as a
+         neutral, and Numedia's range carried down through each group as a
          band: the point is where Numidea sits among them, for every kind of
          project. The bars never move with the currency (converting
          multiplies by a constant, which on a log scale only slides the
@@ -2066,7 +2066,7 @@
             head.appendChild(nv);
             box.appendChild(head);
             box.appendChild(gl);
-            // Numidea's range, carried down through the group's lanes
+            // Numedia's range, carried down through the group's lanes
             var nb = el('b', 'mkv-nb');
             nb.style.insetInlineStart = pc(at(nr[0]));
             nb.style.inlineSize = pc(at(nr[1]) - at(nr[0]));
@@ -2243,7 +2243,7 @@
 
     /* ---------------- 14 · market comparison ----------------
        Native figures live in the markup, so the table reads correctly with JS
-       off. This converts them on request and computes the Numidea column from
+       off. This converts them on request and computes the Numedia column from
        PRICE_MODEL — the table cannot quote a Numidea price the tier cards and
        the estimator disagree with.
        FX: Bank of Algeria official rate, 10 November 2026 (1 € = 152.37,

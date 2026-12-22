@@ -282,14 +282,14 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="assets/fonts.css?v=202612220936">
+<link rel="stylesheet" href="assets/fonts.css?v=202612220943">
 <!-- themes first: theme blocks are :root[data-theme] (0,2,0); styles.css only reads them -->
-<link rel="stylesheet" href="assets/themes.css?v=202612220936">
+<link rel="stylesheet" href="assets/themes.css?v=202612220943">
 <!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
      the full sheet loads right before <main>, below -->
-<link rel="stylesheet" href="assets/home-first.css?v=202612220936">
+<link rel="stylesheet" href="assets/home-first.css?v=202612220943">
 <!-- the home intro's overlay (owner, 2026-12-06): covers the first paint, the page loads under it -->
-<link rel="stylesheet" href="hub/css/intro.css?v=202612220936">
+<link rel="stylesheet" href="hub/css/intro.css?v=202612220943">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -440,8 +440,8 @@
      (the empty script makes Firefox wait too). scripts/build-first.mjs says
      more. (menu.css came again after it until 2026-11-28, when the menu
      moved to the Studio.) -->
-<link rel="stylesheet" href="assets/styles.css?v=202612220936">
-<link rel="stylesheet" href="assets/hero/hero.css?v=202612220936">
+<link rel="stylesheet" href="assets/styles.css?v=202612220943">
+<link rel="stylesheet" href="assets/hero/hero.css?v=202612220943">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -770,7 +770,7 @@
   </section>
 
   <!-- ================= PRICING ================= -->
-  <!-- Numidea's own prices, in dinars. The market table on the price guide
+  <!-- Numedia's own prices, in dinars. The market table on the price guide
        (tarifs/) puts the Algerian market beside them (Onyxlab Baromètre 2026
        grid and the 2026 DZ agency surveys, freelance confirmé to agency); some
        tiers sit inside that range and some above its top. The estimator
@@ -1004,7 +1004,7 @@
   <section id="founder" class="band" aria-labelledby="founder-h">
     <span class="kicker" data-i18n="founder.kicker">Le fondateur</span>
     <h2 class="sec font-swap-display" id="founder-h" data-i18n="founder.title">Qui construit <em>votre site.</em></h2>
-    <p class="sec-lead" data-i18n="founder.lead">Derrière Numidea, une seule main : un fondateur qui conçoit, code et livre lui-même. Des freelances le rejoignent quand un projet le demande.</p>
+    <p class="sec-lead" data-i18n="founder.lead">Derrière Numedia, une seule main : un fondateur qui conçoit, code et livre lui-même. Des freelances le rejoignent quand un projet le demande.</p>
 
     <!-- The career panel is taken from the CV (assets/cv_yasser_hamisse_2026.pdf,
          still linked from the Studio, no longer from here: wave 3), the source
@@ -1352,11 +1352,11 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="assets/i18n/fr.js?v=202612220936" defer></script>
+<script src="assets/i18n/fr.js?v=202612220943" defer></script>
 
-<script src="assets/app.js?v=202612220936" defer></script>
-<script src="hub/intro.js?v=202612220936" defer></script>
-<script src="assets/carry.js?v=202612220936" defer></script>
+<script src="assets/app.js?v=202612220943" defer></script>
+<script src="hub/intro.js?v=202612220943" defer></script>
+<script src="assets/carry.js?v=202612220943" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">

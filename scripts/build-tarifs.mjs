@@ -178,7 +178,7 @@ function boot(home) {
    2026-10-31. Each cell runs from the low end of an experienced freelancer's
    range to the high end of an agency's, per the sources listed below. Static
    values are the native currency, so the table reads correctly with JS off;
-   app.js (section 14) converts on request and computes the Numidea column
+   app.js (section 14) converts on request and computes the Numedia column
    from PRICE_MODEL. Open, as two parts of the page under their own h2 (the
    home's folded "Comment on chiffre" panel framed them twice over: twelve of
    the seventeen cards on a phone sat inside another card). */
@@ -211,7 +211,7 @@ const MARKET = `    <!-- ---------------- market comparison ----------------
            then, so it never shows half-built or with scripts off. -->
       <figure class="mkv" aria-hidden="true" hidden>
         <div class="mkv-plot"></div>
-        <figcaption class="mkv-cap" data-i18n="mk.vizCap">Échelle logarithmique : chaque grande graduation vaut dix fois la précédente. Entre les deux lignes en tirets, la fourchette de Numidea, prolongée sur les trois marchés ; une barre qui s'estompe n'a pas de plafond. Montants convertis au taux officiel, chiffres exacts dans le tableau ci-dessous.</figcaption>
+        <figcaption class="mkv-cap" data-i18n="mk.vizCap">Échelle logarithmique : chaque grande graduation vaut dix fois la précédente. Entre les deux lignes en tirets, la fourchette de Numedia, prolongée sur les trois marchés ; une barre qui s'estompe n'a pas de plafond. Montants convertis au taux officiel, chiffres exacts dans le tableau ci-dessous.</figcaption>
       </figure>
 
       <section class="mk-scroll" tabindex="0" aria-labelledby="mk-cap">
@@ -220,7 +220,7 @@ const MARKET = `    <!-- ---------------- market comparison ----------------
           <thead>
             <tr>
               <th scope="col" data-i18n="mk.colType">Projet</th>
-              <th scope="col" class="mk-nl" data-i18n="mk.colNl">Numidea</th>
+              <th scope="col" class="mk-nl" data-i18n="mk.colNl">Numedia</th>
               <th scope="col" data-i18n="mk.colDz">Algérie</th>
               <th scope="col" data-i18n="mk.colFr">France</th>
               <th scope="col" data-i18n="mk.colUs">États-Unis</th>
@@ -250,7 +250,7 @@ const MARKET = `    <!-- ---------------- market comparison ----------------
 
       <details class="mk-src">
         <summary data-i18n="mk.srcSum">Sources et méthode</summary>
-        <p data-i18n="mk.method">Chaque case va du bas de la fourchette d'un freelance confirmé au haut de celle d'une agence ; « + » signale une borne haute ouverte. Les extrêmes — sites à 300 € ou à 250 000 $ — sont exclus. La colonne Numidea est calculée par l'estimateur ci-dessus, au périmètre type de chaque projet.</p>
+        <p data-i18n="mk.method">Chaque case va du bas de la fourchette d'un freelance confirmé au haut de celle d'une agence ; « + » signale une borne haute ouverte. Les extrêmes — sites à 300 € ou à 250 000 $ — sont exclus. La colonne Numedia est calculée par l'estimateur ci-dessus, au périmètre type de chaque projet.</p>
         <ul>
           <li><b data-i18n="mk.srcDz">Algérie</b> — <a href="https://barometre.onyxlab.dz/" target="_blank" rel="noopener" lang="fr">Onyxlab, Baromètre des tarifs freelance 2026<span class="sr-only" data-i18n="ui.newTab"> (nouvel onglet)</span><span aria-hidden="true">&#8239;↗</span></a> <span data-i18n="mk.srcRange">(Confirmé → Agence)</span></li>
           <li><b data-i18n="mk.srcFr">France</b> — <a href="https://www.tandem-studio.fr/prix-creation-site-internet/" target="_blank" rel="noopener" lang="fr">Tandem Studio, prix création site 2026<span class="sr-only" data-i18n="ui.newTab"> (nouvel onglet)</span><span aria-hidden="true">&#8239;↗</span></a><br><a href="https://lescreavores.fr/prix-creation-site-internet/" target="_blank" rel="noopener" lang="fr">Les Créavores, baromètre de 103 prix (juin 2026)<span class="sr-only" data-i18n="ui.newTab"> (nouvel onglet)</span><span aria-hidden="true">&#8239;↗</span></a><br><a href="https://www.heysimon.fr/articles/prix-logo-identite-visuelle-2026" target="_blank" rel="noopener" lang="fr">HeySimon, identité visuelle 2026<span class="sr-only" data-i18n="ui.newTab"> (nouvel onglet)</span><span aria-hidden="true">&#8239;↗</span></a><br><a href="https://lefreelance.fr/articles/tjm-developpeur-freelance/" target="_blank" rel="noopener" lang="fr">TJM d’après Malt (LeFreelance)<span class="sr-only" data-i18n="ui.newTab"> (nouvel onglet)</span><span aria-hidden="true">&#8239;↗</span></a></li>
@@ -535,7 +535,7 @@ ${answers(tiers, lang, dicts)}
       <a href="#faq-t" data-i18n="tarifs.jFaq">${toMarkup(fr['tarifs.jFaq'])}</a>
     </nav>
 
-    <!-- Numidea's own prices, in dinars: the home page's tiers and estimator,
+    <!-- Numedia's own prices, in dinars: the home page's tiers and estimator,
          read from index.html between its SLOT markers at build time. The
          estimator applies the same numbers the tiers quote — PRICE_MODEL in
          app.js (ESTIMATE) is the single source. Each part's heading is the
