@@ -8,6 +8,14 @@
  * Vercel do, with the root's 404.html and status 404 (off by default: then a
  * missing file is an empty 404).
  *
+ * /api/<name> answers as the Cloudflare Worker does with no binding and no secret (2026-12-22): the real handler of
+ * api/<name>.js (a file without a leading underscore, as scripts/cloudflare/build.mjs serves them) through the Worker's
+ * own adapter (scripts/cloudflare/adapter.mjs) with an empty env, and /api/ev through the Worker's events.mjs. So
+ * GET /api/passeport is 200 {"ready":false} here as on a deploy without D1, and a POST that needs the database is the
+ * handler's own 503 {"error":"offline"}; before, every /api/ path was a 404 here that no host gives. The handlers
+ * read their secrets from process.env, as on the hosts: the gates run without them, and then /api/pay and
+ * /api/yasser answer as an unconfigured deploy does (a gate that needs another answer still routes it itself).
+ *
  * Chromium: CHROMIUM_PATH if set; else the newest of this environment's
  * pre-installed builds if there is one; else Playwright's own (CI, a
  * contributor's machine).
@@ -28,7 +36,45 @@ import { readFile } from 'node:fs/promises';
 import { existsSync, readdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { join, extname, resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { Readable } from 'node:stream';
 import { ROOT } from '../site.mjs';
+import { runNode } from '../cloudflare/adapter.mjs';
+import { handleEvent } from '../cloudflare/events.mjs';
+
+/* the handlers of api/, loaded on first use (they are only needed by the pages that call them) */
+const API = /^\/api\/([a-z0-9][\w-]*)\/?$/;
+const handlers = new Map();
+async function apiHandler(name) {
+  if (!handlers.has(name)) {
+    const f = join(ROOT, 'api', name + '.js');   // the repository's api/, as the Worker bundles it, whichever folder is served
+    handlers.set(name, existsSync(f) ? import(pathToFileURL(f).href).then((m) => m.default) : Promise.resolve(null));
+  }
+  return handlers.get(name);
+}
+/* a Node request as the Request the Worker gets: the visitor's address in cf-connecting-ip, as Cloudflare sets it */
+function toRequest(q, base) {
+  const headers = new Headers();
+  for (const [k, v] of Object.entries(q.headers)) if (v !== undefined) headers.set(k, Array.isArray(v) ? v.join(', ') : v);
+  headers.set('cf-connecting-ip', q.socket.remoteAddress || '127.0.0.1');
+  const body = q.method === 'GET' || q.method === 'HEAD' ? undefined : Readable.toWeb(q);
+  return new Request(new URL(q.url, base), { method: q.method, headers, body, duplex: 'half' });
+}
+async function answerApi(q, r, base) {
+  const name = API.exec(q.url.split('?')[0])?.[1];
+  if (!name) return false;
+  let res;
+  if (name === 'ev') res = await handleEvent(toRequest(q, base), {});
+  else {
+    const h = await apiHandler(name);
+    if (!h) return false;
+    res = await runNode(h, toRequest(q, base), {}, null);
+  }
+  r.writeHead(res.status, Object.fromEntries(res.headers));
+  if (res.body && q.method !== 'HEAD') for await (const chunk of res.body) r.write(chunk);
+  r.end();
+  return true;
+}
 
 const TYPES = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
@@ -53,7 +99,9 @@ export async function serve(root = ROOT, { compress = false, fallback404 = false
     r.writeHead(status, head);
     r.end(b);
   };
+  let base;
   const srv = createServer(async (q, r) => {
+    try { if (await answerApi(q, r, base)) return; } catch { if (!r.headersSent) { r.writeHead(500); } r.end(); return; }
     // only files under root: join() resolves ../ (sent raw or as %2e%2e/%2f),
     // so the resolved path is what gets tested; a malformed %-escape is a 400
     let file;
@@ -76,7 +124,8 @@ export async function serve(root = ROOT, { compress = false, fallback404 = false
     send(q, r, 200, file, b);
   }).listen(0, '127.0.0.1');
   await new Promise((res) => srv.on('listening', res));
-  return { base: 'http://127.0.0.1:' + srv.address().port, close: () => srv.close() };
+  base = 'http://127.0.0.1:' + srv.address().port;
+  return { base, close: () => srv.close() };
 }
 
 // The pre-installed builds live in Playwright's own layout, one folder per
