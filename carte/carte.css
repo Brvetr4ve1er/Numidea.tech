@@ -276,7 +276,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 .m-fog,.m-fog-t{transition:opacity var(--m-slow,.6s) ease}
 /* the community counter */
 .ct-com{margin:0;max-width:400px;padding:10px 14px;border-inline-start:4px solid #E9B949;font-size:var(--fs-small);line-height:1.45}
-.ct-com b{font:900 1.35em/1 var(--f-mono);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.ct-com b{font:900 var(--fs-lead)/1 var(--f-mono);letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .ct-legend{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .ct-legend li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;font-size:var(--fs-small);line-height:1.4}
 .ct-lg{justify-self:center}
