@@ -826,7 +826,7 @@ html[dir="rtl"] .field :is(input[type="email"],input[type="tel"]){direction:ltr;
 html[dir="rtl"] .field :is(input,textarea){font-family:var(--font-ar-body)}
 /* what happens to the message is part of the offer, not fine print: the body
    face at 14px, 34em (the 52ch of mono it had, in em, BRAND.md) */
-.form-note{font-family:var(--font-body);font-size:var(--t-small);line-height:1.55;color:var(--muted);margin-top:var(--s-4);max-width:34em}
+.form-note{font-family:var(--font-body);font-size:var(--t-small);line-height:1.55;color:var(--muted);margin-top:var(--s-4)}
 .form-success:focus{outline:none}
 .form-success{display:none;padding:var(--s-7) 0}
 .form-ref{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-2) var(--s-3);margin-top:var(--s-4)}
