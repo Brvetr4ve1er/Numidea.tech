@@ -656,12 +656,6 @@ html[dir="ltr"] .lang-offer .lang-offer-go[lang="ar"]{font-family:system-ui,"Seg
   -webkit-mask-position:center;mask-position:center;
   -webkit-mask-size:contain;mask-size:contain;
   -webkit-mask-source-type:luminance;mask-mode:luminance}
-.ill-faq1{-webkit-mask-image:url(illus/faq1.webp);mask-image:url(illus/faq1.webp)}
-.ill-faq2{-webkit-mask-image:url(illus/faq2.webp);mask-image:url(illus/faq2.webp)}
-.ill-faq3{-webkit-mask-image:url(illus/faq3.webp);mask-image:url(illus/faq3.webp)}
-.ill-faq4{-webkit-mask-image:url(illus/faq4.webp);mask-image:url(illus/faq4.webp)}
-.ill-faq5{-webkit-mask-image:url(illus/faq5.webp);mask-image:url(illus/faq5.webp)}
-.ill-faq6{-webkit-mask-image:url(illus/faq6.webp);mask-image:url(illus/faq6.webp)}
 
 /* ---------- founder ---------- */
 .founder-card{background:var(--navy);border:1px solid var(--hairline-2);border-radius:var(--r-lg);
