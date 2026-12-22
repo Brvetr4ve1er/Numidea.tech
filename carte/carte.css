@@ -332,7 +332,8 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
    card with its own street on top (a Lanterne plate), its seal and name, then its places as tiles. A place's kind sits
    on its own line above its title, so « Étude de cas » can no longer wrap beside the title and push it out of line. */
 .ct-log{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
-@media (min-width:960px){.ct-log{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* two free columns, not rows: the headquarters (13 places) left a hole beside the city of two (2026-12-22) */
+@media (min-width:960px){.ct-log{display:block;columns:2;column-gap:24px}.ct-log>li{break-inside:avoid;margin-bottom:24px}}
 .ct-log>li{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px 14px;align-items:center;padding:0 16px 16px;background:var(--ink-2);border:2px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--red);overflow:hidden}
 :lang(ar) .ct-log>li{box-shadow:-6px 6px 0 var(--red)}
 .ct-log__art{grid-column:1/-1;display:block;width:calc(100% + 32px);height:140px;margin:0 -16px;object-fit:cover;object-position:50% 35%;border-bottom:2px solid var(--ink);filter:saturate(.85) brightness(.82)}

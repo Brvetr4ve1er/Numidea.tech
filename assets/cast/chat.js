@@ -550,7 +550,13 @@
       if (!el.root.classList.contains('is-rolling')) el.root.classList.add('is-rolling');
       clearTimeout(roll); roll = setTimeout(function () { el.root.classList.remove('is-rolling'); }, 700);
     };
-    W.addEventListener('scroll', function () { fold(); rolling(); lift(); clearTimeout(settle); settle = setTimeout(lift, 100); }, { passive: true });
+    // on a wide screen the open pill sat on the prices and the form: past the first screen his face alone keeps the corner
+    var far = function () {
+      var f = !open && W.innerWidth >= 1100 && (W.scrollY || 0) > innerHeight * .8;
+      if (f !== el.root.classList.contains('is-far')) el.root.classList.toggle('is-far', f);
+    };
+    far();
+    W.addEventListener('scroll', function () { fold(); rolling(); far(); lift(); clearTimeout(settle); settle = setTimeout(lift, 100); }, { passive: true });
     W.addEventListener('resize', function () { lift(); room(); }, { passive: true });
     room(); W.addEventListener('load', room);
     // a card that arrives on its own (the cookie card, 25 s in or on the second page) is a child of the body: the launcher

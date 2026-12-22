@@ -761,7 +761,9 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 @media (min-width:960px){
 .st-bento.st-grid--tech{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto;gap:18px}
 .st-bento>.st-tcard{box-shadow:var(--shadow-s)}
-.st-bento>.st-tcard:first-child{grid-row:span 2;background:var(--ink);color:var(--cream)}
+/* 2026-12-22: speed and address share the first row, the SEO figure stands beside the SEO card it counts; the speed
+   card two rows tall was mostly empty, and the address card said its figure before its name */
+.st-bento>.st-tcard:first-child{background:var(--ink);color:var(--cream)}
 .st-bento>.st-tcard:first-child :is(.st-h3,p){color:var(--cream)}
 .st-bento>.st-tcard:first-child .st-tcard__foot{border-top-color:var(--on-dark-2);color:var(--on-dark-2)}
 .st-bento>.st-tcard:first-child .st-speed__ticks{color:var(--on-dark-2)}
@@ -769,11 +771,9 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 .st-bento>.st-tcard:first-child .st-aside{color:var(--cream)}
 .st-bento>.st-tcard:first-child .st-speed{flex:1;justify-content:center;gap:12px}
 .st-bento>.st-tcard:first-child .st-speed__bar{height:44px;border-color:var(--cream)}
-.st-bento>.st-tcard:nth-child(2) .st-tcard__foot{order:-1;margin:0 0 4px;padding:0 0 14px;border-top:0;border-bottom:2px solid var(--ink)}
-.st-bento>.st-tcard:nth-child(2) .st-aside{order:-2}
 .st-bento>.st-tcard--stat{justify-content:center}
 .st-bento>.st-tcard--stat .st-tcard__foot{flex-direction:column;align-items:flex-start;gap:8px;margin:0;padding:0;border:0;font-size:var(--fs-body)}
-.st-bento>.st-tcard:last-child{grid-column:span 2}
+.st-bento>.st-tcard:is(:nth-child(2),:last-child){grid-column:span 2}
 .st-bento .st-stat{font-size:var(--t-mega);line-height:.9}
 }
 /* <<< 21st picks */

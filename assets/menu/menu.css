@@ -52,7 +52,7 @@
 .p0 .nl-item.l,.p1 .nl-item.l,.p2 .nl-item.l,.p3 .nl-item.l,.p0 .nl-item.r,.p1 .nl-item.r,.p2 .nl-item.r,.p3 .nl-item.r{transform:translateY(40px) rotate(var(--r))}
 .nl-topright{order:6;position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;margin-top:44px;align-self:center;z-index:5}
 .nl-replay{margin:0}
-.nl-skip{top:16px;right:16px;bottom:auto}
+.nl-skip{top:calc(100svh - 210px);right:16px;bottom:auto}   /* under the figure: at the top it sat on the name (2026-12-22) */
 .nl-golab{font-size:3.5rem}
 }
 @media (min-width:600px) and (max-width:959.98px){.nl-menu{--col:640px;--fh:clamp(420px,min(52vw + 220px,52svh),680px);--top:36px}

@@ -5356,15 +5356,16 @@ html[dir="rtl"] .proof .cl-sec{letter-spacing:0;text-transform:none}
 #services .svc-bento>.svc-row{position:relative;display:flex!important;flex-direction:column;justify-content:flex-end;min-height:240px;margin:0;
   padding:var(--card-pad)!important;border:2px solid var(--edge)!important;border-radius:0;background:var(--navy)!important;overflow:hidden!important;grid-column:auto!important;cursor:auto}
 #services .svc-bento>.svc-row::before{display:none!important}
-#services .svc-bento>.svc-row::after{display:block!important;content:"";position:absolute;inset:0;top:0;width:auto;height:auto;transform:none!important;pointer-events:none;
-  background:linear-gradient(180deg,transparent 12%,color-mix(in srgb,var(--navy) 82%,transparent) 40%,var(--navy) 66%)}   /* the proof chip lifted the promise into the art: the full ink starts higher (sweep, 2026-12-20) */
-#services .svc-bento>.svc-row>div{display:flex!important;flex-direction:column;align-items:flex-start;gap:var(--s-2);position:static}
+#services .svc-bento>.svc-row::after{display:none!important}
+#services .svc-bento>.svc-row>div{display:flex!important;flex-direction:column;align-items:flex-start;gap:var(--s-2);position:static;flex:1}
 #services .svc-bento>.svc-row>div>:not(.svc-spot){position:relative;z-index:1;margin:0;grid-column:auto;grid-row:auto}
-#services .svc-bento>.svc-row .svc-spot{display:block!important;position:absolute;inset:0;width:100%!important;height:100%!important;margin:0;object-fit:cover;object-position:50% 30%;
-  border:0;box-shadow:none!important;clip-path:none;opacity:.92}
+/* 2026-12-22: the picture stands above the words, whole. It lay under them, behind a fade that cut Kūro's head and hid the
+   prop that says what the service is (the stamp, the spyglass, the compass) */
+#services .svc-bento>.svc-row .svc-spot{display:block!important;position:static;order:-2;flex:1 1 auto;width:calc(100% + 2 * var(--card-pad))!important;max-width:none;height:auto!important;min-height:0;aspect-ratio:16/9;
+  margin:calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) var(--s-2);object-fit:cover;object-position:50% 32%;border:0;border-bottom:2px solid var(--edge);box-shadow:none!important;clip-path:none;opacity:1}
 #services .svc-bento>.svc-row h3{padding-inline-end:0}
 #services .svc-bento>.svc-row .brief{max-width:40em}
-#services .svc-bento>.svc-row .fam{order:-1;margin:0!important;align-self:flex-start;text-align:start;background:var(--navy);padding:1px 6px}
+#services .svc-bento>.svc-row .fam{order:-1;margin:0!important;align-self:flex-start;text-align:start}
 /* proof chip (offers round 2, 2026-12-18): who the service was done for, under the promise */
 #services .svc-bento .svc-proof{align-self:flex-start;display:inline-block;min-height:32px;padding:6px 10px;border:2px solid var(--edge);background:var(--nl-cream);color:var(--nl-ink);font-size:var(--t-small);font-weight:600;line-height:1.2;text-decoration:none}
 #services .svc-bento .svc-proof::after{content:" \2197";margin-inline-start:.35em}
@@ -5546,3 +5547,36 @@ html[dir=rtl] :is(.t-range>b,.mk-num,#est-weeks){direction:ltr;unicode-bidi:isol
 /* « حسب عرض السعر » (the Moteur on quote, 2026-12-18) is words, not a range: the Arabic face, not the Latin display one */
 html[dir=rtl] .t-range.t-quote{font-family:var(--font-ar-display)}
 html[dir=rtl] td[data-mk]{direction:ltr;unicode-bidi:isolate;text-align:right}
+
+/* ============================================================
+   Placement pass (owner, 2026-12-22: « a lot of messy placements that don't make sense »). Order only: the
+   Aperçu follows the promise it explains, with its conditions letter on it; each block reads title first.
+   ============================================================ */
+main.wrap>#apercu{margin-block:var(--s-7) var(--s-8)}
+#apercu .nh-letter{order:4;width:100%}
+@media (min-width:600px){#apercu .prev-head>.nh-letter{align-self:flex-start}}
+/* « Outils sur mesure »: the name, then the sentence, then the mark; open, the name is not said a second time */
+#services .svc-bento>.capabilities>summary .hint{order:2}
+#services .svc-bento>.capabilities>summary>span:not(.hint):not(.chev){order:1}
+#services .svc-bento>.capabilities[open] :is(.cap h4,.cap .promise){display:none}
+.founder-card>.fd-links{row-gap:var(--s-3)}
+@media (min-width:960px){.founder-card>.fd-actions{justify-content:flex-start}}   /* on the portrait's left edge, not a staircase */
+#work .ws{margin-top:var(--s-5)}
+.work-foot .scene-lead,.nsp-sub{padding-top:var(--s-3)}
+.m-tabs .m-tab--go[aria-current]{color:var(--on-crimson)}
+@media (max-width:599px){
+  /* the stub's dashed rule was a column edge: under the steps it ran through the figure */
+  #apercu .prev-stub{border-inline-start:0!important}
+  main.wrap>#apercu{margin-block:var(--s-5) var(--s-7)}
+  /* its one fold is the box itself: open, the sentence is there, with no second fold inside */
+  #services.svc-fold .svc-bento>.capabilities .cap .brief{display:block!important}
+  #services .svc-bento>.capabilities .cap .svc-tog{display:none}
+  #faq .faq-list .faq-col+.faq-col{margin-top:var(--s-4)}
+  #contact .contact .sub,#contact .sub{padding-bottom:var(--card-pad)}
+  #services .svc-bento>.svc-row{min-height:0}
+  #services .svc-bento>.svc-row>div{display:grid!important;grid-template-columns:112px minmax(0,1fr);column-gap:var(--s-4);align-content:center}
+  #services .svc-bento>.svc-row>div>:not(.svc-spot){grid-column:2}
+  #services .svc-bento>.svc-row .svc-spot{grid-column:1;grid-row:1/span 4;width:calc(100% + var(--card-pad))!important;height:calc(100% + 2 * var(--card-pad))!important;aspect-ratio:auto;
+    margin-block:calc(-1 * var(--card-pad));margin-inline:calc(-1 * var(--card-pad)) 0;object-position:64% 50%;border-bottom:0;border-inline-end:2px solid var(--edge)}
+}
+html[dir="rtl"] #services .svc-row h3::before{margin:0 0 0 8px}   /* the number touched the name */
