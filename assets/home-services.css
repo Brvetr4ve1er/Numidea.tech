@@ -11,7 +11,7 @@
    size is a step of the type scale. Loaded by assets/carry.js with the case stack, over the bento in styles.css
    (« services B »), which is what shows until it comes. The words are the same markup in FR, EN and AR.
    ============================================================ */
-#services.band .svc-bento>.svc-row{--bg:var(--nl-hud-ink);--fg:var(--nl-on-dark);--hot:var(--nl-hud-cyan);--cut:22px;--pad:20px;
+#services.band .svc-bento>.svc-row{--bg:var(--nl-hud-ink);--fg:var(--nl-on-dark);--hot:var(--nl-hud-cyan);--cut:22px;--pad:var(--s-4);
   background:var(--bg)!important;color:var(--fg);padding:0!important;min-height:0;justify-content:flex-start}
 /* the cut corner: the box is clipped, and its own background draws the edge along the cut */
 #services.band .svc-bento>:is(.svc-row,.capabilities:not([open])){--cx:100%;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
@@ -88,14 +88,14 @@ html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(5) .promise i{writi
 @media (min-width:960px){#services.band .svc-bento>.svc-row:nth-child(5) .brief{display:block}}
 
 /* 6 · warning */
-#services.band .svc-bento>.capabilities>summary{position:relative;justify-content:flex-start;gap:var(--s-4);padding:calc(var(--s-5) + 18px) 20px 20px;
+#services.band .svc-bento>.capabilities>summary{position:relative;justify-content:flex-start;gap:var(--s-4);padding:calc(var(--s-5) + 18px) var(--s-4) var(--s-4);
   background:repeating-linear-gradient(-45deg,var(--nl-hud-ink) 0 12px,var(--nl-amber) 12px 24px) 0 0/100% 18px no-repeat}
 #services.band .svc-bento>.capabilities>summary>span:not(.hint):not(.chev){display:contents;letter-spacing:0}
 #services.band .svc-bento>.capabilities>summary b{order:0;font:900 var(--fs-index)/.82 var(--f-cond);text-transform:uppercase;letter-spacing:-.01em;margin-inline-end:-10px}
 #services.band .svc-bento>.capabilities>summary i{order:1;padding:6px 10px;background:var(--nl-hud-ink);color:var(--nl-amber);font:700 var(--fs-body)/1.2 var(--font-mono);letter-spacing:.04em;text-transform:uppercase}
 html[dir="rtl"] #services.band .svc-bento>.capabilities>summary b{font-size:4.25rem}
 #services.band .svc-bento>.capabilities>summary .hint{order:2;margin-top:auto;padding-inline-end:52px;line-height:1.45}
-#services.band .svc-bento>.capabilities>summary .chev{order:3;position:absolute;inset-block-end:20px;inset-inline-end:32px}
+#services.band .svc-bento>.capabilities>summary .chev{order:3;position:absolute;inset-block-end:var(--s-4);inset-inline-end:28px}
 html[dir="rtl"] #services.band .svc-bento>.capabilities>summary b{font-weight:700;line-height:1.2;letter-spacing:0}
 html[dir="rtl"] #services.band .svc-bento>.capabilities[open]>summary b{font-size:var(--fs-h3)}
 html[dir="rtl"] #services.band .svc-bento>.capabilities>summary i{letter-spacing:0}
@@ -129,6 +129,7 @@ html[dir="rtl"] #services.band .svc-bento>.capabilities>summary i{letter-spacing
   #services.band .svc-bento>.svc-row .brief{font-size:var(--t-body)}
 }
 @media (max-width:599px){
+  #services.band .svc-bento>.svc-row:is(:nth-child(2),:nth-child(5)) h3{font-size:1.25rem}   /* under the section heading, which is 1.5rem here */
   #services.band .svc-bento .svc-proof{min-height:44px;padding-block:var(--s-3)}
   #services.band .svc-bento>.svc-row .svc-spot,#services.band .svc-bento>.svc-row:first-child .svc-spot{aspect-ratio:3/1}
   #services.band .svc-bento>.svc-row:nth-child(1) h3{font-size:2.5rem}

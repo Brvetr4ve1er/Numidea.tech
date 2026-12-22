@@ -147,7 +147,7 @@ html[dir="rtl"] .proj-ws h3{font-family:var(--font-ar-display)}
    ============================================================ */
 .ws-pin{--ws-box:min(604px,calc(100svh - 24px))}
 .ws{--ws-ink3:var(--nl-hud-ink);--ws-line:color-mix(in srgb,var(--nl-on-dark) 22%,transparent);--ws-glow:none}
-.ws--on .ws-mon{position:relative;grid-template-rows:minmax(0,1fr) auto;gap:var(--s-2);padding:var(--s-3);background:var(--nl-hud-ink-2);border:1px solid var(--ws-line);border-radius:0;box-shadow:none}
+.ws--on .ws-mon{position:relative;grid-template-rows:minmax(0,1fr) auto;gap:var(--s-2);padding:var(--s-4);background:var(--nl-hud-ink-2);border:1px solid var(--ws-line);border-radius:0;box-shadow:none}
 .ws--on .ws-mon::before,.ws--on .ws-mon::after{content:"";position:absolute;width:18px;height:18px;border:solid var(--nl-amber);pointer-events:none}
 .ws--on .ws-mon::before{top:-5px;left:-5px;border-width:2px 0 0 2px}
 .ws--on .ws-mon::after{bottom:-5px;right:-5px;border-width:0 2px 2px 0}
@@ -185,10 +185,10 @@ html[dir="rtl"] .proj-ws .gain{padding:0 var(--s-3) 0 0}
   .ws--on .ws-opt,.ws--on .ws-desc,.ws--on .proj-ws .gain{display:none}
 }
 @media (max-width:719px){
-  .ws--on .ws-mon{grid-template-rows:minmax(0,1fr) auto auto;padding:var(--s-2)}
+  .ws--on .ws-mon{grid-template-rows:minmax(0,1fr) auto auto;padding:var(--s-4)}
   .ws--on .ws-dossier{grid-row:auto}
   .ws--on .ws-dossier>.proj-ws{gap:var(--s-2)}
-  .proj-ws h3{font-size:1.75rem}
+  .proj-ws h3{font-size:1.25rem}
   .ws--on .proj-ws .actions a{border:0;border-radius:0}
   .ws-tab b{display:none}   /* the dossier's title says it, right below; the address was cut to make room for both */
 }
