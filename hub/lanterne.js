@@ -57,6 +57,13 @@
     });
     show();
   })();
+  /* a Tab landing on screen stops the smooth scroll still running from the stop before, or it carries the focus off */
+  var tab = 0;
+  d.addEventListener('keydown', function (e) { tab = e.key === 'Tab'; }, true);
+  d.addEventListener('focusin', function (e) {
+    var n = e.target; if (!tab || !n.getBoundingClientRect) return; tab = 0;
+    requestAnimationFrame(function () { var r = n.getBoundingClientRect(); if (d.activeElement === n && r.height && r.top >= 0 && r.bottom <= innerHeight) scrollTo({ top: scrollY, behavior: 'instant' }); });
+  }, true);
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
