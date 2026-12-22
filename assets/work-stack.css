@@ -163,7 +163,7 @@ html[dir="rtl"] .proj-ws h3{font-family:var(--font-ar-display)}
 .ws--on .ws-dossier>.proj-ws.ws-now{gap:var(--s-2)}
 .ws-dl{row-gap:var(--s-1)}
 .proj-ws h3 a{display:block;min-height:44px;padding-block:8px}
-html[dir="rtl"] .proj-ws h3 .ws-t{font-family:"Archivo Condensed","Archivo Condensed Fallback",sans-serif}   /* the names are Latin in the three languages */
+html[dir="rtl"] .proj-ws h3 .ws-t{font-family:"Archivo","Archivo Fallback",sans-serif}   /* the names are Latin in the three languages; this face is already on the Arabic page, the condensed one would be 13 kB more */
 .ws--on .proj-ws .actions a{display:block;padding:10px var(--s-2);font-size:var(--fs-body);line-height:24px;border:0;border-radius:0;background:var(--nl-amber);color:var(--nl-hud-ink);font-weight:700}
 .proj-ws .gain{color:var(--nl-on-dark);padding:0 0 0 var(--s-3);margin:0;border-inline-start:2px solid var(--nl-hud-cyan)}
 html[dir="rtl"] .proj-ws .gain{padding:0 var(--s-3) 0 0}

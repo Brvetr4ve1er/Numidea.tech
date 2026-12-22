@@ -81,7 +81,7 @@ html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(4) h3{letter-spacin
 #services.band .svc-bento>.svc-row:nth-child(5) .promise{display:flex;align-items:stretch;justify-content:space-between;gap:var(--s-3);margin-inline-end:calc(-1 * var(--pad));border-block:2px solid var(--nl-amber);color:var(--nl-amber)}
 #services.band .svc-bento>.svc-row:nth-child(5) .promise b{padding:.1em 0 .04em;font:900 4.25rem/.95 var(--f-cond);letter-spacing:-.01em;white-space:nowrap}
 #services.band .svc-bento>.svc-row:nth-child(5) .promise i{flex:none;display:grid;place-items:center;padding:var(--s-1) var(--s-2);background:var(--nl-amber);color:var(--nl-hud-ink);font:700 var(--t-label)/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;writing-mode:vertical-rl}
-html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(5) .promise b{font-weight:700;font-size:3.5rem;line-height:1.25;letter-spacing:0}
+html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(5) .promise b{padding-block:0;font-weight:700;font-size:3.5rem;line-height:1.5;letter-spacing:0}
 html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(5) .promise i{writing-mode:horizontal-tb;letter-spacing:0;font-size:var(--t-small)}
 
 /* the row is tall enough to say what the price buys */
