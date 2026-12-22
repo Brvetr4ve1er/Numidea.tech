@@ -35,12 +35,12 @@ const section = (h, id) => {
 };
 const meta = (h) => ((h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '').replace(/&rsquo;/g, '’');
 
-const home = read('index.html'), hub = read('hub/index.html'), shelf = read('hub/lanterne/index.html');
+const home = read('index.html'), shelf = read('hub/lanterne/index.html');
 const parts = [
   ['SERVICES ET APERÇU GRATUIT (page d’accueil, #services)', text(section(home, 'services'))],
   ['LES TROIS FORMULES DE SITE (page d’accueil, #pricing ; le détail sur /tarifs/)', text(section(home, 'pricing'))],
-  ['LA CARTE DES 18 SERVICES DU STUDIO, AVEC PRIX ET DÉLAIS (/hub/, #carte)', text(section(hub, 'carte'))],
-  ['LA MÉTHODE (/hub/, #process)', text(section(hub, 'process'))],
+  // la carte of 18 services and the method left /hub/ with every price (plan step 8, 2026-12-21): the chat knows what
+  // the home shows, no more
   ['FAQ (page d’accueil, #faq)', text(section(home, 'faq'))],
   ['LE FONDATEUR (page d’accueil, #founder)', text(section(home, 'founder'))],
   ['RÉALISATIONS (page d’accueil, #work)', text(section(home, 'work'))],

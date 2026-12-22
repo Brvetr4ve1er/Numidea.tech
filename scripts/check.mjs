@@ -693,69 +693,6 @@ for (const [f, end] of Object.entries(PRICED)) {
       : ok(`the Studio's estimator port quotes what the home does over ${n} type, size, option and pace combinations`);
   }
 }
-// La carte (hub/index.html #carte, 2026-11-21, scripts/lib/carte.mjs): no figure of it is typed. Each one the build
-// wrote carries its hook, data-price="<kind>:<what>" (several joined by "|") with data-lo/data-hi: pm:<type>:<n>:<opts>
-// (quote()), opt:<k>, unit:<k>, base:<k> (the estimator's model), design:<path> (DESIGN, the owner's approved figures
-// of 2026-11-21) or calc:<rule>. Every hook is read again here from assets/app.js and must equal it, and the printed
-// text must hold its low figure; every tag equals its card's ★ tier; a bundle's « à la carte » line is the exact sum
-// of its three lines, its price is below that sum, and its saving is that sum's low end minus its price.
-{
-  const hubHtml = read('hub/index.html');
-  const from = hubHtml.indexOf('<section class="st-carte crt" id="carte"'), to = hubHtml.indexOf('</section>\n', hubHtml.lastIndexOf('class="crt__src"'));
-  const at = app.indexOf('  var ESTIMATE = (function () {'), end = at < 0 ? -1 : app.indexOf('\n  })();', at);
-  if (from < 0 || to < 0 || end < 0) priceErr.push('la carte: could not find #carte in hub/index.html or ESTIMATE in app.js');
-  else {
-    const E = new Function(`${app.slice(at, end + 7)}\nreturn ESTIMATE;`)(), DZ = E.DESIGN || {};
-    const carte = hubHtml.slice(from, to), cErr = [];
-    const pairOf = (v) => (Array.isArray(v) ? v : [v, v]);
-    const dget = (p) => p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), DZ);
-    const fm = Object.fromEntries([...carte.matchAll(/<article class="fm" aria-labelledby="fm-([a-z]+)-h">([\s\S]*?)<\/article>/g)].map((m) => [m[1], m[2]]));
-    // (a figure cell takes its direction from its text since 2026-11-22: Arabic reads « دج » after the figures, as on the tag)
-    const fmSum = (id) => [...(fm[id] || '').matchAll(/<tr><td[^>]*>[^<]*<\/td><td><bdi(?: dir="ltr")? data-price="[^"]+" data-lo="(\d+)" data-hi="(\d+)"/g)].reduce((s, m) => [s[0] + +m[1], s[1] + +m[2]], [0, 0]);
-    const CALC = {
-      'identite-minus-signature': () => pairOf(E.PRICE_MODEL.identite.base[0] - (DZ.logo || {}).signature),
-      'mois-saving': () => pairOf(3 * (DZ.mois || {}).mois - (DZ.mois || {}).trimestre),
-    };
-    const read1 = (h) => {
-      const [kind, a, n, o] = h.split(':');
-      if (kind === 'pm') { const q = E.quote(a, Number(n), o ? o.split('+') : [], false); return [q.lo, q.hi]; }
-      if (kind === 'opt') return E.PRICE_OPTS[a] && E.PRICE_OPTS[a].add;
-      if (kind === 'unit') return E.PRICE_MODEL[a] && E.PRICE_MODEL[a].unit;
-      if (kind === 'base') return E.PRICE_MODEL[a] && E.PRICE_MODEL[a].base;
-      if (kind === 'design') { const v = dget(a); return v == null ? null : pairOf(v); }
-      if (kind === 'calc') { const f = /^([a-z]+)-saving$/.exec(a); if (f && fm[f[1]]) { const p = /data-price="design:([^"]+)" data-lo="(\d+)"/.exec(fm[f[1]]); return p ? pairOf(fmSum(f[1])[0] - dget(p[1])[0]) : null; } return CALC[a] ? CALC[a]() : null; }
-      return null;
-    };
-    let nHooks = 0;
-    for (const m of carte.matchAll(/<([a-z]+)\b[^>]*?\sdata-price="([^"]+)" data-lo="([\d|]+)" data-hi="([\d|]+)"[^>]*>([^<]*)/g)) {
-      const [, , hs, los, his, text] = m, H = hs.split('|'), LO = los.split('|').map(Number), HI = his.split('|').map(Number), dig = text.replace(/\D/g, '');
-      H.forEach((h, i) => {
-        nHooks++;
-        const want = read1(h);
-        if (!want) { cErr.push(`${h}: not in assets/app.js`); return; }
-        if (want[0] !== LO[i] || want[1] !== HI[i]) cErr.push(`${h}: markup ${LO[i]}–${HI[i]}, model ${want[0]}–${want[1]}`);
-        const k = /^(\d+)k$/.exec(text.trim());
-        if (k ? Math.round(want[0] / 1000) !== Number(k[1]) : !dig.includes(String(want[0]))) cErr.push(`${h}: the text "${text.trim().slice(0, 40)}" does not print ${want[0]}`);
-      });
-    }
-    for (const c of carte.split('<article class="cc').slice(1)) {
-      const id = (/id="(carte-[a-z]+)"/.exec(c) || [, 'build'])[1];
-      const tag = /class="tag__f"><bdi dir="ltr" data-price="([^"]+)"/.exec(c), lead = /<tr class="is-lead">[\s\S]*?data-price="([^"]+)"/.exec(c);
-      if (/cc--blanche/.test(c.slice(0, 30))) continue;
-      if (!tag || !lead || tag[1] !== lead[1]) cErr.push(`${id}: the tag (${tag && tag[1]}) is not the ★ tier (${lead && lead[1]})`);
-    }
-    for (const [id, f] of Object.entries(fm)) {
-      const [sLo, sHi] = fmSum(id), sum = /data-sum="[^"]+" data-lo="(\d+)" data-hi="(\d+)"[^>]*>([^<]*)/.exec(f), price = /data-price="(design:[^"]+)"/.exec(f);
-      if (!sum || +sum[1] !== sLo || +sum[2] !== sHi || !sum[3].replace(/\D/g, '').includes(String(sLo))) cErr.push(`bundle ${id}: « à la carte » ${sum && sum[1]}–${sum && sum[2]}, its lines add up to ${sLo}–${sHi}`);
-      const p = price && read1(price[1]);
-      if (!p || !(p[0] < sLo && p[1] < sHi)) cErr.push(`bundle ${id}: its price ${p} is not below its lines' sum ${sLo}–${sHi}`);
-    }
-    if (nHooks < 80) cErr.push(`only ${nHooks} hooked figures in #carte (a card lost its hooks?)`);
-    if (/BROUILLON|draft:/i.test(carte)) cErr.push('a « BROUILLON » tag or a draft: hook is still in #carte (every figure is approved)');
-    if (cErr.length) priceErr.push(`la carte: ${cErr.length} problems, e.g. ` + cErr.slice(0, 4).join('; '));
-    else ok(`la carte: ${nHooks} figures equal assets/app.js (PRICE_MODEL, PRICE_OPTS, quote(), DESIGN), every tag is its ★ tier, the bundles add up`);
-  }
-}
 priceErr.length ? bad('prices drift from PRICE_MODEL: ' + priceErr.join('; ')) : ok('tier, maintenance and FAQ figures equal PRICE_MODEL/RETAINER on the home and the price guide; no typed €/$ amounts on either; estimator sound on every size, option set and pace, every receipt adding up line by line');
 /* 8d — legal gating */
 // Legal notice + privacy: published only when complete. While legal/ does not
@@ -1473,7 +1410,6 @@ oldMail.length ? bad(`the retired Gmail is back in ${oldMail.length} files; use 
     'hub/lanterne/web3.html': 264 * kB, // 262,253 on 2026-12-04 (the doors' pictures and the phone tabs, scripts/lib/doors.mjs); 252,630 on 2026-11-26 (two objects, two panels, the game card's words); was a byte-exact ceiling
     'hub/radio.js': 9 * kB,          // 8,014
     // la carte's sheet, the Studio's services catalogue (2026-11-21, measured + 10%)
-    'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
   const TOTAL = 85.7 * MB; // Saison 01 EP.01 (its test in 3 languages, the season data on every Lanterne page): 85.6 -> 85.7 MB, awaits the owner's OK
@@ -1613,7 +1549,7 @@ oldMail.length ? bad(`the retired Gmail is back in ${oldMail.length} files; use 
 const studioPieces = (page) => (piecesFor(page.replace(/^hub\//, '')) || []).map((k) => `hub/${PIECES[k]}`);
 // the Studio (hub/) and the character bible (hub/bible/), each against its own page, sheet and folders
 for (const spec of [
-  { page: 'hub/index.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: [...studioPieces('hub/index.html'), 'hub/css/carte.css'], name: 'the Studio' },
+  { page: 'hub/index.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], extra: [...studioPieces('hub/index.html')], name: 'the Studio' },
   { page: 'hub/manuel.html', sheet: 'hub/style.css', base: 'hub', DIRS: [], name: 'the old manual (a forwarding stub since 2026-11-21)' },
   // La Librairie Lanterne (2026-11-21): the shelf and each published atlas, a level down, the Studio's sheet and its own
   ...LANTERNE_PAGES.map((page) => ({ page, sheet: 'hub/style.css', base: 'hub/lanterne', DIRS: [], extra: [...studioPieces(page), 'hub/css/lanterne.css', ...(page === 'hub/lanterne/enquetes.html' ? ['hub/css/enquetes.css'] : [])], name: page === 'hub/lanterne/index.html' ? 'the Librairie (shelf)' : `the Librairie (${page.slice(13, -5)})` })),

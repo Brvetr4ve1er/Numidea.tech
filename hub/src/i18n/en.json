@@ -394,7 +394,7 @@
     "wkN": "@home:price.weeks.n"
   },
   "brand": {
-    "kicker": "/ 07 · BRAND, EXPLAINED",
+    "kicker": "/ 02 · BRAND, EXPLAINED",
     "title": "Your logo is not your brand.",
     "lead": "The logo is the visible part. The brand is everything underneath: what people feel before they even read your name.",
     "water": "WHAT PEOPLE SEE ↑ · WHAT MAKES THEM BUY ↓",
@@ -427,7 +427,7 @@
     "how": "The four scenes of the making page →"
   },
   "tech": {
-    "kicker": "/ 08 · THE WEB, NO JARGON",
+    "kicker": "/ 03 · THE WEB, NO JARGON",
     "title": "Fast. Solid. Found.",
     "items": [
       {
@@ -469,7 +469,7 @@
     ]
   },
   "proof": {
-    "kicker": "/ 04 · THE RECEIPTS · WITH THE EVIDENCE",
+    "kicker": "/ 01 · THE RECEIPTS · WITH THE EVIDENCE",
     "title": "Everything below exists.",
     "lead": "Four delivered clients and two pieces of the founder’s own work. Each file says what was made, for whom, and where to check it.",
     "actor": "Yasser celebrates a launch",
@@ -640,7 +640,7 @@
     "more": "See all 35 pieces"
   },
   "founder": {
-    "kicker": "/ 09 · THE STUDIO · ONE PAIR OF HANDS",
+    "kicker": "/ 04 · THE ARTIST · ONE PAIR OF HANDS",
     "title": "Small enough to care. Senior enough to ship.",
     "name": "Yasser Hamisse",
     "role": "FOUNDER · CEO / CREATIVE DIRECTOR",
@@ -738,7 +738,7 @@
     "winAlt": "Kūro sits on a stack of folded notes by a night window, beside a red stamp and a coffee."
   },
   "contact": {
-    "kicker": "/ 11 · TO ORDER",
+    "kicker": "/ 05 · TO ORDER",
     "title": "A project? This way.",
     "lead": "Quotes, the free Preview and contact all happen on the studio’s home page: one address to remember. A reply the next working day.",
     "hours": "Sunday–Thursday, 9am–6pm · messages only: the Preview video call is set by message",

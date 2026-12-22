@@ -113,7 +113,7 @@ const RECEIPT = {
 
 function receiptPage(lang, ref) {
   const t = RECEIPT[lang] || RECEIPT.fr, home = lang === 'fr' ? '/' : `/${lang}/`;
-  return `<!DOCTYPE html><html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(ref ? t.title : 'Numidea Labs')}</title>`
+  return `<!DOCTYPE html><html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(ref ? t.title : 'Numedia Labs')}</title>`
     + '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0b09;color:#f3ead8;font:17px/1.6 system-ui,sans-serif}main{max-width:32rem;padding:2rem}b{display:block;font:700 1.6rem/1.2 ui-monospace,monospace;color:#e9c46a;margin:.3rem 0 1rem;direction:ltr}a{color:#e9c46a}</style></head><body><main>'
     + (ref ? `<h1>${esc(t.title)}</h1><p>${esc(t.body)}</p><p>${esc(t.ref)}</p><b>${esc(ref)}</b>` : `<p>${esc(t.err)}</p>`)
     + `<p><a href="${home}#contact">${esc(t.back)}</a></p></main></body></html>`;
@@ -168,7 +168,7 @@ export default async function handler(req, res) {
       const mailBody = studioMail(m, ref);
       try {
         await env.EMAIL.send({
-          from: { email: process.env.CONTACT_FROM || 'site@notif.numedialab.dev', name: 'Numidea Labs · site' },
+          from: { email: process.env.CONTACT_FROM || 'site@notif.numedialab.dev', name: 'Numedia Labs · site' },
           to: process.env.CONTACT_TO || STUDIO,
           replyTo: { email: m.email, name: m.name },
           ...mailBody,

@@ -1,4 +1,4 @@
-/* Numidea Labs — the passeport (2026-12-21, step 4 of the owner's plan « Next 15 site steps »).
+/* Numedia Labs — the passeport (2026-12-21, step 4 of the owner's plan « Next 15 site steps »).
    The player's progress (Encre, cards, seals, the season) lived in one browser's localStorage only: clear the cache or
    change phone and the run was gone. A passeport is a code (« K7Q2M-9XD4R ») that keeps it on the server
    (api/passeport.js, a D1 table): no account, no password, no e-mail. Whoever holds the code holds the save.

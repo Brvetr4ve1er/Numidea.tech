@@ -206,7 +206,7 @@ var I18N = {
   'tarifs.desc': 'How much does a website cost in Algeria in 2026? Our packages from 90,000 DZD, an estimator, and typical rates in Algeria, France and the United States.',
   'tarifs.ogAlt': 'Numedia Labs — Price guide: “From 90,000 DZD.” Published prices, an online estimator, indicative ranges, over an engraving of the Arch of Trajan at Timgad',
   'tarifs.crumbAria': 'Breadcrumb', 'tarifs.kicker': 'Pricing\u00a0· 2026 guide',
-  'tarifs.seal': 'Published price', 'tarifs.console': 'DOURO·8\u00a0· The Studio’s console',
+  'tarifs.seal': 'Published price', 'tarifs.console': 'DOURO·8\u00a0· The estimator',
   'tarifs.h1': 'The price of a website <em>in\u00a0Algeria, in 2026.</em>',
   'tarifs.lead': 'Our three packages and maintenance, in dinars, euros or dollars; the estimator for what the packages do not price; then typical rates in\u00a0Algeria, France and the United States, sources included.',
   'tarifs.jTiers': 'Packages', 'tarifs.jEst': 'Estimator', 'tarifs.jMk': 'Markets', 'tarifs.jMd': 'Models', 'tarifs.jFaq': 'FAQ',
