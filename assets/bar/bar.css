@@ -142,10 +142,27 @@
   body:has(>.m-tabs) .pi-chip{bottom:calc(86px + env(safe-area-inset-bottom))}
 }
 /* one header on every page (site plan step 6, 2026-12-21): the five doors bar.js adds to a HUD bar that has none.
-   From 1100px; the Menu holds them below. La Galerie's chrome is full, so there from 1280px (its back link gives way below 1400px), its seal centred in what is left. */
+   From 1100px; the Menu holds them below. La Galerie's chrome is full, so there from 1280px (its back link gives way below 1400px). */
 .gx-top{--hud-on:#E4DACB;--hud-on-2:#A89B8B;--hud-amber:#F0B05A}
 .nlb-doors{display:none}
 @media (min-width:1100px){.nlb-hud .nlb-doors{display:flex;align-items:center;gap:2px;margin-inline:auto}}
+/* bar.js adds them after the first paint, so each bar is laid out for them from that paint (2026-12-22, audit: they moved
+   the page by 0.2-0.3 CLS): one line whatever comes in, and what stands after them already packed to the end. With
+   scripting only: without it there are no doors, and the bar keeps its own layout. */
+@media (min-width:1100px) and (scripting:enabled){
+  /* the Bible's and the brand books' breadcrumb: one line; its Studio/Atelier crumb is the Atelier door, lit, and below 1440px
+     the case between goes too (the doors and the readout say where you are); what is left shortens rather than wraps */
+  body>.bar.nlb-hud .bc{flex-wrap:nowrap;min-width:0;overflow:hidden}
+  body>.bar.nlb-hud .bc li{white-space:nowrap;min-width:0}
+  body>.bar.nlb-hud .bc li:first-child{flex-shrink:0}
+  body>.bar.nlb-hud .bc li:nth-child(2):not(:last-child){display:none}
+  body>.bar.nlb-hud .bc li:not(:first-child)>*{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:44px}
+  /* La Carte: the switch and the Menu at the end before the doors come in between; its readout gives way below 1440px (below) */
+  .ct-top.nlb-hud{flex-wrap:nowrap}
+  .ct-top.nlb-hud .nlb{margin-inline-start:0}
+  .ct-top.nlb-hud .ct-read{min-width:0;overflow:hidden}
+}
+@media (min-width:1100px) and (max-width:1439.98px) and (scripting:enabled){.ct-top.nlb-hud .ct-read,body>.bar.nlb-hud .bc li:not(:first-child,:last-child){display:none}}
 @media (min-width:1280px){.gx-top.has-doors{grid-template-columns:auto 1fr auto}.gx-top .nlb-doors{display:flex;align-items:center;gap:2px;margin-inline-end:12px}}
 @media (min-width:1280px) and (max-width:1399.98px){.gx-top.has-doors .gx-back{display:none}}   /* the doors hold the way back */
 /* la Galerie's switch and Menu wear the bar's HUD too (they were a filled cream tab) */
