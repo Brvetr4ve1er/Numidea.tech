@@ -375,8 +375,10 @@ body{background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--amb
   .c-scene__art{object-position:88% 20%}
   .c-grid{gap:32px}
   /* a fade says the chips go on */
-  .c-tabs{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
-  [dir="rtl"] .c-tabs{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 40px),transparent)}
+  .c-tabs{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+  /* the fade is painted over the row, not masked out of it: a mask also thinned the row's own ground, and a cream card showed through once stuck */
+  .c-tabs::after{content:"";position:sticky;inset-inline-end:-16px;z-index:1;flex:0 0 32px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--navy))}
+  [dir="rtl"] .c-tabs::after{background:linear-gradient(270deg,transparent,var(--navy))}
   /* the bag's bar stands on the phone tabs: it was painted under them, so a filled bag had no way to the checkout */
   body:has(>.m-tabs) .c-dock{bottom:calc(74px + env(safe-area-inset-bottom));padding-bottom:10px}
   body:has(>.m-tabs):has(.c-dock:not([hidden])) .c-wrap{padding-bottom:96px}

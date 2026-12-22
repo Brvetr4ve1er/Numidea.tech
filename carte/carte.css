@@ -237,7 +237,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
   .ct-plate{box-shadow:3px 3px 0 var(--red);max-width:9em}
   .ct-plate__c,.ct-chip{display:none}
 }
-@container sheet (max-width:820px){.ct-chip{display:none}}
+@container sheet (max-width:719px){.ct-chip{display:none}}
 @container sheet (max-width:359px){.ct-plate{max-width:6.5em}}
 /* labels off (the 名 button): the plates and counts step out of sight so the drawing shows; the names stay for screen readers */
 .ct-sheet.is-bare .ct-plate{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;border:0;box-shadow:none;white-space:nowrap}
