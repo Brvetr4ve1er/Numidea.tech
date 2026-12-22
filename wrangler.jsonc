@@ -36,5 +36,18 @@
   // refuses to run without this block. Secrets never go here: a preview that needs the chat key gets it with
   // `wrangler preview secret put`. Production (`wrangler deploy` on trunk) does not read this block.
   "previews": { "vars": { "ORIGIN_HOSTS": "numidea-tech.brvetr4veler.workers.dev" } },
+  // D1 (2026-12-21): one database for the site, "numidea", bound as DB. Each feature owns a numbered migration in
+  // migrations/ (0001_contact.sql = the contact form; 0002+ = passeport, Comptoir orders). Apply new ones with
+  //   npx wrangler d1 migrations apply numidea --remote
+  // 0001 is already applied on the account (and recorded in d1_migrations, so the command skips it).
+  "d1_databases": [
+    { "binding": "DB", "database_name": "numidea", "database_id": "57f34170-abbf-46ec-9d1f-cd522563c9a4", "migrations_dir": "migrations" }
+  ],
+  // Email (2026-12-21): /api/contact mails each message to the studio. Sent from notif.numedialab.dev, a subdomain
+  // onboarded to Cloudflare Email Sending, so the root domain's mail (Google Workspace) and its DNS stay untouched.
+  // The binding may only write to the studio's address, so the form can never be used to mail anyone else.
+  "send_email": [
+    { "name": "EMAIL", "allowed_destination_addresses": ["hamissemedyasser@numedialab.dev"], "allowed_sender_addresses": ["site@notif.numedialab.dev"] }
+  ],
   "observability": { "enabled": true }
 }

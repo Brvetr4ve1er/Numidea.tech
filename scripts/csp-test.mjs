@@ -122,11 +122,11 @@ export function fixtureErrors() {
   expect(![page, embed].some((p) => directive(p, 'script-src').includes("'unsafe-inline'")), "script-src must never allow 'unsafe-inline'");
   expect(directive(embed, 'font-src').includes('data:') && !directive(page, 'font-src').includes('data:'), 'font-src data: must be on embeds only');
   expect(directive(embed, 'img-src').includes('blob:') && !directive(page, 'img-src').includes('blob:'), 'img-src blob: must be on embeds only');
-  for (const [n, v] of [['default-src', "'self'"], ['object-src', "'none'"], ['base-uri', "'self'"], ['worker-src', "'none'"], ['frame-src', "'self'"], ['form-action', 'mailto:']]) {
+  for (const [n, v] of [['default-src', "'self'"], ['object-src', "'none'"], ['base-uri', "'self'"], ['worker-src', "'none'"], ['frame-src', "'self'"], ['form-action', "'self' mailto:"]]) {
     expect(directive(page, n).join(' ') === v && directive(embed, n).join(' ') === v, `${n} must be ${v}`);
   }
   expect(!/frame-ancestors|report-uri|report-to|sandbox/.test(page + embed), 'a directive a meta policy ignores is in the meta (it belongs in a header)');
-  expect(page.endsWith('form-action mailto:'), 'form-action mailto: must stay last (check.mjs reads "mailto:;" as a contact address)');
+  expect(page.endsWith("form-action 'self' mailto:"), 'form-action mailto: must stay last (check.mjs reads "mailto:;" as a contact address)');
   expect(cspKind('workspacehq/embed/console.html') === 'embed' && cspKind('workspacehq/index.html') === 'page' && cspKind('index.html') === 'page', 'cspKind maps the wrong files to embed');
 
   // the floor (scripts/lib/csp-floor.mjs, which check.mjs 16 applies to every
@@ -176,7 +176,7 @@ export function fixtureErrors() {
     ['img-src blob: on a page', swap(page, 'img-src', `'self' data: blob:`)],
     ['font-src data: on a page', swap(page, 'font-src', `'self' data:`)],
     ['frame-src *', swap(page, 'frame-src', `'self' *`)],
-    ['form-action https:', swap(page, 'form-action', 'mailto: https:')],
+    ['form-action https:', swap(page, 'form-action', "'self' mailto: https:")],
     // the Google tag's hosts are exact: nothing broader, nowhere else
     ['script-src a Google wildcard', swap(page, 'script-src', `'self' https://*.googletagmanager.com ${H}`)],
     ['script-src the Analytics host', swap(page, 'script-src', `'self' https://www.googletagmanager.com https://www.google-analytics.com ${H}`)],

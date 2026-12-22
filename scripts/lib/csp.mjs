@@ -262,10 +262,10 @@ export function cspPolicy(html, kind = 'page') {
     ['worker-src', "'none'"],
     ['object-src', "'none'"],
     ['base-uri', "'self'"],
-    // the contact form posts to a mailto: when scripts are off. Kept last, so
+    // the contact form posts to /api/contact ('self', 2026-12-21) and app.js falls back to a mailto:. Kept last, so
     // the meta reads `mailto:">`: check.mjs takes every "mailto:<address>" in
     // a page for a contact address, and "mailto:; …" would read as one
-    ['form-action', 'mailto:'],
+    ['form-action', "'self'", 'mailto:'],
   ];
   return d.map((x) => x.join(' ')).join('; ');
 }

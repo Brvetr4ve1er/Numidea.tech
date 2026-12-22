@@ -1218,7 +1218,7 @@
         </dl>
       </div>
       <div class="contact-main">
-        <form class="form" id="contact-form" action="mailto:hamissemedyasser@numedialab.dev" method="post" enctype="text/plain">
+        <form class="form" id="contact-form" action="/api/contact" method="post">
           <div class="form-row">
             <div class="field">
               <label for="f-name" data-i18n="form.name">Nom</label>
@@ -1236,40 +1236,25 @@
             <textarea id="f-message" name="message" rows="5" enterkeyhint="enter" required aria-describedby="f-message-err" data-i18n-ph="form.messagePh" placeholder="Qu’est-ce qu’on construit ?"></textarea>
             <span class="err" id="f-message-err" aria-live="polite"></span>
           </div>
-          <!-- The same message on WhatsApp, before the submit and the gold one
-               (WhatsApp first, home-09): the one way that needs no mail app. Baked with the Aperçu's opening line
-               (scripts off); on a click app.js puts the name, the address
-               and the message as typed in its place, through waUrl(). -->
+          <div class="hp-field" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="form-acts">
             <a class="btn wa-link btn-primary" id="form-wa-send" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=Bonjour%20Numedia%20Labs%2C%20je%20souhaite%20l%E2%80%99Aper%C3%A7u%20gratuit%20de%20mon%20futur%20site.%0AEntreprise%E2%80%AF%3A%20%0AActivit%C3%A9%20et%20ville%E2%80%AF%3A%20%0ASite%20actuel%20(s%E2%80%99il%20existe)%E2%80%AF%3A%20" target="_blank" rel="noopener">
               <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
               <span data-i18n="form.waInstead">Écrire sur WhatsApp</span>
             </a>
-            <button type="submit" class="btn btn-teal" data-i18n="form.send">Ouvrir l’e-mail prêt à envoyer <span aria-hidden="true">→</span></button>
+            <button type="submit" class="btn btn-teal" data-i18n="form.send">Envoyer le message <span aria-hidden="true">→</span></button>
           </div>
-          <!-- What happens to the message, stated plainly. If the Supabase store is
-               ever switched on this sentence stops being true: check.mjs then
-               requires the legal page and a new note. The privacy link goes after
-               the sentence once legal/ is published (scripts/build-legal.mjs). -->
-          <p class="form-note"><span data-i18n="form.note">Le bouton ouvre votre messagerie avec votre message déjà rédigé : il ne vous reste qu’à l’envoyer. Ce site ne conserve pas votre message.</span><!-- LEGAL:form --><!-- /LEGAL:form --></p>
+          <!-- What happens to the message, stated plainly (2026-12-21: it is now kept, in D1 on
+               Cloudflare, and mailed to the studio; check.mjs 8b holds the note to that). The privacy
+               link goes after the sentence once legal/ is published (scripts/build-legal.mjs). -->
+          <p class="form-note"><span data-i18n="form.note">Votre message est enregistré chez notre hébergeur (Cloudflare) et transmis au studio. Il sert uniquement à vous répondre.</span><!-- LEGAL:form --><!-- /LEGAL:form --></p>
         </form>
-        <!-- The handoff is a mailto:, and a visitor with no mail client configured
-             gets nothing — yet this panel used to show a tick and claim success
-             regardless, on the studio's only conversion path. The copy no longer
-             asserts that anything was sent, its mark is the channels' envelope
-             (mail, not done), and the address is here in plain sight so a
-             failed handoff still leaves the visitor a way through. "Copier mon
-             message" puts the subject and body on the clipboard for a webmail;
-             #form-copied, inside this role=status, says so (app.js). -->
+        <!-- The outcome: a « reçu » when /api/contact stored the message, else the mail-app handoff (app.js) -->
         <div class="form-success" role="status" aria-live="polite" tabindex="-1">
           <span class="seal seal--sent" aria-hidden="true" data-i18n="seal.sent">Prêt</span>
           <svg class="ai ai-mail" viewBox="0 0 24 24" aria-hidden="true"><rect class="p" pathLength="1" x="3" y="5.5" width="18" height="13" rx="1.5"/><path class="p a-flap" pathLength="1" d="m3.6 6.6 8.4 6.4 8.4-6.4"/></svg>
-          <p data-i18n="form.success">Votre messagerie s’ouvre avec votre message : envoyez-le, et on vous répond le jour ouvré suivant avec nos questions.</p>
-          <!-- The ways on, WhatsApp first: the one that needs no mail app,
-               with the message just typed (app.js sets it on submit; baked
-               with the Aperçu's opening line, as the other WhatsApp links
-               are); then the copy for a webmail, then the way back. The
-               address under them is the plain-text fallback. -->
+          <p data-form-outcome data-i18n="form.success">Votre messagerie s’ouvre avec votre message : envoyez-le, et on vous répond le jour ouvré suivant avec nos questions.</p>
+          <p class="form-ref" id="form-ref" hidden><span data-i18n="form.refK">Reçu</span> <b id="form-ref-n" dir="ltr"></b><small data-i18n="form.refNote">Gardez ce numéro : citez-le sur WhatsApp pour aller plus vite.</small></p>
           <p class="fallback acts">
             <a class="btn wa-link btn-primary" id="form-wa" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=Bonjour%20Numedia%20Labs%2C%20je%20souhaite%20l%E2%80%99Aper%C3%A7u%20gratuit%20de%20mon%20futur%20site.%0AEntreprise%E2%80%AF%3A%20%0AActivit%C3%A9%20et%20ville%E2%80%AF%3A%20%0ASite%20actuel%20(s%E2%80%99il%20existe)%E2%80%AF%3A%20" target="_blank" rel="noopener">
               <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
@@ -1277,7 +1262,7 @@
             </a>
             <button type="button" class="btn btn-ghost" id="form-copy" data-i18n="form.copy">Copier mon message</button>
             <button type="button" class="btn btn-ghost" id="form-edit" data-i18n="form.edit">Revoir mon message</button></p>
-          <p class="fallback"><span data-i18n="form.successAlt">Rien ne s’est ouvert ? Écrivez-nous directement :</span>
+          <p class="fallback fb-mail"><span data-i18n="form.successAlt">Rien ne s’est ouvert ? Écrivez-nous directement :</span>
             <a href="mailto:hamissemedyasser@numedialab.dev">hamissemedyasser@<wbr>numedialab.dev</a></p>
           <p class="fallback" id="form-copied"></p>
         </div>

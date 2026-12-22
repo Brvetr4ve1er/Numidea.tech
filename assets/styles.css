@@ -829,6 +829,14 @@ html[dir="rtl"] .field :is(input,textarea){font-family:var(--font-ar-body)}
 .form-note{font-family:var(--font-body);font-size:var(--t-small);line-height:1.55;color:var(--muted);margin-top:var(--s-4);max-width:34em}
 .form-success:focus{outline:none}
 .form-success{display:none;padding:var(--s-7) 0}
+.form-ref{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-2) var(--s-3);margin-top:var(--s-4)}
+.form-ref[hidden]{display:none}
+.form-success .form-ref span{font-family:var(--font-mono);font-size:var(--t-small);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.form-success .form-ref b{font-family:var(--font-mono);font-size:var(--t-title);color:var(--teal-text);letter-spacing:.04em}
+.form-success .form-ref small{flex-basis:100%;font-family:var(--font-body);font-size:var(--t-small);color:var(--muted)}
+.form-success.is-sent #form-copy,.form-success.is-sent .fb-mail{display:none}
+.hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#contact-form [type="submit"][aria-busy="true"]{opacity:.6;pointer-events:none}
 /* the sent message rises into place (500), and the seal is stamped on it
    three eighths of a beat later (250, below) */
 .form-success.show{display:block}
