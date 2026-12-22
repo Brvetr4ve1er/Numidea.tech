@@ -287,3 +287,15 @@
   if (d.querySelector('.navbar')) { if (!w.nlbFxL) { w.nlbFxL = 1; js(); } return; }
   w.addEventListener('load', function () { (w.requestIdleCallback || setTimeout)(go, { timeout: 2e3 }); });
 })(document, window, document.currentScript);
+
+/* The passeport (2026-12-21, assets/passeport.js): the progress saved on the server behind a code. Loaded at idle on a
+   page with a [data-passeport] panel, or on any page once this device keeps a code ('numidea-passeport'), so the save
+   follows wherever the visitor plays. Same ?v= as this file. */
+(function (d, w, m) {
+  var has = false;
+  try { has = !!w.localStorage.getItem('numidea-passeport'); } catch (x) {}
+  if (!m || (!has && !d.querySelector('[data-passeport]'))) return;
+  var go = function () { if (w.nlPpL) return; w.nlPpL = 1; var s = d.createElement('script'); s.src = m.src.replace(/carry\.js/, 'passeport.js'); s.defer = true; d.head.appendChild(s); };
+  if (d.readyState === 'complete') (w.requestIdleCallback || setTimeout)(go, { timeout: 2e3 });
+  else w.addEventListener('load', function () { (w.requestIdleCallback || setTimeout)(go, { timeout: 2e3 }); });
+})(document, window, document.currentScript);

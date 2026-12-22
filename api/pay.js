@@ -66,7 +66,7 @@ export function limited(ip, now = Date.now(), store = hits) {
 }
 export const visitor = (req) => String(req.headers['x-real-ip'] || (req.headers['x-forwarded-for'] || '').split(',')[0] || '').trim();
 
-const allowedOrigin = (o) => {
+export const allowedOrigin = (o) => {
   if (!o) return false;
   try {
     const h = new URL(o).hostname;

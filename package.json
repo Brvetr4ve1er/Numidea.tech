@@ -49,6 +49,7 @@
     "chat:live": "node scripts/chat-live.mjs",
     "chat:face": "node scripts/chat-face-test.mjs",
     "pay:test": "node scripts/pay-test.mjs",
+    "passeport:test": "node scripts/passeport-test.mjs",
     "cloudflare": "node scripts/build-cloudflare.mjs",
     "cloudflare:test": "node scripts/cloudflare/test.mjs",
     "pay:link": "node scripts/pay-link.mjs",
