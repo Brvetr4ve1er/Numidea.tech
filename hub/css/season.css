@@ -102,7 +102,7 @@ html[lang="ar"] :is(.s1-head__k,.s1-side__h,.s1-page__n){font-size:var(--fs-micr
 .s1-manual{display:none}
 @media print{
   body.s1-printing>*:not(main),body.s1-printing main>*:not(.s1-manual){display:none!important}
-  body.s1-printing .s1-manual{display:block;color:#000;background:#fff}
+  body.s1-printing .s1-manual{display:block;color:#000;background:var(--nl-white)}
   .s1-manual h2{font-size:20pt;margin:0 0 4pt}
   .s1-manual h3{font-size:14pt;margin:12pt 0 4pt}
   .s1-manual h4{font-size:11pt;margin:8pt 0 2pt}

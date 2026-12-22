@@ -28,6 +28,18 @@ between you and the people typing the code.
 
 ---
 
+## The design console
+
+`npm run console`, then http://localhost:4180/tools/design-console/. The real pages on a canvas (desktop, tablet,
+phone; FR, EN, AR), every element selectable: spacing by hand or by handle, layout, type, colours, any CSS property,
+the words, the order of the sections, the markup, whole files. Each edit is written straight into its source file and
+can be undone; an edit made in another editor shows on the canvas. It needs Node only, no install. Before a commit,
+**Finish** runs tokens, first, bump, build and check (`first` needs `npm ci && npx playwright install chromium`).
+`npm run tokens:link` turns hand-typed values that equal a token into that token; `npm run console:test` proves the
+round trip. Nothing of it is published (scripts/design-console.mjs says how it works).
+
+---
+
 ## This repository — the landing page
 
 A **static site**: hand-written HTML, CSS and vanilla JavaScript, no framework and

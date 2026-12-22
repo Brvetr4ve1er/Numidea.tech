@@ -45,19 +45,7 @@
      delay and stagger is a whole number of its eighths (83 ms), and letters,
      characters and long rows step by sixteenths (42 ms), so motions that
      start together land together. Four curves, one per job. */
-  --m-beat:667ms;
-  --m-press:83ms;    /* 1/8: a press */
-  --m-step:83.333ms;     /* 1/8: one step of a stagger (three at most) */
-  --m-quick:167ms;   /* 1/4: something small leaving */
-  --m-hover:250ms;   /* 3/8: answering the pointer or focus; a panel leaving */
-  --m-enter:333ms;   /* 1/2: a panel, menu, sheet or dialog arriving */
-  --m-reveal:500ms;  /* 3/4: a block arriving on scroll, a slide, the page lift */
-  --m-draw:1000ms;   /* 1 1/2: a picture drawing itself */
-  --m-bar:2667ms;    /* 4 beats: the longest single piece (the sting) */
-  --m-ease-enter:cubic-bezier(.16,1,.3,1);  /* arriving, answering */
-  --m-ease-exit:cubic-bezier(.5,0,.75,0);   /* leaving */
-  --m-ease-move:cubic-bezier(.87,0,.13,1);  /* crossing the screen: wipes, the lift, slides */
-  --m-ease-snap:steps(1,end);               /* hard cuts: drawn frames, the night cut */
+  /* the --m-* values themselves are tokens: assets/tokens.css, copied above */
   --m-edge:var(--nl-ink);
   --ease:var(--m-ease-enter);
 
@@ -101,12 +89,8 @@ html[lang="ar"]{--fs-micro:.8125rem}
 :root{
   --f-cond:"Archivo Condensed","Archivo","Arial Narrow",sans-serif;
   --f-wide:"Archivo Expanded","Archivo","Arial Black",sans-serif;
-  --fs-micro:.75rem;--fs-label:.75rem;--fs-small:.875rem;--fs-body:1rem;--fs-lead:1.25rem;--fs-h4:1.5rem;
-  --fs-h3:clamp(1.75rem,1.45rem + .9vw,2.375rem);--fs-h2:clamp(2.5rem,1.7rem + 2.8vw,4.25rem);--fs-h1:clamp(3.5rem,2.2rem + 5vw,7rem);
   --fs-index:clamp(3.5rem,2rem + 6vw,8rem);
-  --lh-disp:.9;--lh-head:1;--lh-ui:1.2;--lh-body:1.55;
   /* micro is the site's 12 px floor (13 px in Arabic): 11 px failed the small-text gate on the shelf, 2026-11-26 */
-  --tr-disp:0;--tr-ui:.04em;--tr-label:.14em;
 }
 :root:lang(ar){
   --f-cond:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;
@@ -190,7 +174,7 @@ button{font:inherit;color:inherit}
 .st-preview :focus-visible,.st-lab :focus-visible,.st-est__src :focus-visible,.st-contact :focus-visible{outline-color:var(--cream)}
 [hidden]{display:none!important}
 .st-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.st-skip{position:absolute;inset-inline-start:8px;top:8px;transform:translateY(calc(-100% - 16px));z-index:120;padding:12px 16px;background:var(--ink);color:var(--cream);font-family:var(--f-mono);font-size:var(--t-mono);text-decoration:none}
+.st-skip{position:absolute;inset-inline-start:8px;top:8px;transform:translateY(calc(-100% - 16px));z-index:120;padding:var(--s-3) var(--s-4);background:var(--ink);color:var(--cream);font-family:var(--f-mono);font-size:var(--t-mono);text-decoration:none}
 .st-skip:focus{transform:none}
 @media (prefers-reduced-motion:no-preference) {
   .st-skip{transition:transform var(--m-hover) var(--m-ease-enter)}
@@ -219,7 +203,7 @@ button{font:inherit;color:inherit}
 .st-label{font-family:var(--f-mono);font-size:var(--t-label);line-height:1.4;letter-spacing:.14em;color:var(--muted)}
 .st-label--red{color:var(--red-text)}
 :lang(ar) .st-label,:lang(ar) .st-kick,:lang(ar) .st-btn,:lang(ar) .st-nav__links a,:lang(ar) .st-nav__cta{letter-spacing:0}
-.st-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px;margin-bottom:44px;position:relative}
+.st-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px var(--s-7);margin-bottom:44px;position:relative}
 .st-head__main{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px}
 /* one switch at 960 (the owner's scale, 2026-11-29): from 960 the lead stands beside the title at every width (it used to
    drop under it wherever 560 + 48 + 340px did not fit, about 1030px, inside the desktop band); under 960 it wraps as before */
@@ -255,7 +239,7 @@ button{font:inherit;color:inherit}
 section[id],.st-case,[id^="case-"]{scroll-margin-top:80px}
 /* a section of the Studio lands with its heading under the bar, not its top padding (2026-11-23: the nav, the sheet and a deep link) */
 :root:not([data-ui]) main>.st-sec[id]{scroll-margin-top:calc(96px - var(--sec-y))}
-.st-nav__in{display:flex;align-items:center;gap:20px;padding-block:12px}
+.st-nav__in{display:flex;align-items:center;gap:20px;padding-block:var(--s-3)}
 /* the wordmark is set in Archivo, in every language (the display face swaps to
    Reem Kufi under Arabic; a name does not): NUMIDEA ink, LABS red */
 .st-wm{display:inline-flex;align-items:center;gap:10px;min-height:44px;flex:none;color:var(--ink);text-decoration:none}
@@ -263,14 +247,14 @@ section[id],.st-case,[id^="case-"]{scroll-margin-top:80px}
 .st-wm__l{color:var(--red-text)}
 .st-wm__kana{display:none;font-family:var(--f-jp);font-weight:700;font-size:var(--fs-label);color:var(--red-text);white-space:nowrap}
 .st-nav__links{display:none;gap:6px;margin-inline-start:auto}
-.st-nav__links a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 8px;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.st-nav__links a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 var(--s-2);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
 .st-nav__links a:hover{color:var(--red-text)}
 .st-lang{display:flex;flex:none;margin-inline-start:auto;border:2px solid var(--ink)}
-.st-lang button{min-width:44px;min-height:44px;padding:0 8px;border:0;background:transparent;color:var(--ink);font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;font-size:var(--t-mono);cursor:pointer}
+.st-lang button{min-width:44px;min-height:44px;padding:0 var(--s-2);border:0;background:transparent;color:var(--ink);font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;font-size:var(--t-mono);cursor:pointer}
 .st-lang .ayn{width:1.2em;height:1.2em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .st-lang button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
 .st-lang button[aria-busy="true"]{opacity:.6}
-.st-nav__cta{display:none;align-items:center;flex:none;min-height:44px;padding:0 16px;background:var(--ink);color:var(--cream);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background-color var(--m-hover) var(--m-ease-enter)}
+.st-nav__cta{display:none;align-items:center;flex:none;min-height:44px;padding:0 var(--s-4);background:var(--ink);color:var(--cream);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background-color var(--m-hover) var(--m-ease-enter)}
 .st-nav__cta:hover{background:var(--red)}
 @media (min-width:600px) {
   .st-nav__cta{display:inline-flex}
@@ -278,8 +262,8 @@ section[id],.st-case,[id^="case-"]{scroll-margin-top:80px}
 /* the tablet band (2026-11-28, mobile pass B: the button shows from 600, the band's one switch, not 680): the bar's
    spacing steps down so the wordmark, the language switch, the button and Menu hold one row at 600 in all three languages */
 @media (min-width:600px) and (max-width:959.98px) {
-  .st-nav__in{gap:12px}
-  .st-nav__cta{padding:0 12px;letter-spacing:.06em}
+  .st-nav__in{gap:var(--s-3)}
+  .st-nav__cta{padding:0 var(--s-3);letter-spacing:.06em}
 }
 /* the six links, the language switch and the button need about 1130px of bar (the kana, 70px more, from 1200): below that a Menu button opens them as a sheet (the bar overflowed 138px at 1024; the iPad Pro's 1194 landscape had no navigation) */
 @media (min-width:1160px) {
@@ -327,7 +311,7 @@ html[lang="ar"] .st-hero__mark,html[lang="ar"] .st-lab__mark{font-family:"Aref R
   :root{--t-hero:clamp(2.5rem,min(7.2vw,(100svh - 74px) * .11),7rem)}
 }
 .st-chain .st-label{letter-spacing:.18em}
-.st-chip{padding:10px 16px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--f-disp);font-weight:800;font-size:clamp(.875rem,1.3vw,1rem);text-transform:uppercase;white-space:nowrap;text-decoration-color:var(--red);text-decoration-thickness:3px;transition:transform var(--m-beat) var(--m-ease-enter),opacity var(--m-beat) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter),border-color var(--m-hover) var(--m-ease-enter),text-decoration-color var(--m-hover) var(--m-ease-enter)}
+.st-chip{padding:10px var(--s-4);border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--f-disp);font-weight:800;font-size:clamp(.875rem,1.3vw,1rem);text-transform:uppercase;white-space:nowrap;text-decoration-color:var(--red);text-decoration-thickness:3px;transition:transform var(--m-beat) var(--m-ease-enter),opacity var(--m-beat) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter),border-color var(--m-hover) var(--m-ease-enter),text-decoration-color var(--m-hover) var(--m-ease-enter)}
 :lang(ar) .st-chip{text-transform:none}
 /* ---------------- the pose actors (hub/app.js 3) ---------------- */
 .st-actor{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer}
@@ -337,22 +321,22 @@ html[lang="ar"] .st-hero__mark,html[lang="ar"] .st-lab__mark{font-family:"Aref R
 .st-actor.b img[data-pf="b"]{opacity:1}
 .st-actor::after{content:"";position:absolute;left:12%;right:12%;bottom:-5px;height:10px;border-radius:50%;background:rgba(33,30,27,.22);z-index:-1}
 /* ---------------- 03 services ---------------- */
-.st-grid{display:grid;gap:24px}
+.st-grid{display:grid;gap:var(--s-5)}
 .st-svc{position:relative;display:flex;flex-direction:column;background:var(--floor);border:2px solid var(--ink);box-shadow:var(--shadow);transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter)}
 .st-svc:focus-within{transform:translate(-3px,-3px);box-shadow:calc(var(--drop-6) + var(--drop-3)) calc(var(--drop-6) + var(--drop-3)) 0 var(--red)}
 @media (hover:hover) {
   .st-svc:hover{transform:translate(-3px,-3px);box-shadow:calc(var(--drop-6) + var(--drop-3)) calc(var(--drop-6) + var(--drop-3)) 0 var(--red)}
 }
-.st-svc__bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--ink);color:var(--cream);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.18em}
+.st-svc__bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:var(--s-3) var(--s-4);background:var(--ink);color:var(--cream);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.18em}
 .st-svc__kanji{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--red);font-family:var(--f-jp);font-weight:900;font-size:var(--fs-body);letter-spacing:0}
 .st-svc__img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-block:2px solid var(--ink);background:var(--floor)}
 .st-pos-desk3s{object-position:72% 40%}
-.st-svc__body{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px 18px 22px}
+.st-svc__body{flex:1;display:flex;flex-direction:column;gap:var(--s-3);padding:20px 18px 22px}
 .st-svc__body > p:not(.st-label){font-size:var(--t-card);line-height:1.55}
 .st-svc__body .st-label{letter-spacing:.16em;margin-top:6px}
 /* three or four narrow cards: "AUTOMATISATION" is 282px at 28px and 302px at 30px, past the card at 1024 and 1440 */
 .st-svc__body .st-h3{font-size:var(--fs-h4);overflow-wrap:anywhere}
-.st-plus{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.st-plus{display:flex;flex-direction:column;gap:var(--s-2);margin-top:var(--s-1)}
 .st-plus li{display:flex;gap:10px;font-size:var(--t-small);line-height:1.4}
 .st-plus li::before{content:"+";flex:none;font-family:var(--f-mono);font-weight:600;color:var(--red-text)}
 .st-proc-card__now .st-label{letter-spacing:.16em}
@@ -375,7 +359,7 @@ html[lang="ar"] .st-hero__mark,html[lang="ar"] .st-lab__mark{font-family:"Aref R
 .st-est .st-label{color:var(--muted);letter-spacing:.18em}
 .st-est button:disabled{cursor:default}
 .st-est input[type="range"]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor:pointer}
-.st-rc__title{display:flex;flex-direction:column;gap:4px;padding-bottom:12px;padding-inline-end:72px;border-bottom:2px dashed var(--line);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.18em;color:var(--muted)}
+.st-rc__title{display:flex;flex-direction:column;gap:var(--s-1);padding-bottom:var(--s-3);padding-inline-end:72px;border-bottom:2px dashed var(--line);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.18em;color:var(--muted)}
 .st-rc__title b{font-family:"Archivo",sans-serif;font-weight:900;font-size:var(--fs-lead);letter-spacing:.06em;color:var(--ink)}
 /* the wordmark is Latin (dir=ltr) inside an Arabic head: it hangs from the head's start (the right) and, when a word
    is wider than the head, runs into the seal's room at the end (the left), as it does in French, never past the card's edge */
@@ -396,8 +380,8 @@ html[lang="ar"] .st-hero__mark,html[lang="ar"] .st-lab__mark{font-family:"Aref R
 .st-rc tbody.is-print tr:nth-child(2){animation-delay:var(--m-step)}
 .st-rc tbody.is-print tr:nth-child(3){animation-delay:calc(var(--m-step) * 2)}
 .st-rc tbody.is-print tr:nth-child(n+4){animation-delay:calc(var(--m-step) * 3)}
-.st-est__meta{display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:12px;border-top:2px dashed var(--line);font-family:var(--f-mono);font-size:var(--t-mono);letter-spacing:.08em}
-.st-est__line{font-size:var(--fs-lead);padding-bottom:12px}
+.st-est__meta{display:flex;flex-wrap:wrap;gap:var(--s-3) 28px;padding-top:var(--s-3);border-top:2px dashed var(--line);font-family:var(--f-mono);font-size:var(--t-mono);letter-spacing:.08em}
+.st-est__line{font-size:var(--fs-lead);padding-bottom:var(--s-3)}
 .st-radio__vol .st-label{color:var(--muted)}
 .st-reel--dark .st-label,.st-reel--dark .st-reel__lead{color:var(--on-dark-2)}
 .st-reel--dark .st-reel__b{border-color:var(--cream);box-shadow:var(--drop-6) var(--drop-6) 0 var(--red)}
@@ -425,7 +409,7 @@ html[lang="ar"] .st-hero__mark,html[lang="ar"] .st-lab__mark{font-family:"Aref R
 .st-ls__panel[hidden]{display:none}
 .st-ls__panel :focus-visible,.st-ls__panel:focus-visible{outline-color:var(--red-text)}
 .st-ls__panel .st-label{color:var(--red-text)}
-.st-ls__panel + .st-ls__panel{margin-top:16px}
+.st-ls__panel + .st-ls__panel{margin-top:var(--s-4)}
 @media (prefers-reduced-motion:no-preference) {
   .st-ls__panel.is-slide:not([hidden]){animation:m-slide var(--m-enter) var(--m-ease-enter) both}
   [dir="rtl"] .st-ls__panel{--dir-k:-1}
@@ -439,23 +423,23 @@ html[lang="ar"] .st-hero__mark,html[lang="ar"] .st-lab__mark{font-family:"Aref R
 .st-ls__h{margin:0;font-family:var(--f-disp);font-weight:900;font-size:var(--t-h3);line-height:1.05;letter-spacing:-.01em}
 .st-ls__d{font-size:var(--t-body);line-height:1.5;max-width:68ch}
 .st-pick{display:flex;flex-direction:column;gap:14px}
-.st-pick__bs{display:flex;flex-wrap:wrap;gap:10px 12px;padding:0 3px 3px 0}
+.st-pick__bs{display:flex;flex-wrap:wrap;gap:10px var(--s-3);padding:0 3px 3px 0}
 html:not(.js) .st-pick__bs,html:not(.js) .st-ls__q{display:none}
-.st-pick__b{min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:var(--drop-3) var(--drop-3) 0 var(--ink);font-family:var(--f-body);font-weight:600;font-size:var(--t-small);line-height:1.2;cursor:pointer;transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter)}
+.st-pick__b{min-height:44px;padding:var(--s-2) 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:var(--drop-3) var(--drop-3) 0 var(--ink);font-family:var(--f-body);font-weight:600;font-size:var(--t-small);line-height:1.2;cursor:pointer;transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter)}
 @media (hover:hover) {
   .st-pick__b:not([aria-pressed="true"]):hover{background:var(--cream);box-shadow:var(--drop-4) var(--drop-4) 0 var(--red)}
 }
 .st-pick__b[aria-pressed="true"]{background:var(--ink);color:var(--cream);box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
 .st-pick__ps{min-height:5.4em}
-.st-pick__p{padding:14px 16px;border-inline-start:4px solid var(--teal);background:rgba(35,102,96,.08);font-size:var(--t-card);line-height:1.55;max-width:74ch}
+.st-pick__p{padding:14px var(--s-4);border-inline-start:4px solid var(--teal);background:rgba(35,102,96,.08);font-size:var(--t-card);line-height:1.55;max-width:74ch}
 .st-pick__p[hidden]{display:none}
 .st-pick__p + .st-pick__p{margin-top:10px}
-.st-pick__k{display:block;margin-bottom:4px;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text)}
+.st-pick__k{display:block;margin-bottom:var(--s-1);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text)}
 html.js .st-pick__k{display:none}
 .st-calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 36px;align-items:start}
 .st-calc__r{width:100%;height:44px;margin:0;accent-color:var(--red);cursor:pointer}
 /* the question */
-.st-ls__q{display:flex;flex-direction:column;gap:12px;padding-top:18px;border-top:2px dashed var(--line)}
+.st-ls__q{display:flex;flex-direction:column;gap:var(--s-3);padding-top:18px;border-top:2px dashed var(--line)}
 :lang(ar) .st-ls__title,:lang(ar) .st-mny__kitk{letter-spacing:0;line-height:1.2}
 :lang(ar) .st-pick__k{letter-spacing:0}
 /* ---------------- 08 tech ---------------- */
@@ -467,7 +451,7 @@ html.js .st-pick__k{display:none}
 @media (max-width:959.98px) {
   .st-tcard > .st-label{padding-inline-end:0}
 }
-.st-cases{display:flex;flex-direction:column;gap:48px}
+.st-cases{display:flex;flex-direction:column;gap:var(--s-7)}
 /* The cases' shared shell. Each case is <section class="st-case
    case-<slug>"> and sets its own palette and faces on its scope
    (hub/css/case-<slug>.css: --c-bg, --c-dark, --c-fg, --c-muted, --c-line,
@@ -528,7 +512,7 @@ html.js .st-pick__k{display:none}
 .st-lb__nav--next{inset-inline-end:8px}
 .st-lb__nav:hover,.st-lb__x:hover{background:var(--red);color:var(--cream)}
 :lang(ar) .st-lb__nav span{display:inline-block;transform:scaleX(-1)}
-.st-lb__cap{margin:0;padding:12px 16px;min-height:52px;box-sizing:border-box;color:var(--cream);letter-spacing:.14em;text-align:start}
+.st-lb__cap{margin:0;padding:var(--s-3) var(--s-4);min-height:52px;box-sizing:border-box;color:var(--cream);letter-spacing:.14em;text-align:start}
 .st-lb:focus-visible,.st-lb :focus-visible{outline:3px solid var(--cream);outline-offset:2px}
 /* the viewer opens in 333 ms and leaves a step quicker (167 ms): the
    script closes it at once (focus goes back, the page is live again) and
@@ -555,7 +539,7 @@ html.js .st-pick__k{display:none}
 @media (max-width:599.98px) {
   .st-diary__modes .st-label{letter-spacing:.04em}
 }
-.st-founder__floorl{position:absolute;top:0;inset-inline-start:14px;translate:0 -55%;margin:0;padding:0 8px;background:var(--paper);color:var(--ink-2);letter-spacing:.14em}
+.st-founder__floorl{position:absolute;top:0;inset-inline-start:14px;translate:0 -55%;margin:0;padding:0 var(--s-2);background:var(--paper);color:var(--ink-2);letter-spacing:.14em}
 @media (min-width:960px) {
   .st-founder__poster .st-head{position:relative;z-index:2;align-self:center;justify-self:start;max-width:50%;margin:0;padding-left:clamp(40px,5.6vw,88px);padding-bottom:44px}
 }
@@ -596,8 +580,8 @@ html.js .st-pick__k{display:none}
    the name and the line, the links across, the rights and the seal (the five-column row it had at 1100 and
    wider squeezed the line to one word a line, 2026-11-18). */
 .st-foot__in{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;border:2px solid var(--ink)}
-.st-foot__in>*{display:flex;align-items:center;padding:16px 22px;border-inline-start:1px solid var(--ink);min-width:0}
-.st-foot__in>.st-foot__ok{position:absolute;top:0;inset-inline-start:14px;transform:translateY(-52%);padding:0 8px;border:0;background:var(--paper);font-size:var(--t-label);color:var(--ink);letter-spacing:.14em}
+.st-foot__in>*{display:flex;align-items:center;padding:var(--s-4) 22px;border-inline-start:1px solid var(--ink);min-width:0}
+.st-foot__in>.st-foot__ok{position:absolute;top:0;inset-inline-start:14px;transform:translateY(-52%);padding:0 var(--s-2);border:0;background:var(--paper);font-size:var(--t-label);color:var(--ink);letter-spacing:.14em}
 .st-foot__in>.st-wm{border-inline-start:0}
 .st-wm--foot .st-wm__t{font-size:var(--fs-h4)}
 .st-wm--foot .st-wm__kana{display:inline}
@@ -611,15 +595,15 @@ html.js .st-pick__k{display:none}
 .st-foot__in>.st-wm,.st-foot__in>.st-foot__line{grid-row:1}
 .st-foot__in>.st-foot__links{grid-column:1/-1;grid-row:2;border-inline-start:0;border-block:1px solid var(--ink)}
 .st-foot__in>.st-foot__rights{grid-column:1/3;grid-row:3}
-.st-foot__in>.st-foot__seal{grid-column:3;grid-row:3;margin:12px 22px}
+.st-foot__in>.st-foot__seal{grid-column:3;grid-row:3;margin:var(--s-3) 22px}
 @media (max-width:599.98px) {
   .st-foot__in{grid-template-columns:1fr auto}
-  .st-foot__in>*{padding:14px 16px}
+  .st-foot__in>*{padding:14px var(--s-4)}
   .st-foot__in>.st-wm{grid-column:1;grid-row:1;flex-wrap:wrap;gap:0 10px}
   .st-foot__in>.st-wm .st-wm__t{white-space:nowrap}
-  .st-foot__in>.st-foot__seal{grid-column:2;grid-row:1;margin:12px 16px;padding:0}
+  .st-foot__in>.st-foot__seal{grid-column:2;grid-row:1;margin:var(--s-3) var(--s-4);padding:0}
   .st-foot__in>.st-foot__line{grid-column:1/-1;grid-row:2;border-inline-start:0;border-top:1px solid var(--ink)}
-  .st-foot__in>.st-foot__links{grid-row:3;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:0 12px}
+  .st-foot__in>.st-foot__links{grid-row:3;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:0 var(--s-3)}
   .st-foot__in>.st-foot__links a{justify-content:flex-start}
   .st-foot__in>.st-foot__links{border-bottom:0}
   .st-foot__in>.st-foot__rights{grid-column:1/-1;grid-row:4;border-top:1px solid var(--ink)}
@@ -726,8 +710,8 @@ html:active-view-transition .st-sting,html:active-view-transition .st-sting *{an
 .st-doors__premise{font-family:var(--f-body);font-weight:400;font-size:var(--t-lead);line-height:1.55;letter-spacing:0;max-width:34em;color:var(--ink-2)}
 .st-bay__plate > *{margin:0}
 /* the game's rank on the Studio pages (2026-11-27, hub/app.js [data-game-badge]): the Librairie's hex seal, navy, and one line */
-.st-grank{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;padding:4px 14px 4px 4px;border:2px solid var(--ink);border-radius:14px;max-width:100%;background:var(--cream);color:var(--ink);font-weight:700;font-size:var(--fs-small);line-height:1.25;text-decoration:none;box-shadow:var(--drop-3) var(--drop-3) 0 var(--ink)}
-[dir="rtl"] .st-grank{padding:4px 4px 4px 14px}
+.st-grank{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;padding:var(--s-1) 14px var(--s-1) var(--s-1);border:2px solid var(--ink);border-radius:14px;max-width:100%;background:var(--cream);color:var(--ink);font-weight:700;font-size:var(--fs-small);line-height:1.25;text-decoration:none;box-shadow:var(--drop-3) var(--drop-3) 0 var(--ink)}
+[dir="rtl"] .st-grank{padding:var(--s-1) var(--s-1) var(--s-1) 14px}
 .st-grank[hidden]{display:none}
 .st-grank__seal{position:relative;display:grid;place-items:center;flex:none;width:34px;height:38px;background:var(--nl-amber);color:var(--nl-on-navy);font:900 var(--fs-body)/1 "Archivo","Arial Black",sans-serif;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 /* the seal's amber rim (its navy face inset 2px), as on the Librairie's chip and card */
@@ -748,7 +732,7 @@ html:not(.motion-off) .st-grank{transition:translate 120ms ease-out,box-shadow 1
 .st-bay:is(:has(.st-bay__art:hover),:has(.st-bay__go:hover),:has(.st-bay__go:focus-visible),.is-going) .st-arw{translate:6px 0;transition:translate var(--m-hover) var(--m-ease-enter)}
 [dir="rtl"] .st-bay:is(:has(.st-bay__art:hover),:has(.st-bay__go:hover),:has(.st-bay__go:focus-visible),.is-going) .st-arw{translate:-6px 0}
 @media (max-width:599.98px) {
-  .st-doors .st-head{margin-bottom:12px;row-gap:14px}
+  .st-doors .st-head{margin-bottom:var(--s-3);row-gap:14px}
   .st-doors__premise{font-size:var(--fs-body);line-height:1.5}
 }
 @media (max-width:359px) {
@@ -763,8 +747,8 @@ html:not(.motion-off) .st-grank{transition:translate 120ms ease-out,box-shadow 1
   .st-nav__links .st-nav__world{display:inline-flex}
 }
 .st-nav__links .st-nav__world:hover{background:var(--red);color:var(--cream)}
-.st-menu__g{grid-column:1 / -1;padding:20px 0 8px;color:var(--muted)}
-.st-menu__g--night{margin-top:12px;padding-top:24px;border-top:2px solid var(--ink);color:var(--red-text)}
+.st-menu__g{grid-column:1 / -1;padding:20px 0 var(--s-2);color:var(--muted)}
+.st-menu__g--night{margin-top:var(--s-3);padding-top:var(--s-5);border-top:2px solid var(--ink);color:var(--red-text)}
 .st-menu__nav a.st-menu__world{font-size:clamp(1.5rem,7vw,2.375rem);min-height:56px}
 .st-skip--b{inset-inline-start:8px}
 .st-start__go a[dir="ltr"],.st-proj__see a[dir="ltr"]{text-transform:none}
@@ -774,7 +758,7 @@ html:not(.motion-off) .st-grank{transition:translate 120ms ease-out,box-shadow 1
 @media (hover:hover) {
   .st-proj__see a:hover{background:var(--ink);color:var(--cream)}
 }
-.st-proj__see{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.st-proj__see{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);margin-top:6px}
 /* ---------------- reduced motion ----------------
    No transition, no transform that moves on its own; the sting is never
    inserted (nor its cover, nor its replay control), the rig and the actors
@@ -803,7 +787,7 @@ main:focus{outline:none}
 .st-menu[open]{display:flex}
 .st-menu::backdrop{background:var(--paper)}
 .st-menu :focus-visible{outline-color:var(--red)}
-.st-menu__top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px var(--gx);padding-top:max(10px,env(safe-area-inset-top));border-bottom:2px solid var(--ink)}
+.st-menu__top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);min-height:64px;padding:10px var(--gx);padding-top:max(10px,env(safe-area-inset-top));border-bottom:2px solid var(--ink)}
 .st-menu__x{width:44px;height:44px;padding:0;border:2px solid var(--ink);background:transparent;font-size:var(--fs-lead);line-height:1;cursor:pointer}
 .st-menu__x:active{background:var(--ink);color:var(--cream)}
 /* the links scroll inside the sheet and its foot (the language, the Aperçu, WhatsApp) stays in view (2026-11-23) */
@@ -817,11 +801,11 @@ main:focus{outline:none}
 .st-menu__nav a.st-menu__home{min-height:56px;font-size:clamp(1.25rem,6vw,1.75rem)}
 [dir="rtl"] .st-menu__home .st-menu__n{display:inline-block;transform:scaleX(-1)}
 .st-menu__n[lang="ja"]{font-family:var(--f-jp);font-size:var(--fs-body);font-weight:900;letter-spacing:0}
-.st-menu__nav a{display:flex;align-items:baseline;gap:16px;min-height:64px;padding:12px 0;border-bottom:2px solid var(--ink);font-family:var(--f-disp);font-weight:900;font-size:clamp(1.75rem,9vw,3.5rem);line-height:1.05;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.st-menu__nav a{display:flex;align-items:baseline;gap:var(--s-4);min-height:64px;padding:var(--s-3) 0;border-bottom:2px solid var(--ink);font-family:var(--f-disp);font-weight:900;font-size:clamp(1.75rem,9vw,3.5rem);line-height:1.05;text-transform:uppercase;text-decoration:none;color:var(--ink)}
 .st-menu__nav a:active{color:var(--red-text)}
 .st-menu__n{flex:none;min-width:2ch;font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;letter-spacing:.1em;color:var(--red-text)}
 :lang(ar) .st-menu__nav a{text-transform:none;line-height:1.3}
-.st-menu__foot{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:20px var(--gx);padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.st-menu__foot{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3);padding:20px var(--gx);padding-bottom:max(20px,env(safe-area-inset-bottom))}
 .st-menu__foot .st-lang{margin:0}
 .st-menu__foot .st-btn{flex:1 1 200px}
 @media (max-height:500px) {
@@ -841,7 +825,7 @@ main:focus{outline:none}
   @starting-style{.st-menu[open]::backdrop{opacity:0}}
 }
 @media (max-width:599.98px) {
-  .st-dock .st-btn{flex:1;min-height:48px;padding:0 12px;box-shadow:none}
+  .st-dock .st-btn{flex:1;min-height:48px;padding:0 var(--s-3);box-shadow:none}
   .st-foot{padding-bottom:calc(36px + 68px + env(safe-area-inset-bottom))}
   /* a control reached with Tab scrolls clear of the dock, and in the console clear of its live total too (FOCUS-hub-390) */
   html{scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -856,7 +840,7 @@ main:focus{outline:none}
   .st-kick{gap:12px;letter-spacing:.14em}
   .st-seal{width:36px;height:36px;font-size:var(--fs-lead)}
   /* 19 px bold stays large text (3:1), 18 px would need 4.5:1 */
-  .st-btn{letter-spacing:.1em;padding:0 16px}
+  .st-btn{letter-spacing:.1em;padding:0 var(--s-4)}
   .st-label{letter-spacing:.1em}
   /* the labels that carry a fact (a duration, a delay, the hours) read at 13px, not as fine print */
   .st-svc__body .st-label,.st-chain .st-label,.st-label--dark,.st-est__meta,.st-proj__lang{font-size:var(--fs-small);letter-spacing:.06em}
@@ -867,7 +851,7 @@ main:focus{outline:none}
    techs 3, process 5, makes 3) stack. Width only (the « phone on its side » case was an orientation rule). */
 .st-rowbar{display:none}
 @media (max-width:599px) {
-  :is(.st-lab__grid,.st-diary__grid,.st-proj__strip--posters,.st-be__grid) + .st-rowbar{display:flex;align-items:center;gap:12px;margin-top:6px;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.1em;color:var(--muted)}
+  :is(.st-lab__grid,.st-diary__grid,.st-proj__strip--posters,.st-be__grid) + .st-rowbar{display:flex;align-items:center;gap:var(--s-3);margin-top:6px;font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.1em;color:var(--muted)}
   .st-rowbar__n{flex:none;min-width:5ch;font-variant-numeric:tabular-nums}
   .st-rowbar__p{flex:1;height:4px;background:var(--line);position:relative;overflow:hidden}
   .st-rowbar__p i{position:absolute;inset:0;background:var(--red);transform-origin:left center;transform:scaleX(var(--p,0))}
@@ -878,11 +862,11 @@ main:focus{outline:none}
 @media (max-width:599px) {
   .st-svc{box-shadow:var(--shadow-s)}
   .st-svc__bar{padding:10px 14px}
-  .st-svc__body{padding:14px 14px 8px;gap:8px}
+  .st-svc__body{padding:14px 14px var(--s-2);gap:var(--s-2)}
   .st-svc__body .st-h3{font-size:var(--fs-h4)}
   .st-svc__body > p:not(.st-label){font-size:var(--fs-body);line-height:1.5}
   .st-tcard .st-h3{font-size:var(--fs-h4)}
-  .st-chip{padding:8px 12px}
+  .st-chip{padding:var(--s-2) var(--s-3)}
 }
 @media (max-width:599px) {
   .st-case{container-type:inline-size;contain-intrinsic-size:auto 640px}
@@ -908,7 +892,7 @@ main:focus{outline:none}
 /* ---- phones, the rest of the page ---- */
 @media (max-width:599px) {
   /* the estimator */
-  .st-est{gap:36px 20px;padding:18px 12px 18px}
+  .st-est{gap:36px 20px;padding:18px var(--s-3) 18px}
   .st-est__line{font-size:var(--fs-lead);padding-bottom:0;min-width:0;overflow-wrap:anywhere}
   .st-proj{box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink);contain-intrinsic-size:auto 640px}
   .st-proj .st-rowbar{padding-inline:14px;margin:0 0 14px}
@@ -927,11 +911,11 @@ main:focus{outline:none}
   .st-lb{width:100vw;width:100dvw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;touch-action:none;overscroll-behavior:contain;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
   .st-lb[open]{display:grid}
   .st-lb > img,.st-lb--set > img{grid-column:1 / -1;grid-row:2;justify-self:center;align-self:center;max-width:100%;max-height:100%;min-height:0;min-width:0;width:auto;height:auto;object-fit:contain;-webkit-user-drag:none;user-select:none}
-  .st-lb__x{position:static;grid-column:3;grid-row:1;justify-self:end;margin:8px}
-  .st-lb__nav{position:static;grid-row:3;margin:8px}
+  .st-lb__x{position:static;grid-column:3;grid-row:1;justify-self:end;margin:var(--s-2)}
+  .st-lb__nav{position:static;grid-row:3;margin:var(--s-2)}
   .st-lb__nav--prev{grid-column:1}
   .st-lb__nav--next{grid-column:3}
-  .st-lb__cap{grid-column:2;grid-row:3;align-self:center;min-height:0;padding:6px 4px;text-align:center;font-size:var(--t-label);line-height:1.35;letter-spacing:.08em}
+  .st-lb__cap{grid-column:2;grid-row:3;align-self:center;min-height:0;padding:6px var(--s-1);text-align:center;font-size:var(--t-label);line-height:1.35;letter-spacing:.08em}
   :lang(ar) .st-lb__cap{letter-spacing:0}
   .st-lb__nav:active,.st-lb__x:active{background:var(--red);color:var(--cream)}
 }
@@ -954,7 +938,7 @@ main:focus{outline:none}
 /* (2026-11-28, mobile pass B: a height-only spacing tweak now, no orientation test; the hero keeps its band's layout) */
 @media (max-height:500px) {
   :root{--sec-y:40px;--t-hero:clamp(1.5rem,8.6vh,2.5rem);--t-h2:clamp(1.75rem,8vh,2.5rem);--t-mega:clamp(2.375rem,10vh,3.5rem);--t-body:var(--fs-body);--t-lead:var(--fs-body)}
-  .st-nav__in{padding-block:4px}
+  .st-nav__in{padding-block:var(--s-1)}
   .st-nav{position:sticky}
   section[id],.st-case,[id^="case-"]{scroll-margin-top:60px}
   .st-head{margin-bottom:22px}
@@ -964,15 +948,15 @@ main:focus{outline:none}
 @media (max-width:599px) {
   .st-mny .st-head{margin-bottom:22px}
   .st-mny__kit .st-btn{flex:1 1 100%;justify-content:center;text-align:center}
-  .st-ls{padding:16px 12px;box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink)}
-  .st-ls__panel{padding:16px 14px;gap:14px}
-  .st-pick__bs{gap:8px 9px}
-  .st-pick__b{padding:8px 11px}
-  .st-calc{grid-template-columns:minmax(0,1fr);gap:16px}
+  .st-ls{padding:var(--s-4) var(--s-3);box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink)}
+  .st-ls__panel{padding:var(--s-4) 14px;gap:14px}
+  .st-pick__bs{gap:var(--s-2) 9px}
+  .st-pick__b{padding:var(--s-2) 11px}
+  .st-calc{grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
 }
 @media (max-width:1439px) {
   .st-manual .st-nav .st-wm__kana,.st-monde .st-nav .st-wm__kana,.st-fab .st-nav .st-wm__kana,.st-nav__in:has(.cmd-bar) .st-wm__kana{display:none}
-  .st-nav__links.cmd-bar{gap:4px;margin-inline:auto 0}
+  .st-nav__links.cmd-bar{gap:var(--s-1);margin-inline:auto 0}
   .st-nav__links.cmd-bar .cmd-slab{padding:0 6px}
 }
 /* + the command bar's (2026-11-29): the kana waits for 1440 beside the doors, which close up under it */
@@ -980,7 +964,7 @@ main:focus{outline:none}
   .st-manual .st-nav__links,.st-monde .st-nav__links:not(.cmd-bar),.st-fab .st-nav__links:not(.cmd-bar){gap:2px}
 }
 .st-back{background:var(--floor);overflow:hidden}
-.st-back__in{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px}
+.st-back__in{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-5) var(--s-7)}
 .st-back__copy{display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0;max-width:46em}
 .st-back__copy .st-lead{flex:none}
 .st-back__img{flex:none;width:clamp(130px,17vw,230px);height:auto;margin-bottom:calc(var(--sec-y) * -1)}
@@ -1016,7 +1000,7 @@ main:focus{outline:none}
 .st-jeu__refs{margin:0;width:fit-content;max-width:100%;font-family:var(--f-mono);font-size:var(--t-label);color:var(--muted)}
 /* no wider than its text: the air beside it, above the question's line, is where Kūro sits */
 .st-jeu__refs a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--ink);text-underline-offset:3px}
-.st-jeu__all{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:16px;padding:16px 18px;background:var(--brass);color:var(--ink);border:2px solid var(--cream)}
+.st-jeu__all{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-5);margin-top:var(--s-4);padding:var(--s-4) 18px;background:var(--brass);color:var(--ink);border:2px solid var(--cream)}
 .st-jeu__all[hidden]{display:none}
 .st-jeu__all p{margin:0;flex:1 1 280px;font-size:var(--t-body);line-height:1.4}
 .st-jeu__all b{font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h4)}
@@ -1027,7 +1011,7 @@ main:focus{outline:none}
 }
 @media (max-width:599.98px) {
   .st-ls--jeu .st-ls__tabs{gap:6px}
-  .st-ls--jeu .st-ls__tab{padding:4px 4px 8px}
+  .st-ls--jeu .st-ls__tab{padding:var(--s-1) var(--s-1) var(--s-2)}
   .st-jeu__all .st-btn{flex:1 1 100%}
 }
 /* ---------------- "Le carnet de route": the nomad lessons (manual, 2026-11-16) ----------------
@@ -1042,12 +1026,12 @@ main:focus{outline:none}
   .st-nmd__scene img{aspect-ratio:21 / 9}
 }
 .st-ls--nmd{--brass:var(--nl-brass)}
-.st-ls--nmd .st-ls__head{align-items:center;margin-bottom:16px}
+.st-ls--nmd .st-ls__head{align-items:center;margin-bottom:var(--s-4)}
 .st-nmd__hud{margin:0;min-width:0;font-family:var(--f-mono);font-size:var(--t-mono);font-weight:600;line-height:1.5;letter-spacing:.14em;color:var(--brass)}
 :lang(ar) .st-nmd__hud,:lang(ar) .st-nmd__w{letter-spacing:0}
 .st-ls--nmd .st-ls__pass b{color:var(--brass)}
-.st-nmd__book{list-style:none;margin:0 0 22px;padding:18px 12px 14px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px 0;background:var(--cream);color:var(--ink);border:2px solid var(--cream)}
-.st-nmd__book li{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.st-nmd__book{list-style:none;margin:0 0 22px;padding:18px var(--s-3) 14px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px 0;background:var(--cream);color:var(--ink);border:2px solid var(--cream)}
+.st-nmd__book li{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:var(--s-2);text-align:center}
 .st-nmd__book li + li::before{content:"";position:absolute;top:27px;inset-inline-end:calc(50% + 34px);width:calc(100% - 68px);border-top:2px dashed var(--line)}
 /* the route from the stop before */
 .st-nmd__ring{width:56px;height:56px;display:grid;place-items:center;border:2px dashed var(--ink-2);border-radius:50%;font-family:"Archivo",sans-serif;font-weight:900;font-size:var(--fs-h4);line-height:1;color:var(--muted)}
@@ -1070,7 +1054,7 @@ main:focus{outline:none}
 .st-crs__also{margin:14px 0 22px;font-size:var(--t-small);line-height:1.5}
 .st-crs__also a,.st-bay__buy a,.st-svc__prep a,.st-svc__see a,.st-ls__more a,.st-crs__see a,.st-spec__card a,.st-fiche__est .st-fiche__go{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--red-text);font-weight:700;text-underline-offset:3px}
 .st-ls--crs .st-nmd__book,.st-ls--crs .st-ls__tabs{grid-template-columns:repeat(var(--k,8),minmax(0,1fr))}
-.st-crs .st-chip{min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--white);color:var(--ink);box-shadow:var(--drop-3) var(--drop-3) 0 var(--ink);font-family:var(--f-body);font-weight:600;font-size:var(--t-small);line-height:1.25;text-transform:none;text-align:start;white-space:normal;letter-spacing:0;cursor:pointer;transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter)}
+.st-crs .st-chip{min-height:44px;padding:var(--s-2) 14px;border:2px solid var(--ink);background:var(--white);color:var(--ink);box-shadow:var(--drop-3) var(--drop-3) 0 var(--ink);font-family:var(--f-body);font-weight:600;font-size:var(--t-small);line-height:1.25;text-transform:none;text-align:start;white-space:normal;letter-spacing:0;cursor:pointer;transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter)}
 .st-crs .st-chip[aria-pressed="true"],.st-crs .st-chip[aria-checked="true"]{background:var(--ink);color:var(--cream);box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
 .st-crs .st-chip[aria-pressed="true"]::before,.st-crs .st-chip[aria-checked="true"]::before{content:"✓\00a0"}
 .st-crs .st-chip:disabled{cursor:default;opacity:.7}
@@ -1094,7 +1078,7 @@ html.js [data-ds-has]:not(.is-on){display:none}
 .st-fiche__fine{font-size:var(--fs-label);line-height:1.45;color:var(--muted)}
 .st-fiche__est .st-rc{font-size:var(--fs-small)}
 html:not(.js) .st-fiche__raw,html:not(.js) [data-brief-copy],html:not(.js) [data-brief-print],html:not(.js) [data-brief-clear],.st-fiche__est:empty{display:none}
-.st-fiche__acts .st-btn{min-height:48px;padding:0 16px}
+.st-fiche__acts .st-btn{min-height:48px;padding:0 var(--s-4)}
 .st-fiche .st-est__seal[hidden]{display:none}
 /* by width */
 @media (max-width:959.98px) {
@@ -1106,7 +1090,7 @@ html:not(.js) .st-fiche__raw,html:not(.js) [data-brief-copy],html:not(.js) [data
 @media (max-width:419px) {
   /* the brief's receipt: each line's name on its own row, its two figures under it */
   .st-fiche__est .st-rc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
-  .st-fiche__est .st-rc tr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;border-bottom:1px dashed var(--line)}
+  .st-fiche__est .st-rc tr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--s-3);border-bottom:1px dashed var(--line)}
   .st-fiche__est .st-rc th,.st-fiche__est .st-rc td{border:0;padding:5px 0}
   .st-fiche__est .st-rc tbody th,.st-fiche__est .st-rc tfoot th{flex:1 1 100%;padding-bottom:0}
   .st-fiche__est .st-rc tfoot tr{border-bottom:0;border-top:2px solid var(--ink)}
@@ -1116,7 +1100,7 @@ html:not(.js) .st-fiche__raw,html:not(.js) [data-brief-copy],html:not(.js) [data
   .st-crs .st-chip{flex:1 1 100%}
   .st-brand__more .st-btn{width:100%}
 }
-.st-track__go .st-btn{white-space:normal;text-align:center;line-height:1.25;min-height:48px;padding-block:8px}
+.st-track__go .st-btn{white-space:normal;text-align:center;line-height:1.25;min-height:48px;padding-block:var(--s-2)}
 /* ---------------- the client courses, the critique pass (2026-11-21, crit-courses/PLAN.md) ----------------
    What it adds to the courses' shell: the acts over the tabs, the line that says where the visitor was, the phone's
    bar (where you are, how full the fiche is), the invented case beside each stop (a closed <details>, labelled), the
@@ -1125,15 +1109,15 @@ html:not(.js) .st-fiche__raw,html:not(.js) [data-brief-copy],html:not(.js) [data
    and dollar lines of the console's receipt, Yasser's closing line. Nothing here moves: every change is a cut. */
 .st-crs__sub[hidden],.st-crs .st-chip[hidden],.st-ls__next[hidden],.st-crs__resume[hidden],.st-crs__bar[hidden],.st-mtest__cell[hidden],.st-mtest__own16[hidden],.st-fiche__lead[hidden],.st-crs__allgo[hidden]{display:none}
 /* the acts: one label over each run of tabs */
-.st-crs__acts{margin:0 0 8px;display:grid;grid-template-columns:var(--acts);gap:10px;font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;line-height:1.4;letter-spacing:.14em;color:var(--brass)}
+.st-crs__acts{margin:0 0 var(--s-2);display:grid;grid-template-columns:var(--acts);gap:10px;font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;line-height:1.4;letter-spacing:.14em;color:var(--brass)}
 .st-crs__acts span{min-width:0;padding-top:6px;border-top:2px solid var(--brass)}
 :lang(ar) .st-crs__acts{letter-spacing:0}
 @media (max-width:959.98px) {
-  .st-crs__acts{display:flex;flex-wrap:wrap;gap:4px 18px}
+  .st-crs__acts{display:flex;flex-wrap:wrap;gap:var(--s-1) 18px}
   .st-crs__acts span{padding-top:0;border-top:0}
 }
 /* where the visitor was */
-.st-ls--crs .st-crs__resume{margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:var(--t-small);line-height:1.45;color:var(--cream)}
+.st-ls--crs .st-crs__resume{margin:0 0 var(--s-4);display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:var(--t-small);line-height:1.45;color:var(--cream)}
 .st-crs__resume-go{min-height:44px;padding:0 14px;border:2px solid var(--cream);background:transparent;color:var(--cream);font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;letter-spacing:.08em;cursor:pointer}
 .st-crs__resume-go:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 @media (hover:hover) {
@@ -1142,7 +1126,7 @@ html:not(.js) .st-fiche__raw,html:not(.js) [data-brief-copy],html:not(.js) [data
 /* the phone's bar: it stays under the page's bar while the stop scrolls */
 .st-crs__bar{display:none}
 @media (max-width:599.98px) {
-  html.js .st-crs__bar{position:sticky;top:var(--nav-h,74px);z-index:3;margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 12px;background:var(--ink);color:var(--cream);border:2px solid var(--cream);font-family:var(--f-mono);font-size:var(--t-label);line-height:1.3;letter-spacing:.04em}
+  html.js .st-crs__bar{position:sticky;top:var(--nav-h,74px);z-index:3;margin:0 0 var(--s-2);display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 var(--s-3);background:var(--ink);color:var(--cream);border:2px solid var(--cream);font-family:var(--f-mono);font-size:var(--t-label);line-height:1.3;letter-spacing:.04em}
   html.js .st-crs__bar[hidden]{display:none}
   .st-crs__bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .st-crs__bar a{flex:none;display:inline-flex;align-items:center;min-height:44px;color:var(--brass);font-weight:700;text-underline-offset:3px;white-space:nowrap}
@@ -1152,7 +1136,7 @@ html:not(.js) .st-fiche__raw,html:not(.js) [data-brief-copy],html:not(.js) [data
 /* a picker that writes a field shows no panel until a line is pressed: its empty frame is not drawn */
 html.js .st-pick[data-bf] .st-pick__ps:not(:has([data-pick-p]:not([hidden]))){display:none}
 /* the way on, once the stop is stamped */
-.st-ls__next{margin:0;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.st-ls__next{margin:0;display:flex;flex-direction:column;align-items:stretch;gap:var(--s-2)}
 .st-ls__next .st-btn{width:100%;min-height:56px;padding:10px 18px;white-space:normal;line-height:1.3;cursor:pointer;border:0}
 @media (min-width:960px) {
   .st-ls--crs .st-ls__panel > .st-ls__next{grid-column:1 / -1}
@@ -1192,7 +1176,7 @@ html.js .st-pick[data-bf] .st-pick__ps:not(:has([data-pick-p]:not([hidden]))){di
 .st-ipfs__broken[hidden],[data-o="pic"][hidden]{display:none}
 .st-next{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
 .st-next:empty{display:none}
-.st-next .st-btn{white-space:normal;text-align:center;line-height:1.25;min-height:48px;padding-block:8px}
+.st-next .st-btn{white-space:normal;text-align:center;line-height:1.25;min-height:48px;padding-block:var(--s-2)}
 .st-next__back{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.06em;text-underline-offset:3px}
 .st-chap__acts{margin:0}
 #web3-achat > .st-next{margin-top:18px}
@@ -1237,23 +1221,23 @@ html.js .st-pick[data-bf] .st-pick__ps:not(:has([data-pick-p]:not([hidden]))){di
   .st-proj__lant,.st-proj__see{flex:1 1 100%;grid-column:1 / -1}
 }
 /* the command bar's doors (the site's five doors, 2026-11-28): drawn by the HUD bar at the end of this sheet since 2026-12-17 */
-.st-nav__links.cmd-bar{gap:6px;margin-inline:auto 8px}
+.st-nav__links.cmd-bar{gap:6px;margin-inline:auto var(--s-2)}
 /* the Menu button says "Menu" where the bar has room for the word: from 960px, the desktop band (2026-11-29 merge,
    the owner's 600/960 scale: it came at 480, inside the phone band, and at 600 it pushed the tablet bar 26px over;
    under 960 the wordmark, the language switch and the action take the bar, and the three bars stay alone) */
 .st-nav__word{display:none;font-family:var(--f-body);font-weight:600;font-size:var(--fs-body);line-height:1}
 @media (min-width:960px) {
-  .st-nav__menu{width:auto;padding-inline:10px 12px;grid-auto-flow:column;gap:8px}
+  .st-nav__menu{width:auto;padding-inline:10px var(--s-3);grid-auto-flow:column;gap:var(--s-2)}
   .st-nav__word{display:inline}
 }
 /* the sheet's doors, each with its plain line */
-.st-menu__nav a.st-menu__door{flex-direction:column;align-items:flex-start;gap:4px;min-height:72px;font-size:clamp(1.5rem,7vw,2.375rem);flex:none;padding-block:6px}
+.st-menu__nav a.st-menu__door{flex-direction:column;align-items:flex-start;gap:var(--s-1);min-height:72px;font-size:clamp(1.5rem,7vw,2.375rem);flex:none;padding-block:6px}
 /* flex:none (2026-11-29): the sheet's column shrank a door under its name and line (77px into 72 at 768 and 1440); the column scrolls instead */
 .st-menu__door small{font-family:var(--f-body);font-weight:400;font-size:var(--fs-body);line-height:1.3;letter-spacing:0;text-transform:none;color:var(--muted, var(--ink))}
 .st-menu__nav a.st-menu__door[aria-current]{color:var(--red-text)}
 /* (2026-11-29 review) the six doors sit two to a row, at a smaller size, so the owner's v2 menu under them (Services,
    Aperçu, Studio, FAQ, La fabrique, Le monde) starts on the first screen of a phone again; every link and line stays */
-.st-menu__nav{flex-flow:row wrap;align-content:flex-start;column-gap:16px}
+.st-menu__nav{flex-flow:row wrap;align-content:flex-start;column-gap:var(--s-4)}
 .st-menu__nav > *{flex:0 0 100%;min-width:0}
 .st-menu__nav a.st-menu__door{flex:1 1 calc(50% - 8px);min-height:56px;font-size:clamp(1rem,4.6vw,1.5rem);gap:2px;padding-block:6px}
 .st-menu__nav a.st-menu__door small{font-size:var(--fs-small)}
@@ -1263,9 +1247,9 @@ html.js .st-pick[data-bf] .st-pick__ps:not(:has([data-pick-p]:not([hidden]))){di
 /* text size: three steps of the root size, so every rem grows (the head script restores the choice) */
 html[data-text="1"]{font-size:112.5%}
 html[data-text="2"]{font-size:125%}
-.st-size{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px var(--gx) 0;border-top:2px solid var(--ink)}
-.st-size__l{font-family:var(--f-body);font-size:var(--fs-body);margin-inline-end:8px}
-.st-size .ts-btn{min-width:48px;min-height:44px;padding:0 8px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--f-body);font-weight:700;cursor:pointer}
+.st-size{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);padding:var(--s-3) var(--gx) 0;border-top:2px solid var(--ink)}
+.st-size__l{font-family:var(--f-body);font-size:var(--fs-body);margin-inline-end:var(--s-2)}
+.st-size .ts-btn{min-width:48px;min-height:44px;padding:0 var(--s-2);border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--f-body);font-weight:700;cursor:pointer}
 .st-size .ts-btn[data-ts="0"]{font-size:var(--fs-small)}
 .st-size .ts-btn[data-ts="1"]{font-size:var(--fs-body)}
 .st-size .ts-btn[data-ts="2"]{font-size:var(--fs-lead)}
@@ -1276,8 +1260,8 @@ html[data-text="2"]{font-size:125%}
    html[data-contrast], kept as the home's; the Lanterne reads this sheet too) */
 :root[data-calm] *,:root[data-calm] *::before,:root[data-calm] *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 :root[data-contrast]{--muted:var(--ink);--line:var(--ink)}
-.st-comfort{padding-top:8px;border-top:0}
-.st-comfort .cmf-btn{min-height:44px;padding:0 12px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--f-body);font-size:var(--fs-body);font-weight:700;cursor:pointer}
+.st-comfort{padding-top:var(--s-2);border-top:0}
+.st-comfort .cmf-btn{min-height:44px;padding:0 var(--s-3);border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--f-body);font-size:var(--fs-body);font-weight:700;cursor:pointer}
 .st-comfort .cmf-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--cream)}
 .st-comfort .cmf-btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 /* you are here (2026-12-04): « L'Atelier › Le monde » under the bar, at every width (the chapter strip goes under 680px) */
@@ -1295,15 +1279,15 @@ html[dir="rtl"] .st-here__in li+li::before{content:"‹"}
 .di-sprite{position:absolute;width:0;height:0;overflow:hidden}
 .di{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cmd-bar .cmd-slab .di{display:none}
-@media (min-width:1500px){.cmd-bar .cmd-slab{gap:8px}.cmd-bar .cmd-slab .di{display:block}}
-.st-menu__nav a.st-menu__door:has(.di){display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-content:center}
+@media (min-width:1500px){.cmd-bar .cmd-slab{gap:var(--s-2)}.cmd-bar .cmd-slab .di{display:block}}
+.st-menu__nav a.st-menu__door:has(.di){display:grid;grid-template-columns:auto 1fr;column-gap:var(--s-3);align-content:center}
 .st-menu__door .di,.menu__doors a .di{grid-row:1 / span 2;align-self:center;width:24px;height:24px}
-.menu__doors a:has(.di){display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-content:center}
+.menu__doors a:has(.di){display:grid;grid-template-columns:auto 1fr;column-gap:var(--s-3);align-content:center}
 .m-tabs{display:none}
 @media (max-width:599.98px){
-  .m-tabs{position:fixed;inset-inline:0;bottom:0;z-index:46;display:flex;padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
+  .m-tabs{position:fixed;inset-inline:0;bottom:0;z-index:46;display:flex;padding:var(--s-1) max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
     background:var(--paper);border-top:2px solid var(--ink)}
-  .m-tab{flex:1 1 0;min-width:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px;
+  .m-tab{flex:1 1 0;min-width:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s-1);padding:var(--s-1) 2px;
     color:var(--ink);text-decoration:none;text-align:center;font-family:var(--f-body);font-weight:700;font-size:var(--fs-small);line-height:1.15;hyphens:auto}
   .m-tab .di{width:24px;height:24px}
   .m-tab[aria-current]{box-shadow:inset 0 3px 0 var(--red)}

@@ -33,6 +33,7 @@
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, normalize, extname, resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { ROOT, PAGES, DEPLOY } from './site.mjs';
 import { validate, serialize } from '../tools/motion-lab/validate.js';
@@ -41,7 +42,7 @@ import { patch } from '../tools/motion-lab/css-patch.js';
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 const PORT = Number(arg('--port', 4178));
 const PRESETS = join(ROOT, 'assets/motion/presets');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
+export const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
 
 const send = (r, code, body, type = 'application/json; charset=utf-8') => { r.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' }); r.end(body); };
@@ -115,7 +116,8 @@ function saveTokens({ tokens }) {
   return { file: 'assets/tokens.css', files, rebuilt };
 }
 
-createServer((q, r) => {
+/* the whole lab as one handler: the design console (scripts/design-console.mjs) serves it on its own port too */
+export function handle(q, r) {
   const u = new URL(q.url, 'http://x');
   if (u.pathname === '/__motion/presets') {
     return send(r, 200, JSON.stringify(readdirSync(PRESETS).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort()));
@@ -146,7 +148,8 @@ createServer((q, r) => {
   if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
   if (!existsSync(f)) return send(r, 404, 'not found', 'text/plain');
   send(r, 200, readFileSync(f), TYPES[extname(f).toLowerCase()] || 'application/octet-stream');
-}).listen(PORT, '127.0.0.1', () => {
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) createServer(handle).listen(PORT, '127.0.0.1', () => {
   console.log(`motion lab, page motion: http://localhost:${PORT}/tools/motion-lab/?mode=css`);
   console.log(`motion lab: http://localhost:${PORT}/tools/motion-lab/   (Ctrl+C to stop)`);
 });
