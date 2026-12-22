@@ -490,7 +490,6 @@ html[dir="ltr"] .lang-offer .lang-offer-go[lang="ar"]{font-family:system-ui,"Seg
 .pill.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-inline-end:var(--s-2);vertical-align:middle}
 
 /* ---------- proof bar ---------- */
-.proof{background:var(--navy);border-radius:0}
 .proof-line{text-align:start;color:var(--muted)}   /* under a start-aligned kicker, not centred beneath it */
 
 
@@ -514,30 +513,15 @@ html[dir="ltr"] .lang-offer .lang-offer-go[lang="ar"]{font-family:system-ui,"Seg
    faint ground behind the glyph.
    Widths share one visual weight (width ~ aspect^0.65); Bordj Steel's solid
    block reads heavier than the wordmarks, so it sits a little under that.
-   Four abreast never wraps (an orphan fourth logo at 601-680px did); below
-   720px the row turns two by two. */
-.clients{margin-top:var(--s-7);display:grid;justify-items:center;gap:var(--s-4)}
-.cl-h{display:flex;align-items:center;gap:var(--s-4);margin:0;font-family:var(--font-mono);font-size:var(--t-label);
-  font-weight:400;letter-spacing:var(--ls-label);text-transform:uppercase;line-height:1.4;color:var(--muted);text-align:center;
-  text-wrap:balance}
-.cl-h::before,.cl-h::after{content:"";flex:none;width:clamp(20px,5vw,64px);border-top:1px solid var(--hairline-2)}
-.cl-row{list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:center;max-width:100%;
-  gap:var(--s-2) var(--col-gap)}
-.cl-row li{display:flex;justify-content:center;min-width:0}
-.cl{display:flex;align-items:center;justify-content:center;min-height:68px;padding:var(--s-2) var(--s-3);border-radius:var(--r-sm);
-  color:var(--muted);transition:color var(--t-hover)}
-.cl:focus-visible{color:var(--ice)}
-/* a phone keeps :hover on the last thing tapped: a tapped logo stayed lit
-   among the grey ones, as if selected, when the visitor came back */
-@media (hover:hover){.cl:hover{color:var(--ice)}}
+ */
 .cl img{--cl-s:1;display:block;width:calc(var(--w) * var(--cl-s));max-width:100%;height:auto;
   background:currentColor;object-position:-9999px 0;
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
   -webkit-mask-size:contain;mask-size:contain}
-.cl-bordjsteel img{--w:56px;-webkit-mask-image:url(clients/bordjsteel.svg);mask-image:url(clients/bordjsteel.svg)}
-.cl-alliance img{--w:110px;-webkit-mask-image:url(clients/alliance.svg);mask-image:url(clients/alliance.svg)}
-.cl-almaflow img{--w:124px;-webkit-mask-image:url(clients/almaflow.webp);mask-image:url(clients/almaflow.webp)}
-.cl-nomara img{--w:136px}
+.cl-bordjsteel img{--w:46px;-webkit-mask-image:url(clients/bordjsteel.svg);mask-image:url(clients/bordjsteel.svg)}
+.cl-alliance img{--w:112px;-webkit-mask-image:url(clients/alliance.svg);mask-image:url(clients/alliance.svg)}
+.cl-almaflow img{--w:132px;-webkit-mask-image:url(clients/almaflow.webp);mask-image:url(clients/almaflow.webp)}
+.cl-nomara img{--w:146px}
 /* Nomara needs a luminance mask (Chromium 120+, Firefox, WebKit's prefixed
    form). Where neither exists, an alpha mask would paint the opaque tile as
    a solid block and lose the glyph, so the file is shown as it is instead,
@@ -550,13 +534,6 @@ html[dir="ltr"] .lang-offer .lang-offer-go[lang="ar"]{font-family:system-ui,"Seg
 @supports not ((mask-mode:luminance) or (-webkit-mask-source-type:luminance)){
   .cl-nomara img{object-position:center;background:rgb(var(--shade));box-shadow:0 0 0 6px rgb(var(--shade));
     border-radius:var(--rad-1);filter:grayscale(1)}
-}
-/* phones and small tablets: two by two, a little smaller, every cell the
-   same width, and the pairs kept close enough to read as one group */
-@media (max-width:599px){
-  .cl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,440px);gap:var(--s-2) var(--s-4)}
-  .cl{min-height:60px;width:100%}
-  .cl img{--cl-s:.86}
 }
 /* A logo lands on its card, and the card says so in the client's colour.
    The pointer is still over the card after the jump, so the mark must beat
@@ -2727,24 +2704,8 @@ main.wrap>section+section::before{display:none}
 .contact h2 em,html[dir="ltr"] .contact h2 em{color:inherit;font-family:inherit}
 
 
-/* ---- proof: one ruled row under the offer ---- */
-main.wrap>section.proof{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);align-items:center;
-  padding-block:var(--s-5);background:var(--void);border-block:1px solid var(--hairline)}   /* opaque: the landscape plate's parallax layers slide behind it, never under its line */
-@media (max-width:959px){main.wrap>section.proof{background:none}}
-.proof>.kicker,.proof .cl-h{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.proof>.kicker{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .proof-line{margin:0;font-size:var(--t-body);line-height:1.5;color:var(--muted)}
-.proof .clients{display:block;margin:0}
-.cl-bordjsteel img{--w:46px}.cl-alliance img{--w:112px}.cl-almaflow img{--w:132px}.cl-nomara img{--w:146px}
-.cl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:start;width:min(100%,420px);gap:var(--s-1) var(--s-6)}
-.cl{min-height:48px;width:100%;justify-content:flex-start;padding:var(--s-1) 0}
-.cl img{--cl-s:1}
-@media (min-width:960px){
-  main.wrap>section.proof{display:flex;align-items:center;justify-content:space-between;gap:var(--s-7);padding-block:var(--s-5)}
-  .proof-line{flex:0 1 30em}
-  .proof .clients{flex:none}
-  .cl-row{display:flex;justify-content:flex-end;width:auto;gap:var(--s-5)}
-  .cl{width:auto;min-height:56px;justify-content:center;padding-inline:var(--s-1)}
-}
 
 /* ---- the Aperçu: one clear block (C1) ---- */
 .preview{display:block;margin-bottom:var(--s-8)}
@@ -3096,15 +3057,6 @@ html[dir="rtl"] #services .svc-grid>.svc-row h3::before{text-align:right}
    foot. On a phone the four marks share one row (a quarter of the 2x2 grid's
    height); the plate and the rows below show the same four captures, so the
    marks stay small. */   /* 144 at 1440 (was 172): the proof line ends above 900 on a 1440x900 screen (home-07) */
-@media (max-width:959px){
-  main.wrap>section.proof{gap:var(--s-3);padding-block:var(--s-4)}
-  .cl-row{display:flex;justify-content:space-between;align-items:center;width:100%;gap:var(--s-1)}
-  .cl{width:auto;min-height:48px;padding-inline:var(--s-3)}
-  .cl img{--cl-s:.52}
-}
-@media (max-width:379px){.cl img{--cl-s:.46}}
-@media (max-width:339px){.cl img{--cl-s:.36}}
-@media (min-width:600px) and (max-width:959px){.cl img{--cl-s:.7}}
 
 /* ---- the planche head, Fleet 7: the same title block on all six sections ----
    One numeral (outlined Cinzel, brass), one heading size, one rule with its
@@ -3221,12 +3173,7 @@ html[dir="rtl"] .fdp-cap{font-family:var(--font-ar-body);letter-spacing:0;text-t
 /* ---- the proof: one mono small-cap line, then the marks, on a dimension rule ---- */
 .proof-line{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;line-height:1.7;color:var(--muted)}
 html[dir="rtl"] .proof-line{font-family:var(--font-ar-body);font-size:var(--t-small);letter-spacing:0;text-transform:none}
-main.wrap>section.proof{position:relative;border-block:0}
 @media (min-width:960px){.proof-line{flex:1 1 auto}}
-main.wrap>section.proof::before{content:"";position:absolute;inset:0 0 auto;height:9px;pointer-events:none;
-  --k:var(--hairline-2);
-  background:linear-gradient(var(--k),var(--k)) 0 50%/100% 1px no-repeat,linear-gradient(var(--k),var(--k)) 0 0/1px 100% no-repeat,linear-gradient(var(--k),var(--k)) 100% 0/1px 100% no-repeat}
-.cl{align-self:center}
 
 /* ---- the tiers: the subgrid's row gap (32px) went; the rows keep their own margins ---- */
 @media (min-width:960px){
@@ -4613,12 +4560,7 @@ main.wrap>section.proof>*{position:relative;z-index:1}
 .proof-line .pc::before{content:"";flex:none;width:6px;height:6px;background:var(--mr-red);box-shadow:0 0 0 1px var(--mr-paper)}
 html[dir="rtl"] .proof-line .pc{letter-spacing:0;text-transform:none;font-family:var(--font-ar-body)}
 @media (max-width:599px){.proof-line .pc{white-space:normal}}
-.proof .cl{background:var(--mr-paper);color:var(--mr-ink);border:2px solid var(--mr-ink);box-shadow:calc(var(--drop-4) * var(--dx)) var(--drop-4) 0 var(--mr-red);
-  min-height:56px;padding:var(--s-1) var(--s-3);border-radius:0;transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter)}
-@media (hover:hover){.proof .cl:hover{color:var(--mr-ink);transform:translate(calc(-2px * var(--dx)),-2px);box-shadow:calc(var(--drop-6) * var(--dx)) var(--drop-6) 0 var(--mr-red)}}
-.proof .cl:focus-visible{color:var(--mr-ink);outline:3px solid var(--mr-red-text);outline-offset:3px}
-@media (min-width:960px){.proof .cl-row{gap:var(--s-4)}}
-@media (max-width:959px){.proof .cl{justify-content:center}.proof .cl-row{gap:var(--s-3);width:100%}}
+
 
 /* ---------- 01 Réalisations: dossiers with real hardware ---------- */
 /* the window: a 2px edge, a hard drop, a console title bar printing the host */
@@ -4962,9 +4904,9 @@ html[dir="rtl"] .footer nav a{letter-spacing:0;text-transform:none}
 
 /* ---------- motion: answers once, then stops ---------- */
 @media (prefers-reduced-motion:reduce){
-  .btn,.proof .cl,.work-foot .scene-link,.nsp-go,details.capabilities>summary,details.capabilities>summary .chev{transition:none!important}
-  :is(.btn,.proof .cl,.work-foot .scene-link,.nsp-go,details.capabilities>summary):active{transform:none!important}
-  @media (hover:hover){:is(.btn,.proof .cl,.work-foot .scene-link,.nsp-go,details.capabilities>summary):hover{transform:none!important}}
+  .btn,.work-foot .scene-link,.nsp-go,details.capabilities>summary,details.capabilities>summary .chev{transition:none!important}
+  :is(.btn,.work-foot .scene-link,.nsp-go,details.capabilities>summary):active{transform:none!important}
+  @media (hover:hover){:is(.btn,.work-foot .scene-link,.nsp-go,details.capabilities>summary):hover{transform:none!important}}
 }
 
 /* ---------- the phone's contact bar and the menu's action row: solid, a 2px edge (no glass) ---------- */
@@ -4996,11 +4938,8 @@ main.wrap .btn.btn.btn{min-height:52px}
 @media (max-width:599px){main.wrap .btn{letter-spacing:0}}
 /* ---------- the phone (to 719px): the same grammar, tighter, so the page keeps the height the gravure band left (design-check HOME_H) ---------- */
 @media (max-width:599px){
-  main.wrap>section.proof{padding-block:var(--s-4)}
   .proof-line{gap:var(--s-1)}
   .proof-line .pc{min-height:0;padding:var(--s-1) var(--s-2);letter-spacing:.06em}
-  .proof .cl{min-height:44px;padding:var(--s-1) var(--s-2)}
-  .proof .cl-row{gap:var(--s-2)}
   #services .svc-grid>.svc-row{padding-top:var(--s-4)}
   #services .svc-grid>.svc-row::before{height:8px;background-size:auto}
   #apercu .prev-head{padding-top:var(--s-4)}
@@ -5043,8 +4982,6 @@ main.wrap .btn.btn.btn{min-height:52px}
   .portals>.portals-k,html[dir="ltr"] .portals>.portals-k{margin:calc(-1 * var(--s-5) - 4px) 0 var(--s-3)}
   .portal-hq{margin-bottom:var(--s-3)}
   .offer>.kicker,html[dir="ltr"] .offer>.kicker{margin:var(--s-4) 0 var(--s-3)}
-  main.wrap>section.proof{padding-block:var(--s-3)}
-  .proof .cl{min-height:44px;padding:var(--s-1) var(--s-2)}
   
   .faq-list .faq-item{margin-bottom:var(--s-2)}
   .faq-item>summary{padding:var(--s-3)!important}
@@ -5086,12 +5023,6 @@ html.js .navbar .lang>a[aria-current]{color:var(--ice);background:none}
 /* the Arabic page draws no kanji (the seal face is 17.8 KB the Arabic font budget has no room for: audit.mjs holds it at 232.5 kB): its seals, the footer's watermark and the lockup's kana stay on the French and English pages */
 :root:lang(ar) :is(.kseal,.wm-kana){display:none!important}
 :root:lang(ar) .footer .meta::after{content:none}
-/* the logo slots share the band's width: they shrink rather than push past the page (960 to 1199) */
-.proof .cl-row{min-width:0;flex-wrap:nowrap}
-.proof .cl-row>li{flex:1 1 0;min-width:0}
-.proof .cl{width:100%;justify-content:center}
-.proof .cl img{max-width:100%;height:auto}
-main.wrap>section.proof>.clients{min-width:0;flex:1 1 auto}
 
 /* ═══════════════════════════════════════════════════════════════════════
    Review round (2026-11-28): one row for the ten services, one bar for the
@@ -5319,31 +5250,42 @@ html[dir="rtl"] .jump-row{font-family:var(--font-ar-body)}
 /* >>> 21st picks */
 /* ═══ 21st picks (owner, 2026-12-17): round-3 board patterns rebuilt in the site's tokens; each block names its reference ═══ */
 
-/* ---- logos B (shadcnui-blocks logo-cloud-14): a lead card beside the four logos on tiles ---- */
-main.wrap>section.proof.proof{display:block;padding-block:var(--s-7);background:none}
-.proof .cl-cloud{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
-.proof .cl-lead{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:var(--s-4);padding:var(--card-pad);
-  background:var(--navy);border:2px solid var(--edge);box-shadow:calc(var(--drop-6) * var(--dx)) var(--drop-6) 0 var(--drop)}
-.proof .cl-lead-h{margin:0;font-family:var(--f-cond);font-weight:900;text-transform:uppercase;font-size:var(--t-h2);line-height:1;letter-spacing:0;color:var(--ice);text-wrap:balance}
-html[dir="rtl"] .proof .cl-lead-h{font-family:var(--font-ar-display);font-weight:700;text-transform:none;line-height:1.3}
-.proof .cl-p{margin:0;font-size:var(--t-body);line-height:1.55;color:var(--muted);max-width:36em}
-.proof .cl-cloud .cl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:var(--s-4)}
-.proof .cl-cloud .cl-row li{display:block}
-.proof .cl-cloud .cl{position:relative;display:grid;place-items:center;align-content:center;gap:var(--s-3);width:100%;height:100%;min-height:132px;padding:var(--s-5) var(--s-4);
-  text-decoration:none;
-  transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter)}
-.proof .cl-cloud .cl img{--cl-s:1.15}
-.proof .cl-sec{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase;line-height:1.4;color:inherit;text-align:center}
-html[dir="rtl"] .proof .cl-sec{letter-spacing:0;text-transform:none}
-@media (hover:hover){.proof .cl-cloud .cl:hover{transform:translate(calc(-2px * var(--dx)),-2px)}}
-@media (min-width:960px){
-  .proof .cl-cloud{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s-5)}
-  .proof .cl-cloud .cl{min-height:150px}
-}
-@media (max-width:599px){
-  .proof .cl-cloud .cl{min-height:112px;padding:var(--s-4) var(--s-2)}
-  .proof .cl-cloud .cl img{--cl-s:.9}
-}
+/* ---- client logos: a handheld (owner, 2026-12-22: "styled like a cyberpunk flipper zero component"). A cream shell with
+   cut corners, an amber dot screen holding the four logos, and a pad that moves the frame from one to the next
+   (hero/hero.js). Every logo is a plain link, there without the script; the pad repeats them for a pointer only. ---- */
+main.wrap>section.proof.proof{display:block;padding-block:var(--s-7);background:var(--console)}
+.fz{--cut:22px;--amb:var(--nl-amber);position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5);padding:var(--s-5) var(--s-4);
+  color:var(--nl-ink);filter:drop-shadow(calc(var(--drop-6) * var(--dx)) var(--drop-6) 0 var(--amb))}
+.fz::before,.fz::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--nl-ink);
+  clip-path:polygon(var(--cut) 0,62% 0,calc(62% + 12px) 10px,calc(100% - var(--cut)) 10px,100% calc(var(--cut) + 10px),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,38% 100%,calc(38% - 12px) calc(100% - 8px),var(--cut) calc(100% - 8px),0 calc(100% - var(--cut) - 8px),0 var(--cut))}
+.fz::after{inset:2px;background:linear-gradient(var(--nl-red),var(--nl-red)) 100% 50%/8px 38% no-repeat,linear-gradient(var(--nl-hud-ink),var(--nl-hud-ink)) 0 50%/8px 30% no-repeat,var(--nl-cream)}
+.cl-lead{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--s-4);padding-inline:var(--s-2)}
+.cl-lead-h{margin:0;font-family:var(--f-cond);font-weight:900;text-transform:uppercase;font-size:var(--t-h2);line-height:1;color:inherit;text-wrap:balance}
+html[dir="rtl"] .cl-lead-h{font-family:var(--font-ar-display);font-weight:700;line-height:1.3}
+.cl-p{margin:0;font-size:var(--t-body);line-height:1.55;color:var(--nl-muted);max-width:36em}
+.fz-lcd{border:10px solid var(--nl-hud-ink);border-radius:var(--rad-3);box-shadow:0 0 0 2px var(--nl-ink),0 0 0 4px var(--nl-hud-cyan);
+  background:repeating-linear-gradient(0deg,rgb(33 30 27/.09) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgb(33 30 27/.09) 0 1px,transparent 1px 3px),var(--amb)}
+.fz-bar{display:flex;align-items:flex-end;gap:var(--s-3);margin:var(--s-2);padding:0 var(--s-1);border-bottom:2px solid;font:700 var(--t-label)/1.7 var(--font-mono);letter-spacing:.08em}
+.fz-bar svg{width:42px;height:24px;margin-inline-start:auto}
+.fz-bar i{width:26px;height:12px;margin-bottom:6px;border:2px solid;background:linear-gradient(currentColor,currentColor) 2px 50%/14px 4px no-repeat;box-shadow:3px 0 0 -1px}
+.cl-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-1);margin:0 var(--s-2) var(--s-2)}
+.cl{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;align-content:center;gap:var(--s-2);height:100%;min-height:104px;padding:var(--s-3) 0;border:2px solid transparent;border-radius:var(--rad-2);color:var(--nl-ink);text-decoration:none}
+.cl-sec{max-width:100%;box-sizing:border-box;padding-inline:var(--s-2);font:600 var(--t-label)/1.4 var(--font-mono);text-align:center;overflow-wrap:anywhere}
+.cl.on{background:var(--nl-ink);color:var(--amb)}
+.cl:focus-visible{outline:3px solid var(--nl-ink);outline-offset:-1px;box-shadow:inset 0 0 0 3px var(--amb)}
+.fz-pad{position:relative;justify-self:center;align-self:center;width:176px;height:176px;border-radius:50%;background:var(--nl-hud-ink);box-shadow:0 0 0 6px var(--nl-cream),0 0 0 8px var(--nl-ink);direction:ltr;user-select:none;touch-action:manipulation}
+.fz-pad>*{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;color:var(--nl-hud-cyan);font:700 var(--t-label)/1 var(--font-mono);font-style:normal;-webkit-tap-highlight-color:transparent}
+.fz-pad i{clip-path:polygon(50% 50%,0 0,100% 0);padding-bottom:126px}
+.fz-pad i:nth-child(2){rotate:90deg}.fz-pad i:nth-child(3){rotate:180deg}.fz-pad i:nth-child(4){rotate:270deg}
+.fz-pad i::before{content:"";border:8px solid transparent;border-top:0;border-bottom:11px solid}
+.fz-pad b{inset:54px;border-radius:50%;background:var(--amb);color:var(--nl-ink);border:3px solid var(--nl-ink)}
+.fz-pad :active{color:var(--nl-hud-magenta)}
+.fz-pad b:active{background:var(--nl-cream);color:var(--nl-ink)}
+@media (hover:hover){.fz-pad i:hover{background:var(--nl-hud-ink-2)}}
+@media (min-width:600px){.fz{grid-template-columns:minmax(0,1fr) 192px;gap:var(--s-5) var(--s-4);padding:var(--s-6) var(--s-5)}.fz-lcd{grid-row:2}}
+@media (min-width:600px) and (max-width:1099px){.cl-lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-2) var(--s-4)}.cl-go{grid-area:1/2/3/3}}
+@media (min-width:1100px){.fz{grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr) 192px}.fz>*{grid-row:1}.fz-lcd{grid-column:2}.cl-lead{grid-column:1}}
+@media (max-width:599px){main.wrap>section.proof.proof{padding-block:var(--s-5)}.fz{gap:var(--s-4)}.fz-bar,.cl-row{margin-inline:var(--s-1)}.cl{min-height:88px;padding-block:var(--s-2)}.cl-sec{padding:0}.cl img{--cl-s:.8}.fz-pad{width:148px;height:148px}.fz-pad i{padding-bottom:104px}.fz-pad b{inset:46px}}
 
 /* ---- services B (meschacirung features-8): a bento, the art full bleed under each title ---- */
 #services .svc-bento{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);margin-top:var(--s-6)}
