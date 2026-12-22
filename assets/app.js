@@ -1084,11 +1084,12 @@
         if (sendBtn) sendBtn.setAttribute('aria-busy', 'true');
         var hp = form.querySelector('[name="website"]');
         var done = function () { form.removeAttribute('data-sending'); if (sendBtn) sendBtn.removeAttribute('aria-busy'); };
-        fetch('/api/contact', {
+        // the store first says whether it keeps messages (GET: ready, D1 bound); offline, no POST bound to fail
+        fetch('/api/contact').then(function (r) { return r.json(); }).then(function (s) { if (!s.ready) throw 0; return fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: name, email: email, message: msg, lang: document.documentElement.getAttribute('lang') || 'fr', way: way, source: src || '', page: location.pathname, website: hp ? hp.value : '' })
-        }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+        }); }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
           .then(function (o) {
             done();
             if (o.status === 200 && o.j && o.j.ref) return showOutcome(o.j.ref, o.j.mail !== 'sent');
