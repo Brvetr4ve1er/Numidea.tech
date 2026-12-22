@@ -146,9 +146,9 @@ html[lang="ar"] :is(.s1-head__k,.s1-side__h,.s1-page__n){font-size:var(--fs-micr
 }
 /* EP.01 (2026-12-21): Kūro's beat, the case's message, the tamper toy */
 .s1-beat{margin:0 0 var(--s-3);display:grid;grid-template-columns:auto 1fr;gap:var(--s-3);align-items:end}
-.s1-beat__k{width:var(--s-9);height:auto;transform-origin:50% 100%;animation:s1-idle 3.2s ease-in-out infinite}
+.s1-beat__k{width:var(--s-9);height:auto;transform-origin:50% 100%;animation:s1-idle 3.2s ease-in-out 1}
 .s1-beat__say{position:relative;background:var(--nl-white);color:var(--nl-ink);border:2px solid var(--nl-ink);border-radius:var(--rad-2);padding:var(--s-2) var(--s-3);font-size:var(--fs-small);font-weight:600;box-shadow:var(--lift-s)}
-.s1-beat.is-beat .s1-beat__k{animation:s1-pop .5s cubic-bezier(.3,1.6,.5,1) both,s1-idle 3.2s ease-in-out .5s infinite}
+.s1-beat.is-beat .s1-beat__k{animation:s1-pop .5s cubic-bezier(.3,1.6,.5,1) both,s1-idle 3.2s ease-in-out .5s 1}
 .s1-beat.is-beat .s1-beat__say{animation:s1-say .35s ease-out both}
 @keyframes s1-idle{0%,100%{transform:none}50%{transform:translateY(-.12em) rotate(-1deg)}}
 @keyframes s1-pop{0%{transform:scale(.7,1.2)}55%{transform:scale(1.12,.9)}100%{transform:none}}

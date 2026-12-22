@@ -1713,6 +1713,13 @@ for (const spec of [
   hubErr.length ? bad(`hub art and motion (${spec.name}): ` + hubErr.join('; '))
     : ok(`hub art and motion (${spec.name}): ${nImg} images and ${nSource} sources, each with alt, its box = its widest file, w descriptors and ratios true; ${nFull} viewer files sized; ${nUrl} CSS url()s; ${published.length} files in ${DIRS.join(" and ") || "no art folder"}, all named; ${animRefs.length} animations, each a data-anim with a reduced-motion still, finite and ≤ ${MOTION_MS} ms (${loops.join(', ')}); no infinite, no <video loop>`);
 }
+/* 17b' — no infinite animation in any published sheet (2026-12-22). The check above reads each page spec's own sheets;
+   a piece a page loads on its own (hub/css/season.css, Saison 01) slipped past it with an infinite idle loop. */
+{
+  const loopsForever = (await import('./lib/deploy-files.mjs')).deployFiles().filter((f) => /\.css$/i.test(f) && /\binfinite\b/i.test(read(f).replace(/\/\*[\s\S]*?\*\//g, '')));
+  loopsForever.length ? bad(`infinite animation in a published sheet (every animation is finite and 5 s or less): ${loopsForever.join(', ')}`)
+    : ok('no published sheet has an infinite animation');
+}
 
 /* 17c — the Studio's sheets, page by page */
 // hub/style.css is the shell; the pieces in hub/css (studio, monde, manuel,
