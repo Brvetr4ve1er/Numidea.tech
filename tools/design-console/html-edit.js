@@ -1,4 +1,4 @@
-/* Numidea Labs — the design console's HTML reader and writer (2026-12-22). Node only.
+/* Numedia Labs — the design console's HTML reader and writer (2026-12-22). Node only.
    tags(html)       every element: {name, ord, start, open (end of the opening tag), close, end, raw, parent}
    annotate(html)   the page as the console's frames load it: data-dc="<ord>" on each element of the body
    locate(...)      the same element in the template a generated page is built from

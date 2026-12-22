@@ -1,4 +1,4 @@
-/* Numidea Labs — the design console's word writer (2026-12-22). Node only. The site's words live in string
+/* Numedia Labs — the design console's word writer (2026-12-22). Node only. The site's words live in string
    literals: JSON files (the Studio, the Librairie) and one object literal per language (the home). These find a
    literal and rewrite it alone, so a file's layout and its other strings stay byte for byte.
    jsonStrings(text)   every string value of a JSON file: {path: 'a.0.b', start, end, value}

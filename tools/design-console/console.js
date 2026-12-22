@@ -1,4 +1,4 @@
-/* Numidea Labs — the design console (2026-12-22). `npm run console`, scripts/design-console.mjs.
+/* Numedia Labs — the design console (2026-12-22). `npm run console`, scripts/design-console.mjs.
    The frames show the site's own pages; the console reads their stylesheets through the CSSOM and pairs every
    rule with its place in the source file (same parse on both sides, css-edit.js), so a change can be shown at
    once on the page and written into that rule in the file. After a write the frame takes the file again: what

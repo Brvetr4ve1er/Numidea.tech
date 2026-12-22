@@ -1,4 +1,4 @@
-/* Numidea Labs — the design console's CSS reader and writer (2026-12-22). Runs in the browser and in Node,
+/* Numedia Labs — the design console's CSS reader and writer (2026-12-22). Runs in the browser and in Node,
    so what the console shows and what the server writes come from the same parse.
    rules() is the motion lab's: every style rule of a sheet, in order, with its @media chain and its span.
 
