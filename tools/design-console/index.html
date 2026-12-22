@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design console · Numidea</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="console.css">
+</head>
+<body>
+<header class="top">
+  <h1>Console</h1>
+  <label class="pick"><span class="sr">Page</span><input id="page" list="pages" spellcheck="false" autocomplete="off"><datalist id="pages"></datalist></label>
+  <div class="seg" role="group" aria-label="Language" id="langs"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar">AR</button></div>
+  <div class="seg" role="group" aria-label="Screens on the canvas" id="screens"><button type="button" data-screen="1440x900">Desktop</button><button type="button" data-screen="820x1180">Tablet</button><button type="button" data-screen="390x844">Phone</button></div>
+  <div class="seg" role="group" aria-label="Pointer" id="modes"><button type="button" data-mode="select" title="V">Select</button><button type="button" data-mode="browse" title="B">Browse</button></div>
+  <span class="grow"></span>
+  <button type="button" id="undo" title="Ctrl+Z">Undo</button><button type="button" id="redo" title="Ctrl+Shift+Z">Redo</button>
+  <a class="btn" href="../motion-lab/?mode=css" target="_blank" rel="noopener">Motion</a>
+  <button type="button" id="finish" class="pri" title="Rebuild every page and run the checks, before a commit">Finish</button>
+</header>
+<main class="desk">
+  <aside class="left" aria-label="Site">
+    <div class="tabs" role="tablist" id="tabs">
+      <button type="button" role="tab" data-tab="layers">Layers</button><button type="button" role="tab" data-tab="tokens">Tokens</button><button type="button" role="tab" data-tab="scale">Scale</button><button type="button" role="tab" data-tab="code">Code</button><button type="button" role="tab" data-tab="log">Edits</button>
+    </div>
+    <section class="pane" data-pane="layers" role="tabpanel" aria-label="Layers"><input type="search" id="layerFind" placeholder="Find a class, tag or words" aria-label="Find a layer"><ul class="tree" id="tree"></ul></section>
+    <section class="pane" data-pane="tokens" role="tabpanel" aria-label="Tokens"><p class="hint">One change here moves every place that uses the token, on every page.</p><div id="tokens"></div><h2>This page's own variables</h2><p class="hint">What each stylesheet sets for itself: section padding, page width, roles.</p><div id="roles"></div></section>
+    <section class="pane" data-pane="scale" role="tabpanel" aria-label="Scale">
+      <div class="seg" role="group" aria-label="Kind of value" id="groups"><button type="button" data-group="space">Spacing</button><button type="button" data-group="type">Type</button><button type="button" data-group="corners">Corners</button><button type="button" data-group="colour">Colours</button></div>
+      <p class="hint" id="scaleSum"></p><button type="button" id="linkAll">Link every match to its token</button><div id="scale"></div>
+    </section>
+    <section class="pane" data-pane="code" role="tabpanel" aria-label="Code"><label class="pick"><span class="sr">File</span><input id="file" list="files" placeholder="Open any source file" spellcheck="false" autocomplete="off"><datalist id="files"></datalist></label><p class="hint" id="fileNote"></p><textarea id="code" spellcheck="false" wrap="off" aria-label="File contents" disabled></textarea><button type="button" id="saveFile" class="pri" title="Ctrl+S" disabled>Save file</button></section>
+    <section class="pane" data-pane="log" role="tabpanel" aria-label="Edits"><h2>This session</h2><ol id="past" class="past"></ol><h2>Since the last commit</h2><button type="button" id="refreshDiff">Refresh</button><pre id="diff"></pre><h2>Finish</h2><pre id="finishLog" aria-live="polite"></pre></section>
+  </aside>
+  <section class="stage" id="stage" aria-label="Canvas"><div class="world" id="world"></div>
+    <div class="zoom"><button type="button" id="zoomOut" aria-label="Zoom out">−</button><output id="zoomNow">50%</output><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomFit">Fit</button></div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+  <aside class="right" aria-label="Inspector" id="inspector"></aside>
+</main>
+<datalist id="dl-space"></datalist><datalist id="dl-type"></datalist><datalist id="dl-colour"></datalist><datalist id="dl-corners"></datalist><datalist id="dl-depth"></datalist><datalist id="dl-props"></datalist>
+<script type="module" src="console.js"></script>
+</body>
+</html>
