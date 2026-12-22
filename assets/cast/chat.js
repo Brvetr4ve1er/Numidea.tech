@@ -550,9 +550,9 @@
       if (!el.root.classList.contains('is-rolling')) el.root.classList.add('is-rolling');
       clearTimeout(roll); roll = setTimeout(function () { el.root.classList.remove('is-rolling'); }, 700);
     };
-    // on a wide screen the open pill sat on the prices and the form: past the first screen his face alone keeps the corner
+    // on a tablet or a computer the open pill sat on the prices and the form: past the first screen his face alone keeps the corner
     var far = function () {
-      var f = !open && W.innerWidth >= 1100 && (W.scrollY || 0) > innerHeight * .8;
+      var f = !open && W.innerWidth >= 700 && innerHeight >= 600 && (W.scrollY || 0) > innerHeight * .8;
       if (f !== el.root.classList.contains('is-far')) el.root.classList.toggle('is-far', f);
     };
     far();

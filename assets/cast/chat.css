@@ -42,9 +42,10 @@
 .nc.is-comic{transition:translate var(--d3) var(--out),opacity var(--d3) linear}
 .nc.is-tucked:not(.is-open){opacity:0;pointer-events:none}
 /* its own lane (2026-12-08): the round face alone while the page scrolls (chat.js rolling) */
-.nc:is(.is-rolling,.is-far:not(:hover,:focus-within)):not(.is-open) .nc-pill{padding:4px;gap:0}
-.nc[dir=rtl]:is(.is-rolling,.is-far:not(:hover,:focus-within)):not(.is-open) .nc-pill{padding:4px}
-.nc:is(.is-rolling,.is-far:not(:hover,:focus-within)):not(.is-open) .nc-label{max-width:0;opacity:0}
+.nc:is(.is-rolling,.is-far:not(:focus-within)):not(.is-open) .nc-pill{padding:4px;gap:0}
+.nc[dir=rtl]:is(.is-rolling,.is-far:not(:focus-within)):not(.is-open) .nc-pill{padding:4px}
+.nc:is(.is-rolling,.is-far:not(:focus-within)):not(.is-open) .nc-label{max-width:0;opacity:0}
+@media (hover:hover){.nc.is-far:hover:not(.is-open) .nc-pill{padding-inline:4px var(--s-4,16px);gap:var(--s-2,8px)}.nc.is-far:hover:not(.is-open) .nc-label{max-width:220px;opacity:1}}
 
 /* the panel */
 .nc-panel{position:absolute;bottom:calc(100% + 14px);inset-inline-end:0;width:min(392px,calc(100vw - 32px));height:min(580px,calc(100vh - 120px - var(--nc-lift,0px)));height:min(580px,calc(100svh - 120px - var(--nc-lift,0px)));

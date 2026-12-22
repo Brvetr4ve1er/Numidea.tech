@@ -773,6 +773,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 .st-bento>.st-tcard:first-child .st-speed__bar{height:44px;border-color:var(--cream)}
 .st-bento>.st-tcard--stat{justify-content:center}
 .st-bento>.st-tcard--stat .st-tcard__foot{flex-direction:column;align-items:flex-start;gap:8px;margin:0;padding:0;border:0;font-size:var(--fs-body)}
+.st-bento>.st-tcard:nth-child(2) .st-tcard__foot{padding-bottom:16px}
 .st-bento>.st-tcard:is(:nth-child(2),:last-child){grid-column:span 2}
 .st-bento .st-stat{font-size:var(--t-mega);line-height:.9}
 }
