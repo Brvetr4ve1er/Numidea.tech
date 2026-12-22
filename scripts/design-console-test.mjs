@@ -46,7 +46,7 @@ process.on('exit', restore); process.on('SIGINT', () => process.exit(130));
 const port = await new Promise((ok) => { const s = createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => ok(p)); }); });
 server = spawn(process.execPath, [join(ROOT, 'scripts/design-console.mjs'), '--port', String(port)], { cwd: ROOT, stdio: ['ignore', 'pipe', 'inherit'] });
 await new Promise((ok) => server.stdout.once('data', ok));
-const BASE = `http://localhost:${port}`, b = await chromium.launch();
+const BASE = `http://localhost:${port}`, b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const p = await b.newPage({ viewport: { width: 1600, height: 950 } }), errs = [];
 p.on('pageerror', (e) => errs.push(e.message));
 const ready = (page) => p.waitForFunction((x) => document.body.dataset.ready === x, page, { timeout: 60000 });
@@ -127,8 +127,8 @@ try {
   row('words: Arabic alone', (await words('ar/index.html')) === 'تجربة عنوان' && /ar\.js/.test(s), s);
   await undo(); await undo(); row('undo: words back to the first byte', differing().length === 0, differing());
 
-  /* 5. markup: two sections of the home change places, in three languages */
-  const order = (page) => fresh(page, () => [...document.querySelectorAll('main > section')].map((e) => e.id || e.classList[0])), before = await order('index.html');
+  /* 5. markup: two blocks of the home change places, in three languages */
+  const order = (page) => fresh(page, () => [...document.querySelectorAll('main > *')].map((e) => e.id || e.classList[0])), before = await order('index.html');
   await opened('index.html'); await p.evaluate(() => window.__console.select('main > section:nth-of-type(2)'));
   await p.locator('.tag button').nth(1).click(); s = await status(/^Written/);
   const now = await order('index.html'), ar = await order('ar/index.html');
