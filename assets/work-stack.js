@@ -50,7 +50,7 @@
     var tab = document.createElement('span'); tab.className = 'ws-tab'; tab.dir = 'ltr';
     var em = document.createElement('em'); em.textContent = pad(i);
     var b = document.createElement('b'); b.textContent = titleOf(a);
-    var h = document.createElement('span'); h.textContent = a.getAttribute('data-host') || '—';
+    var h = document.createElement('span'); h.textContent = a.getAttribute('data-host') || titleOf(a);
     tab.appendChild(em); tab.appendChild(b); tab.appendChild(h);
     var shot = document.createElement('span'); shot.className = 'ws-shot';
     var img = document.createElement('img');
@@ -92,7 +92,7 @@
   nav.hidden = false; crt.hidden = false; if (ctl) ctl.hidden = false;
 
   var S = { roll: 0, target: 0, cw: 400, ch: 260, front: -1 };
-  var STEP = 30;   // vh of page scroll per project (the owner's "more compact", 2026-12-07)
+  var STEP = 20;   // vh of page scroll per project (30 until 2026-12-22: nine projects held the page for three and a half screens)
 
   /* restraint pass (2026-12-13, the owner took the recommended picks): the slanted 3D pile, the hover lift and the monitor's
      HUD are gone. The stage shows one flat capture, the chosen project's, as large as the screen allows;
@@ -111,6 +111,7 @@
     arts.forEach(function (a, k) { a.classList.toggle('ws-now', k === i); });
     items.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
     var w = want >= 0 ? want : i;
+    if (pos) pos.textContent = pad(w) + ' / ' + N;
     if (ctl) { ctlP.setAttribute('aria-disabled', w <= 0 ? 'true' : 'false'); ctlN.setAttribute('aria-disabled', w >= n - 1 ? 'true' : 'false'); }
   }
   function scrollTarget() {
@@ -118,7 +119,7 @@
     return run > 0 ? Math.min(1, Math.max(0, -r.top / run)) * (n - 1) : 0;
   }
   var raf = 0, onScreen = false, want = -1;   // want: the project a click asked for while the page is still scrolling there
-  var ctlP = ctl && ctl.querySelector('.ws-prev'), ctlN = ctl && ctl.querySelector('.ws-next');
+  var ctlP = ctl && ctl.querySelector('.ws-prev'), ctlN = ctl && ctl.querySelector('.ws-next'), pos = ctl && ctl.querySelector('.ws-pos');
   function tick() {
     raf = 0;
     S.roll = S.target = scrollTarget();

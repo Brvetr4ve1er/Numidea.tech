@@ -1,0 +1,159 @@
+/* ============================================================
+   The home's service cards, 2077 (owner, 2026-12-22: « fill the empty space inside each rectangle with a different
+   typography layout style »). Six cards, six ways to set type, one per trade:
+     1 billboard   the web card: a title slab across the picture's edge, on amber
+     2 specimen    identity: a type sheet, its Aa and the colour bar
+     3 terminal    shop and booking: a prompt, a dashed order line, a barcode
+     4 poster      graphic design: the promise is the picture
+     5 price tag   the audit: the figure first
+     6 warning     custom tools: the name fills the tile
+   Colours are the HUD tokens of the navbar (amber, cyan, magenta, night ink) and the brand's red and cream; every
+   size is a step of the type scale. Loaded by assets/carry.js with the case stack, over the bento in styles.css
+   (« services B »), which is what shows until it comes. The words are the same markup in FR, EN and AR.
+   ============================================================ */
+#services.band .svc-bento>.svc-row{--bg:var(--nl-hud-ink);--fg:var(--nl-on-dark);--hot:var(--nl-hud-cyan);--cut:22px;--pad:20px;
+  background:var(--bg)!important;color:var(--fg);padding:0!important;min-height:0;justify-content:flex-start}
+/* the cut corner: the box is clipped, and its own background draws the edge along the cut */
+#services.band .svc-bento>:is(.svc-row,.capabilities:not([open])){--cx:100%;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+html[dir="rtl"] #services.band .svc-bento>:is(.svc-row,.capabilities:not([open])){clip-path:polygon(0 0,100% 0,100% 100%,22px 100%,0 calc(100% - 22px))}
+#services.band .svc-bento>.svc-row::after,#services.band .svc-bento>.capabilities:not([open])::after{content:"";display:block!important;position:absolute;z-index:3;inset:auto -2px -2px auto;width:24px;height:24px;transform:none!important;
+  background:linear-gradient(-45deg,var(--edge) 0 19px,transparent 19.5px);pointer-events:none}
+html[dir="rtl"] #services.band .svc-bento>.svc-row::after,html[dir="rtl"] #services.band .svc-bento>.capabilities:not([open])::after{inset:auto auto -2px -2px;background:linear-gradient(45deg,var(--edge) 0 19px,transparent 19.5px)}
+#services.band .svc-bento>.capabilities{position:relative}
+#services.band .svc-bento>.svc-row>div,#services.band .svc-bento>.svc-row:first-child>div{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-auto-rows:auto;align-content:start;justify-content:stretch;gap:var(--s-3);padding:0 var(--pad) var(--pad)}
+#services.band .svc-bento>.svc-row>div>:not(.svc-spot){grid-column:1/-1}
+#services.band .svc-bento>.svc-row .svc-spot,#services.band .svc-bento>.svc-row:first-child .svc-spot{position:static;grid-column:1/-1;grid-row:auto;width:calc(100% + 2 * var(--pad))!important;height:auto!important;aspect-ratio:16/9;margin:0 calc(-1 * var(--pad)) var(--s-1);
+  border:0;border-bottom:2px solid var(--edge);border-radius:0}
+#services.band .svc-bento>.svc-row h3{display:block;margin:0;padding:0;font-family:var(--f-cond);font-weight:900;font-size:var(--fs-h3);line-height:.95;letter-spacing:0;text-transform:uppercase;color:inherit;text-wrap:balance}
+#services.band .svc-bento>.svc-row h3::before{display:inline-block;width:auto;height:auto;vertical-align:.3em;margin:0;margin-inline-end:8px;padding:3px 6px;background:var(--fg);color:var(--bg);font:700 var(--t-label)/1.2 var(--font-mono);letter-spacing:.04em}
+#services.band .svc-bento>.svc-row .promise{margin:0;color:inherit;font-size:var(--t-body);font-weight:600;line-height:1.35}
+#services.band .svc-bento>.svc-row .fam{display:none}
+#services.band .svc-bento>.svc-row .brief{margin:0;color:inherit;font-size:var(--t-small);line-height:1.5}
+#services.band .svc-bento .svc-proof{justify-self:start;align-self:end;display:inline-block;min-height:36px;padding:8px 12px;border:2px solid var(--fg);background:var(--fg);color:var(--bg);font-size:var(--t-small);white-space:nowrap}
+@media (hover:hover){#services.band .svc-bento .svc-proof:hover{background:var(--hot);border-color:var(--hot);color:var(--nl-hud-ink)}}
+#services.band .svc-bento .svc-proof:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+html[dir="rtl"] #services.band .svc-bento>.svc-row h3::before{margin:0 0 0 8px}
+html[dir="rtl"] #services.band .svc-bento>.svc-row h3{font-family:var(--f-cond);font-weight:700;line-height:1.3;text-transform:none}
+
+/* 1 · billboard */
+#services.band .svc-bento>.svc-row:nth-child(1){--bg:var(--nl-amber);--fg:var(--nl-hud-ink);--hot:var(--nl-cream)}
+#services.band .svc-bento>.svc-row:nth-child(1)>div{gap:var(--s-3) var(--s-6)}
+#services.band .svc-bento>.svc-row:nth-child(1) h3{justify-self:start;margin:calc(-.62em - var(--s-3)) calc(-1 * var(--pad)) 0;padding:.1em .3em .06em var(--pad);background:var(--nl-hud-ink);color:var(--nl-amber);font-size:var(--fs-h2);line-height:.92;
+  clip-path:polygon(0 0,100% 0,100% 62%,calc(100% - .32em) 100%,0 100%)}
+html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(1) h3{padding:0 var(--pad) .1em .4em;line-height:1.25;clip-path:polygon(0 0,100% 0,100% 100%,.32em 100%,0 62%)}
+#services.band .svc-bento>.svc-row:nth-child(1) h3::before{background:none;color:var(--nl-hud-cyan);padding:0;vertical-align:2.6em}
+#services.band .svc-bento>.svc-row:nth-child(1) .promise{font-size:var(--t-title);line-height:1.12;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+#services.band .svc-bento>.svc-row:nth-child(1) .brief{color:var(--nl-hud-ink)}
+
+/* 2 · specimen */
+#services.band .svc-bento>.svc-row:nth-child(2){--bg:var(--nl-cream);--fg:var(--nl-ink);--hot:var(--nl-amber)}
+#services.band .svc-bento>.svc-row:nth-child(2)>div{grid-template-columns:minmax(0,1fr) auto;padding-bottom:calc(var(--pad) + 14px);
+  background:linear-gradient(90deg,var(--nl-ink) 0 34%,var(--nl-red) 0 60%,var(--nl-amber) 0 78%,var(--nl-kraft) 0 90%,var(--nl-teal) 0) 0 100%/100% 14px no-repeat}
+#services.band .svc-bento>.svc-row:nth-child(2)>div::after{content:"Aa";content:"Aa" / "";grid-column:2;grid-row:3/span 2;align-self:end;margin-bottom:-.06em;font:900 7rem/.78 var(--f-cond);letter-spacing:-.02em;color:var(--nl-red)}
+html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(2)>div::after{content:"أب";content:"أب" / "";font-size:4.25rem;line-height:1.2}
+#services.band .svc-bento>.svc-row:nth-child(2) .promise{grid-column:1;grid-row:3}
+#services.band .svc-bento>.svc-row:nth-child(2) .svc-proof{grid-column:1;grid-row:4}
+#services.band .svc-bento>.svc-row:nth-child(2) .promise{padding-top:var(--s-2);border-top:2px solid var(--nl-ink);font-weight:500}
+
+/* 3 · terminal */
+#services.band .svc-bento>.svc-row:nth-child(3) h3{margin-inline:calc(-1 * var(--pad));margin-top:calc(-1 * var(--s-3) - var(--s-1));padding:10px var(--pad);background:var(--nl-hud-cyan);color:var(--nl-hud-ink);font:700 var(--fs-body)/1.3 var(--font-mono);letter-spacing:.02em}
+#services.band .svc-bento>.svc-row:nth-child(3) h3::before{background:none;color:inherit;padding:0;vertical-align:baseline;font-size:var(--t-label)}
+#services.band .svc-bento>.svc-row:nth-child(3) .promise{font:500 var(--fs-lead)/1.35 var(--font-mono);letter-spacing:-.02em;color:var(--nl-hud-cyan)}
+#services.band .svc-bento>.svc-row:nth-child(3) .promise::before{content:"> ";content:"> " / "";color:var(--nl-amber)}
+#services.band .svc-bento>.svc-row:nth-child(3) .promise::after{content:"";display:inline-block;width:.6em;height:1em;margin-inline-start:.3em;vertical-align:-.12em;background:var(--nl-amber)}
+#services.band .svc-bento>.svc-row:nth-child(3) .svc-proof{justify-self:stretch;padding-inline:0;padding-inline-end:120px;border-width:2px 0 0;border-style:dashed;border-color:var(--nl-hud-dim);background:repeating-linear-gradient(90deg,var(--nl-on-dark) 0 2px,transparent 2px 5px,var(--nl-on-dark) 5px 9px,transparent 9px 11px,var(--nl-on-dark) 11px 12px,transparent 12px 16px) 100% 100%/96px 24px no-repeat;color:var(--nl-on-dark);font-family:var(--font-mono)}
+html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(3) .svc-proof{background-position:0 100%}
+html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(3) :is(h3,.promise){letter-spacing:0}
+@media (hover:hover){#services.band .svc-bento>.svc-row:nth-child(3) .svc-proof:hover{color:var(--nl-hud-cyan);border-color:var(--nl-hud-cyan)}}
+
+/* 4 · poster */
+#services.band .svc-bento>.svc-row:nth-child(4){--bg:var(--nl-hud-cyan);--fg:var(--nl-hud-ink);--hot:var(--nl-amber)}
+#services.band .svc-bento>.svc-row:nth-child(4) h3{font:700 var(--t-label)/1.4 var(--font-mono);letter-spacing:.06em;text-wrap:wrap}
+#services.band .svc-bento>.svc-row:nth-child(4) h3::before{vertical-align:baseline}
+#services.band .svc-bento>.svc-row:nth-child(4) .promise{margin-block:var(--s-2) var(--s-1);font:900 3.5rem/.84 var(--f-cond);text-transform:uppercase;letter-spacing:-.01em;text-shadow:3px 3px 0 var(--nl-white);transform:rotate(-3deg);transform-origin:0 100%;text-wrap:balance}
+html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(4) .promise{font-weight:700;font-size:3.5rem;line-height:1.15;letter-spacing:0;transform:rotate(3deg);transform-origin:100% 100%}
+html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(4) h3{letter-spacing:0}
+
+/* 5 · price tag */
+#services.band .svc-bento>.svc-row:nth-child(5){--hot:var(--nl-amber)}
+#services.band .svc-bento>.svc-row:nth-child(5) .promise{display:flex;align-items:stretch;justify-content:space-between;gap:var(--s-3);margin-inline-end:calc(-1 * var(--pad));border-block:2px solid var(--nl-amber);color:var(--nl-amber)}
+#services.band .svc-bento>.svc-row:nth-child(5) .promise b{padding:.1em 0 .04em;font:900 4.25rem/.95 var(--f-cond);letter-spacing:-.01em;white-space:nowrap}
+#services.band .svc-bento>.svc-row:nth-child(5) .promise i{flex:none;display:grid;place-items:center;padding:var(--s-1) var(--s-2);background:var(--nl-amber);color:var(--nl-hud-ink);font:700 var(--t-label)/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;writing-mode:vertical-rl}
+html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(5) .promise b{font-weight:700;font-size:3.5rem;line-height:1.25;letter-spacing:0}
+html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(5) .promise i{writing-mode:horizontal-tb;letter-spacing:0;font-size:var(--t-small)}
+
+/* the row is tall enough to say what the price buys */
+@media (min-width:960px){#services.band .svc-bento>.svc-row:nth-child(5) .brief{display:block}}
+
+/* 6 · warning */
+#services.band .svc-bento>.capabilities>summary{position:relative;justify-content:flex-start;gap:var(--s-4);padding:calc(var(--s-5) + 18px) 20px 20px;
+  background:repeating-linear-gradient(-45deg,var(--nl-hud-ink) 0 12px,var(--nl-amber) 12px 24px) 0 0/100% 18px no-repeat}
+#services.band .svc-bento>.capabilities>summary>span:not(.hint):not(.chev){display:contents;letter-spacing:0}
+#services.band .svc-bento>.capabilities>summary b{order:0;font:900 var(--fs-index)/.82 var(--f-cond);text-transform:uppercase;letter-spacing:-.01em;margin-inline-end:-10px}
+#services.band .svc-bento>.capabilities>summary i{order:1;padding:6px 10px;background:var(--nl-hud-ink);color:var(--nl-amber);font:700 var(--fs-body)/1.2 var(--font-mono);letter-spacing:.04em;text-transform:uppercase}
+html[dir="rtl"] #services.band .svc-bento>.capabilities>summary b{font-size:4.25rem}
+#services.band .svc-bento>.capabilities>summary .hint{order:2;margin-top:auto;padding-inline-end:52px;line-height:1.45}
+#services.band .svc-bento>.capabilities>summary .chev{order:3;position:absolute;inset-block-end:20px;inset-inline-end:32px}
+html[dir="rtl"] #services.band .svc-bento>.capabilities>summary b{font-weight:700;line-height:1.2;letter-spacing:0}
+html[dir="rtl"] #services.band .svc-bento>.capabilities[open]>summary b{font-size:var(--fs-h3)}
+html[dir="rtl"] #services.band .svc-bento>.capabilities>summary i{letter-spacing:0}
+#services.band .svc-bento>.capabilities[open]>summary{background:repeating-linear-gradient(-45deg,var(--nl-hud-ink) 0 12px,var(--nl-amber) 12px 24px) 0 0/100% 18px no-repeat var(--crimson)}
+#services.band .svc-bento>.capabilities[open]>summary b{font-size:var(--fs-h3);line-height:1}
+@media (hover:hover){#services.band .svc-bento>.capabilities>summary:hover{background-color:var(--nl-red-deep)}}
+
+@media (min-width:960px){
+  #services.band .svc-bento>.svc-row:nth-child(1)>div{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  #services.band .svc-bento>.svc-row:nth-child(1)>div>:is(.svc-spot,h3){grid-column:1/-1}
+  #services.band .svc-bento>.svc-row:nth-child(1)>div>:is(.promise,.svc-proof){grid-column:1}
+  #services.band .svc-bento>.svc-row:nth-child(1) .svc-spot{flex:none;height:100%!important;aspect-ratio:auto;min-height:420px}
+  #services.band .svc-bento>.svc-row:nth-child(1)>div{grid-template-rows:minmax(0,1fr) auto auto auto;align-content:stretch}
+  #services.band .svc-bento>.svc-row:nth-child(1) .brief{grid-column:2;grid-row:3/span 2;padding-inline-start:var(--s-4);border-inline-start:2px solid var(--nl-hud-ink);font-size:var(--t-body)}
+  #services.band .svc-bento>.capabilities>summary{min-height:100%}
+}
+/* cards 2 to 4: the detail rises over the picture, never over the words */
+@media (min-width:960px) and (hover:hover){
+  #services.band .svc-bento>.svc-row:nth-child(n+2):nth-child(-n+4):is(:hover,:focus-within) .brief{display:flex;align-items:center;position:absolute;inset:0 0 auto;z-index:2;aspect-ratio:16/9;padding:var(--pad);background:color-mix(in srgb,var(--nl-hud-ink) 95%,transparent);color:var(--nl-on-dark);border-bottom:2px solid var(--hot);font-size:var(--t-body)}
+}
+@media (min-width:960px) and (hover:none){#services.band .svc-bento>.svc-row:not(:first-child) .brief{display:block}}
+/* phones and tablets: the picture is a strip on top, so the type has the card's full width */
+@media (max-width:959px){
+  #services.band .svc-bento>.svc-row:nth-child(3) .svc-proof{background-size:64px 24px;padding-inline-end:76px}
+  #services.band .svc-bento>.svc-row .svc-spot,#services.band .svc-bento>.svc-row:first-child .svc-spot{aspect-ratio:5/2}
+  #services.band .svc-bento{align-items:stretch}
+  #services.band .svc-bento>.svc-row:nth-child(1) h3{font-size:3.5rem}
+  html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(1) h3{font-size:2.5rem}
+  #services.band .svc-bento>.svc-row>.svc-tog{width:48px;height:48px;z-index:3;background:var(--nl-hud-ink)}
+  #services.band .svc-bento>.svc-row>.svc-tog::before,#services.band .svc-bento>.svc-row>.svc-tog::after{top:50%;background:var(--nl-amber)}
+  #services.band .svc-bento>.svc-row .brief{font-size:var(--t-body)}
+}
+@media (max-width:599px){
+  #services.band .svc-bento .svc-proof{min-height:44px;padding-block:var(--s-3)}
+  #services.band .svc-bento>.svc-row .svc-spot,#services.band .svc-bento>.svc-row:first-child .svc-spot{aspect-ratio:3/1}
+  #services.band .svc-bento>.svc-row:nth-child(1) h3{font-size:2.5rem}
+  #services.band .svc-bento>.svc-row:first-child .svc-spot{aspect-ratio:2/1;object-position:50% 12%}
+  html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(5) .promise b,html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(4) .promise{font-size:2.5rem}
+  #services.band .svc-bento>.svc-row:nth-child(2)>div::after{font-size:4.25rem;margin-bottom:0}
+  html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(2)>div::after{font-size:2.5rem}
+}
+@media (min-width:600px) and (max-width:959px){#services.band .svc-bento>.svc-row:first-child .svc-spot{aspect-ratio:3/1}}
+/* the big words follow the card's own width, not the screen's */
+#services.band .svc-bento>:is(.svc-row,.capabilities){container-type:inline-size}
+@container (max-width:385px){
+  html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(5) .promise b{font-size:2.5rem}
+  #services.band .svc-bento>.capabilities>summary b{letter-spacing:-.03em}
+}
+@container (max-width:345px){
+  #services.band .svc-bento>.capabilities>summary b{font-size:4.25rem}
+  #services.band .svc-bento>.capabilities[open]>summary b{font-size:var(--fs-h3)}
+}
+@container (max-width:310px){
+  #services.band .svc-bento>.svc-row:nth-child(3) .svc-proof{font-size:var(--t-label)}
+  html[dir="rtl"] #services.band .svc-bento>.capabilities:not([open])>summary b{font-size:3.5rem}
+  #services.band .svc-bento>.svc-row:nth-child(4) .promise{font-size:2.5rem}
+  #services.band .svc-bento>.svc-row:nth-child(5) .promise b{font-size:3.5rem}
+  #services.band .svc-bento>.svc-row:nth-child(2)>div::after{font-size:4.25rem}
+  #services.band .svc-bento>.svc-row:nth-child(3) .svc-proof{background-size:0 0;padding-inline-end:0}
+  html[dir="rtl"] #services.band .svc-bento>.svc-row:nth-child(5) .promise{flex-direction:column;gap:0}
+}
+@media (forced-colors:active){#services.band .svc-bento>:is(.svc-row,.capabilities){clip-path:none}}
+#services.band .svc-bento>.capabilities[open] .cap .fam{display:none}   /* the red plate just said it */
