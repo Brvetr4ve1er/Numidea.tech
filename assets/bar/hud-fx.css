@@ -45,3 +45,5 @@ html[data-calm] :is(.navbar,.st-nav,.mast,.nlb-hud) *{animation:none!important}
 /* one fixed bar at a time on phones: the lesson's bar is stuck on top (hud-fx.js), the tabs step aside */
 .hx-read .m-tabs{transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility 0s .2s}
 .m-tabs{transition:transform .2s}
+@media (prefers-reduced-motion:reduce){.m-tabs,.hx-read .m-tabs{transition:none}}
+html[data-calm] .m-tabs{transition:none}

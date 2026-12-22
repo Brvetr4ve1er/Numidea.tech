@@ -16,7 +16,7 @@ import vm from 'node:vm';
 import { DatabaseSync } from 'node:sqlite';
 import { encreOf, reader } from '../api/_encre.js';
 import { price, ENCRE } from '../api/_shop.js';
-import { normCode, newCode, cleanKeys, _resetGame } from '../api/_passeport.js';
+import { normCode, newCode, cleanKeys, merge, _resetGame } from '../api/_passeport.js';
 import passeport from '../api/passeport.js';
 import order from '../api/order.js';
 
@@ -88,10 +88,10 @@ console.log('\n2. The price with Encre');
 }
 
 console.log('\n3. The handlers on a database');
-function d1() {
+function d1(upTo = Infinity) {
   const db = new DatabaseSync(':memory:');
   db.exec('PRAGMA foreign_keys = ON');
-  for (const f of readdirSync(join(ROOT, 'migrations')).filter((x) => x.endsWith('.sql')).sort()) db.exec(readFileSync(join(ROOT, 'migrations', f), 'utf8'));
+  for (const f of readdirSync(join(ROOT, 'migrations')).filter((x) => x.endsWith('.sql') && parseInt(x, 10) <= upTo).sort()) db.exec(readFileSync(join(ROOT, 'migrations', f), 'utf8'));
   const stmt = (sql, args = []) => ({
     bind: (...a) => stmt(sql, a),
     first: async () => db.prepare(sql).get(...args) ?? null,
@@ -175,6 +175,29 @@ async function call(handler, { method = 'POST', body, url = '/api/x', env, ip = 
   ok(before >= 1, `${DB.raw.prepare('SELECT count(*) n FROM orders').get().n} orders in the table, none with a name, phone or e-mail column`);
   ok((await call(order, { body: { op: 'quote', bag, cur: 'EUR', passeport: newCode() }, env })).status === 404, 'a quote with a wrong passeport: 404');
   ok(cleanKeys({ 'numidea-save': 1 })['numidea-save'] === undefined && cleanKeys([]) === null, 'snapshot values must be strings, the snapshot an object');
+}
+
+console.log('\n4. The merge goes key by key; a database without its tables reads as not ready; the order quote is braked');
+{
+  _resetGame();
+  const first = D.books[0], ids = first.acts.flatMap((a) => a.d);
+  const atlas = (n) => JSON.stringify({ v: 1, d: Object.fromEntries(ids.slice(0, n).map((id) => [id, { a: 1, x: 1 }])) });
+  // the server earns more overall (5 districts), the device holds newer marks: the device's marks must stay
+  const srv = { [first.store]: atlas(5), 'numidea-marks': '{"old":1}' }, dev = { [first.store]: atlas(2), 'numidea-marks': '{"new":1}' };
+  const m = merge(D, srv, dev);
+  ok(m.keys['numidea-marks'] === '{"new":1}' && m.keys[first.store] === atlas(5) && m.encre === server(srv),
+    'server ahead in Encre, device newer in marks: the book comes from the server, the marks stay the device\'s');
+  const m2 = merge(D, { 'numidea-carte-stamps': '["a"]' }, { 'numidea-marks': '{"x":1}' });
+  ok(m2.keys['numidea-carte-stamps'] === '["a"]' && m2.keys['numidea-marks'] === '{"x":1}', 'a key only one side holds is kept');
+
+  const bare = d1(1), envBare = { DB: bare, GAME_DATA: D };
+  ok((await call(passeport, { method: 'GET', env: envBare })).json.ready === false && (await call(order, { method: 'GET', env: envBare })).json.ready === false,
+    'a database with only 0001 applied: /api/passeport and /api/order GET say ready:false (no panel that answers 500)');
+  const env = { DB: d1(), GAME_DATA: D };
+  let st = 0; for (let i = 0; i < 31; i++) st = (await call(order, { body: { op: 'quote', bag: [{ id: 'logo-ess', qty: 1 }], cur: 'EUR', passeport: newCode() }, env, ip: '8.8.8.8' })).status;
+  ok(st === 429, 'thirty wrong codes through the order quote: the 31st is braked (429)');
+  st = (await call(passeport, { body: { op: 'load', code: newCode() }, env, ip: '8.8.8.8' })).status;
+  ok(st === 429, 'and the same address is braked on /api/passeport too: one count for both routes');
 }
 
 console.log(bad ? `\n✗ ${bad} failed` : '\n✓ passeport and orders: all checks pass');

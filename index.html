@@ -282,14 +282,14 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="assets/fonts.css?v=202612221912">
+<link rel="stylesheet" href="assets/fonts.css?v=202612221944">
 <!-- themes first: theme blocks are :root[data-theme] (0,2,0); styles.css only reads them -->
-<link rel="stylesheet" href="assets/themes.css?v=202612221912">
+<link rel="stylesheet" href="assets/themes.css?v=202612221944">
 <!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
      the full sheet loads right before <main>, below -->
-<link rel="stylesheet" href="assets/home-first.css?v=202612221912">
+<link rel="stylesheet" href="assets/home-first.css?v=202612221944">
 <!-- the home intro's overlay (owner, 2026-12-06): covers the first paint, the page loads under it -->
-<link rel="stylesheet" href="hub/css/intro.css?v=202612221912">
+<link rel="stylesheet" href="hub/css/intro.css?v=202612221944">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -440,8 +440,8 @@
      (the empty script makes Firefox wait too). scripts/build-first.mjs says
      more. (menu.css came again after it until 2026-11-28, when the menu
      moved to the Studio.) -->
-<link rel="stylesheet" href="assets/styles.css?v=202612221912">
-<link rel="stylesheet" href="assets/hero/hero.css?v=202612221912">
+<link rel="stylesheet" href="assets/styles.css?v=202612221944">
+<link rel="stylesheet" href="assets/hero/hero.css?v=202612221944">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -1274,7 +1274,7 @@
           <!-- What happens to the message, stated plainly (2026-12-21: it is now kept, in D1 on
                Cloudflare, and mailed to the studio; check.mjs 8b holds the note to that). The privacy
                link goes after the sentence once legal/ is published (scripts/build-legal.mjs). -->
-          <p class="form-note"><span data-i18n="form.note">Votre message est enregistré chez notre hébergeur (Cloudflare) et transmis au studio. Il sert uniquement à vous répondre.</span><!-- LEGAL:form --><!-- /LEGAL:form --></p>
+          <p class="form-note"><span data-i18n="form.note">Votre message est enregistré chez notre hébergeur (Cloudflare) et transmis au studio ; si notre serveur ne répond pas, votre messagerie s’ouvre avec le message prêt. Il sert uniquement à vous répondre.</span><!-- LEGAL:form --><!-- /LEGAL:form --></p>
         </form>
         <!-- The outcome: a « reçu » when /api/contact stored the message, else the mail-app handoff (app.js) -->
         <div class="form-success" role="status" aria-live="polite" tabindex="-1">
@@ -1357,11 +1357,11 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="assets/i18n/fr.js?v=202612221912" defer></script>
+<script src="assets/i18n/fr.js?v=202612221944" defer></script>
 
-<script src="assets/app.js?v=202612221912" defer></script>
-<script src="hub/intro.js?v=202612221912" defer></script>
-<script src="assets/carry.js?v=202612221912" defer></script>
+<script src="assets/app.js?v=202612221944" defer></script>
+<script src="hub/intro.js?v=202612221944" defer></script>
+<script src="assets/carry.js?v=202612221944" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">

@@ -50,12 +50,22 @@ export function cleanKeys(o) {
   return out;
 }
 
-/* The merge of two snapshots. Each side's keys win in turn; the one that earns more Encre is kept, the device's own
-   on a tie (so marks and stamps, which pay nothing, follow the device that just played). Never lower than either. */
+/* The merge of two snapshots, key by key (2026-12-22). A key only one side holds is kept. A key both hold with
+   different values keeps the device's value, unless the server's value earns strictly more Encre (another phone played
+   that book further): so a key that pays nothing (marks, stamps, episode flags) follows the device that just played,
+   and a newer key on the device is never overwritten by an older one from the server just because the server's whole
+   snapshot earns more. Last resort: if the server's whole snapshot still earns more than the key-by-key result (keys
+   that only pay together), that one is kept, so the merge is never lower in Encre than either side. */
 export function merge(D, server, device) {
-  const a = { ...server, ...device }, b = { ...device, ...server };
-  const ea = encreOf(D, reader(a)), eb = encreOf(D, reader(b));
-  return eb.encre > ea.encre ? { keys: b, ...eb } : { keys: a, ...ea };
+  const keys = { ...server, ...device };
+  let best = encreOf(D, reader(keys));
+  for (const k of Object.keys(device)) {
+    if (typeof server[k] !== 'string' || server[k] === device[k]) continue;
+    const t = { ...keys, [k]: server[k] }, e = encreOf(D, reader(t));
+    if (e.encre > best.encre) { keys[k] = server[k]; best = e; }
+  }
+  const whole = { ...device, ...server }, ew = encreOf(D, reader(whole));
+  return ew.encre > best.encre ? { keys: whole, ...ew } : { keys, ...best };
 }
 
 /* the game data: assets/nav/game.json from the static assets (cached for the life of the isolate) */
@@ -118,4 +128,33 @@ export function brake(max, windowMs) {
     if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((x) => t - x < windowMs)) hits.delete(k);
     return false;
   };
+}
+
+/* Codes that opened nothing, per address, shared by every route that reads a passeport by code (api/passeport.js
+   save/load, api/order.js quote/place): past 30 in ten minutes, the route answers 429 before it reads D1 again, so no
+   route is an unbraked way to walk codes. missOver(ip) checks; missAdd(ip) counts one miss. */
+const MISS_MAX = 30, MISS_MS = 10 * 60 * 1000, missHits = new Map();
+const missKey = (ip) => (typeof ip === 'string' && ip ? ip.slice(0, 64) : 'unknown');
+export function missOver(ip, t = Date.now()) {
+  const k = missKey(ip), recent = (missHits.get(k) || []).filter((x) => t - x < MISS_MS);
+  if (recent.length) missHits.set(k, recent); else missHits.delete(k);
+  return recent.length >= MISS_MAX;
+}
+export function missAdd(ip, t = Date.now()) {
+  const k = missKey(ip), recent = (missHits.get(k) || []).filter((x) => t - x < MISS_MS);
+  recent.push(t); missHits.set(k, recent);
+  if (missHits.size > 5000) for (const [key, v] of missHits) if (!v.some((x) => t - x < MISS_MS)) missHits.delete(key);
+}
+
+/* Is this table there? A bound database whose migrations are not applied yet (0002-0004) must read as not ready, so
+   the pages keep their offline paths instead of showing a panel that answers 500. Only a yes is remembered for the
+   life of the isolate (a migration applied later is picked up on the next GET). */
+const TABLES = new WeakMap();   // per database binding: table names known to be there
+export async function tableReady(db, table) {
+  if (!db || !/^[a-z_]+$/.test(table)) return false;
+  const known = TABLES.get(db) || new Set();
+  if (known.has(table)) return true;
+  try { await db.prepare(`SELECT 1 FROM ${table} LIMIT 1`).first(); } catch { return false; }
+  known.add(table); TABLES.set(db, known);
+  return true;
 }

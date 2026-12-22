@@ -797,7 +797,7 @@ html[dir="rtl"] .field :is(input[type="email"],input[type="tel"]){direction:ltr;
 html[dir="rtl"] .field :is(input,textarea){font-family:var(--font-ar-body)}
 /* what happens to the message is part of the offer, not fine print: the body
    face at 14px, 34em (the 52ch of mono it had, in em, BRAND.md) */
-.form-note{font-family:var(--font-body);font-size:var(--t-small);line-height:1.55;color:var(--muted);margin-top:var(--s-4);max-width:34em}
+.form-note{font-family:var(--font-body);font-size:var(--t-small);line-height:1.55;color:var(--muted);margin-top:var(--s-4)}
 .form-success:focus{outline:none}
 .form-success{display:none;padding:var(--s-7) 0}
 .form-ref{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-2) var(--s-3);margin-top:var(--s-4)}
@@ -5250,9 +5250,7 @@ html[dir="rtl"] .jump-row{font-family:var(--font-ar-body)}
 /* >>> 21st picks */
 /* ═══ 21st picks (owner, 2026-12-17): round-3 board patterns rebuilt in the site's tokens; each block names its reference ═══ */
 
-/* ---- client logos: a handheld (owner, 2026-12-22: "styled like a cyberpunk flipper zero component"). A cream shell with
-   cut corners, an amber dot screen holding the four logos, and a pad that moves the frame from one to the next
-   (hero/hero.js). Every logo is a plain link, there without the script; the pad repeats them for a pointer only. ---- */
+/* ---- client logos: a handheld (owner, 2026-12-22). hero.js moves the frame; every logo is a plain link without it ---- */
 main.wrap>section.proof.proof{display:block;padding-block:var(--s-7);background:var(--console)}
 .fz{--cut:22px;--amb:var(--nl-amber);position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5);padding:var(--s-5) var(--s-4);
   color:var(--nl-ink);filter:drop-shadow(calc(var(--drop-6) * var(--dx)) var(--drop-6) 0 var(--amb))}
@@ -5268,7 +5266,7 @@ html[dir="rtl"] .cl-lead-h{font-family:var(--font-ar-display);font-weight:700;li
 .fz-bar{display:flex;align-items:flex-end;gap:var(--s-3);margin:var(--s-2);padding:0 var(--s-1);border-bottom:2px solid;font:700 var(--t-label)/1.7 var(--font-mono);letter-spacing:.08em}
 .fz-bar svg{width:42px;height:24px;margin-inline-start:auto}
 .fz-bar i{width:26px;height:12px;margin-bottom:6px;border:2px solid;background:linear-gradient(currentColor,currentColor) 2px 50%/14px 4px no-repeat;box-shadow:3px 0 0 -1px}
-.cl-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-1);margin:0 var(--s-2) var(--s-2)}
+.cl-row{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-1);margin:0 var(--s-2) var(--s-2)}
 .cl{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;align-content:center;gap:var(--s-2);height:100%;min-height:104px;padding:var(--s-3) 0;border:2px solid transparent;border-radius:var(--rad-2);color:var(--nl-ink);text-decoration:none}
 .cl-sec{max-width:100%;box-sizing:border-box;padding-inline:var(--s-2);font:600 var(--t-label)/1.4 var(--font-mono);text-align:center;overflow-wrap:anywhere}
 .cl.on{background:var(--nl-ink);color:var(--amb)}
