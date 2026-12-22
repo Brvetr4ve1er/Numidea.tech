@@ -13,10 +13,10 @@
       pass: 'Passeport', passHint: 'Un tampon par ville visitée. Le QG te l’offre : tu y es.', passDone: 'Quatre tampons : tu as fait le tour de la carte.',
       winBar: 'nuit · terrasse · la carte', say: 'Kūro garde la carte. Les routes rouges sont ouvertes ; le reste viendra.',
       winAlt: 'La nuit, sur une terrasse au-dessus de la mer, Yasser dessine sur son ordinateur ; Kūro, le chat noir, veille sur le sac à dos. Une carte est dépliée sur la table.',
-      stageH: 'La carte interactive', here: 'Vous êtes ici', soon: 'Bientôt',
+      stageH: 'La carte interactive', here: 'Tu es ici', soon: 'Bientôt',
       legendBar: 'Légende', legendH: 'Comment lire la carte',
       lgSeal: 'Un sceau : une ville, une boutique ou le studio. Touche-le pour ouvrir son dossier.',
-      lgRoute: 'Une route rouge : le chemin depuis le QG.', lgFog: 'Les hachures : terres à venir. Chaque calamité levée en efface un quart.', lgPaw: 'La patte de Kūro : vous êtes ici.',
+      lgRoute: 'Une route rouge : le chemin depuis le QG.', lgFog: 'Les hachures : terres à venir. Chaque calamité levée en efface un quart.', lgPaw: 'La patte de Kūro : tu es ici.',
       back: '← Revenir à la légende', carnetH: 'L’inventaire du monde', carnetS: 'Tout ce que Numedia a publié, rangé par ville.',
       places: 'lieux', kStore: 'Boutique', newTab: ' (nouvel onglet)',
       note: 'Carte dessinée à la main : les villes sont à leur vraie place, les frontières à main levée.',
@@ -368,6 +368,8 @@
     pill.appendChild(face.cloneNode(true)); document.body.appendChild(pill);
     pill.addEventListener('click', () => { unfold(); land(box); scrollMark = scrollY; });
     head.addEventListener('click', () => { if (box.classList.contains('is-folded')) { unfold(); land(box); scrollMark = scrollY; } else fold(); });
+    // the head stays beside the map only: over the hero and the inventory it sat on the words (2026-12-22)
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { pill.style.visibility = e.isIntersecting ? '' : 'hidden'; }), { rootMargin: '0px 0px -25% 0px' }).observe($('ct-stage'));
     let scrollMark = scrollY;
     addEventListener('scroll', () => { if (!box.hidden && !box.classList.contains('is-folded') && Math.abs(scrollY - scrollMark) > 160) fold(); if (box.classList.contains('is-folded')) scrollMark = scrollY; }, { passive: true });
     const drawn = quest.draw; quest.draw = function () { drawn.call(this); scrollMark = scrollY; };
@@ -376,6 +378,37 @@
       quest.next();
     });
     $('ct-q-skip').addEventListener('click', () => { if (quest.at === 0) fold(); else quest.stop(); });
+  }
+
+  /* ---------- the inventory's tabs (2026-12-22): one city's bag open at a time ----------
+     The bags are baked open; here they become tab panels. Choosing a city on the map opens its bag too, so the
+     two halves of the page always speak of the same place. Arrow keys, Home and End move along the tabs. */
+  const tabs = [...document.querySelectorAll('.ct-tab')];
+  const bag = (city, focus) => {
+    if (!tabs.some((b) => b.dataset.city === city)) return;   // Djanet has no bag
+    tabs.forEach((b) => {
+      const on = b.dataset.city === city;
+      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+      $(b.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) b.focus();
+    });
+  };
+  if (tabs.length) {
+    const list = $('ct-tabs');
+    list.setAttribute('role', 'tablist'); list.setAttribute('aria-labelledby', 'ct-carnet-h');
+    list.parentNode.classList.add('has-tabs');
+    tabs.forEach((b) => {
+      const p = $(b.getAttribute('aria-controls'));
+      b.setAttribute('role', 'tab'); p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+      b.addEventListener('click', () => { bag(b.dataset.city); game(`map-bag-${b.dataset.city}`); });
+    });
+    list.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement), d = lang === 'ar' ? -1 : 1, n = tabs.length;
+      const to = { ArrowRight: i + d, ArrowLeft: i - d, Home: 0, End: n - 1 }[e.key];
+      if (i < 0 || to === undefined) return;
+      e.preventDefault(); bag(tabs[(to + n) % n].dataset.city, true);
+    });
+    bag('hq');
   }
 
   /* ---------- the dossier ---------- */
@@ -415,7 +448,7 @@
   };
   let open = null;
   const show = (city, focus) => {
-    open = city;
+    open = city; bag(city);
     pins.forEach((b) => b.setAttribute('aria-pressed', String(b.closest('.ct-city').dataset.city === city)));
     light(city);
     $('ct-d-city').textContent = t[`${city}City`];
@@ -429,7 +462,7 @@
     const links = $('ct-d-links'); links.textContent = '';
     const go = $('ct-d-go');
     // the city's inventory: the road log's own links (its store door excepted: that is the big button)
-    document.querySelectorAll(`.ct-log li[data-city="${city}"] .ct-log__l a:not([target])`).forEach((a) => { const li = document.createElement('li'); li.append(a.cloneNode(true)); links.append(li); });
+    document.querySelectorAll(`.ct-log [data-city="${city}"] a:not([target])`).forEach((a) => { const li = document.createElement('li'); li.append(a.cloneNode(true)); links.append(li); });
     if (city === 'djanet') DEN.forEach(([href, k]) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = withLang(href); a.textContent = t[k]; li.append(a); links.append(li); });
     if (city === 'hq' || city === 'djanet') {
       go.hidden = true; $('ct-d-fine').textContent = t.hqFine;
@@ -469,7 +502,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) reset(); });
   // taking a store's door stamps the passport
   $('ct-d-go').addEventListener('click', (e) => stamp(e.currentTarget.dataset.city));
-  document.querySelectorAll('.ct-log > li').forEach((li) => li.querySelectorAll('a[target="_blank"]').forEach((a) => {
+  document.querySelectorAll('.ct-log > [data-city]').forEach((li) => li.querySelectorAll('a[target="_blank"]').forEach((a) => {
     a.href = storeHref(li.dataset.city); a.addEventListener('click', () => stamp(li.dataset.city));
   }));
   // a link may name a city: /carte/?city=oran opens its file

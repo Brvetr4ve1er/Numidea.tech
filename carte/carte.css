@@ -48,6 +48,9 @@ a{color:inherit}
 .ct-read{margin:0 auto 0 0;display:flex;align-items:center;gap:0;font:500 var(--fs-micro)/1 var(--f-mono);letter-spacing:var(--tr-label);color:var(--dim)}
 :lang(ar) .ct-read{margin:0 0 0 auto}
 .ct-read span+span::before{content:"/";padding:0 .7em;color:var(--red-text)}
+/* once the doors join the bar (1100, assets/bar) there is no room left for the decorative readout: in French at 1280
+   the Menu fell to a second row as the fonts landed, and pushed the whole page down 60px (CLS 0.21) */
+@media (min-width:1100px) and (max-width:1499.98px){.ct-read{display:none}}
 .ct-cur{display:inline-block;width:8px;height:14px;margin-inline-start:8px;background:var(--red)}
 .ct-lang{display:flex;gap:4px;margin-inline-start:auto}
 .ct-top{--nlb-on:var(--ink);color:var(--paper)}
@@ -59,9 +62,10 @@ a{color:inherit}
 main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 
 /* ---------- the night desk ---------- */
-.ct-hero{display:grid;gap:32px;align-items:center;padding:40px 0 48px}
-@media (min-width:960px){.ct-hero{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:56px;padding:64px 0}}
-.ct-hero__t{display:grid;gap:20px;justify-items:start;min-width:0}
+/* 2026-12-22: shorter, so the map itself starts on the first screen (it began at 640 px on a desktop, 990 on a phone) */
+.ct-hero{display:grid;gap:24px;align-items:center;padding:32px 0 40px}
+@media (min-width:960px){.ct-hero{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;padding:32px 0 48px}}
+.ct-hero__t{display:grid;gap:16px;justify-items:start;min-width:0}
 .ct-tape{margin:0;display:inline-flex;align-items:center;gap:10px;padding:8px 14px;background:var(--red);color:var(--paper);border:2px solid var(--paper);
   box-shadow:calc(4px * var(--dx)) 4px 0 var(--deep);font:700 var(--fs-micro)/1.2 var(--f-mono);letter-spacing:var(--tr-label);text-transform:uppercase;transform:rotate(-2deg)}
 .ct-tape::before{content:"";width:8px;height:14px;background:var(--paper)}
@@ -96,12 +100,14 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 .ct-win__dots i:first-child{background:var(--red)}
 .ct-win img{display:block;width:100%;height:auto}
 /* Kūro's line: a parchment balloon over the frame's corner */
-.ct-say{position:absolute;inset-inline-start:16px;bottom:-22px;max-width:min(80%,26em);margin:0;padding:10px 14px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);
+.ct-say{position:absolute;inset-inline-start:16px;top:calc(100% - 26px);max-width:min(80%,26em);margin:0;padding:10px 14px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);
   box-shadow:calc(4px * var(--dx)) 4px 0 var(--deep);font:600 var(--fs-small)/1.35 var(--f-body)}
 
 /* ---------- the board ---------- */
 .ct-stage{display:grid;gap:28px;align-items:start;padding-top:24px;outline:none}
-@media (min-width:1100px){.ct-stage{grid-template-columns:minmax(0,1fr) 360px;gap:40px}}
+@media (min-width:1100px){:root{--sheet-w:clamp(600px,calc((100vh - 72px) * .909),900px);--edge:max(16px,calc((100vw - 1320px) / 2 + 16px))}}
+/* the whole country fits one screen: the sheet's width follows the window's height, the dossier takes the rest */
+@media (min-width:1100px){.ct-stage{grid-template-columns:minmax(0,var(--sheet-w)) minmax(360px,1fr);gap:40px}}
 
 /* the sheet: a parchment plate thrown on the table, a hard red drop */
 .ct-sheet{position:relative;direction:ltr;background:var(--paper);border:3px solid var(--paper);box-shadow:calc(14px * var(--dx)) 14px 0 var(--red),calc(14px * var(--dx)) 14px 0 3px var(--deep);
@@ -113,7 +119,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 .ct-sheet.is-zoomed{overflow:hidden}
 .ct-sheet.is-zoomed .ct-map{touch-action:none}
 .ct-sheet.is-zoomed .ct-city{transform:scale(calc(1 / var(--z, 1)))}
-.ct-zoom{position:absolute;z-index:4;inset-inline-end:var(--gap);top:var(--gap);display:grid;gap:6px}
+.ct-zoom{position:absolute;z-index:4;inset-inline-end:calc(1.8cqw + var(--gap));top:calc(1.8cqw + var(--gap));display:grid;gap:6px}
 .ct-zoom__b{width:var(--btn);height:var(--btn);display:grid;place-items:center;padding:0;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:700 clamp(1rem,2.6cqw,1.25rem)/1 var(--f-mono);cursor:pointer}
 .ct-zoom__b[data-z="labels"]{font:900 clamp(.875rem,2.2cqw,1.25rem)/1 var(--f-seal)}
 .ct-zoom__b[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
@@ -278,13 +284,16 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 .ct-lg--route{width:40px;height:4px;background:repeating-linear-gradient(90deg,var(--red) 0 9px,transparent 9px 15px)}
 .ct-lg--fog{width:40px;height:28px;border:1px solid var(--ink);background:repeating-linear-gradient(-45deg,rgba(33,30,27,.35) 0 1.5px,transparent 1.5px 7px)}
 .ct-lg--paw{width:28px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg fill='%23211E1B'%3E%3Cellipse cx='15' cy='20' rx='7' ry='6'/%3E%3Cellipse cx='6' cy='12' rx='3' ry='3.8'/%3E%3Cellipse cx='12' cy='7' rx='3' ry='3.8'/%3E%3Cellipse cx='19' cy='7' rx='3' ry='3.8'/%3E%3Cellipse cx='25' cy='12' rx='3' ry='3.8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
-.ct-dos__links{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ct-dos__links{list-style:none;margin:0;padding:0;display:grid;gap:2px 10px}
+.ct-dossier{container:dossier/inline-size}
+@container dossier (min-width:440px){.ct-dos__links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ct-dos__links:empty{display:none}
-.ct-dos__links a{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 12px;border:2px solid var(--ink);margin-top:-2px;font:700 var(--fs-small)/1.2 var(--f-body);text-decoration:none;color:var(--ink)}
-.ct-dos__links a::after{content:"→";font-family:var(--f-mono);margin-inline-start:auto}
-.ct-dos__links .ct-k{flex:none;min-width:6.5em;font:500 var(--fs-micro)/1.2 var(--f-mono);color:#6B5A4C}
+.ct-dos__links li{min-width:0}
+.ct-dos__links a{display:grid;grid-template-columns:36px minmax(0,1fr);gap:1px 10px;align-content:center;height:100%;min-height:52px;padding:6px 8px;border-bottom:2px solid color-mix(in srgb,var(--ink) 18%,transparent);font:700 var(--fs-small)/1.2 var(--f-body);text-decoration:none;color:var(--ink)}
+.ct-dos__links .ct-ico{grid-row:1/3;align-self:center;width:36px;height:36px;padding:4px;background:var(--land);border:1.5px solid var(--ink)}
+.ct-dos__links a:not(:has(.ct-ico)){grid-template-columns:minmax(0,1fr)}
+.ct-dos__links .ct-k{align-self:end;font:500 var(--fs-micro)/1.2 var(--f-mono);color:#6B5A4C}
 @media (hover:hover){.ct-dos__links a:hover .ct-k{color:var(--paper-2)}}
-:lang(ar) .ct-dos__links a::after{content:"←"}
 @media (hover:hover){.ct-dos__links a:hover{background:var(--ink);color:var(--paper)}}
 .ct-go{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 18px 8px 8px;background:var(--red);color:var(--paper);border:2px solid var(--ink);box-shadow:calc(5px * var(--dx)) 5px 0 var(--ink);
   font:900 var(--fs-lead)/1.1 var(--f-wide);text-transform:uppercase;letter-spacing:.02em;text-decoration:none;transition:transform var(--m-press),box-shadow var(--m-press)}
@@ -323,40 +332,97 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 :is(.ct-quest__go,.ct-quest__skip):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #ct-replay{margin-top:18px}
 
+/* on a desktop the tour stands over the map's empty south-west, not over the dossier it asks you to read */
+@media (min-width:1100px){
+  .ct-quest{left:var(--edge);right:auto;width:440px;margin:0}
+  :lang(ar) .ct-quest{left:auto;right:calc(var(--edge) + var(--sheet-w) - 440px)}
+}
+
 /* ---------- the carnet de route ---------- */
-.ct-carnet{margin-top:72px;display:grid;gap:12px}
+.ct-carnet{margin-top:64px;display:grid;gap:12px}
 .ct-carnet__h{margin:0;font:900 var(--fs-h3)/1 var(--f-cond);text-transform:uppercase}
 :lang(ar) .ct-carnet__h{text-transform:none}
 .ct-carnet__s{margin:0;color:var(--dim)}
-/* 2026-12-18 redesign (owner on the sweep board, the phone inventory: "make it look better"): each city is a district
-   card with its own street on top (a Lanterne plate), its seal and name, then its places as tiles. A place's kind sits
-   on its own line above its title, so « Étude de cas » can no longer wrap beside the title and push it out of line. */
-.ct-log{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
-/* two free columns, not rows: the headquarters (13 places) left a hole beside the city of two (2026-12-22) */
-@media (min-width:960px){.ct-log{display:block;columns:2;column-gap:24px}.ct-log>li{break-inside:avoid;margin-bottom:24px}}
-.ct-log>li{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px 14px;align-items:center;padding:0 16px 16px;background:var(--ink-2);border:2px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--red);overflow:hidden}
-:lang(ar) .ct-log>li{box-shadow:-6px 6px 0 var(--red)}
-.ct-log__art{grid-column:1/-1;display:block;width:calc(100% + 32px);height:140px;margin:0 -16px;object-fit:cover;object-position:50% 35%;border-bottom:2px solid var(--ink);filter:saturate(.85) brightness(.82)}
-.ct-log .ct-seal{grid-row:auto;width:48px;height:48px;margin-top:-36px;font-size:var(--fs-lead);box-shadow:0 0 0 3px var(--ink-2),0 0 0 5px var(--paper)}
-.ct-log>li[data-city="hq"] .ct-seal{background:var(--ink)}
-.ct-log__t{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
-.ct-log__t b{font:900 var(--fs-h4)/1.1 var(--f-cond);text-transform:uppercase;margin:0;color:var(--paper)}
-:lang(ar) .ct-log__t b{text-transform:none}
-.ct-log__n{font:500 var(--fs-micro)/1 var(--f-mono);color:var(--dim)}
-.ct-log__l{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;font-size:var(--fs-small)}
-@media (min-width:600px){.ct-log__l{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ct-log__l a{display:grid;gap:3px;align-content:start;height:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--paper) 18%,transparent);border-radius:6px;background:color-mix(in srgb,var(--deep) 55%,transparent);color:var(--paper);text-decoration:none;font:600 var(--fs-small)/1.3 var(--f-body)}
-.ct-log__l .ct-k{font:500 var(--fs-micro)/1.2 var(--f-mono);letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--red-text)}
-:lang(ar) .ct-log__l .ct-k{text-transform:none}
-@media (hover:hover){.ct-log__l a:hover{border-color:var(--paper);background:var(--ink)}}
-.ct-log__l a:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
-.ct-note{margin:16px 0 0;font:500 var(--fs-micro)/1.4 var(--f-mono);color:var(--dim)}
+/* 2026-12-22 (owner: « icons for each », « there has to be a better way to arrange this »): the inventory is a game
+   bag. Four tabs, one a city; one bag open under them: its street on the start side, its places as slots with their own
+   drawing on one or two named shelves. Without script the tabs stay away and the four bags are open. */
+.ct-tabs{display:none}
+.has-tabs .ct-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.ct-tab{position:relative;display:flex;align-items:center;gap:14px;min-width:0;min-height:68px;padding:10px 16px;background:var(--ink-2);color:var(--paper-2);border:2px solid color-mix(in srgb,var(--paper) 22%,transparent);border-bottom:0;font:inherit;text-align:start;cursor:pointer}
+.ct-tab .ct-seal{--seal:40px;font-size:var(--fs-lead);box-shadow:0 0 0 2px var(--ink-2),0 0 0 4px var(--paper-2)}
+.ct-tab[data-city="hq"] .ct-seal{background:var(--ink)}
+.ct-tab__t{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
+.ct-tab__t b{font:900 var(--fs-lead)/1.05 var(--f-cond);text-transform:uppercase}
+:lang(ar) .ct-tab__t b{text-transform:none}
+.ct-tab__n{font:600 var(--fs-micro)/1 var(--f-mono);color:var(--dim)}
+.ct-tab[aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.ct-tab[aria-selected="true"] .ct-seal{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.ct-tab[aria-selected="true"] .ct-tab__n{color:#5E4F43}
+@media (hover:hover){.ct-tab:not([aria-selected="true"]):hover{border-color:var(--paper);color:var(--paper)}}
+.ct-tab:focus-visible{outline:3px solid var(--red-text);outline-offset:2px;z-index:1}
+.ct-log{display:grid;gap:24px;margin-top:16px}
+.has-tabs .ct-log{margin-top:-12px}   /* the tabs stand on the open bag */
+.ct-bag{display:grid;grid-template-columns:minmax(0,1fr);background:var(--ink-2);border:3px solid var(--paper);box-shadow:calc(8px * var(--dx)) 8px 0 var(--red)}
+.ct-bag__side{position:relative;display:grid;min-height:132px;overflow:hidden;background:var(--deep)}
+.ct-bag__art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:saturate(.9) brightness(.86)}
+.ct-bag__t{position:relative;align-self:end;justify-self:start;margin:12px;padding:8px 12px 9px;background:var(--ink);border:2px solid var(--paper);box-shadow:calc(4px * var(--dx)) 4px 0 var(--red)}
+.ct-bag__t h3{margin:0 0 4px;font:900 var(--fs-h4)/1 var(--f-cond);text-transform:uppercase;color:var(--paper)}
+:lang(ar) .ct-bag__t h3{text-transform:none;line-height:1.3}
+.ct-bag__t .ct-lab{color:var(--paper-2);letter-spacing:0}
+.ct-bag__in{display:grid;gap:24px;align-content:start;padding:18px 14px 20px}
+.ct-shelf{display:grid;gap:12px;min-width:0}
+.ct-shelf__h{display:flex;align-items:center;gap:12px;margin:0;font:700 var(--fs-small)/1.2 var(--f-mono);color:var(--red-text)}
+.ct-shelf__h::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--paper) 16%,transparent)}
+.ct-slots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+.ct-slots a{display:grid;grid-template-rows:auto 1fr;justify-items:center;gap:8px;height:100%;color:var(--paper);text-align:center;text-decoration:none;font:600 var(--fs-small)/1.25 var(--f-body)}
+.ct-slots .ct-slot__t{overflow-wrap:break-word;max-width:100%}
+.ct-slots .ct-ico{display:block;width:min(100%,88px);height:auto;aspect-ratio:1;padding:13px;background:var(--land);border:2px solid var(--deep);box-shadow:0 0 0 2px var(--dim);transition:transform var(--m-press) var(--m-ease),box-shadow var(--m-press) var(--m-ease)}
+/* the kind: said to a screen reader here (the shelf shows it), printed in the dossier */
+.ct-slots .ct-k{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ct-slots li{position:relative}
+@media (hover:hover){
+  .ct-slots a:hover .ct-ico{transform:translateY(-3px);background:var(--paper);box-shadow:0 0 0 3px var(--red-text)}
+  .ct-slots a:hover .ct-slot__t{text-decoration:underline;text-underline-offset:3px}
+}
+.ct-slots a:focus-visible{outline:3px solid var(--paper);outline-offset:4px}
+.ct-slots a:active .ct-ico{transform:translateY(1px)}
+/* the drawings (scripts/lib/carte-icons.mjs) */
+.ct-ico *{fill:#FFFDF8;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.ct-ico .r{fill:var(--red)}
+.ct-ico .a{fill:#F0B05A}
+.ct-ico .t{fill:#236660}
+.ct-ico .k{fill:var(--ink)}
+.ct-ico .n{fill:none}
+.ct-ico .p{stroke:var(--paper)}
+@media (min-width:600px){.ct-slots{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
+@media (min-width:960px){
+  .ct-bag{grid-template-columns:280px minmax(0,1fr)}
+  .ct-bag__side{min-height:440px}
+  .ct-bag__t{margin:16px}
+  .ct-bag__in{padding:26px 28px 30px;gap:28px;align-content:center}
+}
+@media (max-width:599.98px){
+  .has-tabs .ct-tabs{gap:4px}
+  .ct-tab{flex-direction:column;justify-content:flex-start;gap:8px;padding:10px 2px 8px;text-align:center}
+  .ct-tab .ct-seal{--seal:34px;font-size:var(--fs-body)}
+  .ct-tab__t{justify-content:center}
+  .ct-tab__t b{font-size:var(--fs-small)}
+  .ct-tab__n{position:absolute;top:6px;inset-inline-end:6px}
+}
+.ct-note{margin:24px 0 0;font:500 var(--fs-micro)/1.4 var(--f-mono);color:var(--dim)}
 .ct-note::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:10px;background:var(--red)}
 
 /* ---------- phones: the sheet goes flat, small print steps back, the plates keep only the name ---------- */
 @media (max-width:719px){
   .ct-read{display:none}
-  .ct-hero{padding:28px 0 40px}
+  .ct-hero{padding:20px 0 28px;gap:20px}
+  .ct-hero__t{gap:12px}
+  .ct-h::after{margin-top:12px}
+  .ct-lede{font-size:var(--fs-body)}
+  .ct-pass{gap:8px;padding:10px 12px}
+  .ct-win img{aspect-ratio:21/9;object-fit:cover;object-position:50% 62%}
+  .ct-stage{padding-top:8px}
+  .ct-carnet{margin-top:48px}
   .ct-say{position:static;max-width:none;border-width:0;border-top:2px solid var(--ink);box-shadow:none}
   .ct-sheet{transform:none;box-shadow:8px 8px 0 var(--red)}
   :lang(ar) .ct-sheet{box-shadow:-8px 8px 0 var(--red)}

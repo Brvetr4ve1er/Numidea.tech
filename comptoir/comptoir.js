@@ -12,10 +12,10 @@
       fams: { marque: ['Identité', 'Le visage d’une marque : logo, mascotte, illustration.'], ecrans: ['Écrans', 'Sites et apps : la maquette avant le code, ou l’audit de ce qui existe.'],
         reseaux: ['Réseaux et pitch', 'Ce qu’on publie et ce qu’on présente.'], imprime: ['Imprimé', 'Ce qui se tient en main : papier, boîte, stickers.'],
         argent: ['L’argent, sans jargon', 'Un appel, une mise en place ou des guides pour tes comptes de freelance.'] },
-      lead: (a, b, u) => `Livré en ${a === b ? a : `${a} à ${b}`} ${u === 'd' ? 'jours' : b > 1 ? 'semaines' : 'semaine'}`, upTo: (n) => `jusqu’à ${n} au sac`,
+      lead: (a, b, u) => `Livré en ${a === b ? a : `${a} à ${b}`} ${u === 'd' ? 'jours' : b > 1 ? 'semaines' : 'semaine'}`, upTo: (n) => `Jusqu’à ${n} au sac`,
       rar: { common: 'Commun', rare: 'Rare', epic: 'Épique' },
       add: 'Ajouter', remove: 'Retirer', inBag: 'Dans le sac', less: 'Un de moins', more: 'Un de plus',
-      live: (n, tot) => (n ? `Sac : ${n} article${n > 1 ? 's' : ''}, total ${tot}` : 'Ton sac est vide'), bag: 'Ton sac', empty: 'Ton sac est vide. Ajoute une carte pour commencer.', total: 'Total',
+      live: (n, tot) => (n ? `Sac : ${n} article${n > 1 ? 's' : ''}, total ${tot}` : 'Ton sac est vide'), bag: 'Ton sac', empty: 'Ton sac est vide. Ajoute un article pour commencer.', total: 'Total',
       lvl: (n) => `Encore ${n} pour débloquer l’acompte 40\u00a0%`, lvlMax: 'Acompte 40\u00a0% débloqué',
       codeL: 'Un code de la Lanterne ?', codeGo: 'Appliquer', codeOff: 'Retirer le code', codeBad: 'Ce code n’existe pas au comptoir.', codeOk: (pct) => `Code accepté : −${pct} % sur le sac. Une fois par client, Kūro vérifie à la commande.`, sayCode: 'Code de la Lanterne ! Kūro baisse le prix.',
       combo: 'Combo départ', hint: (x, off) => `Ajoute « ${x} » : combo débloqué, −${off}.`,
@@ -68,10 +68,10 @@
       fams: { marque: ['Identity', 'The face of a brand: logo, mascot, illustration.'], ecrans: ['Screens', 'Sites and apps: the mock-up before the code, or an audit of what exists.'],
         reseaux: ['Social and pitch', 'What you post and what you present.'], imprime: ['Print', 'Things you hold: paper, boxes, stickers.'],
         argent: ['Money, minus the jargon', 'A call, a guided setup or guides for your freelance accounts.'] },
-      lead: (a, b, u) => `Delivered in ${a === b ? a : `${a}–${b}`} ${u === 'd' ? 'days' : b > 1 ? 'weeks' : 'week'}`, upTo: (n) => `up to ${n} in the bag`,
+      lead: (a, b, u) => `Delivered in ${a === b ? a : `${a}–${b}`} ${u === 'd' ? 'days' : b > 1 ? 'weeks' : 'week'}`, upTo: (n) => `Up to ${n} in the bag`,
       rar: { common: 'Common', rare: 'Rare', epic: 'Epic' },
       add: 'Add', remove: 'Remove', inBag: 'In the bag', less: 'One fewer', more: 'One more',
-      live: (n, tot) => (n ? `Bag: ${n} item${n > 1 ? 's' : ''}, total ${tot}` : 'Your bag is empty'), bag: 'Your bag', empty: 'Your bag is empty. Add a card to start.', total: 'Total',
+      live: (n, tot) => (n ? `Bag: ${n} item${n > 1 ? 's' : ''}, total ${tot}` : 'Your bag is empty'), bag: 'Your bag', empty: 'Your bag is empty. Add an item to start.', total: 'Total',
       lvl: (n) => `${n} more to unlock the 40% deposit`, lvlMax: '40% deposit unlocked',
       codeL: 'A Lantern code?', codeGo: 'Apply', codeOff: 'Remove the code', codeBad: 'The counter doesn’t know this code.', codeOk: (pct) => `Code accepted: −${pct}% off the bag. Once per client, Kūro checks it on the order.`, sayCode: 'Lantern code! Kūro drops the price.',
       combo: 'Starter combo', hint: (x, off) => `Add “${x}”: combo unlocked, −${off}.`,
@@ -127,7 +127,7 @@
       lead: (a, b, u) => `التسليم خلال ${a === b ? a : `${a}–${b}`} ${u === 'd' ? 'أيام' : 'أسبوع'}`, upTo: (n) => `حتى ${n} في الحقيبة`,
       rar: { common: 'عادي', rare: 'نادر', epic: 'ملحمي' },
       add: 'أضف', remove: 'أزل', inBag: 'في الحقيبة', less: 'واحد أقل', more: 'واحد أكثر',
-      live: (n, tot) => (n ? `الحقيبة: عدد العناصر ${n}، المجموع ${tot}` : 'حقيبتك فارغة'), bag: 'حقيبتك', empty: 'حقيبتك فارغة. أضف بطاقة للبدء.', total: 'المجموع',
+      live: (n, tot) => (n ? `الحقيبة: عدد العناصر ${n}، المجموع ${tot}` : 'حقيبتك فارغة'), bag: 'حقيبتك', empty: 'حقيبتك فارغة. أضف منتجًا للبدء.', total: 'المجموع',
       lvl: (n) => `بقي ⁦${n}⁩ لفتح العربون ⁦40\u00a0%⁩`, lvlMax: 'العربون ⁦40\u00a0%⁩ متاح',
       codeL: 'لديك رمز من الفانوس؟', codeGo: 'تطبيق', codeOff: 'إزالة الرمز', codeBad: 'هذا الرمز غير موجود في الكونتوار.', codeOk: (pct) => `قُبل الرمز: خصم ⁦${pct}٪⁩ على الحقيبة. مرة واحدة لكل عميل، ويتحقق كورو عند الطلب.`, sayCode: 'رمز الفانوس! كورو يخفّض السعر.',
       combo: 'كومبو الانطلاق', hint: (x, off) => `أضف «${x}»: يُفتح الكومبو، ⁦−${off}⁩.`,
@@ -191,7 +191,9 @@
       vk: 'الطلب', vst: { new: 'استُلم · نجيبك على واتساب', confirmed: 'مؤكَّد', paid: 'مدفوع', done: 'مُسلَّم', cancelled: 'ملغى' }, vtot: 'المجموع', vdue: 'للدفع', vnone: 'لا يوجد هذا الطلب. تحقّق من الرابط في واتساب.', vback: 'العودة إلى الكونتوار' },
   }[lang];
   const $ = (id) => document.getElementById(id);
-  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  // French spaces before : ; ! ? » and after « never break a line (« Appel… jargon » put its » alone on the next line)
+  const nb = (x) => (lang === 'fr' ? String(x).replace(/ (?=[:;!?»])/g, '\u00a0').replace(/« /g, '«\u00a0') : x);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = nb(text); return e; };
   const track = (what) => { try { window.numideaGame && window.numideaGame(`shop-${what}`); } catch { /* analytics never blocks */ } };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const WA = 'https://wa.me/213672412578';
@@ -370,7 +372,12 @@
       const b = el('button', 'c-chip');
       b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.tab = id;
       b.append(el('span', '', id === 'all' ? t.all : t.fams[id][0]), el('span', 'c-chip__n c-num', String(n)));
-      b.addEventListener('click', () => { tab = id; paintTabs(); paintGrid(); track(`tab-${id}`); });
+      b.addEventListener('click', () => {
+        tab = id; paintTabs(); paintGrid(); track(`tab-${id}`);
+        // the chips stay in reach while the stalls scroll: a pick made from below comes back to the first goods
+        const top = $('c-h-board').getBoundingClientRect().top;
+        if (top < 0) scrollTo({ top: scrollY + top - 8, behavior: 'auto' });
+      });
       tabs.append(b);
     });
     // arrow keys move along the radiogroup
@@ -384,7 +391,7 @@
       next.click(); next.focus();
     });
     function paintTabs() {
-      [...tabs.children].forEach((b) => { const on = b.dataset.tab === tab; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
+      [...tabs.children].forEach((b) => { const on = b.dataset.tab === tab; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; if (on && tabs.scrollWidth > tabs.clientWidth) { const c = tabs.getBoundingClientRect(), k = b.getBoundingClientRect(); tabs.scrollLeft += (k.left + k.width / 2) - (c.left + c.width / 2); } });
     }
 
     /* the stalls: one shelf per family (all of them under « Tout », one when a chip picks it), each item a row with
@@ -405,8 +412,7 @@
       b.append(el('h4', 'c-name', name(i)), price);
       const L = LEAD[i.id];
       const meta = [L ? t.lead(L[0], L[1], L[2]) : null, i.max > 1 ? t.upTo(i.max) : null].filter(Boolean);
-      if (meta.length) b.append(el('p', 'c-meta', meta.join(' · ')));
-      if (i.cat === 'cours') b.append(el('p', 'c-edu', t.edu));
+      meta.forEach((x) => b.append(el('p', 'c-meta', x)));
       const foot = el('div', 'c-card__f');
       if (i.max > 1 && n) {
         const st = el('div', 'c-step');
@@ -434,7 +440,8 @@
     function paintGrid(newId) {
       grid.textContent = '';
       FAMS.filter((f) => tab === 'all' || tab === f).forEach((f) => {
-        const list = items.filter((i) => famOf(i) === f);
+        // the order the stall announces (FAM's own): mock-ups before audits, logos before the one-off illustration
+        const at = Object.keys(FAM), list = items.filter((i) => famOf(i) === f).sort((a, b) => at.indexOf(a.id) - at.indexOf(b.id));
         if (!list.length) return;
         const sec = el('section', 'c-shelf');
         sec.dataset.fam = f;
@@ -442,6 +449,8 @@
         const head = el('div', 'c-shelf__h'), h = el('h3', 'c-shelf__t', t.fams[f][0]);
         h.id = `c-h-${f}`;
         head.append(h, el('p', 'c-shelf__p', t.fams[f][1]));
+        // the lessons' disclaimer, said once for the stall (it was repeated on three cards)
+        if (list.some((i) => i.cat === 'cours')) head.append(el('p', 'c-edu', t.edu));
         const ul = el('ul', 'c-row');
         list.forEach((i) => ul.append(card(i, newId)));
         sec.append(head, ul);
@@ -543,7 +552,7 @@
       });
     }
 
-    let liveT = 0, painted = false;
+    let liveT = 0, painted = false, bagSeen = false;
     function paintBag() {
       const k = quote(), count = [...bag.values()].reduce((s, n) => s + n, 0);
       try { sessionStorage.setItem('comptoir-bag', JSON.stringify({ bag: [...bag], cur, ref, code })); } catch { /* storage may be off */ }
@@ -552,7 +561,7 @@
       // one reference per bag: made when the first card lands, dropped when the bag empties
       if (bag.size && !ref) ref = newRef();
       if (!bag.size) ref = null;
-      $('c-tot').hidden = $('c-route-f').hidden = $('c-act').hidden = !bag.size;
+      $('c-lvl').hidden = $('c-tot').hidden = $('c-route-f').hidden = $('c-act').hidden = !bag.size;
 
       // receipt lines
       const sum = $('c-sum');
@@ -599,7 +608,7 @@
       const near = cat.combos.find((c) => !k.combos.includes(c) && c.needs.filter((id) => bag.has(id)).length === c.needs.length - 1);
       const hint = $('c-hint');
       hint.hidden = !near;
-      if (near) hint.textContent = t.hint(name(byId[near.needs.find((id) => !bag.has(id))]), fmtDA(near.off));
+      if (near) hint.textContent = nb(t.hint(name(byId[near.needs.find((id) => !bag.has(id))]), fmtDA(near.off)));
       if (k.combos.length && !hadCombo) { say(t.sayCombo); track('combo'); }
       hadCombo = !!k.combos.length;
 
@@ -654,7 +663,7 @@
       // WhatsApp is the payment itself for CCP and a transfer (so it names the amount); beside PayPal it is only the way to talk
       $('c-wa-t').textContent = api || link ? t.waGo : t.waGoX(dueTxt);
       ['c-pay', 'c-pp', 'c-wa', 'c-copy'].forEach((id) => { if (gate) $(id).setAttribute('aria-disabled', 'true'); else $(id).removeAttribute('aria-disabled'); });
-      $('c-dock').hidden = !bag.size;
+      $('c-dock').hidden = !bag.size || bagSeen;
       $('c-dock-n').textContent = String(count);
       $('c-dock-t').textContent = fmtDA(k.total);
     }
@@ -688,11 +697,13 @@
     });
     ci.addEventListener('input', () => { if (cm.classList.contains('is-bad')) { cm.classList.remove('is-bad'); cm.textContent = ''; } });
 
+    // the phone's bar leads to the bag, so it leaves once the bag itself is on screen
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { bagSeen = es[es.length - 1].isIntersecting; $('c-dock').hidden = !bag.size || bagSeen; }, { rootMargin: '0px 0px -160px 0px' }).observe($('c-bag'));
     $('c-shop').hidden = false;
     paintTabs(); paintGrid(); paintBag();
     hadCombo = !!quote().combos.length; hadLvl = quote().canDeposit;
     track('view');
-    if (byHand) say(t.sayWa);
+    if (byHand) { $('c-how').textContent = nb(t.sayWa); $('c-how').hidden = false; }
     if (add) { say(t.sayAdd); track(`deeplink-${add.id}`); }
     if (fromLink) { track('code-link'); if (!add) say(t.sayCode); }
 
