@@ -1087,8 +1087,8 @@
 
   <sc-if value="{{ hasSheet }}" hint-placeholder-val="{{ false }}">
     <div sc-camel-on-click="{{ cancelSheet }}" style="position:fixed;inset:0;z-index:1150;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:16px">
-      <div sc-camel-on-click="{{ stop }}" ref="{{ popIn }}" role="alertdialog" style="width:min(500px,100%);background:var(--card);border:1px solid var(--frame-hi);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:20px 22px">
-        <div style="font-size:21px;line-height:1.1">{{ sheet.title }}</div>
+      <div sc-camel-on-click="{{ stop }}" ref="{{ popIn }}" role="alertdialog" aria-labelledby="cs-sheet-t" style="width:min(500px,100%);background:var(--card);border:1px solid var(--frame-hi);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:20px 22px">
+        <div id="cs-sheet-t" style="font-size:21px;line-height:1.1">{{ sheet.title }}</div>
         <div style="font-size:13px;color:var(--muted);margin-top:10px;text-wrap:pretty">{{ sheet.body }}</div>
         <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap">
           <button type="button" sc-camel-on-click="{{ cancelSheet }}" autoFocus="{{ true }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 14px;font-size:12px;background:var(--card);color:var(--text);border:1px solid var(--frame);border-radius:8px;font-family:var(--term);line-height:1;white-space:nowrap;cursor:pointer;transition:transform .12s, background .15s, border-color .15s, filter .15s" style-hover="border-color:var(--frame-hi);transform:translateY(-1px)" style-active="transform:translateY(1px) scale(.98)">Cancel</button>

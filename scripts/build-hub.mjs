@@ -243,7 +243,7 @@ const MOTION = {
 // (2026-11-22: « Le tampon » showed the retired manual page)
 const REEL_TILES = REEL.filter((c) => c.studio !== false && !c.retired).map((c) => `      <li class="st-reel__tile${c.tall ? ' st-reel__tile--tall' : ''}">
         <button type="button" class="st-reel__b" data-reel aria-pressed="false">
-          <video muted playsinline preload="none" width="${c.w}" height="${c.h}" poster="${c.poster}" aria-hidden="true" tabindex="-1"><source src="${c.src}" type="video/mp4"></video>
+          <video muted playsinline preload="none" width="${c.w}" height="${c.h}" poster="${c.poster}" aria-hidden="true"><source src="${c.src}" type="video/mp4"></video>
           <span class="st-reel__cap"><span class="st-sr" data-i18n="motion.reel.play"></span> <b data-i18n="motion.reel.items.${c.id}.name"></b><span data-i18n="motion.reel.items.${c.id}.what"></span></span>
         </button>
       </li>`).join('\n');

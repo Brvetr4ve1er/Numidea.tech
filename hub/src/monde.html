@@ -243,7 +243,7 @@
                words are the button's; the captions stay with the file for a reader who saves it -->
           <div class="st-proj__reel">
             <button type="button" class="st-reel__b st-proj__play" data-reel aria-pressed="false">
-              <video muted playsinline preload="none" width="540" height="946" poster="img/mercury/mercury-act2-poster.webp" aria-hidden="true" tabindex="-1">
+              <video muted playsinline preload="none" width="540" height="946" poster="img/mercury/mercury-act2-poster.webp" aria-hidden="true">
                 <source src="img/mercury/mercury-act2.mp4" type="video/mp4">
                 <track kind="captions" src="img/mercury/act2.fr.vtt" srclang="fr" label="Français">
                 <track kind="captions" src="img/mercury/act2.en.vtt" srclang="en" label="English">
@@ -633,7 +633,7 @@
 </dialog>
 
 <!-- the one viewer for every case's posters and the Lab's diary (hub/app.js 8) -->
-<dialog class="st-lb" id="lightbox">
+<dialog class="st-lb" id="lightbox" data-i18n-aria="case.zoom">
   <button type="button" class="st-lb__x" data-lb-close data-i18n-aria="case.close">✕</button>
   <button type="button" class="st-lb__nav st-lb__nav--prev" data-lb-prev data-i18n-aria="case.prev" hidden><span aria-hidden="true">←</span></button>
   <button type="button" class="st-lb__nav st-lb__nav--next" data-lb-next data-i18n-aria="case.next" hidden><span aria-hidden="true">→</span></button>
