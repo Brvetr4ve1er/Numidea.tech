@@ -116,6 +116,7 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 let fail = 0;
 const bad = (msg) => { console.error('✗ ' + msg); fail = 1; };
 const ok = (msg) => console.log('✓ ' + msg);
+const warn = (msg) => console.log('! ' + msg); // reported, does not fail
 // Line endings never count when a committed file is compared with what its
 // generator writes: both sides are read the way HTML and XML parsers read
 // them, CRLF and a lone CR as LF, and the generator gets the LF text git
@@ -1295,8 +1296,8 @@ oldMail.length ? bad(`the retired Gmail is back in ${oldMail.length} files; use 
 // files outside any budgeted folder, each under its own ceiling, set the
 // same way. Every published share card (og.jpg, and the home page's og-en.jpg
 // and og-ar.jpg: build-og.mjs) stays under 300 kB. The
-// whole published set stays under its size on the date beside TOTAL plus 10%,
-// rounded up to 0.1 MB. A miss fails: make the file smaller (previews:
+// whole published set is held to its size on the date beside TOTAL plus 10%,
+// rounded up to 0.1 MB, as a warning only (owner, 2026-12-22). Any other miss fails: make the file smaller (previews:
 // scripts/shots.mjs, work: work-capture.mjs, illus: plates.mjs, clients:
 // client-logos.mjs, the share cards: build-og.mjs; hub/art:
 // build-hub-rig.mjs, which also enforces its own per-file ceiling; hub/fonts:
@@ -1412,7 +1413,7 @@ oldMail.length ? bad(`the retired Gmail is back in ${oldMail.length} files; use 
     // la carte's sheet, the Studio's services catalogue (2026-11-21, measured + 10%)
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 85.7 * MB; // Saison 01 EP.01 (its test in 3 languages, the season data on every Lanterne page): 85.6 -> 85.7 MB, awaits the owner's OK
+  const TOTAL = 85.7 * MB; // Saison 01 EP.01 (its test in 3 languages, the season data on every Lanterne page): 85.6 -> 85.7 MB; a warning mark, not a failure
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';
@@ -1459,7 +1460,8 @@ oldMail.length ? bad(`the retired Gmail is back in ${oldMail.length} files; use 
   const total = files.reduce((a, e) => a + shipped(e), 0);
   if (total > TOTAL) {
     const top = [...files].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([f, n]) => `${f} ${fmt(n)}`).join(', ');
-    budgetErr.push(`the published set is ${bytes(total)} in ${files.length} files, as shipped, over its ceiling of ${bytes(TOTAL)} (largest: ${top})`);
+    // A warning, not a failure (owner, 2026-12-22): Workers serve static files with no total cap; speed is held per page (17c).
+    warn(`asset budgets: the published set is ${bytes(total)} in ${files.length} files, as shipped, over its mark of ${bytes(TOTAL)} (largest: ${top})`);
   }
   // A budget is a number someone chose, not a measurement copied in: every ceiling is whole kB (TOTAL tenths of an MB), and its
   // note is one line. Byte-exact ceilings (zero headroom, so every edit raised them) and notes that merges concatenated
