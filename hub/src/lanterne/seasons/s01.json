@@ -1,6 +1,6 @@
 {
   "id": "s01",
-  "note": "Season 01 « CRYPTO / NEW GAME+ » (owner's brief « Lantern — Playable Knowledge », 2026-12-14). Ship order picked 2026-12-14: 00 and 06 first; 04, 01, 03, 07 next; 02 and 05 wait on a lawyer's read of Law 25-10. A page is an existing mission (book + id, its progress is the book's own) or one of the page's own kinds: intro, cal, pass.",
+  "note": "Season 01 « CRYPTO / NEW GAME+ » (owner's brief « Lantern — Playable Knowledge », 2026-12-14). Ship order picked 2026-12-14: 00 and 06 first; 01 built 2026-12-21 as the template for the rest (15-step plan, step 12); 04, 01, 03, 07 next; 02 and 05 wait on a lawyer's read of Law 25-10. A page is an existing mission (book + id, its progress is the book's own) or one of the page's own kinds: intro, cal, pass.",
   "eps": [
     { "n": "00", "title": "PRESS START", "pages": [
       { "title": "Welcome to Lantern", "kind": "intro" },
@@ -8,7 +8,12 @@
       { "title": "Player Calibration", "kind": "cal" },
       { "title": "Field Pass", "kind": "pass" }
     ], "card": { "book": "banque", "ms": "b1-pay", "art": "kuro-stamp" } },
-    { "n": "01", "title": "CHAIN REACTION" },
+    { "n": "01", "title": "CHAIN REACTION", "law": 1, "pages": [
+      { "title": "The Invite", "kind": "case", "pose": "kuro-peek" },
+      { "title": "Chain or Database?", "kind": "ms", "book": "web3", "ms": "a2" },
+      { "title": "Break the Chain", "kind": "chain", "amt": [10000, 20000, 500, 48000], "poses": ["kuro-peek", "kuro-shook", "kuro-judge"] },
+      { "title": "Chain Reaction", "kind": "ms", "book": "web3", "ms": "a2-chain" }
+    ], "card": { "book": "web3", "ms": "a2-chain", "art": "kuro-hiss" } },
     { "n": "02", "title": "BLOCK ZERO" },
     { "n": "03", "title": "GAS RUSH" },
     { "n": "04", "title": "KEYKEEPER" },

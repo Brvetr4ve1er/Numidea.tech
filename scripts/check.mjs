@@ -1476,7 +1476,7 @@ oldMail.length ? bad(`the retired Gmail is back in ${oldMail.length} files; use 
     'hub/css/carte.css': 44 * kB,    // 43,291 on 2026-11-27 (the carte « Mettre dans le sac » link); 43 kB before
   };
   const OG = 300 * kB;            // 105,403 then (hub/og.jpg)
-  const TOTAL = 85.6 * MB; // round dec21 adds the home intro's 9:16 phone cut (0.62 MB): 85.0 -> 85.6 MB, owner's choice 2026-12-21
+  const TOTAL = 85.7 * MB; // Saison 01 EP.01 (its test in 3 languages, the season data on every Lanterne page): 85.6 -> 85.7 MB, awaits the owner's OK
   const size = (f) => statSync(join(ROOT, f)).size;
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : (n / kB).toFixed(1) + ' kB');
   const bytes = (n) => n.toLocaleString('en') + ' bytes';

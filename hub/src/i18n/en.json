@@ -9929,7 +9929,7 @@
     },
     "season": {
       "title": "Season 01 · CRYPTO / NEW GAME+ · The Lanterne Bookshop",
-      "desc": "Playable knowledge in four-page casebooks. Episodes 00 and 06: trusting a payment, and scams that imitate a voice, a face or a service. Free.",
+      "desc": "Playable knowledge in four-page casebooks: trusting a payment, pyramid apps, and scams that imitate a voice or a face. Free.",
       "mast": "Season 01",
       "skip": "Go to the episode",
       "kicker": "Lanterne · Season 01 · CRYPTO / NEW GAME+",
@@ -9981,7 +9981,11 @@
           "cardLock": "Pass the test on page 4, Phantom Hunt."
         },
         "01": {
-          "sub": "Blockchain and shared ledgers"
+          "sub": "Blockchain and shared ledgers",
+          "card": "Chain Breaker",
+          "cardDef": "If old members' gains come from new members' deposits, it's a pyramid. A balance only the operator holds is just a line in its database.",
+          "cardRecall": "An app pays a bonus for every relative you sign up. What do you ask before depositing?",
+          "cardLock": "Pass the test on page 4, Chain Reaction."
         },
         "02": {
           "sub": "Bitcoin, mining and consensus"
@@ -10031,6 +10035,45 @@
         },
         "06-4": {
           "t": "The chapter’s test: the first ten minutes after a scam."
+        },
+        "01-1": {
+          "t": "A message in the family group: an app that doubles your money.",
+          "say": "Kūro has seen this message in three groups this week. Not a whisker moves.",
+          "from": "Family group · Lina · invented example",
+          "msg": "“Investment app, 3% a day, on the blockchain! Minimum deposit 10,000 DA, and a 500 DA bonus for every person you sign up. I’ve already withdrawn. Join with my code!”",
+          "b1": "In February 2025, the consumer group APOCE warned about apps that promise to double your money in fifteen days: the first members’ gains are paid with the next members’ deposits, until it collapses. In January 2026, victims of a platform that called itself the branch of an American company told the same ending: offices closed, contact cut.",
+          "b2": "In this casebook: tell when a “blockchain” is really a chain (page 2), break a ledger with your own hands to see what a fingerprint proves (page 3), then the test with no hints (page 4): spot the pyramid before you deposit or sign up a relative.",
+          "b3": "Start: chain or database?"
+        },
+        "01-2": {
+          "t": "Before you believe “it’s on the blockchain”, ask who writes the ledger."
+        },
+        "01-3": {
+          "t": "Break a ledger with your own hands: what a fingerprint proves, and what it doesn’t.",
+          "say": "Here is the ledger of Lina’s app. Each block carries the fingerprint of the one before. Change your deposit and see.",
+          "say2": "Everything after it turns red: each fingerprint depends on the one before. Change one line, and the break shows.",
+          "say3": "Your copy is green again. But the two others keep the old fingerprint: on a real shared chain, they refuse your version.",
+          "say4": "And in the pyramid app? There is only one copy: theirs. They rewrite your balance whenever they like, and nobody can refuse.",
+          "amtL": "Your deposit",
+          "fix": "Recalculate my whole copy",
+          "mine": "The operator’s copy, the one the app shows you:",
+          "wit": "Two other copies of the same ledger, held by others:",
+          "witA": "Karim’s copy",
+          "witB": "Public copy",
+          "ok": "agrees",
+          "bad": "refuses",
+          "refused": "Your copy is refused by 2 copies out of 3.",
+          "b1": "Remember: “on the blockchain” proves nothing if you can’t read a copy yourself. A balance only the operator holds is a line in its database.",
+          "blk": [
+            "Lina’s deposit",
+            "Your deposit",
+            "Bonus: you signed up Karim",
+            "Balance shown in the app"
+          ],
+          "cur": "DA"
+        },
+        "01-4": {
+          "t": "The test: spot the pyramid before you deposit or recruit."
         }
       },
       "cal": {

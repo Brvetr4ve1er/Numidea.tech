@@ -765,6 +765,359 @@
     "model": "Je pars du résultat voulu, je compte qui écrit, je vérifie si les données sont personnelles ou à corriger, et je prends l’outil le plus simple. Si je veux seulement être payé, je choisis un moyen de paiement. J’attends le reçu avant de livrer."
    }
   },
+  "a2-chain": {
+   "title": "Remonter la chaîne",
+   "goal": "Une appli promet de doubler votre argent et paie un bonus pour chaque proche inscrit. Savoir d’où vient le gain, compter jusqu’où la chaîne doit grandir, et ne rien déposer ni recruter.",
+   "min": 10,
+   "facts": 1,
+   "method": [
+    {
+     "h": "1. D’où vient le gain ?",
+     "t": "Si les anciens ne sont payés qu’avec l’argent des nouveaux, c’est une pyramide. Un vrai placement dit ce qu’il produit : un loyer, une vente, un intérêt écrit dans un contrat."
+    },
+    {
+     "h": "2. Compter la chaîne",
+     "t": "Si chacun doit inscrire 3 personnes, le niveau 10 en demande 59 049 et le niveau 15 plus de 14 millions. La chaîne casse toujours, et les derniers entrés perdent tout."
+    },
+    {
+     "h": "3. Le solde n’est qu’un chiffre",
+     "t": "Le solde de l’appli est un nombre que l’opérateur écrit dans sa propre base. Seul un retrait arrivé sur votre compte prouve quelque chose. Des « frais de déblocage », c’est la fin qui commence."
+    },
+    {
+     "h": "Ce que je fais",
+     "t": "Je demande ce que la plateforme produit. Je ne dépose rien, je n’inscris personne, je ne paie aucun frais pour retirer, je garde les captures et je signale."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "wa",
+      "from": "Groupe famille · exemple inventé",
+      "body": "Votre cousine Lina partage : « Appli d’investissement, 3 % par jour, sur la blockchain. Dépôt minimum 10 000 DA, et 500 DA de bonus par personne que tu inscris. Moi, j’ai déjà retiré ! »",
+      "clue": "500 DA de bonus par personne",
+      "qs": []
+     },
+     "steps": [
+      {
+       "h": "D’où vient le gain",
+       "t": "3 % par jour, c’est doubler en moins d’un mois. Rien n’est vendu ni produit : seuls les dépôts entrent, et le bonus paie le recrutement."
+      },
+      {
+       "h": "Le retrait de Lina",
+       "t": "Les premiers inscrits sont payés, avec l’argent des suivants. Leur retrait sert de publicité dans le groupe."
+      },
+      {
+       "h": "Le geste",
+       "t": "Vous ne déposez rien et n’inscrivez personne. Vous écrivez à Lina d’où vient vraiment son gain, et vous gardez la capture."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "app",
+     "from": "Appli · exemple inventé",
+     "body": "Votre solde affiche 48 000 DA après un dépôt de 20 000 DA. Pour retirer, l’appli demande d’abord 5 000 DA de « frais de déblocage ».",
+     "clue": "frais de déblocage",
+     "qs": [
+      {
+       "ask": "Que vaut ce solde de 48 000 DA ?",
+       "o": [
+        {
+         "t": "48 000 DA, puisque l’appli l’affiche",
+         "then": "Vous payez les frais, et le retrait reste bloqué.",
+         "why": "Un solde affiché est un chiffre que l’opérateur écrit."
+        },
+        {
+         "t": "À peu près votre dépôt de 20 000 DA",
+         "then": "Vous visez la perte possible, mais même ce dépôt n’est pas garanti.",
+         "why": "Prudent, mais rien ne garantit le dépôt.",
+         "def": 1
+        },
+        {
+         "t": "Rien, tant qu’aucun retrait n’arrive",
+         "then": "Vous ne payez pas les frais et gardez vos 5 000 DA.",
+         "why": "Seul l’argent arrivé sur votre compte compte.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Situation · exemple inventé",
+     "body": "Un ami explique : « Chaque membre inscrit 3 personnes, et touche sur tous les étages en dessous. » Il est au niveau 2 et veut vous placer au niveau 3.",
+     "clue": "inscrit 3 personnes",
+     "qs": [
+      {
+       "ask": "Combien de membres faut-il au niveau 10 ?",
+       "o": [
+        {
+         "t": "59 049, et 14 millions au niveau 15",
+         "then": "Vous voyez que la chaîne casse bien avant d’arriver là.",
+         "why": "Elle triple à chaque niveau : 3 puissance 10.",
+         "ok": 1
+        },
+        {
+         "t": "Une trentaine, trois de plus par niveau",
+         "then": "Vous croyez la chaîne facile à remplir.",
+         "why": "Elle triple à chaque niveau, elle n’ajoute pas trois."
+        },
+        {
+         "t": "Environ 3 000 personnes en tout",
+         "then": "Vous la sous-estimez de vingt fois.",
+         "why": "3 puissance 10, c’est 59 049."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "wa",
+     "from": "Message · exemple inventé",
+     "body": "Une plateforme dit être la filiale d’une société américaine. Elle a de vrais bureaux en ville et paie des retraits depuis trois mois.",
+     "clue": "de vrais bureaux",
+     "qs": [
+      {
+       "ask": "Ces preuves suffisent-elles ?",
+       "o": [
+        {
+         "t": "Oui, des bureaux ne s’inventent pas",
+         "then": "Vous déposez. Un jour, les bureaux ferment et le contact coupe.",
+         "why": "Un bureau loué ne dit pas d’où vient le gain."
+        },
+        {
+         "t": "Non : que produit-elle vraiment ?",
+         "then": "Personne ne sait vous le dire, et vous ne déposez rien.",
+         "why": "Des retraits payés par les nouveaux ne prouvent rien.",
+         "ok": 1
+        },
+        {
+         "t": "Je teste d’abord avec une petite somme",
+         "then": "Vous perdez peu, mais votre dépôt paie les anciens.",
+         "why": "Moins grave, mais vous financez la pyramide.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Situation · exemple inventé",
+     "body": "Votre banque propose un livret d’épargne à 2,5 % par an, avec un contrat écrit et sans bonus de parrainage.",
+     "clue": "2,5 % par an",
+     "qs": [
+      {
+       "ask": "Est-ce le même piège ?",
+       "o": [
+        {
+         "t": "Oui, tout placement finit en pyramide",
+         "then": "Vous vous privez d’un produit encadré.",
+         "why": "Un taux modeste et écrit, sans recrutement, c’est autre chose."
+        },
+        {
+         "t": "Je vérifie d’abord que la banque est agréée",
+         "then": "Bonne habitude, mais ici tout le reste rassure déjà.",
+         "why": "Utile, mais aucun signe de pyramide n’est là.",
+         "def": 1
+        },
+        {
+         "t": "Non : taux modeste, contrat, pas de recrues",
+         "then": "Vous lisez le contrat en paix, sans rien craindre.",
+         "why": "Gain écrit et modeste, et personne à recruter.",
+         "ok": 1
+        }
+       ]
+      }
+     ],
+     "fiable": 1
+    },
+    {
+     "kind": "app",
+     "from": "Appli · exemple inventé",
+     "body": "L’appli propose de débloquer votre retrait si vous inscrivez 5 nouveaux membres avant dimanche.",
+     "clue": "si vous inscrivez 5 nouveaux membres",
+     "qs": [
+      {
+       "ask": "Qu’est-ce que cela révèle ?",
+       "o": [
+        {
+         "t": "Les recrues paient les retraits",
+         "then": "Vous comprenez que vos proches paieraient votre retrait.",
+         "why": "Qui produit quelque chose n’a pas besoin de recrues pour payer.",
+         "ok": 1
+        },
+        {
+         "t": "Une simple promo pour grandir vite",
+         "then": "Vous inscrivez votre famille, qui perd à son tour.",
+         "why": "Lier le retrait au recrutement, c’est l’aveu de la pyramide."
+        },
+        {
+         "t": "Que la plateforme manque de liquidités",
+         "then": "Vrai en un sens : elle n’a que l’argent des nouveaux.",
+         "why": "Proche, mais c’est la règle, pas un accident.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Situation · exemple inventé",
+     "body": "Un vendeur de « robot de trading » assure : « Tout est sur la blockchain, donc vérifiable. » Il ne donne aucune adresse, seulement des captures du tableau de bord.",
+     "clue": "seulement des captures",
+     "qs": [
+      {
+       "ask": "Que prouve « sur la blockchain » ici ?",
+       "o": [
+        {
+         "t": "Que votre argent y sera en sécurité",
+         "then": "Vous déposez sur la foi d’un mot.",
+         "why": "Le mot « blockchain » n’est pas une garantie."
+        },
+        {
+         "t": "Rien : il n’y a rien à lire soi-même",
+         "then": "Vous demandez une adresse, et il change de sujet.",
+         "why": "Une chaîne n’est vérifiable que si on la lit soi-même.",
+         "ok": 1
+        },
+        {
+         "t": "Peu de chose, une capture se truque",
+         "then": "Juste, mais le vrai point est ailleurs.",
+         "why": "Vrai, mais rien n’est lisible par vous.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "wa",
+      "from": "Tante Nadia · exemple inventé",
+      "body": "« Groupe Gagnants : dépose 50 000 DA, reçois 100 000 DA en 15 jours. Ma voisine a retiré deux fois. Inscris tes amis, tu touches 10 %. »",
+      "clue": "100 000 DA en 15 jours",
+      "qs": [
+       {
+        "ask": "Quel est le signe le plus fort ?",
+        "o": [
+         {
+          "t": "La voisine a déjà retiré deux fois",
+          "then": "Vous y voyez une preuve. Les premiers sont payés pour attirer.",
+          "why": "Les premiers retraits font partie du piège."
+         },
+         {
+          "t": "Doubler en 15 jours grâce aux recrues",
+          "then": "Vous voyez d’où viendrait l’argent : des suivants.",
+          "why": "Gain énorme et bonus de recrutement : pyramide.",
+          "ok": 1
+         },
+         {
+          "t": "Tout passe par un groupe, pas un site",
+          "then": "C’est un signe, mais un faux site existe aussi.",
+          "why": "Vrai, mais le gain promis pèse plus.",
+          "def": 1
+         }
+        ]
+       },
+       {
+        "ask": "Que répondez-vous à Tante Nadia ?",
+        "o": [
+         {
+          "t": "J’y vais, mais sans inscrire personne",
+          "then": "Votre dépôt paie les anciens, et vous perdez quand ça casse.",
+          "why": "Ne pas recruter ne protège pas votre dépôt."
+         },
+         {
+          "t": "Je lui conseille de retirer tout de suite",
+          "then": "Elle essaie : on lui réclame peut-être des frais.",
+          "why": "Utile pour elle, mais le piège reste inexpliqué.",
+          "def": 1
+         },
+         {
+          "t": "Je refuse et lui explique le mécanisme",
+          "then": "Elle comprend que ses gains sont les dépôts des suivants.",
+          "why": "On refuse, et on explique le mécanisme.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "from": "Situation · exemple inventé",
+      "body": "Vous êtes déjà dedans : 30 000 DA déposés, retrait bloqué. L’appli réclame 8 000 DA de « taxe de retrait ».",
+      "clue": "taxe de retrait",
+      "qs": [
+       {
+        "ask": "Que faites-vous d’abord ?",
+        "o": [
+         {
+          "t": "Je ne paie rien et je garde toutes les preuves",
+          "then": "Vous ne perdez pas un dinar de plus, et le dossier est prêt.",
+          "why": "Chaque frais payé est perdu aussi.",
+          "ok": 1
+         },
+         {
+          "t": "Je paie la taxe pour récupérer les 30 000",
+          "then": "Vous perdez 8 000 DA de plus, et une autre taxe arrive.",
+          "why": "Les frais de déblocage n’ont pas de fin."
+         },
+         {
+          "t": "J’inscris deux amis pour débloquer mon retrait",
+          "then": "Vos amis perdent à leur tour, et vous avez recruté.",
+          "why": "Ceux qui recrutent peuvent aussi être poursuivis."
+         }
+        ]
+       },
+       {
+        "ask": "À qui le signalez-vous ?",
+        "o": [
+         {
+          "t": "Dans le groupe, pour prévenir les autres",
+          "then": "Les autres sont prévenus, mais personne n’enquête.",
+          "why": "Bien, mais la plainte compte aussi.",
+          "def": 1
+         },
+         {
+          "t": "À la police, preuves à l’appui",
+          "then": "Votre plainte rejoint celles des autres victimes.",
+          "why": "On signale aux autorités, preuves à l’appui.",
+          "ok": 1
+         },
+         {
+          "t": "Au service client de l’appli elle-même",
+          "then": "Le service client promet un déblocage contre d’autres frais.",
+          "why": "Le service client, c’est l’opérateur."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "Avant de déposer ou de recruter, je demande ce que la plateforme produit. Si les gains viennent des nouveaux, c’est une pyramide : je ne dépose rien, je n’inscris personne, je ne paie aucun frais pour retirer, je garde les preuves et je signale."
+   },
+   "src": [
+    {
+     "t": "Algérie360, alerte de l’APOCE sur les plateformes pyramidales (site de presse, non officiel), 10 février 2025",
+     "u": "https://www.algerie360.com/nouveau-danger-numerique-en-algerie-les-plateformes-pyramides-aux-gains-mirobolants/",
+     "d": "2026-12-21"
+    },
+    {
+     "t": "Türkiye Today, plaintes de victimes d’une plateforme d’investissement en Algérie (site de presse, non officiel), 18 janvier 2026",
+     "u": "https://www.turkiyetoday.com/business/algeria-platform-ocm-accused-of-ponzi-style-fraud-after-investor-complaints-3213119",
+     "d": "2026-12-21"
+    }
+   ]
+  },
   "a3": {
    "title": "Repérer l’arnaque avant le clic",
    "goal": "Reconnaître en quelques secondes les signes d’un message piégé (urgence, gain garanti, phrase de récupération, paiement exigé d’avance ou en crypto, lien qui imite le vrai), arrêter de payer, et mettre la loi avant le code.",
