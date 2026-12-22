@@ -16,7 +16,7 @@
       stageH: 'La carte interactive', here: 'Vous êtes ici', soon: 'Bientôt',
       legendBar: 'Légende', legendH: 'Comment lire la carte',
       lgSeal: 'Un sceau : une ville, une boutique ou le studio. Touche-le pour ouvrir son dossier.',
-      lgRoute: 'Une route rouge : le chemin depuis le QG.', lgFog: 'Les hachures : terres à venir. Elles s’ouvriront avec ton rang.', lgPaw: 'La patte de Kūro : vous êtes ici.',
+      lgRoute: 'Une route rouge : le chemin depuis le QG.', lgFog: 'Les hachures : terres à venir. Chaque calamité levée en efface un quart.', lgPaw: 'La patte de Kūro : vous êtes ici.',
       back: '← Revenir à la légende', carnetH: 'L’inventaire du monde', carnetS: 'Tout ce que Numidea a publié, rangé par ville.',
       places: 'lieux', kStore: 'Boutique', newTab: ' (nouvel onglet)',
       note: 'Carte dessinée à la main : les villes sont à leur vraie place, les frontières à main levée.',
@@ -50,6 +50,11 @@
         found: 'Psst. Quatre tampons. Une ville vient d’apparaître au sud-est, dans le Tassili. Va voir, c’est chez moi.', look: 'J’y vais ▸',
       },
       passSecret: 'Quatre tampons : une cinquième ville vient d’apparaître sur la carte.',
+      caseB: { hq: 'Le cours du soir', oran: 'Le logo vient après', ghardaia: 'Ma banque, sans piège', tamanrasset: 'Le jeu juste' },
+      caseNone: (b) => `Pour lever cette calamité : le livre « ${b} », à la Librairie.`, caseOpen: (n, N, b) => `Enquête ouverte : ${n} quartiers sur ${N} du livre « ${b} ».`,
+      caseDone: (b) => `Calamité levée : tu as fini « ${b} ». La ville respire.`, caseStart: 'Ouvrir le livre →', caseOn: 'Reprendre l’enquête →', caseAgain: 'Revoir le livre →',
+      com: (s, l) => `Cette semaine, les joueurs de Numidea ont déjoué <b>${s}</b> pièges et fini <b>${l}</b> leçons.`,
+      fogOpen: 'TERRES OUVERTES',
     },
     en: {
       title: 'The Map · Numedia Labs', skip: 'Skip to the map', home: '← Numedia Labs', readMap: 'THE MAP', readSheet: 'SHEET 1', langNav: 'Language',
@@ -61,7 +66,7 @@
       stageH: 'The interactive map', here: 'You are here', soon: 'Soon',
       legendBar: 'Legend', legendH: 'How to read the map',
       lgSeal: 'A seal: a city, a store or the studio. Tap it to open its file.',
-      lgRoute: 'A red road: the way from the HQ.', lgFog: 'The hatching: lands to come. They open with your rank.', lgPaw: 'Kūro’s paw: you are here.',
+      lgRoute: 'A red road: the way from the HQ.', lgFog: 'The hatching: lands to come. Each calamity you lift clears a quarter of it.', lgPaw: 'Kūro’s paw: you are here.',
       back: '← Back to the legend', carnetH: 'The world’s inventory', carnetS: 'Everything Numidea has published, sorted by city.',
       places: 'places', kStore: 'Store', newTab: ' (opens in a new tab)',
       note: 'A hand-drawn map: the cities sit where they really are, the borders are freehand.',
@@ -95,6 +100,11 @@
         found: 'Psst. Four stamps. A city just appeared in the south-east, in the Tassili. Go and look, it’s my place.', look: 'On my way ▸',
       },
       passSecret: 'Four stamps: a fifth city just appeared on the map.',
+      caseB: { hq: 'The evening class', oran: 'The logo comes later', ghardaia: 'My bank, no traps', tamanrasset: 'The fair game' },
+      caseNone: (b) => `To lift this calamity: the book « ${b} », at the Librairie.`, caseOpen: (n, N, b) => `Case open: ${n} of ${N} districts of « ${b} ».`,
+      caseDone: (b) => `Calamity lifted: you finished « ${b} ». The city breathes again.`, caseStart: 'Open the book →', caseOn: 'Resume the case →', caseAgain: 'Revisit the book →',
+      com: (s, l) => `This week, Numidea players beat <b>${s}</b> traps and finished <b>${l}</b> lessons.`,
+      fogOpen: 'LANDS OPENED',
     },
     ar: {
       title: 'الخريطة · نوميديا لابز', skip: 'انتقل إلى الخريطة', home: 'نوميديا لابز →', readMap: 'الخريطة', readSheet: 'الورقة 1', langNav: 'اللغة',
@@ -106,7 +116,7 @@
       stageH: 'الخريطة التفاعلية', here: 'أنت هنا', soon: 'قريبًا',
       legendBar: 'مفتاح الخريطة', legendH: 'كيف تقرأ الخريطة',
       lgSeal: 'الختم: مدينة، متجر أو الاستوديو. المسه لفتح ملفه.',
-      lgRoute: 'الطريق الأحمر: الدرب من المقر.', lgFog: 'التظليل: أراضٍ قادمة، تنفتح مع رتبتك.', lgPaw: 'أثر مخلب كورو: أنت هنا.',
+      lgRoute: 'الطريق الأحمر: الدرب من المقر.', lgFog: 'التظليل: أراضٍ قادمة. كل مصيبة ترفعها تمحو ربعه.', lgPaw: 'أثر مخلب كورو: أنت هنا.',
       back: 'العودة إلى مفتاح الخريطة →', carnetH: 'جرد العالم', carnetS: 'كل ما نشرته نوميديا، مرتبًا حسب المدينة.',
       places: 'أماكن', kStore: 'متجر', newTab: ' (يفتح في تبويب جديد)',
       note: 'خريطة مرسومة باليد: المدن في أماكنها الحقيقية، والحدود بخط اليد.',
@@ -140,6 +150,11 @@
         found: 'بسّ. أربعة أختام. ظهرت مدينة في الجنوب الشرقي، في الطاسيلي. اذهب وانظر، إنه بيتي.', look: 'أنا قادم ◂',
       },
       passSecret: 'أربعة أختام: ظهرت مدينة خامسة على الخريطة.',
+      caseB: { hq: 'درس المساء', oran: 'الشعار يأتي لاحقًا', ghardaia: 'بنكي بلا فخاخ', tamanrasset: 'اللعبة العادلة' },
+      caseNone: (b) => `لرفع هذه المصيبة: كتاب «${b}» في المكتبة.`, caseOpen: (n, N, b) => `التحقيق مفتوح: ${n} من ${N} أحياء في كتاب «${b}».`,
+      caseDone: (b) => `رُفعت المصيبة: أنهيت «${b}». المدينة تتنفّس.`, caseStart: 'افتح الكتاب ←', caseOn: 'استأنف التحقيق ←', caseAgain: 'راجع الكتاب ←',
+      com: (s, l) => `هذا الأسبوع، أفشل لاعبو نوميديا <b>${s}</b> فخًّا وأنهوا <b>${l}</b> درسًا.`,
+      fogOpen: 'أراضٍ مفتوحة',
     },
   };
   const SEAL = { hq: '旅', oran: '品', ghardaia: '技', tamanrasset: '遊', djanet: '秘' };
@@ -198,6 +213,51 @@
     game(`map-stamp-${city}`);
   };
   drawPass();
+
+  /* ---------- the calamities (2026-12-21, plan step 14 « La Carte that lives ») ----------
+     Each city's rumour is a calamity, and one book of the Librairie lifts it: the Dead Roads (QG) with Le cours du soir,
+     the Stolen Faces (Oran) with Le logo vient après, the Lost Payments (Ghardaïa) with Ma banque sans piège, the Rigged
+     Game (Tamanrasset) with Le jeu juste. The state comes from the player's real completions (the books' own keys, read
+     the way hub/game.js reads them, against assets/nav/game.json): no book opened, a case open (n of N districts), or
+     lifted (every main district done: the seal gets its check, the rumour is struck). Each lifted calamity clears a
+     quarter of the hatched « lands to come ». A passeport restored on this phone brings its completions with it. */
+  const CASE = { hq: 'cours-du-soir', oran: 'marque', ghardaia: 'banque', tamanrasset: 'jeu' };
+  const cases = {};
+  const readCases = (D) => {
+    const get = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+    for (const [city, slug] of Object.entries(CASE)) {
+      const b = D.books.find((x) => x.slug === slug); if (!b) continue;
+      const S = get(b.store), all = b.acts.flatMap((a) => a.d), main = b.acts.filter((a) => !a.side).flatMap((a) => a.d);
+      const done = S && S.v === 1 && S.d ? all.filter((id) => S.d[id] && S.d[id].a && S.d[id].x) : [];
+      cases[city] = { slug, n: done.length, of: all.length, solved: main.every((id) => done.includes(id)) };
+    }
+    const solved = Object.values(cases).filter((c) => c.solved).length;
+    document.querySelectorAll('.ct-city').forEach((li) => li.classList.toggle('is-solved', !!(cases[li.dataset.city] || {}).solved));
+    const fog = document.querySelector('.m-fog'); if (fog) fog.style.opacity = String(1 - solved / 4);
+    document.querySelectorAll('.m-fog-t').forEach((n) => { if (solved === 4) { n.textContent = t.fogOpen; n.style.opacity = '.55'; } else n.style.opacity = String(.55 * (1 - solved / 4)); });
+    if (open) drawCase(open);
+    if (solved) game(`map-cases-${solved}`);
+  };
+  function drawCase(city) {
+    const box = $('ct-d-case'), c = cases[city], r = $('ct-d-r');
+    if (!box) return;
+    r.classList.toggle('is-solved', !!(c && c.solved));
+    if (!c) { box.hidden = true; return; }
+    const name = t.caseB[city];
+    box.hidden = false; box.classList.toggle('is-solved', c.solved);
+    $('ct-d-case-t').textContent = c.solved ? t.caseDone(name) : c.n ? t.caseOpen(c.n, c.of, name) : t.caseNone(name);
+    const a = $('ct-d-case-a'); a.href = withLang(`../hub/lanterne/${c.slug}.html`);
+    a.textContent = c.solved ? t.caseAgain : c.n ? t.caseOn : t.caseStart;
+  }
+  fetch('../assets/nav/game.json').then((r) => r.json()).then((D) => { if (D && Array.isArray(D.books)) readCases(D); }).catch(() => { /* the map works without it */ });
+
+  /* ---------- the community counter: this week's sums for every player (api/community.js, D1). Hidden while the
+     server has no database, and under ten lessons (a counter at 2 is not social proof). ---------- */
+  fetch('/api/community').then((r) => r.json()).then((j) => {
+    if (!j || !j.ready || (j.lessons + j.scams) < 10) return;
+    const fmt = (n) => { try { return Number(n).toLocaleString(lang === 'ar' ? 'ar-DZ-u-nu-latn' : lang === 'en' ? 'en-US' : 'fr-FR'); } catch { return String(n); } };
+    const el = $('ct-com'); el.innerHTML = t.com(fmt(j.scams), fmt(j.lessons)); el.hidden = false;
+  }).catch(() => { /* a static preview has no /api */ });
 
   /* ---------- zoom (survey 2026-11-29: pinch and drag on a phone) ----------
      The map scales inside its sheet (which clips it only while zoomed); the seals keep their size. Two fingers
@@ -365,6 +425,7 @@
     $('ct-d-what').textContent = t[`${city}What`];
     $('ct-d-p').textContent = t[`${city}P`];
     $('ct-d-r').textContent = t[`${city}R`] || '';
+    drawCase(city);
     const links = $('ct-d-links'); links.textContent = '';
     const go = $('ct-d-go');
     // the city's inventory: the road log's own links (its store door excepted: that is the big button)

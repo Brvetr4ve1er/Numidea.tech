@@ -63,6 +63,8 @@
         </ol>
         <p class="ct-pass__h" data-t="passHint">Un tampon par ville visitée. Le QG te l’offre : tu y es.</p>
       </div>
+      <!-- the community counter (2026-12-21, plan step 14): this week's sums from /api/community, shown by carte.js -->
+      <p class="ct-com" id="ct-com" role="status" hidden></p>
     </div>
     <figure class="ct-win">
       <p class="ct-win__bar" aria-hidden="true"><span class="ct-win__dots"><i></i><i></i><i></i></span><span data-t="winBar">nuit · terrasse · la carte</span></p>
@@ -203,7 +205,7 @@
         <ul class="ct-legend">
           <li><span class="ct-lg ct-lg--seal" aria-hidden="true" lang="ja">旅</span><span data-t="lgSeal">Un sceau : une ville, une boutique ou le studio. Touche-le pour ouvrir son dossier.</span></li>
           <li><span class="ct-lg ct-lg--route" aria-hidden="true"></span><span data-t="lgRoute">Une route rouge : le chemin depuis le QG.</span></li>
-          <li><span class="ct-lg ct-lg--fog" aria-hidden="true"></span><span data-t="lgFog">Les hachures : terres à venir. Elles s’ouvriront avec ton rang.</span></li>
+          <li><span class="ct-lg ct-lg--fog" aria-hidden="true"></span><span data-t="lgFog">Les hachures : terres à venir. Chaque calamité levée en efface un quart.</span></li>
           <li><span class="ct-lg ct-lg--paw" aria-hidden="true"></span><span data-t="lgPaw">La patte de Kūro : vous êtes ici.</span></li>
         </ul>
         <button type="button" class="ct-back" id="ct-replay" data-t="replay">Refaire la visite avec Kūro</button>
@@ -219,6 +221,7 @@
         </div>
         <p class="ct-dos__p" id="ct-d-p"></p>
         <p class="ct-rumour" id="ct-d-r"></p>
+        <p class="ct-case" id="ct-d-case" hidden><span id="ct-d-case-t"></span> <a class="ct-case__a" id="ct-d-case-a" href="../hub/lanterne/"></a></p>
         <ul class="ct-dos__links" id="ct-d-links"></ul>
         <a class="ct-go" id="ct-d-go" href="https://tr4velerz.studio/?from=numidea" target="_blank" rel="noopener"><span class="ct-go__s" aria-hidden="true" lang="ja">入</span><span id="ct-d-go-t"></span></a>
         <p class="ct-fine" id="ct-d-fine"></p>

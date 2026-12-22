@@ -15,7 +15,7 @@
 (function () {
   'use strict';
   var KEY = 'numidea-passeport', SENT = 'numidea-passeport-sent';
-  var SYNC = /^numidea-(save|seals|arcade|marks|pages|card|bank|bank-card|npc-seen|npc-met|carte-stamps|carte-quest|lanterne-[a-z0-9-]{1,60}|lessons(-[a-z0-9]{1,40})?|ep-[a-z0-9-]{1,60})$/;
+  var SYNC = /^numidea-(save|seals|arcade|marks|pages|card|bank|bank-card|npc-seen|npc-met|carte-stamps|carte-quest|counted|lanterne-[a-z0-9-]{1,60}|lessons(-[a-z0-9]{1,40})?|ep-[a-z0-9-]{1,60})$/;
   var d = document, ls = null;
   try { ls = window.localStorage; } catch (e) { return; }
   if (!ls) return;
@@ -179,9 +179,51 @@
   }
   var count = function (what) { try { if (window.numideaGame) window.numideaGame(what); } catch (e) {} };
 
+  /* ---------- 3. the community counter (2026-12-21, plan step 14): La Carte shows what every player finished this week
+     (api/community.js). This device reports what it finished since its last report: lessons (every district done) and
+     traps beaten (« Ma banque, sans piège »'s districts and passed missions, the story episodes). What it already
+     reported is kept in 'numidea-counted' (a progress key, so a passeport restored elsewhere does not count twice); the
+     first time, everything already done is taken as counted and nothing is sent. ---------- */
+  var CKEY = 'numidea-counted', game = null;
+  function finished(D) {
+    var out = [], get = function (k) { try { return JSON.parse(ls.getItem(k)); } catch (e) { return null; } };
+    D.books.forEach(function (b) {
+      var S = get(b.store), ids = [].concat.apply([], b.acts.map(function (a) { return a.d; }));
+      var ok = S && S.v === 1 && S.d ? ids.filter(function (id) { var r = S.d[id]; return !!(r && r.a && r.x); }) : [];
+      ok.forEach(function (id) { out.push('l:' + b.slug + ':' + id); if (b.slug === 'banque') out.push('s:' + id); });
+      if (b.slug === 'banque') {
+        var ms = get(b.store + '-ms') || {};
+        ((D.missions || {}).banque || []).forEach(function (id) {
+          var r = ms[id] && ms[id].tr;
+          if (r && typeof r.s === 'number' && r.n > 0 && Math.max(r.s, typeof r.b === 'number' ? Math.min(r.b, r.n) : 0) >= Math.ceil(r.n * 2 / 3)) out.push('s:ms:' + id);
+        });
+      }
+    });
+    var sv = get('numidea-save');
+    if (sv && sv.ep) Object.keys(sv.ep).forEach(function (k) { if (sv.ep[k] && sv.ep[k].done === true) out.push('s:ep:' + k); });
+    return out;
+  }
+  function report(leaving) {
+    if (!game) return;
+    var now = finished(game), was = null;
+    try { was = JSON.parse(ls.getItem(CKEY) || 'null'); } catch (e) {}
+    if (!Array.isArray(was)) { try { ls.setItem(CKEY, JSON.stringify(now)); } catch (e) {} return; }
+    var fresh = now.filter(function (x) { return was.indexOf(x) < 0; });
+    if (!fresh.length) return;
+    var n = { scams: fresh.filter(function (x) { return x.charAt(0) === 's'; }).length, lessons: fresh.filter(function (x) { return x.charAt(0) === 'l'; }).length };
+    try { ls.setItem(CKEY, JSON.stringify(was.concat(fresh).slice(-2000))); } catch (e) { return; }
+    fetch('/api/community', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(n), keepalive: !!leaving, credentials: 'same-origin' }).catch(function () {});
+  }
+  window.numideaCommunity = { report: report };
+
   fetch('/api/passeport', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j || !j.ready) return;
     ready = true;
+    fetch(root + 'assets/nav/game.json', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (D) {
+      if (!D || !Array.isArray(D.books)) return;
+      game = D; report();
+      window.addEventListener('pagehide', function () { report(true); });
+    }, function () {});
     if (slots.length) { style(); paintAll(); }
     sync();
     var leave = function () { sync(true); };
