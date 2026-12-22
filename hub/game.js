@@ -1,4 +1,4 @@
-/* Numidea Labs — the game layer (2026-11-26; the spec: « Numidea game loop spec »). One currency, Encre, earned
+/* Numedia Labs — the game layer (2026-11-26; the spec: « Numidea game loop spec »). One currency, Encre, earned
    everywhere and never spent; ten ranks; a card that lands when a district is finished; a commission at the end of a book.
    Encre is never stored. It is added up, on every load and after every finish, from the keys the pages already keep:
    the atlases ('numidea-lanterne-<slug>', or an old manual's stamps the atlas has not moved yet, read, never rewritten),

@@ -261,6 +261,16 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 96px}
 .ct-rumour{position:relative;margin:0;padding-inline-start:20px;font-size:var(--fs-micro);line-height:1.5;font-style:italic}
 .ct-rumour::before{content:"";position:absolute;inset-inline-start:2px;top:.45em;width:9px;height:9px;border-radius:50%;background:#1B1712;box-shadow:0 0 0 2px #E9B949}
 .ct-rumour:empty{display:none}
+/* the city's calamity, from the player's real completions (2026-12-21, plan step 14) */
+.ct-case{margin:0;padding:10px 12px;border:2px solid var(--ink);font-size:var(--fs-small);line-height:1.45}
+.ct-case.is-solved{background:var(--ink);color:var(--paper)}
+.ct-case__a{font-weight:700;color:inherit;min-block-size:44px;display:flex;align-items:center;inline-size:fit-content}
+.ct-city.is-solved .ct-pin::after{content:"✓";position:absolute;right:calc(var(--seal) * -.12);bottom:calc(var(--seal) * -.12);z-index:2;width:var(--badge);height:var(--badge);display:grid;place-items:center;border-radius:50%;background:#E9B949;color:#1B1712;box-shadow:0 0 0 2px var(--paper);font:700 var(--fs-micro)/1 var(--f-mono)}
+.ct-rumour.is-solved{text-decoration:line-through;opacity:.7}
+.m-fog,.m-fog-t{transition:opacity var(--m-slow,.6s) ease}
+/* the community counter */
+.ct-com{margin:0;max-width:400px;padding:10px 14px;border-inline-start:4px solid #E9B949;font-size:var(--fs-small);line-height:1.45}
+.ct-com b{font:900 1.35em/1 var(--f-mono);letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .ct-legend{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .ct-legend li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;font-size:var(--fs-small);line-height:1.4}
 .ct-lg{justify-self:center}

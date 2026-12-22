@@ -1,5 +1,5 @@
 /* ============================================================
-   NUMIDEA LABS — interactions
+   NUMEDIA LABS — interactions
    i18n (the page's one language, assets/i18n/<lang>.js), nav, scroll
    progress, reveal-on-scroll, mobile menu, contact form states.
    No dependencies. Respects prefers-reduced-motion.
@@ -40,7 +40,7 @@
      ESTIMATE declaration below to the first line that is two spaces and
      the closing of that function call.
 
-     Numidea's own prices, set in dinars. The market table (section 14) puts
+     Numedia's own prices, set in dinars. The market table (section 14) puts
      the Algerian market beside them (Onyxlab Baromètre 2026 grid and the
      2026 DZ agency surveys, from freelance confirmé to agency): some tiers
      sit inside that range and some above its top, and the page says so.
@@ -981,9 +981,7 @@
     // contact form — designed validation + success
     var form = document.querySelector('#contact-form');
     if (form) {
-      // Without this script the form posts to a mailto: (its action) and the
-      // browser checks the required fields; with it, the designed messages
-      // below take over and the submit is handled here.
+      // scripts off: the form posts to /api/contact itself; on: designed messages and fetch
       form.noValidate = true;
       var success = document.querySelector('.form-success');
       function field(id) { return form.querySelector('[name="' + id + '"]').closest('.field'); }
@@ -1035,14 +1033,7 @@
         // focus the first field to fix; its error is read through aria-describedby
         if (!ok) { var bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return; }
 
-        // Static site, no backend: hand the lead off to the visitor's mail client,
-        // pre-filled to hamissemedyasser@numedialab.dev. Only show success after the handoff.
-        /* The subject names the way in — the Aperçu button, the estimator
-           (this page's, or the price guide's scope carried over), or a plain
-           contact — while the text that way wrote still opens the message:
-           the Aperçu's template is filled in below its greeting, the
-           estimator's scope gets the visitor's lines under it, but a message
-           rewritten from the first line is the visitor's own. */
+        // 2026-12-21: sent to /api/contact (stored, mailed, a « reçu » back); the mail app is the fallback
         var way = prefill.text && msg.indexOf(prefill.text.split('\n')[0].trim()) === 0 ? prefill.kind : '';
         var subject = t(way === 'prev' || way === 'tier' ? 'form.subjPrev' : way === 'est' || way === 'carried' ? 'form.subjEst' : way === 'brief-brandc' ? 'form.subjBriefB' : way === 'brief-web3c' ? 'form.subjBriefW' : 'form.subj') + name;
         var src = leadSource();
@@ -1059,21 +1050,58 @@
         if (waAlt && WA) { waAlt.waText = body; waAlt.href = waUrl(body); }
         // counted as a contact (assets/carry.js), like a click on a mail link
         if (window.numideaGo) window.numideaGo('form');
-        window.location.href = 'mailto:hamissemedyasser@numedialab.dev'
-          + '?subject=' + encodeURIComponent(subject)
-          + '&body=' + encodeURIComponent(body);
-        form.style.display = 'none';
-        note('');
-        // the form just vanished from under the focus; land it on the outcome
-        if (success) { success.classList.add('show'); success.focus(); }
+        var sendBtn = form.querySelector('[type="submit"]');
+        function showOutcome(ref) {
+          // one of the five Monday events (assets/carry.js), counted once the message has left, by either way
+          if (window.numideaEvent) window.numideaEvent('quote', way === 'est' || way === 'carried' ? 'estimator' : way === 'prev' || way === 'tier' ? 'apercu' : way.indexOf('brief') === 0 ? 'brief' : 'message');
+          // the panel speaks of a receipt (sent) or of the mail app (handoff)
+          if (success) {
+            success.classList.toggle('is-sent', !!ref);
+            var line = success.querySelector('[data-form-outcome]'), seal = success.querySelector('.seal');
+            if (line) { line.setAttribute('data-i18n', ref ? 'form.sentOk' : 'form.success'); line.textContent = t(ref ? 'form.sentOk' : 'form.success'); }
+            if (seal) { seal.setAttribute('data-i18n', ref ? 'seal.recu' : 'seal.sent'); seal.textContent = t(ref ? 'seal.recu' : 'seal.sent'); }
+            var refBox = document.getElementById('form-ref'), refN = document.getElementById('form-ref-n');
+            if (refBox) refBox.hidden = !ref;
+            if (refN) refN.textContent = ref || '';
+          }
+          // the WhatsApp follow-up quotes the receipt, so the studio finds the message at once
+          if (ref && waAlt && WA) { var wt = t('form.refK') + ' ' + ref + '\n\n' + body; waAlt.waText = wt; waAlt.href = waUrl(wt); }
+          if (ref) handoff = t('form.refK') + ' ' + ref + '\n\n' + handoff;
+          form.style.display = 'none';
+          note('');
+          // the form just vanished from under the focus; land it on the outcome
+          if (success) { success.classList.add('show'); success.focus(); }
+        }
+        function toMailApp() {
+          window.location.href = 'mailto:hamissemedyasser@numedialab.dev'
+            + '?subject=' + encodeURIComponent(subject)
+            + '&body=' + encodeURIComponent(body);
+          showOutcome('');
+        }
+        if (!window.fetch || form.getAttribute('data-sending')) { if (!window.fetch) toMailApp(); return; }
+        form.setAttribute('data-sending', '1');
+        if (sendBtn) sendBtn.setAttribute('aria-busy', 'true');
+        var hp = form.querySelector('[name="website"]');
+        var done = function () { form.removeAttribute('data-sending'); if (sendBtn) sendBtn.removeAttribute('aria-busy'); };
+        fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: name, email: email, message: msg, lang: document.documentElement.getAttribute('lang') || 'fr', way: way, source: src || '', page: location.pathname, website: hp ? hp.value : '' })
+        }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+          .then(function (o) {
+            done();
+            if (o.status === 200 && o.j && o.j.ref) return showOutcome(o.j.ref);
+            // a field the server refused: the same designed message as here
+            if (o.status === 400 && o.j && o.j.fields) {
+              o.j.fields.forEach(function (f) { err(f, f === 'name' ? 'form.errName' : f === 'email' ? 'form.errEmailValid' : 'form.errMsg'); });
+              var bad2 = form.querySelector('[aria-invalid="true"]'); if (bad2) bad2.focus();
+              return;
+            }
+            toMailApp();
+          }, function () { done(); toMailApp(); });
       });
-      /* When no mail app opened (webmail only, no mailto handler), the
-         visitor's text is not lost. "Copier mon message" puts the subject
-         and body on the clipboard, to paste into a webmail, and says so in
-         the panel's own role=status; "Revoir mon message" brings the form
-         back, still filled in, to copy from or to send again. Without a
-         clipboard (or when it refuses), the form comes back with the message
-         selected and a line under it saying so. */
+      /* Mail-app fallback: « Copier » puts subject and body on the clipboard for a webmail; « Revoir » brings the
+         form back filled in (without a clipboard, with the message selected). */
       var copyNote = document.getElementById('form-copied');
       // The line under the buttons. Emptied first and written a moment later,
       // so a second copy is announced again; data-i18n lets a language switch
@@ -1091,11 +1119,7 @@
         form.style.display = '';
         if (msgBox) { msgBox.focus(); if (select) msgBox.setSelectionRange(0, msgBox.value.length); }
       }
-      /* The message on WhatsApp instead of the mail app (#form-wa-send,
-         beside the submit): the fields as they stand at the click, composed
-         as the mail body opens (name <address>, then the message), set on
-         the link before the browser follows it. Empty fields leave the
-         baked opening line; wireWA (§13) keeps a text set here. */
+      // #form-wa-send: the fields as typed, set on the WhatsApp link at the click (wireWA §13 keeps it)
       var waSend = document.getElementById('form-wa-send');
       if (waSend) waSend.addEventListener('click', function () {
         if (!WA) return;
@@ -1416,6 +1440,13 @@
       /* Units and option labels are translated, so rebuild on language change. */
       document.addEventListener('numidea:lang', function () { syncSize(true); compute(); });
       document.addEventListener('numidea:cur', compute);
+      // a scene's quote button on /hub/ (hub/app.js 13c) left its estimate in sessionStorage
+      try {
+        var cr = JSON.parse(sessionStorage.getItem('numidea-est')), cb = est.querySelector('[value="' + cr.k + '"]'), cm = PRICE_MODEL[cr.k];
+        sessionStorage.removeItem('numidea-est'); cb.checked = true; syncSize(false);
+        cb = est.querySelector('[data-opt="' + cr.pick + '"]'); if (cb && !cb.disabled) cb.checked = cb.dataset.user = 1;
+        if (cr.n >= cm.min && cr.n <= cm.max) eSize.value = cr.n;
+      } catch (e) {}
       syncSize(true);
       compute();
     }
@@ -1978,7 +2009,7 @@
          scale (from 40 000 to 10 000 000 DA, widened if a figure ever falls
          outside; a € or $ range sits where it converts to at the official
          rate, FX), Numidea first and in the accent, the three markets in one
-         neutral, and Numidea's range carried down through each group as a
+         neutral, and Numedia's range carried down through each group as a
          band: the point is where Numidea sits among them, for every kind of
          project. The bars never move with the currency (converting
          multiplies by a constant, which on a log scale only slides the
@@ -2035,7 +2066,7 @@
             head.appendChild(nv);
             box.appendChild(head);
             box.appendChild(gl);
-            // Numidea's range, carried down through the group's lanes
+            // Numedia's range, carried down through the group's lanes
             var nb = el('b', 'mkv-nb');
             nb.style.insetInlineStart = pc(at(nr[0]));
             nb.style.inlineSize = pc(at(nr[1]) - at(nr[0]));
@@ -2212,7 +2243,7 @@
 
     /* ---------------- 14 · market comparison ----------------
        Native figures live in the markup, so the table reads correctly with JS
-       off. This converts them on request and computes the Numidea column from
+       off. This converts them on request and computes the Numedia column from
        PRICE_MODEL — the table cannot quote a Numidea price the tier cards and
        the estimator disagree with.
        FX: Bank of Algeria official rate, 10 November 2026 (1 € = 152.37,

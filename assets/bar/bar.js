@@ -62,6 +62,22 @@
   });
   panel.appendChild(list);
   host.appendChild(btn); host.appendChild(panel);
+  /* one header on every page (owner's go on the site plan, step 6, 2026-12-21): a HUD bar with no doors of its own
+     gets the site's five, named as the home's command bar names them, from 1100px up (the Menu holds them below).
+     Under /hub/ the Atelier's door is the one you are in. */
+  var bar = host.closest('.nlb-hud,.gx-top');
+  if (bar && !bar.querySelector('.cmd-bar')) {
+    var dn = mk('nav', 'cmd-bar nlb-doors'); dn.setAttribute('aria-label', t.nav);
+    var inHub = /\/hub\/(?!lanterne)/.test(location.pathname);
+    [['work', '#work'], ['price', 'tarifs/'], ['lant', 'hub/lanterne/'], ['atel', 'hub/'], ['contact', '#contact']].forEach(function (k) {
+      var a = mk('a', 'cmd-slab'), sp = mk('span', null, t[k[0]]); a.href = root + pre + k[1]; a.appendChild(sp);
+      if (k[0] === 'atel' && inHub) a.setAttribute('aria-current', 'true');
+      dn.appendChild(a);
+    });
+    var before = bar.querySelector('.ct-lang') || (bar.querySelector('.gx-tools') || {}).firstElementChild || host;
+    before.parentNode.insertBefore(dn, before);
+    bar.classList.add('has-doors');
+  }
   var set = function (on) {
     panel.hidden = !on; btn.setAttribute('aria-expanded', String(on));
     if (on) { var f = panel.querySelector('a'); if (f) f.focus({ preventScroll: true }); }
@@ -100,7 +116,7 @@
 /* the HUD bar's live layer (2026-12-18): hud-fx.css + .js beside this file, once the page is idle (carry.js asks the same) */
 (function () {
   var me = document.currentScript;
-  if (!me || !me.src || !document.querySelector('.nlb-hud')) return;
+  if (!me || !me.src || !document.querySelector('.nlb-hud,.gx-top')) return;
   var u = function (x) { return me.src.replace(/bar\.js(\?|$)/, 'hud-fx.' + x + '$1'); };
   var go = function () {
     if (window.nlbFxL) return; window.nlbFxL = 1;

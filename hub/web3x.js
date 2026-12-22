@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — the web3 course's labs (the nine modules of web3x/SPEC.md,
+   Numedia Labs — the web3 course's labs (the nine modules of web3x/SPEC.md,
    2026-11-21; since 2026-11-22 the Librairie's atlas « Le web3, sans fumée »
    vol. 2, hub/lanterne/web3-modules.html). Loaded by hub/lanterne.js only,
    when an exercise comes near the screen or is touched (window.NUMIDEA_W3X

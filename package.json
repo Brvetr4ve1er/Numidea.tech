@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Numidea Labs landing page — static site + project-preview capture pipeline.",
+  "description": "Numedia Labs landing page — static site + project-preview capture pipeline.",
   "engines": {
     "node": ">=22.22 <23 || >=24.8 <25"
   },
@@ -49,10 +49,13 @@
     "chat:live": "node scripts/chat-live.mjs",
     "chat:face": "node scripts/chat-face-test.mjs",
     "pay:test": "node scripts/pay-test.mjs",
+    "passeport:test": "node scripts/passeport-test.mjs",
+    "gm:test": "node scripts/gm-test.mjs",
     "cloudflare": "node scripts/build-cloudflare.mjs",
     "cloudflare:test": "node scripts/cloudflare/test.mjs",
     "pay:link": "node scripts/pay-link.mjs",
-    "tokens": "node scripts/build-tokens.mjs"
+    "tokens": "node scripts/build-tokens.mjs",
+    "contact:test": "node --no-warnings scripts/contact-test.mjs"
   },
   "devDependencies": {
     "axe-core": "~4.14.1",

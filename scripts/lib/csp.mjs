@@ -63,6 +63,14 @@ export const GOOGLE = {
   connect: ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com'],
 };
 
+/* Cloudflare Web Analytics (2026-12-21): the zone numedialab.dev has it on with automatic setup, so Cloudflare's edge
+   writes <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=…> into every HTML
+   answer. Without its host in script-src the page's own policy refused that script, and the dashboard stayed at zero
+   from 2026-12-13 on. The beacon then reports to the page's own /cdn-cgi/rum/ (automatic setup reports first-party),
+   which 'self' already allows, so connect-src needs nothing. Cookieless: no consent card involved. On the pages only:
+   the WorkspaceHQ embeds are iframes inside a page that already counts the visit. csp-floor.mjs states it apart. */
+export const CF_INSIGHTS = { script: ['https://static.cloudflareinsights.com'] };
+
 /* which policy a site file gets, by its path from the repository root */
 export const cspKind = (file) => (/^workspacehq\/embed\/[^/]+\.html$/.test(String(file).replace(/\\/g, '/')) ? 'embed' : 'page');
 
@@ -251,7 +259,7 @@ export function cspPolicy(html, kind = 'page') {
   const supa = supabaseOrigin(html);
   const d = [
     ['default-src', "'self'"],
-    ['script-src', "'self'", ...(embed ? ["'unsafe-eval'"] : GOOGLE.script), ...scriptHashes(html)],
+    ['script-src', "'self'", ...(embed ? ["'unsafe-eval'"] : [...GOOGLE.script, ...CF_INSIGHTS.script]), ...scriptHashes(html)],
     // style="" custom properties, CSSOM writes and the pages' own <style> blocks
     ['style-src', "'self'", "'unsafe-inline'"],
     ['img-src', "'self'", 'data:', ...(embed ? ['blob:'] : GOOGLE.img)],
@@ -262,10 +270,10 @@ export function cspPolicy(html, kind = 'page') {
     ['worker-src', "'none'"],
     ['object-src', "'none'"],
     ['base-uri', "'self'"],
-    // the contact form posts to a mailto: when scripts are off. Kept last, so
+    // the contact form posts to /api/contact ('self', 2026-12-21) and app.js falls back to a mailto:. Kept last, so
     // the meta reads `mailto:">`: check.mjs takes every "mailto:<address>" in
     // a page for a contact address, and "mailto:; …" would read as one
-    ['form-action', 'mailto:'],
+    ['form-action', "'self'", 'mailto:'],
   ];
   return d.map((x) => x.join(' ')).join('; ');
 }

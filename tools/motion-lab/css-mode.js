@@ -1,4 +1,4 @@
-/* Numidea Labs — the motion lab's "Page motion" mode (2026-12-18): every page's own CSS motion.
+/* Numedia Labs — the motion lab's "Page motion" mode (2026-12-18): every page's own CSS motion.
    It reads the framed page's stylesheets through the CSSOM: every style rule that sets an animation or
    a transition, where it comes from (file, @media chain, selector), what it matches on this page and
    whether it is running. An edit is a longhand set on that rule in the page (live, nothing reloads);

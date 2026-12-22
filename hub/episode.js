@@ -73,6 +73,7 @@
         localStorage.setItem('numidea-save', JSON.stringify(s));
       } catch (e) {}
       try { window.dispatchEvent(new CustomEvent('numidea:gain', { detail: { source: 'episode', id: id, encre: reward && reward.encre } })); } catch (e) {}
+      if (typeof window.numideaEvent === 'function') { try { window.numideaEvent('episode', String(id).toLowerCase().replace(/[^a-z0-9-]+/g, '-').slice(0, 24)); } catch (e) {} }
     },
     wasDone: function (id) {
       try { var s = JSON.parse(localStorage.getItem('numidea-save') || '{}'); return !!(s && s.ep && s.ep[id] && s.ep[id].done); } catch (e) { return false; }
@@ -126,7 +127,7 @@
     root.textContent = '';
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title = t(ep.title) + ' · Numidea';
+    document.title = t(ep.title) + ' · Numedia';
 
     var top = el('header', 'ep-top');
     var back = el('a', 'ep-back', u('back')); back.href = LINKS.back; back.setAttribute('data-track', 'exit-back');

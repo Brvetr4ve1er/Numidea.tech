@@ -1,4 +1,4 @@
-# Numidea Labs — Themes
+# Numedia Labs — Themes
 
 The site ships **Arcanum** (arcane-blue + brass, Cinzel display) as its identity,
 and one alternative, **Daylight** (warm paper and ink). The owner cut the other
@@ -192,7 +192,7 @@ sheet (`.term, .logo .brick { display:none }`):
 
 ## The logo
 
-The wordmark is **one drawn inline SVG lockup**: "Numidea Labs" in Cinzel 700,
+The wordmark is **one drawn inline SVG lockup**: "Numedia Labs" in Cinzel 700,
 set as paths from the served Cinzel subset with the font's own kerning and
 the Arcanum tracking, "idea" in the accent. `scripts/lib/wordmark.mjs` holds
 the drawing (`WORDMARK`, and `WORDMARK_REF`, which draws the same paths by
@@ -207,7 +207,7 @@ longer set the name in three faces, and `scene/`, the hub and WorkspaceHQ no
 longer type their own.
 
 ```html
-<a class="logo" href="#top" aria-label="Numidea Labs"><svg class="wm" viewBox="0 0 7699 734">…</svg></a>
+<a class="logo" href="#top" aria-label="Numedia Labs"><svg class="wm" viewBox="0 0 7699 734">…</svg></a>
 ```
 
 The link carries the name as its `aria-label`; `.logo .wm` in the stylesheets
@@ -218,11 +218,11 @@ that used to sit before "Num" was removed in the 2026-10 cleanup.
 
 **The Studio family has its own mark, on purpose.** The Studio (`/hub/`), the
 world, la fabrique and their sheets use the Studio's wordmark (`.st-wm`:
-"NUMIDEA LABS" in Archivo 900, "LABS" in the red text token, the kana after
+"NUMEDIA LABS" in Archivo 900, "LABS" in the red text token, the kana after
 it), not the Cinzel lockup: the night-shift poster's face, in the Studio's
 type. Since 2026-11-24 (L-15) the Librairie uses the same `.st-wm` in every
 mast (shelf, atlases, toolbox) and in its footers, linking to the site root
-(`../../`), so "Numidea Labs, le site" is true; the mast keeps a separate
+(`../../`), so "Numedia Labs, le site" is true; the mast keeps a separate
 "Le Studio" link. At 390 the mast stays one 64 px row.
 
 ## History (removed features): adding another full design system
@@ -1535,7 +1535,7 @@ Values read from `assets/styles.css` (the Fleet 6 blocks at its end).
 ## hub/ — the Studio page
 
 Since 2026-11-07 `/hub/` is the studio's own page, built from the owner's
-Studio design: a warm-paper, ink and one-red page about what Numidea Labs
+Studio design: a warm-paper, ink and one-red page about what Numedia Labs
 makes, how it works, what it costs and the work itself, with a character
 (Yasser and the black cat Kūro) who talks, points and reacts. It is the one
 page of the site with a fully authored identity, and it keeps its own
@@ -1986,15 +1986,15 @@ Source: the creative audit of 2026-11-15 and the owner's approval of its moves.
 **Motion.** Three pieces, all skipped under `prefers-reduced-motion`:
 - the **paper wipe** (replaced on 2026-11-18 by the page lift: a cross-document view transition of 500 ms in which the leaving page is lifted off like a sheet, and the arriving page's entrance waits under it), formerly 0.4 s, on same-origin internal navigation and the main buttons. Skipped for modifier keys, non-primary clicks, `target=_blank`, downloads, hash-only and same-page links, non-page files and a click another handler took. The overlay is removed on `pageshow` so a bfcache restore never leaves it stuck. Home: `.pw` in `assets/app.js`. Studio: `hub/app.js`. Bible and brand books: `hub/brand/book.js` (`.bk-wipe`). Do not add a second implementation; extend the nearest one;
 - the **seal**, a red stamp (0.32 s, stepped) on the estimator result (replayed once the visitor stops moving the controls) and on the home's sent-form panel; the Studio has no form, so it stamps the estimator only. On the form panel it reads « Prêt » / "Ready" / « جاهز » (`seal.sent`, 2026-11-24, H-03; it read « Envoyé » / "Sent"): it stamps once the message is ready in the visitor's mail app or WhatsApp, since the site itself sends nothing; the word fits the 76 px seal in the three languages; static under reduced motion;
-- the **character sting** on every bare visit to the Studio (since 2026-11-18; before, once per session; since 2026-11-24, Q-07, not when the address names a section: a visitor who arrives on `/hub/#pricing`, `#contact` or any other `#hash`, from la fabrique's console links or from another page, lands on the section at once, with no cover; a bare `/hub/` still plays it), one bar, 2.667 s, replayable from the hero: the HUD line, Yasser in three hard-cut rig frames while the NUMIDEA LABS letters land, Kūro's eyes in a night cut, the red stamp, then the wipe. Built from frames the page already loads (about 75 kB); skipped for reduced motion (its replay control is hidden then); a click or a key skips it. `sting-169.webp` and `sting-916.webp` are no longer loaded but stay in `hub/img/motion` because `build-og.mjs` reads one of them.
+- the **character sting** on every bare visit to the Studio (since 2026-11-18; before, once per session; since 2026-11-24, Q-07, not when the address names a section: a visitor who arrives on `/hub/#pricing`, `#contact` or any other `#hash`, from la fabrique's console links or from another page, lands on the section at once, with no cover; a bare `/hub/` still plays it), one bar, 2.667 s, replayable from the hero: the HUD line, Yasser in three hard-cut rig frames while the NUMEDIA LABS letters land, Kūro's eyes in a night cut, the red stamp, then the wipe. Built from frames the page already loads (about 75 kB); skipped for reduced motion (its replay control is hidden then); a click or a key skips it. `sting-169.webp` and `sting-916.webp` are no longer loaded but stay in `hub/img/motion` because `build-og.mjs` reads one of them.
 
-**Names.** The person is Yasser Hamisse (Arabic spelling on the Studio: ياسر حميس, AR review). The artist handle is br4vetr4veler everywhere; b4vetrave1er.exe is retired. The studio is Numidea Labs, Instagram @stick_itty. VOIDSPLUNKER.std is the character-bible project only (dossier tag "Bible des personnages"). tr4veler.exe is the traveler world, Instagram @yass3r.0. The MERCURY and Behance walls are not changed by this direction.
+**Names.** The person is Yasser Hamisse (Arabic spelling on the Studio: ياسر حميس, AR review). The artist handle is br4vetr4veler everywhere; b4vetrave1er.exe is retired. The studio is Numedia Labs, Instagram @stick_itty. VOIDSPLUNKER.std is the character-bible project only (dossier tag "Bible des personnages"). tr4veler.exe is the traveler world, Instagram @yass3r.0. The MERCURY and Behance walls are not changed by this direction.
 
 **The home's night band `#atelier`** (after `#work`, before `#services`): the Studio's workbench diorama at web size (`assets/illus/workbench-night.webp` 1000w and `-560`), a brass kicker with the place, the Archivo title, the premise, the red link into the Studio (`hub/`, `?lang=` added by build-lang). It is 465 px at 390 and 523 px in two columns at 768; the home's height ceilings in `design-check.mjs` were raised for it (390: 8,800 to 9,050; 768: 8,300 to 8,480; measured 8,950 and 8,381). Its type uses the scale tokens (`--t-h2-xl`, `--t-lead`, `--t-label`).
 
 **The founder card.** (Replaced on 2026-11-19 by the night plate `founder-night`: see "The visual pass" below.) The Roman-arch plate is replaced by `assets/illus/yasser-coffee.webp` (the coffee pose) in a scene panel with shadow and ground line and a caption (`founder.sceneAlt`, `founder.sceneCap`); phones and tablets up to 1099 px show a compact row (small portrait and caption). The commented photograph slot is gone since 2026-11-24 (owner, wave 3: no photo; the drawing is the face). `pl.arch` and the `.fdp-*` rules are unused and may be deleted.
 
-**The Studio's doors and "Start here".** (The two doors below were replaced on 2026-11-19 by "one street, three doors": see "The visual pass" below. `#world` moved to the world's page on 2026-11-18.) `#doors` after the hero: "Je veux un site" (a red day panel with Yasser, links to the Aperçu, the prices, the work and the contact, its main button to #contact) and "Le monde" (a navy night panel with Kūro and the brass coordinates, links to #world, VOIDSPLUNKER.std, MERCURY, the traveler case and the bible). The nav carries a red "Le monde" link from 1240 px up (at 1160 px it overflowed the bar); the phone menu sheet has the two groups; a second skip link goes to `#world`. `#world` ("Start here"), a night plate before dossiers 06 and 07, states three layers in one paragraph: Day (Yasser, Numidea Labs, clients, the real city), Night (the 2 a.m. workshop, Kūro as gate and quality check), Reality (tr4veler.exe, MERCURY, VOIDSPLUNKER.std as the bible project). No biography is invented. "Voir aussi" lines cross-link the dossiers.
+**The Studio's doors and "Start here".** (The two doors below were replaced on 2026-11-19 by "one street, three doors": see "The visual pass" below. `#world` moved to the world's page on 2026-11-18.) `#doors` after the hero: "Je veux un site" (a red day panel with Yasser, links to the Aperçu, the prices, the work and the contact, its main button to #contact) and "Le monde" (a navy night panel with Kūro and the brass coordinates, links to #world, VOIDSPLUNKER.std, MERCURY, the traveler case and the bible). The nav carries a red "Le monde" link from 1240 px up (at 1160 px it overflowed the bar); the phone menu sheet has the two groups; a second skip link goes to `#world`. `#world` ("Start here"), a night plate before dossiers 06 and 07, states three layers in one paragraph: Day (Yasser, Numedia Labs, clients, the real city), Night (the 2 a.m. workshop, Kūro as gate and quality check), Reality (tr4veler.exe, MERCURY, VOIDSPLUNKER.std as the bible project). No biography is invented. "Voir aussi" lines cross-link the dossiers.
 
 **The 404.** (Replaced on 2026-11-19 by the road scene: see "The visual pass" below.) Yasser's Facepalm pose (`assets/illus/yasser-facepalm.webp`, the stray hand island cropped off) sits in a night panel with a red "Kūro" label and one line from the workshop ("L'atelier, lui, est resté ouvert." / "The workshop, though, stayed open." / the Arabic). The head script builds the image from the site root, so a nested missing URL requests nothing under the missing folder; with JavaScript off the panel is not drawn. The caravan strip is gone (`assets/illus/dunes-404.webp` is now unreferenced and may be deleted). The "Kūro" label stays in Latin script in Arabic.
 
@@ -2008,7 +2008,7 @@ Source: the plan of 2026-11-18 (empty areas, crops, weak sections, transitions, 
 
 **Framing rule.** A character is inside a painted scene, and the scene is inside a frame: a 2px ink (or `--ice` on the home) border, a hard offset shadow with no blur (red for a voice moment, ink otherwise), and a ground line the figures stand on. A picture never floats on the paper and is never a cut-out pasted on a plate; cut-outs stay for the rig (hero, bible) and the stickers. New scenes are opaque WebP at q80, one ratio per `<img>`, `width`/`height` = the widest file. Words on a painted board are HTML laid on it (translated, never painted in). Brass is place only (coordinates, the contact's place chip); a label on cream is the ink mono chip. Red text keeps 4.5:1 where it sits: on the navy cornice the katakana is the lifted red `#E8695C` (5.3:1; `--red` is 2.7:1 there), the board's "SALUT." is `#7A2A21` (4.7:1 on the painted board, small on a phone), the price guide's seal is `#A9302A` under cream type.
 
-**The Studio's doors: "one street, three doors"** (`#doors`, `hub/src/page.html`; `hub/img/studio/doors/a-{1400,1100,700}`, `b-{1200,900,600}`, `c-{1000,700,480}`). The workshop's façade in one frame: a navy cornice (NUMIDEA LABS, the coordinates in brass), three bays 5fr : 4fr : 3fr between 2px ink pilasters on one ground line, pictures 5:4, 1:1 and 3:4 so the three are the same height at every width without side crops, and under each bay its plate. 01 · Le jour: the shop front by day with Yasser in the doorway; the only red button, to the contact. 02 · La nuit, et au-delà: the arched door ajar onto another night, Kūro on the threshold; to the world's page. 03 · Le manuel: the lit window, Kūro over the laptop; to the manual, with the lessons, the nomad road book and the radio. The heading is the question ("Trois portes. Laquelle est la vôtre ?", `doors.title`); the premise is the lead beside it. A bay's picture is an `aria-hidden` alias of its button, so a bay is one tab stop; 13 stops, all at least 44 px. Hover lights a bay (red doormat, a glow, the arrow nudges, mirrored in RTL); there is no face swap. The cornice drops in, the pictures roll up like shutters one after another, the ground line draws and the plates rise, only when the street is below the fold; a bay pressed for another page stays lit for 167 ms before the page lift.
+**The Studio's doors: "one street, three doors"** (`#doors`, `hub/src/page.html`; `hub/img/studio/doors/a-{1400,1100,700}`, `b-{1200,900,600}`, `c-{1000,700,480}`). The workshop's façade in one frame: a navy cornice (NUMEDIA LABS, the coordinates in brass), three bays 5fr : 4fr : 3fr between 2px ink pilasters on one ground line, pictures 5:4, 1:1 and 3:4 so the three are the same height at every width without side crops, and under each bay its plate. 01 · Le jour: the shop front by day with Yasser in the doorway; the only red button, to the contact. 02 · La nuit, et au-delà: the arched door ajar onto another night, Kūro on the threshold; to the world's page. 03 · Le manuel: the lit window, Kūro over the laptop; to the manual, with the lessons, the nomad road book and the radio. The heading is the question ("Trois portes. Laquelle est la vôtre ?", `doors.title`); the premise is the lead beside it. A bay's picture is an `aria-hidden` alias of its button, so a bay is one tab stop; 13 stops, all at least 44 px. Hover lights a bay (red doormat, a glow, the arrow nudges, mirrored in RTL); there is no face swap. The cornice drops in, the pictures roll up like shutters one after another, the ground line draws and the plates rise, only when the street is below the fold; a bay pressed for another page stays lit for 167 ms before the page lift.
 
 **Contact: the open door** (`#contact`; `hub/img/studio/doors/porte-{1200,800,480}`, 4:5, a 4:3 crop under 560 px). The workshop door open at night: Yasser in the frame holds a blank board, Kūro on the step. "SALUT." is HTML on the painted board, sized in container units from the measured board box. A brass place chip (`contact.place`, "LA PORTE"). The three contact stickers left (and their files: `mascot/clean/y-sign.webp`, `loops/yasser-wave*.webp`). The scene unrolls, the board stamps, the aside writes itself and the chip lands, done by 1.333 s, only when the section is below the fold. The façade is navy stone, not the cream plaster of the doors (an owner item).
 
@@ -2290,7 +2290,7 @@ Owner's picks (copy survey, accepted 2026-12-04). Interface, prices, lessons and
 
 The site teaches gamification ("Le jeu juste", on the manual) and is held to what it teaches. Its rules: nothing starts by itself; a price is never part of a game (the calculator's total is the exact sum of its lines); a reward is something to look at (a drawing, a sticker), never a discount and never traded for an address; what a visitor earns stays in their browser, with no account and no leaderboard; no streak to keep and no countdown. A figure in a lesson names its source, and says when the source is the company itself, a forecast, or a small study. The retro dress (pixel icons, the arcade face in a HUD line, a brass bar) uses the page's own palette: it is a costume for one course, not a second brand.
 
-**The night cases (2026-11-23).** « Les enquêtes de nuit » is a game and keeps every rule above. Its three flames light on first tries and never dim; XP is a count that buys nothing and is never taken away; a replay cannot lower a score or farm one. There is no streak, no clock and no lock: every written depth is open, « le billet de ce soir » is undated and lost by nobody. « NUMIDEA LABS GAMES présente » is printed on its door only: a costume, not a second brand.
+**The night cases (2026-11-23).** « Les enquêtes de nuit » is a game and keeps every rule above. Its three flames light on first tries and never dim; XP is a count that buys nothing and is never taken away; a replay cannot lower a score or farm one. There is no streak, no clock and no lock: every written depth is open, « le billet de ce soir » is undated and lost by nobody. « NUMEDIA LABS GAMES présente » is printed on its door only: a costume, not a second brand.
 
 ## Kūro on the page (2026-11-16)
 
@@ -3134,7 +3134,7 @@ Per page:
 - **WorkspaceHQ (`workspacehq/`)**: see its section above (the pixel face
   at 12px, `--muted` and `--faint` lifted, one blinking dot); 44px targets,
   a two-column hero, the clone command wrapping, CSS title cards over the
-  players, the breadcrumb "Numidea Labs › WORKSPACEHQ" without the handle,
+  players, the breadcrumb "Numedia Labs › WORKSPACEHQ" without the handle,
   the nav's GET THE CODE hidden under 561px (the hero's terminal and the
   install section carry the link), the terminals' labels wrapping under
   480px. The embeds' own 36px controls are unchanged (the gates do not look
@@ -3444,7 +3444,7 @@ is built at load with the table held in place): their text is the
 dictionaries' `mk.*` and `md.*` keys, their static JS-off figures live there
 and nowhere on the home. The nine outbound source links are on the guide
 alone. Each page has its own title and description (`tarifs.title` "Prix
-d'un site web en Algérie (2026) — Numidea Labs", `tarifs.desc`, 153/152/127
+d'un site web en Algérie (2026) — Numedia Labs", `tarifs.desc`, 153/152/127
 characters, naming the Essentiel floor "dès 90 000 DA"), kicker, h1, lead
 and breadcrumb (`tarifs.*`, eight keys; the Arabic awaits native review), a
 `BreadcrumbList`, the hreflang set, `og:locale`, the home's card per
@@ -4189,7 +4189,7 @@ scene is about. A strip (the act's plate again) shows its prop, small, between t
 
 ## La carte (2026-11-21)
 
-« La carte » is the Studio's services catalogue, in `#services` where the reel was: 18 services in five tabs (Marque, Web & écrans, Réseaux & motion, Print & objets, Pitch & conseil), then the « On le construit aussi » card (the estimator's site types), the « Carte blanche » card, the bundles strip and the sources (eleven, numbered, read on 2026-11-21). Each card, top to bottom: the mockup (drawn from the studio's real work in one language: client names only where the owner approved them, Glaive and WorkspaceHQ labelled as the studio's own projects), the hanging price tag, what you get, the tier table (★ marks the tier the tag shows), the lead time, a market line with its source number, the call (the console where the estimator prices the service, WhatsApp where it does not). Markup by `scripts/lib/carte.mjs`, styles in `hub/css/carte.css` (scoped under `.crt`, the Studio only), words in `hub/src/carte.i18n.json`.
+« La carte » (retired 2026-12-21, plan step 8: L'Atelier carries no price; the 18-service catalogue, its generator, sheet and words left the repo, and the home's services and estimator are the only price surface) was the Studio's services catalogue, in `#services` where the reel was: 18 services in five tabs (Marque, Web & écrans, Réseaux & motion, Print & objets, Pitch & conseil), then the « On le construit aussi » card (the estimator's site types), the « Carte blanche » card, the bundles strip and the sources (eleven, numbered, read on 2026-11-21). Each card, top to bottom: the mockup (drawn from the studio's real work in one language: client names only where the owner approved them, Glaive and WorkspaceHQ labelled as the studio's own projects), the hanging price tag, what you get, the tier table (★ marks the tier the tag shows), the lead time, a market line with its source number, the call (the console where the estimator prices the service, WhatsApp where it does not). Markup by `scripts/lib/carte.mjs`, styles in `hub/css/carte.css` (scoped under `.crt`, the Studio only), words in `hub/src/carte.i18n.json`.
 
 **Prices are never typed.** Every figure, tag, tier, bundle sum and WhatsApp message is written by the build from `assets/app.js` (`PRICE_MODEL`, `PRICE_OPTS`, `quote()`, and `ESTIMATE.DESIGN`, the approved figures and lead times of 2026-11-21, beside the price model), in each language's number format, each printed figure carrying `data-price`, `data-lo` and `data-hi`; `scripts/check.mjs` proves the figures (94 since 2026-11-24) equal the model and that the bundles add up. No « brouillon » tag is printed. A change of price is a change to `assets/app.js` and a rebuild, nowhere else.
 

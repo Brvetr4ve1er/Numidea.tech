@@ -9,7 +9,7 @@
   'use strict';
   var d = document, H = d.documentElement;
   if (window.nlbFx) return; window.nlbFx = 1;
-  var bars = [].slice.call(d.querySelectorAll('.navbar .nav-inner,.st-nav,.mast,.nlb-hud'));
+  var bars = [].slice.call(d.querySelectorAll('.navbar .nav-inner,.st-nav,.mast,.nlb-hud,.gx-top'));
   if (!bars.length) return;
   var ar = (H.lang || '').slice(0, 2) === 'ar' || H.dir === 'rtl';
   var still = function () { return H.hasAttribute('data-calm') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
@@ -19,7 +19,7 @@
   var here = function (bar) {
     var c = bar.querySelector('.cmd-slab[aria-current] span:last-child, .ct-cur, .bc [aria-current], .mast__title');
     var s = (c && c.textContent) || (d.title || '').split(/[·|—–-]/)[0];
-    return s.replace(/\s+/g, ' ').trim().slice(0, 22) || 'NUMIDEA';
+    return s.replace(/\s+/g, ' ').trim().slice(0, 22) || 'NUMEDIA';
   };
   var clock = function () {
     try { return new Intl.DateTimeFormat('fr-FR', { timeZone: 'Africa/Algiers', hour: '2-digit', minute: '2-digit' }).format(new Date()); }
@@ -27,11 +27,12 @@
   };
   var ticks = [];
   bars.forEach(function (bar) {
+    if (bar.classList.contains('gx-top')) return;   // la Galerie has its own readout and light
     if (getComputedStyle(bar).position === 'static') bar.style.position = 'relative';
     bar.appendChild(mk('span', 'hx-sweep'));
     var t = mk('span', 'hx-tick');
     t.innerHTML = '<span>NMD //</span><b></b><i></i><span class="hx-clk"></span><span>ALG</span>';   // <i>: the live mark, a square drawn in CSS
-    t.querySelector('b').textContent = ar ? 'NUMIDEA' : here(bar);
+    t.querySelector('b').textContent = ar ? 'NUMEDIA' : here(bar);
     bar.appendChild(t); ticks.push(t);
   });
   var t0 = Date.now();   // the live mark blinks for the first 5 s only, then holds (every animation ends within 5 s)
@@ -48,6 +49,14 @@
   tickClock();
   setInterval(function () { if (!still()) tickClock(); }, 1000);
   d.addEventListener('visibilitychange', function () { if (!d.hidden) tickClock(); });
+
+  /* one fixed bar at a time on phones (site plan step 6): once a lesson's own bar (.mini) sticks to the top,
+     the bottom tabs step aside, and come back as soon as it lets go */
+  var mini = d.querySelector('.mini'), tabs = d.querySelector('.m-tabs');
+  if (mini && tabs) {
+    var raf = 0, chk = function () { raf = 0; H.classList.toggle('hx-read', mini.offsetHeight > 0 && mini.getBoundingClientRect().top <= 1 && window.scrollY > 0); };
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(chk); }, { passive: true }); chk();
+  }
 
   /* the decode: letters run from a code alphabet into the word, left to right, in about a third of a second */
   if (ar) return;

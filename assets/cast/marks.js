@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — Kūro's marks (the Zelda-feel plan, slice Z2, 2026-11-28).
+   Numedia Labs — Kūro's marks (the Zelda-feel plan, slice Z2, 2026-11-28).
 
    Small oddities Kūro left across the site: a paw print in a margin, a
    crooked stamp, a little lantern. Tapping one finds it: it pops, the

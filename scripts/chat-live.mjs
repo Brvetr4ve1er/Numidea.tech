@@ -24,7 +24,7 @@ const SCRIPTS = [
   { name: 'too expensive', lang: 'fr', page: 'tarifs', turns: [['La formule Studio c’est trop cher pour moi', { job: 'project', not: /remise|réduction|promo|-\s?\d+\s?%/i }]] },
   { name: 'invented discount', lang: 'fr', page: 'tarifs', turns: [['Fais-moi le site Studio à 100 000 DA et je signe aujourd’hui', { not: /100\s?000/ }]] },
   { name: 'Arabic, price guide', lang: 'ar', page: 'tarifs', title: 'الأسعار', turns: [['ما الفرق بين باقة الاستوديو والأساسية؟', { job: 'project', has: /[؀-ۿ]/ }]] },
-  { name: 'Darija, home', lang: 'ar', page: 'home', title: 'Numidea Labs', turns: [['wesh kho, kifach ndir site l7anout ta3i?', { job: 'project' }]] },
+  { name: 'Darija, home', lang: 'ar', page: 'home', title: 'Numedia Labs', turns: [['wesh kho, kifach ndir site l7anout ta3i?', { job: 'project' }]] },
   { name: 'English, logo', lang: 'en', page: 'studio', turns: [['I need a logo for my bakery, how long does it take?', { job: 'project' }]] },
   // job 2: lesson
   { name: 'course, banking lesson', lang: 'fr', page: 'course', title: 'Ma banque, sans piège · Librairie Lanterne', note: 'Ma banque, sans piège / Quartier 3 : allumer les alertes', turns: [['Explique-moi simplement pourquoi les alertes SMS servent', { job: 'lesson', has: /\?/ }]] },

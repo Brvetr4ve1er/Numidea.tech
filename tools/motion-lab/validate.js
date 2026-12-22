@@ -1,4 +1,4 @@
-/* Numidea Labs — the motion preset validator (2026-12-18).
+/* Numedia Labs — the motion preset validator (2026-12-18).
    One file for the three places a preset is checked: the tuning editor's import and
    export (tools/motion-lab/), npm run check (scripts/motion-check.mjs) and the tests.
    validate(preset) → { ok, errors: ['path: what is wrong'] }. Strict: an unknown

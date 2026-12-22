@@ -1,6 +1,6 @@
-# Numidea Labs
+# Numedia Labs
 
-> Studio web et logiciel à Bordj Bou Arréridj, Algérie (aussi écrit Numidea Lab, NumediaLab ; site : numedialab.dev). Création de sites web et d'applications en français, anglais et arabe (arabe RTL natif), conçus et codés par les mêmes mains. Avant tout paiement, une entreprise immatriculée reçoit la page d'accueil de son nouveau site, avec son propre contenu, en 5 jours ouvrés (l'Aperçu, gratuit, 4 par mois au maximum).
+> Studio web et logiciel à Bordj Bou Arréridj, Algérie (aussi écrit Numedia Lab, NumediaLab ; site : numedialab.dev). Création de sites web et d'applications en français, anglais et arabe (arabe RTL natif), conçus et codés par les mêmes mains. Avant tout paiement, une entreprise immatriculée reçoit la page d'accueil de son nouveau site, avec son propre contenu, en 5 jours ouvrés (l'Aperçu, gratuit, 4 par mois au maximum).
 
 Faits publiés sur le site (www.numedialab.dev), à citer tels quels :
 
@@ -20,7 +20,7 @@ Faits publiés sur le site (www.numedialab.dev), à citer tels quels :
 
 ## English
 
-- [Home (EN)](https://www.numedialab.dev/en/): Numidea Labs is a web and software studio in Bordj Bou Arréridj, Algeria. Websites in English, French and Arabic, from 90,000 DZD. A registered business sees its new homepage, with its own content, in 5 working days before paying anything.
+- [Home (EN)](https://www.numedialab.dev/en/): Numedia Labs is a web and software studio in Bordj Bou Arréridj, Algeria. Websites in English, French and Arabic, from 90,000 DZD. A registered business sees its new homepage, with its own content, in 5 working days before paying anything.
 - [Website prices in Algeria (EN)](https://www.numedialab.dev/en/tarifs/): Essential 90,000–160,000 DZD, Studio 180,000–420,000 DZD, Engine 450,000–1,200,000 DZD
 - [The studio (EN)](https://www.numedialab.dev/en/hub/): the method, prices, brand, speed and search, the team
 - [The Lantern Bookshop (EN)](https://www.numedialab.dev/en/hub/lanterne/): the studio's free lessons (brand, web3, money, play, tools)

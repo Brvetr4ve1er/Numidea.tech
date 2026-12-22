@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — language switch for the generated pages (scene/, legal/).
+   Numedia Labs — language switch for the generated pages (scene/, legal/).
    Each page is static HTML with French baked in and its dictionary inline
    in <script type="application/json" id="i18n">. The head resolver of the
    page has already chosen the language (?lang=, then the shared

@@ -61,12 +61,18 @@ export const COMBOS = [
 export const CODES = { 'LANTERNE-5': { pct: 5, n: { fr: 'Code de la Lanterne', en: 'Lantern code', ar: 'رمز الفانوس' } } };
 export const codeOf = (c) => (typeof c === 'string' && /^[A-Za-z0-9-]{1,20}$/.test(c.trim()) && CODES[c.trim().toUpperCase()] ? c.trim().toUpperCase() : null);
 
+/* Encre at the counter (2026-12-21, step 5 of the owner's plan): the game's currency buys a discount. The rate is the
+   owner's call (decision card, 21 Dec): da = dinars one Encre takes off; cap = the most of the bag (after combos and
+   code) Encre may take; min = the smallest spend worth a line. The Encre comes from a passeport (api/_passeport.js):
+   the server reads the wallet, the page never says how much it has. */
+export const ENCRE = { da: 1, cap: 0.10, min: 100 };
+
 const BY_ID = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
 export const DEPOSIT = 0.4;              // the studio's terms: 40 % at order
 export const DEPOSIT_FROM = 40000;       // under this, a bag is paid in full (a deposit on 8 000 DA is noise)
 
 /* the bag as sent, checked and priced; null when anything is off */
-export function price(bag, cur = 'EUR', part = 'full', code = null) {
+export function price(bag, cur = 'EUR', part = 'full', code = null, wallet = 0) {
   if (!Array.isArray(bag) || !bag.length || bag.length > ITEMS.length) return null;
   if (!FX[cur] || !['full', 'deposit'].includes(part)) return null;
   const seen = new Set(), lines = [];
@@ -82,15 +88,22 @@ export function price(bag, cur = 'EUR', part = 'full', code = null) {
   const cid = code == null || code === '' ? null : codeOf(code);
   if (code != null && code !== '' && !cid) return null;
   const off = cid ? { id: cid, pct: CODES[cid].pct, da: -Math.round((subDA * CODES[cid].pct) / 100) } : null;
-  const totalDA = subDA + (off ? off.da : 0);
+  const afterCode = subDA + (off ? off.da : 0);
+  // Encre: as much of the wallet as the cap allows, in whole Encre; nothing under the minimum
+  const w = Number.isInteger(wallet) && wallet > 0 ? wallet : 0;
+  let encreDA = Math.min(Math.floor(w * ENCRE.da), Math.floor(afterCode * ENCRE.cap));
+  let used = Math.ceil(encreDA / ENCRE.da);
+  if (used > w) { used = w; encreDA = Math.floor(used * ENCRE.da); }
+  const encre = used >= ENCRE.min ? { used, da: -encreDA } : null;
+  const totalDA = afterCode + (encre ? encre.da : 0);
   if (part === 'deposit' && totalDA < DEPOSIT_FROM) return null;
   const dueDA = part === 'deposit' ? Math.round(totalDA * DEPOSIT) : totalDA;
   const amount = Math.max(1, Math.round(dueDA / FX[cur])).toFixed(2);
-  return { lines, combos, code: off, totalDA, dueDA, part, cur, amount };
+  return { lines, combos, code: off, encre, totalDA, dueDA, part, cur, amount };
 }
 
 /* what the page needs to draw the counter (no secret in it) */
 export const publicCatalog = () => ({ fx: FX, cats: CATS, deposit: DEPOSIT, depositFrom: DEPOSIT_FROM,
   items: ITEMS.map(({ id, cat, da, max, n }) => ({ id, cat, da, max, n })),
   combos: COMBOS.map(({ id, needs, off, n }) => ({ id, needs, off, n })),
-  codes: Object.entries(CODES).map(([id, { pct, n }]) => ({ id, pct, n })) });
+  codes: Object.entries(CODES).map(([id, { pct, n }]) => ({ id, pct, n })), encre: { ...ENCRE } });

@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — the workshop radio (2026-11-21: hub/app.js 15, moved here
+   Numedia Labs — the workshop radio (2026-11-21: hub/app.js 15, moved here
    so it rides on every page of the Librairie Lanterne, with or without
    app.js). The shelf (hub/lanterne/) holds the set ([data-radio], its tracks
    in #hub-radio); an atlas page holds only its chip ([data-radio-chip]).
@@ -63,7 +63,7 @@
   var session = function () {
     if (!('mediaSession' in navigator) || !window.MediaMetadata) return;
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: t('radio.tracks.' + list[st.i].id + '.name'), artist: 'Numidea Labs', album: t('radio.title') });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: t('radio.tracks.' + list[st.i].id + '.name'), artist: 'Numedia Labs', album: t('radio.title') });
       navigator.mediaSession.setActionHandler('play', function () { audio.play(); });
       navigator.mediaSession.setActionHandler('pause', function () { audio.pause(); });
       navigator.mediaSession.setActionHandler('nexttrack', function () { go(1, true); });

@@ -5,7 +5,7 @@
 (() => {
   const T = {
     fr: {
-      title: 'Le comptoir · Numidea Labs', skip: 'Aller aux articles', home: '← Numidea Labs', kicker: 'Boutique · prix fixes', h: 'Le comptoir',
+      title: 'Le comptoir · Numedia Labs', skip: 'Aller aux articles', home: '← Numedia Labs', kicker: 'Boutique · prix fixes', h: 'Le comptoir',
       say0: 'Choisis ton butin. Kūro tient la caisse.', sayAdd: 'Bon choix. Dans le sac.', sayCombo: 'COMBO ! −5 000 DA, Kūro offre la remise.',
       sayLvl: 'Niveau atteint : l’acompte 40\u00a0% est débloqué.', sayEmpty: 'Sac vidé. On recommence ?', sayPaid: 'Le sceau est posé. Merci !',
       pick: 'Les étals', all: 'Tout', cats: { services: 'Services', cours: 'Cours', produits: 'Produits' },
@@ -61,7 +61,7 @@
       da: 'DA',
     },
     en: {
-      title: 'The counter · Numidea Labs', skip: 'Skip to the items', home: '← Numidea Labs', kicker: 'Shop · fixed prices', h: 'The counter',
+      title: 'The counter · Numedia Labs', skip: 'Skip to the items', home: '← Numedia Labs', kicker: 'Shop · fixed prices', h: 'The counter',
       say0: 'Pick your loot. Kūro runs the till.', sayAdd: 'Good pick. In the bag.', sayCombo: 'COMBO! −5,000 DA, on Kūro.',
       sayLvl: 'Level up: the 40% deposit is unlocked.', sayEmpty: 'Bag emptied. Again?', sayPaid: 'Seal stamped. Thank you!',
       pick: 'The stalls', all: 'All', cats: { services: 'Services', cours: 'Lessons', produits: 'Products' },
@@ -117,7 +117,7 @@
       da: 'DA',
     },
     ar: {
-      title: 'الكونتوار · Numidea Labs', skip: 'انتقل إلى المنتجات', home: 'Numidea Labs →', kicker: 'متجر · أسعار ثابتة', h: 'الكونتوار',
+      title: 'الكونتوار · Numedia Labs', skip: 'انتقل إلى المنتجات', home: 'Numedia Labs →', kicker: 'متجر · أسعار ثابتة', h: 'الكونتوار',
       say0: 'اختر غنيمتك. كورو على الصندوق.', sayAdd: 'اختيار موفّق. في الحقيبة.', sayCombo: 'كومبو! ⁦−5 000 DA⁩ هدية من كورو.',
       sayLvl: 'مستوى جديد: العربون ⁦40\u00a0%⁩ متاح الآن.', sayEmpty: 'أُفرغت الحقيبة. نبدأ من جديد؟', sayPaid: 'خُتم العقد. شكرًا لك!',
       pick: 'الأكشاك', all: 'الكل', cats: { services: 'خدمات', cours: 'دروس', produits: 'منتجات' },
@@ -177,6 +177,19 @@
   const q = new URLSearchParams(location.search);
   const lang = T[q.get('lang')] ? q.get('lang') : 'fr';
   const t = T[lang];
+  /* the numbered order and Encre (2026-12-21, steps 4 and 5 of the owner's plan): api/order.js saves the bag before
+     WhatsApp opens, and a passeport's Encre (assets/passeport.js) takes up to api/_shop.js ENCRE.cap off the bag */
+  const E = {
+    fr: { line: (n) => `✦ Encre · ${n}`, off: 'Ne pas utiliser', on: 'Utiliser mon Encre', hint: (pct) => `Ton Encre de la Lanterne paie jusqu’à ${pct} % du sac. Garde ta partie avec un passeport →`,
+      wa: (n, da) => `✦ Encre utilisée : ${n} (−${da})`, track: (u) => `Suivi de la commande : ${u}`, saved: 'Commande enregistrée.', gone: 'Ton Encre a changé entre-temps : la commande part sans elle.',
+      vk: 'Commande', vst: { new: 'Reçue · on te répond sur WhatsApp', confirmed: 'Confirmée', paid: 'Payée', done: 'Livrée', cancelled: 'Annulée' }, vtot: 'Total', vdue: 'À régler', vnone: 'Cette commande est introuvable. Vérifie le lien reçu sur WhatsApp.', vback: 'Retour au comptoir' },
+    en: { line: (n) => `✦ Encre · ${n}`, off: 'Don’t use', on: 'Use my Encre', hint: (pct) => `Your Lantern Encre pays up to ${pct}% of the bag. Keep your game with a passport →`,
+      wa: (n, da) => `✦ Encre used: ${n} (−${da})`, track: (u) => `Order tracking: ${u}`, saved: 'Order saved.', gone: 'Your Encre changed meanwhile: the order goes without it.',
+      vk: 'Order', vst: { new: 'Received · we answer on WhatsApp', confirmed: 'Confirmed', paid: 'Paid', done: 'Delivered', cancelled: 'Cancelled' }, vtot: 'Total', vdue: 'To pay', vnone: 'This order cannot be found. Check the link from WhatsApp.', vback: 'Back to the counter' },
+    ar: { line: (n) => `✦ الحبر · ${n}`, off: 'لا تستخدمه', on: 'استخدم حبري', hint: (pct) => `حبر الفانوس يدفع حتى ${pct}٪ من الحقيبة. احفظ لعبتك بجواز سفر ←`,
+      wa: (n, da) => `✦ الحبر المستخدم: ${n} (−${da})`, track: (u) => `تتبّع الطلب: ${u}`, saved: 'سُجّل الطلب.', gone: 'تغيّر حبرك في الأثناء: يُرسل الطلب بدونه.',
+      vk: 'الطلب', vst: { new: 'استُلم · نجيبك على واتساب', confirmed: 'مؤكَّد', paid: 'مدفوع', done: 'مُسلَّم', cancelled: 'ملغى' }, vtot: 'المجموع', vdue: 'للدفع', vnone: 'لا يوجد هذا الطلب. تحقّق من الرابط في واتساب.', vback: 'العودة إلى الكونتوار' },
+  }[lang];
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const track = (what) => { try { window.numideaGame && window.numideaGame(`shop-${what}`); } catch { /* analytics never blocks */ } };
@@ -223,7 +236,28 @@
     const f = { ref: q.get('ref'), part: q.get('part'), amt: q.get('amt'), cur: q.get('cur'), exp: q.get('exp'), sig: q.get('sig') };
     const quote = /^Q-\d{4}-\d{3,4}$/.test(f.ref || '') && ['deposit', 'balance', 'full'].includes(f.part) && /^\d{1,6}\.\d{2}$/.test(f.amt || '')
       && ['EUR', 'USD'].includes(f.cur) && /^\d{10}$/.test(f.exp || '') && !!f.sig;
-    if (quote) quoteMode(f); else shop();
+    if (/^N-\d{8}-[A-Z0-9]{4}$/.test(q.get('order') || '') && /^[A-Za-z0-9]{12}$/.test(q.get('k') || '')) orderView(q.get('order'), q.get('k'));
+    else if (quote) quoteMode(f); else shop();
+  }
+
+  /* ---------- the buyer's link to a saved order: /comptoir/?order=<ref>&k=<key> ---------- */
+  function orderView(ref, k) {
+    const box = $('c-msg');
+    const names = fetch('catalog.json').then((r) => r.json()).then((j) => Object.fromEntries(j.catalog.items.map((i) => [i.id, i.n[lang] || i.n.fr]))).catch(() => ({}));
+    Promise.all([fetch(`/api/order?ref=${encodeURIComponent(ref)}&k=${encodeURIComponent(k)}`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))), names]).then(([o, N]) => {
+      box.hidden = false; box.className = 'c-msg c-order-view'; box.textContent = '';
+      const nf2 = new Intl.NumberFormat(locale), da = (n) => `${nf2.format(n)} ${t.da}`.replace(/\u202f/g, '\u00a0');
+      box.append(el('strong', '', `${E.vk} ${o.ref}`), document.createElement('br'), el('span', '', E.vst[o.status] || o.status));
+      const ul = el('ul', 'c-sum');
+      o.lines.forEach((l) => ul.append(el('li', '', `${N[l.id] || l.id}${l.qty > 1 ? ` ×${l.qty}` : ''} · ${da(l.da)}`)));
+      if (o.code) ul.append(el('li', 'is-combo', `◆ ${o.code.id} · −${da(-o.code.da)}`));
+      if (o.encre) ul.append(el('li', 'is-combo', `${E.line(nf2.format(o.encre.used))} · −${da(-o.encre.da)}`));
+      ul.append(el('li', '', `${E.vtot} · ${da(o.totalDA)}`), el('li', '', `${E.vdue} · ${da(o.dueDA)}`));
+      const back = el('a', '', E.vback); back.href = location.pathname + (lang === 'fr' ? '' : `?lang=${lang}`);
+      box.append(ul, back);
+      box.focus();
+      track('order-view');
+    }).catch(() => { msg(E.vnone, true); shop(); });
   }
 
   /* ---------- a signed quote ---------- */
@@ -291,11 +325,22 @@
     const codeOf = (v) => { const c = String(v || '').trim().toUpperCase(); return codes[c] ? c : null; };
     const fromLink = codeOf(q.get('code'));
     code = fromLink || codeOf(code);
-    if (add) tab = FAM[add.id] || 'all';
     // where the bag came from (a Lanterne book, the shelf…): one count per landing, as /go/game/shop-from-<src>
     const src = q.get('from');
     if (add && src && /^[a-z]{2,10}$/.test(src)) track(`from-${src}`);
     const name = (i) => i.n[lang] || i.n.fr;
+    /* the numbered order and Encre: orderReady once /api/order says the database answers; wallet from the passeport */
+    const RATE = cat.encre || null;
+    let orderReady = false, wallet = 0, useEncre = true;
+    const ppCode = () => { try { return localStorage.getItem('numidea-passeport') || ''; } catch { return ''; } };
+    fetch('/api/order').then((r) => r.json()).then((j) => {
+      if (!j || !j.ready) return;
+      orderReady = true;
+      const c = ppCode();
+      if (!c || !RATE) { paintBag(); return; }
+      return fetch('/api/passeport', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op: 'load', code: c }) })
+        .then((r) => (r.ok ? r.json() : null)).then((p) => { if (p && Number.isInteger(p.wallet)) wallet = p.wallet; paintBag(); });
+    }).catch(() => { /* no server: the WhatsApp order as before */ });
     /* 2026-12-18 redesign (owner: "horribly illustrated"): every item has its own picture, one of Kūro's navy panels
        already shipped with the courses and case studies (hub/img/studio/*), so no new bytes. FAM: the stall it sits
        on; LEAD: the lead time the Studio's carte states (assets/app.js ESTIMATE DESIGN weeks/days), none for the
@@ -311,6 +356,8 @@
       social: 'reseaux', 'social-a': 'reseaux', deck: 'reseaux',
       carte: 'imprime', flyer: 'imprime', papeterie: 'imprime', pack1: 'imprime', stickers: 'imprime',
       appel: 'argent', setup: 'argent', pack: 'argent', guides: 'argent' };
+    // 2026-12-21: read here, after FAM exists (it sat above it: every ?add= link threw and the counter read « ne répond pas »)
+    if (add) tab = FAM[add.id] || 'all';
     const LEAD = { 'logo-ess': [1, 2], 'logo-sig': [1, 2], mascotte: [1, 3], illu: [1, 3], landing: [1, 1], site5: [1, 2], app10: [2, 3],
       'audit-x': [1, 1], 'audit-p': [1, 1], social: [1, 2], 'social-a': [1, 2], deck: [1, 2],
       carte: [3, 5, 'd'], flyer: [3, 5, 'd'], papeterie: [3, 5, 'd'], pack1: [1, 3], stickers: [1, 1] };
@@ -418,11 +465,19 @@
       const combos = cat.combos.filter((c) => c.needs.every((id) => bag.has(id)));
       const sub = lines.reduce((s, l) => s + l.da, 0) - combos.reduce((s, c) => s + c.off, 0);
       const off = code && lines.length ? { id: code, pct: codes[code].pct, da: Math.round((sub * codes[code].pct) / 100), n: codes[code].n } : null;
-      const total = sub - (off ? off.da : 0);
+      const afterCode = sub - (off ? off.da : 0);
+      // Encre, as api/_shop.js price() takes it: the wallet up to the cap, in whole Encre, nothing under the minimum
+      let encre = null;
+      if (RATE && orderReady && useEncre && wallet > 0 && lines.length) {
+        let eda = Math.min(Math.floor(wallet * RATE.da), Math.floor(afterCode * RATE.cap)), used = Math.ceil(eda / RATE.da);
+        if (used > wallet) { used = wallet; eda = Math.floor(used * RATE.da); }
+        if (used >= RATE.min) encre = { used, da: eda };
+      }
+      const total = afterCode - (encre ? encre.da : 0);
       const canDeposit = total >= cat.depositFrom;
       const p = canDeposit ? part : 'full';
       const dueDA = p === 'deposit' ? Math.round(total * cat.deposit) : total;
-      return { lines, combos, off, total, p, dueDA, due: fxOf(dueDA, cur), canDeposit };
+      return { lines, combos, off, encre, total, p, dueDA, due: fxOf(dueDA, cur), canDeposit };
     }
 
     // the order as the owner reads it on WhatsApp (and as the copy button gives it)
@@ -438,8 +493,9 @@
     const order = (k, dueTxt) => t.waOrder(ref,
       k.lines.map((l) => `• ${name(byId[l.id])}${l.n > 1 ? ` ×${l.n}` : ''}: ${fmtDA(l.da)}`)
         .concat(k.combos.map((c) => `★ ${c.n[lang] || t.combo}: −${fmtDA(c.off)}`))
-        .concat(k.off ? [`◆ ${k.off.n[lang] || k.off.n.fr} ${k.off.id} (−${k.off.pct} %): −${fmtDA(k.off.da)}`] : []).join('\n'),
-      fmtDA(k.total), t.due(dueTxt, k.p), t.routes[route]).concat(needOk() && $('c-ok').checked ? `\n${t.okLine}` : '').replace(/[\u2066-\u2069]/g, '');   // a chat app shows bidi marks as boxes
+        .concat(k.off ? [`◆ ${k.off.n[lang] || k.off.n.fr} ${k.off.id} (−${k.off.pct} %): −${fmtDA(k.off.da)}`] : [])
+        .concat(k.encre ? [E.wa(nf.format(k.encre.used), fmtDA(k.encre.da))] : []).join('\n'),
+      fmtDA(k.total), t.due(dueTxt, k.p), t.routes[route]).concat(needOk() && $('c-ok').checked ? `\n${t.okLine}` : '').concat(k.link ? `\n${E.track(k.link)}` : '').replace(/[\u2066-\u2069]/g, '');   // a chat app shows bidi marks as boxes
     function newRef() {
       const d = new Date(), pad = (n) => String(n).padStart(2, '0'), A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       const r = crypto.getRandomValues(new Uint8Array(4));
@@ -516,6 +572,26 @@
         const li = el('li', 'is-combo is-code');
         li.append(el('span', '', `◆ ${k.off.n[lang] || k.off.n.fr} · ${k.off.id}`), el('span', 'c-v c-num', `−${fmtDA(k.off.da)}`));
         sum.append(li);
+      }
+      if (k.encre) {
+        const li = el('li', 'is-combo is-code');
+        li.append(el('span', '', E.line(nf.format(k.encre.used))), el('span', 'c-v c-num', `−${fmtDA(k.encre.da)}`));
+        const x = el('button', 'c-encre-x', E.off); x.type = 'button';
+        x.addEventListener('click', () => { useEncre = false; track('encre-off'); paintBag(); });
+        const li2 = el('li', 'c-encre'); li2.append(x);
+        sum.append(li, li2);
+      } else if (orderReady && RATE && bag.size) {
+        const li = el('li', 'c-encre');
+        if (ppCode() && wallet >= RATE.min && !useEncre) {
+          const x = el('button', 'c-encre-x', E.on); x.type = 'button';
+          x.addEventListener('click', () => { useEncre = true; track('encre-on'); paintBag(); });
+          li.append(x);
+        } else if (!ppCode()) {
+          const a = el('a', '', E.hint(Math.round(RATE.cap * 100)));
+          a.href = `../hub/lanterne/${lang === 'fr' ? '' : `?lang=${lang}`}#passeport`;
+          li.append(a);
+        }
+        if (li.childNodes.length) sum.append(li);
       }
       paintCode();
 
@@ -628,7 +704,40 @@
       track(`click-${k.p}`);
       checkout(btn, { op: 'create', mode: 'cart', lang, cur, part: k.p, startOk: $('c-ok').checked, bag: k.lines.map((l) => ({ id: l.id, qty: l.n })), ...(k.off ? { code: k.off.id } : {}) }, t.payX(fmtCur(k.due, cur)));
     });
-    $('c-wa').addEventListener('click', (e) => { if (!blocked(e)) track(`wa-${route}`); });
+    /* WhatsApp: with the database, the order is saved first (a number, the Encre taken once), then WhatsApp opens with
+       the server's figures and the buyer's link. A tab is opened in the click so no popup blocker stops it. */
+    const ROUTE_ID = { ccp: 'ccp', wire: 'virement', paypal: 'paypal' };
+    $('c-wa').addEventListener('click', (e) => {
+      if (blocked(e)) return;
+      track(`wa-${route}`);
+      try { window.numideaEvent && window.numideaEvent('order', `wa-${route}`); } catch { /* analytics never blocks */ }
+      if (!orderReady) return;
+      e.preventDefault();
+      const a = $('c-wa'), k = quote(), w = window.open('', '_blank');
+      const key = [...crypto.getRandomValues(new Uint8Array(12))].map((x) => 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'[x % 54]).join('');
+      const go = (txt) => { const url = `${WA}?text=${encodeURIComponent(txt)}`; if (w) { w.opener = null; w.location.href = url; } else location.href = url; };
+      const body = () => ({ op: 'place', ref, k: key, route: ROUTE_ID[route] || 'whatsapp', lang, cur, part: k.p, code: k.off ? k.off.id : null,
+        bag: k.lines.map((l) => ({ id: l.id, qty: l.n })), ...(k.encre && ppCode() ? { passeport: ppCode(), useEncre: true } : { useEncre: false }) });
+      const place = (tries) => fetch('/api/order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body()) })
+        .then((r) => r.json().then((j) => (r.ok ? j : Promise.reject(j.error))))
+        .catch((err) => { if (err === 'ref' && tries) { ref = newRef(); return place(tries - 1); } return Promise.reject(err); });
+      a.setAttribute('aria-busy', 'true');
+      place(1).then((j) => {
+        if (k.encre && !j.encre) msg(E.gone, true); else msg(E.saved);
+        if (j.wallet != null) wallet = j.wallet;
+        const link = `${location.origin}${location.pathname}?order=${j.ref}&k=${j.k}${lang === 'fr' ? '' : `&lang=${lang}`}`;
+        const sk = { ...k, encre: j.encre ? { used: j.encre.used, da: -j.encre.da } : null, total: j.totalDA, dueDA: j.dueDA, due: Math.round(+j.amount), link };
+        go(order(sk, route === 'ccp' ? fmtDA(sk.dueDA) : fmtCur(sk.due, cur)));
+        track('order-saved');
+        ref = null; try { sessionStorage.removeItem('comptoir-bag'); } catch { /* storage may be off */ }
+      }).catch(() => {
+        // the server did not take it: the order still goes, by hand, without Encre (nothing was taken)
+        useEncre = false; paintBag();
+        const plain = quote();
+        go(order(plain, route === 'ccp' ? fmtDA(plain.dueDA) : fmtCur(plain.due, cur)));
+        track('order-unsaved');
+      }).finally(() => { a.removeAttribute('aria-busy'); });
+    });
     $('c-pp').addEventListener('click', (e) => { if (!blocked(e)) track('paylink'); });
     $('c-copy').addEventListener('click', () => {
       if (blocked()) return;

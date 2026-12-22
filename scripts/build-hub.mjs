@@ -69,7 +69,6 @@ import { AYN } from './lib/ayn.mjs';
 import { WORDMARK } from './lib/wordmark.mjs';
 import { lanterne } from './lib/lanterne.mjs';
 import { sheetLinks } from './lib/studio-sheets.mjs';
-import { carte, CARTE_HOSTS } from './lib/carte.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const HUB = join(ROOT, 'hub'), SRC = join(HUB, 'src');
@@ -168,11 +167,6 @@ for (const names of CASES) {
 /* plural sets (the Librairie's counts, 2026-11-21): Arabic has forms French and English do not (Intl.PluralRules:
    zero one two few many other); those languages take their own .other there, so the three keep one set of keys, and
    every Arabic set a French one/other set opens must be complete */
-/* La carte (2026-11-21, scripts/lib/carte.mjs): its words, { fr, en, ar } with keys carte.*, as a case's are */
-{
-  const all = JSON.parse(readFileSync(join(SRC, 'carte.i18n.json'), 'utf8'));
-  for (const l of LANGS) { if (!all[l]) fail(`hub/src/carte.i18n.json: no "${l}" block`); else Object.assign(DICT[l], resolve(l, flatten(all[l]), 'hub/src/carte.i18n.json')); }
-}
 for (const k of Object.keys(DICT.ar)) { const m = /^(.*)\.(zero|two|few|many)$/.exec(k); if (m) for (const l of ['fr', 'en']) if (DICT[l][k] == null && DICT[l][m[1] + '.other'] != null) DICT[l][k] = DICT[l][m[1] + '.other']; }
 for (const k of new Set(LANGS.flatMap((l) => Object.keys(DICT[l]))))
   for (const l of LANGS) if (DICT[l][k] == null) fail(`key ${k}: missing in ${l}`);
@@ -398,8 +392,6 @@ const ROUTE = {
   'route.pay': esc(DICT.fr['web3c.items.2.pick.2.site.yes'] ?? (fail('web3c.items.2.pick.2.site.yes: missing in fr'), '')),
   'route.none': esc(DICT.fr['web3c.items.2.oursNone'] ?? (fail('web3c.items.2.oursNone: missing in fr'), '')),
 };
-/* La carte (2026-11-21): the services catalogue, every figure from the model above, every line in the three languages */
-const CARTE = carte({ ESTIMATE, PRICES, DICT, LANGS, fail, esc, attr, HUB });
 const waPreview = 'https://wa.me/213672412578?text=' + encodeURIComponent(DICT.fr['contact.previewMsg']);
 const holes = {
   base: BASE, stamp, ayn: AYN, waPreview: attr(waPreview),
@@ -415,9 +407,8 @@ const holes = {
   frManual: JSON.stringify(sorted(Object.fromEntries(Object.entries(DICT.fr).filter(([k]) => RUNTIME.test(k))))).replace(/</g, '\\u003c'),
   lazyFonts: [...CASES.map((c) => c[0]), 'whq', 'console'].map((n) => `<link rel="stylesheet" href="fonts/lazy-${n}.css?v=${stamp}">`).join(''),
   // the Studio's own sheets beyond style.css: the game menu's (2026-11-28: the Studio's first screen, ../assets/menu/menu.css,
-  // shared with nothing else now), the cases' and la carte's (hub/css/carte.css); the pages beside it drop the hole
-  caseCss: ['../assets/menu/menu.css', ...caseCss, 'css/carte.css'].map((h) => `<link rel="stylesheet" href="${h}?v=${stamp}">`).join('\n'),
-  carte: CARTE.html,
+  // shared with nothing else now) and the cases'; the pages beside it drop the hole (la carte's left with step 8, 2026-12-21)
+  caseCss: ['../assets/menu/menu.css', ...caseCss].map((h) => `<link rel="stylesheet" href="${h}?v=${stamp}">`).join('\n'),
   ...Object.fromEntries(Object.entries(EST).map(([k, v]) => [`est.${k}`, esc(v)])),
   estRows: EST_ROWS,
   radio: JSON.stringify(RADIO.map((tr) => ({ id: tr.id, src: tr.src, dur: tr.dur }))).replace(/</g, '\\u003c'),
@@ -591,9 +582,7 @@ const REF_HOSTS = new Set(['doi.org',
   'docs.vyperlang.org', 'docs.walletconnect.com', 'eips.ethereum.org', 'ethereum.github.io', 'getfoundry.sh', 'github.com', 'hardhat.org',
   'home.cern', 'ibcprotocol.dev', 'lamport.azurewebsites.net', 'move-book.com', 'raw.githubusercontent.com', 'remix-ide.readthedocs.io',
   'specs.walletconnect.com', 'thegraph.com', 'viem.sh', 'vitalik.eth.limo', 'wagmi.sh', 'www.anchor-lang.com', 'www.cftc.gov', 'www.getfoundry.sh',
-  'www.lifewithalacrity.com', 'www.solana-program.com', 'wyoleg.gov',
-  // la carte's market lines (2026-11-21, services/prices.md §2: each page fetched on 2026-11-21)
-  ...CARTE_HOSTS]);
+  'www.lifewithalacrity.com', 'www.solana-program.com', 'wyoleg.gov']);
 // a page's pictures (sizes from the files) and the rest of its markup's rules: the same for the Studio and for the manual
 function rules(html, dir = HUB) {
 const localFile = (u) => { const p = u.split(/[?#]/)[0]; return p ? join(dir, decodeURI(p)) : null; };
@@ -680,7 +669,8 @@ if (existsSync(join(HUB, 'kuro'))) for (const f of readdirSync(join(HUB, 'kuro')
   for (const m of readFileSync(join(HUB, 'kuro', f), 'utf8').matchAll(/"(?:art|swap)":\s*"([a-z0-9/-]+)"/g)) refs.add(`hub/img/${m[1]}.webp`);
 // the home page borrows some of the Studio's pictures (the FAQ's night window, kept there when the FAQ left this page,
 // 2026-12-18): what it names under hub/img is referenced too
-for (const m of readFileSync(join(ROOT, 'index.html'), 'utf8').matchAll(/(?:src="|srcset="|, )(hub\/img\/[^"?#\s,]+)/g)) refs.add(m[1]);
+// and so does the price guide (its console card, scripts/build-tarifs.mjs), which names them from the site's root
+for (const f of ['index.html', 'tarifs/index.html']) if (existsSync(join(ROOT, f))) for (const m of readFileSync(join(ROOT, f), 'utf8').matchAll(/(?:src="|srcset="|, )(?:\.\.\/)*(hub\/img\/[^"?#\s,]+)/g)) refs.add(m[1]);
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [relative(ROOT, p)]; });
 const unref = existsSync(join(HUB, 'img')) ? walk(join(HUB, 'img')).filter((f) => !refs.has(f) && !refs.has(f.replace(/\.full\.webp$/, '.webp'))) : [];
 // while a book of the Librairie still waits for its atlas file (the migration's steps, SPEC §6.1), the courses' art it will

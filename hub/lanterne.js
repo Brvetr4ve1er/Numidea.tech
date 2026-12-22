@@ -1,4 +1,4 @@
-/* Numidea Labs — La Librairie Lanterne (hub/lanterne/, SPEC §2, §3): the shelf, the atlas shell and the kit of « Le cours
+/* Numedia Labs — La Librairie Lanterne (hub/lanterne/, SPEC §2, §3): the shelf, the atlas shell and the kit of « Le cours
    du soir ». The page is whole without it (French baked). Data: #lant-data; words: hub/lanterne/i18n/<page>.<lang>.js and
    #hub-fr; textContent only. Progress on this device only ('numidea-lanterne-<slug>', every access in try/catch). Motion:
    transform and opacity, nothing loops or starts alone; reduced motion or the Mouvement toggle cuts it all. */

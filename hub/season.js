@@ -1,4 +1,4 @@
-/* Numidea Labs — a Lanterne season (hub/season.js, 2026-12-14, thread « Make the Lanterne courses really teach »).
+/* Numedia Labs — a Lanterne season (hub/season.js, 2026-12-14, thread « Make the Lanterne courses really teach »).
    The casebook of hub/lanterne/saison-01.html (built by scripts/lib/saison.mjs): one episode and one page at a time, the
    address saying which (#ep06-p3; #ep06 is its first page), the pages' passed tests ticked, the cards of the case earned,
    the calibration's five questions (no score kept: they only say where to start), and the printed field manual.
@@ -137,6 +137,57 @@
       });
     });
   }
+
+  /* ---- Kūro's beats: the pose swaps (its pop is CSS, still under reduced motion) and the line changes ---- */
+  function pose(fig, i, text) {
+    var img = $('[data-s1-pose]', fig), ps = (fig.getAttribute('data-poses') || '').split(' ');
+    if (img && ps[i] && img.getAttribute('src').indexOf(ps[i] + '.webp') < 0) {
+      img.setAttribute('src', img.getAttribute('src').replace(/[a-z0-9-]+\.webp$/, ps[i] + '.webp'));
+      fig.classList.remove('is-beat'); void fig.offsetWidth; fig.classList.add('is-beat');
+    }
+    if (text != null) $('[data-s1-say]', fig).textContent = text;
+  }
+
+  /* ---- the tamper toy (EP.01 « Break the Chain »): four blocks, each fingerprint made from the one before; change the
+     deposit and every later block breaks; recalculate your copy and the two witness copies still refuse it. The
+     fingerprint is a short FNV-1a, a teaching stand-in for a real hash, said so nowhere it would matter. ---- */
+  var fp = function (s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); };
+  $$('[data-s1-chain]').forEach(function (box) {
+    var blks = $$('[data-blk]', box), inp = $('input[data-amt]', box), fix = $('[data-s1-fix]', box), fig = $('[data-s1-beat]', box);
+    var st = $('[data-s1-st]', box), end = $('[data-s1-end]', box), say = {}, start = $('[data-s1-say]', fig).textContent;
+    $$('[data-s1-say] [data-k]', box).forEach(function (n) { say[n.getAttribute('data-k')] = n.textContent; });
+    var txt = blks.map(function (b) { return $('.s1-blk__t', b).textContent; });
+    /* amounts read with the page's grouping: a narrow space in French and Arabic (Western digits), a comma in English */
+    var lang = d.documentElement.lang || 'fr', grp = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang.indexOf('en') === 0 ? ',' : '\u202f'); };
+    $$('b[data-amt]', box).forEach(function (n) { n.textContent = grp(n.getAttribute('data-amt')); });
+    var amt = function (i) { var b = blks[i], a = $('[data-amt]', b); return a.tagName === 'INPUT' ? String(Math.max(0, Math.round(+a.value || 0))) : a.getAttribute('data-amt'); };
+    var chain = function (amts) { var prev = '00000000', out = []; amts.forEach(function (a, i) { var h = fp(prev + '|' + txt[i] + '|' + a); out.push({ prev: prev, h: h }); prev = h; }); return out; };
+    var orig = chain(blks.map(function (b, i) { return i === 1 ? inp.defaultValue : amt(i); }));
+    var kept = orig.map(function (x) { return x.prev; }), fixed = false;
+    function draw() {
+      var amts = blks.map(function (b, i) { return amt(i); }), now = chain(amts), broke = -1, mine;
+      /* the copy as stored: each block keeps the « previous » it was written with until the copy is recalculated */
+      blks.forEach(function (b, i) {
+        var prev = fixed ? now[i].prev : kept[i], h = fp(prev + '|' + txt[i] + '|' + amts[i]);
+        var bad = i > 0 && prev !== (fixed ? now[i - 1].h : fp(kept[i - 1] + '|' + txt[i - 1] + '|' + amts[i - 1]));
+        if (bad && broke < 0) broke = i;
+        $('[data-prev]', b).textContent = prev; $('[data-hash]', b).textContent = h;
+        b.classList.toggle('is-bad', broke >= 0 && i >= broke); mine = h;
+      });
+      var changed = amts[1] !== inp.defaultValue, last = orig[orig.length - 1].h;
+      $$('[data-wit]', box).forEach(function (w) { w.textContent = last; });
+      $$('[data-wit-v]', box).forEach(function (w) { var ok = broke < 0 && mine === last; w.textContent = ok ? say.ok : say.bad; w.parentNode.classList.toggle('is-bad', !ok); });
+      fix.disabled = !(broke >= 0);
+      var step = broke >= 0 ? 1 : changed ? 2 : 0;
+      box.setAttribute('data-step', String(step));
+      pose(fig, step, step === 0 ? start : step === 1 ? say.say2 : say.say3);
+      st.textContent = step === 1 ? say.say2 : step === 2 ? say.refused : '';
+      if (step === 2) end.hidden = false;
+    }
+    inp.addEventListener('input', function () { fixed = false; draw(); });
+    fix.addEventListener('click', function () { fixed = true; kept = chain(blks.map(function (b, i) { return amt(i); })).map(function (x) { return x.prev; }); draw(); fixed = false; });
+    draw();
+  });
 
   /* ---- the field manual: the episode's passed tests (their method and Kūro's answer, in the page's language) and its
      card once earned; printed on its own ---- */

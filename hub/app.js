@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — the Studio (hub/index.html) and the manual beside it
+   Numedia Labs — the Studio (hub/index.html) and the manual beside it
    (hub/manuel.html: the lessons, the coaching services, the radio; no rig,
    no console, no cases there, and every block below looks for its own
    markup before it starts), vanilla, no deps
@@ -274,7 +274,7 @@
     el.innerHTML = '<span class="st-sting__bar st-sting__bar--t" aria-hidden="true"></span>'
       + '<span class="st-sting__bar st-sting__bar--b" aria-hidden="true"><span class="st-sting__hud" data-i18n="sting.hud"></span></span>'
       + '<span class="st-sting__block" aria-hidden="true">' + yf('a', 'base') + yf('b', 'up') + yf('c', 'smirk') + '</span>'
-      + '<span class="st-sting__word" aria-hidden="true" dir="ltr"><span>' + letters('NUMIDEA', 0) + '</span><span class="st-sting__labs"><span>' + letters('LABS', 0) + '</span></span></span>'
+      + '<span class="st-sting__word" aria-hidden="true" dir="ltr"><span>' + letters('NUMEDIA', 0) + '</span><span class="st-sting__labs"><span>' + letters('LABS', 0) + '</span></span></span>'
       + '<span class="st-sting__eyes" aria-hidden="true"><img alt="" width="360" height="294" decoding="async" src="bible/art/rig-k-wide.webp"></span>'
       + '<span class="st-sting__stamp" aria-hidden="true" lang="ja">夜</span>'
       + '<span class="st-sting__wipe" aria-hidden="true"></span>'
@@ -1616,8 +1616,8 @@
     });
   })();
 
-  /* ---------------- 9b · the cases fold on a phone ----------------
-     Under 600 px the first case of #work is open and the other four are rows (their bar: the logo, the name, the
+  /* ---------------- 9b · the cases fold ----------------
+     At every width since plan step 8 (2026-12-21: L'Atelier at a third of its length; under 600 px since 2026-11-23) the first case of #work is open and the other four are rows (their bar: the logo, the name, the
      tag) with a 44 px « Ouvrir le dossier » that opens the case for the visit (2026-11-23: five open cases were five
      phone screens of slides). A case's track, its badges and its count start when it is opened (they wait for it to
      come on screen, section 8). A link to a case (#case-traveler from the doors, « Voir le travail » on a card) or an
@@ -1625,7 +1625,7 @@
   (function () {
     var cases = $$('#work .st-case').slice(1);
     if (!cases.length) return;
-    var mq = matchMedia('(max-width:599px)'), opened = {};
+    var opened = {};
     var setOne = function (cs, fold) {
       cs.classList.toggle('is-folded', fold);
       var b = $('.st-case__unfold', cs);
@@ -1642,8 +1642,7 @@
       b.addEventListener('click', function () { opened[cs.id] = 1; setOne(cs, false); if (track) track.focus({ preventScroll: true }); });
       bar.appendChild(b);
     });
-    var paint = function () { cases.forEach(function (cs) { setOne(cs, mq.matches && !opened[cs.id]); }); };
-    paint(); mq.addEventListener('change', paint);
+    cases.forEach(function (cs) { setOne(cs, !opened[cs.id]); });
     var openFor = function (id) {
       var el = null; try { el = id && document.getElementById(id); } catch (e) {}
       var cs = el && el.closest && el.closest('.st-case');
@@ -2447,7 +2446,7 @@
       // and the sent text has none either
       box.appendChild(para('st-fiche__fine', tx('fiche.estNote')));
       box.appendChild(para('st-fiche__fine', tx('fiche.cur') + ' ' + tx('fiche.fx')));
-      var a = document.createElement('a'); a.href = (course.hasAttribute('data-lt-course') ? '../' : './') + '#pricing'; a.className = 'st-fiche__go'; a.textContent = tx('web3c.cta.go'); box.appendChild(a);
+      var a = document.createElement('a'); var hl = document.documentElement.lang; a.href = (hl === 'en' || hl === 'ar' ? '/' + hl + '/' : '/') + '#pricing';   // the home's estimator, in this page's language (plan step 8) a.className = 'st-fiche__go'; a.textContent = tx('web3c.cta.go'); box.appendChild(a);
     };
     /* ---- the fiche's rows: [label key, value, the field whose stop fills it, where it stands in the text that
        leaves (1 the studio's triage, 2 a row that sets the price, 0 the rest), true to leave the row out while it is
@@ -2992,153 +2991,6 @@
       });
     });
     addEventListener('pagehide', function () { if (live) stop(live); });
-  })();
-
-  /* ---------------- 14b · la carte ----------------
-     The services catalogue (#carte, 2026-11-21, written by scripts/lib/carte.mjs). Without this the five families
-     read as one long menu, every tag printed. With it: a tab strip (an ARIA tablist, a roving tabindex, the arrows
-     reversed in RTL), one family shown at a time, #carte-<family> or #carte-<card> opening its tab on load and on a
-     link; a card's tag prints once, the first time the card is seen (it rises, its mockup unrolls, the tag drops from
-     its string, the seal stamps: hub/css/carte.css), never again in the visit, and a card already on screen when the
-     family opens is shown printed; under reduced motion nothing moves. The phone track counts its cards (1 / 4). The
-     motion card plays the Studio's opening once on a press, never on its own, then shows its poster again. The
-     WhatsApp lines are baked in French; they follow the page's language. */
-  (function () {
-    var root = document.getElementById('carte');
-    if (!root) return;
-    var strip = $('.crt__strip', root), tabs = $$('.crt__tab', root), panels = $$('.crt__panel', root), lines = $$('.crt__line', root);
-    var seen = {};
-    strip.hidden = false;
-    var inView = function (el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
-    // (is-play goes once the print is over, and from a family as it is hidden: a panel shown again replays nothing)
-    var play = function (c) {
-      if (c.classList.contains('is-done')) return;
-      c.classList.remove('is-pre'); c.classList.add('is-play', 'is-done');
-      setTimeout(function () { c.classList.remove('is-play'); }, M(24));
-    };
-    /* a family's cards print together, when its row comes on screen (2026-11-23: one card at a time left the card
-       peeking at the phone track's edge transparent, and nothing said the row swipes) */
-    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); $$('.cc.is-pre', e.target).forEach(play); } });
-    }, { threshold: 0.15 }) : null;
-    // quiet: the page's load, la carte far below; nothing is measured then (a box read inside the skipped services
-    // section laid all of it out in the load's first task, 400 ms on a mid phone)
-    var arm = function (panel, cut, quiet) {
-      var g = panel.getAttribute('data-g');
-      if (seen[g]) return;
-      seen[g] = 1;
-      panel.classList.toggle('is-cut', !!cut);
-      var cards = $$('.cc', panel), grid = $('.crt__grid', panel) || panel;
-      if (reduce) { cards.forEach(function (c) { c.classList.add('is-done'); }); return; }
-      if (cut) { cards.forEach(play); return; }   // a tab chosen: its cards rise and print now
-      if (!quiet && inView(grid)) { cards.forEach(function (c) { c.classList.add('is-done'); }); return; }   // on screen already: shown as it is, never hidden
-      cards.forEach(function (c) { c.classList.add('is-pre'); });
-      if (io) io.observe(grid); else cards.forEach(play);
-    };
-    var select = function (g, focus, cut, quiet) {
-      tabs.forEach(function (b) {
-        var on = b.getAttribute('data-g') === g;
-        b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
-        // the strip scrolls sideways to its tab, the page never moves (scrollIntoView scrolled a phone's page down to la carte on load)
-        if (on && !quiet) {
-          if (focus) b.focus();
-          var sc = b.parentNode, br = b.getBoundingClientRect(), pr = sc.getBoundingClientRect();
-          if (sc.scrollWidth > sc.clientWidth && (br.left < pr.left || br.right > pr.right)) sc.scrollBy({ left: br.left < pr.left ? br.left - pr.left : br.right - pr.right, behavior: reduce ? 'auto' : 'smooth' });
-        }
-      });
-      lines.forEach(function (p) { p.hidden = p.getAttribute('data-g') !== g; });
-      panels.forEach(function (p) {
-        p.hidden = p.getAttribute('data-g') !== g;
-        if (p.hidden) $$('.cc.is-play', p).forEach(function (c) { c.classList.remove('is-play'); });
-      });
-      arm($('#carte-' + g, root), cut, quiet);
-    };
-    var pick = function (g) { select(g, false, true); try { history.replaceState(null, '', '#carte-' + g); } catch (e) {} };
-    tabs.forEach(function (b, i) {
-      b.addEventListener('click', function () { pick(b.getAttribute('data-g')); });
-      b.addEventListener('keydown', function (e) {
-        var k = e.key, n = tabs.length, j = -1, rtl = root.matches(':dir(rtl)');
-        if (k === 'ArrowRight') j = rtl ? i - 1 : i + 1; else if (k === 'ArrowLeft') j = rtl ? i + 1 : i - 1;
-        else if (k === 'Home') j = 0; else if (k === 'End') j = n - 1; else return;
-        e.preventDefault(); j = (j + n) % n;
-        select(tabs[j].getAttribute('data-g'), true, true);
-        try { history.replaceState(null, '', '#carte-' + tabs[j].getAttribute('data-g')); } catch (er) {}
-      });
-    });
-    // #carte-<family>, #carte-<card>, or an old anchor inside a card (#motion, #reel): the family that holds it
-    var familyOf = function (h) {
-      var el = h && document.getElementById(h), p = el && root.contains(el) ? el.closest('.crt__panel') : null;
-      return p ? p.getAttribute('data-g') : null;
-    };
-    var fromHash = function () { return familyOf(decodeURIComponent(location.hash.slice(1))); };
-    // « Détails et formules »: closed on a phone, open (its summary not drawn) from 700 px (scripts/lib/carte.mjs more())
-    var phone = matchMedia('(max-width:699px)');
-    var fold = function () { $$('.cc__more', root).forEach(function (d) { d.open = !phone.matches; }); };
-    fold(); phone.addEventListener('change', fold);
-    var g0 = fromHash();
-    select(g0 || 'marque', false, false, !g0);
-    if (g0) { var tgt = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (tgt) tgt.scrollIntoView({ block: 'start' }); }
-    addEventListener('hashchange', function () { var g = fromHash(); if (g) select(g, false, true); });
-    // a source number (« 3 » on a market line) or a link to a source opens the folded list first (2026-11-23)
-    var srcBox = $('.crt__src', root);
-    var openSrc = function (id) { if (srcBox && /^carte-src-\d+$|^carte-sources$/.test(id || '')) srcBox.open = true; };
-    openSrc(decodeURIComponent(location.hash.slice(1)));
-    addEventListener('hashchange', function () { openSrc(decodeURIComponent(location.hash.slice(1))); });
-    root.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#carte-src-"]'); if (a) openSrc(a.getAttribute('href').slice(1)); }, true);
-    // a link to a family or a card (the four family cards, A1's next step): open it, then go there
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="#carte-"], a[data-goto]');
-      if (!a) return;
-      var id = a.hasAttribute('data-goto') ? 'carte-' + a.getAttribute('data-goto') : a.getAttribute('href').slice(1), g = familyOf(id);
-      if (!g) return;
-      e.preventDefault();
-      select(g, false, true);
-      try { history.replaceState(null, '', '#' + id); } catch (er) {}
-      document.getElementById(id).scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
-    });
-    // Tab into a card the phone track still holds off screen: it prints now (an unprinted card is transparent) and the
-    // track brings it to its snap point (the browser's own focus scroll left it a sliver in, and the snap pulled it back)
-    root.addEventListener('focusin', function (e) {
-      var c = e.target.closest && e.target.closest('.cc'), grid = c && c.parentNode;
-      if (!c || !grid.classList.contains('crt__grid')) return;
-      if (c.classList.contains('is-pre')) play(c);
-      if (grid.scrollWidth <= grid.clientWidth) return;
-      var cr = c.getBoundingClientRect(), gr = grid.getBoundingClientRect();
-      if (cr.left < gr.left - 1 || cr.right > gr.right + 1) grid.scrollBy({ left: root.matches(':dir(rtl)') ? cr.right - gr.right : cr.left - gr.left, behavior: reduce ? 'auto' : 'smooth' });
-    });
-    // the phone track's counter
-    $$('.crt__grid', root).forEach(function (grid) {
-      var out = $('.crt__count span', grid.parentNode);
-      if (!out) return;
-      grid.addEventListener('scroll', function () {
-        var w = grid.firstElementChild.getBoundingClientRect().width || 1;
-        out.textContent = String(Math.min(grid.children.length, Math.round(Math.abs(grid.scrollLeft) / w) + 1));
-      }, { passive: true });
-    });
-    // the motion card: a press plays the opening once (the link opens the file without scripts)
-    $$('[data-play]', root).forEach(function (b) {
-      var film = b.closest('.film'), v = $('video', film), poster = $('img', film);
-      var end = function () { v.hidden = true; poster.hidden = false; film.classList.remove('is-on'); };
-      b.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (!v.getAttribute('src')) v.src = b.getAttribute('href');
-        v.hidden = false; poster.hidden = true; film.classList.add('is-on');
-        try { v.currentTime = 0; } catch (er) {}
-        var p = v.play();
-        if (p && p.catch) p.catch(end);
-      });
-      v.addEventListener('ended', function () { end(); b.focus({ preventScroll: true }); });
-    });
-    // the WhatsApp lines in the page's language
-    var wa = function () {
-      $$('[data-carte-wa]', root).forEach(function (a) { var v = t(a.getAttribute('data-carte-wa')); if (v) a.href = 'https://wa.me/213672412578?text=' + encodeURIComponent(v); });
-    };
-    // the counter's links keep the page's language
-    var shop = function () {
-      $$('[data-shop-add]', root).forEach(function (a) { setBagLink(a, a.getAttribute('data-shop-add')); });
-    };
-    if (lang !== 'fr') { wa(); shop(); }
-    onLang.push(wa, shop);
   })();
 
   /* ---------------- 15 · the radio ----------------

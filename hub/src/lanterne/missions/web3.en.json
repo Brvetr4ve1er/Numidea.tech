@@ -765,6 +765,359 @@
     "model": "I start from the result I want, count who writes, check whether the data is personal or needs correcting, and take the simplest tool. If I only want to be paid, I choose a means of payment. I wait for the receipt before I deliver."
    }
   },
+  "a2-chain": {
+   "title": "Trace the chain",
+   "goal": "An app promises to double your money and pays a bonus for every relative you sign up. Know where the gain comes from, count how far the chain must grow, and neither deposit nor recruit.",
+   "min": 10,
+   "facts": 1,
+   "method": [
+    {
+     "h": "1. Where does the gain come from?",
+     "t": "If old members are paid only with new members’ money, it’s a pyramid. A real investment says what it produces: rent, sales, interest written in a contract."
+    },
+    {
+     "h": "2. Count the chain",
+     "t": "If everyone must sign up 3 people, level 10 needs 59,049 and level 15 over 14 million. The chain always breaks, and the last ones in lose everything."
+    },
+    {
+     "h": "3. The balance is just a number",
+     "t": "The balance in the app is a number the operator writes in its own database. Only a withdrawal that reaches your account proves anything. An “unlock fee” is the end beginning."
+    },
+    {
+     "h": "What I do",
+     "t": "I ask what the platform produces. I deposit nothing, sign up no one, pay no fee to withdraw, keep the screenshots and report it."
+    }
+   ],
+   "example": [
+    {
+     "case": {
+      "kind": "wa",
+      "from": "Family group · invented example",
+      "body": "Your cousin Lina shares: “Investment app, 3% a day, on the blockchain. Minimum deposit 10,000 DA, and a 500 DA bonus for every person you sign up. I’ve already withdrawn!”",
+      "clue": "500 DA bonus for every person",
+      "qs": []
+     },
+     "steps": [
+      {
+       "h": "Where the gain comes from",
+       "t": "3% a day means doubling in under a month. Nothing is sold or made: only deposits come in, and the bonus pays for recruiting."
+      },
+      {
+       "h": "Lina’s withdrawal",
+       "t": "The first members get paid, with the next members’ money. Their withdrawal works as an advert in the group."
+      },
+      {
+       "h": "The move",
+       "t": "You deposit nothing and sign up no one. You tell Lina where her gain really comes from, and keep the screenshot."
+      }
+     ]
+    }
+   ],
+   "draw": 4,
+   "pass": 3,
+   "pool": [
+    {
+     "kind": "app",
+     "from": "App · invented example",
+     "body": "Your balance shows 48,000 DA after a 20,000 DA deposit. To withdraw, the app first asks for a 5,000 DA “unlock fee”.",
+     "clue": "unlock fee",
+     "qs": [
+      {
+       "ask": "What is this 48,000 DA balance worth?",
+       "o": [
+        {
+         "t": "48,000 DA, since the app shows it",
+         "then": "You pay the fee, and the withdrawal stays blocked.",
+         "why": "A balance on screen is a number the operator writes."
+        },
+        {
+         "t": "Roughly your 20,000 DA deposit",
+         "then": "You aim at the possible loss, but even the deposit isn’t safe.",
+         "why": "Careful, but even the deposit isn’t guaranteed.",
+         "def": 1
+        },
+        {
+         "t": "Nothing until money arrives",
+         "then": "You don’t pay the fee and keep your 5,000 DA.",
+         "why": "Only money that reaches your account counts.",
+         "ok": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Situation · invented example",
+     "body": "A friend explains: “Each member signs up 3 people, and earns on every level below.” He’s on level 2 and wants you on level 3.",
+     "clue": "signs up 3 people",
+     "qs": [
+      {
+       "ask": "How many members does level 10 need?",
+       "o": [
+        {
+         "t": "59,049, and 14 million at level 15",
+         "then": "You see the chain breaks long before it gets there.",
+         "why": "It triples at each level: 3 to the power 10.",
+         "ok": 1
+        },
+        {
+         "t": "About thirty, three more per level",
+         "then": "You think the chain is easy to fill.",
+         "why": "It triples at each level, it doesn’t add three."
+        },
+        {
+         "t": "Around 3,000 people in total",
+         "then": "You underestimate it twenty times over.",
+         "why": "3 to the power 10 is 59,049."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "wa",
+     "from": "Message · invented example",
+     "body": "A platform says it’s the branch of an American company. It has real offices in town and has paid withdrawals for three months.",
+     "clue": "real offices",
+     "qs": [
+      {
+       "ask": "Is that proof enough?",
+       "o": [
+        {
+         "t": "Yes, nobody invents real offices",
+         "then": "You deposit. One day the offices close and contact stops.",
+         "why": "A rented office doesn’t say where the gain comes from."
+        },
+        {
+         "t": "No: I need to know what it produces",
+         "then": "Nobody can tell you, and you deposit nothing.",
+         "why": "Withdrawals paid by newcomers prove nothing.",
+         "ok": 1
+        },
+        {
+         "t": "I test it first with a small amount",
+         "then": "You lose little, but your deposit pays the old members.",
+         "why": "Less harmful, but you fund the pyramid.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Situation · invented example",
+     "body": "Your bank offers a savings account at 2.5% a year, with a written contract and no referral bonus.",
+     "clue": "2.5% a year",
+     "qs": [
+      {
+       "ask": "Is it the same trap?",
+       "o": [
+        {
+         "t": "Yes, every investment ends as a pyramid",
+         "then": "You miss out on a regulated product.",
+         "why": "A modest written rate, with no recruiting, is different."
+        },
+        {
+         "t": "I first check the bank is licensed",
+         "then": "Good habit, but everything else already reassures.",
+         "why": "Useful, but no pyramid sign is here.",
+         "def": 1
+        },
+        {
+         "t": "No: modest rate, contract, no recruits",
+         "then": "You read the contract calmly, nothing to fear.",
+         "why": "A modest written gain, and nobody to recruit.",
+         "ok": 1
+        }
+       ]
+      }
+     ],
+     "fiable": 1
+    },
+    {
+     "kind": "app",
+     "from": "App · invented example",
+     "body": "The app offers to unlock your withdrawal if you sign up 5 new members before Sunday.",
+     "clue": "if you sign up 5 new members",
+     "qs": [
+      {
+       "ask": "What does this reveal?",
+       "o": [
+        {
+         "t": "Recruits pay the withdrawals",
+         "then": "You see your relatives would pay for your withdrawal.",
+         "why": "What produces something doesn’t need recruits to pay.",
+         "ok": 1
+        },
+        {
+         "t": "Just a promo to grow faster",
+         "then": "You sign up your family, who lose in turn.",
+         "why": "Tying withdrawal to recruiting gives the pyramid away."
+        },
+        {
+         "t": "That the platform is short of cash",
+         "then": "True in a way: it only has newcomers’ money.",
+         "why": "Close, but it’s the rule, not an accident.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "note",
+     "from": "Situation · invented example",
+     "body": "A “trading bot” seller says: “It’s all on the blockchain, so you can check.” He gives no address, only screenshots of his dashboard.",
+     "clue": "only screenshots",
+     "qs": [
+      {
+       "ask": "What does “on the blockchain” prove here?",
+       "o": [
+        {
+         "t": "That your money will be safe there",
+         "then": "You deposit on the strength of a word.",
+         "why": "The word “blockchain” is not a guarantee."
+        },
+        {
+         "t": "Nothing you can read yourself",
+         "then": "You ask for an address, and he changes the subject.",
+         "why": "A chain can only be checked if you read it yourself.",
+         "ok": 1
+        },
+        {
+         "t": "Not much, screenshots can be faked",
+         "then": "True, but the real point is elsewhere.",
+         "why": "True, but nothing is readable by you.",
+         "def": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "transfer": {
+    "cases": [
+     {
+      "kind": "wa",
+      "from": "Aunt Nadia · invented example",
+      "body": "“Winners Group: deposit 50,000 DA, get 100,000 DA in 15 days. My neighbour withdrew twice. Sign up your friends, you get 10%.”",
+      "clue": "100,000 DA in 15 days",
+      "qs": [
+       {
+        "ask": "What is the strongest sign?",
+        "o": [
+         {
+          "t": "The neighbour already withdrew twice",
+          "then": "You take it as proof. The first ones get paid to attract.",
+          "why": "Early withdrawals are part of the trap."
+         },
+         {
+          "t": "Doubling in 15 days, paid by recruits",
+          "then": "You see where the money would come from: the next ones.",
+          "why": "Huge gain plus recruiting bonus: a pyramid.",
+          "ok": 1
+         },
+         {
+          "t": "It’s all in a group, not on a site",
+          "then": "It’s a sign, but fake sites exist too.",
+          "why": "True, but the promised gain weighs more.",
+          "def": 1
+         }
+        ]
+       },
+       {
+        "ask": "What do you tell Aunt Nadia?",
+        "o": [
+         {
+          "t": "I’ll join, but without signing anyone up",
+          "then": "Your deposit pays the old members, and you lose when it breaks.",
+          "why": "Not recruiting doesn’t protect your deposit."
+         },
+         {
+          "t": "I tell her to withdraw right away",
+          "then": "She tries: she may be asked for fees.",
+          "why": "Useful for her, but the trap stays unexplained.",
+          "def": 1
+         },
+         {
+          "t": "I refuse and explain the trick",
+          "then": "She sees her gains are the next members’ deposits.",
+          "why": "Refuse, and explain the mechanism.",
+          "ok": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "from": "Situation · invented example",
+      "body": "You’re already in: 30,000 DA deposited, withdrawal blocked. The app asks for an 8,000 DA “withdrawal tax”.",
+      "clue": "withdrawal tax",
+      "qs": [
+       {
+        "ask": "What do you do first?",
+        "o": [
+         {
+          "t": "I pay nothing and keep all the evidence",
+          "then": "You lose no more, and your file is ready.",
+          "why": "Every fee paid is lost too.",
+          "ok": 1
+         },
+         {
+          "t": "I pay the tax to get my 30,000 back",
+          "then": "You lose 8,000 DA more, and another tax arrives.",
+          "why": "Unlock fees never end."
+         },
+         {
+          "t": "I sign up two friends to unlock my withdrawal",
+          "then": "Your friends lose in turn, and you’ve recruited.",
+          "why": "Recruiters can be prosecuted too."
+         }
+        ]
+       },
+       {
+        "ask": "Who do you report it to?",
+        "o": [
+         {
+          "t": "The group, to warn the others",
+          "then": "The others are warned, but nobody investigates.",
+          "why": "Good, but the complaint matters too.",
+          "def": 1
+         },
+         {
+          "t": "The police, with the evidence",
+          "then": "Your complaint joins the other victims’.",
+          "why": "Report to the authorities, with evidence.",
+          "ok": 1
+         },
+         {
+          "t": "The app’s own customer service",
+          "then": "Customer service promises an unlock for more fees.",
+          "why": "Customer service is the operator."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "model": "Before depositing or recruiting, I ask what the platform produces. If the gains come from newcomers, it’s a pyramid: I deposit nothing, sign up no one, pay no fee to withdraw, keep the evidence and report it."
+   },
+   "src": [
+    {
+     "t": "Algérie360, APOCE consumer warning on pyramid platforms (press site, not official), 10 February 2025",
+     "u": "https://www.algerie360.com/nouveau-danger-numerique-en-algerie-les-plateformes-pyramides-aux-gains-mirobolants/",
+     "d": "2026-12-21"
+    },
+    {
+     "t": "Türkiye Today, victims’ complaints about an investment platform in Algeria (press site, not official), 18 January 2026",
+     "u": "https://www.turkiyetoday.com/business/algeria-platform-ocm-accused-of-ponzi-style-fraud-after-investor-complaints-3213119",
+     "d": "2026-12-21"
+    }
+   ]
+  },
   "a3": {
    "title": "Spot the scam before the click",
    "goal": "Recognise within seconds the signs of a trap message (urgency, guaranteed gain, recovery phrase, payment demanded upfront or in crypto, a link that imitates the real one), stop paying, and put the law before the code.",

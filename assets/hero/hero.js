@@ -1,5 +1,5 @@
 /* ============================================================
-   Numidea Labs — the home hero's motion (2026-12-05).
+   Numedia Labs — the home hero's motion (2026-12-05).
    carry.js loads this after the first paint; the hero is whole without it
    (assets/hero/hero.css). Every motion here ends: the ASCII rain settles,
    the terminal makes one round of its four cartridges, the letter writes

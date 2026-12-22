@@ -43,12 +43,17 @@ export function saison(h) {
   };
   const k = (s) => need(`lant.season.${s}`, 'the season page');
   for (const s of ['title', 'desc', 'mast', 'skip', 'kicker', 'h1', 'lead', 'noscript']) k(s);
-  for (const s of ['eps', 'soon', 'pages', 'cards', 'passed', 'pageN', 'of', 'prev', 'next', 'print', 'case', 'caseLead', 'manual', 'method', 'model', 'recall', 'def', 'locked', 'got', 'kuroAlt']) k('ui.' + s);
+  for (const s of ['eps', 'soon', 'more', 'pages', 'cards', 'passed', 'pageN', 'of', 'prev', 'next', 'print', 'case', 'caseLead', 'manual', 'method', 'model', 'recall', 'def', 'locked', 'got', 'kuroAlt']) k('ui.' + s);
   if (!Array.isArray(S.eps) || S.eps.length !== 8) fail(`${at}: a season has eight episodes, 00 to 07`);
   const open = S.eps.filter((e) => e.pages);
   const T = (s) => `<bdi dir="ltr" lang="en">${esc(s)}</bdi>`;
 
   /* ---- the pages ---- */
+  /* Kūro's beat: a pose from hub/bible/art and a line; hub/season.js swaps the pose (data-poses) as the page reacts */
+  const beat = (pose, sayKey, poses) => {
+    for (const a of poses || [pose]) if (!/^[a-z0-9-]+$/.test(a) || !existsSync(join(HUB, 'bible', 'art', a + '.webp'))) fail(`${at}: Kūro's pose hub/bible/art/${a}.webp is not a file`);
+    return `<figure class="s1-beat" data-s1-beat${poses ? ` data-poses="${poses.join(' ')}"` : ''}><img class="s1-beat__k" src="../bible/art/${pose}.webp" alt="" loading="lazy" data-s1-pose><figcaption class="s1-beat__say" data-s1-say data-i18n="${sayKey}"></figcaption></figure>`;
+  };
   const pageBody = (e, p, i) => {
     const key = `lant.season.p.${e.n}-${i + 1}`;
     k(`p.${e.n}-${i + 1}.t`);
@@ -72,7 +77,31 @@ export function saison(h) {
     } else if (p.kind === 'pass') {
       k(`p.${e.n}-${i + 1}.b1`);
       body += `\n        <p data-i18n="${key}.b1"></p>\n        <p class="s1-row"><a class="btn btn--amber" href="#card-${e.n}">${T(e.card ? (DICT.fr[`lant.season.ep.${e.n}.card`] || '') : '')}</a> <button type="button" class="btn js-only" data-s1-print="${e.n}" data-i18n="lant.season.ui.print"></button></p>`;
-    } else fail(`${at}: EP.${e.n} page ${i + 1}: the kind « ${p.kind} » is not one this page draws (ms, intro, cal, pass)`);
+    } else if (p.kind === 'case') {
+      /* the episode's calamity: the message that starts it, with Kūro's first beat */
+      for (const b of ['say', 'from', 'msg', 'b1', 'b2', 'b3']) k(`p.${e.n}-${i + 1}.${b}`);
+      body += `\n        <div class="s1-case">${beat(p.pose || 'kuro-peek', `${key}.say`)}
+          <div class="s1-chat"><p class="s1-chat__from" data-i18n="${key}.from"></p><p class="s1-chat__msg" data-i18n="${key}.msg"></p></div>
+          <p data-i18n="${key}.b1"></p><p data-i18n="${key}.b2"></p>
+          <p class="s1-intro__go"><a href="#ep${e.n}-p${i + 2}" data-i18n="${key}.b3"></a></p>
+        </div>`;
+    } else if (p.kind === 'chain') {
+      /* the tamper toy: a four-block ledger and two witness copies, played by hub/season.js (data-s1-chain) */
+      if (!Array.isArray(p.amt) || p.amt.length !== 4 || !p.amt.every((x) => Number.isInteger(x) && x > 0)) fail(`${at}: EP.${e.n} page ${i + 1}: a chain page needs amt, four whole amounts`);
+      if (!Array.isArray(p.poses) || p.poses.length !== 3) fail(`${at}: EP.${e.n} page ${i + 1}: a chain page needs poses, three pieces of art (start, broken, refused)`);
+      for (const b of ['say', 'say2', 'say3', 'say4', 'amtL', 'cur', 'fix', 'mine', 'wit', 'witA', 'witB', 'ok', 'bad', 'refused', 'b1']) k(`p.${e.n}-${i + 1}.${b}`);
+      for (let j = 0; j < 4; j++) k(`p.${e.n}-${i + 1}.blk.${j}`);
+      const blocks = p.amt.map((a, j) => `<li class="s1-blk" data-blk="${j}"><p class="s1-blk__n" dir="ltr">#${j + 1}</p><p class="s1-blk__t" data-i18n="${key}.blk.${j}"></p><p class="s1-blk__a">${j === 1 ? `<label><span class="sr" data-i18n="${key}.amtL"></span><input type="number" inputmode="numeric" min="0" max="9999999" step="500" value="${a}" data-amt dir="ltr"></label>` : `<b dir="ltr" data-amt="${a}">${a}</b>`} <span data-i18n="${key}.cur"></span></p><p class="s1-blk__h" dir="ltr"><span aria-hidden="true">⛓</span> <code data-prev></code> → <code data-hash></code></p></li>`).join('');
+      body += `\n        <div class="s1-chain js-only" data-s1-chain data-step="0">${beat(p.poses[0], `${key}.say`, p.poses)}
+          <p class="s1-chain__mine" data-i18n="${key}.mine"></p>
+          <ol class="s1-blks">${blocks}</ol>
+          <p class="s1-row"><button type="button" class="btn" data-s1-fix disabled data-i18n="${key}.fix"></button></p>
+          <div class="s1-wit"><p class="s1-wit__h" data-i18n="${key}.wit"></p><ul><li><span data-i18n="${key}.witA"></span> <code dir="ltr" data-wit></code> <b data-wit-v></b></li><li><span data-i18n="${key}.witB"></span> <code dir="ltr" data-wit></code> <b data-wit-v></b></li></ul></div>
+          <p class="s1-chain__st" role="status" aria-live="polite" data-s1-st></p>
+          <div class="s1-chain__end" hidden data-s1-end><p data-i18n="${key}.say4"></p><p data-i18n="${key}.b1"></p></div>
+          <div hidden data-s1-say><span data-k="say2" data-i18n="${key}.say2"></span><span data-k="say3" data-i18n="${key}.say3"></span><span data-k="ok" data-i18n="${key}.ok"></span><span data-k="bad" data-i18n="${key}.bad"></span><span data-k="refused" data-i18n="${key}.refused"></span></div>
+        </div>`;
+    } else fail(`${at}: EP.${e.n} page ${i + 1}: the kind « ${p.kind} » is not one this page draws (ms, intro, cal, pass, case, chain)`);
     return body;
   };
 
@@ -82,7 +111,7 @@ export function saison(h) {
     const src = (S.law && S.law.src) || [];
     if (!src.length || !src.every((x) => x.t && /^https:\/\//.test(x.u || '') && /^\d{4}-\d{2}-\d{2}$/.test(x.d || ''))) fail(`${at}: the law card needs src [{ t, u (https), d: "YYYY-MM-DD" }]`);
     return `
-      <aside class="s1-law" aria-labelledby="law-${e.n}">
+      <aside class="s1-law" aria-labelledby="law-${e.n} ep${e.n}-h">
         <h3 id="law-${e.n}" data-i18n="lant.season.law.h"></h3>
         <p data-i18n="lant.season.law.p1"></p>
         <p data-i18n="lant.season.law.p2"></p>
@@ -90,13 +119,14 @@ export function saison(h) {
       </aside>`;
   };
 
-  const tabs = S.eps.map((e) => {
-    if (!/^0[0-7]$/.test(e.n) || !e.title) fail(`${at}: an episode needs n (00-07) and a title`);
+  /* episodes not written yet are one quiet line after the open tabs, not a row of locked doors (owner's plan, 2026-12-21:
+     a door is shown only if it opens); their titles stay in the season file */
+  for (const e of S.eps) if (!/^0[0-7]$/.test(e.n) || !e.title) fail(`${at}: an episode needs n (00-07) and a title`);
+  const later = S.eps.filter((e) => !e.pages).length;
+  const tabs = S.eps.filter((e) => e.pages).map((e) => {
     k(`ep.${e.n}.sub`);
-    return e.pages
-      ? `<a class="s1-tab" href="#ep${e.n}" data-s1-tab="${e.n}"><b dir="ltr">${e.n}</b> ${T(e.title)}</a>`
-      : `<span class="s1-tab is-soon" aria-disabled="true"><b dir="ltr">${e.n}</b> ${T(e.title)} <small data-i18n="lant.season.ui.soon"></small></span>`;
-  }).join('\n      ');
+    return `<a class="s1-tab" href="#ep${e.n}" data-s1-tab="${e.n}"><b dir="ltr">${e.n}</b> ${T(e.title)}</a>`;
+  }).concat(later ? [`<span class="s1-more"><b dir="ltr">+${later}</b> <span data-i18n="lant.season.ui.more"></span></span>`] : []).join('\n      ');
 
   const eps = open.map((e) => {
     if (e.pages.length !== 4) fail(`${at}: EP.${e.n} has ${e.pages.length} pages, four expected`);

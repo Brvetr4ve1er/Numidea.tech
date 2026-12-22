@@ -15,7 +15,7 @@
  * checks to make on a preview deployment).
  */
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -227,7 +227,9 @@ await t('the generated worker is one file, with node: imports only, and the same
   const imports = w.split('\n').filter((l) => /^import\b/.test(l));
   assert.ok(imports.length >= 1 && imports.every((l) => /from 'node:[a-z]+';$/.test(l)), imports.join('\n'));
   assert.ok(!/\bimport\(|import\.meta|\brequire\(/.test(w));
-  assert.deepEqual(built.api, ['csp-report', 'pay', 'pay-hook', 'yasser']);
+  // every handler file of api/ (no leading underscore), and the four the worker was first written for among them
+  assert.deepEqual(built.api, readdirSync(join(ROOT, 'api')).filter((f) => /^[^_].*\.js$/.test(f)).map((f) => f.slice(0, -3)).sort());
+  for (const n of ['csp-report', 'pay', 'pay-hook', 'yasser']) assert.ok(built.api.includes(n), n);
   assert.equal(buildCloudflare({ root: ROOT, site }).files['_worker.js'], w);
   assert.equal(buildCloudflare({ root: ROOT, site, bypass: false }).files['_headers'], undefined);
   assert.deepEqual(JSON.parse(buildCloudflare({ root: ROOT, site, bypass: false }).files['_routes.json']).exclude, []);
@@ -466,6 +468,33 @@ await t('/api/ through the worker: unknown names are the 404 page, the slash for
   const r = await call(`${WWW}/api/pay-hook`, { method: 'GET' });
   assert.equal(r.status, 405); assert.equal(r.headers.get('allow'), 'POST');
   assert.equal((await call(`${WWW}/api/pay`, { method: 'OPTIONS' })).status, 405);
+});
+
+await t('/api/ev: the five events reach Analytics Engine, anything else is a silent 204 that writes nothing', async () => {
+  const got = [];
+  const EVENTS = { writeDataPoint: (pt) => got.push(pt) };
+  const post = (body, headers = {}) => call(`${WWW}/api/ev`, { method: 'POST', headers: { 'content-type': 'text/plain', ...headers }, body }, { EVENTS });
+  const ok = await post(JSON.stringify({ e: 'order', w: 'wa-ccp', p: '/comptoir/', l: 'fr' }), { origin: WWW, 'sec-fetch-site': 'same-origin' });
+  assert.equal(ok.status, 204);
+  assert.deepEqual(got, [{ indexes: ['order'], blobs: ['order', 'wa-ccp', '/comptoir/', 'fr', ''], doubles: [1] }]);
+  for (const e of ['chat', 'quote', 'episode', 'card']) assert.equal((await post(JSON.stringify({ e, w: 'x' }))).status, 204);
+  assert.equal(got.length, 5);
+  // refused, each still a 204 with no body and no write
+  for (const [body, h] of [
+    [JSON.stringify({ e: 'pageview', w: 'x' }), {}],                       // not one of the five
+    [JSON.stringify({ e: 'chat', w: 'Free Text!' }), {}],                  // what is not a slug
+    [JSON.stringify({ e: 'chat', w: 'x', pad: 'y'.repeat(600) }), {}],     // too long
+    ['not json', {}],
+    [JSON.stringify({ e: 'chat', w: 'x' }), { origin: 'https://evil.example' }],
+    [JSON.stringify({ e: 'chat', w: 'x' }), { 'sec-fetch-site': 'cross-site' }],
+  ]) { const r = await post(body, h); assert.equal(r.status, 204); assert.equal(await r.text(), ''); }
+  assert.equal(got.length, 5);
+  // a path that is not a plain path is stored as '/', a language outside fr/en/ar as ''
+  await post(JSON.stringify({ e: 'card', w: 'banque-m1', p: '/x?y=<z>', l: 'de' }));
+  assert.deepEqual(got[5].blobs, ['card', 'banque-m1', '/', '', '']);
+  // GET is 405, and no binding (a Pages deploy) is still a 204
+  assert.equal((await call(`${WWW}/api/ev`)).status, 405);
+  assert.equal((await call(`${WWW}/api/ev`, { method: 'POST', body: JSON.stringify({ e: 'chat', w: 'x' }) })).status, 204);
 });
 
 rmSync(tmp, { recursive: true, force: true });

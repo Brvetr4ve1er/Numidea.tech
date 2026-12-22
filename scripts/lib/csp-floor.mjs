@@ -21,7 +21,7 @@
  *     longer be the whole rule;
  *   - 'unsafe-inline', 'unsafe-hashes', 'strict-dynamic', nonces, wildcards,
  *     schemes (https:, data:) and hosts in script-src (but the Tag Manager
- *     host, on the pages) or default-src;
+ *     host and Cloudflare's analytics beacon host, on the pages) or default-src;
  *   - 'unsafe-eval' anywhere but script-src on a WorkspaceHQ embed;
  *   - any source added next to 'none' (the browser then ignores 'none').
  */
@@ -36,13 +36,15 @@ const ORIGIN = /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+$/;
    from csp.mjs, so that widening it takes an edit in this file. */
 const GOOGLE_SCRIPT = ['https://www.googletagmanager.com'];
 const GOOGLE_IMG = ['https://*.google-analytics.com', 'https://*.googletagmanager.com'];
+/* Cloudflare Web Analytics' beacon (csp.mjs CF_INSIGHTS, 2026-12-21): its script host on the pages, nothing else */
+const CF_SCRIPT = ['https://static.cloudflareinsights.com'];
 const GOOGLE_CONNECT = ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com'];
 
 /* the most each directive may allow, by policy kind ('page' or 'embed') and
    whether the page may connect to its lead store (index.html, switch on) */
 const CEILING = {
   'default-src': () => ["'self'"],
-  'script-src': ({ kind }) => ["'self'", HASH, ...(kind === 'embed' ? ["'unsafe-eval'"] : GOOGLE_SCRIPT)],
+  'script-src': ({ kind }) => ["'self'", HASH, ...(kind === 'embed' ? ["'unsafe-eval'"] : [...GOOGLE_SCRIPT, ...CF_SCRIPT])],
   'style-src': () => ["'self'", "'unsafe-inline'"],
   'img-src': ({ kind }) => ["'self'", 'data:', ...(kind === 'embed' ? ['blob:'] : GOOGLE_IMG)],
   'font-src': ({ kind }) => ["'self'", ...(kind === 'embed' ? ['data:'] : [])],
@@ -52,7 +54,7 @@ const CEILING = {
   'worker-src': () => ["'none'"],
   'object-src': () => ["'none'"],
   'base-uri': () => ["'self'"],
-  'form-action': () => ['mailto:'],
+  'form-action': () => ["'self'", 'mailto:'],
 };
 // directives that must be there, with exactly this value ('' = any allowed one)
 const REQUIRED = { 'default-src': "'self'", 'script-src': '', 'object-src': "'none'", 'base-uri': "'self'" };

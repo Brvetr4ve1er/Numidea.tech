@@ -66,7 +66,7 @@ export function limited(ip, now = Date.now(), store = hits) {
 }
 export const visitor = (req) => String(req.headers['x-real-ip'] || (req.headers['x-forwarded-for'] || '').split(',')[0] || '').trim();
 
-const allowedOrigin = (o) => {
+export const allowedOrigin = (o) => {
   if (!o) return false;
   try {
     const h = new URL(o).hostname;
@@ -164,7 +164,7 @@ export default async function handler(req, res) {
           reference_id: ref,
           custom_id: `${ref}:${q.part}:${items}`.slice(0, 127),
           invoice_id: ref,
-          description: `Numidea Labs · ${q.part === 'deposit' ? 'Acompte 40 %' : 'Commande'} · ${items}`.slice(0, 127),
+          description: `Numedia Labs · ${q.part === 'deposit' ? 'Acompte 40 %' : 'Commande'} · ${items}`.slice(0, 127),
           amount: { currency_code: q.cur, value: q.amount },
         };
         requestId = ref;
@@ -177,7 +177,7 @@ export default async function handler(req, res) {
           reference_id: f.ref,
           custom_id: `${f.ref}:${f.part}`,
           invoice_id: `${f.ref}-${f.part}`,
-          description: `Numidea Labs · ${f.ref} · ${LABEL[f.part]}`,
+          description: `Numedia Labs · ${f.ref} · ${LABEL[f.part]}`,
           amount: { currency_code: f.cur, value: f.amt },
         };
         // one order per link and part: a double click or a reload reuses it
@@ -192,7 +192,7 @@ export default async function handler(req, res) {
           intent: 'CAPTURE',
           purchase_units: [unit],
           payment_source: { paypal: { experience_context: {
-            brand_name: 'Numidea Labs',
+            brand_name: 'Numedia Labs',
             user_action: 'PAY_NOW',
             shipping_preference: 'NO_SHIPPING',
             locale: lang === 'fr' ? 'fr-FR' : lang === 'ar' ? 'ar-EG' : 'en-US',

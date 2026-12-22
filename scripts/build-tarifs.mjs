@@ -178,7 +178,7 @@ function boot(home) {
    2026-10-31. Each cell runs from the low end of an experienced freelancer's
    range to the high end of an agency's, per the sources listed below. Static
    values are the native currency, so the table reads correctly with JS off;
-   app.js (section 14) converts on request and computes the Numidea column
+   app.js (section 14) converts on request and computes the Numedia column
    from PRICE_MODEL. Open, as two parts of the page under their own h2 (the
    home's folded "Comment on chiffre" panel framed them twice over: twelve of
    the seventeen cards on a phone sat inside another card). */
@@ -211,7 +211,7 @@ const MARKET = `    <!-- ---------------- market comparison ----------------
            then, so it never shows half-built or with scripts off. -->
       <figure class="mkv" aria-hidden="true" hidden>
         <div class="mkv-plot"></div>
-        <figcaption class="mkv-cap" data-i18n="mk.vizCap">Échelle logarithmique : chaque grande graduation vaut dix fois la précédente. Entre les deux lignes en tirets, la fourchette de Numidea, prolongée sur les trois marchés ; une barre qui s'estompe n'a pas de plafond. Montants convertis au taux officiel, chiffres exacts dans le tableau ci-dessous.</figcaption>
+        <figcaption class="mkv-cap" data-i18n="mk.vizCap">Échelle logarithmique : chaque grande graduation vaut dix fois la précédente. Entre les deux lignes en tirets, la fourchette de Numedia, prolongée sur les trois marchés ; une barre qui s'estompe n'a pas de plafond. Montants convertis au taux officiel, chiffres exacts dans le tableau ci-dessous.</figcaption>
       </figure>
 
       <section class="mk-scroll" tabindex="0" aria-labelledby="mk-cap">
@@ -220,7 +220,7 @@ const MARKET = `    <!-- ---------------- market comparison ----------------
           <thead>
             <tr>
               <th scope="col" data-i18n="mk.colType">Projet</th>
-              <th scope="col" class="mk-nl" data-i18n="mk.colNl">Numidea</th>
+              <th scope="col" class="mk-nl" data-i18n="mk.colNl">Numedia</th>
               <th scope="col" data-i18n="mk.colDz">Algérie</th>
               <th scope="col" data-i18n="mk.colFr">France</th>
               <th scope="col" data-i18n="mk.colUs">États-Unis</th>
@@ -250,7 +250,7 @@ const MARKET = `    <!-- ---------------- market comparison ----------------
 
       <details class="mk-src">
         <summary data-i18n="mk.srcSum">Sources et méthode</summary>
-        <p data-i18n="mk.method">Chaque case va du bas de la fourchette d'un freelance confirmé au haut de celle d'une agence ; « + » signale une borne haute ouverte. Les extrêmes — sites à 300 € ou à 250 000 $ — sont exclus. La colonne Numidea est calculée par l'estimateur ci-dessus, au périmètre type de chaque projet.</p>
+        <p data-i18n="mk.method">Chaque case va du bas de la fourchette d'un freelance confirmé au haut de celle d'une agence ; « + » signale une borne haute ouverte. Les extrêmes — sites à 300 € ou à 250 000 $ — sont exclus. La colonne Numedia est calculée par l'estimateur ci-dessus, au périmètre type de chaque projet.</p>
         <ul>
           <li><b data-i18n="mk.srcDz">Algérie</b> — <a href="https://barometre.onyxlab.dz/" target="_blank" rel="noopener" lang="fr">Onyxlab, Baromètre des tarifs freelance 2026<span class="sr-only" data-i18n="ui.newTab"> (nouvel onglet)</span><span aria-hidden="true">&#8239;↗</span></a> <span data-i18n="mk.srcRange">(Confirmé → Agence)</span></li>
           <li><b data-i18n="mk.srcFr">France</b> — <a href="https://www.tandem-studio.fr/prix-creation-site-internet/" target="_blank" rel="noopener" lang="fr">Tandem Studio, prix création site 2026<span class="sr-only" data-i18n="ui.newTab"> (nouvel onglet)</span><span aria-hidden="true">&#8239;↗</span></a><br><a href="https://lescreavores.fr/prix-creation-site-internet/" target="_blank" rel="noopener" lang="fr">Les Créavores, baromètre de 103 prix (juin 2026)<span class="sr-only" data-i18n="ui.newTab"> (nouvel onglet)</span><span aria-hidden="true">&#8239;↗</span></a><br><a href="https://www.heysimon.fr/articles/prix-logo-identite-visuelle-2026" target="_blank" rel="noopener" lang="fr">HeySimon, identité visuelle 2026<span class="sr-only" data-i18n="ui.newTab"> (nouvel onglet)</span><span aria-hidden="true">&#8239;↗</span></a><br><a href="https://lefreelance.fr/articles/tjm-developpeur-freelance/" target="_blank" rel="noopener" lang="fr">TJM d’après Malt (LeFreelance)<span class="sr-only" data-i18n="ui.newTab"> (nouvel onglet)</span><span aria-hidden="true">&#8239;↗</span></a></li>
@@ -265,8 +265,9 @@ const MARKET = `    <!-- ---------------- market comparison ----------------
     <div class="models" id="models">
       <span class="t-pl" aria-hidden="true"></span>
       <h2 class="sec font-swap-display" id="md-h" data-i18n="md.h">Comment un projet est chiffré</h2>
-      <!-- the Studio's price console, framed at the head of the models (W06b): one link to it -->
-      <a class="t-console" href="hub/#pricing"><span class="t-console__art"><img src="hub/img/studio/douro-kuro.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="t-console__cap" data-i18n="tarifs.console">@@tarifs.console@@</span></a>
+      <!-- the price console, framed at the head of the models (W06b): one link to it, the home's estimator since
+           L'Atelier stopped carrying prices (plan step 8, 2026-12-21) -->
+      <a class="t-console" href="./#estimator"><span class="t-console__art"><img src="hub/img/studio/douro-kuro.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="t-console__cap" data-i18n="tarifs.console">@@tarifs.console@@</span></a>
       <p class="sec-lead" data-i18n="md.p">Il y a quatre façons de facturer un projet. Chacune est la norme quelque part.</p>
       <div class="md-grid">
         <article class="md-card md-ours">
@@ -399,7 +400,7 @@ export function renderTemplate(lang, home = read('index.html'), dicts = loadDict
   const fr = dicts.fr, st = stamp(home);
   const u = versions('tarifs/index.html');
   const crumbs = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Numidea Labs', item: BASE + u[lang].replace(/tarifs\/index\.html$/, '') },
+    { '@type': 'ListItem', position: 1, name: 'Numedia Labs', item: BASE + u[lang].replace(/tarifs\/index\.html$/, '') },
     { '@type': 'ListItem', position: 2, name: dicts[lang]['nav.pricing'], item: BASE + u[lang].replace(/index\.html$/, '') },
   ] }).replace(/</g, '\\u003c');
   const tiers = slot(home, 'tiers'), estimator = unfold(slot(home, 'estimator'));
@@ -433,7 +434,7 @@ export function renderTemplate(lang, home = read('index.html'), dicts = loadDict
 <title data-i18n="tarifs.title">${toMarkup(fr['tarifs.title'])}</title>
 <meta name="description" content="${esc(fr['tarifs.desc'])}" data-i18n-content="tarifs.desc">
 <meta name="theme-color" content="#211E1B">
-<meta name="author" content="Numidea Labs">
+<meta name="author" content="Numedia Labs">
 
 <!-- Open Graph / social — absolute URLs, no scripts run: this page's language.
      Its texts name their own keys (tarifs.*: data-i18n-content; the share card
@@ -441,7 +442,7 @@ export function renderTemplate(lang, home = read('index.html'), dicts = loadDict
      dictionary as it writes the page. og:url, og:locale, the canonical and
      the card follow the language (scripts/build-lang.mjs). -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Numidea Labs">
+<meta property="og:site_name" content="Numedia Labs">
 <meta property="og:url" content="${BASE}tarifs/">
 <link rel="alternate" hreflang="fr" href="${BASE}tarifs/">
 <link rel="alternate" hreflang="en" href="${BASE}en/tarifs/">
@@ -534,7 +535,7 @@ ${answers(tiers, lang, dicts)}
       <a href="#faq-t" data-i18n="tarifs.jFaq">${toMarkup(fr['tarifs.jFaq'])}</a>
     </nav>
 
-    <!-- Numidea's own prices, in dinars: the home page's tiers and estimator,
+    <!-- Numedia's own prices, in dinars: the home page's tiers and estimator,
          read from index.html between its SLOT markers at build time. The
          estimator applies the same numbers the tiers quote — PRICE_MODEL in
          app.js (ESTIMATE) is the single source. Each part's heading is the

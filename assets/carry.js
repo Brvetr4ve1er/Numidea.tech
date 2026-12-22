@@ -1,18 +1,5 @@
-/* ============================================================
-   Numidea Labs — links between the site's pages carry the visitor's
-   ad parameters (ref, utm_*, fbclid, gclid) and an explicit ?lang=, and
-   the page a visitor is about to open is fetched while they reach for it.
-   Loaded on every page that links to another (index and tarifs/ in each
-   language, scene/, legal-preview/, hub/ and its manual, world, bible and
-   brand books, workspacehq/).
-
-   The parameters are read from the address at the moment a link is
-   followed, so a language switch (which rewrites ?lang= in place) and links
-   added after load are covered. The email "Source" line and the WhatsApp
-   [ref] tag (assets/app.js) then still know which ad brought the visitor
-   after a visit to the project sheets and back. Nothing is stored: the
-   parameters stay in the URL, as they arrived.
-   ============================================================ */
+/* Numedia Labs: links between the site's pages carry the visitor's ad parameters (ref, utm_*, fbclid, gclid) and an
+   explicit ?lang=, read from the address as a link is followed; the next page is fetched on intent. Nothing is stored. */
 (function () {
   // the site's tempo (the stylesheets' --m-* tokens): 90 BPM, a beat of 667 ms;
   // M(n) is n eighths of a beat
@@ -46,16 +33,8 @@
   document.addEventListener('click', carry, true);
   document.addEventListener('auxclick', carry, true);
 
-  /* Audience measurement: Vercel Web Analytics, cookieless (no banner
-     needed, nothing stored on the visitor's device), first-party: the
-     script and its beacons are same-origin, so the Content-Security-Policy
-     ('self') needs nothing new. Loaded on the canonical host only, so the
-     Pages mirror, previews and a local server neither 404 on it nor count.
-     A contact click (WhatsApp, email, phone) is counted as a view of
-     /go/<channel>/<page it came from>, e.g. /go/whatsapp/tarifs/: Web
-     Analytics' custom events need a paid plan, a virtual view does not.
-     window.numideaGo(channel) lets assets/app.js count a contact form
-     that hands off by script rather than by a link. */
+  /* Audience: a contact click (WhatsApp, email, phone) is counted on the canonical host only;
+     window.numideaGo(channel) lets assets/app.js count a form that hands off by script. */
   var LIVE = location.hostname === 'www.numedialab.dev';
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   // Vercel Web Analytics only where Vercel serves the page (its previews): the live host is on Cloudflare since 2026-12-11, where this path is a 404 on every load
@@ -65,11 +44,8 @@
     vs.src = '/_vercel/insights/script.js';
     document.head.appendChild(vs);
   }
-  /* Every count goes two ways: a Vercel virtual view of /go/<kind>/<what>/<page>
-     (cookieless, the source of truth), and a GA4 event numidea_<kind> with
-     numidea_what, through gtag. Without the visitor's consent
-     (assets/consent.js) GA4 gets it as a cookieless ping only. Names are short slugs, so a typo cannot flood the
-     reports with free text. */
+  /* Every count: a virtual view /go/<kind>/<what>/<page>, and a GA4 event numidea_<kind> through gtag (a cookieless
+     ping without the consent of assets/consent.js). Names are short slugs. */
   // the consent card (assets/consent.js): pages with the Google tag, live host and Vercel previews
   if ((LIVE || /\.vercel\.app$/.test(location.hostname)) && document.querySelector('script[src*="googletagmanager.com/gtm.js"]')) {
     var me = document.querySelector('script[src*="assets/carry.js"]');
@@ -85,6 +61,15 @@
     gtagEvent(kind, what);
     if (!LIVE) return;
     window.va('pageview', { route: '/go/' + kind + '/' + what, path: '/go/' + kind + '/' + what + location.pathname });
+  };
+  /* the five Monday numbers (plan step 15), also sent to the Worker's /api/ev (scripts/cloudflare/events.mjs) */
+  var EV = /^(chat|quote|episode|card|order)$/, sent = {};
+  window.numideaEvent = function (name, what) {
+    var k = name + '/' + what;
+    if (!EV.test(name) || !SLUG.test(what) || sent[k]) return;
+    sent[k] = 1;
+    window.numideaTrack(name, what);
+    if (LIVE || /\.workers\.dev$/.test(location.hostname)) try { navigator.sendBeacon('/api/ev', JSON.stringify({ e: name, w: what, p: location.pathname.slice(0, 80), l: document.documentElement.lang })); } catch (x) {}
   };
   var went = 0;
   window.numideaGo = function (channel) {
@@ -121,20 +106,9 @@
   document.addEventListener('click', contact, true);
   document.addEventListener('auxclick', contact, true);
 
-  /* Prefetch on intent. A page change lifts the leaving page off over the
-     arriving one (the stylesheets' view transition); fetched while a mouse
-     or pen rests on the link (one eighth of a beat, 83 ms), as the button
-     goes down, or as the link takes the keyboard's focus, the next page is
-     already here when the lift starts, so it begins at the click. A finger
-     is not asked for: a tap is a click a few milliseconds later, and on a
-     slow link the prefetch was still on its way when the page itself was
-     requested, a second copy that was then cancelled. It asks for the
-     very URL the click will follow (the carried parameters included), so
-     the cache matches. A <link rel="prefetch"> needs nothing from the
-     Content-Security-Policy (default-src 'self'); an injected
-     speculation-rules script would need its own hash in script-src. At
-     most eight a page, each once, and none when the visitor has asked to
-     save data. */
+  /* Prefetch on intent: after an eighth of a beat of mouse or pen rest, on the press, or on keyboard focus; never for a
+     finger (its request was cancelled and doubled). The very URL the click will follow; at most eight a page, each
+     once, none with save-data. */
   var conn = navigator.connection;
   if (conn && conn.saveData) return;
   var asked = {}, count = 0, wait = 0;
@@ -177,20 +151,10 @@
   document.addEventListener('focusin', function (e) { if (!pressed) fetchPage(target(e)); });
 })();
 
-/* What the cast brought that shows (owner, 2026-12-15: "trim the hidden dock on the Studio and Librairie too"). The dock
-   itself (assets/cast/cast.js, Yasser and Kūro in the corner) no longer loads: the site chat below runs on every page
-   this file serves (cast/chat.js stops only on WorkspaceHQ, the legacy theme and /embed/, where the dock never ran either),
-   and where the chat runs the dock was display:none (owner, 2026-12-07: cast.css html:has(.nc)), so cast.js, cast.css and
-   the dock's lines were fetched for nothing on every page (about 96 KB; the Studio still reads lines.json, for the NPC and
-   the rooms). cast.js, cast.css and the dock's art stay in the repo, unloaded. What the dock used to bring in that
-   does show now comes from here, under the same conditions and with this file's own ?v= stamp, once the page has loaded
-   and the browser is idle, never before the first paint:
-   - Kūro's marks (cast/marks.js, with its own sheet): every page the dock ran on;
-   - the arcade (arcade/arcade.js): its game doors, the rack, the passport's room; not on the price guide or the counter;
-   - where the game menu is (.nl-menu, the Studio), its big Yasser (cast/npc.js) and the « En scène » rooms (cast/rooms.js).
-   Not on the home and the price guide (fr, en/, ar/; owner, 2026-12-15: "stop loading hidden things"): nothing there
-   shows (no game door on those pages, and Kūro's marks there went with the cast, owner approved). Not on WorkspaceHQ,
-   the legal page, the legacy theme, /embed/, Kūro's episode or the story, as the cast never was. */
+/* The cast (owner, 2026-12-15): the dock itself (assets/cast/cast.js) is not loaded, the chat replaced it. What still
+   shows comes from here once the page is idle: Kūro's marks (cast/marks.js), the arcade (arcade/arcade.js; not on the
+   price guide or the counter), and where the game menu is, cast/npc.js and cast/rooms.js. Not on the home, the price
+   guide, WorkspaceHQ, the legal page, /embed/, Kūro's episode or the story. */
 (function () {
   var me = document.currentScript;
   if (!me || !me.src) return;
@@ -286,4 +250,17 @@
   };
   if (d.querySelector('.navbar')) { if (!w.nlbFxL) { w.nlbFxL = 1; js(); } return; }
   w.addEventListener('load', function () { (w.requestIdleCallback || setTimeout)(go, { timeout: 2e3 }); });
+})(document, window, document.currentScript);
+
+/* The passeport (2026-12-21, assets/passeport.js): the progress saved on the server behind a code. Loaded at idle on a
+   page with a [data-passeport] panel, or on any page once this device keeps a code ('numidea-passeport'), so the save
+   follows wherever the visitor plays. Same ?v= as this file. */
+(function (d, w, m) {
+  var has = false;
+  try { has = !!w.localStorage.getItem('numidea-passeport'); } catch (x) {}
+  // and on the Librairie's pages (2026-12-21): what a player finishes there joins La Carte's community counter
+  if (!m || (!has && !d.querySelector('[data-passeport]') && !/\/hub\/lanterne\//.test(location.pathname))) return;
+  var go = function () { if (w.nlPpL) return; w.nlPpL = 1; var s = d.createElement('script'); s.src = m.src.replace(/carry\.js/, 'passeport.js'); s.defer = true; d.head.appendChild(s); };
+  if (d.readyState === 'complete') (w.requestIdleCallback || setTimeout)(go, { timeout: 2e3 });
+  else w.addEventListener('load', function () { (w.requestIdleCallback || setTimeout)(go, { timeout: 2e3 }); });
 })(document, window, document.currentScript);
