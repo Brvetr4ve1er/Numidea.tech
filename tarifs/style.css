@@ -381,9 +381,9 @@ html[dir="rtl"] .t-pl::after{text-align:start;
    the flow it has none (home-22) ---- */
 @media (min-width:600px) and (min-height:521px){
   #pricing>.t-jump{-webkit-mask-image:none;mask-image:none;overflow:visible;
-    box-shadow:0 0 0 100vmax var(--nav-glass);clip-path:inset(0 -100vmax)}
+    background:var(--void);-webkit-backdrop-filter:none;backdrop-filter:none;
+    box-shadow:0 0 0 100vmax var(--void);clip-path:inset(0 -100vmax)}   /* the page's own ground, always: it shows only once content slides under it (2026-12-22: .stuck was missed under the HUD bar and the chips lay on the cards) */
   #pricing>.t-jump a:last-child{margin-inline-end:0}
-  html.js #pricing>.t-jump:not(.stuck){background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 }
 /* ---- the day-rate callout and the conversion note side by side from 1100 (craft-22: 700px of nothing beside them) ---- */
 @media (min-width:960px){
@@ -419,3 +419,6 @@ html[dir="rtl"] .t-jump a{letter-spacing:0;text-transform:none}
 .mk-table thead th{background:var(--plum);font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;color:var(--ice)}
 .mk-table td{font-variant-numeric:tabular-nums}
 @media (max-width:599px){.mk-table tbody tr{border:2px solid var(--edge);border-radius:0}}
+/* On a phone the questions come first (2026-12-22): the bar at the foot of the screen already carries the live figure, so
+   the panel above them told the answer twice before asking anything. It closes the block now, under the last option. */
+@media (max-width:599px){#pricing .est-grid>.est-out{order:1;position:relative;top:auto;max-height:none}}

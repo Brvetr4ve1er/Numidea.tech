@@ -269,7 +269,7 @@ var I18N = {
   'price.estCtaShort': 'Prix ferme <span aria-hidden="true">→</span>',
   'nav.librairie': 'La Lanterne',
   'nav.monde': 'Le monde',
-  'atelier.sub': 'Services, travaux et prix du Studio',
+  'atelier.sub': 'Marques, illustrations, personnages et dossiers clients',
   'tarifs.faq2a': 'Nos formules commencent à 90 000 DA pour un site vitrine, en dinars, en euros ou en dollars sur cette page. Le prix ferme est fixé une fois le périmètre clair\u202f: un forfait, sans frais cachés. Voir aussi <a href="../#apercu">l’Aperçu</a>.',
   'proj4.live': 'Voir Bordj Steel <span aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span>',
   'proj2.live': 'Voir Alliance Travel <span aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span>',

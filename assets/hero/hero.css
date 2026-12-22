@@ -240,8 +240,7 @@ html[lang="ar"] .nt-boot{font-size:13px}
   .nt{top:calc(var(--nav-h) + 150*var(--u));width:max(calc(460*var(--u)),300px)}
   .nh-kuro{top:calc(150*var(--u));right:calc(70*var(--u));width:calc(76*var(--u))}
 }
-/* the letter in the contact section: on the page's own flow, under the form and the ways to reach us */
-.contact .nh-letter{position:relative;inset:auto;z-index:1;max-width:520px;margin:var(--s-7) 0 0;padding:var(--s-4);transform:rotate(-1deg);--seal-room:112px;color:var(--nl-ink);animation:none}
-.contact .nh-letter .nh-seal{width:88px}
-.contact .nh-letter .nh-seal{inset-inline-end:16px;width:84px}
+/* the letter on the Aperçu card: in the flow, under the terms it details */
+#apercu .nh-letter{position:relative;inset:auto;z-index:1;max-width:520px;margin:var(--s-6) 0 0;padding:var(--s-4);transform:rotate(-1deg);--seal-room:112px;color:var(--nl-ink);animation:none}
+#apercu .nh-letter .nh-seal{inset-inline-end:16px;width:84px}
 @media (min-width:961px){.nh-kuro{right:calc(300*var(--u))}}

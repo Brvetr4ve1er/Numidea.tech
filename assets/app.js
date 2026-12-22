@@ -1793,6 +1793,8 @@
           });
         });
         sec.classList.add('svc-fold');
+        // on a phone the eight open answers ran five screens between the reader and the contact form: the first stays open there
+        if (window.matchMedia('(max-width: 599px)').matches) [].forEach.call(document.querySelectorAll('.faq-item'), function (d, k) { d.open = !k; });
         var fold = sec.querySelector('details.capabilities');
         var openFold = function () { if (fold && window.matchMedia('(max-width: 959px)').matches) { fold.open = true; fold.classList.add('svc-flat'); } };
         openFold();
@@ -2431,7 +2433,7 @@
       var inner = secs.map(function (el) {
         return !!el && secs.some(function (o) { return o && o !== el && o.contains(el); });
       });
-      var cur = -1, tops = [], ends = [];
+      var cur = -1, lit = -1, tops = [], ends = [], feet = [];
       // section tops are measured once (and on resize/reflow), never per
       // scroll frame: the scroll handler only compares numbers
       var measure = function () {
@@ -2439,6 +2441,7 @@
         var boxes = secs.map(function (el) { return el ? el.getBoundingClientRect() : null; });
         tops = boxes.map(function (r) { return r ? r.top + y : Infinity; });
         ends = boxes.map(function (r, k) { return r && inner[k] ? r.bottom + y : Infinity; });
+        feet = boxes.map(function (r) { return r ? r.bottom + y : -Infinity; });
         jtops = jsecs.map(function (el) { return el ? el.getBoundingClientRect().top + y : Infinity; });
       };
       // runs in a frame after the parallax has written its translates, so it
@@ -2453,10 +2456,12 @@
         for (var k = 0; k < tops.length; k++) { if (tops[k] <= line && ends[k] > line) i = k; }
         // the order of the links is the order of the page, so the last section
         // whose top has passed the reading line is the one being read
-        if (i === cur) return; cur = i;
-        // the language switch follows the section being read
-        langAt(i >= 0 && secs[i] ? secs[i].id : '');
+        // the language switch follows the last section reached
+        if (i !== cur) { cur = i; langAt(i >= 0 && secs[i] ? secs[i].id : ''); }
         if (!own) return;
+        // a door stays lit only inside its own section: « Travaux » stayed on through the prices, the founder and the FAQ
+        if (i >= 0 && feet[i] <= line) i = -1;
+        if (i === lit) return; lit = i;
         links.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
         // the phone tabs mark the same door (2026-11-30)
         tabs.forEach(function (a) { if (i >= 0 && a.getAttribute('href') === links[i].getAttribute('href')) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });

@@ -272,7 +272,7 @@ var I18N = {
   'price.estCtaShort': 'السعر النهائي <span aria-hidden="true">←</span>',
   'nav.librairie': 'الفانوس',
   'nav.monde': 'العالم',
-  'atelier.sub': 'خدمات الاستوديو وأعماله وأسعاره',
+  'atelier.sub': 'علامات ورسومات وشخصيات وملفات العملاء',
   'tarifs.faq2a': 'تبدأ باقاتنا من 90 000 دج للموقع التعريفي، بالدينار أو اليورو أو الدولار في هذه الصفحة. السعر الثابت يُحدَّد بعد توضيح نطاق العمل: مبلغ مقطوع، بلا رسوم مخفية. انظر أيضاً <a href="../#apercu">المعاينة</a>.',
   'proj4.live': 'زيارة موقع <bdi>Bordj Steel</bdi> <span aria-hidden="true">↗</span><span class="sr-only"> (يفتح في تبويب جديد)</span>',
   'proj2.live': 'زيارة موقع <bdi>Alliance Travel</bdi> <span aria-hidden="true">↗</span><span class="sr-only"> (يفتح في تبويب جديد)</span>',

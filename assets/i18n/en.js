@@ -268,7 +268,7 @@ var I18N = {
   'price.estCtaShort': 'Firm price <span aria-hidden="true">→</span>',
   'nav.librairie': 'The Lantern',
   'nav.monde': 'The world',
-  'atelier.sub': 'The Studio’s services, work and prices',
+  'atelier.sub': 'Brands, illustrations, characters and client files',
   'tarifs.faq2a': 'Our packages start at 90,000 DZD for a showcase site, in dinars, euros or dollars on this page, and every project gets one fixed price once the scope is clear — no surprise fees. See also <a href="../#apercu">the Preview</a>.',
   'proj4.live': 'Visit Bordj Steel <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>',
   'proj2.live': 'Visit Alliance Travel <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>',

@@ -98,7 +98,7 @@ html[dir="rtl"] .ws-ix-h{letter-spacing:0;text-transform:none}
 html[dir="rtl"] .proj-ws h3{font-family:var(--font-ar-display)}
 @media (max-width:1020px){.ws--on .ws-mon{grid-template-columns:minmax(0,1fr) minmax(0,260px)}.ws--on .ws-index{display:none}}
 @media (max-width:719px){
-  .ws-pin{--ws-box:min(700px,calc(100svh - 16px))}
+  .ws-pin{--ws-box:min(620px,calc(100svh - 16px))}
   .ws--on .ws-pin{top:max(8px,calc((100svh - var(--ws-box)) / 2))}
   .ws--on .ws-mon{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:var(--s-2);padding:var(--s-4);border-radius:16px}
   .ws-stage{inset:38px 0 30px}

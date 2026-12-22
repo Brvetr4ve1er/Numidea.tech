@@ -257,7 +257,7 @@ html[dir="rtl"] .btn,:root:lang(ar) .btn{text-transform:none;letter-spacing:0;fo
 .btn-teal:active{box-shadow:calc(var(--drop-2) * var(--dx)) var(--drop-2) 0 var(--drop)}
 .btn:focus-visible{outline:3px solid var(--crimson-text);outline-offset:3px}
 .btn .wa-i svg{fill:currentColor}
-@media (prefers-reduced-motion:reduce){.btn,.proof .cl,.work-foot .scene-link,.nsp-go,details.capabilities>summary,details.capabilities>summary .chev{transition:none!important}:is(.btn,.proof .cl,.work-foot .scene-link,.nsp-go,details.capabilities>summary):active{transform:none!important}@media (hover:hover){:is(.btn,.proof .cl,.work-foot .scene-link,.nsp-go,details.capabilities>summary):hover{transform:none!important}}}
+@media (prefers-reduced-motion:reduce){.btn,.work-foot .scene-link,.nsp-go,details.capabilities>summary,details.capabilities>summary .chev{transition:none!important}:is(.btn,.work-foot .scene-link,.nsp-go,details.capabilities>summary):active{transform:none!important}@media (hover:hover){:is(.btn,.work-foot .scene-link,.nsp-go,details.capabilities>summary):hover{transform:none!important}}}
 .m-contact,.mobile-menu .menu-acts{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @media (min-width:960px){.btn{white-space:nowrap;letter-spacing:.02em}}
 .navbar .logo .wm-t{font-size:var(--t-lead)}
