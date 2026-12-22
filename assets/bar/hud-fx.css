@@ -9,8 +9,8 @@
 
 /* channel numbers: 01–05 over each door, as la Galerie numbers its series (decoration, out of the reading) */
 :is(.navbar,.st-nav,.mast,.nlb-hud,.gx-top) .cmd-bar{counter-reset:hx}
-:is(.navbar,.st-nav,.mast,.nlb-hud,.gx-top) .cmd-bar .cmd-slab{counter-increment:hx}
-:is(.navbar,.st-nav,.mast,.nlb-hud,.gx-top) .cmd-bar .cmd-slab>span:last-child::before{content:"0" counter(hx) / "";position:absolute;top:1px;inset-inline-start:var(--s-3,12px);font:500 .75rem/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.1em;color:var(--hx-c);opacity:.6;transition:opacity .2s,color .2s}
+:is(.navbar,.st-nav,.mast,.nlb-hud,.gx-top) .cmd-bar .cmd-slab{counter-increment:hx;padding-top:12px}
+:is(.navbar,.st-nav,.mast,.nlb-hud,.gx-top) .cmd-bar .cmd-slab>span:last-child::before{content:"0" counter(hx) / "";position:absolute;top:5px;inset-inline-start:var(--s-3,12px);font:500 .75rem/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.1em;color:var(--hx-c);opacity:.6;transition:opacity .2s,color .2s}
 :is(.navbar,.st-nav,.mast,.nlb-hud) .cmd-bar .cmd-slab[aria-current]>span:last-child::before{opacity:1;color:var(--hx-a)}
 @media (hover:hover){:is(.navbar,.st-nav,.mast,.nlb-hud) .cmd-bar .cmd-slab:hover>span:last-child::before{opacity:1;color:var(--hx-a)}}
 

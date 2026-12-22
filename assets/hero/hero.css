@@ -9,99 +9,81 @@
    From Uiverse.io by Gidarx - https://uiverse.io/Gidarx/moody-falcon-73
    MIT License, Copyright (c) Gidarx (Gidarx)
    ============================================================ */
-@font-face{font-family:"VT323";font-style:normal;font-weight:400;font-display:swap;src:url("../../workspacehq/fonts/VT323.woff2") format("woff2")}
 /* the Arabic page's cut of the names' face: only the capitals the names and cartridges use */
 @font-face{font-family:"Archivo Condensed Hero";font-style:normal;font-weight:900;font-display:swap;src:url("archivo-cond-hero.woff2") format("woff2")}
 
-main.wrap>section.hero-pro.nh{display:block;position:relative;isolation:isolate;color:var(--nl-ink);
-  /* one unit for the drawing: 1264 across, the offer column ending above the fold */
-  --u:max(.6px,min(1.06px,calc((100svh - var(--nav-h) - 522px) / 185),calc((min(var(--max),100vw) - 2*var(--gutter)) / 1264)));
-  --nh-cond:"Archivo Condensed","Archivo Condensed Fallback","Arial Narrow",sans-serif;--ph:var(--nl-amber);--phg:color-mix(in srgb,var(--nl-amber) 55%,transparent);--crt:var(--nl-navy);
-  /* LABS sits under the terminal (264px floor), with room for Kūro on its L */
-  --labs:max(calc(384*var(--u)),calc(114*var(--u) + 254px));
-  --sx:-999px;--sy:-999px;--sr:0px;--strip:40px;container-type:inline-size;
-  /* the hero ends where Yasser's drawing ends (he is cut by the floor, never in mid-air), the offer column permitting */
-  --nh-h:min(max(100svh,720px),1000px,max(calc(var(--nav-h) + 755*var(--u)),680px));
-  /* the ink floor adds its height under the drawing where the first screen has room */
-  padding-block:calc(var(--nav-h) + 166*var(--u)) calc(var(--strip) + 12px);min-height:min(calc(var(--nh-h) + var(--strip)),max(calc(100svh - 72px),var(--nh-h)))}
+main.wrap>section.hero-pro.nh{position:relative;isolation:isolate;color:var(--nl-ink);
+  /* the stage: the page's column (--w), the offer's column (--cw), the first screen less a strip of what follows (--h), Yasser's width (--yw) */
+  --w:calc(min(var(--max),100vw) - 2*var(--gutter));--cw:max(312px,31*var(--w)/100);--h:clamp(620px,100svh - 56px,960px);--yw:min(46*var(--w)/100,(var(--h) - var(--nav-h) - 4px)/1.446);
+  --nh-cond:"Archivo Condensed","Archivo Condensed Fallback","Arial Narrow",sans-serif;
+  --sx:-999px;--sy:-999px;--sr:0px;
+  display:flex;flex-direction:column;justify-content:center;min-height:var(--h);padding-block:calc(var(--nav-h) + var(--s-4)) var(--s-4)}
 /* the paper bleeds to both edges; the composition keeps the page's column */
 main.wrap>section.nh::before{content:"";position:absolute;z-index:-2;inset:0 calc(50% - 50vw);width:auto;height:auto;transform:none;background:var(--nl-kraft)}
 /* the sky the home intro ends on (owner, 2026-12-06): its last frame with the wordmark painted out, under the hero, the rest unchanged; a kraft wash over the rooftops keeps the small print readable */
 main.wrap>section.nh{--nh-wash:linear-gradient(to top,rgb(216 203 184/.82),rgb(216 203 184/.5) 24%,rgb(216 203 184/0) 48%)}
 main.wrap>section.nh::before{background:var(--nh-wash),url(sky-960.avif) 50% 100%/cover no-repeat var(--nl-kraft)}
 @media (min-width:961px){main.wrap>section.nh::before{background-image:var(--nh-wash),url(sky-1920.avif)}}
-.nh-ascii{position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;height:100%;pointer-events:none}
 .nh-defs{position:absolute;width:0;height:0}
 /* the figure is clipped at the hero's floor only (the names may bleed sideways) */
 .nh-fig{position:absolute;inset:var(--nav-h) 0 0;direction:ltr;clip-path:inset(-100vh -100vw 0 -100vw)}
 .nh-l{position:absolute;inset:0;pointer-events:none}
-.nh-n1,.nh-n2{position:absolute;font:900 calc(190*var(--u))/1 var(--nh-cond);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
-.nh-n1{top:calc(-12*var(--u));left:-.03em;color:var(--nl-red)}
-.nh-n2{top:var(--labs);right:-.03em;font-size:calc(180*var(--u));color:var(--nl-ink)}
-/* Yasser is drawn to the waist: where the hero is taller than he is, he grows until the floor cuts him */
-.nh-yas{--yw:max(calc(520*var(--u)),calc((var(--nh-h) - var(--nav-h) - 4*var(--u)) / 1.44));display:block;position:absolute;left:calc(680*var(--u) - var(--yw) / 2);top:calc(4*var(--u));width:var(--yw);transform-origin:50% 100%}
+/* Yasser is drawn to the waist and stands on the hero's floor, never in mid-air; he keeps clear of the offer's column
+   (6px under the floor: the pointer's depth moves him by 5) */
+.nh-yas{display:block;position:absolute;left:max(54% - var(--yw)/2,var(--cw) + 8px);bottom:-6px;width:var(--yw);transform-origin:50% 100%}
 .nh-yas img{display:block;width:100%;height:auto}
-.nh-kuro{position:absolute;z-index:3;right:calc(262*var(--u));top:calc(var(--labs) + 26*var(--u));width:calc(84*var(--u));height:auto;transform:translateY(-96%)}
+/* Kūro sits on the project frame's top edge */
+.nh-kuro{position:absolute;z-index:3;right:25%;top:136px;width:74px;height:auto;transform:translateY(-96%)}
 
 /* the offer, left column; on the Arabic page the composition keeps its sides and only the words run right to left */
 html[dir="rtl"] main.wrap>section.nh{direction:ltr}
 html[dir="rtl"] main.wrap>section.nh>.offer-h,html[dir="rtl"] main.wrap>section.nh>.offer-body,html[dir="rtl"] .nh-letter,html[dir="rtl"] .nt-list,html[dir="rtl"] .nt-cap{direction:rtl}
 html[dir="rtl"] main.wrap>section.nh>.offer-h{text-transform:none;line-height:1.3}
-main.wrap>section.nh>.offer-h,main.wrap>section.nh>.offer-body{position:relative;z-index:4;width:calc(392*var(--u));min-width:0;margin:0;max-width:none}
-main.wrap>section.nh>.offer-h{font:900 clamp(2.5rem,calc(62*var(--u)),3.75rem)/.94 var(--f-cond);text-transform:uppercase;letter-spacing:0}
+main.wrap>section.nh>.offer-h,main.wrap>section.nh>.offer-body{position:relative;z-index:4;width:var(--cw);align-self:flex-start;min-width:0;margin:0;max-width:none}
+main.wrap>section.nh>.offer-h{font:900 clamp(2.5rem,4.85*var(--w)/100,3.75rem)/.94 var(--f-cond);text-transform:uppercase;letter-spacing:0}
 main.wrap>section.nh>.offer-h{color:var(--nl-ink)}
 main.wrap>section.nh>.offer-h em{font-style:normal;color:var(--nl-red-text)}
 main.wrap>section.nh>.offer-h .kicker{display:block;margin-bottom:var(--s-3);font:400 var(--t-label)/1.5 var(--font-mono);letter-spacing:.14em;color:var(--nl-muted)}
-main.wrap>section.nh>.offer-body{margin-top:var(--s-3)}
+main.wrap>section.nh>.offer-h .kicker::before{display:none}
+.nh .k2{display:block}
+main.wrap>section.nh>.offer-body{margin-top:var(--s-4)}
 main.wrap>section.nh .offer-lede{color:var(--nl-muted);font-size:var(--t-body,16px);line-height:1.5;margin:0}
 main.wrap>section.nh .offer-who{display:none}
-main.wrap>section.nh .offer-cta{margin-top:var(--s-3);gap:var(--s-1)}
+main.wrap>section.nh .offer-cta{margin-top:var(--s-5);gap:var(--s-1)}
 main.wrap>section.nh .offer-cta .btn-primary{max-width:100%;white-space:normal;text-wrap:balance;background:var(--nl-red);color:var(--nl-cream);border:2px solid var(--nl-ink);border-radius:0;box-shadow:var(--drop-4) var(--drop-4) 0 var(--nl-ink)}
 /* WhatsApp stays a way in, but a quiet one: red belongs to the one button */
 main.wrap>section.nh .offer-cta .wa-link{background:none;border:0;box-shadow:none;color:var(--nl-ink);text-decoration:underline;text-underline-offset:4px}
+main.wrap>section.nh .offer-cta .wa-link>span:last-child{margin-inline-start:calc(-1*var(--card-pad))}   /* the words start on the column, the target keeps its padding */
 main.wrap>section.nh .offer-cta .wa-link .wa-i{display:none}
-main.wrap>section.nh .offer-terms{margin-top:var(--s-2);font-size:var(--t-body);line-height:1.4;color:var(--nl-ink);display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-4)}
+main.wrap>section.nh .offer-terms{margin-top:var(--s-3);font-size:var(--t-body);line-height:1.4;color:var(--nl-ink);display:flex;flex-wrap:wrap;gap:2px var(--s-4)}
 /* the Preview's three conditions as three checks, body size (sales page audit, 2026-12-09: they were small grey label text under the button) */
 main.wrap>section.nh .offer-terms>span{display:inline-flex;align-items:baseline;gap:var(--s-1);white-space:nowrap}
 main.wrap>section.nh .offer-terms>span::before{content:"✓";content:"✓" / "";color:var(--nl-red);font-weight:700}
-html main.wrap>section.nh .hp-proof{margin-top:var(--s-2);gap:4px 12px}
+html main.wrap>section.nh .hp-proof{margin-top:var(--s-3);padding-top:var(--s-3);border-top:1px solid color-mix(in srgb,var(--nl-ink) 28%,transparent);gap:4px 12px;font-size:0}
 main.wrap>section.nh .hp-proof{color:var(--nl-muted)}
 main.wrap>section.nh .hp-proof .pc{min-height:0;padding:0;border:0;background:none;color:var(--nl-muted);font-size:var(--t-label);letter-spacing:.02em}
 main.wrap>section.nh .hp-proof .pc::before{background:var(--nl-red);box-shadow:none}
 
-/* the project terminal: amber on navy, four memory cartridges in the side slot */
-.nt{container-type:inline-size;position:absolute;z-index:5;right:0;top:calc(var(--nav-h) + 4*var(--u));width:max(calc(300*var(--u)),264px);direction:ltr}
-.nt-ch{position:relative;display:flex;gap:8px;padding:var(--s-3) var(--s-3) var(--s-3) var(--s-4);border:2px solid var(--nl-ink);border-radius:14px;
-  background:radial-gradient(color-mix(in srgb,var(--nl-cream) 7%,transparent) 1px,transparent 1px) 0 0/3px 3px,linear-gradient(135deg,var(--nl-tile-dark),var(--nl-ink) 55%,var(--nl-tile-dark));
-  box-shadow:inset 0 0 14px #000,var(--drop-8) var(--drop-8) 0 color-mix(in srgb,var(--nl-ink) 28%,transparent)}
-.nt-ch::before,.nt-ch::after{content:"";position:absolute;top:4px;left:4px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,var(--nl-line),var(--nl-ink) 70%)}
-.nt-ch::after{left:auto;right:4px}
-.nt-crt{position:relative;flex:1;aspect-ratio:4/3;overflow:hidden;border:5px solid #000;border-radius:10px;background:var(--crt);box-shadow:inset 0 0 40px #000}
-.nt-crt::before{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;background:linear-gradient(transparent 50%,rgba(0,0,0,.26) 50%) 0 0/100% 3px,radial-gradient(circle,transparent 40%,rgba(0,0,0,.3) 85%)}
-.nt-crt::after{content:"";position:absolute;z-index:10;left:0;top:0;width:100%;height:16%;pointer-events:none;opacity:0;background:linear-gradient(transparent,color-mix(in srgb,var(--nl-amber) 12%,transparent),transparent)}
-.nt-boot{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--s-2);color:var(--ph);text-shadow:0 0 4px var(--phg);font:16px/1 "VT323",var(--font-mono);text-transform:uppercase}
-/* the Arabic terminal is in Arabic, which VT323 does not draw: it keeps the mono face it already falls back to */
-html[lang="ar"] .nt-boot{font-family:var(--font-mono);font-size:13px}
+/* the project frame: a flat ink frame round a real screenshot, four memory cartridges in the side slot */
+.nt{position:absolute;z-index:5;right:0;top:calc(var(--nav-h) + 136px);width:37%;direction:ltr}
+.nt-ch{position:relative;display:flex;gap:var(--s-2);padding:var(--s-4);border:2px solid var(--nl-ink);background:var(--nl-ink);box-shadow:var(--drop-8) var(--drop-8) 0 color-mix(in srgb,var(--nl-ink) 28%,transparent)}
+.nt-crt{position:relative;flex:1;aspect-ratio:12/11;overflow:hidden}
+.nt-boot{position:absolute;inset:0;display:flex;flex-direction:column;color:var(--nl-cream);font:600 12px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+html[lang="ar"] .nt-boot{font-size:13px}
 html[lang="ar"] main.wrap>section.nh{--nh-cond:"Archivo Condensed Hero","Archivo Condensed Fallback","Arial Narrow",sans-serif}
 .nt-top,.nt-bot{display:flex;align-items:center;gap:var(--s-1);margin:0;white-space:nowrap}
 .nt-top b{font-weight:400}
-.nt-line{flex:1;height:2px;background:var(--ph);box-shadow:0 0 6px var(--phg);opacity:.8}
-.nt-mid{position:relative;flex:1;margin:6px 0;min-height:0}
+.nt-line{flex:1;height:1px;background:color-mix(in srgb,var(--nl-cream) 30%,transparent)}
+.nt-mid{position:relative;flex:1;margin:var(--s-2) 0;min-height:0}
 .nt-tab{position:absolute;inset:0;display:none;color:inherit}
 .nt[data-tab=projet] .nt-projet,.nt[data-tab=fiche] .nt-fiche,.nt[data-tab=lien] .nt-lien{display:flex}
-.nt-projet{border:1px solid var(--ph);box-shadow:0 0 8px var(--phg)}
 .nt-projet img{width:100%;height:100%;object-fit:cover;object-position:top;background:var(--nl-cream)}
-.nt-open,.nt-go{background:var(--ph);color:var(--crt);text-shadow:none;padding:3px 6px 2px}
-.nt-open{position:absolute;z-index:11;right:5px;bottom:5px}
-/* the controls sit over the scanlines, which only shade the picture */
-.nt-top,.nt-bot{position:relative;z-index:11}
-.nt-bot button{all:unset;cursor:pointer;padding:2px 5px}
-.nt-bot button[aria-pressed=true]{background:var(--ph);color:var(--crt);text-shadow:none}
+.nt-open,.nt-go,.nt-bot button[aria-pressed=true]{background:var(--nl-cream);color:var(--nl-ink)}
+.nt-open,.nt-go{padding:6px 8px}
+.nt-open{position:absolute;right:0;bottom:0}
+.nt-bot button{all:unset;cursor:pointer;padding:5px 6px}
 .nt-bot button:focus-visible,.nt-cart:focus-visible,.nt-tab:focus-visible{outline:2px solid var(--nl-cream);outline-offset:2px}
-.nt-eq{display:flex;gap:2px;align-items:flex-end;height:10px}.nt-eq i{width:3px;height:3px;background:var(--ph)}
-/* the terminal at its 264px floor: the control rows drop the level meter and tighten to fit the 160px screen */
-@container (max-width:330px){.nt-boot{padding:var(--s-2) var(--s-1)}.nt-eq{display:none}}
-.nt-slots{display:flex;flex-direction:column;gap:var(--s-1);width:60px;margin:2px 0 0}
+.nt-slots{display:flex;flex-direction:column;gap:var(--s-1);width:60px}
 .nt-cart{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:4px 5px 10px;min-height:44px;
   background:var(--nl-cream);color:var(--nl-ink);border:2px solid #000;text-decoration:none;font:900 var(--t-label)/1 var(--nh-cond);text-transform:uppercase;
   clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%);transform:translateX(7px);transition:transform .25s var(--ease-out,ease-out)}
@@ -112,14 +94,13 @@ html[lang="ar"] main.wrap>section.nh{--nh-cond:"Archivo Condensed Hero","Archivo
 .nt-cart::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--nl-brass) 0 3px,transparent 3px 5px)}
 .nt-cart[aria-current=true]{transform:none;background:var(--nl-red);color:var(--nl-cream)}
 .nt-cart[aria-current=true] span{color:var(--nl-cream)}
-.nt-cap{display:flex;justify-content:space-between;gap:var(--s-3);margin:10px 0 0;white-space:nowrap;font:var(--t-label)/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--nl-muted)}
+.nt-cap{display:flex;justify-content:right;gap:var(--s-3);margin:10px 0 0;white-space:nowrap;font:var(--t-label)/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--nl-ink)}
 .nt-cap b{color:var(--nl-ink);font-weight:400}
-.nt-cap span{display:none}
 
-/* the letter: folded once, sealed with the N in red wax; its contract (.nh-inv) waits in assets/hero/hero-motion.css */
-.nh-letter{position:absolute;z-index:5;left:calc(840*var(--u));right:0;top:calc(var(--nav-h) + var(--labs) + 190*var(--u));bottom:calc(var(--strip) + 14px);padding:var(--s-4);--seal-room:calc(48px + 96*var(--u));
+/* the letter, on the Aperçu card: folded once, sealed with the N in red wax; its contract (.nh-inv) waits in assets/hero/hero-motion.css */
+.nh-letter{--seal-room:112px;position:relative;z-index:1;max-width:520px;padding:var(--s-4);color:var(--nl-ink);
   background:linear-gradient(transparent calc(50% - 1px),color-mix(in srgb,var(--nl-line) 30%,transparent) 50%,transparent calc(50% + 1px)),var(--nl-cream);
-  border:2px solid var(--nl-ink);box-shadow:inset 0 4px 0 var(--nl-red),var(--drop-8) var(--drop-8) 0 var(--nl-ink);transform:rotate(-1.2deg)}
+  border:2px solid var(--nl-ink);box-shadow:inset 0 4px 0 var(--nl-red),var(--drop-8) var(--drop-8) 0 var(--nl-ink);transform:rotate(-1deg)}
 .nh-lk,.nh-lm{margin:0;font:var(--t-label)/1.5 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--nl-muted)}
 .nh-letter>.nh-lk,.nh-letter>.nh-lg,.nh-letter>.nh-lm{padding-inline-end:var(--seal-room)}
 .nh-lg{margin:6px 0;font:900 20px/1 var(--f-cond);text-transform:uppercase}
@@ -129,66 +110,47 @@ html[lang="ar"] main.wrap>section.nh{--nh-cond:"Archivo Condensed Hero","Archivo
 .nh-inv-b[aria-expanded="true"] .nh-inv-show,.nh-inv-b:not([aria-expanded="true"]) .nh-inv-hide{display:none}
 .nh-inv-ar{display:inline-block}
 .nh-inv-b[aria-expanded="true"] .nh-inv-ar{transform:rotate(180deg)}
-.nh-seal{position:absolute;inset-inline-end:calc(10px + 6*var(--u));top:50%;width:calc(52px + 44*var(--u));height:auto;translate:0 -50%;rotate:-8deg;filter:drop-shadow(2px 3px 0 color-mix(in srgb,var(--nl-ink) 30%,transparent))}
+.nh-seal{position:absolute;inset-inline-end:16px;top:50%;width:84px;height:auto;translate:0 -50%;rotate:-8deg;filter:drop-shadow(2px 3px 0 color-mix(in srgb,var(--nl-ink) 30%,transparent))}
 .nh-inv{display:none}
-/* narrow desktops (to 1440: at 1280 the full letter ran its button out under the floor): the seal moves onto the
-   letter's corner so the words keep the paper's width */
-@media (min-width:960px) and (max-width:1439.98px){
-  .nh-letter{--seal-room:6px}.nh-lm{display:none}.nh-letter>.nh-lk{padding-inline-end:46px}
-  .nh-seal{top:-26px;inset-inline-end:-18px;width:72px;translate:none}
-}
-/* the floor: an ink band with the poster's red rule over it, bleeding to both edges; the drawing ends behind it */
-.nh-strip{position:absolute;z-index:6;left:calc(50% - 50vw);right:calc(50% - 50vw);bottom:0;height:var(--strip);display:flex;align-items:center;gap:16px;
-  padding-inline:max(var(--gutter),calc(50vw - min(var(--max),100vw) / 2 + var(--gutter)));background:var(--nl-ink);color:var(--nl-cream);
-  box-shadow:0 -5px 0 var(--nl-kraft),0 -8px 0 var(--nl-red);font:400 12px/1 var(--font-mono);letter-spacing:.2em;white-space:nowrap;direction:ltr}
-.nh-strip b{font-weight:400}
-.nh-strip b[lang]{font:700 16px/1 var(--font-ar-body);letter-spacing:0;color:var(--nl-amber)}
-.nh-strip i{flex:1;height:8px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 8px);opacity:.3}
-
 /* the entrance: CSS only, once, no opacity on the portrait (it is the page's largest picture) */
 @media (prefers-reduced-motion:no-preference){
-  .nh-base .nh-n1,.nh-base .nh-n2{animation:nh-rise .9s cubic-bezier(.22,1,.36,1) .1s both}
-  .nh-base .nh-n2{animation-delay:.25s}
   .nh-base .nh-yas{animation:nh-up 1.1s cubic-bezier(.22,1,.36,1) .3s both}
-  .nh-kuro,.nt,.nh-letter{animation:nh-in .6s ease 1s both}
-  .nh-letter{animation-delay:1.2s}
+  .nh-kuro,.nt{animation:nh-in .6s ease 1s both}
 }
-@keyframes nh-rise{from{transform:translateY(30%);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0 -1em)}}
 @keyframes nh-up{from{transform:translateY(60px)}to{transform:none}}
 @keyframes nh-in{from{opacity:0}to{opacity:1}}
 
-/* phones and tablets: the picture, then the offer with its button first, then the terminal and the letter */
+/* phones and tablets: the picture, then the offer with its button first, then the project frame */
 @media (max-width:959.98px){
-  main.wrap>section.hero-pro.nh{height:auto;min-height:0;max-height:none;padding-block:var(--nav-h) var(--s-6);display:flex;flex-direction:column;align-items:stretch;gap:var(--s-4);container-type:normal}
-  .nh-fig{position:relative;inset:auto;height:clamp(240px,62vw,400px);margin-inline:calc(-1*var(--gutter));overflow:hidden;border-bottom:2px solid var(--nl-ink)}
+  main.wrap>section.hero-pro.nh{min-height:0;padding-block:var(--nav-h) var(--s-6);justify-content:flex-start;align-items:stretch;gap:var(--s-4)}
+  .nh-fig{position:relative;inset:auto;height:clamp(240px,62vw,320px);margin-inline:calc(-1*var(--gutter));overflow:hidden;border-bottom:2px solid var(--nl-ink)}
   .nh-l{left:var(--gutter);right:var(--gutter)}
-  .nh-n1{top:0;font-size:min(25vw,190px)}
-  .nh-n2{top:min(22.5vw,171px);right:auto;left:0;font-size:min(18.5vw,140px)}
-  .nh-yas{left:auto;right:-46px;top:min(14vw,100px);width:min(76vw,440px)}
+  .nh-yas{left:auto;right:-46px;bottom:auto;top:min(14vw,54px);width:min(76vw,440px)}
   .nh-kuro{right:auto;left:var(--gutter);top:auto;bottom:0;width:min(16vw,96px);transform:none}
-  .nt,.nh-letter{position:relative;inset:auto;width:auto;top:auto;left:auto;right:auto;bottom:auto}
+  .nt{position:relative;inset:auto;width:auto}
+  .nt-crt{aspect-ratio:1/1.02}
   main.wrap>section.nh>.offer-h,main.wrap>section.nh>.offer-body{width:auto}
   main.wrap>section.nh>.offer-h{font-size:clamp(2rem,8.6vw,2.5rem)}
   main.wrap>section.nh>.offer-body{display:flex;flex-direction:column;margin-top:0}
   main.wrap>section.nh>.offer-body>.offer-cta{order:-1;margin:0 0 var(--s-4)}
   main.wrap>section.nh .offer-who{display:inline}
   .nt-bot button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
-  .nh-letter{transform:none;padding:var(--s-3) var(--s-4)}
-  .nh-letter>.nh-lk,.nh-letter>.nh-lg,.nh-letter>.nh-lm{padding-inline-end:76px}
-  .nh-lk,.nh-lm{letter-spacing:.08em}
+  .nh-letter{--seal-room:64px}
+  .nh-lk,.nh-lm{letter-spacing:0}
   .nh-seal{width:68px;top:12px;inset-inline-end:12px;translate:none}
-  .nh-strip{position:relative;left:auto;right:auto;margin:0 calc(-1*var(--gutter)) calc(-1*var(--s-6));padding-inline:var(--gutter);flex:none}
-  .nt-cap span{display:inline}
+  .nt-cap{justify-content:left}
 }
-/* tablets: the offer beside the terminal over the letter */
+/* small desktops: Kūro moves along the frame, clear of Yasser's hair */
+@media (min-width:960px) and (max-width:1199.98px){.nh-kuro{right:14%}}
+/* tablets: the offer beside the project frame */
 @media (max-width:959.98px) and (min-width:600px) and (min-height:501px){
   main.wrap>section.hero-pro.nh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s-5);row-gap:var(--s-4);align-items:start}
   .nh-fig{grid-area:1/1/2/-1}
+  .nh-kuro{left:34%}
   main.wrap>section.nh>.offer-h{grid-area:2/1/3/-1}
-  main.wrap>section.nh>.offer-body{grid-area:3/1/5/2}
+  main.wrap>section.nh>.offer-body{grid-area:3/1/4/2}
   .nt{grid-area:3/2/4/3}
-  .nh-letter{grid-area:4/2/5/3}
-  .nh-strip{grid-area:5/1/6/-1}
+  .nt-crt{aspect-ratio:12/11}
 }
 /* short screens (a laptop at 150%, a phone held sideways): the offer's button must sit in the first screen.
    On a short desktop the button comes before the lede, as on phones; on a phone held sideways the offer comes
@@ -200,47 +162,47 @@ html[lang="ar"] main.wrap>section.nh{--nh-cond:"Archivo Condensed Hero","Archivo
 @media (max-width:959.98px) and (max-height:500px){
   main.wrap>section.hero-pro.nh{padding-top:calc(var(--nav-h) + var(--s-4))}
   .nh-fig{order:1}
-  .nt,.nh-letter{order:2}
-  .nh-strip{order:3}
+  .nt{order:2}
 }
 /* a phone held sideways: the terminal and the letter keep a tablet's width, so the screen and its keys fit the height */
-@media (max-width:959.98px) and (min-width:600px) and (max-height:500px){.nt,.nh-letter{max-width:560px}}
+@media (max-width:959.98px) and (min-width:600px) and (max-height:500px){.nt{max-width:560px}}
 /* legibility on the sky (publisher, 2026-12-07; the round-37 sweep read 2.5-2.8:1 for the name and under 4.5:1 for the small print):
    the kraft wash also covers the offer column, strongest at its edge and gone by the figure; on phones the offer sits under the picture,
    so the wash is even; the name takes the deep red (4:1 on the sky, 3:1 is the floor for large type) */
 main.wrap>section.nh{--nh-wash:linear-gradient(to right,rgb(216 203 184/.9),rgb(216 203 184/.8) 34%,rgb(216 203 184/.4) 56%,rgb(216 203 184/0) 74%),linear-gradient(to top,rgb(216 203 184/.86),rgb(216 203 184/.55) 26%,rgb(216 203 184/0) 52%)}
 @media (max-width:959.98px){main.wrap>section.nh{--nh-wash:linear-gradient(rgb(216 203 184/.86),rgb(216 203 184/.86))}}
-.nh-n1{color:var(--nl-red-deep)}
 
 /* The Arabic brand name in the hero (the signature and the strip) is 14 letters on a French or English page: it takes the
    system Arabic face, like the language offer did (styles.css), so no page in another language fetches the Arabic web font
    (the audit's 'arfont' rule: under 20 letters of marked copy is a stray glyph, not content). The Arabic page keeps its own face. */
-html[dir="ltr"] .nh-is [lang="ar"],html[dir="ltr"] .nh-strip [lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+html[dir="ltr"] .nh-is [lang="ar"]{font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
 
 /* ============================================================
-   Restraint pass (owner, 2026-12-13): the work is the biggest thing after
-   Yasser. The name shrinks to one line across the top, the dot rain goes,
-   the project terminal becomes a flat frame around a real screenshot
-   (no scanlines, glow, screws or level meter), Kūro sits on that frame,
-   and the letter moved down into the contact section.
+   The Aperçu card (2026-12-22): it reads as the offer goes: what it is, the five steps, then what
+   has been paid by the fifth (0) beside the two ways in. The letter holds the conditions.
    ============================================================ */
-.nh-ascii{display:none}
-.nt-ch{border-radius:0;background:var(--nl-ink);box-shadow:var(--drop-8) var(--drop-8) 0 color-mix(in srgb,var(--nl-ink) 28%,transparent)}
-.nt-ch::before,.nt-ch::after,.nt-crt::before,.nt-crt::after{display:none}
-.nt-crt{border:0;border-radius:0;box-shadow:none;background:var(--nl-ink);aspect-ratio:16/11}
-.nt-boot{color:var(--nl-cream);text-shadow:none;font:600 12px/1 var(--font-mono);letter-spacing:.08em}
-html[lang="ar"] .nt-boot{font-size:13px}
-.nt-line{height:1px;background:color-mix(in srgb,var(--nl-cream) 30%,transparent);box-shadow:none;opacity:1}
-.nt-projet{border:0;box-shadow:none}
-.nt-open,.nt-go,.nt-bot button[aria-pressed=true]{background:var(--nl-cream);color:var(--nl-ink)}
-.nt-eq{display:none}
-@media (min-width:961px){
-  .nh-n1,.nh-n2{top:calc(-8*var(--u));font-size:calc(112*var(--u))}
-  .nh-n2{right:-.03em}
-  .nt{top:calc(var(--nav-h) + 150*var(--u));width:max(calc(460*var(--u)),300px)}
-  .nh-kuro{top:calc(150*var(--u));right:calc(70*var(--u));width:calc(76*var(--u))}
+#apercu .prev-stub .prev-paid .ptl-zero{display:flex;align-items:baseline;gap:var(--s-2);line-height:.9}
+#apercu .prev-stub .ptl-zero .cur{margin:0;font-size:var(--t-lead);vertical-align:baseline;color:var(--ice)}
+html[dir="rtl"] #apercu .prev-stub .ptl-zero{line-height:1.4}
+#apercu .nh-letter{order:4;margin:var(--s-6) 0 0}
+@media (min-width:960px){
+  #apercu .body{grid-template-rows:none;row-gap:0}
+  #apercu .prev-head{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:end;padding:0}
+  #apercu .prev-head>*{grid-column:1/span 6;grid-row:1;margin:0}
+  #apercu .prev-head>.promise{grid-row:2;margin-top:var(--s-2)}
+  #apercu .prev-head>.prev-terms{grid-column:8/-1;grid-row:1/span 2;padding:0;border:0}
+  #apercu .ptl-w{grid-row:2;margin:var(--s-5) 0 0;padding-top:var(--s-4);border-top:1px solid var(--hairline)}
+  #apercu .nh-letter{grid-column:1/span 6;grid-row:3;align-self:center;margin:var(--s-6) 0 0}
+  #apercu .prev-stub{grid-column:8/-1;grid-row:3;margin:var(--s-6) 0 0;gap:var(--s-4)}
+  #apercu .prev-stub .prev-paid{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s-5);align-items:end}
+  #apercu .prev-stub .prev-paid>.ptl-d{grid-column:1/-1}
+  #apercu .prev-stub .prev-paid .ptl-zero{grid-column:1;font-size:3.75rem}   /* the headline's size: the figure answers it */
+  #apercu .prev-stub .prev-out{margin:0}
 }
-/* the letter on the Aperçu card: in the flow, under the terms it details */
-#apercu .nh-letter{position:relative;inset:auto;z-index:1;max-width:520px;margin:var(--s-6) 0 0;padding:var(--s-4);transform:rotate(-1deg);--seal-room:112px;color:var(--nl-ink);animation:none}
-#apercu .nh-letter .nh-seal{inset-inline-end:16px;width:84px}
-@media (min-width:961px){.nh-kuro{right:calc(300*var(--u))}}
+@media (max-width:599.98px){main.wrap>section.nh .offer-cta .wa-link>span:last-child{margin-inline-start:0}#apercu .prev-actions .btn-primary{text-wrap:balance}}
+@media (min-width:600px) and (max-width:959.98px){
+  #apercu .prev-head{display:block;grid-column:1/-1}
+  #apercu .ptl-w{grid-column:1;grid-row:2}
+  #apercu .prev-stub{grid-row:2/span 2;margin-top:var(--s-5)}
+  #apercu .nh-letter{grid-column:1;grid-row:3}
+}
