@@ -22,12 +22,8 @@ html[lang="ar"]{--fs-micro:.8125rem}
   --f-disp:"Archivo","Archivo Fallback","Arial Black",sans-serif;
   --f-wide:var(--f-disp);
   --f-seal:"NL Brush",sans-serif;
-  --fs-micro:.75rem;--fs-label:.75rem;--fs-small:.875rem;--fs-body:1rem;--fs-lead:1.25rem;--fs-h4:1.5rem;
-  --fs-h3:clamp(1.75rem,1.45rem + .9vw,2.375rem);--fs-h2:clamp(2.5rem,1.7rem + 2.8vw,4.25rem);--fs-h1:clamp(3.5rem,2.2rem + 5vw,7rem);
   --fs-index:clamp(3.5rem,2rem + 6vw,8rem);
   --fs-index-wm:clamp(7rem,2.4rem + 6.8vw,8rem);
-  --lh-disp:.9;--lh-head:1;--lh-ui:1.2;--lh-body:1.55;
-  --tr-disp:0;--tr-ui:.04em;--tr-label:.14em;
 }
 :root:lang(ar){--f-cond:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--f-wide:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--f-disp:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--lh-disp:1.25;--tr-ui:0;--tr-label:0}
 :root{
@@ -36,19 +32,7 @@ html[lang="ar"]{--fs-micro:.8125rem}
      delay and stagger is a whole number of its eighths (83 ms), and letters,
      characters and long rows step by sixteenths (42 ms), so motions that
      start together land together. Four curves, one per job. */
-  --m-beat:667ms;
-  --m-press:83ms;    /* 1/8: a press */
-  --m-step:83.333ms;     /* 1/8: one step of a stagger (three at most) */
-  --m-quick:167ms;   /* 1/4: something small leaving */
-  --m-hover:250ms;   /* 3/8: answering the pointer or focus; a panel leaving */
-  --m-enter:333ms;   /* 1/2: a panel, menu, sheet or dialog arriving */
-  --m-reveal:500ms;  /* 3/4: a block arriving on scroll, a slide, the page lift */
-  --m-draw:1000ms;   /* 1 1/2: a picture drawing itself */
-  --m-bar:2667ms;    /* 4 beats: the longest single piece (the sting) */
-  --m-ease-enter:cubic-bezier(.16,1,.3,1);  /* arriving, answering */
-  --m-ease-exit:cubic-bezier(.5,0,.75,0);   /* leaving */
-  --m-ease-move:cubic-bezier(.87,0,.13,1);  /* crossing the screen: wipes, the lift, slides */
-  --m-ease-snap:steps(1,end);               /* hard cuts: drawn frames, the night cut */
+  /* the --m-* values themselves are tokens: assets/tokens.css, copied above */
   /* the rule along the lower edge of a page lifted off by a page change */
   --m-edge:var(--nl-cream);
 
@@ -65,7 +49,6 @@ html[lang="ar"]{--fs-micro:.8125rem}
   --font-ar-body:"IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", sans-serif;
 
   /* — SCALE / RADIUS / MOTION — */
-  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;
   /* one gutter for every grid (the home page had six: 23 to 29px at 1440)
      and two card paddings (it had six on a phone, 16 to 32px) */
   --col-gap:clamp(20px,1.7vw,32px);
@@ -797,7 +780,7 @@ html[dir="rtl"] .field :is(input[type="email"],input[type="tel"]){direction:ltr;
 html[dir="rtl"] .field :is(input,textarea){font-family:var(--font-ar-body)}
 /* what happens to the message is part of the offer, not fine print: the body
    face at 14px, 34em (the 52ch of mono it had, in em, BRAND.md) */
-.form-note{font-family:var(--font-body);font-size:var(--t-small);line-height:1.55;color:var(--muted);margin-top:var(--s-4);max-width:34em}
+.form-note{font-family:var(--font-body);font-size:var(--t-small);line-height:1.55;color:var(--muted);margin-top:var(--s-4)}
 .form-success:focus{outline:none}
 .form-success{display:none;padding:var(--s-7) 0}
 .form-ref{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-2) var(--s-3);margin-top:var(--s-4)}
@@ -1313,7 +1296,7 @@ main.wrap>section h2.sec em{color:inherit}
      to 36px wide only under it. */
   .logo{font-size:clamp(.75rem,6vw - 7.5px,1.25rem);min-width:0;overflow:hidden}
   .footer .logo{font-size:var(--fs-lead)}
-  .navbar .bar,.nav-right{gap:8px}
+  .navbar .bar,.nav-right{gap:var(--s-2)}
   .nav-right .lang :is(a,button){padding-inline:0;min-width:clamp(36px,72.73vw - 204px,44px)}   /* 44 from 341px, 36 at 330 */
   /* a 96px label column is a third of a 280px screen, and forced
      hello@numidealabs.com to break mid-domain */
@@ -2040,7 +2023,7 @@ html[dir="rtl"] body::before{transform:scaleX(-1)}
    nine pages of navy. Decoration off, ink-safe palette, everything revealed. */
 @media print{
   /* !important: the theme blocks are :root[data-theme] (0,2,0) and would win */
-  :root{--void:#fff!important;--navy:#fff!important;--plum:#fff!important;--ice:#000!important;--body-strong:#111!important;
+  :root{--void:var(--nl-white)!important;--navy:var(--nl-white)!important;--plum:var(--nl-white)!important;--ice:#000!important;--body-strong:#111!important;
     --muted:#333!important;--faint:#555!important;--hairline:#bbb!important;--hairline-2:#888!important;
     /* the accents too: left to the theme, Arcanum's cyan and brass printed the
        email, the WhatsApp number, every kicker and label at ~1.9:1 on paper.
@@ -2054,7 +2037,7 @@ html[dir="rtl"] body::before{transform:scaleX(-1)}
   /* closed disclosures (the FAQ answers, the capabilities, how prices are
      made) print open, where the browser lets CSS reach their content */
   details::details-content{content-visibility:visible!important}
-  body{background:#fff!important;color:#000!important}
+  body{background:var(--nl-white)!important;color:#000!important}
   body::before,body::after,html::after,.skip,.nav-right,.mobile-menu,.menu-toggle,.sheet-frame,.browser{display:none!important}
   .faq-fig{display:none!important}
   *{box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;animation:none!important;transition:none!important}
@@ -4060,7 +4043,7 @@ html.m-swap *,html.m-swap *::before,html.m-swap *::after{transition:none!importa
 @media (min-width:960px){
   #services .svc-grid>.svc-row h3{grid-row:1}
   #services .svc-grid>.svc-row .svc-spot{display:block;grid-column:1/span 4;grid-row:2/span 2;align-self:start;width:168px;height:126px;object-fit:cover;
-    margin:12px 0;border:1px solid var(--hairline-2);box-shadow:var(--drop-4) var(--drop-4) 0 rgba(0,0,0,.35)}
+    margin:var(--s-3) 0;border:1px solid var(--hairline-2);box-shadow:var(--drop-4) var(--drop-4) 0 rgba(0,0,0,.35)}
   html[dir="rtl"] #services .svc-grid>.svc-row .svc-spot{box-shadow:calc(var(--drop-4) * -1) var(--drop-4) 0 rgba(0,0,0,.35)}
   #services .svc-grid>.svc-row .fam{grid-row:4}
   /* the signature card: two rows, the offer's words (.prev-head, centred) beside the stub, then the path (2026-11-19;
@@ -4276,7 +4259,7 @@ html[dir="rtl"] .portals::before{transform:scaleX(-1)}
 .portals>*{position:relative;z-index:1}
 /* the kicker: the first readout, on a red tape crossing the ruler */
 .portals>.portals-k,html[dir="ltr"] .portals>.portals-k{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;
-  margin:calc(-1 * var(--s-6) - 4px) 0 var(--s-5);padding:8px 14px;background:var(--nl-red);color:var(--nl-cream);border:2px solid var(--nl-cream);
+  margin:calc(-1 * var(--s-6) - 4px) 0 var(--s-5);padding:var(--s-2) 14px;background:var(--nl-red);color:var(--nl-cream);border:2px solid var(--nl-cream);
   box-shadow:calc(var(--drop-4) * var(--dx,1)) var(--drop-4) 0 var(--nl-ink);
   font-family:var(--font-mono);font-weight:700;font-size:var(--fs-label);letter-spacing:var(--tr-label);text-transform:uppercase;line-height:1.2;
   transform:rotate(-2deg);transform-origin:0 50%}
@@ -4315,7 +4298,7 @@ html[dir="rtl"] .portals-grid{padding:0 0 var(--s-2) var(--s-2)}
 .portal-hq:has(.portal-hq-a:focus-visible){outline:3px solid var(--crimson-text);outline-offset:5px}
 .portal-sub{font-size:var(--fs-small);line-height:1.45;color:var(--muted);max-width:30em}
 /* the chips: status chips, a square LED that never pulses; open = filled, sealed = hollow */
-.portal-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:4px 10px;border:2px dashed var(--trace);border-radius:0;
+.portal-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s-2);margin-top:auto;padding:var(--s-1) 10px;border:2px dashed var(--trace);border-radius:0;
   font-family:var(--font-mono);font-size:var(--fs-label);text-transform:uppercase;letter-spacing:var(--tr-label,.08em);line-height:1.2;color:var(--muted)}
 .portal-chip::before{content:"";flex:none;width:6px;height:6px;box-shadow:inset 0 0 0 2px var(--trace)}
 .portal-chip.is-open{border:2px solid var(--edge);color:var(--ice)}
@@ -4360,7 +4343,7 @@ html[dir="rtl"] .tr4win-row{padding:0 0 var(--s-2) var(--s-2)}
 .tr4c-sheet img{width:100%;height:auto;object-fit:contain;filter:drop-shadow(1.5px 0 0 var(--nl-white)) drop-shadow(-1.5px 0 0 var(--nl-white)) drop-shadow(0 1.5px 0 var(--nl-white)) drop-shadow(0 -1.5px 0 var(--nl-white)) drop-shadow(1px 2px 1px rgba(33,30,27,.3))}
 .tr4c-k{font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:var(--tr-label,.08em);text-transform:uppercase;color:var(--muted)}
 .tr4c-name{font-family:var(--f-cond);font-weight:900;font-size:var(--fs-h3);line-height:var(--lh-head);text-transform:uppercase;color:var(--ice,inherit)}
-.tr4c-chip{align-self:flex-start;margin-top:auto;padding:4px 10px;border:2px dashed var(--trace);font-family:var(--font-mono);font-size:var(--fs-label);text-transform:uppercase;letter-spacing:var(--tr-label,.08em);line-height:1.2;color:var(--muted)}
+.tr4c-chip{align-self:flex-start;margin-top:auto;padding:var(--s-1) 10px;border:2px dashed var(--trace);font-family:var(--font-mono);font-size:var(--fs-label);text-transform:uppercase;letter-spacing:var(--tr-label,.08em);line-height:1.2;color:var(--muted)}
 html[dir="rtl"] :is(.tr4c-name,.tr4c-k,.tr4win-h){font-family:var(--font-ar-display);text-transform:none;letter-spacing:0}
 html[dir="rtl"] .tr4c-k{font-family:var(--font-ar-body)}
 @media (prefers-reduced-motion:reduce){.tr4c{transition:none}}
@@ -4447,7 +4430,7 @@ html[dir="rtl"]{--dx:-1}
    it in Archivo too. */
 .logo .wm-t{display:block;font-family:"Archivo","Archivo Fallback","Arial Black",sans-serif;font-weight:900;line-height:1;letter-spacing:-.01em;white-space:nowrap;color:inherit;text-transform:none}
 .logo .wm-l{color:var(--crimson-text)}
-.logo .wm-kana{display:none;margin-inline-start:12px;font-family:var(--f-seal);font-weight:900;font-size:var(--t-label);line-height:1;color:var(--crimson-text);white-space:nowrap}
+.logo .wm-kana{display:none;margin-inline-start:var(--s-3);font-family:var(--f-seal);font-weight:900;font-size:var(--t-label);line-height:1;color:var(--crimson-text);white-space:nowrap}
 @media (min-width:1500px){.navbar .logo .wm-kana{display:inline}}   /* the home bar carries seven links: the kana from 1500 (the Studio, with fewer, from 1200) */
 .footer .logo .wm-kana{display:inline;color:var(--nl-red-on-ink)}
 /* 2026-11-29: at 320 the wordmark and its kana are 287px in a 248px column (page 3px wider than the screen, pre-existing):
@@ -4668,7 +4651,7 @@ html[dir="rtl"] #apercu h3{font-weight:700;text-transform:none;line-height:1.3}
 #apercu .ptl-build .ptl-m::before{margin:0 0 3px}
 #apercu .ptl-build .ptl-m i{width:16px!important;height:4px!important}
 @container (min-width:720px){
-  #apercu .ptl-build .ptl-m{width:auto;height:40px;min-height:0;flex-direction:row;gap:3px;padding:0 8px}
+  #apercu .ptl-build .ptl-m{width:auto;height:40px;min-height:0;flex-direction:row;gap:3px;padding:0 var(--s-2)}
   #apercu .ptl-build .ptl-m::before{margin:0 6px 0 0}
   html[dir="rtl"] #apercu .ptl-build .ptl-m::before{margin:0 0 0 6px}
   #apercu .ptl-build .ptl-m i{width:7px!important;height:16px!important}
@@ -4676,7 +4659,7 @@ html[dir="rtl"] #apercu h3{font-weight:700;text-transform:none;line-height:1.3}
 #apercu .ptl-build .ptl-m i{display:block;flex:none;width:7px;height:16px;border:1px solid var(--mr-paper);background:var(--mr-red);border-radius:0;position:static;transform:none}
 #apercu .ptl-t{font-family:var(--font-body);font-weight:600;text-transform:none;letter-spacing:0;color:var(--ice)}
 /* the durations: status chips */
-#apercu .ptl-d{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:4px 10px;border:2px solid var(--edge);background:transparent;color:var(--ice);
+#apercu .ptl-d{display:inline-flex;align-items:center;gap:var(--s-2);width:max-content;max-width:100%;padding:var(--s-1) 10px;border:2px solid var(--edge);background:transparent;color:var(--ice);
   font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase;line-height:1.2;border-radius:0}
 #apercu .ptl-d::before{content:"";flex:none;width:6px;height:6px;background:var(--mr-red);box-shadow:0 0 0 1px var(--edge)}
 html[dir="rtl"] #apercu .ptl-d{letter-spacing:0;text-transform:none}
@@ -4697,7 +4680,7 @@ html[dir="rtl"] #apercu .ptl-zero{line-height:1.2}   /* 2026-11-27: at .9 the Ar
 #services .svc-spot{border:2px solid var(--edge);border-radius:var(--rad-2);box-shadow:calc(var(--drop-6) * var(--dx)) var(--drop-6) 0 var(--drop);background:var(--navy)}
 #services .svc-grid>.svc-row h3{font-family:var(--f-cond);font-weight:900;text-transform:uppercase;letter-spacing:0;line-height:1.05;font-size:var(--t-title);color:var(--ice)}
 html[dir="rtl"] #services .svc-grid>.svc-row h3{font-weight:700;text-transform:none;line-height:1.35}
-#services .svc-grid>.svc-row h3::before{display:inline-flex;align-items:center;vertical-align:.2em;width:max-content;height:24px;padding:0 8px;margin:0;margin-inline-end:var(--s-2);
+#services .svc-grid>.svc-row h3::before{display:inline-flex;align-items:center;vertical-align:.2em;width:max-content;height:24px;padding:0 var(--s-2);margin:0;margin-inline-end:var(--s-2);
   background:var(--ice);color:var(--void);font-family:var(--font-mono);font-weight:700;font-size:var(--t-label);letter-spacing:.08em;text-transform:none}
 #services .svc-row .promise{color:var(--crimson-text);font-weight:600}
 #services .fam{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -4720,7 +4703,7 @@ html[dir="rtl"] .cap h4{font-weight:700;text-transform:none}
 html[dir="rtl"] :is(.pr-cur legend,.est-field legend,.est-lab label){letter-spacing:0;text-transform:none}
 .pr-cur .est-chips{display:inline-flex;gap:0;border:2px solid var(--edge)}
 .pr-cur .echip{min-width:52px;min-height:44px;justify-content:center;padding:0 14px;border:0;border-radius:0;background:transparent;color:var(--ice);font-family:var(--font-mono);font-weight:700}
-@media (max-width:400px){.pr-cur .echip{min-width:44px;padding:0 12px}}   /* 2026-11-27: at 360 the three chips (156px) ran past their 145px frame and the $ was cut (vbugs HCLIP) */
+@media (max-width:400px){.pr-cur .echip{min-width:44px;padding:0 var(--s-3)}}   /* 2026-11-27: at 360 the three chips (156px) ran past their 145px frame and the $ was cut (vbugs HCLIP) */
 .pr-cur .echip+.echip{border-inline-start:2px solid var(--edge)}
 .pr-cur .echip:has(input:checked){background:var(--ice);color:var(--void);border-color:var(--edge)}
 .pr-cur .echip:has(input:focus-visible){outline:3px solid var(--crimson-text);outline-offset:2px}
@@ -4744,7 +4727,7 @@ html[dir="rtl"] .tier .t-incl summary{letter-spacing:0;text-transform:none}
 .tier .actions-row .btn{white-space:normal;text-align:center;max-width:100%}
 @media (min-width:960px){.tier .actions-row .btn{font-family:var(--f-cond)}}   /* three cards across: the condensed face keeps the CTA on one line at the shared button size (one geometry, design-check); below 1100 it may wrap rather than leave its card */
 .tier-pop{border-top:8px solid var(--mr-red)!important;box-shadow:calc(var(--drop-10) * var(--dx)) var(--drop-10) 0 var(--crimson)!important}
-.tier-pop .t-pop{display:inline-flex;align-items:center;gap:8px;position:absolute;top:-18px;inset-inline-start:var(--s-5);inset-inline-end:auto;
+.tier-pop .t-pop{display:inline-flex;align-items:center;gap:var(--s-2);position:absolute;top:-18px;inset-inline-start:var(--s-5);inset-inline-end:auto;
   padding:var(--s-1) var(--s-3);background:var(--mr-red);color:var(--mr-paper);border:2px solid var(--mr-paper);border-radius:0;box-shadow:calc(var(--drop-3) * var(--dx)) var(--drop-3) 0 var(--mr-ink);
   font-family:var(--font-mono);font-weight:700;font-size:var(--t-label);letter-spacing:var(--tr-label);text-transform:uppercase;line-height:1.2;transform:rotate(-3deg)}
 .tier-pop .t-pop::before{content:"";flex:none;width:6px;height:6px;background:var(--mr-paper);box-shadow:0 0 0 1px var(--mr-ink)}
@@ -4821,7 +4804,7 @@ html[dir="rtl"] .fd-id h3{font-weight:700;text-transform:none}
 .fd-facts dt{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);flex:none}
 .fd-facts dd{font-weight:600;color:var(--ice);margin:0}
 .fd-facts>div::after{display:none}
-.fd-facts dt::after{content:"";display:inline-block;width:24px;margin-inline-start:8px;border-bottom:2px dotted var(--trace);vertical-align:middle}
+.fd-facts dt::after{content:"";display:inline-block;width:24px;margin-inline-start:var(--s-2);border-bottom:2px dotted var(--trace);vertical-align:middle}
 html[dir="rtl"] .fd-facts dt{letter-spacing:0;text-transform:none}
 .fds-art,html[dir="rtl"] .fds-art{border:3px solid var(--edge);box-shadow:calc(var(--drop-10) * var(--dx)) var(--drop-10) 0 var(--mr-red);border-radius:0}
 @media (min-width:960px){#founder .fd-aside .fds-art{margin-top:calc(-24px - 36px - var(--card-pad-lg))}}
@@ -4851,7 +4834,7 @@ html[dir="rtl"] .faq-item>summary .q::before{content:"<";content:"<" / ""}
 html[dir="rtl"] .faq-ask strong{font-weight:700;text-transform:none}
 
 /* ---------- 06 Contact: the terminal ---------- */
-.form .field label{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.form .field label{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:var(--s-2)}
 html[dir="rtl"] .form .field label{letter-spacing:0;text-transform:none}
 .form .field:focus-within label{color:var(--ice)}
 .form .field:focus-within label::before{content:"";width:8px;height:14px;background:var(--mr-red)}
@@ -4862,7 +4845,7 @@ html[dir="rtl"] .form .field label{letter-spacing:0;text-transform:none}
 .channels .ch{border-top:1px solid var(--hairline-2)!important;display:flex;align-items:baseline;gap:var(--s-2)}
 .channels dt{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 html[dir="rtl"] .channels dt{letter-spacing:0;text-transform:none}
-.channels .ch:last-child dd>span::before{content:"";display:inline-block;width:6px;height:6px;margin-inline-end:8px;vertical-align:.15em;background:var(--mr-red);box-shadow:0 0 0 1px var(--edge)}
+.channels .ch:last-child dd>span::before{content:"";display:inline-block;width:6px;height:6px;margin-inline-end:var(--s-2);vertical-align:.15em;background:var(--mr-red);box-shadow:0 0 0 1px var(--edge)}
 
 /* ---------- footer: the bookend console ---------- */
 .footer,footer.footer{position:relative;background:var(--mr-ink)!important;color:var(--mr-paper);border-top:0!important;
@@ -5043,7 +5026,7 @@ html.js .navbar .lang>a[aria-current]{color:var(--ice);background:none}
 #services .cap h4{font-family:var(--f-cond);font-weight:900;text-transform:uppercase;letter-spacing:0;line-height:1.05;font-size:var(--t-title);color:var(--ice)}
 html[dir="rtl"] #services .cap h4{font-family:var(--f-cond);font-weight:700;text-transform:none;line-height:1.35}
 #services :is(.svc-grid>.svc-row h3,.cap h4){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}   /* the chip in its own column: a wrapped title hangs from the title's own start, not under the chip (2026-11-28) */
-#services :is(.svc-grid>.svc-row h3,.cap h4)::before{display:inline-flex;align-items:center;vertical-align:.2em;width:max-content;height:24px;padding:0 8px;margin:0;margin-inline-end:var(--s-2);
+#services :is(.svc-grid>.svc-row h3,.cap h4)::before{display:inline-flex;align-items:center;vertical-align:.2em;width:max-content;height:24px;padding:0 var(--s-2);margin:0;margin-inline-end:var(--s-2);
   background:var(--ice);color:var(--void);font-family:var(--font-mono);font-weight:700;font-size:var(--t-label);line-height:1;letter-spacing:.08em;text-transform:none;vertical-align:0}
 @media (max-width:959px){
   #services .cap h4{font-size:var(--t-lead)}
@@ -5123,17 +5106,17 @@ html[dir="rtl"] #founder .fd-bar{letter-spacing:0;text-transform:none;font-famil
 
 /* the menu button says "Menu" (an icon alone is missed by many, older
    visitors most); the word goes only where a 320 bar has no room for it */
-.menu-toggle{grid-auto-flow:column;gap:6px;width:auto;min-width:44px;padding-inline:10px 12px}
+.menu-toggle{grid-auto-flow:column;gap:6px;width:auto;min-width:44px;padding-inline:10px var(--s-3)}
 .menu-toggle .menu-word{font-family:var(--font-body);font-weight:600;font-size:var(--fs-body);line-height:1;color:var(--ice)}
 html[dir="rtl"] .menu-toggle .menu-word{font-family:var(--font-ar-body)}
 /* (2026-11-29 merge, the owner's 600/960 scale) one shape per band: on a phone the word at the small size with a
    closer gap, the same from 320 to 599 (it switched at 360 and 375 inside the phone band) */
-@media (max-width:599px){.menu-toggle{gap:4px;padding-inline:6px 8px}.menu-toggle .menu-word{font-size:var(--fs-small)}}
+@media (max-width:599px){.menu-toggle{gap:var(--s-1);padding-inline:6px var(--s-2)}.menu-toggle .menu-word{font-size:var(--fs-small)}}
 /* (2026-11-29 review) under 360 the word cut the logo: the trunk's three-bar square there (aria-label: Menu) */
 @media (max-width:359px){.menu-toggle{width:44px;padding-inline:0}.menu-toggle .menu-word{display:none}}
 
 /* the menu's doors carry their plain line under the name */
-.mobile-menu nav a.menu-door{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:56px;padding-block:4px}
+.mobile-menu nav a.menu-door{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:56px;padding-block:var(--s-1)}
 html[dir] .mobile-menu nav a.menu-door small{text-transform:none;font-family:var(--font-body);font-weight:400;font-size:var(--fs-small);line-height:1.3;letter-spacing:0;color:var(--muted)}
 html[dir="rtl"] .mobile-menu nav a.menu-door small{font-family:var(--font-ar-body)}
 .mobile-menu .menu-more{display:flex;flex-wrap:wrap;gap:0 var(--s-4)}
@@ -5250,9 +5233,7 @@ html[dir="rtl"] .jump-row{font-family:var(--font-ar-body)}
 /* >>> 21st picks */
 /* ═══ 21st picks (owner, 2026-12-17): round-3 board patterns rebuilt in the site's tokens; each block names its reference ═══ */
 
-/* ---- client logos: a handheld (owner, 2026-12-22: "styled like a cyberpunk flipper zero component"). A cream shell with
-   cut corners, an amber dot screen holding the four logos, and a pad that moves the frame from one to the next
-   (hero/hero.js). Every logo is a plain link, there without the script; the pad repeats them for a pointer only. ---- */
+/* ---- client logos: a handheld (owner, 2026-12-22). hero.js moves the frame; every logo is a plain link without it ---- */
 main.wrap>section.proof.proof{display:block;padding-block:var(--s-7);background:var(--console)}
 .fz{--cut:22px;--amb:var(--nl-amber);position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5);padding:var(--s-5) var(--s-4);
   color:var(--nl-ink);filter:drop-shadow(calc(var(--drop-6) * var(--dx)) var(--drop-6) 0 var(--amb))}
@@ -5268,7 +5249,7 @@ html[dir="rtl"] .cl-lead-h{font-family:var(--font-ar-display);font-weight:700;li
 .fz-bar{display:flex;align-items:flex-end;gap:var(--s-3);margin:var(--s-2);padding:0 var(--s-1);border-bottom:2px solid;font:700 var(--t-label)/1.7 var(--font-mono);letter-spacing:.08em}
 .fz-bar svg{width:42px;height:24px;margin-inline-start:auto}
 .fz-bar i{width:26px;height:12px;margin-bottom:6px;border:2px solid;background:linear-gradient(currentColor,currentColor) 2px 50%/14px 4px no-repeat;box-shadow:3px 0 0 -1px}
-.cl-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-1);margin:0 var(--s-2) var(--s-2)}
+.cl-row{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-1);margin:0 var(--s-2) var(--s-2)}
 .cl{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;align-content:center;gap:var(--s-2);height:100%;min-height:104px;padding:var(--s-3) 0;border:2px solid transparent;border-radius:var(--rad-2);color:var(--nl-ink);text-decoration:none}
 .cl-sec{max-width:100%;box-sizing:border-box;padding-inline:var(--s-2);font:600 var(--t-label)/1.4 var(--font-mono);text-align:center;overflow-wrap:anywhere}
 .cl.on{background:var(--nl-ink);color:var(--amb)}

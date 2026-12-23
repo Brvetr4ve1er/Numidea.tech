@@ -64,19 +64,19 @@ main.wrap>section.nh .offer-terms{margin-top:var(--s-2);font-size:var(--t-body);
 /* the Preview's three conditions as three checks, body size (sales page audit, 2026-12-09: they were small grey label text under the button) */
 main.wrap>section.nh .offer-terms>span{display:inline-flex;align-items:baseline;gap:var(--s-1);white-space:nowrap}
 main.wrap>section.nh .offer-terms>span::before{content:"✓";content:"✓" / "";color:var(--nl-red);font-weight:700}
-html main.wrap>section.nh .hp-proof{margin-top:var(--s-2);gap:4px 12px}
+html main.wrap>section.nh .hp-proof{margin-top:var(--s-2);gap:var(--s-1) var(--s-3)}
 main.wrap>section.nh .hp-proof{color:var(--nl-muted)}
 main.wrap>section.nh .hp-proof .pc{min-height:0;padding:0;border:0;background:none;color:var(--nl-muted);font-size:var(--t-label);letter-spacing:.02em}
 main.wrap>section.nh .hp-proof .pc::before{background:var(--nl-red);box-shadow:none}
 
 /* the project terminal: amber on navy, four memory cartridges in the side slot */
 .nt{container-type:inline-size;position:absolute;z-index:5;right:0;top:calc(var(--nav-h) + 4*var(--u));width:max(calc(300*var(--u)),264px);direction:ltr}
-.nt-ch{position:relative;display:flex;gap:8px;padding:var(--s-3) var(--s-3) var(--s-3) var(--s-4);border:2px solid var(--nl-ink);border-radius:14px;
+.nt-ch{position:relative;display:flex;gap:var(--s-2);padding:var(--s-3) var(--s-3) var(--s-3) var(--s-4);border:2px solid var(--nl-ink);border-radius:14px;
   background:radial-gradient(color-mix(in srgb,var(--nl-cream) 7%,transparent) 1px,transparent 1px) 0 0/3px 3px,linear-gradient(135deg,var(--nl-tile-dark),var(--nl-ink) 55%,var(--nl-tile-dark));
   box-shadow:inset 0 0 14px #000,var(--drop-8) var(--drop-8) 0 color-mix(in srgb,var(--nl-ink) 28%,transparent)}
 .nt-ch::before,.nt-ch::after{content:"";position:absolute;top:4px;left:4px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,var(--nl-line),var(--nl-ink) 70%)}
 .nt-ch::after{left:auto;right:4px}
-.nt-crt{position:relative;flex:1;aspect-ratio:4/3;overflow:hidden;border:5px solid #000;border-radius:10px;background:var(--crt);box-shadow:inset 0 0 40px #000}
+.nt-crt{position:relative;flex:1;aspect-ratio:4/3;overflow:hidden;border:5px solid #000;border-radius:var(--rad-3);background:var(--crt);box-shadow:inset 0 0 40px #000}
 .nt-crt::before{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;background:linear-gradient(transparent 50%,rgba(0,0,0,.26) 50%) 0 0/100% 3px,radial-gradient(circle,transparent 40%,rgba(0,0,0,.3) 85%)}
 .nt-crt::after{content:"";position:absolute;z-index:10;left:0;top:0;width:100%;height:16%;pointer-events:none;opacity:0;background:linear-gradient(transparent,color-mix(in srgb,var(--nl-amber) 12%,transparent),transparent)}
 .nt-boot{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--s-2);color:var(--ph);text-shadow:0 0 4px var(--phg);font:16px/1 "VT323",var(--font-mono);text-transform:uppercase}
@@ -102,7 +102,7 @@ html[lang="ar"] main.wrap>section.nh{--nh-cond:"Archivo Condensed Hero","Archivo
 /* the terminal at its 264px floor: the control rows drop the level meter and tighten to fit the 160px screen */
 @container (max-width:330px){.nt-boot{padding:var(--s-2) var(--s-1)}.nt-eq{display:none}}
 .nt-slots{display:flex;flex-direction:column;gap:var(--s-1);width:60px;margin:2px 0 0}
-.nt-cart{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:4px 5px 10px;min-height:44px;
+.nt-cart{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:var(--s-1) 5px 10px;min-height:44px;
   background:var(--nl-cream);color:var(--nl-ink);border:2px solid #000;text-decoration:none;font:900 var(--t-label)/1 var(--nh-cond);text-transform:uppercase;
   clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%);transform:translateX(7px);transition:transform .25s var(--ease-out,ease-out)}
 .nt-cart span{font:400 var(--t-label)/1 var(--font-mono);color:var(--nl-muted)}
@@ -138,7 +138,7 @@ html[lang="ar"] main.wrap>section.nh{--nh-cond:"Archivo Condensed Hero","Archivo
   .nh-seal{top:-26px;inset-inline-end:-18px;width:72px;translate:none}
 }
 /* the floor: an ink band with the poster's red rule over it, bleeding to both edges; the drawing ends behind it */
-.nh-strip{position:absolute;z-index:6;left:calc(50% - 50vw);right:calc(50% - 50vw);bottom:0;height:var(--strip);display:flex;align-items:center;gap:16px;
+.nh-strip{position:absolute;z-index:6;left:calc(50% - 50vw);right:calc(50% - 50vw);bottom:0;height:var(--strip);display:flex;align-items:center;gap:var(--s-4);
   padding-inline:max(var(--gutter),calc(50vw - min(var(--max),100vw) / 2 + var(--gutter)));background:var(--nl-ink);color:var(--nl-cream);
   box-shadow:0 -5px 0 var(--nl-kraft),0 -8px 0 var(--nl-red);font:400 12px/1 var(--font-mono);letter-spacing:.2em;white-space:nowrap;direction:ltr}
 .nh-strip b{font-weight:400}

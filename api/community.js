@@ -29,9 +29,12 @@ export default async function handler(req, res) {
   const db = req.env && req.env.DB, week = weekOf();
   if (req.method === 'GET') {
     if (!db) { res.setHeader('Cache-Control', 'no-store'); return res.status(200).json({ ready: false }); }
-    res.setHeader('Cache-Control', 'public, max-age=60');
     let rows = [];
-    try { rows = (await db.prepare('SELECT what, n FROM community WHERE week = ?').bind(week).all()).results || []; } catch { return res.status(503).json({ ready: false }); }
+    try { rows = (await db.prepare('SELECT what, n FROM community WHERE week = ?').bind(week).all()).results || []; } catch {
+      res.setHeader('Cache-Control', 'no-store');   // a missing table or a D1 error is never cached at the edge
+      return res.status(503).json({ ready: false });
+    }
+    res.setHeader('Cache-Control', 'public, max-age=60');
     const by = Object.fromEntries(rows.map((r) => [r.what, r.n]));
     return res.status(200).json({ ready: true, week, scams: by.scams || 0, lessons: by.lessons || 0 });
   }

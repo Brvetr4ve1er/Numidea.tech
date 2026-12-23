@@ -66,13 +66,17 @@ export function limited(ip, now = Date.now(), store = hits) {
 }
 export const visitor = (req) => String(req.headers['x-real-ip'] || (req.headers['x-forwarded-for'] || '').split(',')[0] || '').trim();
 
+/* The one origin gate for every POST route (pay, passeport, order, community, contact). */
 export const allowedOrigin = (o) => {
   if (!o) return false;
   try {
-    const h = new URL(o).hostname;
-    return h === 'www.numedialab.dev' || h === 'numedialab.dev' || /^numidea-tech-[a-z0-9-]+\.vercel\.app$/.test(h) || h === 'localhost'
-      // 2026-12-11: hosts named by the project (ORIGIN_HOSTS, comma-separated: a Cloudflare Pages name, the store); unset on Vercel, so nothing changes there
-      || (process.env.ORIGIN_HOSTS || '').split(',').some((x) => x.trim() && x.trim().toLowerCase() === h);
+    const h = new URL(o).hostname.toLowerCase();
+    // 2026-12-11: hosts named by the project (ORIGIN_HOSTS, comma-separated: a Cloudflare Pages name, the store); unset on Vercel, so nothing changes there
+    const own = (process.env.ORIGIN_HOSTS || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+    return h === 'www.numedialab.dev' || h === 'numedialab.dev' || /^numidea-tech-[a-z0-9-]+\.vercel\.app$/.test(h) || h === 'localhost' || h === '127.0.0.1'
+      || own.includes(h)
+      // 2026-12-22, from api/contact.js: a preview version of the same Worker, <version>-numidea-tech.<account>.workers.dev
+      || own.some((x) => x.endsWith('.workers.dev') && h.endsWith('-' + x));
   } catch { return false; }
 };
 

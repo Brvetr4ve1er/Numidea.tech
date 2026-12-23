@@ -724,12 +724,20 @@ async function contactForm(p, lang) {
   if (!s[1].focused) bad.push('with only the email wrong-ish, focus is not on f-email (on ' + s[1].a + ')');
   if (s[1].inv !== 'true' || !s[1].text || s[1].text === emptyEmail) bad.push('a malformed email does not get its own error');
   if (s[2].inv !== 'true') bad.push('the empty message is no longer flagged');
-  // A valid submit: the lead goes to the visitor's mail app (the page asks the
-  // browser to open a mailto: URL to the form's own address, which a test
-  // browser refuses; CDP still reports the request), the form gives way to
-  // the success panel, which takes focus, and "Revoir mon message" brings the
-  // form back, still filled in, with focus in the message.
-  const to = await p.evaluate(() => (document.getElementById('contact-form').getAttribute('action') || '').replace(/^mailto:/, ''));
+  // A valid submit (2026-12-22, f869684d: the form posts to /api/contact, which stores the message in D1 and gives
+  // a « reçu », the mail app as its fallback). The gate server answers /api/contact as the Worker does with no D1
+  // binding (lib/serve.mjs): GET {ready:false}, a POST its 503. So the page asks the store first, sends no POST to
+  // an offline store, and hands the lead to the visitor's mail app (the page asks the browser to open a mailto: URL
+  // to the address the panel shows, which a test browser refuses; CDP still reports the request); the form gives
+  // way to the outcome panel, which takes focus and speaks of the mail app (form.success, no receipt), and "Revoir
+  // mon message" brings the form back, still filled in, with focus in the message.
+  const action = await p.evaluate(() => document.getElementById('contact-form').getAttribute('action') || '');
+  if (action !== '/api/contact') bad.push(`the form posts to "${action}", not to /api/contact (without scripts it must still reach the store)`);
+  const to = await p.evaluate(() => { const a = document.querySelector('.form-success .fb-mail a[href^="mailto:"]'); return a ? a.getAttribute('href').replace(/^mailto:/, '').split('?')[0] : ''; });
+  const api = [];
+  const onReq = (r) => { if (new URL(r.url()).pathname === '/api/contact') api.push(r.method()); };
+  const onRes = (r) => { if (new URL(r.url()).pathname === '/api/contact') api.push(r.request().method() + ' ' + r.status()); };
+  p.on('request', onReq); p.on('response', onRes);
   const cdp = await p.context().newCDPSession(p);
   await cdp.send('Page.enable');
   const navs = [];
@@ -737,22 +745,29 @@ async function contactForm(p, lang) {
   await p.fill('#f-email', 'ada@example.com');
   await p.focus('#f-message'); await p.keyboard.type('Bonjour');
   await submit(); await wait(400);
+  await p.waitForFunction(() => { const s = document.querySelector('.form-success'); return s && s.classList.contains('show'); }, null, { timeout: 5000 }).catch(() => {});
+  p.off('request', onReq); p.off('response', onRes);
   const ok = await p.evaluate(() => {
     const f = document.getElementById('contact-form'), s = document.querySelector('.form-success');
+    const line = s && s.querySelector('[data-form-outcome]'), ref = document.getElementById('form-ref');
     return { gone: getComputedStyle(f).display === 'none', show: !!s && s.classList.contains('show') && s.getClientRects().length > 0,
-      focused: !!s && document.activeElement === s, a: __d(document.activeElement) };
+      focused: !!s && document.activeElement === s, a: __d(document.activeElement),
+      line: line ? line.textContent.trim() : '', key: line ? line.getAttribute('data-i18n') : '', ref: !ref || ref.hidden, sent: !!s && s.classList.contains('is-sent') };
   });
+  // the store was asked once (GET, 200: offline) and nothing was posted to it
+  if (api.join() !== 'GET,GET 200') bad.push(`with the store offline (GET {ready:false}) the form's requests to /api/contact were [${api.join(', ')}], not one GET answered 200 and no POST`);
   if (!ok.gone) bad.push('a valid submit leaves the form on screen');
   if (!ok.show) bad.push('a valid submit does not show the success panel');
   if (!ok.focused) bad.push('after a valid submit focus is on ' + ok.a + ', not on the success panel');
+  if (ok.key !== 'form.success' || ok.line !== String((DICT[lang] || {})['form.success'] || '').trim() || !ok.ref || ok.sent) bad.push(`the mail-app outcome reads ${ok.key} "${ok.line.slice(0, 40)}"${ok.ref ? '' : ', with a receipt shown'}${ok.sent ? ', marked sent' : ''}, not form.success in ${lang} with no receipt`);
   const mail = navs.find((u) => u.startsWith('mailto:'));
   let handed = null;                // subject and body as the hand-off composed them
-  if (!to.includes('@')) bad.push('the form has no mailto: action to compare the hand-off with');
+  if (!to.includes('@')) bad.push('the outcome panel shows no mailto: address to compare the hand-off with');
   else if (!mail) bad.push('a valid submit does not hand the lead to a mail app (no mailto: navigation)');
   else {
     const m = new URL(mail), subject = m.searchParams.get('subject') || '', body = m.searchParams.get('body') || '';
     handed = subject + '\n\n' + body;
-    if (decodeURIComponent(m.pathname) !== to) bad.push('the hand-off goes to ' + m.pathname + ', not to the form\'s address');
+    if (decodeURIComponent(m.pathname) !== to) bad.push('the hand-off goes to ' + m.pathname + ', not to the address the panel shows (' + to + ')');
     // the subject is composed by entry point (app.js: form.subjPrev after
     // the offer's prefill, form.subjEst after the estimator's, form.subj
     // otherwise) plus the name; a message typed here is the plain contact
@@ -848,9 +863,8 @@ async function dialog(p, kind) {
 /* hub/ the Studio's controls, by keyboard only (Tab to it, Enter or Space,
    an arrow key on the range): the language buttons (the page's language and
    direction follow, FR is set back), the rig's two buttons (Yasser answers
-   with a line), the estimator (a type, the range, an option, the pace, the
-   maintenance line: each moves a figure and an aria-pressed), the brand's
-   four layers, the questions where there are any (aria-expanded and the answer's hidden) and a
+   with a line), the brand's four layers (the estimator went to the home
+   with 5f852518; the home's own path walks it), the questions where there are any (aria-expanded and the answer's hidden) and a
    case's track (its buttons move it). Each control is reached with the
    keyboard first: a control the pointer alone could use is a failure. */
 async function studio(p, lang) {
@@ -912,28 +926,11 @@ async function studio(p, lang) {
   // key went to the menu card still focused, which now opens the Lanterne and left the page)
   if (await p.locator('.st-rig__k').isVisible()) await key('.st-rig__k');
   await p.evaluate(() => { document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
-  // the estimator (enabled once the script runs)
-  await p.waitForFunction(() => document.querySelector('[data-type]') && !document.querySelector('[data-type]').disabled, null, { timeout: 5000 }).catch(() => bad.push('the estimator stays disabled'));
-  const fig = () => p.evaluate(() => [...document.querySelectorAll('[data-est-dz],[data-est-w]')].map((o) => o.textContent).join('|'));
-  const f0 = await fig();
-  await key('[data-type="ecommerce"]');
-  const f1 = await fig();
-  if (f1 === f0) bad.push('choosing the shop type moves no figure');
-  if (await p.getAttribute('[data-type="ecommerce"]', 'aria-pressed') !== 'true' || await p.getAttribute('[data-type="vitrine"]', 'aria-pressed') !== 'false') bad.push('the type buttons do not hand aria-pressed on');
-  const v0 = await p.inputValue('#est-size');
-  await key('#est-size', 'ArrowRight');
-  if (await p.inputValue('#est-size') === v0) bad.push('an arrow key does not move the range');
-  const f2 = await fig();
-  if (f2 === f1) bad.push('the range moves no figure');
-  const opt = (await p.locator('[data-opt]:not([disabled])').count()) ? '[data-opt]:not([disabled])' : null;
-  if (opt) { const was = await p.locator(opt).first().getAttribute('aria-pressed'); await key(opt, 'Space'); if (await p.locator(opt).first().getAttribute('aria-pressed') === was) bad.push('Space on an option does not toggle it'); }
-  const f3 = await fig();
-  await key('[data-pace="rush"]');
-  if (await p.getAttribute('[data-pace="rush"]', 'aria-pressed') !== 'true') bad.push('the rush pace is not pressed after Enter');
-  if (await fig() === f3) bad.push('the rush pace moves no figure');
-  const care = await p.getAttribute('[data-care]', 'aria-pressed');
-  await key('[data-care]', 'Space');
-  if (await p.getAttribute('[data-care]', 'aria-pressed') === care) bad.push('Space on the maintenance line does not toggle it');
+  // (2026-12-22: the estimator left the Studio with 5f852518, « L'Atelier cut to the creative studio: prices and quotes go
+  // to the home »: no [data-type], #est-size, [data-pace] or [data-care] is on /hub/ any more. The home's and the Tarifs'
+  // estimators are walked by keyboard in their own paths here, « estimate → message ». Should one come back to the
+  // Studio, it is a failure that this path does not walk it.)
+  if (await p.locator('[data-type],#est-size,[data-pace],[data-care],[data-opt]').count()) bad.push('an estimator is back on the Studio: walk it here by keyboard (its type, range, options, pace and maintenance line)');
   // the brand's layers
   await key('[data-layer="1"]');
   const lay = await p.evaluate(() => [...document.querySelectorAll('[data-layer]')].map((b) => b.getAttribute('aria-pressed')).join());
@@ -1248,10 +1245,10 @@ for (const f of pages) {
   report(`${name(f)} first visit`, [{ bad, note: 'light->daylight, dark->arcanum, retired->arcanum' }], [], []);
 }
 
-/* No lead store. The Supabase path went (a28c546: CSP is connect-src 'self',
-   and a lead goes by mail, WhatsApp or copy): a valid submit must send no POST
-   at all, and the page carries no store switch for a later edit to turn on
-   quietly (check.mjs 8b holds the same from the source). */
+/* No third-party lead store. The Supabase path went (a28c546: CSP is connect-src 'self'), and the page carries no
+   store switch for a later edit to turn on quietly (check.mjs 8b holds the same from the source). Since f869684d the
+   one store is the site's own /api/contact (D1): offline, as on the gate server (GET {ready:false}), a valid submit
+   sends no POST at all, to it or anywhere, and goes to the mail app (contactForm above walks that hand-off). */
 if (pages.includes('index.html')) {
   const bad = [];
   const { p, errs, csp, close } = await open(1280, 900);

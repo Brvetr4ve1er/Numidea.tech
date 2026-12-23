@@ -13,20 +13,25 @@
  * GET ?ref=…&k=…  → the order as saved, for the buyer's link /comptoir/?order=<ref>&k=<k>. No key, no order.
  *
  * Nothing personal is stored (no name, phone, e-mail). POST only from the site's own origins; 20 places per address
- * per 10 minutes. Without the database: GET answers { ready: false } and the page keeps its WhatsApp-only order.
+ * per 10 minutes; wrong passeport codes share api/passeport.js's brake (30 per address per 10 minutes, then 429).
+ * Without the database, or before migrations/0002-0003 are applied on it (tableReady() in api/_passeport.js probes the
+ * table): GET answers { ready: false } and the page keeps its WhatsApp-only order.
  */
 import { allowedOrigin, visitor } from './pay.js';
 import { price } from './_shop.js';
-import { readPasseport, brake } from './_passeport.js';
+import { readPasseport, brake, missOver, missAdd, tableReady } from './_passeport.js';
 
 export const REF = /^N-\d{8}-[A-Z0-9]{4}$/;
 export const KEY = /^[A-Za-z0-9]{12}$/;
 const ROUTES = ['ccp', 'baridimob', 'virement', 'paypal', 'whatsapp'];
 const tooMany = brake(20, 10 * 60 * 1000);
 
-async function priced(db, body) {
+/* a passeport code is read only under the shared brake on wrong codes (api/_passeport.js): quote and place are not a
+   way around api/passeport.js's brake */
+async function priced(db, body, ip) {
+  if (body.passeport && missOver(ip)) return { error: 'busy' };
   const p = body.passeport ? await readPasseport(db, body.passeport) : null;
-  if (body.passeport && !p) return { error: 'code' };
+  if (body.passeport && !p) { missAdd(ip); return { error: 'code' }; }
   const wallet = p && body.useEncre !== false ? p.wallet : 0;
   const q = price(body.bag, body.cur, body.part || 'full', body.code || null, wallet);
   if (!q) return { error: 'bag' };
@@ -38,7 +43,7 @@ export default async function handler(req, res) {
   const db = req.env && req.env.DB;
 
   if (req.method === 'GET') {
-    if (!db) return res.status(200).json({ ready: false });
+    if (!db || !(await tableReady(db, 'orders'))) return res.status(200).json({ ready: false });
     const u = new URL(req.url || '/', 'https://x'), ref = u.searchParams.get('ref'), k = u.searchParams.get('k');
     if (!ref && !k) return res.status(200).json({ ready: true });
     if (!REF.test(ref || '') || !KEY.test(k || '')) return res.status(400).json({ error: 'ref' });
@@ -56,17 +61,22 @@ export default async function handler(req, res) {
   const body = typeof req.body === 'object' && req.body ? req.body : null;
   if (!body || JSON.stringify(body).length > 4000) return res.status(400).json({ error: 'json' });
 
+  const fail = (r) => {
+    if (r.error === 'busy') { res.setHeader('Retry-After', '600'); return res.status(429).json({ error: 'busy' }); }
+    return res.status(r.error === 'code' ? 404 : 400).json({ error: r.error });
+  };
+
   if (body.op === 'quote') {
-    const r = await priced(db, body);
-    if (r.error) return res.status(r.error === 'code' ? 404 : 400).json({ error: r.error });
+    const r = await priced(db, body, visitor(req));
+    if (r.error) return fail(r);
     return res.status(200).json({ ...r.q, wallet: r.wallet });
   }
 
   if (body.op === 'place') {
     if (!REF.test(body.ref || '') || !KEY.test(body.k || '')) return res.status(400).json({ error: 'ref' });
     if (tooMany(visitor(req))) { res.setHeader('Retry-After', '600'); return res.status(429).json({ error: 'busy' }); }
-    const r = await priced(db, body);
-    if (r.error) return res.status(r.error === 'code' ? 404 : 400).json({ error: r.error });
+    const r = await priced(db, body, visitor(req));
+    if (r.error) return fail(r);
     const { q, p } = r, t = new Date().toISOString();
     const lang = ['fr', 'en', 'ar'].includes(body.lang) ? body.lang : 'fr';
     const route = ROUTES.includes(body.route) ? body.route : null;

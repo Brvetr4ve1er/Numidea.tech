@@ -29,7 +29,7 @@
 
 /* the slim bar: the way back, the language, the menu. The Studio's doors wait in the footer */
 .ht-nav .st-nav__in{gap:14px}
-.ht-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-inline-start:auto;font-family:var(--f-cond);font-weight:900;font-size:var(--fs-body);text-transform:uppercase;color:var(--ink);text-decoration:none}
+.ht-back{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;margin-inline-start:auto;font-family:var(--f-cond);font-weight:900;font-size:var(--fs-body);text-transform:uppercase;color:var(--ink);text-decoration:none}
 :lang(ar) .ht-back{text-transform:none}
 [dir="rtl"] .ht-back__a{transform:scaleX(-1)}
 .ht-back:hover span:last-child{text-decoration:underline;text-underline-offset:4px}
@@ -37,9 +37,9 @@
 
 .ht-act{position:relative;display:flex;flex-direction:column;align-items:center}
 .ht-act + .ht-act{margin-top:clamp(120px,18vw,240px)}
-.ht-act__t{position:relative;z-index:2;width:100%;max-width:var(--col);display:flex;align-items:baseline;gap:14px;margin:0 0 clamp(24px,4vw,40px);padding-top:12px;border-top:2px solid color-mix(in srgb,var(--cream) 30%,transparent);font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h3);line-height:1.05;text-transform:uppercase}
+.ht-act__t{position:relative;z-index:2;width:100%;max-width:var(--col);display:flex;align-items:baseline;gap:14px;margin:0 0 clamp(24px,4vw,40px);padding-top:var(--s-3);border-top:2px solid color-mix(in srgb,var(--cream) 30%,transparent);font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h3);line-height:1.05;text-transform:uppercase}
 :lang(ar) .ht-act__t{text-transform:none}
-.ht-act__n{font-family:var(--f-mono);font-size:var(--fs-micro);letter-spacing:.12em;color:var(--red-on-ink,#E8806E)}
+.ht-act__n{font-family:var(--f-mono);font-size:var(--fs-micro);letter-spacing:.12em;color:var(--red-on-ink,var(--nl-red-on-ink))}
 
 /* the panel and its frame */
 .ht-p{position:relative;z-index:2;width:100%;max-width:var(--col);margin:clamp(56px,9vw,120px) 0 0}
@@ -78,7 +78,7 @@
 /* ---------- lettering ---------- */
 /* balloons hang off the frame's edge and point into it (--bx: where the tail sits) */
 .ht-says{position:relative;z-index:4;display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 14px;margin:-26px 0 0;padding-inline:clamp(8px,4vw,40px);padding-inline-start:max(clamp(8px,4vw,40px),calc(var(--bx,30%) - 9ch))}
-.ht-b{position:relative;margin:0;max-width:min(30ch,88%);padding:12px 18px 11px;background:var(--paper);color:#14110D;border:2.5px solid #14110D;border-radius:22px;font-family:var(--f-cond);font-weight:900;font-size:clamp(1rem,.95rem + .3vw,1.15rem);line-height:1.18;letter-spacing:.015em;text-transform:uppercase;text-wrap:balance;box-shadow:3px 3px 0 rgb(0 0 0 / .5)}
+.ht-b{position:relative;margin:0;max-width:min(30ch,88%);padding:var(--s-3) 18px 11px;background:var(--paper);color:#14110D;border:2.5px solid #14110D;border-radius:22px;font-family:var(--f-cond);font-weight:900;font-size:clamp(1rem,.95rem + .3vw,1.15rem);line-height:1.18;letter-spacing:.015em;text-transform:uppercase;text-wrap:balance;box-shadow:3px 3px 0 rgb(0 0 0 / .5)}
 :lang(ar) .ht-b{font-family:var(--f-disp);font-weight:700;text-transform:none;letter-spacing:0;line-height:1.5;font-size:clamp(1.05rem,1rem + .3vw,1.2rem)}
 /* the tail, pointing up into the picture */
 .ht-b::before,.ht-b::after{content:"";position:absolute;bottom:100%;inset-inline-start:26px;border:solid transparent}
@@ -116,7 +116,7 @@
 
 /* the black band: hours pass */
 .ht-night{position:relative;display:grid;place-items:center;min-height:clamp(88px,12vh,140px);margin:clamp(48px,7vw,96px) calc(-1 * var(--gut));background:#000}
-.ht-night p{position:relative;z-index:2;margin:0;padding:4px 10px;background:#E9B949;color:#000;font-family:var(--f-cond);font-weight:900;font-size:var(--fs-small);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-1.5deg)}
+.ht-night p{position:relative;z-index:2;margin:0;padding:var(--s-1) 10px;background:#E9B949;color:#000;font-family:var(--f-cond);font-weight:900;font-size:var(--fs-small);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-1.5deg)}
 :lang(ar) .ht-night p{letter-spacing:0}
 
 /* ---------- the card: the one thing touched ---------- */
@@ -128,7 +128,7 @@
 .ht--js[data-lit="0"] .ht-glow{opacity:1;animation:ht-breathe 2.6s ease-in-out 5}
 @keyframes ht-breathe{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.85)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
 /* the hit area IS the card: no drawn button */
-.ht-touch{position:absolute;z-index:5;left:var(--x);top:var(--y);width:max(56px,20%);aspect-ratio:4/3;transform:translate(-50%,-50%) rotate(-14deg);padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer}
+.ht-touch{position:absolute;z-index:5;left:var(--x);top:var(--y);width:max(56px,20%);aspect-ratio:4/3;transform:translate(-50%,-50%) rotate(-14deg);padding:0;border:0;border-radius:var(--rad-3);background:transparent;cursor:pointer}
 .ht-touch:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .ht--js[data-lit="1"] .ht-touch{cursor:default}
 .ht--js[data-lit="1"] .ht-card .ht-f > img{filter:saturate(1.08) brightness(1.04);transition:filter 1.6s ease}
@@ -143,7 +143,7 @@
 .ht--js[data-lit="0"] .ht-lit-only{display:none}
 
 /* the golden thread: lit, from the card to the end, in the gutters, drawing itself down */
-.ht-thread{position:absolute;z-index:1;left:50%;top:var(--t0,0);width:3px;height:var(--th,0);margin-left:-1.5px;background:linear-gradient(var(--gold),color-mix(in srgb,var(--gold) 70%,#fff) 50%,var(--gold));box-shadow:0 0 10px rgb(233 185 73 / .7),0 0 2px #fff;border-radius:2px;transform-origin:top;transform:scaleY(var(--tp,1));pointer-events:none;display:none}
+.ht-thread{position:absolute;z-index:1;left:50%;top:var(--t0,0);width:3px;height:var(--th,0);margin-left:-1.5px;background:linear-gradient(var(--gold),color-mix(in srgb,var(--gold) 70%,var(--nl-white)) 50%,var(--gold));box-shadow:0 0 10px rgb(233 185 73 / .7),0 0 2px var(--nl-white);border-radius:var(--rad-1);transform-origin:top;transform:scaleY(var(--tp,1));pointer-events:none;display:none}
 .ht--js[data-lit="1"] .ht-thread{display:block}
 
 /* the callback: the sketch comes back in a corner as the camera reaches the stairs */
@@ -156,7 +156,7 @@
 .ht-stamp .ht-mk{width:100%;height:100%;fill:currentColor}
 
 /* the end: the last word, then the ways out */
-.ht-end{position:relative;z-index:2;max-width:var(--col);margin:clamp(80px,12vw,160px) auto 0;padding-top:24px;text-align:center}
+.ht-end{position:relative;z-index:2;max-width:var(--col);margin:clamp(80px,12vw,160px) auto 0;padding-top:var(--s-5);text-align:center}
 .ht-end__fin{margin:0;font-family:var(--f-hand);font-size:clamp(2rem,1.4rem + 3vw,3.4rem);line-height:1.1;color:var(--gold);text-wrap:balance}
 :lang(ar) .ht-end__fin{font-family:var(--f-disp);font-weight:700;line-height:1.4}
 .ht-end__fin.ht-off-only{color:var(--cream);display:none}
@@ -165,11 +165,11 @@
 .ht-end__ways a{color:var(--cream);text-underline-offset:4px}
 
 @media (max-width:599.98px){
-  .ht-says{margin-top:-18px;padding-inline:8px}
+  .ht-says{margin-top:-18px;padding-inline:var(--s-2)}
   .ht-says--top{margin:0 0 -18px}
   .ht-b{padding:10px 14px 9px;max-width:92%}
   .ht-p--over{width:72%;margin-top:14px} /* no overlap on phones: it hid the time box (1) and the balloon of 10 (2026-12-05) */
-  .ht-box{max-width:78%;padding:8px 11px}
+  .ht-box{max-width:78%;padding:var(--s-2) 11px}
   .ht-stamp{width:40px;height:40px}
   .ht-p--tall{max-width:78%;margin-inline-end:18%}
 }
@@ -186,7 +186,7 @@
   .ht-back{gap:0;font-size:0;min-width:44px;justify-content:center}
   .ht-back__a{font-size:1.25rem}
   .ht-nav .st-nav__in > .st-lang{display:none} /* the language waits in the Menu sheet, as below 360px everywhere */
-  .ht-nav .st-nav__in{gap:8px}
+  .ht-nav .st-nav__in{gap:var(--s-2)}
   .ht-back span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
 
@@ -198,10 +198,10 @@
    sits with --gc in the page (hub/src/histoire.html), in reading order. Phones and tablets keep the scroll column. */
 @media (min-width:1100px){
   .ht{--col:1180px;--wide:1180px}
-  .ht-head{max-width:1180px;margin-bottom:48px}
+  .ht-head{max-width:1180px;margin-bottom:var(--s-7)}
   .ht-act{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;max-width:1180px;margin-inline:auto;align-items:start}
   .ht-act + .ht-act{margin-top:72px}
-  .ht-act__t{grid-column:1/-1;max-width:none;margin-bottom:12px}
+  .ht-act__t{grid-column:1/-1;max-width:none;margin-bottom:var(--s-3)}
   .ht-act > .ht-p{grid-column:var(--gc,1/-1);width:auto;max-width:none;margin:0}
   .ht-act > .ht-p--over{align-self:end}
   .ht-act > .ht-p--tall{margin-inline-end:0}
@@ -225,7 +225,7 @@
 .ht-p--face .ht-f::after{display:none}
 .ht-f > img.ht-face__i{position:absolute;inset:6% 6% 0;width:88%;height:94%;object-fit:contain;object-position:50% 100%;mix-blend-mode:multiply}
 .ht-b--o{background:#d9d4ca;border-style:dashed;font-style:italic}
-.ht-tag{position:absolute;z-index:3;bottom:0;inset-inline-end:0;display:flex;align-items:baseline;gap:8px;padding:6px 10px 5px;background:var(--paper);color:#14110D;border:solid #14110D;border-width:2.5px 0 0 2.5px;font-family:var(--f-cond);font-weight:900;font-size:var(--fs-small);letter-spacing:.04em;text-transform:uppercase}
+.ht-tag{position:absolute;z-index:3;bottom:0;inset-inline-end:0;display:flex;align-items:baseline;gap:var(--s-2);padding:6px 10px 5px;background:var(--paper);color:#14110D;border:solid #14110D;border-width:2.5px 0 0 2.5px;font-family:var(--f-cond);font-weight:900;font-size:var(--fs-small);letter-spacing:.04em;text-transform:uppercase}
 [dir="rtl"] .ht-tag{border-width:2.5px 2.5px 0 0}
 .ht-tag--top{top:0;bottom:auto;border-width:0 0 2.5px 2.5px}
 [dir="rtl"] .ht-tag--top{border-width:0 2.5px 2.5px 0}
@@ -236,15 +236,15 @@
 .ht-phone{position:absolute;inset:8% 14%;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:18px 14px;background:#15171b;border:2px solid #34373d;border-radius:26px}
 .ht-phone p{margin:0;font-family:var(--f-body,system-ui),sans-serif;font-size:clamp(.82rem,.78rem + .2vw,.95rem);line-height:1.35}
 .ht-phone__from{color:#8fa0b5;font-weight:700;font-size:.78rem!important}
-.ht-phone__in{align-self:flex-start;max-width:88%;padding:8px 11px;background:#2b2f36;color:#eee;border-radius:14px 14px 14px 4px}
-.ht-phone__out{align-self:flex-end;max-width:80%;padding:8px 11px;background:var(--gold);color:#14110D;font-weight:700;border-radius:14px 14px 4px 14px}
+.ht-phone__in{align-self:flex-start;max-width:88%;padding:var(--s-2) 11px;background:#2b2f36;color:#eee;border-radius:14px 14px 14px 4px}
+.ht-phone__out{align-self:flex-end;max-width:80%;padding:var(--s-2) 11px;background:var(--gold);color:#14110D;font-weight:700;border-radius:14px 14px 4px 14px}
 [dir="rtl"] .ht-phone__in{border-radius:14px 14px 4px 14px}
 [dir="rtl"] .ht-phone__out{border-radius:14px 14px 14px 4px}
 .ht-p--map{max-width:520px}
 .ht-p--map .ht-f{aspect-ratio:4/3;background:#0b0a08}
-.ht-map{position:absolute;inset:12% 10%;background:var(--paper);border-radius:10px;box-shadow:0 0 0 2px #8a6d2a,0 0 46px rgb(233 185 73 / .4);transform:rotate(-3deg)}
+.ht-map{position:absolute;inset:12% 10%;background:var(--paper);border-radius:var(--rad-3);box-shadow:0 0 0 2px #8a6d2a,0 0 46px rgb(233 185 73 / .4);transform:rotate(-3deg)}
 .ht-map svg{width:100%;height:100%;display:block}
-.ht-map__tag{position:absolute;inset-inline-start:4%;bottom:9%;display:flex;flex-direction:column;padding:5px 9px;background:#fff;color:#14110D;border:2px solid #14110D;transform:rotate(-6deg);line-height:1.2}
+.ht-map__tag{position:absolute;inset-inline-start:4%;bottom:9%;display:flex;flex-direction:column;padding:5px 9px;background:var(--nl-white);color:#14110D;border:2px solid #14110D;transform:rotate(-6deg);line-height:1.2}
 .ht-map__tag i{font-style:normal;font-family:var(--f-cond);font-weight:900;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
 .ht-map__tag b{font-family:var(--f-hand);font-weight:400;font-size:clamp(1rem,.9rem + .5vw,1.3rem);color:var(--red)}
 .ht-end__next{margin:22px 0 0;font-family:var(--f-cond);font-weight:900;font-size:clamp(1.05rem,1rem + .4vw,1.3rem);text-transform:uppercase;letter-spacing:.03em}

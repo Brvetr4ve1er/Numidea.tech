@@ -31,12 +31,16 @@
     return fetch('/api/passeport', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), keepalive: !!keepalive, credentials: 'same-origin' })
       .then(function (r) { return r.json().then(function (j) { return r.ok ? j : Promise.reject(j.error || r.status); }, function () { return Promise.reject(r.status); }); });
   }
-  /* take what the server holds better; true when anything here changed */
-  function adopt(server) {
+  /* take what the server holds better (its merge is key by key: api/_passeport.js merge()); true when anything here
+     changed. sent is the snapshot this device sent: a key played on since then (another tab, the page still open) is
+     left as it is now, so a newer value here is never written over. */
+  function adopt(server, sent) {
     var changed = false;
     Object.keys(server || {}).forEach(function (k) {
       if (!SYNC.test(k) || typeof server[k] !== 'string') return;
-      if (ls.getItem(k) !== server[k]) { try { ls.setItem(k, server[k]); changed = true; } catch (e) {} }
+      var now = ls.getItem(k);
+      if (now === server[k] || (sent && now !== (typeof sent[k] === 'string' ? sent[k] : null))) return;
+      try { ls.setItem(k, server[k]); changed = true; } catch (e) {}
     });
     if (changed) { try { sessionStorage.setItem(SENT, sig(keys())); } catch (e) {} }
     return changed;
@@ -50,7 +54,7 @@
     try { was = sessionStorage.getItem(SENT); } catch (e) {}
     if (leaving && was === s) return Promise.resolve(last);
     return call({ op: 'save', code: c, keys: k }, leaving).then(function (j) {
-      var changed = adopt(j.keys);
+      var changed = adopt(j.keys, k);
       try { sessionStorage.setItem(SENT, sig(keys())); } catch (e) {}
       last = { encre: j.encre, rank: j.rank, spent: j.spent, wallet: j.wallet, changed: changed };
       paintAll();
@@ -137,9 +141,11 @@
       have.addEventListener('click', function () { form.hidden = false; inp.focus(); });
       form.addEventListener('submit', function (e) {
         e.preventDefault(); go.disabled = true;
-        call({ op: 'load', code: inp.value }).then(function (j) {
+        // 'save', not 'load': this phone's own progress is merged in key by key, never thrown away
+        var mine = keys();
+        call({ op: 'save', code: inp.value, keys: mine }).then(function (j) {
           try { ls.setItem(KEY, norm(inp.value)); } catch (x) {}
-          adopt(j.keys); count('passeport-load'); say(T.got);
+          adopt(j.keys, mine); count('passeport-load'); say(T.got);
           // the page read the old progress when it loaded: show the restored one, then save the merge
           setTimeout(function () { sync().then(function () { location.reload(); }); }, 600);
         }, function (err) { go.disabled = false; fail(err); inp.focus(); });

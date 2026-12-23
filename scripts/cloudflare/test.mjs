@@ -469,6 +469,15 @@ await t('/api/ through the worker: unknown names are the 404 page, the slash for
   assert.equal(r.status, 405); assert.equal(r.headers.get('allow'), 'POST');
   assert.equal((await call(`${WWW}/api/pay`, { method: 'OPTIONS' })).status, 405);
 });
+/* the Librairie and the contact form ask these at load (assets/passeport.js, app.js): with no D1 bound the worker
+   must say so, never answer the 404 page (2026-12-22) */
+await t('/api/passeport, order, community and contact answer GET with {ready:false} when no database is bound', async () => {
+  for (const n of ['passeport', 'order', 'community', 'contact']) {
+    const r = await call(`${WWW}/api/${n}`);
+    assert.equal(r.status, 200, n);
+    assert.equal((await r.json()).ready, false, n);
+  }
+});
 
 await t('/api/ev: the five events reach Analytics Engine, anything else is a silent 204 that writes nothing', async () => {
   const got = [];

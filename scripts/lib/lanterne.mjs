@@ -709,7 +709,7 @@ ${stFoot(`
     <button type="button" class="st-rchip__b" data-radio-next data-i18n-aria="radio.next" disabled><svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l11 8-11 8zM17 4h3v16h-3z"/></svg></button>
   </div>
   </div>`)}
-<dialog class="zoom" data-lt-zoom-dialog><form method="dialog"><button type="submit" class="btn"><span data-i18n="lant.ui.close"></span></button></form><img alt="" src="${up(ART.plates[plateOf(A, ids[0])].src)}" loading="lazy" data-lt-zoom-img></dialog>
+<dialog class="zoom" data-lt-zoom-dialog data-i18n-aria="lant.ui.zoom"><form method="dialog"><button type="submit" class="btn"><span data-i18n="lant.ui.close"></span></button></form><img alt="" src="${up(ART.plates[plateOf(A, ids[0])].src)}" loading="lazy" data-lt-zoom-img></dialog>
 <script type="application/json" id="hub-radio">${radioJson}</script>
 ${dataBlock(client)}${gameBlock('./#passeport')}
 ${scripts([...(A.app ? ['../app.js'] : []), '../radio.js', '../lanterne.js', ...(MS ? ['../lesson.js'] : []), ...(loPage ? ['../lanterne-objects.js'] : []), ...(GAME ? ['../game.js'] : []), '../../assets/carry.js'])}

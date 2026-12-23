@@ -201,7 +201,6 @@
     if (go.done) return; go.done = 1;
     var run = function () { var s = document.createElement('script'); s.src = url('work-stack.js'); s.async = true; document.head.appendChild(s); };
     var css = function (f) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = url(f); document.head.appendChild(l); return l; };
-    css('home-services.css');   // the service cards' type, the section under it
     var l = css('work-stack.css'); l.onload = l.onerror = run;   // the stack's script after its sheet
   };
   if (/^#w-/.test(location.hash) || !('IntersectionObserver' in window)) return go();
@@ -265,3 +264,14 @@
   if (d.readyState === 'complete') (w.requestIdleCallback || setTimeout)(go, { timeout: 2e3 });
   else w.addEventListener('load', function () { (w.requestIdleCallback || setTimeout)(go, { timeout: 2e3 }); });
 })(document, window, document.currentScript);
+
+/* A Tab that lands on screen (2026-12-22): the pages scroll smoothly, so the Tab after a stop far down (an atlas's last
+   quarter, the bible's back link) lands on a control the running scroll then carries off the top; on screen in the next
+   frame, it holds the page where it is. */
+(function (d, tab) {
+  d.addEventListener('keydown', function (e) { tab = e.key === 'Tab'; }, true);
+  d.addEventListener('focusin', function (e) {
+    var n = e.target; if (!tab || !n.getBoundingClientRect) return; tab = 0;
+    requestAnimationFrame(function () { var r = n.getBoundingClientRect(); if (d.activeElement === n && r.height && r.top >= 0 && r.bottom <= innerHeight) scrollTo({ top: scrollY, behavior: 'instant' }); });
+  }, true);
+})(document, 0);

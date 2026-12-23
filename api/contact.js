@@ -18,11 +18,17 @@
  * `website` is a honeypot (hidden field): filled in means a bot, which gets a receipt and nothing is stored.
  *
  * Brake: 8 messages in 10 minutes and 40 a day per address (Algerian mobile carriers put many phones behind one), counted in D1 on a salted hash of the address (the address
- * itself is never written). Origin: numedialab.dev, the Worker's workers.dev host and its preview hosts, localhost.
+ * itself is never written); without the CONTACT_SALT secret, no hash is stored and the
+ * brake counts in memory. Origin: api/pay.js allowedOrigin (numedialab.dev, ORIGIN_HOSTS and the Worker's preview hosts,
+ * localhost).
  *
  * Optional variables: CONTACT_TO (default the studio address), CONTACT_FROM (default site@notif.numedialab.dev, a domain
- * onboarded to Email Sending), CONTACT_SALT (a secret for the address hash).
+ * onboarded to Email Sending), CONTACT_SALT (a Worker secret for the address hash; unset = no hash stored).
+ * When the studio email is not sent (mail = off or failed), the visitor's receipt asks for the WhatsApp follow-up.
  */
+
+import { allowedOrigin } from './pay.js';
+import { brake } from './_passeport.js';
 
 const STUDIO = 'hamissemedyasser@numedialab.dev';
 const LANGS = ['fr', 'en', 'ar'];
@@ -30,18 +36,6 @@ const LIMIT = { name: 120, email: 200, message: 5000, way: 40, source: 300, page
 const BRAKE = [[10 * 60, 8], [24 * 60 * 60, 40]];  // [seconds, messages] per address (mobile carriers share one: CGNAT)
 const REF_CHARS = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';  // no 0/O, 1/I/L: read aloud on WhatsApp
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
-
-const allowedOrigin = (o) => {
-  if (!o) return false;
-  try {
-    const h = new URL(o).hostname.toLowerCase();
-    const own = (process.env.ORIGIN_HOSTS || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
-    return h === 'www.numedialab.dev' || h === 'numedialab.dev' || h === 'localhost' || h === '127.0.0.1'
-      || own.includes(h)
-      // a preview version of the same Worker: <version>-numidea-tech.<account>.workers.dev
-      || own.some((x) => x.endsWith('.workers.dev') && h.endsWith('-' + x));
-  } catch { return false; }
-};
 
 // one line of text: no control characters, collapsed to the field's length
 const line = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);
@@ -82,8 +76,13 @@ export function makeRef(now = new Date()) {
   return `NL-${d}-${[...r].map((x) => REF_CHARS[x % REF_CHARS.length]).join('')}`;
 }
 
+// the address hash needs a secret salt (CONTACT_SALT, a Worker secret): a salt written in this file would let anyone
+// with the table walk the hashes back to addresses. Without the secret nothing is hashed: ip_hash stays empty and the
+// brake below counts in memory instead (per isolate, the address never written anywhere).
+const memoryBrake = BRAKE.map(([secs, max]) => [secs, brake(max, secs * 1000)]);
 async function hashIp(ip) {
-  const salt = process.env.CONTACT_SALT || 'numidea-contact-2026';
+  const salt = process.env.CONTACT_SALT;
+  if (!salt) return null;
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + '|' + ip));
   return [...new Uint8Array(buf)].slice(0, 16).map((x) => x.toString(16).padStart(2, '0')).join('');
 }
@@ -106,16 +105,16 @@ export function studioMail(m, ref) {
 }
 
 const RECEIPT = {
-  fr: { title: 'Message reçu', body: 'Votre message est bien arrivé au studio. On vous répond le jour ouvré suivant, du dimanche au jeudi.', ref: 'Votre reçu', back: 'Revenir au site', err: 'Le message n’est pas parti. Écrivez-nous sur WhatsApp : +213 672 41 25 78.' },
-  en: { title: 'Message received', body: 'Your message reached the studio. We reply the next working day, Sunday to Thursday.', ref: 'Your receipt', back: 'Back to the site', err: 'The message did not go through. Write to us on WhatsApp: +213 672 41 25 78.' },
-  ar: { title: 'وصلت رسالتك', body: 'وصلت رسالتك إلى الاستوديو. نردّ عليك في يوم العمل التالي، من الأحد إلى الخميس.', ref: 'رقم الوصل', back: 'العودة إلى الموقع', err: 'لم تُرسل الرسالة. راسلنا على واتساب: ‎+213 672 41 25 78.' },
+  fr: { title: 'Message reçu', body: 'Votre message est bien arrivé au studio. On vous répond le jour ouvré suivant, du dimanche au jeudi.', ref: 'Votre reçu', back: 'Revenir au site', quiet: 'Le studio n’a pas encore été prévenu : envoyez ce reçu sur WhatsApp (+213 672 41 25 78) pour qu’il le voie tout de suite.', err: 'Le message n’est pas parti. Écrivez-nous sur WhatsApp : +213 672 41 25 78.' },
+  en: { title: 'Message received', body: 'Your message reached the studio. We reply the next working day, Sunday to Thursday.', ref: 'Your receipt', back: 'Back to the site', quiet: 'The studio has not been notified yet: send this receipt on WhatsApp (+213 672 41 25 78) so it sees it right away.', err: 'The message did not go through. Write to us on WhatsApp: +213 672 41 25 78.' },
+  ar: { title: 'وصلت رسالتك', body: 'وصلت رسالتك إلى الاستوديو. نردّ عليك في يوم العمل التالي، من الأحد إلى الخميس.', ref: 'رقم الوصل', back: 'العودة إلى الموقع', quiet: 'لم يصل إشعار إلى الاستوديو بعد: أرسل رقم الوصل على واتساب (‎+213 672 41 25 78) ليراه فورًا.', err: 'لم تُرسل الرسالة. راسلنا على واتساب: ‎+213 672 41 25 78.' },
 };
 
-function receiptPage(lang, ref) {
+function receiptPage(lang, ref, mailed = true) {
   const t = RECEIPT[lang] || RECEIPT.fr, home = lang === 'fr' ? '/' : `/${lang}/`;
   return `<!DOCTYPE html><html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(ref ? t.title : 'Numedia Labs')}</title>`
     + '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0b09;color:#f3ead8;font:17px/1.6 system-ui,sans-serif}main{max-width:32rem;padding:2rem}b{display:block;font:700 1.6rem/1.2 ui-monospace,monospace;color:#e9c46a;margin:.3rem 0 1rem;direction:ltr}a{color:#e9c46a}</style></head><body><main>'
-    + (ref ? `<h1>${esc(t.title)}</h1><p>${esc(t.body)}</p><p>${esc(t.ref)}</p><b>${esc(ref)}</b>` : `<p>${esc(t.err)}</p>`)
+    + (ref ? `<h1>${esc(t.title)}</h1><p>${esc(t.body)}</p><p>${esc(t.ref)}</p><b>${esc(ref)}</b>` + (mailed ? '' : `<p>${esc(t.quiet)}</p>`) : `<p>${esc(t.err)}</p>`)
     + `<p><a href="${home}#contact">${esc(t.back)}</a></p></main></body></html>`;
 }
 
@@ -138,16 +137,19 @@ export default async function handler(req, res) {
     if (!raw.page) raw.page = path;
   }
   const { out: m, errors } = clean(raw);
-  const page = (status, ref) => { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.status(status); res.write(receiptPage(m.lang, ref)); return res.end(); };
+  const page = (status, ref, mailed) => { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.status(status); res.write(receiptPage(m.lang, ref, mailed)); return res.end(); };
 
   // a bot that filled the hidden field: a receipt, and nothing stored or mailed
   if (line(raw.website, 200)) { const ref = makeRef(); return asPage ? page(200, ref) : res.status(200).json({ ok: true, ref, mail: 'sent' }); }
   if (errors.length) return asPage ? page(400, null) : res.status(400).json({ error: 'fields', fields: errors });
   if (!db) return asPage ? page(503, null) : res.status(503).json({ error: 'offline' });
 
-  const ipHash = await hashIp(String(req.headers['x-real-ip'] || 'unknown'));
+  const ip = String(req.headers['x-real-ip'] || 'unknown'), ipHash = await hashIp(ip);
+  if (!ipHash) {
+    for (const [secs, over] of memoryBrake) if (over(ip)) { res.setHeader('Retry-After', String(secs)); return asPage ? page(429, null) : res.status(429).json({ error: 'busy' }); }
+  }
   try {
-    for (const [secs, max] of BRAKE) {
+    for (const [secs, max] of ipHash ? BRAKE : []) {
       const since = new Date(Date.now() - secs * 1000).toISOString();
       const row = await db.prepare('SELECT COUNT(*) AS n FROM contact_messages WHERE ip_hash = ? AND created_at > ?').bind(ipHash, since).first();
       if (row && row.n >= max) { res.setHeader('Retry-After', String(secs)); return asPage ? page(429, null) : res.status(429).json({ error: 'busy' }); }
@@ -177,8 +179,10 @@ export default async function handler(req, res) {
       } catch (e) { mail = 'failed'; mailError = String((e && (e.code || e.message)) || 'error').slice(0, 200); }
     }
     await db.prepare('UPDATE contact_messages SET mail = ?, mail_error = ? WHERE ref = ?').bind(mail, mailError, ref).run();
+    // not mailed: a line the dashboard's log search finds (« contact-unmailed »), so a stored message is not left unread
+    if (mail !== 'sent') console.log('contact-unmailed ' + JSON.stringify({ ref, mail, mailError }));
     console.log('contact ' + JSON.stringify({ ref, lang: m.lang, way: m.way, mail, mailError }));
-    return asPage ? page(200, ref) : res.status(200).json({ ok: true, ref, mail });
+    return asPage ? page(200, ref, mail === 'sent') : res.status(200).json({ ok: true, ref, mail });
   } catch (e) {
     console.log('contact-error ' + String((e && e.message) || e).slice(0, 200));
     return asPage ? page(500, null) : res.status(500).json({ error: 'store' });
