@@ -520,6 +520,17 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
+    // the lamp by day: a raised block waits dim and is lit once, when its top is a fifth of a screen up
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      var lamp = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var up = e.isIntersecting && e.target.classList.contains('dim');
+          if (e.isIntersecting) { lamp.unobserve(e.target); e.target.classList.remove('dim'); if (up) e.target.classList.add('lamp-on'); }
+          else if (e.boundingClientRect.top > innerHeight) e.target.classList.add('dim');
+        });
+      }, { rootMargin: '0px 0px -20% 0px' });
+      document.querySelectorAll('.preview,.founder-card,.faq-item').forEach(function (el) { lamp.observe(el); });
+    }
     // reveal-on-scroll
     function revealNow(el) {
       if (el.classList.contains('in')) return;

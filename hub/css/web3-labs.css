@@ -1,7 +1,7 @@
 /* the labs of the web3 course in nine modules (hub/lanterne/web3-modules.html, hub/web3x.js).
    Cut from hub/style.css (2026-11-30); loads after it, on the pages scripts/lib/studio-sheets.mjs names. */
 /* the lab's place: a still figure until hub/web3x.js wires it (the placeholder says the lab is coming) */
-.st-wlab{margin:0;display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow-s);min-width:0}
+.st-wlab{margin:0;display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow-s);min-width:0;border-radius:var(--cut-s) 0;corner-shape:bevel}
 .st-wlab__h{font-family:var(--f-disp);font-weight:800;font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.2}
 .st-wlab__ph{display:flex;align-items:center;gap:14px;min-block-size:120px;padding:14px;border:2px dashed var(--line);background:repeating-linear-gradient(-45deg,transparent 0 10px,rgb(147 127 107 / .12) 10px 12px)}
 .st-wlab__ph p{margin:0;max-width:60ch;font-size:var(--t-small);line-height:1.5;color:var(--muted)}
@@ -234,7 +234,7 @@ html.js .st-routes.is-live .st-routes__t tbody tr:not(.is-on){display:none}
 /* 3.2 · bip39, the key tree, the account contract */
 .st-b39__warn{padding:10px var(--s-3);background:var(--ink);color:var(--cream);border-inline-start:6px solid var(--red);font-weight:600;font-size:var(--t-small);line-height:1.5}
 .st-b39__words{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
-.st-b39__chip{display:grid;grid-template-columns:auto 1fr;gap:0 6px;inline-size:100%;min-block-size:44px;padding:6px var(--s-2);background:var(--white);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--shadow-s);font:inherit;font-size:var(--fs-label);text-align:start;cursor:pointer}
+.st-b39__chip{display:grid;grid-template-columns:auto 1fr;gap:0 6px;inline-size:100%;min-block-size:44px;padding:6px var(--s-2);background:var(--white);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--shadow-s);font:inherit;font-size:var(--fs-label);text-align:start;cursor:pointer;border-radius:var(--cut-s) 0;corner-shape:bevel}
 .st-b39__chip:disabled{cursor:default}
 .st-b39__chip[aria-expanded="true"]{background:var(--cream);box-shadow:none;transform:translate(3px,3px)}
 .st-b39__n{font-family:var(--f-mono);font-size:var(--fs-label);color:var(--muted)}
@@ -258,7 +258,7 @@ html.js .st-routes.is-live .st-routes__t tbody tr:not(.is-on){display:none}
 .st-tree__l li.is-pub::before,.st-tree__l li.is-pub::after{border-color:var(--teal)}
 .st-tree__k{display:inline-flex;align-items:center;gap:6px;padding:3px var(--s-2);background:var(--white);border:2px solid var(--ink);font-size:var(--fs-label)}
 .st-tree__l li.is-pub > .st-tree__k{border-color:var(--teal);background:var(--cream)}
-.st-tree__xpub{box-shadow:var(--drop-3) var(--drop-3) 0 var(--teal)}
+.st-tree__xpub{box-shadow:var(--cast-s)}
 .st-tree__tag{margin-inline-start:var(--s-2);font-family:var(--f-mono);font-size:var(--fs-label);color:var(--teal-text)}
 .st-tree__cap{font-size:var(--t-small);color:var(--teal-text)}
 .st-aa__l,.st-ens__look,.st-msig__steps{list-style:decimal}
@@ -956,7 +956,7 @@ html.js .st-trap.is-live[data-tab="0"] [data-p="0"],html.js .st-trap.is-live[dat
 /* the deep line in a buyer stop, the bridge at a module's end */
 .st-crs__deeper{margin:0;font-size:var(--t-small);line-height:1.4}
 .st-crs__deeper a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal-text);font-weight:600;text-underline-offset:3px}
-.st-bridge{display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-4) 18px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--shadow-s)}
+.st-bridge{display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-4) 18px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--shadow-s);border-radius:var(--cut-s) 0;corner-shape:bevel}
 .st-bridge p{margin:0}
 .st-bridge .st-crs__to{align-self:flex-start}
 .st-bridge__ask{font-weight:700}

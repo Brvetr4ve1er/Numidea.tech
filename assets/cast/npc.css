@@ -4,7 +4,7 @@
 /* ---- the game menu's big Yasser as a talking NPC (npc.js, 2026-11-28; the menu is the Studio's first screen) ---- */
 .npc-hit{position:absolute;z-index:4;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:40% 40% 12px 12px}
 .npc-hit:focus-visible{outline:3px dashed var(--paper);outline-offset:4px}
-.npc-cue{position:absolute;left:62%;top:-6px;padding:6px 10px 6px 24px;background:var(--ink);color:var(--paper);border:2px solid var(--paper);box-shadow:4px 4px 0 var(--red);font:500 13px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateY(8px) rotate(-4deg);transition:opacity var(--d2,167ms) linear,transform var(--d3,250ms) var(--out,ease-out);pointer-events:none}
+.npc-cue{position:absolute;left:62%;top:-6px;padding:6px 10px 6px 24px;background:var(--ink);color:var(--paper);border:2px solid var(--paper);box-shadow:var(--cast-s);font:500 13px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateY(8px) rotate(-4deg);transition:opacity var(--d2,167ms) linear,transform var(--d3,250ms) var(--out,ease-out);pointer-events:none;border-radius:var(--cut-s) 0;corner-shape:bevel}
 .npc-cue::before{content:'';position:absolute;left:9px;top:50%;margin-top:-5px;border:5px solid transparent;border-left:7px solid var(--red);border-right:0}
 .npc-hit.cue .npc-cue,.npc-hit:focus-visible .npc-cue{opacity:1;transform:rotate(-4deg)}
 .nl-menu.npc-talking .npc-cue{opacity:0}
@@ -42,9 +42,9 @@
 /* the dialogue box takes the place of the menu's text box, in that box's own place (menu.css sets it per layout) */
 .nl-say.npc-on .nl-say-in{display:none}
 .nl-say.npc-on{--hr:-1deg}
-.npc-dlg{position:relative;display:grid;grid-template-columns:112px 1fr;gap:16px;padding:16px 18px 14px;background:var(--ink);color:var(--paper);border:3px solid var(--paper);box-shadow:8px 8px 0 var(--red);outline:0;text-transform:none}
+.npc-dlg{position:relative;display:grid;grid-template-columns:112px 1fr;gap:16px;padding:16px 18px 14px;background:var(--ink);color:var(--paper);border:3px solid var(--paper);box-shadow:var(--cast-l);outline:0;text-transform:none;border-radius:var(--cut) 0;corner-shape:bevel}
 .npc-dlg[hidden]{display:none}
-.npc-por{position:relative;width:112px;height:107px;align-self:start;background:var(--red-deep);border:3px solid var(--paper);box-shadow:4px 4px 0 var(--red);overflow:hidden;transform:rotate(-3deg)}
+.npc-por{position:relative;width:112px;height:107px;align-self:start;background:var(--red-deep);border:3px solid var(--paper);box-shadow:var(--cast-s);overflow:hidden;transform:rotate(-3deg);border-radius:var(--cut-s) 0;corner-shape:bevel}
 /* the portrait is the dock's own sprite (yasser.webp, the de-sticked head rig: one Yasser on every screen, BRAND.md); --x = the
    rig frame (npc.js face()), so it blinks and talks with the real drawings */
 .npc-face{position:absolute;inset:0;background:url(yasser.webp) calc(var(--x,0) * 100% / 12) 0/1300% 100% no-repeat}
@@ -111,7 +111,7 @@
 .rm-cap{position:absolute;left:0;bottom:0;padding:3px 8px;background:var(--paper);color:var(--ink);font:500 12px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-2deg)}
 [dir=rtl] .rm-cap{left:auto;right:0;letter-spacing:0;text-transform:none;font-family:'NL Arabic',var(--font-ar-body,system-ui),sans-serif;font-weight:700;font-size:13px}
 /* travaux */
-.rm-win{position:absolute;left:4px;top:4px;width:262px;height:158px;background:var(--paper);border:2px solid var(--paper);box-shadow:5px 5px 0 var(--red);overflow:hidden;transform:rotate(-1.5deg)}
+.rm-win{position:absolute;left:4px;top:4px;width:262px;height:158px;background:var(--paper);border:2px solid var(--paper);box-shadow:var(--cast-m);overflow:hidden;transform:rotate(-1.5deg);border-radius:var(--cut) 0;corner-shape:bevel}
 .rm-bar{display:flex;align-items:center;gap:4px;height:16px;padding:0 6px;background:var(--paper-2)}
 .rm-bar i{width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.5}
 .rm-url{margin-inline-start:8px;padding:0 8px;border-radius:6px;background:var(--paper);color:var(--ink);font:500 12px/14px var(--mono);white-space:nowrap}
@@ -123,7 +123,7 @@
 .r-travaux .rm-cap{left:auto;right:0;bottom:4px}
 [dir=rtl] .r-travaux .rm-cap{right:auto;left:0}
 /* tarifs */
-.rm-receipt{position:absolute;left:24px;top:0;width:186px;padding:10px 12px 14px;background:var(--paper);color:var(--ink);font:500 12px/1.5 var(--mono);box-shadow:4px 4px 0 var(--red);-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 6px) no-repeat,conic-gradient(from 135deg at 50% 0,#000 90deg,transparent 0) bottom/10px 6px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 6px) no-repeat,conic-gradient(from 135deg at 50% 0,#000 90deg,transparent 0) bottom/10px 6px repeat-x}
+.rm-receipt{position:absolute;left:24px;top:0;width:186px;padding:10px 12px 14px;background:var(--paper);color:var(--ink);font:500 12px/1.5 var(--mono);box-shadow:var(--cast-s);-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 6px) no-repeat,conic-gradient(from 135deg at 50% 0,#000 90deg,transparent 0) bottom/10px 6px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 6px) no-repeat,conic-gradient(from 135deg at 50% 0,#000 90deg,transparent 0) bottom/10px 6px repeat-x}
 .rm-rh{display:block;margin-bottom:6px;padding-bottom:4px;border-bottom:1px dashed var(--ink);font-weight:700;letter-spacing:.04em}
 .rm-rl{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted rgba(33,30,27,.4)}
 .rm-ok{flex:none;width:5px;height:9px;margin:2px 3px 0;border:solid var(--red-text);border-width:0 2px 2px 0;transform:rotate(40deg)}
@@ -136,7 +136,7 @@
 [dir=rtl] .rm-receipt{left:auto;right:30px}[dir=rtl] .rm-stamp{right:auto;left:6px;letter-spacing:0;font-family:'NL Arabic',var(--font-ar-body,system-ui),sans-serif}
 /* lanterne */
 .rm-fan{position:absolute;left:50%;top:6px;width:0;height:130px}
-.rm-book{position:absolute;left:-44px;top:0;width:88px;max-width:none;height:auto;border:2px solid var(--paper);box-shadow:4px 4px 0 var(--ink);transform-origin:50% 120%}
+.rm-book{position:absolute;left:-44px;top:0;width:88px;max-width:none;height:auto;border:2px solid var(--paper);box-shadow:var(--cast-s);transform-origin:50% 120%;border-radius:var(--cut-s) 0;corner-shape:bevel}
 .rm-book:nth-child(1){--r:-16deg;--x:-62px}.rm-book:nth-child(2){--r:0deg;--x:0px;z-index:1}.rm-book:nth-child(3){--r:16deg;--x:62px}
 .rm-book{transform:translateX(var(--x)) rotate(var(--r))}
 .rm-fan.open .rm-book{animation:rmFan 500ms cubic-bezier(.34,1.56,.64,1) both}
@@ -159,7 +159,7 @@
 .rm-dots i.on{background:var(--red)}
 [dir=rtl] .rm-dots{right:auto;left:0}
 /* contact */
-.rm-phone{position:absolute;right:16px;top:0;width:150px;height:150px;padding:0 6px;background:#141110;border:3px solid var(--paper);border-radius:14px 14px 0 0;box-shadow:5px 5px 0 var(--red);overflow:hidden}
+.rm-phone{position:absolute;right:16px;top:0;width:150px;height:150px;padding:0 6px;background:#141110;border:3px solid var(--paper);border-radius:14px 14px 0 0;box-shadow:var(--cast-m);overflow:hidden}
 .rm-ptop{display:flex;align-items:center;gap:6px;margin:0 -6px 6px;padding:6px 8px;background:var(--red);color:var(--paper);font:700 12px/1 Geist,system-ui,sans-serif}
 .rm-av{width:16px;height:16px;border-radius:50%;background:var(--paper)}
 .rm-msgs{display:flex;flex-direction:column;gap:6px}

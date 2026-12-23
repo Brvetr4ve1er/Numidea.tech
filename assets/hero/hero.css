@@ -50,7 +50,7 @@ main.wrap>section.nh>.offer-body{margin-top:var(--s-4)}
 main.wrap>section.nh .offer-lede{color:var(--nl-muted);font-size:var(--t-body,16px);line-height:1.5;margin:0}
 main.wrap>section.nh .offer-who{display:none}
 main.wrap>section.nh .offer-cta{margin-top:var(--s-5);gap:var(--s-1)}
-main.wrap>section.nh .offer-cta .btn-primary{max-width:100%;white-space:normal;text-wrap:balance;background:var(--nl-red);color:var(--nl-cream);border:2px solid var(--nl-ink);border-radius:0;box-shadow:var(--drop-4) var(--drop-4) 0 var(--nl-ink)}
+main.wrap>section.nh .offer-cta .btn-primary{max-width:100%;white-space:normal;text-wrap:balance;background:var(--nl-red);color:var(--nl-cream);border:2px solid var(--nl-ink);border-radius:0;box-shadow:var(--cast-s)}
 /* WhatsApp stays a way in, but a quiet one: red belongs to the one button */
 main.wrap>section.nh .offer-cta .wa-link{background:none;border:0;box-shadow:none;color:var(--nl-ink);text-decoration:underline;text-underline-offset:4px}
 main.wrap>section.nh .offer-cta .wa-link>span:last-child{margin-inline-start:calc(-1*var(--card-pad))}   /* the words start on the column, the target keeps its padding */
@@ -66,7 +66,7 @@ main.wrap>section.nh .hp-proof .pc::before{background:var(--nl-red);box-shadow:n
 
 /* the project frame: a flat ink frame round one finished home page */
 .nt{position:absolute;z-index:5;right:0;top:calc(var(--nav-h) + 136px);width:37%;direction:ltr}
-.nt-ch{position:relative;display:flex;gap:var(--s-2);padding:var(--s-4);border:2px solid var(--nl-ink);background:var(--nl-ink);box-shadow:var(--drop-8) var(--drop-8) 0 color-mix(in srgb,var(--nl-ink) 28%,transparent)}
+.nt-ch{position:relative;display:flex;gap:var(--s-2);padding:var(--s-4);border:2px solid var(--nl-ink);background:var(--nl-ink);box-shadow:var(--cast-l)}
 .nt-crt{position:relative;flex:1;aspect-ratio:6/5;overflow:hidden}
 .nt-boot{position:absolute;inset:0;display:flex;flex-direction:column;color:var(--nl-cream);font:600 12px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
 html[lang="ar"] .nt-boot{font-size:13px}
@@ -85,7 +85,7 @@ html[lang="ar"] main.wrap>section.nh{--nh-cond:"Archivo Condensed Hero","Archivo
 /* the letter, on the Aperçu card: folded once, sealed with the N in red wax; its contract (.nh-inv) waits in assets/hero/hero-motion.css */
 .nh-letter{--seal-room:112px;position:relative;z-index:1;max-width:520px;padding:var(--s-4);color:var(--nl-ink);
   background:linear-gradient(transparent calc(50% - 1px),color-mix(in srgb,var(--nl-line) 30%,transparent) 50%,transparent calc(50% + 1px)),var(--nl-cream);
-  border:2px solid var(--nl-ink);box-shadow:inset 0 4px 0 var(--nl-red),var(--drop-8) var(--drop-8) 0 var(--nl-ink);transform:rotate(-1deg)}
+  border:2px solid var(--nl-ink);box-shadow:inset 0 4px 0 var(--nl-red),var(--cast-l);transform:rotate(-1deg)}
 .nh-lk,.nh-lm{margin:0;font:var(--t-label)/1.5 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--nl-muted)}
 .nh-letter>.nh-lk,.nh-letter>.nh-lg,.nh-letter>.nh-lm{padding-inline-end:var(--seal-room)}
 .nh-lg{margin:6px 0;font:900 20px/1 var(--f-cond);text-transform:uppercase}

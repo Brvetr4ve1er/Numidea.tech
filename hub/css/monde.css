@@ -72,11 +72,11 @@
   .st-ls__tab img{display:none}
 }
 @media (hover:hover) {
-  .st-ls__a:not(.is-right):not(.is-wrong):not(:disabled):hover{background:var(--paper);box-shadow:var(--drop-4) var(--drop-4) 0 var(--red)}
+  .st-ls__a:not(.is-right):not(.is-wrong):not(:disabled):hover{background:var(--paper);box-shadow:var(--cast-s)}
 }
 .st-ls__ask{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:var(--t-body);line-height:1.35}
 .st-ls__as{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px var(--s-3);padding:0 3px 3px 0}
-.st-ls__a{min-height:48px;padding:10px 14px;border:2px solid var(--ink);background:var(--white);color:var(--ink);box-shadow:var(--drop-3) var(--drop-3) 0 var(--ink);font-family:var(--f-body);font-size:var(--t-small);line-height:1.3;text-align:start;cursor:pointer;transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter)}
+.st-ls__a{min-height:48px;padding:10px 14px;border:2px solid var(--ink);background:var(--white);color:var(--ink);box-shadow:var(--cast-s);font-family:var(--f-body);font-size:var(--t-small);line-height:1.3;text-align:start;cursor:pointer;transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter)}
 .st-ls__a.is-right{background:var(--teal);color:var(--cream);box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
 .st-ls__a.is-wrong{background:var(--paper);border-style:dashed;box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
 .st-ls__fb{min-height:1.5em;font-size:var(--t-small);line-height:1.45}
@@ -121,7 +121,7 @@
 }
 /* 07 · MERCURY: the same plate, a portrait reel for the clip and a strip of five key frames */
 .st-proj--film .st-proj__body{grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:center;justify-content:center}
-.st-proj__reel{min-width:0;border:2px solid var(--ink);border-radius:var(--rad-2);overflow:hidden;background:var(--ink);box-shadow:var(--drop-6) var(--drop-6) 0 var(--red)}
+.st-proj__reel{min-width:0;border:2px solid var(--ink);border-radius:var(--rad-2);overflow:hidden;background:var(--ink);box-shadow:var(--cast-m)}
 .st-proj__reel video{display:block;width:100%;height:auto;aspect-ratio:540/946;background:var(--ink)}
 /* (world-23) MERCURY's film is the reel's press-to-play tile: inside the film's frame it draws no second frame; the play
    mark is a large centred triangle on a dark disc, both gone while it plays */
@@ -221,7 +221,7 @@
   .st-be__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .st-story__in{display:flex;flex-direction:column;gap:clamp(40px,5vw,72px);padding:clamp(16px,2.4vw,32px)}
-.st-story__cover{position:relative;display:block;border:2px solid var(--ink);box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink);background:var(--floor);color:var(--cream);text-decoration:none}
+.st-story__cover{position:relative;display:block;border:2px solid var(--ink);box-shadow:var(--cast-m);background:var(--floor);color:var(--cream);text-decoration:none}
 .st-story__cover img{display:block;width:100%;height:auto}
 .st-story__go{position:absolute;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);padding:10px var(--s-4);background:var(--ink);border:2px solid var(--cream);font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h3);line-height:1;text-transform:uppercase}
 [dir="rtl"] .st-story__go{left:auto;right:clamp(12px,2vw,24px)}
@@ -291,10 +291,10 @@ figure.st-tile{margin:0}
   .st-diary__modes{gap:10px}
 }
 .st-diary__end{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:36px clamp(24px,4vw,56px);margin-top:clamp(36px,4vw,56px)}
-.st-diary__end .st-founder__floor{margin-inline:0;box-shadow:var(--drop-6) var(--drop-6) 0 rgba(0,0,0,.45)}
+.st-diary__end .st-founder__floor{margin-inline:0;box-shadow:var(--cast-m)}
 .st-diary__end .st-founder__floorl{background:var(--cream);color:var(--ink);border:2px solid var(--ink)}
 .st-diary__end .st-polas{flex:1 1 380px;max-width:560px;margin-top:0;padding-bottom:6px}
-.st-diary__end .st-pola{box-shadow:var(--drop-6) var(--drop-6) 0 rgba(0,0,0,.45);color:var(--ink)}
+.st-diary__end .st-pola{box-shadow:var(--cast-m);color:var(--ink)}
 /* the diary is night, the polaroid is paper: its caption in ink, not the section's cream (2026-11-24) */
 @media (min-width:960px) {
   .st-diary__head{position:relative;background:var(--nl-navy);min-height:0}
@@ -314,7 +314,7 @@ figure.st-tile{margin:0}
 .st-founder__floor .st-actor{margin-bottom:-2px}
 :lang(ar) .st-founder__floorl{letter-spacing:0}
 .st-polas{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;padding-bottom:var(--s-5)}
-.st-pola{flex:1 1 200px;padding:var(--s-2) var(--s-2) 10px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--drop-4) var(--drop-4) 0 rgba(33,30,27,.3)}
+.st-pola{flex:1 1 200px;padding:var(--s-2) var(--s-2) 10px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--cast-s)}
 .st-pola--l{transform:rotate(-2.5deg)}
 .st-pola--r{transform:rotate(2deg)}
 .st-pola img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
@@ -331,7 +331,7 @@ figure.st-tile{margin:0}
 :lang(ar) .st-start__l b{letter-spacing:0}
 .st-start__l > span{display:block}
 /* W1: the crew on the ledge (2026-11-19), a cream plate in an ink frame with the hard shadow; its file is 830 px, so never wider than 415 */
-.st-start__crew{margin:0;justify-self:start;inline-size:100%;max-inline-size:415px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--drop-6) var(--drop-6) 0 rgb(0 0 0 / .55)}
+.st-start__crew{margin:0;justify-self:start;inline-size:100%;max-inline-size:415px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--cast-m)}
 .st-start__crew img{display:block;inline-size:100%;block-size:auto;object-fit:cover;object-position:50% 100%}
 /* wide screens: the three layers stacked at the start, the crew beside them at the end (2026-11-20: under the three
    columns it sat alone with 830 px of empty navy to its side) */
@@ -460,7 +460,7 @@ figure.st-tile{margin:0}
 }
 @media (max-width:599px) {
   .st-reel{grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
-  .st-reel__b{box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink)}
+  .st-reel__b{box-shadow:var(--cast-m)}
 }
 /* six links here (three sets of lessons, the services, the radio, the Studio): a label never breaks in two, and the kana waits for the width that holds it */
 .st-manual .st-nav__links a,.st-monde .st-nav__links a,.st-fab .st-nav__links a{white-space:nowrap}
@@ -549,7 +549,7 @@ figure.st-tile{margin:0}
   .st-scene:has(.st-scene__more[open]) .st-scene__who{transform:translateY(-6px) rotate(-2deg)}
 }
 /* the character's line: a speech card in ink; red is the voice, as a rule at inline-start (red on ink is 2.66:1, too low for the name) */
-.st-scene__line{position:relative;z-index:2;margin:-30px 14px 0 auto;inline-size:min(80%,30em);padding:11px 14px;background:var(--ink);color:var(--cream);border-inline-start:3px solid var(--red);box-shadow:var(--drop-3) var(--drop-3) 0 var(--red);font-size:var(--t-card);line-height:1.4}
+.st-scene__line{position:relative;z-index:2;margin:-30px 14px 0 auto;inline-size:min(80%,30em);padding:11px 14px;background:var(--ink);color:var(--cream);border-inline-start:3px solid var(--red);box-shadow:var(--cast-s);font-size:var(--t-card);line-height:1.4}
 .st-scene--start .st-scene__line{margin-inline:14px auto}
 /* the box never overlaps the plate by more than its floor band (--g, 7cqw of the figure): a character standing on the
    floor keeps its feet on a narrow plate */
@@ -917,3 +917,5 @@ html.js .st-chap:not(.is-on),html.js .st-nojs{display:none}
   .st-proj--film .st-proj__copy{justify-content:center}
   .st-proj__crew{grid-column:auto;grid-template-columns:minmax(0,1fr);align-content:space-between}
 }
+.st-reel__b,.st-story__cover,.st-founder__floor,.st-start,.st-start__crew,.st-scene,.st-scene__plate,.st-track,.st-fabrefs__card,.st-chap__pic img{border-radius:var(--cut) 0;corner-shape:bevel}
+.st-ls__a,.st-tlab,.st-fabend__list li,.st-chaps__buy{border-radius:var(--cut-s) 0;corner-shape:bevel}

@@ -36,7 +36,7 @@ export const CONTRACT = [
   // 2026-11-27: the engraving's three layers (vista-far/-mid/-near) left with
   // the engraving; the contract grew for the hard-edge language (the Studio's
   // sibling): a panel's edge, its hard drop, the line-work, the dark console
-  'edge', 'drop', 'trace', 'console',
+  'edge', 'edge-lit', 'edge-shade', 'drop', 'trace', 'console',
   // surfaces
   'nav-glass', 'glass', 'field-bg', 'field-border',
   // type (the wordmark is drawn, scripts/lib/wordmark.mjs: no logo face)
