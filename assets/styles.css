@@ -5284,7 +5284,7 @@ html[dir="rtl"] .navbar .hx-tick{letter-spacing:.04em}
 .navbar .hx-tick b{font-weight:500;color:var(--nl-on-dark)}
 .navbar .hx-tick i{display:inline-block;width:.45em;height:.45em;background:var(--ha)}
 @media (max-width:1099px){.navbar .hx-tick{display:none}}
-.navbar .hx-sweep{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.navbar .hx-sweep{position:absolute;inset:0;z-index:1;overflow:clip;pointer-events:none}
 .navbar .hx-sweep::before{content:"";position:absolute;inset:0 auto 0 0;width:22%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--nl-hud-cyan) 7%,transparent) 45%,color-mix(in srgb,var(--nl-amber) 12%,transparent) 55%,transparent);mix-blend-mode:screen;transform:translateX(-110%);animation:hx-sweep 3s cubic-bezier(.5,0,.5,1) 2s 1 both}
 @keyframes hx-sweep{0%{transform:translateX(-110%)}33%,100%{transform:translateX(560%)}}
 .navbar .logo .wm-t{animation:hx-gl 1s steps(1) 4s 1}
