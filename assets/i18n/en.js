@@ -19,7 +19,7 @@ var I18N = {
   'meta.ogAlt': 'Numedia Labs — “Your site, before you pay.” The Preview: your homepage before you pay, over an engraving of the Arch of Trajan at Timgad',
   'nav.about': 'Free Preview', 'nav.services': 'Services', 'nav.work': 'Work',
   'nav.team': 'Founder', 'nav.faq': 'FAQ', 'nav.contact': 'Contact',
-  'offer.kicker': 'Website design\u00a0· Bordj\u00a0Bou\u00a0Arréridj, Algeria',
+  'offer.kicker': 'Website design <span class="k2">Bordj\u00a0Bou\u00a0Arréridj, Algeria</span>',
   'offer.title': 'See your homepage <em>before you pay.</em>',
   'offer.lede': 'Before you pay anything, we build your new site’s homepage with your own content in 5 working days.<span class="offer-who"> Yasser Hamisse, founder, designs, codes and delivers it himself.</span>',
   'offer.terms': '<span>Free Preview</span><span>registered businesses only</span><span>at most 4 a month</span>',

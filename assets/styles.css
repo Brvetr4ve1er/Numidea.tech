@@ -5437,8 +5437,8 @@ html[dir="rtl"] .navbar .nav-cta,html[dir="rtl"] .navbar .nav-cta.btn{font:600 v
    that passes (from 2 s, over by 5 s), one wordmark glitch (from 4 s, over by 5 s); nothing moves under reduced motion
    or « moins de mouvement ». The faces are the bar's own: in Arabic the mono face is Plex Arabic (no Geist Mono fetch). */
 .navbar .cmd-bar{counter-reset:hx}
-.navbar .cmd-bar .cmd-slab{counter-increment:hx}
-.navbar .cmd-bar .cmd-slab>span:last-child::before{content:"0" counter(hx) / "";position:absolute;top:1px;inset-inline-start:var(--s-3);font:500 .75rem/1 var(--font-mono);letter-spacing:.1em;color:var(--nl-hud-cyan);opacity:.6;transition:opacity .2s,color .2s}
+.navbar .cmd-bar .cmd-slab{counter-increment:hx;padding-top:12px}
+.navbar .cmd-bar .cmd-slab>span:last-child::before{content:"0" counter(hx) / "";position:absolute;top:5px;inset-inline-start:var(--s-3);font:500 .75rem/1 var(--font-mono);letter-spacing:.1em;color:var(--nl-hud-cyan);opacity:.6;transition:opacity .2s,color .2s}
 html[dir="rtl"] .navbar .cmd-bar .cmd-slab>span:last-child::before{letter-spacing:0}
 .navbar .cmd-bar .cmd-slab[aria-current]>span:last-child::before{opacity:1;color:var(--ha)}
 @media (hover:hover){.navbar .cmd-bar .cmd-slab:hover>span:last-child::before{opacity:1;color:var(--ha)}}
