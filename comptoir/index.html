@@ -12,6 +12,10 @@
 <meta name="description" content="Le comptoir de Numedia Labs : services du studio, cours et produits à prix fixe, réglés en ligne ou en dinars.">
 <link rel="canonical" href="https://www.numedialab.dev/comptoir/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<!-- the first screen's own faces, before first paint: landing late, they rewrapped the text and pushed the page down (2026-12-22) -->
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/geist-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/geist-mono-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../hub/fonts/archivo-cond-900-latin.woff2">
 <link rel="stylesheet" href="../assets/fonts.css?v=202612222156">
 <link rel="stylesheet" href="../hub/fonts/fonts.css?v=202612222156">
 <link rel="stylesheet" href="../hub/fonts/hud.css?v=202612222156">
@@ -54,6 +58,8 @@
   <div class="c-shop" id="c-shop" hidden>
     <section class="c-board" aria-labelledby="c-h-board">
       <h2 class="c-label c-label--dim" id="c-h-board" tabindex="-1" data-t="pick">Les étals</h2>
+      <!-- how an order works today, beside the goods; the sign keeps its greeting (2026-12-22) -->
+      <p class="c-how" id="c-how" hidden></p>
       <div class="c-tabs" id="c-tabs" role="radiogroup" aria-labelledby="c-h-board"></div>
       <div class="c-grid" id="c-grid"></div>
     </section>
@@ -70,7 +76,7 @@
         <p class="c-lvl__t" id="c-lvl-t"></p>
       </div>
 
-      <p class="c-empty" id="c-empty" data-t="empty">Ton sac est vide. Ajoute une carte pour commencer.</p>
+      <p class="c-empty" id="c-empty" data-t="empty">Ton sac est vide. Ajoute un article pour commencer.</p>
       <ul class="c-sum" id="c-sum"></ul>
       <p class="c-hint" id="c-hint" hidden></p>
       <!-- a code from the Lanterne (rank 5): −5 % on the bag, checked again by the server -->

@@ -1,5 +1,5 @@
 {
-  "_": "La Carte's inventory (owner, 2026-11-29): everything Numidea publishes has a pin at a city. Add each new page here, at the right city, in the same commit as the page: `node scripts/build-carte.mjs` writes it into the map's dossiers and the road log, and `npm run check` fails while a published page has no pin and no reason in `skip`. No natural city? Put it at hq. href is relative to carte/.",
+  "_": "La Carte's inventory (owner, 2026-11-29): everything Numidea publishes has a pin at a city. Add each new page here, at the right city, in the same commit as the page: `node scripts/build-carte.mjs` writes it into the map's dossiers and the road log, and `npm run check` fails while a published page has no pin and no reason in `skip`. No natural city? Put it at hq. href is relative to carte/. `icon` is the place's own drawing (scripts/lib/carte-icons.mjs: draw a new one for a new page), `groups` the shelves of each city's bag, by kind (`store` is the city's shop on tr4velerz.studio).",
   "kinds": {
     "page": {
       "fr": "Page",
@@ -37,10 +37,97 @@
       "ar": "قصة"
     }
   },
+  "groups": {
+    "hq": [
+      {
+        "kinds": [
+          "page"
+        ],
+        "t": {
+          "fr": "Le studio",
+          "en": "The studio",
+          "ar": "الاستوديو"
+        }
+      },
+      {
+        "kinds": [
+          "case"
+        ],
+        "t": {
+          "fr": "Les études de cas",
+          "en": "Case studies",
+          "ar": "دراسات الحالة"
+        }
+      }
+    ],
+    "oran": [
+      {
+        "kinds": [
+          "case",
+          "store"
+        ],
+        "t": {
+          "fr": "La marque",
+          "en": "The brand",
+          "ar": "العلامة"
+        }
+      }
+    ],
+    "ghardaia": [
+      {
+        "kinds": [
+          "app",
+          "tool",
+          "store"
+        ],
+        "t": {
+          "fr": "Applications et outils",
+          "en": "Apps and tools",
+          "ar": "تطبيقات وأدوات"
+        }
+      },
+      {
+        "kinds": [
+          "page",
+          "book"
+        ],
+        "t": {
+          "fr": "La Librairie",
+          "en": "The bookshop",
+          "ar": "المكتبة"
+        }
+      }
+    ],
+    "tamanrasset": [
+      {
+        "kinds": [
+          "game",
+          "store"
+        ],
+        "t": {
+          "fr": "Les jeux",
+          "en": "Games",
+          "ar": "الألعاب"
+        }
+      },
+      {
+        "kinds": [
+          "story",
+          "page"
+        ],
+        "t": {
+          "fr": "Les histoires",
+          "en": "Stories",
+          "ar": "القصص"
+        }
+      }
+    ]
+  },
   "pins": [
     {
       "city": "hq",
       "kind": "page",
+      "icon": "home",
       "page": "index.html",
       "href": "../",
       "t": {
@@ -52,6 +139,7 @@
     {
       "city": "hq",
       "kind": "page",
+      "icon": "tag",
       "page": "tarifs/index.html",
       "href": "../tarifs/",
       "t": {
@@ -63,6 +151,7 @@
     {
       "city": "hq",
       "kind": "page",
+      "icon": "stall",
       "page": "comptoir/index.html",
       "href": "../comptoir/",
       "t": {
@@ -74,6 +163,7 @@
     {
       "city": "hq",
       "kind": "page",
+      "icon": "bench",
       "page": "hub/index.html",
       "href": "../hub/",
       "t": {
@@ -85,6 +175,7 @@
     {
       "city": "hq",
       "kind": "page",
+      "icon": "screens",
       "page": "scene/index.html",
       "href": "../scene/",
       "t": {
@@ -96,6 +187,7 @@
     {
       "city": "hq",
       "kind": "page",
+      "icon": "method",
       "page": "hub/fabrique.html",
       "href": "../hub/fabrique.html",
       "t": {
@@ -107,6 +199,7 @@
     {
       "city": "hq",
       "kind": "case",
+      "icon": "clim",
       "page": "hub/brand/almaflow/index.html",
       "href": "../hub/brand/almaflow/",
       "t": {
@@ -118,6 +211,7 @@
     {
       "city": "hq",
       "kind": "case",
+      "icon": "suitcase",
       "page": "hub/brand/alliance/index.html",
       "href": "../hub/brand/alliance/",
       "t": {
@@ -129,6 +223,7 @@
     {
       "city": "hq",
       "kind": "case",
+      "icon": "swatches",
       "page": "hub/brand/numidea/index.html",
       "href": "../hub/brand/numidea/",
       "t": {
@@ -140,6 +235,7 @@
     {
       "city": "hq",
       "kind": "case",
+      "icon": "contact",
       "page": "hub/brand/studio/index.html",
       "href": "../hub/brand/studio/",
       "t": {
@@ -151,6 +247,7 @@
     {
       "city": "hq",
       "kind": "case",
+      "icon": "beam",
       "page": "hub/brand/bordjsteel/index.html",
       "href": "../hub/brand/bordjsteel/",
       "t": {
@@ -162,6 +259,7 @@
     {
       "city": "hq",
       "kind": "case",
+      "icon": "horn",
       "page": "hub/brand/campagnes/index.html",
       "href": "../hub/brand/campagnes/",
       "t": {
@@ -173,6 +271,7 @@
     {
       "city": "hq",
       "kind": "page",
+      "icon": "letter",
       "page": "#contact",
       "href": "../#contact",
       "t": {
@@ -184,6 +283,7 @@
     {
       "city": "oran",
       "kind": "case",
+      "icon": "pack",
       "page": "hub/brand/traveler/index.html",
       "href": "../hub/brand/traveler/",
       "t": {
@@ -195,6 +295,7 @@
     {
       "city": "ghardaia",
       "kind": "app",
+      "icon": "board",
       "page": "workspacehq/index.html",
       "href": "../workspacehq/",
       "t": {
@@ -206,6 +307,7 @@
     {
       "city": "ghardaia",
       "kind": "tool",
+      "icon": "toolbox",
       "page": "hub/lanterne/outils.html",
       "href": "../hub/lanterne/outils.html",
       "t": {
@@ -217,6 +319,7 @@
     {
       "city": "ghardaia",
       "kind": "page",
+      "icon": "lantern",
       "page": "hub/lanterne/index.html",
       "href": "../hub/lanterne/",
       "t": {
@@ -228,6 +331,7 @@
     {
       "city": "ghardaia",
       "kind": "book",
+      "icon": "nightclass",
       "page": "hub/lanterne/cours-du-soir.html",
       "href": "../hub/lanterne/cours-du-soir.html",
       "t": {
@@ -239,6 +343,7 @@
     {
       "city": "ghardaia",
       "kind": "book",
+      "icon": "stamp",
       "page": "hub/lanterne/marque.html",
       "href": "../hub/lanterne/marque.html",
       "t": {
@@ -250,6 +355,7 @@
     {
       "city": "ghardaia",
       "kind": "book",
+      "icon": "cube",
       "page": "hub/lanterne/web3.html",
       "href": "../hub/lanterne/web3.html",
       "t": {
@@ -261,6 +367,7 @@
     {
       "city": "ghardaia",
       "kind": "book",
+      "icon": "phonelock",
       "page": "hub/banque.html",
       "href": "../hub/banque.html",
       "t": {
@@ -272,6 +379,7 @@
     {
       "city": "ghardaia",
       "kind": "book",
+      "icon": "chain",
       "page": "hub/lanterne/web3-modules.html",
       "href": "../hub/lanterne/web3-modules.html",
       "t": {
@@ -283,6 +391,7 @@
     {
       "city": "ghardaia",
       "kind": "book",
+      "icon": "globecoin",
       "page": "hub/lanterne/argent.html",
       "href": "../hub/lanterne/argent.html",
       "t": {
@@ -294,6 +403,7 @@
     {
       "city": "ghardaia",
       "kind": "book",
+      "icon": "bank",
       "page": "hub/lanterne/banque.html",
       "href": "../hub/lanterne/banque.html",
       "t": {
@@ -305,6 +415,7 @@
     {
       "city": "ghardaia",
       "kind": "page",
+      "icon": "cardhook",
       "page": "hub/banque.html",
       "href": "../hub/banque.html",
       "t": {
@@ -316,6 +427,7 @@
     {
       "city": "ghardaia",
       "kind": "book",
+      "icon": "signpost",
       "page": "hub/lanterne/route.html",
       "href": "../hub/lanterne/route.html",
       "t": {
@@ -327,6 +439,7 @@
     {
       "city": "ghardaia",
       "kind": "book",
+      "icon": "scales",
       "page": "hub/lanterne/jeu.html",
       "href": "../hub/lanterne/jeu.html",
       "t": {
@@ -338,6 +451,7 @@
     {
       "city": "tamanrasset",
       "kind": "game",
+      "icon": "sleuth",
       "page": "hub/lanterne/enquetes.html",
       "href": "../hub/lanterne/enquetes.html",
       "t": {
@@ -349,6 +463,7 @@
     {
       "city": "tamanrasset",
       "kind": "story",
+      "icon": "departure",
       "page": "hub/lanterne/kuro.html",
       "href": "../hub/lanterne/kuro.html",
       "t": {
@@ -360,6 +475,7 @@
     {
       "city": "tamanrasset",
       "kind": "game",
+      "icon": "cartridge",
       "page": "hub/lanterne/saison-01.html",
       "href": "../hub/lanterne/saison-01.html",
       "t": {
@@ -371,6 +487,7 @@
     {
       "city": "tamanrasset",
       "kind": "story",
+      "icon": "catworld",
       "page": "hub/monde.html",
       "href": "../hub/monde.html",
       "t": {
@@ -382,6 +499,7 @@
     {
       "city": "tamanrasset",
       "kind": "page",
+      "icon": "frame",
       "page": "galerie/index.html",
       "href": "../galerie/",
       "t": {
@@ -393,6 +511,7 @@
     {
       "city": "tamanrasset",
       "kind": "story",
+      "icon": "lastpage",
       "page": "hub/histoire.html",
       "href": "../hub/histoire.html",
       "t": {
@@ -404,6 +523,7 @@
     {
       "city": "tamanrasset",
       "kind": "story",
+      "icon": "roster",
       "page": "hub/bible/index.html",
       "href": "../hub/bible/",
       "t": {

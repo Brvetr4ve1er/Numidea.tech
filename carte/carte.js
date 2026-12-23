@@ -9,25 +9,25 @@
     fr: {
       title: 'La Carte · Numedia Labs', skip: 'Aller à la carte', home: '← Numedia Labs', readMap: 'LA CARTE', readSheet: 'FEUILLE 1', langNav: 'Langue',
       kicker: 'Le monde Numidea', h: 'La Carte',
-      lede: 'Tout le monde Numidea tient sur une feuille : le studio au nord, et trois boutiques au bout des routes. Choisis une ville.',
-      pass: 'Passeport', passHint: 'Un tampon par ville visitée. Le QG te l’offre : tu y es.', passDone: 'Quatre tampons : tu as fait le tour de la carte.',
-      winBar: 'nuit · terrasse · la carte', say: 'Kūro garde la carte. Les routes rouges sont ouvertes ; le reste viendra.',
-      winAlt: 'La nuit, sur une terrasse au-dessus de la mer, Yasser dessine sur son ordinateur ; Kūro, le chat noir, veille sur le sac à dos. Une carte est dépliée sur la table.',
-      stageH: 'La carte interactive', here: 'Vous êtes ici', soon: 'Bientôt',
+      lede: 'Tout le monde Numidea tient sur une feuille : le studio au nord, et trois boutiques au bout des routes. Choisis une ville.',
+      pass: 'Passeport', passHint: 'Un tampon par ville visitée. Le QG te l’offre : tu y es.', passDone: 'Quatre tampons : tu as fait le tour de la carte.',
+      winBar: 'nuit · terrasse · la carte', say: 'Kūro garde la carte. Les routes rouges sont ouvertes ; le reste viendra.',
+      winAlt: 'La nuit, sur une terrasse au-dessus de la mer, Yasser dessine sur son ordinateur ; Kūro, le chat noir, veille sur le sac à dos. Une carte est dépliée sur la table.',
+      stageH: 'La carte interactive', here: 'Tu es ici', soon: 'Bientôt',
       legendBar: 'Légende', legendH: 'Comment lire la carte',
-      lgSeal: 'Un sceau : une ville, une boutique ou le studio. Touche-le pour ouvrir son dossier.',
-      lgRoute: 'Une route rouge : le chemin depuis le QG.', lgFog: 'Les hachures : terres à venir. Chaque calamité levée en efface un quart.', lgPaw: 'La patte de Kūro : vous êtes ici.',
+      lgSeal: 'Un sceau : une ville, une boutique ou le studio. Touche-le pour ouvrir son dossier.',
+      lgRoute: 'Une route rouge : le chemin depuis le QG.', lgFog: 'Les hachures : terres à venir. Chaque calamité levée en efface un quart.', lgPaw: 'La patte de Kūro : tu es ici.',
       back: '← Revenir à la légende', carnetH: 'L’inventaire du monde', carnetS: 'Tout ce que Numedia a publié, rangé par ville.',
       places: 'lieux', kStore: 'Boutique', newTab: ' (nouvel onglet)',
-      note: 'Carte dessinée à la main : les villes sont à leur vraie place, les frontières à main levée.',
-      mapTitle: 'Carte de l’Algérie : le QG à Bordj Bou Arréridj, le Vestiaire à Oran, la Logithèque à Ghardaïa, l’Arcade à Tamanrasset',
+      note: 'Carte dessinée à la main : les villes sont à leur vraie place, les frontières à main levée.',
+      mapTitle: 'Carte de l’Algérie : le QG à Bordj Bou Arréridj, le Vestiaire à Oran, la Logithèque à Ghardaïa, l’Arcade à Tamanrasset',
       sea: 'MER MÉDITERRANÉE', sahara: 'SAHARA', ergW: 'Grand Erg Occidental', ergE: 'Grand Erg Oriental', tassili: 'Tassili n’Ajjer', hoggar: 'Hoggar', atlasS: 'Atlas saharien',
       fogA: 'TERRES À VENIR', fogB: 'TERRES À VENIR', nbMa: 'MAROC', nbTn: 'TUNISIE', nbLy: 'LIBYE', nbMl: 'MALI', nbNe: 'NIGER',
       alger: 'Alger', inSalah: 'In Salah', meniaa: 'El Meniaa', cartK: 'ATLAS DU STUDIO', cartS: 'Numidea · feuille 1',
       hqCity: 'Bordj Bou Arréridj', hqName: 'Le QG', hqWhat: 'Le studio Numedia',
       hqP: 'On l’appelle la capitale de l’électronique. Tout ce que le studio vend et raconte part d’ici.',
       oranCity: 'Oran', oranName: 'Le Vestiaire', oranWhat: 'Vêtements, mangas, stickers',
-      oranP: 'La ville du raï. Le merch de Yasser et Kūro : vêtements, mangas imprimés, stickers.', oranGo: 'Entrer au Vestiaire',
+      oranP: 'La ville du raï. Le merch de Yasser et Kūro : vêtements, mangas imprimés, stickers.', oranGo: 'Entrer au Vestiaire',
       ghardaiaCity: 'Ghardaïa', ghardaiaName: 'La Logithèque', ghardaiaWhat: 'Applications',
       ghardaiaP: 'Le M’zab, des villes tracées il y a près de mille ans. Nos applications, de WorkspaceHQ aux outils de la Lanterne.', ghardaiaGo: 'Entrer à la Logithèque',
       tamanrassetCity: 'Tamanrasset', tamanrassetName: 'L’Arcade', tamanrassetWhat: 'Jeux',
@@ -37,19 +37,19 @@
       replay: 'Refaire la visite avec Kūro', secret: 'Secret',
       dossierNav: 'Dossier de la ville', zoomNav: 'Zoom de la carte', zoomIn: 'Rapprocher', zoomOut: 'Éloigner', labelsOff: 'Masquer les étiquettes',
       djanetCity: 'Djanet', djanetName: 'La tanière de Kūro', djanetWhat: 'Lieu secret',
-      djanetP: 'Personne ne monte jusqu’ici. Tu as tes quatre tampons, alors je t’ouvre ma tanière : l’épisode où tout a commencé, et la bible où je suis le plus beau.',
-      hqR: 'Rumeur : certaines routes finissent dans le brouillard. Sites que plus personne n’héberge, liens morts. Les Routes mortes.', oranR: 'Rumeur : ici, des visages vivent sans leurs propriétaires. Un nom, une marque, portés par un autre. Les Visages volés.', ghardaiaR: 'Rumeur : sur ce marché, l’argent part d’une main et n’arrive jamais dans l’autre. Les Paiements perdus.', tamanrassetR: 'Rumeur : une borne d’arcade, ici, ne perd jamais. Le Jeu truqué.', djanetR: 'Rumeur : entre les plus vieilles peintures du pays monte une fumée. Elle porte un nom que Yasser connaît.',
+      djanetP: 'Personne ne monte jusqu’ici. Tu as tes quatre tampons, alors je t’ouvre ma tanière : l’épisode où tout a commencé, et la bible où je suis le plus beau.',
+      hqR: 'Rumeur : certaines routes finissent dans le brouillard. Sites que plus personne n’héberge, liens morts. Les Routes mortes.', oranR: 'Rumeur : ici, des visages vivent sans leurs propriétaires. Un nom, une marque, portés par un autre. Les Visages volés.', ghardaiaR: 'Rumeur : sur ce marché, l’argent part d’une main et n’arrive jamais dans l’autre. Les Paiements perdus.', tamanrassetR: 'Rumeur : une borne d’arcade, ici, ne perd jamais. Le Jeu truqué.', djanetR: 'Rumeur : entre les plus vieilles peintures du pays monte une fumée. Elle porte un nom que Yasser connaît.',
       lKuro: 'Le dernier départ, avec Kūro', lBible: 'La bible des personnages',
       q: {
-        hi: 'Yo, voyageur. Moi c’est Kūro, le gardien de cette carte. Tout ce que le studio a fabriqué est rangé ici, ville par ville. Je te fais le tour ?',
-        hiGo: 'On y va ▸', later: 'Plus tard', skip: 'Passer la visite', end: 'Fermer', reopen: 'Kūro : reprendre la visite',
+        hi: 'Yo, voyageur. Moi c’est Kūro, le gardien de cette carte. Tout ce que le studio a fabriqué est rangé ici, ville par ville. Je te fais le tour ?',
+        hiGo: 'On y va ▸', later: 'Plus tard', skip: 'Passer la visite', end: 'Fermer', reopen: 'Kūro : reprendre la visite',
         toG: (n) => `Le chiffre sur un sceau, c’est le nombre de trucs à voir dans la ville. Ghardaïa en a ${n}. Touche son sceau, je t’attends.`,
-        atG: 'Les livres de la Lanterne, les outils, WorkspaceHQ : tout est là, et presque tout est gratuit. Prochaine étape : Oran, le Vestiaire. Touche son sceau.',
-        atO: 'Le Vestiaire. Fringues, mangas, stickers. Passe la porte rouge et ton passeport prend un tampon. Dernière étape : Tamanrasset, tout au sud.',
-        atT: 'Le bout de la route : les jeux et les histoires. Pose les quatre tampons et je te montre un coin que personne ne connaît. Bonne route !',
+        atG: 'Les livres de la Lanterne, les outils, WorkspaceHQ : tout est là, et presque tout est gratuit. Prochaine étape : Oran, le Vestiaire. Touche son sceau.',
+        atO: 'Le Vestiaire. Fringues, mangas, stickers. Passe la porte rouge et ton passeport prend un tampon. Dernière étape : Tamanrasset, tout au sud.',
+        atT: 'Le bout de la route : les jeux et les histoires. Pose les quatre tampons et je te montre un coin que personne ne connaît. Bonne route !',
         found: 'Psst. Quatre tampons. Une ville vient d’apparaître au sud-est, dans le Tassili. Va voir, c’est chez moi.', look: 'J’y vais ▸',
       },
-      passSecret: 'Quatre tampons : une cinquième ville vient d’apparaître sur la carte.',
+      passSecret: 'Quatre tampons : une cinquième ville vient d’apparaître sur la carte.',
       caseB: { hq: 'Le cours du soir', oran: 'Le logo vient après', ghardaia: 'Ma banque, sans piège', tamanrasset: 'Le jeu juste' },
       caseNone: (b) => `Pour lever cette calamité : le livre « ${b} », à la Librairie.`, caseOpen: (n, N, b) => `Enquête ouverte : ${n} quartiers sur ${N} du livre « ${b} ».`,
       caseDone: (b) => `Calamité levée : tu as fini « ${b} ». La ville respire.`, caseStart: 'Ouvrir le livre →', caseOn: 'Reprendre l’enquête →', caseAgain: 'Revoir le livre →',
@@ -368,6 +368,8 @@
     pill.appendChild(face.cloneNode(true)); document.body.appendChild(pill);
     pill.addEventListener('click', () => { unfold(); land(box); scrollMark = scrollY; });
     head.addEventListener('click', () => { if (box.classList.contains('is-folded')) { unfold(); land(box); scrollMark = scrollY; } else fold(); });
+    // the head stays beside the map only: over the hero and the inventory it sat on the words (2026-12-22)
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { pill.style.visibility = e.isIntersecting ? '' : 'hidden'; }), { rootMargin: '0px 0px -25% 0px' }).observe($('ct-stage'));
     let scrollMark = scrollY;
     addEventListener('scroll', () => { if (!box.hidden && !box.classList.contains('is-folded') && Math.abs(scrollY - scrollMark) > 160) fold(); if (box.classList.contains('is-folded')) scrollMark = scrollY; }, { passive: true });
     const drawn = quest.draw; quest.draw = function () { drawn.call(this); scrollMark = scrollY; };
@@ -376,6 +378,37 @@
       quest.next();
     });
     $('ct-q-skip').addEventListener('click', () => { if (quest.at === 0) fold(); else quest.stop(); });
+  }
+
+  /* ---------- the inventory's tabs (2026-12-22): one city's bag open at a time ----------
+     The bags are baked open; here they become tab panels. Choosing a city on the map opens its bag too, so the
+     two halves of the page always speak of the same place. Arrow keys, Home and End move along the tabs. */
+  const tabs = [...document.querySelectorAll('.ct-tab')];
+  const bag = (city, focus) => {
+    if (!tabs.some((b) => b.dataset.city === city)) return;   // Djanet has no bag
+    tabs.forEach((b) => {
+      const on = b.dataset.city === city;
+      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+      $(b.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) b.focus();
+    });
+  };
+  if (tabs.length) {
+    const list = $('ct-tabs');
+    list.setAttribute('role', 'tablist'); list.setAttribute('aria-labelledby', 'ct-carnet-h');
+    list.parentNode.classList.add('has-tabs');
+    tabs.forEach((b) => {
+      const p = $(b.getAttribute('aria-controls'));
+      b.setAttribute('role', 'tab'); p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+      b.addEventListener('click', () => { bag(b.dataset.city); game(`map-bag-${b.dataset.city}`); });
+    });
+    list.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement), d = lang === 'ar' ? -1 : 1, n = tabs.length;
+      const to = { ArrowRight: i + d, ArrowLeft: i - d, Home: 0, End: n - 1 }[e.key];
+      if (i < 0 || to === undefined) return;
+      e.preventDefault(); bag(tabs[(to + n) % n].dataset.city, true);
+    });
+    bag('hq');
   }
 
   /* ---------- the dossier ---------- */
@@ -415,7 +448,7 @@
   };
   let open = null;
   const show = (city, focus) => {
-    open = city;
+    open = city; bag(city);
     pins.forEach((b) => b.setAttribute('aria-pressed', String(b.closest('.ct-city').dataset.city === city)));
     light(city);
     $('ct-d-city').textContent = t[`${city}City`];
@@ -429,7 +462,7 @@
     const links = $('ct-d-links'); links.textContent = '';
     const go = $('ct-d-go');
     // the city's inventory: the road log's own links (its store door excepted: that is the big button)
-    document.querySelectorAll(`.ct-log li[data-city="${city}"] .ct-log__l a:not([target])`).forEach((a) => { const li = document.createElement('li'); li.append(a.cloneNode(true)); links.append(li); });
+    document.querySelectorAll(`.ct-log [data-city="${city}"] a:not([target])`).forEach((a) => { const li = document.createElement('li'); li.append(a.cloneNode(true)); links.append(li); });
     if (city === 'djanet') DEN.forEach(([href, k]) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = withLang(href); a.textContent = t[k]; li.append(a); links.append(li); });
     if (city === 'hq' || city === 'djanet') {
       go.hidden = true; $('ct-d-fine').textContent = t.hqFine;
@@ -469,7 +502,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) reset(); });
   // taking a store's door stamps the passport
   $('ct-d-go').addEventListener('click', (e) => stamp(e.currentTarget.dataset.city));
-  document.querySelectorAll('.ct-log > li').forEach((li) => li.querySelectorAll('a[target="_blank"]').forEach((a) => {
+  document.querySelectorAll('.ct-log > [data-city]').forEach((li) => li.querySelectorAll('a[target="_blank"]').forEach((a) => {
     a.href = storeHref(li.dataset.city); a.addEventListener('click', () => stamp(li.dataset.city));
   }));
   // a link may name a city: /carte/?city=oran opens its file

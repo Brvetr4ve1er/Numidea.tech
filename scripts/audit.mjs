@@ -165,6 +165,8 @@ const runNow=async(label,path,o={})=>{
   if(ONLY&&!ONLY.test(label))return;
   const {theme,lang,w=1280,h=900,dpr=1,lede=false,clsMax=0.01,allowLoops=false,touch=w<600,init={},click=null,act=null,lcpBudget=0,axeOff=[],again=false}=o;
   const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:dpr,hasTouch:touch,isMobile:touch});
+  // the static server has no functions: GET /api/community answers as it does with no database bound (as in keys.mjs)
+  await p.route(/\/api\/community$/,r=>r.fulfill({contentType:'application/json',body:'{"ready":false}'}));
   const W=await watch(p);
   await p.addInitScript(([t,l,init])=>{if(t)localStorage.setItem('numidea-theme',t);if(l)localStorage.setItem('numidea-lang',l);for(const k in init)localStorage.setItem(k,init[k]);
     window.__cls=0;window.__lcp=0;

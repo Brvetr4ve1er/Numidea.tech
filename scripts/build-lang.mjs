@@ -113,7 +113,9 @@ export function workOrder(html, lang) {
 }
 
 // the page folders that switch language in place (scene, legal), from MULTILINGUAL
-const SWITCHING = [...MULTILINGUAL].map((p) => dirname(p));
+// and the counter, which switches the same way but stays out of the sitemap (noindex): the EN and AR homes' « See the audit
+// at the Counter » opened it in French (npm run journeys, 2026-12-22)
+const SWITCHING = [...[...MULTILINGUAL].map((p) => dirname(p)), 'comptoir'];
 
 export function ldText(dict) {
   const o = faqLd(dict);
