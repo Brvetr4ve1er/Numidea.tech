@@ -25,7 +25,7 @@
 /* ---------- the night ground, and the roles the text and rules read on it ---------- */
 main:not(.tarifs)>#pricing,.tarifs>#pricing>.tiers,main.wrap>#atelier.nsp{
   --void:var(--nl-navy);--navy:var(--nl-navy-2);--ice:var(--nl-cream);--body:var(--nl-on-dark);--body-strong:var(--nl-on-dark);
-  --muted:var(--nl-on-dark-2);--faint:var(--nl-on-dark-2);--edge:var(--nl-on-dark-2);--hairline:var(--lk-line);--hairline-2:var(--lk-line);
+  --muted:var(--nl-on-dark-2);--faint:var(--nl-on-dark-2);--edge:var(--nl-on-dark-2);--edge-lit:var(--nl-on-dark-2);--edge-shade:var(--lk-line);--hairline:var(--lk-line);--hairline-2:var(--lk-line);
   --trace:var(--lk-line);--crimson-text:var(--nl-amber);--teal-text:var(--nl-amber);--drop:transparent;color:var(--body)}
 main:not(.tarifs)>#pricing{padding-bottom:var(--s-8);
   --ruler:linear-gradient(var(--edge),var(--edge)) 0 100%/100% 2px no-repeat,repeating-linear-gradient(90deg,var(--trace) 0 1px,transparent 1px 8px) 0 calc(100% - 2px)/100% 4px no-repeat,repeating-linear-gradient(90deg,var(--edge) 0 2px,transparent 2px 64px) 0 calc(100% - 2px)/100% 9px no-repeat}

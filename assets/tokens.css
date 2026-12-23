@@ -44,8 +44,18 @@
 
   /* depth — the hard drop's offset scale (2026-11-30: one scale for every sheet; the colour stays free,
      so a drop is var(--drop-N) var(--drop-N) 0 <colour>), the ink lifts built on it, and named stacking layers */
-  --drop-2:2px;--drop-3:3px;--drop-4:4px;--drop-6:6px;--drop-8:8px;--drop-10:10px;
-  --lift-s:var(--drop-3) var(--drop-3) 0 var(--nl-ink);--lift:var(--drop-6) var(--drop-6) 0 var(--nl-ink);--lift-l:var(--drop-10) var(--drop-10) 0 var(--nl-ink);
+  --drop-4:4px;--drop-6:6px;
+  --lift-s:var(--cast-s);--lift:var(--cast-m);--lift-l:var(--cast-l);
+  /* light — the lamp's daytime (owner's pick, 2026-12-23): every raised thing has one lit top edge and a soft shadow on the ground
+     under it, straight down in both reading directions. press · s chips and small buttons · m buttons and cards · l the big ones
+     and what a pointer lifts. --cut is the cut corner (top start of the light, bottom end of the shade): border-radius:var(--cut) 0
+     with corner-shape:bevel. It is 0 until the @supports at the end of this file, so a browser without bevels keeps square corners */
+  --lit:inset 0 2px 0 rgb(255 226 184/.9);
+  --cast-press:inset 0 2px 0 rgb(255 226 184/.5),0 1px 2px rgb(15 30 48/.55);
+  --cast-s:var(--lit),0 2px 3px -1px rgb(15 30 48/.5),0 9px 10px -7px rgb(15 30 48/.6);
+  --cast-m:var(--lit),0 3px 4px -2px rgb(15 30 48/.55),0 18px 18px -12px rgb(15 30 48/.62);
+  --cast-l:var(--lit),0 4px 6px -3px rgb(15 30 48/.55),0 32px 28px -20px rgb(15 30 48/.68);
+  --cut-s:0px;--cut:0px;
   --z-raise:10;--z-sticky:40;--z-nav:50;--z-overlay:80;--z-modal:100;--z-toast:120;
 
   /* motion — 24 fps beats (83.333ms a frame); no infinite loops on the site. press 1/8 · step 1/8, one step of a stagger
@@ -55,3 +65,4 @@
   --m-press:83ms;--m-step:83.333ms;--m-quick:167ms;--m-hover:250ms;--m-enter:333ms;--m-reveal:500ms;--m-beat:667ms;--m-draw:1000ms;--m-bar:2667ms;
   --m-ease-enter:cubic-bezier(.16,1,.3,1);--m-ease-exit:cubic-bezier(.5,0,.75,0);--m-ease-move:cubic-bezier(.87,0,.13,1);--m-ease-snap:steps(1,end);
 }
+@supports (corner-shape:bevel){:root{--cut-s:10px;--cut:20px}}

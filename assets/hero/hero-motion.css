@@ -16,7 +16,7 @@
 .nh-letter .nh-inv-b{visibility:visible}
 .nh-letter .nh-inv{display:block;position:absolute;z-index:2;left:10px;right:10px;bottom:calc(100% - 30px);padding:16px 20px 14px;color:var(--nl-ink);
   background:repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--nl-line) 16%,transparent) 27px 28px),var(--nl-cream);
-  border:2px solid var(--nl-ink);box-shadow:inset 0 4px 0 var(--nl-red),var(--drop-8) var(--drop-8) 0 var(--nl-ink);
+  border:2px solid var(--nl-ink);box-shadow:inset 0 4px 0 var(--nl-red),var(--cast-l);
   transform:translateY(48px) rotate(2deg);opacity:0;visibility:hidden;pointer-events:none}
 .nh-letter.is-inv .nh-inv{transform:rotate(1deg);opacity:1;visibility:visible;pointer-events:auto}
 .nh-letter.is-inv .nh-seal{rotate:-22deg;scale:1.06}

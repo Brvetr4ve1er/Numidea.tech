@@ -49,6 +49,8 @@
 
 /* ----- ARCANUM — the menu's ink: parchment type, brick red, red drops ----- */
 :root[data-theme="arcanum"]{
+  /* a raised block's line: the side the light falls on, and the side in the shade */
+  --edge-lit:var(--edge); --edge-shade:color-mix(in srgb,var(--edge) 42%,var(--navy));
   --void:#211E1B; --navy:#2C2824; --plum:#36302A;
   --ice:#F3ECE1; --body-strong:#E4DACB; --muted:#CFBFAB; --faint:#A8957F;
   /* red on ink is 2.66:1 as a fill, so every red control here carries a 2px
@@ -74,6 +76,7 @@
 
 /* ----- DAYLIGHT — the Studio's paper: ink type, brick red, ink drops ----- */
 :root[data-theme="daylight"]{
+  --edge-lit:color-mix(in srgb,var(--edge) 42%,var(--navy)); --edge-shade:var(--edge);
   --void:#D8CBB8; --navy:#F3ECE1; --plum:#CFBFAB;
   --ice:#211E1B; --body-strong:#3B332C; --muted:#4F4238; --faint:#5E5045;
   --crimson:#A34135; --crimson-hi:#7E2F26; --on-crimson:#F3ECE1; --crimson-text:#8A3127;

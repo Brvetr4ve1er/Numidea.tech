@@ -6,7 +6,7 @@
 .tl-cat[id=tl-design]{--tl-acc:#6B4E8A}.tl-cat[id=tl-secu]{--tl-acc:var(--nl-navy)}.tl-cat[id=tl-travel]{--tl-acc:#3F6E8C}.tl-cat[id=tl-learn]{--tl-acc:#B5762A}
 
 /* the head: the atlas's navy block; Techno Pigeon, the courier, stands at its end (L-23, 2026-11-24) */
-.tl-hero{margin:var(--s-5) 0 28px;padding:clamp(22px,4vw,56px);padding-bottom:0;background:var(--navy);color:var(--cream);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px var(--s-5);overflow:hidden}
+.tl-hero{margin:var(--s-5) 0 28px;padding:clamp(22px,4vw,56px);padding-bottom:0;background:var(--navy);color:var(--cream);border:3px solid var(--ink);box-shadow:var(--cast-l);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px var(--s-5);overflow:hidden;border-radius:var(--cut) 0;corner-shape:bevel}
 .tl-hero__copy{display:grid;gap:14px;container-type:inline-size;padding-bottom:clamp(22px,4vw,56px)}
 .tl-hero__art{width:clamp(110px,22vw,300px);height:auto;filter:drop-shadow(6px 6px 0 rgba(33,30,27,.55))}
 .tl-hero__h{font-size:clamp(44px,11cqi,112px);line-height:.88;letter-spacing:-.025em}
@@ -17,7 +17,7 @@
 .tl-hero__lead{max-width:62ch;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:var(--on-navy-2)}
 
 /* the disclosure: first thing under the head, always visible, never folded */
-.tl-disc{display:grid;gap:var(--s-2);margin:0 0 28px;padding:var(--s-4) clamp(16px,2.4vw,24px);background:var(--cream);border:3px solid var(--ink);border-inline-start-width:12px;border-inline-start-color:var(--amber);box-shadow:var(--shadow-s);font-size:16px;line-height:1.55}
+.tl-disc{display:grid;gap:var(--s-2);margin:0 0 28px;padding:var(--s-4) clamp(16px,2.4vw,24px);background:var(--cream);border:3px solid var(--ink);border-inline-start-width:12px;border-inline-start-color:var(--amber);box-shadow:var(--shadow-s);font-size:16px;line-height:1.55;border-radius:var(--cut-s) 0;corner-shape:bevel}
 .tl-disc__k{font-weight:900;font-family:var(--f-disp);letter-spacing:-.01em}
 :lang(ar) .tl-disc__k{font-weight:700;letter-spacing:0}
 .tl-disc__rule{padding-top:var(--s-2);border-top:1px dashed rgba(33,30,27,.4);font-size:15px;line-height:1.55;color:var(--muted)}
@@ -49,10 +49,10 @@
    app's own button (PLAN.md §2.5, §6.6), then the app's button, then the day it was checked. A lone last card spans
    the row. Crypto cards end on a plain text link: the free lesson is their only button. */
 .tl-grid>.tl-card:last-child:nth-child(odd){grid-column:1/-1}
-.tl-card{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--s-4);padding:18px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow);scroll-margin-top:16px;container-type:inline-size}
+.tl-card{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--s-4);padding:18px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow);scroll-margin-top:16px;container-type:inline-size;border-radius:var(--cut) 0;corner-shape:bevel}
 /* the plate: the app's name as a wordmark, its number, its shelf's strip */
-.tl-logo{position:relative;display:grid;align-content:center;justify-items:start;gap:6px;min-height:84px;padding:10px 14px 20px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--shadow-s);text-decoration:none;container-type:inline-size;overflow:hidden}
-@media (prefers-reduced-motion:no-preference){html:not(.motion-off) .tl-logo{transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter)}html:not(.motion-off) .tl-logo:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}}
+.tl-logo{position:relative;display:grid;align-content:center;justify-items:start;gap:6px;min-height:84px;padding:10px 14px 20px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--shadow-s);text-decoration:none;container-type:inline-size;overflow:hidden;border-radius:var(--cut-s) 0;corner-shape:bevel}
+@media (prefers-reduced-motion:no-preference){html:not(.motion-off) .tl-logo{transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter)}html:not(.motion-off) .tl-logo:hover{transform:translateY(-3px);box-shadow:var(--cast-m)}}
 .tl-logo::after{content:"";position:absolute;inset-inline:0;bottom:0;height:8px;background:var(--tl-acc);border-top:2px solid var(--ink)}
 .tl-logo__i{font:700 11px/1 var(--f-mono);letter-spacing:.1em;color:var(--muted)}
 .tl-logo__n{font-family:"Archivo","Arial Black",sans-serif;font-weight:900;font-size:min(38px,calc(90cqi / var(--len,6)));line-height:1;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;text-align:start}
@@ -107,7 +107,7 @@
 .tl-read--no{font-weight:700}
 
 /* how we choose, and the last line */
-.tl-how{display:grid;gap:var(--s-3);margin-top:56px;padding:clamp(18px,3vw,32px);background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow)}
+.tl-how{display:grid;gap:var(--s-3);margin-top:56px;padding:clamp(18px,3vw,32px);background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow);border-radius:var(--cut) 0;corner-shape:bevel}
 .tl-how__h{font-size:clamp(28px,3.4vw,40px)}
 .tl-how__t{max-width:76ch;font-size:16px;line-height:1.6}
 .tl-legal{max-width:76ch;padding-top:var(--s-3);border-top:1px solid var(--ink);font-size:14px;line-height:1.5;color:var(--muted)}
@@ -115,9 +115,9 @@
 /* narrow screens */
 @media (max-width:600px){
   .tl-hero{gap:0 var(--s-2)}.tl-hero__art{width:96px;margin-inline-end:-10px}
-  .tl-card{gap:14px;padding:14px;box-shadow:5px 5px 0 var(--ink)}
+  .tl-card{gap:14px;padding:14px;box-shadow:var(--cast-m)}
   .tl-logo{min-height:76px;padding:10px var(--s-3) 18px}
-  .tl-hero{box-shadow:5px 5px 0 var(--ink)}
+  .tl-hero{box-shadow:var(--cast-m)}
 }
 @media (max-width:359px){
   .tl-card{padding:var(--s-3)}

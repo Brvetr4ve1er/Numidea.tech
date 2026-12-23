@@ -42,7 +42,7 @@
 .st-bubble.on{opacity:1;transform:rotate(-2deg)}
 .st-bubble:not(.on){transition-duration:var(--m-quick);transition-timing-function:var(--m-ease-exit)}
 .st-bubble i{position:absolute;right:-9px;top:18px;width:14px;height:14px;background:var(--cream);border-top:2px solid var(--ink);border-right:2px solid var(--ink);transform:rotate(45deg)}
-.st-mood{position:absolute;top:0;inset-inline-start:0;z-index:4;width:clamp(130px,13vw,176px);padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:var(--floor);border:2px solid var(--ink);box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink)}
+.st-mood{position:absolute;top:0;inset-inline-start:0;z-index:4;width:clamp(130px,13vw,176px);padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:var(--floor);border:2px solid var(--ink);box-shadow:var(--cast-m);border-radius:var(--cut) 0;corner-shape:bevel}
 .st-mood__k,.st-mood__live{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.14em;color:var(--muted)}
 .st-mood__live{color:var(--red-text)}
 .st-mood__v{font-family:var(--f-disp);font-weight:900;font-size:var(--fs-lead);letter-spacing:.02em;line-height:1}
@@ -51,7 +51,7 @@
 @media (hover:hover) {
   .st-mood__replay:hover{background:var(--red-text);color:var(--cream)}
 }
-.st-mood__replay:active{transform:translate(1px,1px)}
+.st-mood__replay:active{transform:translateY(2px)}
 .st-mood__replay:disabled{cursor:default}
 :lang(ar) .st-mood__replay{font-family:var(--f-body);letter-spacing:0}
 /* a finger's height on a phone or a touch screen */
@@ -87,7 +87,7 @@
    the floor slabs at 52.3% and 76%; re-cut 2026-11-19 from the unsquashed original with a sky margin, so the sign
    no longer touches the frame), each a button over its band: a dashed frame, its name on a chip at its
    foot; the one picked takes a red tint (a hard cut). The waterline lies on the painted street line. */
-.st-layers{position:relative;flex:1.2 1 440px;min-width:0;max-width:520px;aspect-ratio:4/5;display:grid;grid-template-rows:26.9fr 25.4fr 23.7fr 24fr;margin-inline:auto;background:var(--nl-navy) url(../img/studio/brand/section-800.webp) center/cover no-repeat;background-image:image-set(url(../img/studio/brand/section-800.webp) 1x,url(../img/studio/brand/section-1200.webp) 2x);border:2px solid var(--ink);box-shadow:var(--shadow)}
+.st-layers{position:relative;flex:1.2 1 440px;min-width:0;max-width:520px;aspect-ratio:4/5;display:grid;grid-template-rows:26.9fr 25.4fr 23.7fr 24fr;margin-inline:auto;background:var(--nl-navy) url(../img/studio/brand/section-800.webp) center/cover no-repeat;background-image:image-set(url(../img/studio/brand/section-800.webp) 1x,url(../img/studio/brand/section-1200.webp) 2x);border:2px solid var(--ink);box-shadow:var(--shadow);border-radius:var(--cut) 0;corner-shape:bevel}
 .st-layer{position:relative;display:flex;align-items:flex-end;justify-content:flex-start;min-height:44px;padding:12px;border:0;outline:2px dashed color-mix(in srgb,var(--ink) 55%,transparent);outline-offset:-8px;background:transparent;color:var(--cream);cursor:pointer;transition:background-color var(--m-press) var(--m-ease-snap),outline-color var(--m-hover) var(--m-ease-enter)}
 .st-layer__l{display:inline-block;padding:4px 10px;background:var(--ink);color:var(--cream);font-family:var(--f-mono);font-weight:600;font-size:var(--t-label);letter-spacing:.16em;line-height:1.4}
 .st-layer--0{align-items:flex-start}
@@ -124,7 +124,7 @@
 /* the card and the brand-book link stand at the panel's top in its own column (2026-11-19: centred, the card left
    empty paper above and below it); the drawing already carries Yasser and Kūro, so no cut-out in the card */
 .st-brand__side{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(24px,3vw,36px)}
-.st-brand__card{align-self:stretch;position:relative;padding:26px 24px 30px;background:var(--floor);border:2px solid var(--ink);box-shadow:var(--shadow)}
+.st-brand__card{align-self:stretch;position:relative;padding:26px 24px 30px;background:var(--floor);border:2px solid var(--ink);box-shadow:var(--shadow);border-radius:var(--cut) 0;corner-shape:bevel}
 .st-brand__dl{display:flex;flex-direction:column;gap:28px}
 .st-brand__dl > div{display:flex;flex-direction:column;gap:12px}
 .st-brand__dl dt{letter-spacing:.18em}
@@ -154,7 +154,7 @@ html.js .st-brand__dl > div:not(.is-active){display:none}
   @media (hover:hover) {
     .st-brand__dl > div:not(.is-active):hover .st-h3l{color:var(--ink)}
   }
-  .st-brand__dl > div.is-active{flex:1 1 auto;gap:12px;padding:24px 24px 26px;background:var(--floor);border:2px solid var(--ink);box-shadow:var(--shadow)}
+  .st-brand__dl > div.is-active{flex:1 1 auto;gap:12px;padding:24px 24px 26px;background:var(--floor);border:2px solid var(--ink);box-shadow:var(--shadow);border-radius:var(--cut) 0;corner-shape:bevel}
   .st-brand__aside{margin-top:26px}
 }
 .st-grid--tech{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -270,7 +270,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
    entrance (.is-pre, added by hub/app.js, never with reduced motion) Kūro
    and Yasser wait off their marks; .is-in plays it once: 0.9 s, then 1.0 s
    from 0.45 s, over in 1.5 s. Without the script the drawing is whole. */
-.st-plate{position:relative;margin:0 0 clamp(36px,5vw,64px);background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow)}
+.st-plate{position:relative;margin:0 0 clamp(36px,5vw,64px);background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow);border-radius:var(--cut) 0;corner-shape:bevel}
 .st-plate__stage{display:grid;overflow:hidden}
 .st-plate__l{grid-area:1/1;display:block}
 .st-plate__l img{display:block;width:100%;height:auto}
@@ -294,7 +294,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 .st-make__card{display:flex;flex-direction:column;gap:10px;min-width:0}
 /* each pose stands on a drawn floor line (2026-11-19: the drawings end at the chair, and floating they read as
    cut off): the picture sits on the sheet's bottom, the line runs under it edge to edge */
-.st-make__fig{position:relative;display:grid;place-items:center;aspect-ratio:5/4;min-height:0;overflow:hidden;padding:clamp(10px,1.6vw,18px) clamp(10px,1.6vw,18px) 22px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow-s)}
+.st-make__fig{position:relative;display:grid;place-items:center;aspect-ratio:5/4;min-height:0;overflow:hidden;padding:clamp(10px,1.6vw,18px) clamp(10px,1.6vw,18px) 22px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow-s);border-radius:var(--cut-s) 0;corner-shape:bevel}
 .st-make__fig::after{content:"";position:absolute;inset-inline:0;bottom:20px;height:2px;background:var(--ink)}
 .st-make__fig img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:50% 100%}
 .st-make__role{margin-top:6px;font-family:var(--f-disp);font-weight:900;font-size:clamp(1.25rem,2vw,1.75rem);line-height:1;text-transform:uppercase}
@@ -322,7 +322,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
    the board stays where the painting put it: x 36.5-64.3%, y 23.9-34.4% of the 4:5 file. */
 .st-contact__art{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:14px}
 /* centred under the words below 900, so no dark field beside the frame */
-.st-contact__scene{position:relative;container-type:inline-size;width:min(100%,448px);aspect-ratio:4/5;margin:0;border:2px solid var(--cream);box-shadow:var(--drop-6) var(--drop-6) 0 var(--red);overflow:hidden;background:var(--nl-navy);--board-y:29.15%}
+.st-contact__scene{position:relative;container-type:inline-size;width:min(100%,448px);aspect-ratio:4/5;margin:0;border:2px solid var(--cream);box-shadow:var(--cast-m);overflow:hidden;background:var(--nl-navy);--board-y:29.15%;border-radius:var(--cut) 0;corner-shape:bevel}
 .st-contact__scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .st-sign__t{position:absolute;left:50.4%;top:var(--board-y);translate:-50% -50%;rotate:-2deg;font-family:var(--f-hand);font-size:6.4cqi;line-height:1;white-space:nowrap;color:color-mix(in srgb,var(--nl-red-deep) 90%,var(--nl-ink));text-transform:uppercase}
 /* a deeper red than --red-text: 4.7:1 on the painted board, where the phone sets the word small (2026-11-29: --nl-red-deep alone read 4.45:1, so a tenth of ink, about #752D25) */
@@ -376,7 +376,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
    goes above, never a side of the subject. Pictures are never mirrored. */
 .st-doors{padding-block:clamp(48px,6vw,96px);border-top:2px solid var(--ink)}
 .st-doors__t{font-size:clamp(2.375rem,5vw,4.25rem)}
-.st-street{border:2px solid var(--ink);box-shadow:var(--shadow-l);background:var(--cream)}
+.st-street{border:2px solid var(--ink);box-shadow:var(--shadow-l);background:var(--cream);border-radius:var(--cut) 0;corner-shape:bevel}
 .st-street__cornice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;min-height:48px;margin:0;padding:8px clamp(14px,2vw,24px);background:var(--nl-navy);color:var(--cream);border-bottom:2px solid var(--ink)}
 .st-street__name{font-family:"Archivo","Arial Black",sans-serif;font-weight:900;font-size:clamp(.875rem,1.25vw,1.25rem);letter-spacing:.06em;text-transform:uppercase}
 .st-street__name span{color:color-mix(in srgb,var(--nl-red) 55%,var(--nl-on-navy));margin-inline-start:.4em}
@@ -556,7 +556,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
   .st-hero__kana{font-size:var(--fs-lead);letter-spacing:.2em;top:11%}
   .st-hero__stamp{width:52px;height:52px;font-size:var(--fs-lead);bottom:6%}
   /* the mood: one small chip, not a card */
-  .st-mood{padding:6px 10px;gap:0;box-shadow:var(--drop-3) var(--drop-3) 0 var(--ink)}
+  .st-mood{padding:6px 10px;gap:0;box-shadow:var(--cast-s)}
   .st-mood__k{letter-spacing:.06em}
   .st-mood__v{font-size:var(--fs-small)}
   .st-mood__live{letter-spacing:.06em}
@@ -574,7 +574,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
   .st-parts{flex-wrap:wrap}
   .st-parts li{flex:1 1 90px}
   .st-proc{flex:none;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-  .st-proc li{flex-direction:column;gap:6px;padding:14px 16px 18px;border:2px solid var(--ink);background:var(--floor);box-shadow:var(--shadow-s)}
+  .st-proc li{flex-direction:column;gap:6px;padding:14px 16px 18px;border:2px solid var(--ink);background:var(--floor);box-shadow:var(--shadow-s);border-radius:var(--cut-s) 0;corner-shape:bevel}
   .st-proc li.is-active{background:var(--cream)}
   .st-proc p{font-size:var(--fs-body);line-height:1.5}
   .st-brand__row{gap:24px}
@@ -740,7 +740,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 .st-intro .st-hero__h1 .st-red{color:var(--nl-red-on-ink);text-shadow:3px 3px 0 var(--nl-red-deep)}
 .st-intro .st-hero__sub{color:var(--nl-on-dark)}
 .st-intro .st-hero__aside{color:var(--nl-amber)}
-.st-intro .st-btn--primary{background:var(--nl-red);color:var(--nl-cream);box-shadow:var(--drop-6) var(--drop-6) 0 var(--nl-cream)}
+.st-intro .st-btn--primary{background:var(--nl-red);color:var(--nl-cream);box-shadow:var(--cast-m)}
 .st-intro .st-btn--ghost{border-color:var(--nl-cream);color:var(--nl-cream);background:transparent}
 .st-intro .st-mood__replay{margin:0;align-self:center;color:var(--nl-cream);border-color:var(--nl-cream)}
 /* the Atelier's title (2026-12-18, owner: « I do not tolerate this typography »): three words, one per line, never
