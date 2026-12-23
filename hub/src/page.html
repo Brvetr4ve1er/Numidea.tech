@@ -71,7 +71,7 @@ if(q&&L.indexOf(q)!==-1)l=q;else if(s&&L.indexOf(s)!==-1)l=s;
 if(l!==P){var a=document.querySelector('link[rel="alternate"][hreflang="'+l+'"]');if(a)try{var u=new URL(a.href),w=new URLSearchParams(location.search);w.delete('lang');w=w.toString();d.setAttribute('data-i18n-pending','');location.replace(u.pathname+(w?'?'+w:'')+location.hash);return;}catch(e){}l=P;}
 d.lang=l;d.dir=l==='ar'?'rtl':'ltr';
 window.NUMIDEA_LANG=l;
-if(l!=='fr'){d.setAttribute('data-i18n-pending','');var sc=document.createElement('script');sc.src='i18n.'+l+'.js?v={{stamp}}';sc.async=true;sc.setAttribute('fetchpriority','high');document.head.appendChild(sc);window.NUMIDEA_DICT=sc;setTimeout(function(){d.removeAttribute('data-i18n-pending');},1500);}if(l==='ar'){['fonts/reem-kufi-700-arabic.woff2','../assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2','../assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2'].forEach(function(f){var p=document.createElement('link');p.rel='preload';p.as='font';p.type='font/woff2';p.crossOrigin='';p.href=f;document.head.appendChild(p);});}
+if(l!=='fr'){d.setAttribute('data-i18n-pending','');var sc=document.createElement('script');sc.src='i18n.'+l+'.js?v={{stamp}}';sc.async=true;sc.setAttribute('fetchpriority','high');document.head.appendChild(sc);window.NUMIDEA_DICT=sc;setTimeout(function(){d.removeAttribute('data-i18n-pending');},1500);}if(l==='ar'){['fonts/reem-kufi-700-arabic.woff2','../assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2','../assets/fonts/ibm-plex-sans-arabic-400-latin.woff2','../assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2'].forEach(function(f){var p=document.createElement('link');p.rel='preload';p.as='font';p.type='font/woff2';p.crossOrigin='';p.href=f;document.head.appendChild(p);});}
 var mf=1,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ss=null;try{ss=sessionStorage.getItem('numidea-sting');}catch(e){}
 if(!mf&&!rm&&ss!=='1'&&location.hash.length<2&&!d.hasAttribute('data-ui')){var g=document.createElement('div');g.style.position='absolute';g.style.width=g.style.height='50px';g.style.overflow='scroll';d.appendChild(g);if(g.offsetWidth>g.clientWidth)d.classList.add('st-gutter');d.removeChild(g);d.classList.add('st-sting-pending');setTimeout(function(){d.classList.remove('st-sting-pending');},3333);window.stDecode=Promise.all(['y-base','y-up','y-smirk','k-wide'].map(function(f){var i=new Image();i.src='bible/art/rig-'+f+'.webp';return i.decode?i.decode():null;}));}
 var it=d.getAttribute('data-intro');if(it){it=it.split(':');var so=null;try{so=(it[1]==='local'?localStorage:sessionStorage).getItem('numidea-intro-'+it[0]);}catch(e){}if(so!=='1'){d.classList.add('nx-intro-pending');setTimeout(function(){d.classList.remove('nx-intro-pending');},4000);}}
@@ -405,8 +405,6 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
         <img data-pf="b" src="bible/art/actor-win-b.webp" alt="" loading="lazy" decoding="async">
       </button>
     </div>
-    <p class="st-own"><span data-i18n="proof.own"></span> <a href="https://glaivestore.netlify.app" target="_blank" rel="noopener"><span data-i18n="proof.glaive"></span> <span class="st-sr" data-i18n="case.newTab"></span><span aria-hidden="true"> ↗</span></a><a href="../workspacehq/"><span dir="ltr">WorkspaceHQ</span>,&#160;<span data-i18n="proof.whq"></span></a><a href="../scene/#numidea"><span data-i18n="proof.site"></span></a></p>
-    <p class="st-own st-own--done"><span data-i18n="proof.done"></span> <a href="https://annuaire-dz.vercel.app/fr" target="_blank" rel="noopener"><span data-i18n="proof.annuaire"></span> <span class="st-sr" data-i18n="case.newTab"></span><span aria-hidden="true"> ↗</span></a><a href="../scene/#annuaire" data-i18n="case.sheet"></a></p>
     <div class="st-cases">
 <!-- CASE:bordjsteel -->
 <!-- CASE:alliance -->
@@ -415,6 +413,9 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
 <!-- CASE:traveler -->
 <!-- CASE:heetch -->
     </div>
+    <!-- the smaller work closes the list (2026-12-22): it stood between the heading and the first client -->
+    <p class="st-own"><span data-i18n="proof.own"></span> <a href="https://glaivestore.netlify.app" target="_blank" rel="noopener"><span data-i18n="proof.glaive"></span> <span class="st-sr" data-i18n="case.newTab"></span><span aria-hidden="true"> ↗</span></a><a href="../workspacehq/"><span dir="ltr">WorkspaceHQ</span>,&#160;<span data-i18n="proof.whq"></span></a><a href="../scene/#numidea"><span data-i18n="proof.site"></span></a></p>
+    <p class="st-own st-own--done"><span data-i18n="proof.done"></span> <a href="https://annuaire-dz.vercel.app/fr" target="_blank" rel="noopener"><span data-i18n="proof.annuaire"></span> <span class="st-sr" data-i18n="case.newTab"></span><span aria-hidden="true"> ↗</span></a><a href="../scene/#annuaire" data-i18n="case.sheet"></a></p>
   </div>
 </section>
 
@@ -458,42 +459,69 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
   </div>
 </section>
 
-<!-- ============================== 08 TECH ============================== -->
+<!-- ============================== 08 TECH ==============================
+     The bench (owner, 2026-12-22: « turn it into an interactive component that simplifies and explains »; it was
+     four cards). A client's way to a site in three switches, in the order he meets them: he finds it, its address
+     answers, it loads. Each switch shows, beside it, what the client sees with it on and off, and Kūro walks one
+     post further along the foot. Baked with everything on, so it reads whole without scripts; hub/app.js 4 shows the
+     switches and starts with the first one on. Both states' words are in the page: the script only hides one. -->
 <section class="st-sec st-tech" id="tech" aria-labelledby="tech-h">
   <div class="st-wrap">
-    <div class="st-head st-head--stack" data-reveal>
-      <p class="st-kick"><span class="st-seal" aria-hidden="true" lang="ja">速</span><span data-i18n="tech.kicker"></span></p>
-      <h2 class="st-h2 st-h2--narrow" id="tech-h" data-i18n="tech.title"></h2>
-    </div>
-    <div class="st-grid st-grid--tech st-bento" data-row>
-      <article class="st-tcard" data-reveal>
-        <p class="st-label st-label--red">/ 01 · <span data-i18n="tech.items.0.k"></span></p>
-        <h3 class="st-h3" data-i18n="tech.items.0.t"></h3>
-        <p data-i18n="tech.items.0.d"></p>
-        <div class="st-speed" dir="ltr" aria-hidden="true"><span class="st-speed__bar"><i data-speed></i></span><span class="st-speed__ticks"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span></span></div>
-        <p class="st-tcard__foot"><span data-i18n="tech.items.0.statL"></span></p>
-        <p class="st-aside st-aside--teal st-tcard__aside" data-i18n="tech.items.0.aside"></p>
-      </article>
-      <article class="st-tcard" data-reveal>
-        <p class="st-label st-label--red">/ 02 · <span data-i18n="tech.items.1.k"></span></p>
-        <h3 class="st-h3" data-i18n="tech.items.1.t"></h3>
-        <p data-i18n="tech.items.1.d"></p>
-        <ol class="st-parts"><li><b data-i18n="tech.items.1.parts.0"></b><span data-i18n="tech.items.1.partsD.0"></span></li><li><b data-i18n="tech.items.1.parts.1"></b><span data-i18n="tech.items.1.partsD.1"></span></li><li><b data-i18n="tech.items.1.parts.2"></b><span data-i18n="tech.items.1.partsD.2"></span></li></ol>
-        <p class="st-tcard__foot"><b class="st-stat" dir="ltr" data-i18n-html="tech.items.1.stat"></b><span data-i18n="tech.items.1.statL"></span></p>
-        <p class="st-aside st-aside--teal st-tcard__aside" data-i18n="tech.items.1.aside"></p>
-      </article>
-      <!-- 2026-12-17 (21st pick "tech" B, after uilayout stats-bento): the SEO card's figure stands on its own tile -->
-      <div class="st-tcard st-tcard--stat" data-reveal>
-        <p class="st-tcard__foot"><b class="st-stat" dir="ltr" data-i18n-html="tech.items.2.stat"></b><span data-i18n="tech.items.2.statL"></span></p>
+    <div class="st-head" data-reveal>
+      <div class="st-head__main">
+        <p class="st-kick"><span class="st-seal" aria-hidden="true" lang="ja">速</span><span data-i18n="tech.kicker"></span></p>
+        <h2 class="st-h2" id="tech-h" data-i18n="tech.title"></h2>
       </div>
-      <article class="st-tcard" data-reveal>
-        <p class="st-label st-label--red">/ 03 · <span data-i18n="tech.items.2.k"></span></p>
-        <h3 class="st-h3" data-i18n="tech.items.2.t"></h3>
-        <p data-i18n="tech.items.2.d"></p>
-        <p class="st-rank__ex" aria-hidden="true" data-i18n="tech.items.2.ex"></p>
-        <ol class="st-rank" aria-hidden="true"><li class="is-you"><span>01</span><b data-i18n="tech.items.2.you"></b><span>★</span></li><li><span>02</span><span data-i18n="tech.items.2.other"></span></li><li><span>03</span><span data-i18n="tech.items.2.other"></span></li></ol>
-        <p class="st-aside st-aside--teal st-tcard__aside" data-i18n="tech.items.2.aside"></p>
-      </article>
+      <p class="st-lead" data-i18n="tech.lead"></p>
+    </div>
+    <div class="st-bench" data-bench data-n="3" style="--n:3" data-reveal>
+      <p class="st-bench__top"><span data-i18n="tech.screen"></span><span class="st-bench__ex" data-i18n="tech.items.2.ex"></span></p>
+      <ol class="st-bench__l">
+        <li class="st-bench__r" data-bench-row>
+          <div class="st-bench__t">
+            <p class="st-label st-label--red">/ 01 · <span data-i18n="tech.items.2.k"></span></p>
+            <h3 class="st-h3" id="bench-1" data-i18n="tech.items.2.t"></h3>
+            <p class="st-bench__d" data-i18n="tech.items.2.d"></p>
+            <button type="button" class="st-bench__s" role="switch" aria-checked="true" aria-labelledby="bench-1" hidden><i></i></button>
+          </div>
+          <div class="st-bench__v">
+            <ol class="st-bench__rank" aria-hidden="true"><li class="is-you"><b data-i18n="tech.items.2.you"></b></li><li data-i18n="tech.items.2.other"></li><li data-i18n="tech.items.2.other"></li></ol>
+            <p class="st-bench__c"><span data-on><b dir="ltr" data-i18n="tech.items.2.stat"></b> <span data-i18n="tech.items.2.statL"></span></span><span data-off data-i18n="tech.items.2.off" hidden></span></p>
+            <span class="st-aside st-bench__a" data-on data-i18n="tech.items.2.aside"></span>
+          </div>
+        </li>
+        <li class="st-bench__r" data-bench-row>
+          <div class="st-bench__t">
+            <p class="st-label st-label--red">/ 02 · <span data-i18n="tech.items.1.k"></span></p>
+            <h3 class="st-h3" id="bench-2" data-i18n="tech.items.1.t"></h3>
+            <p class="st-bench__d" data-i18n="tech.items.1.d"></p>
+            <button type="button" class="st-bench__s" role="switch" aria-checked="true" aria-labelledby="bench-2" hidden><i></i></button>
+          </div>
+          <div class="st-bench__v">
+            <ol class="st-bench__parts"><li><b data-i18n="tech.items.1.parts.0"></b><span data-i18n="tech.items.1.partsD.0"></span></li><li><b data-i18n="tech.items.1.parts.1"></b><span data-i18n="tech.items.1.partsD.1"></span></li><li><b data-i18n="tech.items.1.parts.2"></b><span data-i18n="tech.items.1.partsD.2"></span></li></ol>
+            <p class="st-bench__c"><span data-on><b dir="ltr" data-i18n="tech.items.1.stat"></b> <span data-i18n="tech.items.1.statL"></span></span><span data-off data-i18n="tech.items.1.off" hidden></span></p>
+            <span class="st-aside st-bench__a" data-on data-i18n="tech.items.1.aside"></span>
+          </div>
+        </li>
+        <li class="st-bench__r" data-bench-row>
+          <div class="st-bench__t">
+            <p class="st-label st-label--red">/ 03 · <span data-i18n="tech.items.0.k"></span></p>
+            <h3 class="st-h3" id="bench-3" data-i18n="tech.items.0.t"></h3>
+            <p class="st-bench__d" data-i18n="tech.items.0.d"></p>
+            <button type="button" class="st-bench__s" role="switch" aria-checked="true" aria-labelledby="bench-3" hidden><i></i></button>
+          </div>
+          <div class="st-bench__v">
+            <div class="st-bench__speed" dir="ltr" aria-hidden="true"><i></i><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span></div>
+            <p class="st-bench__c"><span data-on><span data-i18n="tech.items.0.statL"></span></span><span data-off data-i18n="tech.items.0.off" hidden></span></p>
+            <span class="st-aside st-bench__a" data-on data-i18n="tech.items.0.aside"></span>
+          </div>
+        </li>
+      </ol>
+      <div class="st-bench__end">
+        <p class="st-bench__say" aria-live="polite"><span data-say="0" data-i18n="tech.say.0" hidden></span><span data-say="1" data-i18n="tech.say.1" hidden></span><span data-say="2" data-i18n="tech.say.2" hidden></span><span data-say="3" data-i18n="tech.say.3"></span></p>
+        <p class="st-bench__walk" aria-hidden="true"><i></i><i></i><i></i><b></b></p>
+        <a class="st-btn st-btn--primary" href="../#apercu"><span data-i18n="nav.cta"></span><span class="st-arw" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -527,10 +555,8 @@ addEventListener('pagereveal',function(e){window.stReveal=e.viewTransition?e.vie
     <div class="st-head st-head--stack" data-reveal>
       <p class="st-kick"><span class="st-seal" aria-hidden="true" lang="ja">夜</span><span data-i18n="founder.kicker"></span></p>
       <h2 class="st-h2 st-h2--narrow" id="make-h" data-i18n="founder.make.title"></h2>
-    </div>
-    </div>
-    <div class="st-make__head" data-reveal>
       <p class="st-aside st-make__aside" data-i18n="founder.make.aside"></p>
+    </div>
     </div>
   <ul class="st-make__grid" data-row>
     <li class="st-make__card">

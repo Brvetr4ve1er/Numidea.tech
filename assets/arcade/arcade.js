@@ -376,12 +376,13 @@
         door(bug, 'debug');
       }
     }
-    /* the Studio: the hosting card's own server rack */
-    var card = d.querySelectorAll('.st-grid--tech .st-tcard')[1];
+    /* the Studio: a server rack at the foot of the bench (#tech), whose second switch is the hosting the rack stood for
+       (its card became that switch on 2026-12-22, and the door went with it) */
+    var card = d.querySelector('[data-bench] .st-bench__end');
     if (card && !card.__arc) {
       card.__arc = 1; card.classList.add('arc-has-rack');
-      /* in the card's foot, after its figure, in the flow: it never covers a word, in any language or width */
-      var foot = card.querySelector('.st-tcard__foot') || card;
+      /* last in the foot's row, in the flow: it never covers a word, in any language or width */
+      var foot = card;
       var rk = mk('button', 'arc-door arc-door--rack', foot); rk.type = 'button';
       var im = mk('img', '', rk); im.src = BASE + 'rack-s.webp' + Q; im.alt = ''; im.width = 54; im.height = 150; im.loading = 'lazy'; im.decoding = 'async';
       mk('span', 'arc-leds', rk).setAttribute('aria-hidden', 'true');

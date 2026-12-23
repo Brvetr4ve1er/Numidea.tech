@@ -332,6 +332,8 @@ async function open(w, h, opts = {}) {
   // the static server has no functions: the counter's GET /api/pay answers as a preview without PayPal keys
   // (the catalog, payment offline), so its keyboard paths run on the real shop
   await ctx.route('**/api/pay', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ready: false, catalog: publicCatalog() }) }));
+  // likewise GET /api/order and /api/community: what both answer when no database is bound (2026-12-22; their 404s failed every row of the counter and the map)
+  await ctx.route(/\/api\/(order|community)$/, (r) => r.fulfill({ contentType: 'application/json', body: '{"ready":false}' }));
   const p = await ctx.newPage();
   const errs = [], csp = [];
   p.on('pageerror', (e) => errs.push(String(e).slice(0, 120)));

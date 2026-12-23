@@ -334,6 +334,7 @@ export function lanterne(ctx) {
     h = swap(h, "sc.src='i18n.'+l+'.js?v={{stamp}}'", `sc.src='i18n/${page}.'+l+'.js?v={{stamp}}'`, 1, "the head script's dictionary");
     h = swap(h, "['fonts/reem-kufi-700-arabic.woff2','../assets/fonts/", "['../fonts/reem-kufi-700-arabic.woff2','../../assets/fonts/", 1, 'the Arabic preloads');
     h = swap(h, "'../assets/fonts/ibm-plex-sans-arabic-600", "'../../assets/fonts/ibm-plex-sans-arabic-600", 1, 'the Arabic preloads');
+    h = swap(h, "'../assets/fonts/ibm-plex-sans-arabic-400-latin", "'../../assets/fonts/ibm-plex-sans-arabic-400-latin", 1, 'the Arabic preloads');
     h = swap(h, "i.src='bible/art/rig-'", "i.src='../bible/art/rig-'", 1, "the sting's pictures");
     h = h.replace(/(\s(?:href|src)=")(?!https?:|#|\{\{)([^"]+)"/g, (all, a, u) => `${a}../${u}"`);
     /* the HUD faces, the Studio's sheets for this page (scripts/lib/studio-sheets.mjs), then the Librairie's own */
