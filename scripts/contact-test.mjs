@@ -12,6 +12,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { ROOT } from './site.mjs';
 import handler from '../api/contact.js';
 
+process.env.CONTACT_SALT = 'test-salt';   // the Worker secret; its absence is tested at the end
 let failed = 0;
 const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) failed++; };
 
@@ -99,6 +100,19 @@ const good = { name: 'Amina B.', email: 'amina@example.dz', message: 'Un site po
   const row = env.DB.raw.prepare('SELECT * FROM contact_messages').get();
   ok(r.status === 200 && r.headers['content-type'].startsWith('text/html') && /dir="rtl"/.test(r.text) && r.text.includes(row.ref), 'scripts off: an HTML receipt in the page\'s language, with the reçu');
   ok(row.lang === 'ar' && row.page === '/ar/', 'scripts off: lang and page read from the referrer');
+}
+{ // the receipt when the studio was not mailed, and no CONTACT_SALT secret
+  const env = { DB: d1() };
+  const body = new URLSearchParams({ name: 'Nadia', email: 'nadia@example.dz', message: 'Bonjour', website: '' }).toString();
+  const r = await call({ env, body, type: 'application/x-www-form-urlencoded', referer: 'https://www.numedialab.dev/' });
+  ok(r.status === 200 && r.text.includes('WhatsApp'), 'not mailed (no EMAIL): the receipt asks for the WhatsApp follow-up');
+  delete process.env.CONTACT_SALT;
+  const env2 = { DB: d1() };
+  const codes = [];
+  for (let i = 0; i < 9; i++) codes.push((await call({ env: env2, body: good, ip: '7.7.7.7' })).status);
+  const hashes = env2.DB.raw.prepare('SELECT ip_hash FROM contact_messages').all();
+  ok(hashes.length === 8 && hashes.every((h) => h.ip_hash === null), 'no CONTACT_SALT: no address hash is stored (a salt in the code would be public)');
+  ok(codes[8] === 429, `no CONTACT_SALT: the brake still holds, in memory (${codes.join(' ')})`);
 }
 console.log(failed ? `\n✗ ${failed} failed` : '\n✓ api/contact.js holds');
 process.exit(failed ? 1 : 0);

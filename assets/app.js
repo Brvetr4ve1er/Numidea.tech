@@ -1051,14 +1051,15 @@
         // counted as a contact (assets/carry.js), like a click on a mail link
         if (window.numideaGo) window.numideaGo('form');
         var sendBtn = form.querySelector('[type="submit"]');
-        function showOutcome(ref) {
+        function showOutcome(ref, quiet) {
           // one of the five Monday events (assets/carry.js), counted once the message has left, by either way
           if (window.numideaEvent) window.numideaEvent('quote', way === 'est' || way === 'carried' ? 'estimator' : way === 'prev' || way === 'tier' ? 'apercu' : way.indexOf('brief') === 0 ? 'brief' : 'message');
-          // the panel speaks of a receipt (sent) or of the mail app (handoff)
+          // the panel speaks of a receipt (sent), of a receipt the studio was not mailed (quiet: ask for WhatsApp)
+          // or of the mail app (handoff)
           if (success) {
             success.classList.toggle('is-sent', !!ref);
-            var line = success.querySelector('[data-form-outcome]'), seal = success.querySelector('.seal');
-            if (line) { line.setAttribute('data-i18n', ref ? 'form.sentOk' : 'form.success'); line.textContent = t(ref ? 'form.sentOk' : 'form.success'); }
+            var line = success.querySelector('[data-form-outcome]'), seal = success.querySelector('.seal'), lk = ref ? (quiet ? 'form.sentQuiet' : 'form.sentOk') : 'form.success';
+            if (line) { line.setAttribute('data-i18n', lk); line.textContent = t(lk); }
             if (seal) { seal.setAttribute('data-i18n', ref ? 'seal.recu' : 'seal.sent'); seal.textContent = t(ref ? 'seal.recu' : 'seal.sent'); }
             var refBox = document.getElementById('form-ref'), refN = document.getElementById('form-ref-n');
             if (refBox) refBox.hidden = !ref;
@@ -1083,14 +1084,15 @@
         if (sendBtn) sendBtn.setAttribute('aria-busy', 'true');
         var hp = form.querySelector('[name="website"]');
         var done = function () { form.removeAttribute('data-sending'); if (sendBtn) sendBtn.removeAttribute('aria-busy'); };
-        fetch('/api/contact', {
+        // GET first: offline (ready:false), no POST to fail
+        fetch('/api/contact').then(function (r) { return r.json(); }).then(function (s) { if (!s.ready) throw 0; return fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: name, email: email, message: msg, lang: document.documentElement.getAttribute('lang') || 'fr', way: way, source: src || '', page: location.pathname, website: hp ? hp.value : '' })
-        }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+        }); }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
           .then(function (o) {
             done();
-            if (o.status === 200 && o.j && o.j.ref) return showOutcome(o.j.ref);
+            if (o.status === 200 && o.j && o.j.ref) return showOutcome(o.j.ref, o.j.mail !== 'sent');
             // a field the server refused: the same designed message as here
             if (o.status === 400 && o.j && o.j.fields) {
               o.j.fields.forEach(function (f) { err(f, f === 'name' ? 'form.errName' : f === 'email' ? 'form.errEmailValid' : 'form.errMsg'); });
@@ -1460,15 +1462,9 @@
        works before this deferred script runs; wireWA() rewrites it with the
        ad's [ref]. */
     var WA = (window.NUMIDEA_WA || '').replace(/[^0-9]/g, '');
-    /* Where a lead came from, read at the moment it is sent: ?ref= (each ad
-       and email carries its own code), utm_* and whether Meta or Google added
-       a click id. Nothing is stored or sent anywhere else: it rides in the
-       mailto body and the WhatsApp text the visitor sends themselves. The
-       query string survives every #anchor jump, and links to the site's
-       other pages carry these parameters along (assets/carry.js).
-       Declarations, not expressions: the form's submit handler (above) calls
-       leadSource(), and a hoisted declaration exists even if something
-       between there and here threw during start-up. */
+    /* Where a lead came from, read as it is sent (?ref=, utm_*, a Meta or Google click id): it rides
+       with the message (/api/contact, the mailto body, the WhatsApp text); carry.js keeps it across pages.
+       A declaration: the submit handler above calls it even if start-up threw in between. */
     function leadSource() {
       var q; try { q = new URLSearchParams(location.search); } catch (e) { return ''; }
       var clean = function (v) { return (v || '').replace(/[^\w .:\/-]/g, '').slice(0, 40); };

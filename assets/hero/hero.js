@@ -17,13 +17,12 @@
   if (me && me.src && !document.querySelector('link[href*="hero/hero-motion.css"]')) {
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = me.src.replace(/hero\.js(\?|$)/, 'hero-motion.css$1'); document.head.appendChild(l);
   }
-  /* the client handheld (styles.css "a handheld"): the pad moves the frame over the two-by-two logos, OK follows the
-     framed link; hover and focus move it too, and the arrow keys once a logo has the focus */
+  /* the client handheld: pad, hover, focus and arrows move the frame, OK opens it */
   var fz = document.querySelector('.fz');
   if (fz) {
     var cls = [].slice.call(fz.querySelectorAll('.cl')), no = fz.querySelector('.fz-n'), at = 0;
     var pick = function (n) { at = n; cls.forEach(function (c, k) { c.classList.toggle('on', k === n); }); no.textContent = '0' + (n + 1) + '/04'; };
-    /* up 0, right 1, down 2, left 3; two by two and wrapping, only the axis counts (so Arabic needs nothing) */
+    /* 2x2 and wrapping: only the axis counts, so rtl too */
     var step = function (d) { return at ^ (d % 2 ? 1 : 2); };
     cls.forEach(function (c, k) {
       c.addEventListener('pointerenter', function () { pick(k); });

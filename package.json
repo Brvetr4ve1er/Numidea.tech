@@ -55,12 +55,15 @@
     "cloudflare:test": "node scripts/cloudflare/test.mjs",
     "pay:link": "node scripts/pay-link.mjs",
     "tokens": "node scripts/build-tokens.mjs",
-    "contact:test": "node --no-warnings scripts/contact-test.mjs"
+    "contact:test": "node --no-warnings scripts/contact-test.mjs",
+    "tokens:link": "node scripts/tokens-link.mjs",
+    "console": "node scripts/design-console.mjs",
+    "console:test": "node scripts/design-console-test.mjs"
   },
   "devDependencies": {
     "axe-core": "~4.14.1",
-    "html-validate": "^11.24.0",
-    "playwright": "^1.63.0",
+    "html-validate": "^11.29.0",
+    "playwright": "^1.66.0",
     "sharp": "^0.35.6"
   }
 }

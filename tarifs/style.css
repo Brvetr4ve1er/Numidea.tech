@@ -118,7 +118,7 @@ html[dir="rtl"] #pricing>.t-jump{-webkit-mask-image:linear-gradient(to left,#000
 .t-jump a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-4);border:1px solid var(--hairline);border-radius:var(--r-sm);
   font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--body-strong);text-decoration:none;
   transition:color var(--t-hover),border-color var(--t-hover),background-color var(--t-hover)}   /* the current chip's fill too: it snapped */
-.t-jump a:last-child{margin-inline-end:32px}   /* clear of the fade once scrolled to the end */
+.t-jump a:last-child{margin-inline-end:var(--s-6)}   /* clear of the fade once scrolled to the end */
 .t-jump a:focus-visible,.t-jump a[aria-current]{color:var(--ice);border-color:var(--teal)}
 .t-jump a[aria-current]{background:color-mix(in srgb,var(--teal) 12%,transparent)}
 @media (hover:hover){.t-jump a:hover{color:var(--ice);border-color:var(--teal)}}
@@ -160,7 +160,7 @@ html[dir="rtl"] .t-jump a{letter-spacing:0;text-transform:none}
    stamped on it once (the home's seal, four cuts of 83). Static with reduced
    motion. ---- */
 /* overflow clipped: the stamp lands from 1.9 times its size, which widened a phone page for a frame */
-.t-receipt{position:relative;overflow:clip;margin:0 0 var(--s-6);padding:var(--s-4) var(--s-5) calc(var(--s-5) + 50px);background:#F3ECE1;color:#211E1B;
+.t-receipt{position:relative;overflow:clip;margin:0 0 var(--s-6);padding:var(--s-4) var(--s-5) calc(var(--s-5) + 50px);background:var(--nl-cream);color:var(--nl-ink);
   box-shadow:6px 6px 0 rgba(0,0,0,.28);
   --zz:linear-gradient(135deg,#000 7px,#0000 0) 0 100%/14px 10px repeat-x,linear-gradient(225deg,#000 7px,#0000 0) 0 100%/14px 10px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 9px) no-repeat;
   -webkit-mask:var(--zz);mask:var(--zz)}
@@ -170,7 +170,7 @@ html[dir="rtl"] .t-receipt{box-shadow:-6px 6px 0 rgba(0,0,0,.28)}
 .t-receipt .t-ans{margin:0;border-top:1px dashed rgba(33,30,27,.45)}
 .t-receipt .t-ans li{border-bottom:1px dashed rgba(33,30,27,.45)}
 .t-receipt :is(.t-ans-n,.t-time){color:#4A433B}
-.t-receipt .t-range,.t-receipt .t-range b{color:#211E1B}
+.t-receipt .t-range,.t-receipt .t-range b{color:var(--nl-ink)}
 .t-receipt .t-range .cur{color:#4A433B}
 .t-receipt .t-ans a:focus-visible .t-range{color:#A3261C}
 .t-receipt .t-ans a:focus-visible{outline:2px solid #A3261C;outline-offset:2px}
@@ -298,7 +298,7 @@ html[dir="rtl"] .t-pl::after{text-align:start;
   .mk-table tbody th{padding:var(--s-2) var(--s-4)}
   .mk-table td{position:relative;padding:6px var(--s-4) 9px;column-gap:var(--s-3)}
   .mk-table td::before{flex-basis:38%}
-  .mk-table td::after{content:"";position:absolute;bottom:0;inset-inline-start:var(--lo,0);width:var(--w,0);height:3px;border-radius:2px;
+  .mk-table td::after{content:"";position:absolute;bottom:0;inset-inline-start:var(--lo,0);width:var(--w,0);height:3px;border-radius:var(--rad-1);
     background:color-mix(in srgb,var(--body-strong) 40%,transparent)}
   .mk-table td.mk-nl::after{height:4px;background:var(--teal)}
   .mk-table td.mk-open::after{-webkit-mask-image:linear-gradient(90deg,#000 var(--solid,50%),transparent);mask-image:linear-gradient(90deg,#000 var(--solid,50%),transparent)}

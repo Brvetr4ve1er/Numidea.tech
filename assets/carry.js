@@ -264,3 +264,14 @@
   if (d.readyState === 'complete') (w.requestIdleCallback || setTimeout)(go, { timeout: 2e3 });
   else w.addEventListener('load', function () { (w.requestIdleCallback || setTimeout)(go, { timeout: 2e3 }); });
 })(document, window, document.currentScript);
+
+/* A Tab that lands on screen (2026-12-22): the pages scroll smoothly, so the Tab after a stop far down (an atlas's last
+   quarter, the bible's back link) lands on a control the running scroll then carries off the top; on screen in the next
+   frame, it holds the page where it is. */
+(function (d, tab) {
+  d.addEventListener('keydown', function (e) { tab = e.key === 'Tab'; }, true);
+  d.addEventListener('focusin', function (e) {
+    var n = e.target; if (!tab || !n.getBoundingClientRect) return; tab = 0;
+    requestAnimationFrame(function () { var r = n.getBoundingClientRect(); if (d.activeElement === n && r.height && r.top >= 0 && r.bottom <= innerHeight) scrollTo({ top: scrollY, behavior: 'instant' }); });
+  }, true);
+})(document, 0);
