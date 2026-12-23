@@ -37,7 +37,7 @@ main.wrap>section.nh::before{background:var(--nh-wash),url(sky-960.avif) 50% 100
 
 /* the offer, left column; on the Arabic page the composition keeps its sides and only the words run right to left */
 html[dir="rtl"] main.wrap>section.nh{direction:ltr}
-html[dir="rtl"] main.wrap>section.nh>.offer-h,html[dir="rtl"] main.wrap>section.nh>.offer-body,html[dir="rtl"] .nh-letter,html[dir="rtl"] .nt-list,html[dir="rtl"] .nt-cap{direction:rtl}
+html[dir="rtl"] main.wrap>section.nh>.offer-h,html[dir="rtl"] main.wrap>section.nh>.offer-body,html[dir="rtl"] .nh-letter{direction:rtl}
 html[dir="rtl"] main.wrap>section.nh>.offer-h{text-transform:none;line-height:1.3}
 main.wrap>section.nh>.offer-h,main.wrap>section.nh>.offer-body{position:relative;z-index:4;width:var(--cw);align-self:flex-start;min-width:0;margin:0;max-width:none}
 main.wrap>section.nh>.offer-h{font:900 clamp(2.5rem,4.85*var(--w)/100,3.75rem)/.94 var(--f-cond);text-transform:uppercase;letter-spacing:0}
@@ -64,38 +64,22 @@ main.wrap>section.nh .hp-proof{color:var(--nl-muted)}
 main.wrap>section.nh .hp-proof .pc{min-height:0;padding:0;border:0;background:none;color:var(--nl-muted);font-size:var(--t-label);letter-spacing:.02em}
 main.wrap>section.nh .hp-proof .pc::before{background:var(--nl-red);box-shadow:none}
 
-/* the project frame: a flat ink frame round a real screenshot, four memory cartridges in the side slot */
+/* the project frame: a flat ink frame round one finished home page */
 .nt{position:absolute;z-index:5;right:0;top:calc(var(--nav-h) + 136px);width:37%;direction:ltr}
 .nt-ch{position:relative;display:flex;gap:var(--s-2);padding:var(--s-4);border:2px solid var(--nl-ink);background:var(--nl-ink);box-shadow:var(--drop-8) var(--drop-8) 0 color-mix(in srgb,var(--nl-ink) 28%,transparent)}
-.nt-crt{position:relative;flex:1;aspect-ratio:12/11;overflow:hidden}
+.nt-crt{position:relative;flex:1;aspect-ratio:6/5;overflow:hidden}
 .nt-boot{position:absolute;inset:0;display:flex;flex-direction:column;color:var(--nl-cream);font:600 12px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
 html[lang="ar"] .nt-boot{font-size:13px}
 html[lang="ar"] main.wrap>section.nh{--nh-cond:"Archivo Condensed Hero","Archivo Condensed Fallback","Arial Narrow",sans-serif}
-.nt-top,.nt-bot{display:flex;align-items:center;gap:var(--s-1);margin:0;white-space:nowrap}
+.nt-top{display:flex;align-items:center;gap:var(--s-1);margin:0;white-space:nowrap}
 .nt-top b{font-weight:400}
 .nt-line{flex:1;height:1px;background:color-mix(in srgb,var(--nl-cream) 30%,transparent)}
-.nt-mid{position:relative;flex:1;margin:var(--s-2) 0;min-height:0}
-.nt-tab{position:absolute;inset:0;display:none;color:inherit}
-.nt[data-tab=projet] .nt-projet,.nt[data-tab=fiche] .nt-fiche,.nt[data-tab=lien] .nt-lien{display:flex}
-.nt-projet img{width:100%;height:100%;object-fit:cover;object-position:top;background:var(--nl-cream)}
-.nt-open,.nt-go,.nt-bot button[aria-pressed=true]{background:var(--nl-cream);color:var(--nl-ink)}
-.nt-open,.nt-go{padding:6px var(--s-2)}
+.nt-projet{position:relative;flex:1;display:flex;min-height:0;margin-top:var(--s-2);color:inherit}
+.nt-projet:focus-visible{outline:2px solid var(--nl-cream);outline-offset:2px}
+.nt-projet img{width:100%;height:100%;object-fit:cover;object-position:0 0;background:var(--nl-cream)}
+.nt-open{background:var(--nl-cream);color:var(--nl-ink)}
+.nt-open{padding:6px var(--s-2)}
 .nt-open{position:absolute;right:0;bottom:0}
-.nt-bot button{all:unset;cursor:pointer;padding:5px 6px}
-.nt-bot button:focus-visible,.nt-cart:focus-visible,.nt-tab:focus-visible{outline:2px solid var(--nl-cream);outline-offset:2px}
-.nt-slots{display:flex;flex-direction:column;gap:var(--s-1);width:60px}
-.nt-cart{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:var(--s-1) 5px 10px;min-height:44px;
-  background:var(--nl-cream);color:var(--nl-ink);border:2px solid #000;text-decoration:none;font:900 var(--t-label)/1 var(--nh-cond);text-transform:uppercase;
-  clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%);transform:translateX(7px);transition:transform .25s var(--ease-out,ease-out)}
-.nt-cart span{font:400 var(--t-label)/1 var(--font-mono);color:var(--nl-muted)}
-/* the cartridge label: the project's emblem as a round sticker beside its number */
-.nt-cart span{display:flex;align-items:center;justify-content:space-between;gap:2px}
-.nt-cart span img{order:1;width:18px;height:18px;border-radius:50%;object-fit:cover;border:1px solid var(--nl-ink);background:var(--nl-kraft)}
-.nt-cart::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--nl-brass) 0 3px,transparent 3px 5px)}
-.nt-cart[aria-current=true]{transform:none;background:var(--nl-red);color:var(--nl-cream)}
-.nt-cart[aria-current=true] span{color:var(--nl-cream)}
-.nt-cap{display:flex;justify-content:right;gap:var(--s-3);margin:10px 0 0;white-space:nowrap;font:var(--t-label)/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--nl-ink)}
-.nt-cap b{color:var(--nl-ink);font-weight:400}
 
 /* the letter, on the Aperçu card: folded once, sealed with the N in red wax; its contract (.nh-inv) waits in assets/hero/hero-motion.css */
 .nh-letter{--seal-room:112px;position:relative;z-index:1;max-width:520px;padding:var(--s-4);color:var(--nl-ink);
@@ -134,11 +118,9 @@ html[lang="ar"] main.wrap>section.nh{--nh-cond:"Archivo Condensed Hero","Archivo
   main.wrap>section.nh>.offer-body{display:flex;flex-direction:column;margin-top:0}
   main.wrap>section.nh>.offer-body>.offer-cta{order:-1;margin:0 0 var(--s-4)}
   main.wrap>section.nh .offer-who{display:inline}
-  .nt-bot button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
   .nh-letter{--seal-room:64px}
   .nh-lk,.nh-lm{letter-spacing:0}
   .nh-seal{width:68px;top:12px;inset-inline-end:12px;translate:none}
-  .nt-cap{justify-content:left}
 }
 /* small desktops: Kūro moves along the frame, clear of Yasser's hair */
 @media (min-width:960px) and (max-width:1199.98px){.nh-kuro{right:14%}}
@@ -150,7 +132,7 @@ html[lang="ar"] main.wrap>section.nh{--nh-cond:"Archivo Condensed Hero","Archivo
   main.wrap>section.nh>.offer-h{grid-area:2/1/3/-1}
   main.wrap>section.nh>.offer-body{grid-area:3/1/4/2}
   .nt{grid-area:3/2/4/3}
-  .nt-crt{aspect-ratio:12/11}
+  .nt-crt{aspect-ratio:6/5}
 }
 /* short screens (a laptop at 150%, a phone held sideways): the offer's button must sit in the first screen.
    On a short desktop the button comes before the lede, as on phones; on a phone held sideways the offer comes

@@ -55,7 +55,7 @@ var I18N = {
   'founder.langs': 'الفرنسية C2\u00a0· الإنجليزية C1\u00a0· العربية لغة أم',
   'founder.xp': 'الخبرة',
   'founder.basedL': 'المقرّ',
-  'founder.recent': 'على الإنترنت اليوم', 'founder.city': 'برج بوعريريج',
+  'founder.city': 'برج بوعريريج',
   'founder.bio': 'ستّ سنوات في تصميم الهويّات وبرمجة الواجهات وتسليم المنتجات، من العلامة حتى النشر على\u00a0الإنترنت. أحوّل موجز مشروعك إلى منتج مكتمل، وأبقى إلى جانبك بعد الإطلاق.',
   'founder.cvBtn': 'عرض المسار <span aria-hidden="true">↓</span>', 'founder.cvClose': 'إخفاء المسار <span aria-hidden="true">↑</span>',
   'founder.expLabel': 'المسار', 'founder.skillsLabel': 'المهارات', 'founder.eduLabel': 'التعليم',
@@ -238,7 +238,6 @@ var I18N = {
   'c4.brief': 'بنية معرفة داخلية: ملاحظات مرتّبة، وتوثيق، وقواعد جاهزة ليستعلم منها مساعد ذكاء اصطناعي. بنى تصون نفسها بنفسها.',
   'c5.name': 'أدوات مخصّصة',
   'c5.brief': 'أتمتة أو لوحات متابعة أو مساعد ذكاء اصطناعي حول مهمّة يكرّرها فريقك. لا توجد بعد حالة عميل منشورة: نعرض لك العمل خلال المكالمة، ثم نسعّر.',
-
   /* restored 2026-11-11 from the 3 Nov dictionary (owner's own copy, verbatim) */
   'proj2.desc': 'هوية بصرية وموقع ثلاثي اللغة لوكالة سفر في برج بوعريريج، مع حاسبة عروض أسعار عبر واتساب وخدمة حجز مواعيد التأشيرة.',
   'proj3.desc': 'موقع حِرفي في التكييف والتدفئة والسباكة بضواحي باريس: صفحة لكل خدمة، وصفحة لأعماله المنجزة، وطلب عرض سعر عبر استمارة واحدة.',
@@ -253,11 +252,6 @@ var I18N = {
   /* AR review: contact.tzNote, founder.studio, footer.studio (new 2026-11-11; founder.bible left the home in wave 3) */
   /* AR review: contact.sceneAlt, contact.sign (new 2026-11-19, the Studio's strings) */
   'contact.sceneAlt': 'باب الورشة مفتوح ليلاً: ياسر عند العتبة يرفع لافتة، وكورو ينتظر على الدرجة.', 'contact.sign': 'نتلاقاو.',
-  /* wave 3 (2026-11-24, drafted): the founder card's lines as deliveries, each site's scope as its sheet gives it (scripts/scene-data.mjs); dates only from the CV keys fx3.when, fx4.when. AR review: founder.recent, svc.lead, f1.promise, fd.* (wave 3, 2026-11-24) */
-  'fd.alliance': 'الهوية والموقع ومسار الحجز', 'fd.bordjsteel': 'الهوية وموقع مؤسسي B2B',
-  'fd.nomara': 'موقع ثنائي اللغة وحجز عبر واتساب', 'fd.almaflow': 'موقع تعريفي وطلب عرض سعر',
-  'fd.annuaireName': 'الدليل الصناعي الجزائري', 'fd.annuaire': 'دليل إلكتروني بثلاث لغات، مشروع منجز',
-  'founder.studio': 'الاستوديو بالتفصيل <span aria-hidden="true">←</span>',
   /* the night band (index.html #atelier) and the founder's drawn portrait; premise approved 2026-11-15; AR to review by a native reader */
   'atelier.kicker': 'برج بوعريريج\u00a0· <bdi dir="ltr">36°04′N 4°46′E</bdi>',
   'atelier.title': 'ورشة الليل.',
@@ -353,15 +347,9 @@ var I18N = {
   'langOffer.k': 'لغات أخرى',
   'langOffer.aria': 'هذه الصفحة بلغة أخرى',
   /* the home hero (2026-12-05): the terminal, the letter, the prologue */
-  'hero.tProjet': 'المشروع',
-  'hero.tFiche': 'البطاقة',
-  'hero.tLien': 'الرابط',
+  'hero.done': 'صفحة منجزة', 'menu.how': 'كيف تعمل المعاينة',
+  'price.go1': 'ابدأ بباقة الأساسي <span aria-hidden="true">←</span>', 'price.go2': 'ابدأ بباقة الاستوديو <span aria-hidden="true">←</span>', 'price.go3': 'اطلب عرض سعر <span aria-hidden="true">←</span>',
   'hero.open': 'افتح <span aria-hidden="true">←</span>',
-  'hero.site': 'افتح الموقع <span aria-hidden="true">↗</span>',
-  'hero.sheet': 'شاهد اللوحة <span aria-hidden="true">←</span>',
-  'hero.slots': 'المشاريع المنجزة',
-  'hero.fClient': 'العميل',
-  'hero.fSector': 'المجال',
   'hero.letterK': 'رسالة إلى موقعك القادم',
   'hero.greet': 'عزيزي العميل القادم،',
   'hero.invB': 'اطّلع على شروط المعاينة المجانية',

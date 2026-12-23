@@ -1,41 +1,16 @@
 /* Numedia Labs — the home hero's motion sheet (2026-12-05): what only exists once assets/hero/hero.js runs (the spotlight
-   twin, the terminal's other two views, its finite effects), so the first paint does not carry it. hero.js links it.
-   The terminal adapts « Pip-Boy » from Uiverse.io:
-   From Uiverse.io by Gidarx - https://uiverse.io/Gidarx/moody-falcon-73
-   MIT License, Copyright (c) Gidarx (Gidarx) */
+   twin, the letter's contract, the finite effects), so the first paint does not carry it. hero.js links it. */
 /* the spotlight twin (hero.js clones the base layer): outlined name, Yasser in ink and red, inside the circle only */
 .nh-ink{-webkit-mask:radial-gradient(circle var(--sr) at var(--sx) var(--sy),#000 calc(var(--sr) + 1px),transparent calc(var(--sr) + 2px));mask:radial-gradient(circle var(--sr) at var(--sx) var(--sy),#000 calc(var(--sr) + 1px),transparent calc(var(--sr) + 2px))}
 .nh-ink .nh-yas img{filter:url(#nh-duo)}
 .nh.is-lens .nh-base{-webkit-mask:radial-gradient(circle var(--sr) at var(--sx) var(--sy),transparent calc(var(--sr) - 1px),#000 calc(var(--sr) + 1px));mask:radial-gradient(circle var(--sr) at var(--sx) var(--sy),transparent calc(var(--sr) - 1px),#000 calc(var(--sr) + 1px))}
-.nt-list{list-style:none;margin:0;padding:0;width:100%;align-self:center;text-transform:none}
-.nt-list li{display:flex;justify-content:space-between;gap:8px;padding:4px 5px 3px;border-bottom:1px dashed color-mix(in srgb,var(--nl-amber) 32%,transparent)}
-.nt-list li span{text-transform:uppercase}
-.nt-list li b{font-weight:400;text-align:end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nt-list li:not(:first-child){flex-direction:column;gap:4px;padding-block:8px}.nt-list li:not(:first-child) b{white-space:normal;text-align:start;text-transform:none;font-size:14px;line-height:1.35;letter-spacing:0}
-.nt-list li:first-child{background:var(--nl-cream);color:var(--nl-ink)}
-.nt-lien{flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.nt-radar{position:relative;width:60px;height:60px;border:2px solid var(--nl-cream);border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--nl-amber) 10%,transparent)}
-.nt-radar span{position:absolute;top:50%;left:50%;width:100%;height:100%;transform-origin:top left;border-top:2px solid var(--nl-cream);box-shadow:4px -40px 18px -12px var(--nl-cream)}
-.nt-sheet{color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:no-preference){
   .nh-yas.is-breath{animation:nh-breath 2.7s ease-in-out 1}
-  .nt.on .nt-boot{animation:nt-on .7s cubic-bezier(.23,1,.32,1) both}
-  .nt.on .nt-colon{animation:nt-blink 1s step-end 4}
-  .nt.sw .nt-mid{animation:nt-glitch .4s ease-out}
-  .nt.sw .nt-title{animation:nt-flick .15s 4}
-  .nt[data-tab=lien].sw .nt-radar span{animation:nt-rot 1.6s linear 2}
   .nh-inv{transition:transform .45s var(--m-ease-enter),opacity .2s,visibility 0s .45s}
   .nh-letter.is-inv .nh-inv{transition:transform .45s var(--m-ease-enter),opacity .2s}
   .nh-seal{transition:rotate .35s var(--m-ease-enter),scale .35s var(--m-ease-enter)}
 }
-/* the hovers (a tap would leave them on); the current cartridge stays seated */
-@media (hover:hover){.nt-bot button:hover{background:color-mix(in srgb,var(--nl-amber) 16%,transparent)}.nt-cart:not([aria-current=true]):hover{transform:translateX(3px)}}
 @keyframes nh-breath{0%,100%{scale:1 1}45%{scale:1.004 1.012}}
-@keyframes nt-on{0%{transform:scale(1,.01);opacity:0;filter:brightness(8)}35%{transform:scale(1,.01);opacity:1;filter:brightness(4)}65%{transform:scale(1,1);filter:brightness(1.8)}100%{transform:none;opacity:1;filter:none}}
-@keyframes nt-glitch{0%{opacity:0;transform:translateY(-2px)}30%{opacity:.8}60%{opacity:.5;transform:translateY(2px)}100%{opacity:1;transform:none}}
-@keyframes nt-rot{to{transform:rotate(360deg)}}
-@keyframes nt-blink{50%{opacity:0}}
-@keyframes nt-flick{50%{opacity:.6}}
 
 /* the letter's contract (hero.css sits after this sheet in the page, so these rules name .nh-letter to outrank it): a Numidea invoice for the Aperçu, pulled out over the letter on hover, by the button or by a tap */
 .nh-letter .nh-inv-b{visibility:visible}

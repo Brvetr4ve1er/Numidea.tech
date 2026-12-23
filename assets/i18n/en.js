@@ -52,7 +52,7 @@ var I18N = {
   'founder.langs': 'FR C2\u00a0· EN C1\u00a0· AR native',
   'founder.xp': 'Experience',
   'founder.basedL': 'Based in',
-  'founder.recent': 'Live today', 'founder.city': 'Bordj\u00a0Bou\u00a0Arréridj',
+  'founder.city': 'Bordj\u00a0Bou\u00a0Arréridj',
   'founder.bio': 'Six years designing identities, coding interfaces and delivering products, from the brand through to going live. I turn your brief into a finished product, and I stay by your side after launch.',
   'founder.cvBtn': 'See the career path <span aria-hidden="true">↓</span>', 'founder.cvClose': 'Hide the career path <span aria-hidden="true">↑</span>',
   'founder.expLabel': 'Experience', 'founder.skillsLabel': 'Skills', 'founder.eduLabel': 'Education',
@@ -235,7 +235,6 @@ var I18N = {
   'c4.brief': 'Internal knowledge architecture — Obsidian/PARA + Zettelkasten, documentation, bases ready for an AI assistant to query. Self-maintaining structures.',
   'c5.name': 'Custom tools',
   'c5.brief': 'Automation, dashboards or an AI assistant built around a job your team repeats. No published client case yet: we show the work on the call, then quote.',
-
   /* restored 2026-11-11 from the 3 Nov dictionary (owner's own copy, verbatim) */
   'proj2.desc': 'Brand identity and a trilingual website for a travel agency in Bordj\u00a0Bou\u00a0Arréridj, with a WhatsApp quote calculator and a visa-appointment service.',
   'proj3.desc': 'The website of an air-conditioning, heating and plumbing firm in Gennevilliers, near Paris: one page per trade, a page of past jobs and a one-form quote request.',
@@ -249,11 +248,6 @@ var I18N = {
   'scene.lead': 'Each sheet shows a project’s key pages, its mobile version and its visual system — every screenshot taken from the live site.',
   'contact.sceneAlt': 'The workshop door open at night: Yasser, in the doorway, holds up a sign; Kūro waits on the step.', 'contact.sign': 'hi.',
   /* new 2026-11-11: the home leads to the Studio and the bible again and to WorkspaceHQ */
-  /* wave 3 (2026-11-24, drafted): the founder card's lines as deliveries, each site's scope as its sheet gives it (scripts/scene-data.mjs); dates only from the CV keys fx3.when, fx4.when */
-  'fd.alliance': 'identity, site and booking journey', 'fd.bordjsteel': 'identity and B2B corporate site',
-  'fd.nomara': 'bilingual site and WhatsApp booking', 'fd.almaflow': 'showcase site and quote request',
-  'fd.annuaireName': 'The Algerian industrial directory', 'fd.annuaire': 'online directory in three languages, finished project',
-  'founder.studio': 'The Studio, in detail <span aria-hidden="true">→</span>',
   /* the night band (index.html #atelier) and the founder's drawn portrait; premise approved 2026-11-15 */
   'atelier.kicker': 'Bordj Bou Arréridj\u00a0· 36°04′N 4°46′E',
   'atelier.title': 'The night workshop.',
@@ -349,15 +343,9 @@ var I18N = {
   'langOffer.k': 'Also in',
   'langOffer.aria': 'This page in another language',
   /* the home hero (2026-12-05): the terminal, the letter, the prologue */
-  'hero.tProjet': 'Project',
-  'hero.tFiche': 'Sheet',
-  'hero.tLien': 'Link',
+  'hero.done': 'Delivered page', 'menu.how': 'How the Preview works',
+  'price.go1': 'Start with Essential <span aria-hidden="true">→</span>', 'price.go2': 'Start with Studio <span aria-hidden="true">→</span>', 'price.go3': 'Ask for a quote <span aria-hidden="true">→</span>',
   'hero.open': 'Open <span aria-hidden="true">→</span>',
-  'hero.site': 'Open the site <span aria-hidden="true">↗</span>',
-  'hero.sheet': 'See the case sheet <span aria-hidden="true">→</span>',
-  'hero.slots': 'Delivered projects',
-  'hero.fClient': 'Client',
-  'hero.fSector': 'Sector',
   'hero.letterK': 'A letter to your future site',
   'hero.greet': 'Dear future client,',
   'hero.invB': 'See the free Preview terms',

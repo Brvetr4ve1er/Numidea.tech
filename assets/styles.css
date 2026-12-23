@@ -2631,11 +2631,6 @@ html[dir="rtl"] .fd-role{font-family:var(--font-ar-body)}
 .fd-facts dt{font-size:var(--t-small);color:var(--muted)}
 .fd-facts dd{margin:0;font-size:var(--t-body);color:var(--ice)}
 .fd-bio{margin-bottom:var(--s-5);max-width:34em;color:var(--body-strong)}
-.fd-recent{list-style:none;display:grid;gap:var(--s-3);margin:0 0 var(--s-5);padding:0}
-.fd-recent ul{list-style:none;display:grid;gap:var(--s-2);margin:0;padding:0}
-.fd-recent h4{font-size:var(--t-small);font-weight:400;color:var(--muted);margin-bottom:var(--s-1)}
-.fd-recent a{color:var(--ice);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--hairline-2)}
-@media (hover:hover){.fd-recent a:hover{color:var(--crimson-text)}}
 .fd-links a{font-family:var(--font-body);font-size:var(--t-body);font-weight:600;color:var(--ice);text-decoration-color:var(--hairline-2)}
 @media (hover:hover){.fd-links a:hover{color:var(--crimson-text);text-decoration-color:currentColor}}
 .fl-b{display:none}
@@ -2645,7 +2640,6 @@ html[dir="rtl"] .fd-role{font-family:var(--font-ar-body)}
   .fd-top{grid-column:1/span 7;grid-row:1}
   .fd-top>.fd-facts{grid-template-columns:1.5fr .7fr 1.2fr}
   .fd-bio,.fd-links,.fd-actions{grid-column:1/span 7}
-  .fd-recent{grid-column:9/-1;grid-row:1/span 2;align-self:start;padding-top:var(--s-1)}
 }
 /* one founder and, when a project asks, freelancers: a ruled row, not a box */
 #founder>.founder-card{grid-column:1/-1;max-width:none}
@@ -2960,7 +2954,6 @@ main.wrap>#founder.band::after{background:var(--panel);border-bottom:1px solid v
 :is(.lz-on,html:not([data-lz]) .lz) .fdp-ink{-webkit-mask-image:url(illus/arch.webp);mask-image:url(illus/arch.webp)}
 .fdp-cap{margin-top:var(--s-2);font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;line-height:1.5;color:var(--muted)}
 html[dir="rtl"] .fdp-cap{font-family:var(--font-ar-body);letter-spacing:0;text-transform:none;font-size:var(--t-small)}
-.fd-aside .fd-recent{margin:0}
 .fd-aside .team{margin:var(--s-5) 0 0;padding-top:var(--s-4);border-top:1px solid var(--hairline-2)}
 .fd-facts>div:first-child{grid-column:1/-1}
 @media (min-width:960px){
@@ -2971,7 +2964,6 @@ html[dir="rtl"] .fdp-cap{font-family:var(--font-ar-body);letter-spacing:0;text-t
   .founder-card{grid-template-rows:auto auto auto minmax(0,1fr) auto}
   .cv-panel{grid-column:1/-1;grid-row:5}
   .fd-aside{display:flex;flex-direction:column;gap:var(--s-5);grid-column:9/-1;grid-row:1/span 4;align-self:start}
-  .fd-aside .fd-recent{grid-column:auto;grid-row:auto;padding-top:0}
   .fd-aside .team{margin:0}
   .fd-plate{order:0;margin:0}
   .fd-top>.fd-facts>div:first-child{grid-column:auto}
@@ -3032,7 +3024,6 @@ html[dir="rtl"] .proof-line{font-family:var(--font-ar-body);font-size:var(--t-sm
 
 /* ---- the founder's column on a phone: the freelance line, the recent pieces, the links, each its own beat ---- */
 @media (max-width:959px){
-  .fd-aside .fd-recent{margin-top:var(--s-5)}
   .fd-links{margin-top:var(--s-4)}
 }
 /* ---- the contact's four rows, closer on a phone (each link keeps its 44px target) ---- */
@@ -3186,10 +3177,8 @@ html[dir="rtl"] main:has(>#work)>section:not(.offer,.proof)>.kicker::after{align
 @media (min-width:960px){.price-note{max-width:none}}
 
 /* ---- (6) the founder: two columns that end level ---- */
-.founder-card>.fd-recent{margin:var(--s-5) 0 0;padding-top:0}
 @media (min-width:960px){
   .founder-card{grid-template-rows:repeat(6,auto)}
-  .founder-card>.fd-recent{grid-column:1/span 7;grid-row:4;align-self:start;margin:var(--s-5) 0 0}
   .fd-links{grid-row:5}
   .fd-actions{grid-row:5}
   .cv-panel{grid-row:6}
@@ -3641,8 +3630,7 @@ html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
   .fd-facts dd{font-size:var(--t-small)}
   .fd-bio{margin-bottom:var(--s-3)}
   .founder-card>.team{margin-top:var(--s-3);padding-top:var(--s-3)}
-  .founder-card>.fd-recent{margin-top:var(--s-3)}
-  .fd-recent li,.team .tm span{font-size:var(--t-small)}   /* the whole line, not the name alone: five lines since wave 3 */
+  .team .tm span{font-size:var(--t-small)}   /* the whole line, not the name alone: five lines since wave 3 */
   .fd-links{margin-top:var(--s-3);gap:0 var(--s-4)}
   .fd-actions{display:flex;flex-wrap:wrap;gap:var(--s-2)}
   .fd-actions{flex-direction:column;align-items:flex-start;gap:0}
@@ -3728,7 +3716,6 @@ html[dir="rtl"] #services .cap h4{font-family:var(--font-ar-display)}
   .fd-aside .fd-plate{order:0;margin:0;height:100%;display:flex;flex-direction:column}
   .fd-plate{max-width:none}
   .founder-card>.team{grid-column:1/span 6;grid-row:3;margin-top:var(--s-4)}
-  .founder-card>.fd-recent{grid-column:7/-1;grid-row:3;margin-top:var(--s-4)}
   .founder-card>.fd-links{grid-row:5}
   .founder-card>.fd-actions{grid-row:4;display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center}
   .founder-card>.cv-panel{grid-row:6}
@@ -4645,8 +4632,8 @@ html[dir="rtl"] .fd-id h3{font-weight:700;text-transform:none}
 html[dir="rtl"] .fd-facts dt{letter-spacing:0;text-transform:none}
 .fds-art,html[dir="rtl"] .fds-art{border:3px solid var(--edge);box-shadow:calc(var(--drop-10) * var(--dx)) var(--drop-10) 0 var(--mr-red);border-radius:0}
 @media (min-width:960px){#founder .fd-aside .fds-art{margin-top:calc(-24px - 36px - var(--card-pad-lg))}}
-.team-h,.fd-recent h4,.cv-col h4{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--muted)}
-html[dir="rtl"] :is(.team-h,.fd-recent h4,.cv-col h4){letter-spacing:0;text-transform:none}
+.team-h,.cv-col h4{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--muted)}
+html[dir="rtl"] :is(.team-h,.cv-col h4){letter-spacing:0;text-transform:none}
 .fd-links a{border-radius:0!important;border:2px solid var(--edge)!important}
 .fl-b{border-radius:0!important;background:var(--ice)!important;color:var(--void)!important}
 
@@ -5270,20 +5257,8 @@ html[dir="rtl"] .navbar .nav-cta,html[dir="rtl"] .navbar .nav-cta.btn{font:600 v
 /* the HUD bar's live layer on the home and the price guide (2026-12-18, the same as assets/bar/hud-fx.css, which the
    other bars load at idle; keep the two in step). Here it is part of this sheet, so home-first.css (npm run first) paints
    the bar as the full sheet does; carry.js brings only hud-fx.js on these pages, before the page has loaded, for the
-   readout and the light. Channel numbers over the doors, a readout on the bar's bottom rule (Algiers time), one light
-   that passes (from 2 s, over by 5 s), one wordmark glitch (from 4 s, over by 5 s); nothing moves under reduced motion
+   light and the decoding door. One light that passes (from 2 s, over by 5 s), one wordmark glitch (from 4 s, over by 5 s); nothing moves under reduced motion
    or « moins de mouvement ». The faces are the bar's own: in Arabic the mono face is Plex Arabic (no Geist Mono fetch). */
-.navbar .cmd-bar{counter-reset:hx}
-.navbar .cmd-bar .cmd-slab{counter-increment:hx;padding-top:12px}
-.navbar .cmd-bar .cmd-slab>span:last-child::before{content:"0" counter(hx) / "";position:absolute;top:5px;inset-inline-start:var(--s-3);font:500 .75rem/1 var(--font-mono);letter-spacing:.1em;color:var(--nl-hud-cyan);opacity:.6;transition:opacity .2s,color .2s}
-html[dir="rtl"] .navbar .cmd-bar .cmd-slab>span:last-child::before{letter-spacing:0}
-.navbar .cmd-bar .cmd-slab[aria-current]>span:last-child::before{opacity:1;color:var(--ha)}
-@media (hover:hover){.navbar .cmd-bar .cmd-slab:hover>span:last-child::before{opacity:1;color:var(--ha)}}
-.navbar .hx-tick{position:absolute;z-index:2;bottom:0;inset-inline-end:28px;transform:translateY(50%);display:flex;gap:.6em;align-items:center;padding:0 6px;background:var(--nl-hud-ink);color:var(--nl-hud-cyan);font:500 .75rem/1.5 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;pointer-events:none;direction:ltr;font-variant-numeric:tabular-nums}
-html[dir="rtl"] .navbar .hx-tick{letter-spacing:.04em}
-.navbar .hx-tick b{font-weight:500;color:var(--nl-on-dark)}
-.navbar .hx-tick i{display:inline-block;width:.45em;height:.45em;background:var(--ha)}
-@media (max-width:1099px){.navbar .hx-tick{display:none}}
 .navbar .hx-sweep{position:absolute;inset:0;z-index:1;overflow:clip;pointer-events:none}
 .navbar .hx-sweep::before{content:"";position:absolute;inset:0 auto 0 0;width:22%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--nl-hud-cyan) 7%,transparent) 45%,color-mix(in srgb,var(--nl-amber) 12%,transparent) 55%,transparent);mix-blend-mode:screen;transform:translateX(-110%);animation:hx-sweep 3s cubic-bezier(.5,0,.5,1) 2s 1 both}
 @keyframes hx-sweep{0%{transform:translateX(-110%)}33%,100%{transform:translateX(560%)}}
@@ -5408,3 +5383,22 @@ html[dir="rtl"] #services .svc-row h3::before{margin:0 0 0 8px}
   #contact .channels .ch:nth-child(2) dd a{margin-bottom:0}   /* the address wraps here */
   .faq-ask>.btn-teal{background:none;border-color:transparent;box-shadow:none;color:var(--crimson-text);text-decoration:underline;text-underline-offset:5px}
 }
+
+/* ============================================================
+   One job per block (owner, 2026-12-23: « it just has to make sense »)
+   ============================================================ */
+/* the Menu on a wide screen: the pages on one side, the reading settings on the other. It was the phone's single column
+   stretched across the desktop, most of it empty */
+@media (min-width:960px) and (min-height:561px){
+  .mobile-menu{display:grid;grid-template-columns:minmax(0,5fr) minmax(300px,2fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;column-gap:var(--s-8);row-gap:var(--s-5)}
+  .mobile-menu .menu-top,.mobile-menu .menu-acts{grid-column:1/-1}
+  .mobile-menu .jump-row{grid-area:2/1;margin:0}
+  .mobile-menu nav{grid-area:3/1/5/2;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:var(--s-3) var(--s-5)}
+  .mobile-menu nav a.menu-door{min-height:max(80px,14svh);font-size:clamp(1.75rem,4.8svh,2.5rem)}
+  .mobile-menu nav a.menu-door .di{width:32px;height:32px}
+  .mobile-menu nav :is(.menu-sep,.menu-more){grid-column:1/-1}
+  .mobile-menu .text-size{grid-area:2/2;align-self:center}
+  .mobile-menu .comfort{grid-area:3/2;align-self:start}
+  .mobile-menu .menu-kuro{grid-area:4/2;align-self:end;height:100%;max-height:220px;margin:0}
+}
+html.menu-open .nc-pill{visibility:hidden}   /* the open Menu ends on its own two ways to write; the pill sat on them */

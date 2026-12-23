@@ -394,8 +394,7 @@
   <span class="menu-sep" aria-hidden="true"></span>
   <div class="menu-more">
   <a class="menu-far" href="#services" data-i18n="nav.services">Services</a>
-  <a class="menu-far" href="#apercu" data-i18n="nav.about">Aperçu gratuit</a>
-  <a href="tarifs/" data-i18n="tarifs.navLink">Guide des prix</a>
+  <a class="menu-far" href="#apercu" data-i18n="menu.how">Comment marche l’Aperçu</a>
   <a class="menu-far" href="#founder" data-i18n="nav.team">Fondateur</a>
   <a class="menu-far" href="#faq" data-i18n="nav.faq">FAQ</a>
   <a class="menu-far" href="hub/monde.html" data-i18n="nav.monde">Le monde</a>
@@ -469,22 +468,16 @@
       <p class="offer-terms" data-i18n="offer.terms"><span>Aperçu gratuit</span><span>réservé aux entreprises immatriculées</span><span>4 par mois au plus</span></p>
       <p class="proof-line hp-proof" data-i18n="proof.line"><span class="pc">4 sites livrés</span> · <span class="pc">réponse le jour ouvré suivant</span> · <span class="pc nb">FR · EN · AR</span></p>
     </div>
-    <div class="nt" data-tab="projet">
+    <!-- one finished home page, the thing the headline promises. The four clients are the handheld's, just below (2026-12-23) -->
+    <div class="nt">
       <div class="nt-ch">
         <div class="nt-crt">
           <div class="nt-boot">
-            <p class="nt-top"><span class="nt-title" data-i18n="hero.tProjet">Projet</span><span class="nt-line"></span><span>N°<b class="nt-no">01</b>/04 · 04<span class="nt-colon">:</span>58</span></p>
-            <div class="nt-mid">
-              <a class="nt-tab nt-projet" href="scene/#alliance"><img src="assets/hero/crt/alliance.avif" alt="Capture du site Alliance Travel" data-i18n-alt="proj2.alt" width="480" height="359" loading="lazy" decoding="async"><span class="nt-open" data-i18n="hero.open">Ouvrir <span aria-hidden="true">→</span></span></a>
-              <div class="nt-tab nt-fiche"><ul class="nt-list"><li><span data-i18n="hero.fClient">Client</span><b></b></li><li><span data-i18n="hero.fSector">Secteur</span><b></b></li><li><span data-i18n="work.outcome">Côté visiteur</span><b></b></li></ul></div>
-              <div class="nt-tab nt-lien"><span class="nt-radar" aria-hidden="true"><span></span></span><a class="nt-go" href="https://alliancetravel.app/" target="_blank" rel="noopener" data-i18n="hero.site">Ouvrir le site <span aria-hidden="true">↗</span></a><a class="nt-sheet" href="scene/#alliance" data-i18n="hero.sheet">Voir la planche <span aria-hidden="true">→</span></a></div>
-            </div>
-            <p class="nt-bot"><button type="button" data-t="projet" aria-pressed="true" data-i18n="hero.tProjet">Projet</button><span class="nt-line"></span><button type="button" data-t="fiche" aria-pressed="false" data-i18n="hero.tFiche">Fiche</button><span class="nt-line"></span><button type="button" data-t="lien" aria-pressed="false" data-i18n="hero.tLien">Lien</button></p>
+            <p class="nt-top"><span class="nt-title" data-i18n="hero.done">Page livrée</span><span class="nt-line"></span><b>Alliance Travel</b></p>
+            <a class="nt-projet" href="scene/#alliance"><img src="assets/hero/crt/alliance.avif" alt="Capture du site Alliance Travel" data-i18n-alt="proj2.alt" width="480" height="359" loading="lazy" decoding="async"><span class="nt-open" data-i18n="hero.open">Ouvrir <span aria-hidden="true">→</span></span></a>
           </div>
         </div>
-        <div class="nt-slots" role="group" aria-label="Projets livrés" data-i18n-aria="hero.slots"><a class="nt-cart" href="#w-alliance" data-k="alliance" aria-current="true"><span><img src="assets/hero/lab/alliance.webp" alt="" width="128" height="128" loading="lazy" decoding="async">01</span>Alliance</a><a class="nt-cart" href="#w-bordjsteel" data-k="bordjsteel"><span><img src="assets/hero/lab/bordjsteel.webp" alt="" width="128" height="128" loading="lazy" decoding="async">02</span>Bordj</a><a class="nt-cart" href="#w-almaflow" data-k="almaflow"><span><img src="assets/hero/lab/almaflow.webp" alt="" width="128" height="128" loading="lazy" decoding="async">03</span>Alma</a><a class="nt-cart" href="#w-nomara" data-k="nomara"><span><img src="assets/hero/lab/nomara.webp" alt="" width="128" height="128" loading="lazy" decoding="async">04</span>Nomara</a></div>
       </div>
-      <p class="nt-cap"><b>Alliance Travel</b></p>
     </div>
   </section>
 
@@ -690,6 +683,23 @@
 
   </section>
 
+  <!-- ================= THE NIGHT WORKSHOP (Night Shift Poster) =================
+       The home's one character scene: the re-inked workbench art (from #82) in a fixed night panel.
+       Red = the way in; brass = place. Copy: assets/i18n atelier.*. -->
+  <section class="nsp reveal" id="atelier" aria-labelledby="nsp-h">
+    <figure class="nsp-scene">
+      <img class="nsp-img" src="assets/illus/workbench-night-v2-960.avif" srcset="assets/illus/workbench-night-v2-576.avif 576w, assets/illus/workbench-night-v2-960.avif 960w" sizes="(min-width:1000px) min(46vw, 650px), calc(100vw - 32px)" width="960" height="640" alt="Yasser, à sa table d’atelier la nuit, tient une planche dessinée ; Kūro, le chat noir, est assis sur un plan à côté de lui, près d’un gobelet de café." data-i18n-alt="atelier.alt" loading="lazy" decoding="async">
+    </figure>
+    <div class="nsp-copy">
+      <span class="kseal" lang="ja" aria-hidden="true">夜</span>
+      <p class="nsp-kick" data-i18n="atelier.kicker">Bordj Bou Arréridj · 36°04′N 4°46′E</p>
+      <h2 class="nsp-h" id="nsp-h" data-i18n="atelier.title">L’atelier de nuit.</h2>
+      <p class="nsp-line" data-i18n="atelier.line">Atelier de nuit, Bordj Bou Arréridj. Un ingénieur, un chat noir, une règle : votre page d’accueil existe avant que vous ayez payé quoi que ce soit. Chaque projet livré ajoute une porte au monde. Personne n’a encore trouvé la dernière.</p>
+      <a class="nsp-go" href="hub/" data-i18n="atelier.cta">Entrer dans l’atelier <span aria-hidden="true">→</span></a>
+      <p class="nsp-sub" data-i18n="atelier.sub">Marques, illustrations, personnages et dossiers clients</p>
+    </div>
+  </section>
+
   <!-- ================= SERVICES ================= -->
   <section id="services" class="band" aria-labelledby="svc-h">
     <span class="kicker" data-i18n="svc.kicker">Services</span>
@@ -830,7 +840,7 @@
               <li data-i18n="price.t1d">Mise en ligne, domaine et certificat configurés</li>
             </ul>
           </details>
-          <p class="actions-row"><a class="btn btn-teal" href="#contact" data-apercu="vitrine" data-i18n="prev.cta">Demander mon Aperçu gratuit <span aria-hidden="true">→</span></a></p>
+          <p class="actions-row"><a class="btn btn-teal" href="#contact" data-apercu="vitrine" data-i18n="price.go1">Commencer par Essentiel <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
 
@@ -852,7 +862,7 @@
               <li data-i18n="price.t2e">SEO technique, vitesse mesurée par Google, accessibilité</li>
             </ul>
           </details>
-          <p class="actions-row"><a class="btn btn-primary" href="#contact" data-apercu="surmesure" data-i18n="prev.cta">Demander mon Aperçu gratuit <span aria-hidden="true">→</span></a></p>
+          <p class="actions-row"><a class="btn btn-primary" href="#contact" data-apercu="surmesure" data-i18n="price.go2">Commencer par Studio <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
 
@@ -872,7 +882,7 @@
               <li data-i18n="price.t3d">Intégrations API et outils internes</li>
             </ul>
           </details>
-          <p class="actions-row"><a class="btn btn-teal" href="#contact" data-apercu="app" data-i18n="prev.cta">Demander mon Aperçu gratuit <span aria-hidden="true">→</span></a></p>
+          <p class="actions-row"><a class="btn btn-teal" href="#contact" data-apercu="app" data-i18n="price.go3">Demander un devis <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
     </div>
@@ -1050,24 +1060,6 @@
         </div>
       </div>
 
-      <!-- what was delivered, not job titles (wave 3, drafted, 2026-11-24):
-           each site live today, what it is in its sheet's own words (scope,
-           scripts/scene-data.mjs), and a date only where the site already
-           gives one (the CV periods, the same keys as the panel below). The
-           four client sites, dated ones first, then the directory, labelled
-           as a finished project like its sheet; each leads to its sheet. In
-           the left column, under the freelance line, so the right column is
-           the drawn plate alone (Fleet 7 round 4) -->
-      <div class="fd-recent">
-        <h4 data-i18n="founder.recent">En ligne aujourd’hui</h4>
-        <ul>
-          <li><a href="scene/#alliance">Alliance Travel</a> · <span data-i18n="fd.alliance">identité, site et parcours de réservation</span> · <span data-i18n="fx3.when">Fév. – mai 2026</span></li>
-          <li><a href="scene/#bordjsteel">SPA Bordj Steel</a> · <span data-i18n="fd.bordjsteel">identité et site corporate B2B</span> · <span data-i18n="fx4.when">Août 2025 – fév. 2026</span></li>
-          <li><a href="scene/#nomara">Nomara Voyages</a> · <span data-i18n="fd.nomara">site bilingue et réservation WhatsApp</span></li>
-          <li><a href="scene/#almaflow">AlmaFlowClim</a> · <span data-i18n="fd.almaflow">site vitrine et demande de devis</span></li>
-          <li><a href="scene/#annuaire" data-i18n="fd.annuaireName">Annuaire industriel algérien</a> · <span data-i18n="fd.annuaire">annuaire en ligne en trois langues, projet terminé</span></li>
-        </ul>
-      </div>
 
       <!-- the right column: a painted night plate (assets/illus/founder-night,
            4:5), Yasser at the workshop window with his coffee and Kūro on the
@@ -1084,13 +1076,12 @@
 
 
 
-      <!-- the Studio (hub/) is linked from here (owner, 2026-11-11); it
-           switches language with the page (?lang=, build-lang.mjs). The CV
+      <!-- the Studio (hub/) has one door on the page, the night workshop's
+           (2026-12-23; it was here too). The CV
            download and the character bible's link left the home in wave 3
            (2026-11-24, Q-13): both stay on the Studio. With scripts off the
            panel below is open (styles.css, html:not(.js)) -->
       <div class="fd-actions">
-        <a class="btn btn-teal fd-studio" href="hub/" data-i18n="founder.studio">Le Studio, en détail <span aria-hidden="true">→</span></a>
         <button type="button" class="btn btn-teal js-only" id="cv-toggle" aria-expanded="false" aria-controls="cv-panel" data-i18n="founder.cvBtn">Voir le parcours <span aria-hidden="true">↓</span></button>
       </div>
 
@@ -1135,23 +1126,6 @@
         </div></div>
       </div>
 
-    </div>
-  </section>
-
-  <!-- ================= THE NIGHT WORKSHOP (Night Shift Poster) =================
-       The home's one character scene: the re-inked workbench art (from #82) in a fixed night panel.
-       Red = the way in; brass = place. Copy: assets/i18n atelier.*. -->
-  <section class="nsp reveal" id="atelier" aria-labelledby="nsp-h">
-    <figure class="nsp-scene">
-      <img class="nsp-img" src="assets/illus/workbench-night-v2-960.avif" srcset="assets/illus/workbench-night-v2-576.avif 576w, assets/illus/workbench-night-v2-960.avif 960w" sizes="(min-width:1000px) min(46vw, 650px), calc(100vw - 32px)" width="960" height="640" alt="Yasser, à sa table d’atelier la nuit, tient une planche dessinée ; Kūro, le chat noir, est assis sur un plan à côté de lui, près d’un gobelet de café." data-i18n-alt="atelier.alt" loading="lazy" decoding="async">
-    </figure>
-    <div class="nsp-copy">
-      <span class="kseal" lang="ja" aria-hidden="true">夜</span>
-      <p class="nsp-kick" data-i18n="atelier.kicker">Bordj Bou Arréridj · 36°04′N 4°46′E</p>
-      <h2 class="nsp-h" id="nsp-h" data-i18n="atelier.title">L’atelier de nuit.</h2>
-      <p class="nsp-line" data-i18n="atelier.line">Atelier de nuit, Bordj Bou Arréridj. Un ingénieur, un chat noir, une règle : votre page d’accueil existe avant que vous ayez payé quoi que ce soit. Chaque projet livré ajoute une porte au monde. Personne n’a encore trouvé la dernière.</p>
-      <p class="nsp-sub" data-i18n="atelier.sub">Marques, illustrations, personnages et dossiers clients</p>
-      <a class="nsp-go" href="hub/" data-i18n="atelier.cta">Entrer dans l’atelier <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
