@@ -282,14 +282,14 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="assets/fonts.css?v=202612231424">
+<link rel="stylesheet" href="assets/fonts.css?v=202612231428">
 <!-- themes first: theme blocks are :root[data-theme] (0,2,0); styles.css only reads them -->
-<link rel="stylesheet" href="assets/themes.css?v=202612231424">
+<link rel="stylesheet" href="assets/themes.css?v=202612231428">
 <!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
      the full sheet loads right before <main>, below -->
-<link rel="stylesheet" href="assets/home-first.css?v=202612231424">
+<link rel="stylesheet" href="assets/home-first.css?v=202612231428">
 <!-- the home intro's overlay (owner, 2026-12-06): covers the first paint, the page loads under it -->
-<link rel="stylesheet" href="hub/css/intro.css?v=202612231424">
+<link rel="stylesheet" href="hub/css/intro.css?v=202612231428">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -439,8 +439,8 @@
      (the empty script makes Firefox wait too). scripts/build-first.mjs says
      more. (menu.css came again after it until 2026-11-28, when the menu
      moved to the Studio.) -->
-<link rel="stylesheet" href="assets/styles.css?v=202612231424">
-<link rel="stylesheet" href="assets/hero/hero.css?v=202612231424">
+<link rel="stylesheet" href="assets/styles.css?v=202612231428">
+<link rel="stylesheet" href="assets/hero/hero.css?v=202612231428">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -867,7 +867,8 @@
       </article>
 
       <article class="tier reveal">
-        <h3 data-i18n="price.t3name">Moteur</h3>
+        <!-- its id names the quote button's plan (aria-labelledby): "Demander un devis" alone does not say which -->
+        <h3 id="t3-h" data-i18n="price.t3name">Moteur</h3>
         <p class="t-for" data-i18n="price.t3for">Quand il vous faut un outil métier, pas seulement un site.</p>
         <p class="t-range t-quote" data-tier="app" data-i18n="price.t3quote">Sur devis</p>
         <p class="t-time" data-i18n="price.t3time">8 à 16 semaines</p>
@@ -882,7 +883,7 @@
               <li data-i18n="price.t3d">Intégrations API et outils internes</li>
             </ul>
           </details>
-          <p class="actions-row"><a class="btn btn-teal" href="#contact" data-apercu="app" data-i18n="price.go3">Demander un devis <span aria-hidden="true">→</span></a></p>
+          <p class="actions-row"><a class="btn btn-teal" href="#contact" id="price-go3" aria-labelledby="price-go3 t3-h" data-apercu="app" data-i18n="price.go3">Demander un devis <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
     </div>
@@ -1329,11 +1330,11 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="assets/i18n/fr.js?v=202612231424" defer></script>
+<script src="assets/i18n/fr.js?v=202612231428" defer></script>
 
-<script src="assets/app.js?v=202612231424" defer></script>
-<script src="hub/intro.js?v=202612231424" defer></script>
-<script src="assets/carry.js?v=202612231424" defer></script>
+<script src="assets/app.js?v=202612231428" defer></script>
+<script src="hub/intro.js?v=202612231428" defer></script>
+<script src="assets/carry.js?v=202612231428" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">

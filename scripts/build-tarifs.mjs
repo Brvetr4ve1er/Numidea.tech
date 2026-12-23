@@ -373,7 +373,7 @@ const figures = (b, lang) => {
 };
 function answers(tiers, lang, dicts) {
   const rows = [...tiers.matchAll(/<article class="tier\b[\s\S]*?<\/article>/g)].map(([a]) => {
-    const name = /<h3 data-i18n="([^"]+)">([^<]*)<\/h3>/.exec(a);
+    const name = /<h3 (?:id="[^"]+" )?data-i18n="([^"]+)">([^<]*)<\/h3>/.exec(a);   // an id: the quote tier's button takes its plan name from it
     const range = /<p class="t-range" (data-tier="[a-z]+")>([\s\S]*?)<\/p>/.exec(a);
     // a tier « sur devis » prints its words, not a figure (owner, 2026-12-17)
     const quote = /<p class="t-range t-quote" data-tier="[a-z]+" data-i18n="([^"]+)">([^<]*)<\/p>/.exec(a);
