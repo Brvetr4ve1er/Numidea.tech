@@ -2,16 +2,13 @@
    Cut from hub/style.css (2026-11-30); loads after it, on the pages scripts/lib/studio-sheets.mjs names. */
 .st-actor--duo{width:380px;max-width:100%;aspect-ratio:673/520}
 /* ---------------- motion: "Le mouvement" (hub/app.js 14) ----------------
-   The reel (in the Lab since 2026-11-16, on ink: .st-reel--dark): the head
+   The reel (in the Lab since 2026-11-16): the head
    and five landscape tiles in two columns, the portrait clip tall beside
    them. A tile is its poster until the pointer rests on it or it is pressed.
    The motion offer itself is la carte's motion card since 2026-11-21 (hub/css/carte.css); the reel is in la fabrique. */
-.st-lab .st-reel,.st-services .st-reel{margin-top:clamp(40px,5vw,72px);scroll-margin-top:90px}
+.st-lab .st-reel{margin-top:clamp(40px,5vw,72px);scroll-margin-top:90px}
 /* under the motion line since the Lab left for the world's page (2026-11-18) */
 .st-reel__go{margin-top:var(--s-2) !important}
-.st-reel--dark .st-reel__b.is-on,.st-reel--dark .st-reel__b[aria-pressed="true"]{box-shadow:var(--drop-3) var(--drop-3) 0 var(--red)}
-.st-reel--dark .st-btn--primary{background:var(--red);box-shadow:var(--drop-6) var(--drop-6) 0 var(--cream)}
-.st-reel--dark :focus-visible{outline-color:var(--cream)}
 .st-reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
 .st-reel__head{grid-column:1;display:flex;flex-direction:column;gap:10px;min-width:0;padding-block:6px}
 .st-reel__head p{margin:0}
@@ -24,9 +21,6 @@
 .st-reel__b{position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:2px solid var(--ink);background:var(--ink);color:var(--cream);box-shadow:var(--shadow);text-align:start;cursor:pointer;transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter)}
 /* a tile lifts like every card; a press answers in an eighth; the play mark shrinks away while the clip runs */
 .st-reel__b:active{transition-duration:var(--m-press)}
-@media (hover:hover) {
-  .st-reel--dark .st-reel__b:hover{box-shadow:calc(var(--drop-6) + var(--drop-3)) calc(var(--drop-6) + var(--drop-3)) 0 var(--red)}
-}
 .st-reel__b video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;background:var(--tile-dark);transition:opacity var(--m-quick) var(--m-ease-enter)}
 /* a clip that stops dips out before its poster comes back (hub/app.js 14) */
 .st-reel__b.is-stop video{opacity:0;transition-timing-function:var(--m-ease-exit)}
@@ -164,15 +158,8 @@
 .st-proj__strip--posters li:nth-child(2){--r:.6672}
 .st-proj__strip--posters li:nth-child(3),.st-proj__strip--posters li:nth-child(4){--r:.75}
 .st-proj__strip--posters li:nth-child(5){--r:.8}
-/* wide screens: the two reference sheets share their row half and half (2026-11-20; alone at the posters' width they
-   left three empty columns), each square sheet whole on a band of its own paper colour, sampled from the file's edge */
-@media (min-width:600px) {
-  .st-proj__strip--posters li:nth-child(n+6){flex:1 1 0}
-  .st-proj__strip--posters li:nth-child(n+6) .st-proj__poster{background:var(--sheet)}
-  .st-proj__strip--posters li:nth-child(n+6) .st-proj__poster img{inline-size:100%;block-size:clamp(220px,25vw,380px);object-fit:contain}
-  .st-proj__strip--posters li:nth-child(6){--sheet:var(--nl-kraft)}
-  .st-proj__strip--posters li:nth-child(7){--sheet:var(--nl-on-navy)}
-}
+/* the raven and the rat: two sheets beside the text from 1100, a pair under it before */
+.st-proj__crew{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .st-proj__zoom{display:block;color:inherit;text-decoration:none;border-radius:var(--rad-2)}
 .st-proj__zoom:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .st-proj__poster{aspect-ratio:auto;background:var(--ink);transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter)}
@@ -382,10 +369,6 @@ figure.st-tile{margin:0}
   .st-codex__g{grid-template-columns:minmax(0,1fr)}
   .st-codex__e summary{padding:6px 10px}
 }
-.st-start__go{display:flex;flex-wrap:wrap;gap:var(--s-2)}
-@media (hover:hover) {
-  .st-start__go a:hover{background:var(--cream);color:var(--nl-navy)}
-}
 @media (max-width:959.98px) {
   .st-start__p{grid-template-columns:1fr}
 }
@@ -478,7 +461,6 @@ figure.st-tile{margin:0}
 @media (max-width:599px) {
   .st-reel{grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
   .st-reel__b{box-shadow:var(--drop-6) var(--drop-6) 0 var(--ink)}
-  .st-reel--dark .st-reel__b{box-shadow:var(--drop-4) var(--drop-4) 0 var(--red)}
 }
 /* six links here (three sets of lessons, the services, the radio, the Studio): a label never breaks in two, and the kana waits for the width that holds it */
 .st-manual .st-nav__links a,.st-monde .st-nav__links a,.st-fab .st-nav__links a{white-space:nowrap}
@@ -896,3 +878,42 @@ html.js .st-chap:not(.is-on),html.js .st-nojs{display:none}
 /* the bar from 1160 (measured 2026-11-28 and again 2026-11-29 with the Menu kept and the action in the bar): the
    kana waits for 1440 and the doors close up under it (the max-width:1439px rule by the manual's), the bar's gap and
    the action step down from 1160 (the min-width:1160px rule at the bar's top); no new width (design-check ratchet) */
+/* ---------------- section pass, 2026-12-22 ---------------- */
+.st-story__go{white-space:nowrap}
+.st-story__in{gap:24px}
+.st-story__in .st-story__lead{margin-bottom:0;max-width:none}
+/* thirteen entries: the last one, the rumour, closes the codex on its full width */
+.st-codex__e:last-child{grid-column:1 / -1}
+@media (max-width:599.98px){
+  .st-story__go{font-size:var(--fs-lead)}
+}
+@media (min-width:600px) and (max-width:959.98px){
+  .st-be__art img{aspect-ratio:7/5;object-fit:cover;object-position:50% 100%}
+  .st-proj__crew .st-proj__poster{background:var(--paper)}
+  .st-proj__crew img{aspect-ratio:3/2;object-fit:contain}
+}
+@media (min-width:960px){
+  .st-monde .st-mondehead__note{margin:6px 0 0}
+  .st-monde .st-mondehead .st-head{align-items:flex-start}
+  .st-monde .st-mondehead__lead{padding-top:58px}
+  .st-start > .st-start__head{grid-area:1/1}
+  .st-start > .st-start__p{grid-row:2}
+  .st-start > .st-start__crew{grid-row:1 / 3}
+  .st-proj__tile{aspect-ratio:1}
+  /* the story: its words beside its cover, not above and below it */
+  .st-story__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto auto 1fr;gap:20px clamp(24px,3vw,44px)}
+  .st-story__lead{font-size:var(--fs-h4);line-height:1.15}
+  .st-story__cover{grid-area:1/2/4/3;align-self:start}
+  .st-story__in .st-proj__see{align-self:end}
+  .st-be__art img{aspect-ratio:1280/520;object-position:50% 88%}
+  .st-diary__art img{aspect-ratio:1600/720;object-fit:cover;object-position:50% 30%}
+  .st-diary__end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch;margin-top:44px}
+  .st-diary__end .st-founder__floor{width:auto;max-width:none}
+  .st-diary__end .st-polas{max-width:none}
+  .st-monde .st-back img{width:clamp(260px,27vw,390px)}
+}
+@media (min-width:1100px){
+  .st-proj--film .st-proj__body{grid-template-columns:minmax(0,320px) minmax(0,1fr) minmax(0,240px);align-items:stretch}
+  .st-proj--film .st-proj__copy{justify-content:center}
+  .st-proj__crew{grid-column:auto;grid-template-columns:minmax(0,1fr);align-content:space-between}
+}
