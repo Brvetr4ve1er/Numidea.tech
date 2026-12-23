@@ -282,14 +282,14 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="assets/fonts.css?v=202612231528">
+<link rel="stylesheet" href="assets/fonts.css?v=202612232006">
 <!-- themes first: theme blocks are :root[data-theme] (0,2,0); styles.css only reads them -->
-<link rel="stylesheet" href="assets/themes.css?v=202612231528">
+<link rel="stylesheet" href="assets/themes.css?v=202612232006">
 <!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
      the full sheet loads right before <main>, below -->
-<link rel="stylesheet" href="assets/home-first.css?v=202612231528">
+<link rel="stylesheet" href="assets/home-first.css?v=202612232006">
 <!-- the home intro's overlay (owner, 2026-12-06): covers the first paint, the page loads under it -->
-<link rel="stylesheet" href="hub/css/intro.css?v=202612231528">
+<link rel="stylesheet" href="hub/css/intro.css?v=202612232006">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -439,8 +439,8 @@
      (the empty script makes Firefox wait too). scripts/build-first.mjs says
      more. (menu.css came again after it until 2026-11-28, when the menu
      moved to the Studio.) -->
-<link rel="stylesheet" href="assets/styles.css?v=202612231528">
-<link rel="stylesheet" href="assets/hero/hero.css?v=202612231528">
+<link rel="stylesheet" href="assets/styles.css?v=202612232006">
+<link rel="stylesheet" href="assets/hero/hero.css?v=202612232006">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -448,14 +448,16 @@
        The owner's title card: the giant name with Yasser cut out over it, Kūro on the L,
        the offer in plain HTML (its classes stay the offer's: design-check, build-tarifs and
        build-lang read them), the project terminal and the letter. assets/hero/hero.css paints
-       it; assets/hero/hero.js (loaded by carry.js after the first paint) only adds motion. -->
+       it; assets/hero/hero.js (loaded by carry.js after the first paint) only adds motion.
+       Back on 2026-12-23 as it stood on 18 December (the owner's pick), with the studio's new name. -->
   <section class="offer hero-pro nh" aria-labelledby="offer-h">
+    <canvas class="nh-ascii" aria-hidden="true"></canvas>
     <svg class="nh-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="nh-duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".129 .639 .953"/><feFuncG type="table" tableValues=".118 .255 .925"/><feFuncB type="table" tableValues=".106 .208 .882"/></feComponentTransfer></filter></svg>
     <div class="nh-fig" aria-hidden="true">
-      <div class="nh-l nh-base"><span class="nh-yas"><img src="assets/hero/yasser-640.avif" srcset="assets/hero/yasser-640.avif 640w, assets/hero/yasser-1080.avif 1080w" sizes="(min-width:960px) 47vw, 80vw" alt="" width="640" height="925" fetchpriority="high" decoding="async"></span></div>
+      <div class="nh-l nh-base"><span class="nh-n1">Numedia</span><span class="nh-n2">Labs</span><span class="nh-yas"><img src="assets/hero/yasser-640.avif" srcset="assets/hero/yasser-640.avif 640w, assets/hero/yasser-1080.avif 1080w" sizes="(min-width:960px) 47vw, 80vw" alt="" width="640" height="925" fetchpriority="high" decoding="async"></span></div>
       <img class="nh-kuro" src="assets/hero/kuro.webp" alt="" width="224" height="361" decoding="async">
     </div>
-    <h1 class="offer-h" id="offer-h"><span class="kicker" data-i18n="offer.kicker">Création de sites web <span class="k2">Bordj Bou Arréridj, Algérie</span></span><span data-i18n="offer.title">Voyez votre page d’accueil <em>avant de payer.</em></span></h1>
+    <h1 class="offer-h" id="offer-h"><span class="kicker" data-i18n="offer.kicker">Création de sites web · Bordj Bou Arréridj, Algérie</span><span data-i18n="offer.title">Voyez votre page d’accueil <em>avant de payer.</em></span></h1>
     <div class="offer-body">
       <p class="offer-lede" data-i18n="offer.lede">Avant tout paiement, nous construisons la page d’accueil de votre nouveau site, avec votre contenu, en 5 jours ouvrés.<span class="offer-who"> Yasser Hamisse, fondateur, la conçoit, la code et la livre lui-⁠même.</span></p>
       <div class="actions-row offer-cta">
@@ -468,80 +470,25 @@
       <p class="offer-terms" data-i18n="offer.terms"><span>Aperçu gratuit</span><span>réservé aux entreprises immatriculées</span><span>4 par mois au plus</span></p>
       <p class="proof-line hp-proof" data-i18n="proof.line"><span class="pc">4 sites livrés</span> · <span class="pc">réponse le jour ouvré suivant</span> · <span class="pc nb">FR · EN · AR</span></p>
     </div>
-    <!-- one finished home page, the thing the headline promises. The four clients are the handheld's, just below (2026-12-23) -->
-    <div class="nt">
+    <div class="nt" data-tab="projet">
       <div class="nt-ch">
         <div class="nt-crt">
           <div class="nt-boot">
-            <p class="nt-top"><span class="nt-title" data-i18n="hero.done">Page livrée</span><span class="nt-line"></span><b>Alliance Travel</b></p>
-            <a class="nt-projet" href="scene/#alliance"><img src="assets/hero/crt/alliance.avif" alt="Capture du site Alliance Travel" data-i18n-alt="proj2.alt" width="480" height="359" loading="lazy" decoding="async"><span class="nt-open" data-i18n="hero.open">Ouvrir <span aria-hidden="true">→</span></span></a>
+            <p class="nt-top"><span class="nt-title" data-i18n="hero.tProjet">Projet</span><span class="nt-line"></span><span>N°<b class="nt-no">01</b>/04 · 04<span class="nt-colon">:</span>58</span></p>
+            <div class="nt-mid">
+              <a class="nt-tab nt-projet" href="scene/#alliance"><img src="assets/hero/crt/alliance.avif" alt="Capture du site Alliance Travel" data-i18n-alt="proj2.alt" width="480" height="359" loading="lazy" decoding="async"><span class="nt-open" data-i18n="hero.open">Ouvrir <span aria-hidden="true">→</span></span></a>
+              <div class="nt-tab nt-fiche"><ul class="nt-list"><li><span data-i18n="hero.fClient">Client</span><b></b></li><li><span data-i18n="hero.fSector">Secteur</span><b></b></li><li><span data-i18n="work.outcome">Côté visiteur</span><b></b></li></ul></div>
+              <div class="nt-tab nt-lien"><span class="nt-radar" aria-hidden="true"><span></span></span><a class="nt-go" href="https://alliancetravel.app/" target="_blank" rel="noopener" data-i18n="hero.site">Ouvrir le site <span aria-hidden="true">↗</span></a><a class="nt-sheet" href="scene/#alliance" data-i18n="hero.sheet">Voir la planche <span aria-hidden="true">→</span></a></div>
+            </div>
+            <p class="nt-bot"><button type="button" data-t="projet" aria-pressed="true" data-i18n="hero.tProjet">Projet</button><span class="nt-line"></span><button type="button" data-t="fiche" aria-pressed="false" data-i18n="hero.tFiche">Fiche</button><span class="nt-line"></span><button type="button" data-t="lien" aria-pressed="false" data-i18n="hero.tLien">Lien</button><span class="nt-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
           </div>
         </div>
+        <div class="nt-slots" role="group" aria-label="Projets livrés" data-i18n-aria="hero.slots"><a class="nt-cart" href="#w-alliance" data-k="alliance" aria-current="true"><span><img src="assets/hero/lab/alliance.webp" alt="" width="128" height="128" loading="lazy" decoding="async">01</span>Alliance</a><a class="nt-cart" href="#w-bordjsteel" data-k="bordjsteel"><span><img src="assets/hero/lab/bordjsteel.webp" alt="" width="128" height="128" loading="lazy" decoding="async">02</span>Bordj</a><a class="nt-cart" href="#w-almaflow" data-k="almaflow"><span><img src="assets/hero/lab/almaflow.webp" alt="" width="128" height="128" loading="lazy" decoding="async">03</span>Alma</a><a class="nt-cart" href="#w-nomara" data-k="nomara"><span><img src="assets/hero/lab/nomara.webp" alt="" width="128" height="128" loading="lazy" decoding="async">04</span>Nomara</a></div>
       </div>
+      <p class="nt-cap"><b>Alliance Travel</b><span data-i18n="proj2.cat">Voyage · Croissance</span></p>
     </div>
-  </section>
-
-  <!-- ================= PROOF ================= -->
-  <section class="proof reveal" aria-labelledby="proof-h">
-    <span class="kicker" id="proof-h" data-i18n="proof.kicker">Preuves</span>
-    <!-- 2026-11-28: the proof chips moved up into the hero (.hp-proof); this band keeps the client logos only. -->
-    <!-- The four delivered client sites, each logo the client's own file
-         (scripts/client-logos.mjs), painted in one theme colour by styles.css
-         ("r3/b: client logos") and linked to its work card below. Never the
-         Glaive demo or WorkspaceHQ: they are not clients. -->
-    <!-- 2026-12-22 (owner): one handheld, its screen the four logos, its pad moving the frame (styles.css "a handheld") -->
-    <div class="clients fz">
-      <div class="cl-lead">
-        <h2 class="cl-lead-h" data-i18n="proof.leadH">Quatre entreprises ont lancé leur site avec nous.</h2>
-        <p class="cl-p" data-i18n="proof.leadP">Construction, voyage, climatisation : de vrais sites, en ligne, à consulter.</p>
-        <a class="btn btn-primary cl-go" href="#work" data-i18n="proof.cta">Voir les réalisations <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="fz-lcd">
-      <p class="fz-bar" aria-hidden="true"><span>NMD-01</span><span class="fz-n">01/04</span><svg viewBox="0 0 22 10" fill="currentColor" shape-rendering="crispEdges"><path d="M2 0h1v1h-1zM9 0h1v1h-1zM2 1h2v1h-2zM8 1h2v1h-2zM2 2h8v1h-8zM1 3h2v1h-2zM4 3h4v1h-4zM9 3h2v1h-2zM19 3h2v1h-2zM1 4h10v1h-10zM20 4h2v1h-2zM1 5h3v1h-3zM5 5h2v1h-2zM8 5h3v1h-3zM20 5h2v1h-2zM2 6h17v1h-17zM20 6h2v1h-2zM3 7h19v1h-19zM3 8h17v1h-17zM3 9h2v1h-2zM7 9h2v1h-2zM12 9h2v1h-2zM16 9h2v1h-2z"/></svg><i></i></p>
-      <ul class="cl-row">
-        <li><a class="cl cl-bordjsteel" href="#w-bordjsteel"><img src="assets/clients/bordjsteel.svg" alt="Bordj Steel" width="859" height="712" loading="lazy" decoding="async" crossorigin="anonymous"><span class="cl-sec" data-i18n="ws.bordjsteel.sector">Construction métallique · B2B · Algérie</span></a></li>
-        <li><a class="cl cl-alliance" href="#w-alliance"><img src="assets/clients/alliance.svg" alt="Alliance Travel" width="427" height="150" loading="lazy" decoding="async" crossorigin="anonymous"><span class="cl-sec" data-i18n="ws.alliance.sector">Agence de voyage · Bordj Bou Arréridj</span></a></li>
-        <li><a class="cl cl-almaflow" href="#w-almaflow"><img src="assets/clients/almaflow.webp" alt="AlmaFlowClim" width="324" height="96" loading="lazy" decoding="async" crossorigin="anonymous"><span class="cl-sec" data-i18n="ws.almaflow.sector">Climatisation, chauffage, plomberie · Île-⁠de-⁠France</span></a></li>
-        <li><a class="cl cl-nomara" href="#w-nomara"><img src="assets/clients/nomara.webp" alt="Nomara Voyages" width="357" height="96" loading="lazy" decoding="async" crossorigin="anonymous"><span class="cl-sec" data-i18n="ws.nomara.sector">Voyages et Omra · Aïn M’lila</span></a></li>
-      </ul>
-      </div>
-      <div class="fz-pad" aria-hidden="true"><i></i><i></i><i></i><i></i><b>OK</b></div>
-    </div>
-  </section>
-
-  <!-- ================= THE APERÇU =================
-       The offer the hero promises, explained right after the client logos and before the work (2026-12-22). It stood inside
-       Services, eight phone screens below the promise it explains. -->
-    <article class="preview reveal" id="apercu" aria-labelledby="prev-h">
-      <div class="body">
-        <!-- the offer's words in one group (2026-11-19): from 1100 it is centred against the stub beside it;
-             narrower it is display:contents, so its lines flow as before -->
-        <div class="prev-head">
-          <span class="tag" data-i18n="prev.tag">Offre signature</span>
-          <span class="kseal" lang="ja" aria-hidden="true">技</span>
-          <h3 id="prev-h" data-i18n="prev.name">L’Aperçu</h3>
-          <p class="promise" data-i18n="prev.promise">Vous voyez le résultat avant de payer.</p>
-          <p class="prev-terms" data-i18n="prev.terms">Gratuit et sans engagement · réservé aux entreprises immatriculées · 4 Aperçus par mois au maximum, tous clients confondus.</p>
-        </div>
-        <!-- The path, from the first message to the decision, told once: the
-             method's steps (its section left the page on 2026-10-26, an owner
-             decision) and the Aperçu's own moments. It is the text, so it is
-             not aria-hidden; the markers are empty. app.js 13b writes the
-             amount in the visitor's currency and draws the marks in. -->
-        <div class="ptl-w">
-          <ol class="ptl">
-            <li class="ptl-s"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl1">Vous décrivez le projet</span><span class="ptl-p" data-i18n="prev.tl1p">Deux minutes, par écrit ou de vive voix. En français, anglais ou arabe.</span></li>
-            <li class="ptl-s"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl2">Nous revenons le jour ouvré suivant</span><span class="ptl-p" data-i18n="prev.tl2p">Du dimanche au jeudi, 9h–⁠18h. Avec nos questions, puis un périmètre écrit et un prix ferme dès que le cadrage est validé ensemble. Pas une fourchette, un chiffre.</span></li>
-            <li class="ptl-s ptl-build"><span class="ptl-m"><i></i><i></i><i></i><i></i><i></i></span><span class="ptl-t" data-i18n="prev.tl3">Vous envoyez votre contenu</span><span class="ptl-p" data-i18n="prev.tl3p">Nous construisons votre page d’accueil.</span><span class="ptl-d" data-i18n="prev.tl3d">5 jours ouvrés</span></li>
-            <li class="ptl-s ptl-call"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl4">Nous vous la présentons</span><span class="ptl-p" data-i18n="prev.tl4p">Nous parcourons la page d’accueil ensemble, vous posez vos questions.</span><span class="ptl-d" data-i18n="prev.tl4d">visio de 30 min</span></li>
-            <li class="ptl-s ptl-dec"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl5">Vous décidez</span><span class="ptl-p" data-i18n="prev.tl5p">Si c’est oui, la page d’accueil est déjà faite : on enchaîne sur le reste.</span></li>
-          </ol>
-          <!-- on a phone the path is three lines (describe, send the content, decide);
-               this opens the other two and the sentences (app.js, styles.css) -->
-          <button type="button" class="ptl-more js-only" aria-expanded="false"><span data-i18n="prev.more">Le détail des étapes</span></button>
-        </div>
-        <!-- the letter: the Aperçu's own conditions, on its card. Folded, sealed in red wax; hover, the button or a tap
-             opens the contract (hero.js) -->
+    <!-- the letter: folded, sealed with the N in red wax; hover (or the button, or a tap) pulls out the contract,
+         a Numidea invoice for the Aperçu that totals 0 before you see it (hero.js; the prices are the Tarifs section's) -->
     <div class="nh-letter">
       <p class="nh-lk" data-i18n="hero.letterK">Lettre à votre futur site</p>
       <p class="nh-lg" data-i18n="hero.greet">Cher futur client,</p>
@@ -562,22 +509,34 @@
         <span class="nh-ip" aria-hidden="true" data-i18n="hero.invP">Gratuit</span>
       </div>
     </div>
-        <img class="pk pk-apercu" src="hub/img/studio/make/artist-480.webp" alt="" width="480" height="393" loading="lazy" decoding="async">
-        <!-- the one figure of the path, set beside the promise: what has been paid when the visitor decides (app.js writes it in the visitor's currency) -->
-        <div class="prev-stub">
-        <p class="prev-paid"><span class="ptl-d" data-i18n="prev.tl5d">Payé jusqu’ici :</span><b class="ptl-zero">0&nbsp;<span class="cur" data-i18n="price.cur">DA</span></b><span class="prev-out"><b data-i18n="svc.outcomeLabel">Résultat</b><span data-i18n="prev.outcome">Vous décidez en ayant déjà vu le résultat.</span></span></p>
-        <p class="prev-actions">
-          <a class="btn btn-primary" id="prev-cta" href="#contact" data-apercu data-i18n="prev.cta">Demander mon Aperçu gratuit <span aria-hidden="true">→</span></a>
-          <!-- WhatsApp as the offer band wears it (a button with the mark, not an
-               underlined aside): it is the one way in that needs no mail app -->
-          <a class="btn wa-link btn-teal" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=Bonjour%20Numedia%20Labs%2C%20je%20souhaite%20l%E2%80%99Aper%C3%A7u%20gratuit%20de%20mon%20futur%20site.%0AEntreprise%E2%80%AF%3A%20%0AActivit%C3%A9%20et%20ville%E2%80%AF%3A%20%0ASite%20actuel%20(s%E2%80%99il%20existe)%E2%80%AF%3A%20" target="_blank" rel="noopener">
-            <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
-            <span data-i18n="prev.wa">Écrire sur WhatsApp</span>
-          </a>
-        </p>
-        </div>
+    <!-- the floor: an ink band where the drawing ends (brand marks only, nothing to translate) -->
+    <div class="nh-strip" aria-hidden="true"><b>NUMEDIA LABS</b><i></i><span>04:58</span><i></i><b lang="ar">نوميديا</b></div>
+  </section>
+
+  <!-- ================= PROOF ================= -->
+  <section class="proof reveal" aria-labelledby="proof-h">
+    <span class="kicker" id="proof-h" data-i18n="proof.kicker">Preuves</span>
+    <!-- 2026-11-28: the proof chips moved up into the hero (.hp-proof); this band keeps the client logos only. -->
+    <!-- The four delivered client sites, each logo the client's own file
+         (scripts/client-logos.mjs), painted in one theme colour by styles.css
+         ("r3/b: client logos") and linked to its work card below. Never the
+         Glaive demo or WorkspaceHQ: they are not clients. -->
+    <!-- 2026-12-17 (21st pick "logos" B, after shadcnui-blocks logo-cloud-14): a lead card
+         beside the four logos, each on its own tile with its sector (the work cards' ws.*.sector) -->
+    <div class="clients cl-cloud">
+      <div class="cl-lead">
+        <h2 class="cl-lead-h" data-i18n="proof.leadH">Quatre entreprises ont lancé leur site avec nous.</h2>
+        <p class="cl-p" data-i18n="proof.leadP">Construction, voyage, climatisation : de vrais sites, en ligne, à consulter.</p>
+        <a class="btn btn-primary cl-go" href="#work" data-i18n="proof.cta">Voir les réalisations <span aria-hidden="true">→</span></a>
       </div>
-    </article>
+      <ul class="cl-row">
+        <li><a class="cl cl-bordjsteel" href="#w-bordjsteel"><img src="assets/clients/bordjsteel.svg" alt="Bordj Steel" width="859" height="712" loading="lazy" decoding="async" crossorigin="anonymous"><span class="cl-sec" data-i18n="ws.bordjsteel.sector">Construction métallique · B2B · Algérie</span></a></li>
+        <li><a class="cl cl-alliance" href="#w-alliance"><img src="assets/clients/alliance.svg" alt="Alliance Travel" width="427" height="150" loading="lazy" decoding="async" crossorigin="anonymous"><span class="cl-sec" data-i18n="ws.alliance.sector">Agence de voyage · Bordj Bou Arréridj</span></a></li>
+        <li><a class="cl cl-almaflow" href="#w-almaflow"><img src="assets/clients/almaflow.webp" alt="AlmaFlowClim" width="324" height="96" loading="lazy" decoding="async" crossorigin="anonymous"><span class="cl-sec" data-i18n="ws.almaflow.sector">Climatisation, chauffage, plomberie · Île-⁠de-⁠France</span></a></li>
+        <li><a class="cl cl-nomara" href="#w-nomara"><img src="assets/clients/nomara.webp" alt="Nomara Voyages" width="357" height="96" loading="lazy" decoding="async" crossorigin="anonymous"><span class="cl-sec" data-i18n="ws.nomara.sector">Voyages et Omra · Aïn M’lila</span></a></li>
+      </ul>
+    </div>
+  </section>
 
   <!-- ================= SELECTED WORK ================= -->
   <section id="work" aria-labelledby="work-h">
@@ -599,9 +558,12 @@
           <ol class="ws-ix"></ol>
         </nav>
         <div class="ws-crt" aria-hidden="true" hidden>
+          <span class="ws-c ws-c1"></span><span class="ws-c ws-c2"></span><span class="ws-c ws-c3"></span><span class="ws-c ws-c4"></span>
+          <div class="ws-hud ws-hud--top" dir="ltr"><span class="ws-rec">Rec</span><span class="ws-ch">CH 01/09</span><span class="ws-tc">00:00:00</span><span class="ws-bars"><i></i><i></i><i></i><i></i></span></div>
           <div class="ws-stage"></div>
+          <div class="ws-hud ws-hud--bot" dir="ltr"><span class="ws-host"></span><span class="ws-ruler"><i></i></span><span>N°A-0926</span></div>
+          <div class="ws-cur"><span data-i18n="ws.cursor">Voir le projet</span></div>
         </div>
-        <div class="ws-ctl" hidden><button type="button" class="ws-prev" data-chat-clear aria-label="Projet précédent" data-i18n-aria="ws.prevA"><span aria-hidden="true">↑</span> <span data-i18n="ws.prev">Préc.</span></button><span class="ws-pos" dir="ltr" aria-hidden="true"></span><button type="button" class="ws-next" data-chat-clear aria-label="Projet suivant" data-i18n-aria="ws.nextA"><span data-i18n="ws.next">Suiv.</span> <span aria-hidden="true">↓</span></button></div>
         <div class="work-grid ws-dossier">
         <article id="w-bordjsteel" class="proj-ws proj--lead" data-st="live" data-host="bordjsteelb2b.netlify.app" data-shot="assets/previews/bordjsteel-references-720.webp" data-shot2="assets/previews/bordjsteel-references.webp">
           <h3><a href="scene/#bordjsteel"><span class="ws-t" dir="ltr">Bordj Steel</span> <span class="arr" aria-hidden="true">→</span><span class="sr-only" data-i18n="work.sheet">Voir le projet en détail</span></a></h3>
@@ -670,6 +632,7 @@
           <p class="ws-desc" data-i18n="ws.numidea.desc">Notre propre site, celui que vous lisez : en français, en anglais et en arabe, avec un guide des prix publiés, le Studio et les dossiers des clients, la Librairie Lanterne et ses leçons gratuites, et les enquêtes de nuit, un jeu.</p>
           <div class="actions"></div>
         </article>
+          <div class="ws-ctl" hidden><button type="button" class="ws-prev" data-chat-clear aria-label="Projet précédent" data-i18n-aria="ws.prevA"><span aria-hidden="true">↑</span> <span data-i18n="ws.prev">Préc.</span></button><button type="button" class="ws-next" data-chat-clear aria-label="Projet suivant" data-i18n-aria="ws.nextA"><span data-i18n="ws.next">Suiv.</span> <span aria-hidden="true">↓</span></button></div>
         </div>
       </div></div>
     </div>
@@ -710,6 +673,51 @@
          the services); the stack tags left the cards then (they stay on the
          project sheets, /scene/) -->
     <p class="svc-lead" data-i18n="svc.lead">Ce que vous obtenez : un site qui donne envie de vous écrire, une image qui rassure, du temps rendu à votre métier. Un seul interlocuteur, du premier message à la mise en ligne.</p>
+
+    <!-- SIGNATURE OFFER — pinned -->
+    <article class="preview reveal" id="apercu" aria-labelledby="prev-h">
+      <div class="body">
+        <!-- the offer's words in one group (2026-11-19): from 1100 it is centred against the stub beside it;
+             narrower it is display:contents, so its lines flow as before -->
+        <div class="prev-head">
+          <span class="tag" data-i18n="prev.tag">Offre signature</span>
+          <span class="kseal" lang="ja" aria-hidden="true">技</span>
+          <h3 id="prev-h" data-i18n="prev.name">L’Aperçu</h3>
+          <p class="promise" data-i18n="prev.promise">Vous voyez le résultat avant de payer.</p>
+          <p class="prev-terms" data-i18n="prev.terms">Gratuit et sans engagement · réservé aux entreprises immatriculées · 4 Aperçus par mois au maximum, tous clients confondus.</p>
+        </div>
+        <!-- The path, from the first message to the decision, told once: the
+             method's steps (its section left the page on 2026-10-26, an owner
+             decision) and the Aperçu's own moments. It is the text, so it is
+             not aria-hidden; the markers are empty. app.js 13b writes the
+             amount in the visitor's currency and draws the marks in. -->
+        <div class="ptl-w">
+          <ol class="ptl">
+            <li class="ptl-s"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl1">Vous décrivez le projet</span><span class="ptl-p" data-i18n="prev.tl1p">Deux minutes, par écrit ou de vive voix. En français, anglais ou arabe.</span></li>
+            <li class="ptl-s"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl2">Nous revenons le jour ouvré suivant</span><span class="ptl-p" data-i18n="prev.tl2p">Du dimanche au jeudi, 9h–⁠18h. Avec nos questions, puis un périmètre écrit et un prix ferme dès que le cadrage est validé ensemble. Pas une fourchette, un chiffre.</span></li>
+            <li class="ptl-s ptl-build"><span class="ptl-m"><i></i><i></i><i></i><i></i><i></i></span><span class="ptl-t" data-i18n="prev.tl3">Vous envoyez votre contenu</span><span class="ptl-p" data-i18n="prev.tl3p">Nous construisons votre page d’accueil.</span><span class="ptl-d" data-i18n="prev.tl3d">5 jours ouvrés</span></li>
+            <li class="ptl-s ptl-call"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl4">Nous vous la présentons</span><span class="ptl-p" data-i18n="prev.tl4p">Nous parcourons la page d’accueil ensemble, vous posez vos questions.</span><span class="ptl-d" data-i18n="prev.tl4d">visio de 30 min</span></li>
+            <li class="ptl-s ptl-dec"><span class="ptl-m"></span><span class="ptl-t" data-i18n="prev.tl5">Vous décidez</span><span class="ptl-p" data-i18n="prev.tl5p">Si c’est oui, la page d’accueil est déjà faite : on enchaîne sur le reste.</span></li>
+          </ol>
+          <!-- on a phone the path is three lines (describe, send the content, decide);
+               this opens the other two and the sentences (app.js, styles.css) -->
+          <button type="button" class="ptl-more js-only" aria-expanded="false"><span data-i18n="prev.more">Le détail des étapes</span></button>
+        </div>
+        <!-- the one figure of the path, set beside the promise: what has been paid when the visitor decides (app.js writes it in the visitor's currency) -->
+        <div class="prev-stub">
+        <p class="prev-paid"><span class="ptl-d" data-i18n="prev.tl5d">Payé jusqu’ici :</span><b class="ptl-zero">0&nbsp;<span class="cur" data-i18n="price.cur">DA</span></b><span class="prev-out"><b data-i18n="svc.outcomeLabel">Résultat</b><span data-i18n="prev.outcome">Vous décidez en ayant déjà vu le résultat.</span></span></p>
+        <p class="prev-actions">
+          <a class="btn btn-primary" id="prev-cta" href="#contact" data-apercu data-i18n="prev.cta">Demander mon Aperçu gratuit <span aria-hidden="true">→</span></a>
+          <!-- WhatsApp as the offer band wears it (a button with the mark, not an
+               underlined aside): it is the one way in that needs no mail app -->
+          <a class="btn wa-link btn-teal" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=Bonjour%20Numedia%20Labs%2C%20je%20souhaite%20l%E2%80%99Aper%C3%A7u%20gratuit%20de%20mon%20futur%20site.%0AEntreprise%E2%80%AF%3A%20%0AActivit%C3%A9%20et%20ville%E2%80%AF%3A%20%0ASite%20actuel%20(s%E2%80%99il%20existe)%E2%80%AF%3A%20" target="_blank" rel="noopener">
+            <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
+            <span data-i18n="prev.wa">Écrire sur WhatsApp</span>
+          </a>
+        </p>
+        </div>
+      </div>
+    </article>
 
     <div class="svc-grid svc-bento">
       <article class="svc-row reveal">
@@ -1334,11 +1342,11 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="assets/i18n/fr.js?v=202612231528" defer></script>
+<script src="assets/i18n/fr.js?v=202612232006" defer></script>
 
-<script src="assets/app.js?v=202612231528" defer></script>
-<script src="hub/intro.js?v=202612231528" defer></script>
-<script src="assets/carry.js?v=202612231528" defer></script>
+<script src="assets/app.js?v=202612232006" defer></script>
+<script src="hub/intro.js?v=202612232006" defer></script>
+<script src="assets/carry.js?v=202612232006" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">

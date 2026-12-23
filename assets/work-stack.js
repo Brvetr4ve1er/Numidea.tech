@@ -91,27 +91,54 @@
   root.classList.add('ws--on');
   nav.hidden = false; crt.hidden = false; if (ctl) ctl.hidden = false;
 
-  var S = { roll: 0, target: 0, cw: 400, ch: 260, front: -1 };
-  var STEP = 20;   // vh of page scroll per project (30 until 2026-12-22: nine projects held the page for three and a half screens)
+  var S = { roll: 0, target: 0, hover: -1, lifts: cards.map(function () { return 0; }), cw: 400, ch: 260, front: -1 };
+  var STEP = 30;   // vh of page scroll per project (the owner's "more compact", 2026-12-07)
 
-  /* restraint pass (2026-12-13, the owner took the recommended picks): the slanted 3D pile, the hover lift and the monitor's
-     HUD are gone. The stage shows one flat capture, the chosen project's, as large as the screen allows;
-     the page scroll still walks the projects while the section is pinned, and the index and dossier stay. */
+  /* where card k sits: the owner's cardPose, without the wrap (the page scroll runs one way) */
+  function pose(k) {
+    var s = k - S.roll, y, z, rot;
+    if (s >= 0) { y = -s * 0.15 - s * s * 0.003; z = -s * 0.15; rot = Math.min(s, 1) * 13; }
+    else { y = -s * 0.75; z = -s * 0.04; rot = 0; }
+    var h = S.hover, lift = h >= 0 ? S.lifts[h] : 0;
+    if (h >= 0 && lift > 0) {
+      if (k === h) { rot *= 1 - lift; y -= lift * 0.1; z += lift * 0.08; }
+      else if (s < h - S.roll) y += lift * 0.62;
+      else y -= lift * 0.05;
+    }
+    var back = n - 1.6;
+    var op = s < -1 ? Math.max(0, (s + 1.6) / 0.6) : s > back - 1.5 ? Math.max(0, (back - s) / 1.5) : 1;
+    return { y: y, z: z, rot: rot, op: op, s: s };
+  }
   function size() {
     var w = stage.clientWidth, h = stage.clientHeight;
-    var tab = 30;
-    S.cw = Math.max(160, Math.min(w, ((h - tab) * 16) / 10));
+    S.cw = Math.max(160, Math.min(w * 0.86, (h * 0.58 * 16) / 10));
+    var tab = Math.max(18, Math.round(S.cw * 0.055));
     S.ch = S.cw * 10 / 16 + tab;
     crt.style.setProperty('--ws-cw', S.cw + 'px'); crt.style.setProperty('--ws-ch', S.ch + 'px'); crt.style.setProperty('--ws-tab', tab + 'px');
     root.style.setProperty('--ws-run', 'calc(100svh + ' + ((n - 1) * STEP) + 'svh)');
   }
+  var ruler = root.querySelector('.ws-ruler i'), tc = root.querySelector('.ws-tc');
+  function place() {
+    for (var k = 0; k < n; k++) {
+      var p = pose(k), el = cards[k];
+      el.style.transform = 'translate3d(-50%,' + (p.y * S.ch).toFixed(2) + 'px,' + (p.z * S.ch).toFixed(2) + 'px) rotateX(' + (-p.rot).toFixed(2) + 'deg)';
+      el.style.opacity = p.op.toFixed(3);
+      el.style.zIndex = String(Math.round(1000 - p.s * 10));
+      el.style.visibility = p.op <= 0 ? 'hidden' : 'visible';
+      el.style.setProperty('--ws-shade', Math.min(0.4, Math.max(0, (p.s - 2) * 0.06)).toFixed(3));
+    }
+    ruler.style.setProperty('--p', (S.roll / (n - 1)).toFixed(4));
+    var t = Math.max(0, S.roll) * 7.3;
+    tc.textContent = '00:' + ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + Math.floor(t % 60)).slice(-2);
+  }
+  var ch = root.querySelector('.ws-ch'), host = root.querySelector('.ws-host');
   function show() {
-    var i = Math.max(0, S.front);
-    cards.forEach(function (c, k) { c.classList.toggle('ws-on', k === i); });
+    var i = S.hover >= 0 ? S.hover : Math.max(0, S.front);
+    ch.textContent = 'CH ' + pad(i) + '/' + N;
+    host.textContent = arts[i].getAttribute('data-host') || titleOf(arts[i]);
     arts.forEach(function (a, k) { a.classList.toggle('ws-now', k === i); });
     items.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-    var w = want >= 0 ? want : i;
-    if (pos) pos.textContent = pad(w) + ' / ' + N;
+    var w = want >= 0 ? want : Math.max(0, S.front);
     if (ctl) { ctlP.setAttribute('aria-disabled', w <= 0 ? 'true' : 'false'); ctlN.setAttribute('aria-disabled', w >= n - 1 ? 'true' : 'false'); }
   }
   function scrollTarget() {
@@ -119,24 +146,39 @@
     return run > 0 ? Math.min(1, Math.max(0, -r.top / run)) * (n - 1) : 0;
   }
   var raf = 0, onScreen = false, want = -1;   // want: the project a click asked for while the page is still scrolling there
-  var ctlP = ctl && ctl.querySelector('.ws-prev'), ctlN = ctl && ctl.querySelector('.ws-next'), pos = ctl && ctl.querySelector('.ws-pos');
+  var ctlP = ctl && ctl.querySelector('.ws-prev'), ctlN = ctl && ctl.querySelector('.ws-next');
   function tick() {
     raf = 0;
-    S.roll = S.target = scrollTarget();
+    S.target = scrollTarget();
+    var e = reduced() ? 1 : 0.14;
+    S.roll += (S.target - S.roll) * e;
+    if (Math.abs(S.target - S.roll) < 0.0005) S.roll = S.target;
+    var moving = S.roll !== S.target;
+    for (var k = 0; k < n; k++) {
+      var g = k === S.hover ? 1 : 0;
+      S.lifts[k] += (g - S.lifts[k]) * (reduced() ? 1 : 0.16);
+      if (Math.abs(g - S.lifts[k]) < 0.002) S.lifts[k] = g; else moving = true;
+    }
     var f = Math.min(n - 1, Math.max(0, Math.round(S.roll)));
-    if (f !== S.front) { S.front = f; if (f === want) want = -1; show(); }
+    if (f !== S.front) {
+      var first = S.front < 0;
+      S.front = f; if (f === want) want = -1; show();
+      if (!first && !reduced()) { crt.classList.remove('ws-blip'); void crt.offsetWidth; crt.classList.add('ws-blip'); }
+    }
+    place();
+    if (moving && onScreen) raf = requestAnimationFrame(tick);
   }
   var kick = function () { if (!raf && onScreen) raf = requestAnimationFrame(tick); };
   new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; kick(); }).observe(root);
   window.addEventListener('scroll', kick, { passive: true });
-  // the visitor's own wheel or swipe takes over from a click still scrolling to its project
-  var drop = function (e) { if (want >= 0 && !(e.target.closest && e.target.closest('.ws-ctl,.ws-ix,.ws-card'))) { want = -1; show(); } };   // a tap on the controls is not a swipe
+  // the visitor's own wheel or swipe takes over from a click still scrolling to its project (a tap on the controls is not a swipe)
+  var drop = function (e) { if (want >= 0 && !(e.target.closest && e.target.closest('.ws-ctl,.ws-ix,.ws-card'))) { want = -1; show(); } };
   window.addEventListener('wheel', drop, { passive: true });
   window.addEventListener('touchstart', drop, { passive: true });
-  window.addEventListener('resize', function () { size(); kick(); });
-  if ('ResizeObserver' in window) new ResizeObserver(size).observe(stage);
+  window.addEventListener('resize', function () { size(); place(); kick(); });
+  if ('ResizeObserver' in window) new ResizeObserver(function () { size(); place(); }).observe(stage);
 
-  /* go to project k: scroll the page to its place in the run */
+  /* go to project k: scroll the page to its place in the run (the scroll rolls the stack) */
   function go(k, instant) {
     k = Math.min(n - 1, Math.max(0, k));
     want = k === S.front ? -1 : k;
@@ -156,14 +198,31 @@
     });
   });
   if (ctl) {
-    // from the project already asked for, so two quick clicks move two projects (they moved one: S.front lags the smooth scroll)
-    var at = function () { return want >= 0 ? want : S.front; };
-    ctlP.addEventListener('click', function () { go(at() - 1); });
-    ctlN.addEventListener('click', function () { go(at() + 1); });
+    // from the project already asked for, so two quick clicks move two projects (S.front lags the smooth scroll)
+    var from = function () { return want >= 0 ? want : S.front; };
+    ctlP.addEventListener('click', function () { go(from() - 1); });
+    ctlN.addEventListener('click', function () { go(from() + 1); });
   }
-  /* a click on the capture opens the project's sheet */
+
+  /* the mouse lifts a card out to face you; a click on a card behind brings it to the front, on the front one opens its sheet */
+  var setLift = function (k) {
+    S.hover = k; crt.classList.toggle('ws-lifting', k >= 0);
+    cards.forEach(function (c, i) { c.classList.toggle('ws-on', i === k); });
+    show(); kick();
+  };
   cards.forEach(function (c, k) {
-    c.addEventListener('click', function () { var a = arts[k].querySelector('h3 a'); if (a) a.click(); });
+    c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') setLift(k); });
+    c.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && S.hover === k) setLift(-1); });
+    c.addEventListener('click', function () {
+      if (k !== S.front && S.hover !== k) { go(k); return; }
+      var a = arts[k].querySelector('h3 a'); if (a) a.click();
+    });
+  });
+  var cur = root.querySelector('.ws-cur');
+  crt.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var r = crt.getBoundingClientRect();
+    cur.style.transform = 'translate(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px)';
   });
 
   /* #w-<slug> (the proof band's client logos, an old link) selects that project */
