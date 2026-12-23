@@ -5254,7 +5254,7 @@ html[dir="rtl"] .cl-lead-h{font-family:var(--font-ar-display);font-weight:700;li
 .cl-sec{max-width:100%;box-sizing:border-box;padding-inline:var(--s-2);font:600 var(--t-label)/1.4 var(--font-mono);text-align:center;overflow-wrap:anywhere}
 .cl.on{background:var(--nl-ink);color:var(--amb)}
 .cl:focus-visible{outline:3px solid var(--nl-ink);outline-offset:-1px;box-shadow:inset 0 0 0 3px var(--amb)}
-.fz-pad{position:relative;justify-self:center;align-self:center;width:176px;height:176px;border-radius:50%;background:var(--nl-hud-ink);box-shadow:0 0 0 6px var(--nl-cream),0 0 0 8px var(--nl-ink);direction:ltr;user-select:none;touch-action:manipulation}
+.fz-pad{position:relative;overflow:hidden;justify-self:center;align-self:center;width:176px;height:176px;border-radius:50%;background:var(--nl-hud-ink);box-shadow:0 0 0 6px var(--nl-cream),0 0 0 8px var(--nl-ink);direction:ltr;user-select:none;touch-action:manipulation}
 .fz-pad>*{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;color:var(--nl-hud-cyan);font:700 var(--t-label)/1 var(--font-mono);font-style:normal;-webkit-tap-highlight-color:transparent}
 .fz-pad i{clip-path:polygon(50% 50%,0 0,100% 0);padding-bottom:126px}
 .fz-pad i:nth-child(2){rotate:90deg}.fz-pad i:nth-child(3){rotate:180deg}.fz-pad i:nth-child(4){rotate:270deg}
