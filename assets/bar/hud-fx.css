@@ -1,25 +1,12 @@
 /* assets/bar/hud-fx.css — the HUD bar's live layer (owner, 2026-12-18: the bar "feels like it's lacking something").
-   La Galerie's chrome is alive: numbered channels, codes that decode, a readout, a light that passes. The bar had
+   La Galerie's chrome is alive: codes that decode, a light that passes. (The door numbers and the readout came off
+   on 2026-12-23: the numbers contradicted the page's own section numbers, the readout repeated its first line.) The bar had
    the colours and none of the life. This sheet comes after the page is idle (carry.js, bar.js), so it costs no
    first load; nothing here moves a word on arrival. Every HUD bar: the home's .navbar, the Studio's .st-nav, the
    Librairie's .mast, the sections' .nlb-hud (the home's and the price guide's .navbar take the same rules from styles.css:
    carry.js loads only hud-fx.js there; keep the two in step). No motion under reduced motion or the comfort switch « moins de
-   mouvement »; no numbers in Arabic glyph runs (the doors keep their words). */
+   mouvement ». */
 :is(.navbar,.st-nav,.mast,.nlb-hud){--hx-a:#F0B05A;--hx-c:#5FE3D6;--hx-h:#D9406E}
-
-/* channel numbers: 01–05 over each door, as la Galerie numbers its series (decoration, out of the reading) */
-:is(.navbar,.st-nav,.mast,.nlb-hud,.gx-top) .cmd-bar{counter-reset:hx}
-:is(.navbar,.st-nav,.mast,.nlb-hud,.gx-top) .cmd-bar .cmd-slab{counter-increment:hx;padding-top:12px}
-:is(.navbar,.st-nav,.mast,.nlb-hud,.gx-top) .cmd-bar .cmd-slab>span:last-child::before{content:"0" counter(hx) / "";position:absolute;top:5px;inset-inline-start:var(--s-3,12px);font:500 .75rem/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.1em;color:var(--hx-c);opacity:.6;transition:opacity .2s,color .2s}
-:is(.navbar,.st-nav,.mast,.nlb-hud) .cmd-bar .cmd-slab[aria-current]>span:last-child::before{opacity:1;color:var(--hx-a)}
-@media (hover:hover){:is(.navbar,.st-nav,.mast,.nlb-hud) .cmd-bar .cmd-slab:hover>span:last-child::before{opacity:1;color:var(--hx-a)}}
-
-/* the readout on the bar's bottom rule: where you are, Algiers time, a live mark (hud-fx.js writes it) */
-.hx-tick{position:absolute;z-index:2;bottom:0;inset-inline-end:28px;transform:translateY(50%);display:flex;gap:.6em;align-items:center;padding:0 6px;background:#16141A;color:var(--hx-c);font:500 .75rem/1.5 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;pointer-events:none;direction:ltr}
-.hx-tick b{font-weight:500;color:#E4DACB}
-.hx-tick i{display:inline-block;width:.45em;height:.45em;background:var(--hx-a)}   /* the live mark, drawn: no face holds ▪ in every language */
-.mast>.hx-tick{display:none}   /* the Librairie masthead is two full rows: no free rule for it */
-@media (max-width:1099px){.hx-tick{display:none}}
 
 /* the light that passes: one slow scan across the bar, once, after arrival (it starts at 2 s and is over by 5 s, owner's rule) */
 .hx-sweep{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}

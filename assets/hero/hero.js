@@ -96,68 +96,7 @@
     fig.addEventListener('pointerenter', breath);
   }
 
-  /* 3. the project terminal: a cartridge picks the project (its screen print in crt/; its label from lab/ sits on the cartridge), the tab bar picks the view; one round, then it rests */
-  var nt = hero.querySelector('.nt');
-  if (nt) {
-    var carts = [].slice.call(nt.querySelectorAll('.nt-cart'));
-    var tabs = [].slice.call(nt.querySelectorAll('.nt-bot button'));
-    var shot = nt.querySelector('.nt-projet'), img = shot.querySelector('img');
-    var vals = nt.querySelectorAll('.nt-list b');
-    var cap = nt.querySelector('.nt-cap');
-    var ci = 0, auto = true, rounds = 0;
-    var data = carts.map(function (a) {
-      var k = a.getAttribute('data-k'), card = document.getElementById('w-' + k) || document.createElement('div');
-      var t = card.querySelector('h3 a'), cat = card.querySelector('.cat'), gain = card.querySelector('.gain span'), live = card.querySelector('.actions a');
-      return {
-        k: k,
-        name: t ? t.firstChild.textContent.trim() : a.textContent,
-        cat: cat ? cat.textContent : (window.I18N || {})['ws.' + k + '.sector'] || '',
-        gain: gain ? gain.textContent : '',
-        live: live ? live.href : '',
-        sheet: t ? t.getAttribute('href') : '',
-        alt: (card.querySelector('.thumb img') || {}).alt || ''
-      };
-    });
-    var replay = function (c) { if (RM) return; nt.classList.remove(c); void nt.offsetWidth; nt.classList.add(c); };
-    var fill = function () {
-      var d = data[ci];
-      nt.querySelector('.nt-no').textContent = ('0' + (ci + 1)).slice(-2);
-      vals[0].textContent = d.name; vals[1].textContent = d.cat; vals[2].textContent = d.gain;
-      cap.firstChild.textContent = d.name;
-      if (d.sheet) { shot.setAttribute('href', d.sheet); nt.querySelector('.nt-sheet').setAttribute('href', d.sheet); }
-      if (d.live) nt.querySelector('.nt-go').setAttribute('href', d.live);
-      carts.forEach(function (a, i) { if (i === ci) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    };
-    var insert = function (i) {
-      ci = i;
-      var d = data[i], im = new Image();
-      im.src = img.getAttribute('src').replace(/crt\/[a-z]+\./, 'crt/' + d.k + '.');
-      (im.decode ? im.decode() : Promise.resolve()).catch(function () {}).then(function () {
-        img.src = im.src; if (d.alt) img.alt = d.alt; fill(); replay('on');
-      });
-    };
-    var tab = function (t) {
-      nt.setAttribute('data-tab', t);
-      var on = tabs.filter(function (b) { return b.getAttribute('data-t') === t; })[0];
-      nt.querySelector('.nt-title').textContent = on ? on.textContent : t;
-      tabs.forEach(function (b) { b.setAttribute('aria-pressed', String(b === on)); });
-      replay('sw');
-    };
-    carts.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); auto = false; insert(i); }); });
-    tabs.forEach(function (b) { b.addEventListener('click', function () { auto = false; tab(b.getAttribute('data-t')); }); });
-    fill();
-    data.slice(1).forEach(function (d) { var p = new Image(); p.src = img.getAttribute('src').replace(/crt\/[a-z]+\./, 'crt/' + d.k + '.'); });
-    var cycle = function () {
-      if (RM) return;
-      setTimeout(function () {
-        if (!auto || rounds >= data.length - 1 || document.hidden) return;
-        rounds++; insert((ci + 1) % data.length); cycle();
-      }, 5200);
-    };
-    setTimeout(cycle, 2600);
-  }
-
-  /* 4. the letter (its greeting and its seal arrive with the preset): the button (or a tap) pulls out the contract */
+  /* 3. the letter (its greeting and its seal arrive with the preset): the button (or a tap) pulls out the contract */
   var letter = document.querySelector('.nh-letter');   // on the Aperçu card (2026-12-22)
   if (letter) {
     var invB = letter.querySelector('.nh-inv-b');

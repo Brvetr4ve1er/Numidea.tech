@@ -504,7 +504,7 @@ ${chrome(element(home, '<header class="navbar">', 'header'), { logo: 1, pricing:
 <!-- mobile overlay menu (the home page's); its "Tarifs" leads to the home's
      prices (walk-phone-12: as this page's own link it did nothing in a menu
      opened on this page) -->
-${chrome(menuPricing(element(home, '<div class="mobile-menu"', 'div')), { guide: 1, lang: 1 })}
+${chrome(menuPricing(element(home, '<div class="mobile-menu"', 'div')), { guide: 0, lang: 1 })}
 
 
 <span id="top"></span>

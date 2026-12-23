@@ -1,8 +1,7 @@
 /* assets/bar/hud-fx.js — the HUD bar's live layer, with hud-fx.css (owner, 2026-12-18: the bar "feels like it's
    lacking something"; what it lacked was la Galerie's life). Loaded once the page is idle by carry.js or bar.js.
-   1. a readout on the bar's bottom rule: NMD // where you are ▪ Algiers time (a decoration: aria-hidden);
-   2. a slow light across the bar (CSS);
-   3. a door's word decodes when it is pointed at or focused, and the current door decodes once on arrival.
+   1. a slow light across the bar (CSS);
+   2. a door's word decodes when it is pointed at or focused, and the current door decodes once on arrival.
    The link keeps its name for assistive tech while its letters run. Nothing moves under reduced motion or the
    comfort switch; nothing decodes in Arabic (the letters are not a code there). */
 (function () {
@@ -15,40 +14,11 @@
   var still = function () { return H.hasAttribute('data-calm') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
   var mk = function (tag, cls) { var e = d.createElement(tag); e.className = cls; e.setAttribute('aria-hidden', 'true'); return e; };
 
-  /* where you are: the current door's word, else the page's first title word */
-  var here = function (bar) {
-    var c = bar.querySelector('.cmd-slab[aria-current] span:last-child, .ct-cur, .bc [aria-current], .mast__title');
-    var s = (c && c.textContent) || (d.title || '').split(/[·|—–-]/)[0];
-    return s.replace(/\s+/g, ' ').trim().slice(0, 22) || 'NUMEDIA';
-  };
-  var clock = function () {
-    try { return new Intl.DateTimeFormat('fr-FR', { timeZone: 'Africa/Algiers', hour: '2-digit', minute: '2-digit' }).format(new Date()); }
-    catch (x) { return ''; }
-  };
-  var ticks = [];
   bars.forEach(function (bar) {
-    if (bar.classList.contains('gx-top')) return;   // la Galerie has its own readout and light
+    if (bar.classList.contains('gx-top')) return;   // la Galerie has its own light
     if (getComputedStyle(bar).position === 'static') bar.style.position = 'relative';
     bar.appendChild(mk('span', 'hx-sweep'));
-    var t = mk('span', 'hx-tick');
-    t.innerHTML = '<span>NMD //</span><b></b><i></i><span class="hx-clk"></span><span>ALG</span>';   // <i>: the live mark, a square drawn in CSS
-    t.querySelector('b').textContent = ar ? 'NUMEDIA' : here(bar);
-    bar.appendChild(t); ticks.push(t);
   });
-  var t0 = Date.now();   // the live mark blinks for the first 5 s only, then holds (every animation ends within 5 s)
-  /* each write only when its value changes (the readout once ran a write a second); under reduced motion or the
-     comfort switch the clock is not a ticker: it is read once, and again when the page is shown anew */
-  var tickClock = function () {
-    var c = clock(), on = !still() && Date.now() - t0 < 5000, o = on && (Date.now() / 1000 | 0) % 2 ? '.25' : '1';
-    ticks.forEach(function (t) {
-      var k = t.querySelector('.hx-clk'), i = t.querySelector('i');
-      if (k.textContent !== c) k.textContent = c;
-      if (i.style.opacity !== o) i.style.opacity = o;
-    });
-  };
-  tickClock();
-  setInterval(function () { if (!still()) tickClock(); }, 1000);
-  d.addEventListener('visibilitychange', function () { if (!d.hidden) tickClock(); });
 
   /* one fixed bar at a time on phones (site plan step 6): once a lesson's own bar (.mini) sticks to the top,
      the bottom tabs step aside, and come back as soon as it lets go */

@@ -52,7 +52,7 @@ var I18N = {
   'founder.langs': 'FR C2\u00a0· EN C1\u00a0· AR langue maternelle',
   'founder.xp': 'Expérience',
   'founder.basedL': 'Basé à',
-  'founder.recent': 'En ligne aujourd’hui', 'founder.city': 'Bordj\u00a0Bou\u00a0Arréridj',
+  'founder.city': 'Bordj\u00a0Bou\u00a0Arréridj',
   'founder.bio': 'Six ans à concevoir des identités, coder des interfaces et livrer des produits, de la marque jusqu’à la mise en ligne. Je transforme votre brief en produit fini, et je reste joignable après le lancement.',
   'founder.cvBtn': 'Voir le parcours <span aria-hidden="true">↓</span>', 'founder.cvClose': 'Masquer le parcours <span aria-hidden="true">↑</span>',
   'founder.expLabel': 'Parcours', 'founder.skillsLabel': 'Compétences', 'founder.eduLabel': 'Formation',
@@ -235,7 +235,6 @@ var I18N = {
   'c4.brief': 'Architecture de connaissance interne : notes structurées, documentation, bases prêtes à être interrogées par un assistant IA. Des structures qui s’entretiennent seules.',
   'c5.name': 'Outils sur mesure',
   'c5.brief': 'Automatisation, tableaux de bord ou assistant IA autour d’une tâche que votre équipe répète. Pas encore de cas client publié : on vous montre le travail pendant l’appel, puis on chiffre.',
-
   /* restored 2026-11-11 from the 3 Nov dictionary (owner's own copy, verbatim; the apostrophes and non-breaking spaces follow the page's typography) */
   'proj2.desc': 'Identité, site trilingue, prise de rendez-vous visa et calculateur de devis sur WhatsApp pour une agence de voyages de Bordj\u00a0Bou\u00a0Arréridj.',
   'proj3.desc': 'Le site d’un artisan de Gennevilliers en climatisation, chauffage et plomberie\u00a0: une page par métier, ses réalisations chantier par chantier et une demande de devis en un seul formulaire.',
@@ -250,11 +249,6 @@ var I18N = {
   /* the open door under the contact's details (W07, 2026-11-19): the Studio's contact picture, its board's word in HTML */
   'contact.sceneAlt': 'La porte de l’atelier ouverte la nuit\u202f: Yasser, dans l’encadrement, lève une pancarte\u202f; Kūro attend sur le seuil.', 'contact.sign': 'à bientôt.',
   /* new 2026-11-11: the home leads to the Studio and the bible again (the bible is in English only) and to WorkspaceHQ */
-  /* wave 3 (2026-11-24, drafted): the founder card's lines as deliveries, each site's scope as its sheet gives it (scripts/scene-data.mjs); dates only from the CV keys fx3.when, fx4.when */
-  'fd.alliance': 'identité, site et parcours de réservation', 'fd.bordjsteel': 'identité et site corporate B2B',
-  'fd.nomara': 'site bilingue et réservation WhatsApp', 'fd.almaflow': 'site vitrine et demande de devis',
-  'fd.annuaireName': 'Annuaire industriel algérien', 'fd.annuaire': 'annuaire en ligne en trois langues, projet terminé',
-  'founder.studio': 'Le Studio, en détail <span aria-hidden="true">→</span>',
   /* the night band (index.html #atelier) and the founder's drawn portrait; premise approved 2026-11-15 */
   'atelier.kicker': 'Bordj Bou Arréridj\u00a0· 36°04′N 4°46′E',
   'atelier.title': 'L’atelier de nuit.',
@@ -351,15 +345,9 @@ var I18N = {
   'langOffer.k': 'Aussi en',
   'langOffer.aria': 'Cette page dans une autre langue',
   /* the home hero (2026-12-05): the terminal, the letter, the prologue */
-  'hero.tProjet': 'Projet',
-  'hero.tFiche': 'Fiche',
-  'hero.tLien': 'Lien',
+  'hero.done': 'Page livrée', 'menu.how': 'Comment marche l’Aperçu',
+  'price.go1': 'Commencer par Essentiel <span aria-hidden="true">→</span>', 'price.go2': 'Commencer par Studio <span aria-hidden="true">→</span>', 'price.go3': 'Demander un devis <span aria-hidden="true">→</span>',
   'hero.open': 'Ouvrir <span aria-hidden="true">→</span>',
-  'hero.site': 'Ouvrir le site <span aria-hidden="true">↗</span>',
-  'hero.sheet': 'Voir la planche <span aria-hidden="true">→</span>',
-  'hero.slots': 'Projets livrés',
-  'hero.fClient': 'Client',
-  'hero.fSector': 'Secteur',
   'hero.letterK': 'Lettre à votre futur site',
   'hero.greet': 'Cher futur client,',
   'hero.invB': 'Voir les conditions',

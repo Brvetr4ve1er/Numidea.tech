@@ -182,7 +182,6 @@
 @media (min-width:960px){.c-wrap>.c-top.nlb-hud{margin-top:-32px}}
 body>.bar.nlb-hud{min-height:64px;padding-inline:clamp(12px,3vw,40px);flex-wrap:nowrap}
 .nlb-hud>a:not(.nlb a):is(.ct-home,.c-home){font:800 1.125rem/1 "Archivo","Arial Black",sans-serif;letter-spacing:.01em;text-transform:uppercase;color:var(--hud-on)}
-.ct-top>.hx-tick,.c-top>.hx-tick{display:none}   /* hud-fx readout: these two bars clip at their rule */
 @media (max-width:699px){
   body>.bar.nlb-hud .bc li:not(:first-child){display:none}
   body>.bar.nlb-hud .bc li:first-child::after{display:none}
