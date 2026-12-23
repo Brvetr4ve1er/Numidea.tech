@@ -196,10 +196,10 @@
   })();
 </script>
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="../assets/fonts.css?v=202612221952">
-<link rel="stylesheet" href="../assets/themes.css?v=202612221952">
-<link rel="stylesheet" href="../assets/home-first.css?v=202612221952">
-<link rel="stylesheet" href="../hub/css/intro.css?v=202612221952">
+<link rel="stylesheet" href="../assets/fonts.css?v=202612231303">
+<link rel="stylesheet" href="../assets/themes.css?v=202612231303">
+<link rel="stylesheet" href="../assets/home-first.css?v=202612231303">
+<link rel="stylesheet" href="../hub/css/intro.css?v=202612231303">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -297,8 +297,8 @@
 
 
 <span id="top"></span>
-<link rel="stylesheet" href="../assets/styles.css?v=202612221952">
-<link rel="stylesheet" href="../assets/hero/hero.css?v=202612221952">
+<link rel="stylesheet" href="../assets/styles.css?v=202612231303">
+<link rel="stylesheet" href="../assets/hero/hero.css?v=202612231303">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -422,6 +422,7 @@
         <div class="ws-crt" aria-hidden="true" hidden>
           <div class="ws-stage"></div>
         </div>
+        <div class="ws-ctl" hidden><button type="button" class="ws-prev" data-chat-clear aria-label="Previous project" data-i18n-aria="ws.prevA"><span aria-hidden="true">↑</span> <span data-i18n="ws.prev">Prev.</span></button><span class="ws-pos" dir="ltr" aria-hidden="true"></span><button type="button" class="ws-next" data-chat-clear aria-label="Next project" data-i18n-aria="ws.nextA"><span data-i18n="ws.next">Next</span> <span aria-hidden="true">↓</span></button></div>
         <div class="work-grid ws-dossier">
         <article id="w-bordjsteel" class="proj-ws proj--lead" data-st="live" data-host="bordjsteelb2b.netlify.app" data-shot="assets/previews/bordjsteel-references-720.webp" data-shot2="assets/previews/bordjsteel-references.webp">
           <h3><a href="../scene/?lang=en#bordjsteel"><span class="ws-t" dir="ltr">Bordj Steel</span> <span class="arr" aria-hidden="true">→</span><span class="sr-only" data-i18n="work.sheet">See the project in detail</span></a></h3>
@@ -490,7 +491,6 @@
           <p class="ws-desc" data-i18n="ws.numidea.desc">Our own site, the one you are reading: in French, English and Arabic, with a guide to its published prices, the Studio and the clients’ case files, the Lantern Bookshop and its free lessons, and the night cases, a game.</p>
           <div class="actions"></div>
         </article>
-          <div class="ws-ctl" hidden><button type="button" class="ws-prev" data-chat-clear aria-label="Previous project" data-i18n-aria="ws.prevA"><span aria-hidden="true">↑</span> <span data-i18n="ws.prev">Prev.</span></button><button type="button" class="ws-next" data-chat-clear aria-label="Next project" data-i18n-aria="ws.nextA"><span data-i18n="ws.next">Next</span> <span aria-hidden="true">↓</span></button></div>
         </div>
       </div></div>
     </div>
@@ -511,8 +511,8 @@
       <p class="nsp-kick" data-i18n="atelier.kicker">Bordj Bou Arréridj · 36°04′N 4°46′E</p>
       <h2 class="nsp-h" id="nsp-h" data-i18n="atelier.title">The night workshop.</h2>
       <p class="nsp-line" data-i18n="atelier.line">Night workshop, Bordj Bou Arréridj. One engineer, one black cat, one rule: your homepage exists before you’ve paid a thing. Every shipped project adds a door to the world. Nobody has found the last one yet.</p>
-      <a class="nsp-go" href="hub/" data-i18n="atelier.cta">Enter the workshop <span aria-hidden="true">→</span></a>
       <p class="nsp-sub" data-i18n="atelier.sub">Brands, illustrations, characters and client files</p>
+      <a class="nsp-go" href="hub/" data-i18n="atelier.cta">Enter the workshop <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -571,7 +571,7 @@
           <h3 data-i18n="f5.name">Journey audit</h3>
           <img class="svc-spot" src="../assets/illus/svc-strategy-400.webp" width="400" height="300" alt="" loading="lazy" decoding="async">
           <p class="promise" data-i18n="f5.promise">60,000 DA, fixed price.</p>
-          <a class="svc-proof" href="../comptoir/?add=audit-p" data-i18n="f5.proof">See the audit at the Counter</a>
+          <a class="svc-proof" href="../comptoir/?add=audit-p&lang=en" data-i18n="f5.proof">See the audit at the Counter</a>
           <p class="brief" data-i18n="f5.brief">We follow your customers from the first visit to the first message and hand you an action plan ranked by priority.</p>
           <span class="fam" data-i18n="svc.famMind">Advisory</span>
         </div>
@@ -817,6 +817,11 @@
       </div>
 
 
+
+      <div class="fd-actions">
+        <button type="button" class="btn btn-teal js-only" id="cv-toggle" aria-expanded="false" aria-controls="cv-panel" data-i18n="founder.cvBtn">See the career path <span aria-hidden="true">↓</span></button>
+      </div>
+
       <ul class="fd-links" data-i18n-aria="founder.linksAria" aria-label="Founder's profiles">
         <li><a href="https://www.linkedin.com/in/mohamed-yasser-hamisse-553437277/" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">in</span>LinkedIn</a></li>
         <li><a href="https://github.com/Brvetr4ve1er" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">GH</span>GitHub</a></li>
@@ -824,10 +829,6 @@
         <li><a href="https://linktr.ee/stickitty" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">LT</span>Linktree</a></li>
         <li><a href="mailto:hamissemedyasser@numedialab.dev"><span class="fl-b" aria-hidden="true">@</span><span data-i18n="form.email">Email</span></a></li>
       </ul>
-
-      <div class="fd-actions">
-        <button type="button" class="btn btn-teal js-only" id="cv-toggle" aria-expanded="false" aria-controls="cv-panel" data-i18n="founder.cvBtn">See the career path <span aria-hidden="true">↓</span></button>
-      </div>
 
       <div class="cv-panel" id="cv-panel">
         <div class="cv-clip"><div class="cv-inner">
@@ -919,11 +920,11 @@
     </div>
     <p class="faq-ask">
       <strong data-i18n="faq.ask">Another question?</strong>
-      <a class="btn btn-primary" href="#contact" data-apercu data-i18n="prev.cta">Request my free Preview <span aria-hidden="true">→</span></a>
-      <a class="btn wa-link btn-teal" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=Hello%20Numedia%20Labs%2C%20I%20would%20like%20a%20free%20Preview%20of%20my%20new%20website.%0ACompany%3A%20%0ABusiness%20and%20city%3A%20%0ACurrent%20site%20(if%20any)%3A%20" target="_blank" rel="noopener">
+      <a class="btn wa-link btn-primary" href="https://wa.me/213672412578?text=Hello%20Numedia%20Labs%20%E2%80%94%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">
         <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
         <span data-i18n="prev.wa">Chat on WhatsApp</span>
       </a>
+      <a class="btn btn-teal" href="#contact" data-apercu data-i18n="prev.cta">Request my free Preview <span aria-hidden="true">→</span></a>
     </p>
   </section>
 
@@ -1037,11 +1038,11 @@
   <a class="btn btn-primary m-estgo" href="#contact" data-i18n="price.estCtaShort" tabindex="-1">Firm price <span aria-hidden="true">→</span></a>
 </nav>
 
-<script src="../assets/i18n/en.js?v=202612221952" defer></script>
+<script src="../assets/i18n/en.js?v=202612231303" defer></script>
 
-<script src="../assets/app.js?v=202612221952" defer></script>
-<script src="../hub/intro.js?v=202612221952" defer></script>
-<script src="../assets/carry.js?v=202612221952" defer></script>
+<script src="../assets/app.js?v=202612231303" defer></script>
+<script src="../hub/intro.js?v=202612231303" defer></script>
+<script src="../assets/carry.js?v=202612231303" defer></script>
 <script type="application/ld+json" id="ld-faq">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How long does a project take?","acceptedAnswer":{"@type":"Answer","text":"It depends on the scope: 2 to 4 weeks for a showcase site, 3 to 7 for a custom site and 8 to 16 for a web application. You get a firm timeline as soon as we have agreed the scope together."}},

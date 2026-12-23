@@ -7,6 +7,130 @@
    theme serves this page as it serves the home.
    ============================================================ */
 
+/* -- market: every range on one price scale, Numidea first --
+   One grid for the whole plot: the lane labels share a column sized by the
+   longest (subgrid), the tracks share the rest. Gridlines belong to each
+   group, so a group's heading never has a line struck through it. Numidea's
+   range is carried down through the group as a band between two extension
+   lines, so where each market meets it reads without a ruler. */
+.mkv{margin:0 0 var(--s-6);container-type:inline-size}
+.mkv[hidden]{display:none}
+.mkv-plot{position:relative;display:grid;grid-template-columns:minmax(88px,max-content) minmax(0,1fr);
+  column-gap:var(--s-3);row-gap:var(--s-4)}
+.mkv-ax,.mkv-g,.mkv-ln{grid-column:1/-1;display:grid;
+  grid-template-columns:minmax(88px,max-content) minmax(0,1fr);grid-template-columns:subgrid}
+.mkv-ax{align-items:end}
+/* the same scale again under the last group, so the lower rows read
+   without a trip back to the top */
+.mkv-ax.bot{align-items:start;margin-top:calc(-1 * var(--s-2))}
+.mkv-ax.bot .mkv-tk span{bottom:auto;top:0}
+.mkv-unit{font-family:var(--font-mono);font-size:var(--t-label);line-height:16px;color:var(--muted)}
+.mkv-tk{position:relative;display:block;height:16px}
+.mkv-tk span{position:absolute;bottom:0;transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--font-mono);font-size:var(--t-label);line-height:16px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* the powers of ten are the graduations the caption counts in */
+.mkv-tk .mj{color:var(--body-strong)}
+html[dir="rtl"] .mkv-tk span{transform:translateX(50%)}
+.mkv-tk .mn{display:none}
+/* 22px a lane, the bar 8px (the lanes were 17 and 12px pitch, the labels
+   on the bars) */
+.mkv-g{grid-template-rows:auto repeat(4,22px)}
+.mkv-hd{grid-column:1/-1;grid-row:1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  gap:var(--s-1) var(--s-3);padding-bottom:var(--s-2);margin-bottom:var(--s-2);border-bottom:1px solid var(--hairline)}
+.mkv-ty{font-family:var(--font-display);font-weight:600;font-size:var(--t-small);color:var(--ice)}
+html[dir="rtl"] .mkv-ty{font-family:var(--font-ar-display)}
+.mkv-nv{display:inline-flex;align-items:center;gap:var(--s-2);font-family:var(--font-display);font-size:var(--t-small);
+  font-weight:600;color:var(--ice);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mkv-nv::before{content:"";flex:none;width:12px;height:8px;border-radius:min(var(--r-sm),2px);background:var(--crimson)}
+/* decoration under the lanes, never the pointer's target: on a phone-width
+   chart it spans the name lines too, and would swallow their hover */
+.mkv-gl{grid-column:2;grid-row:2/-1;position:relative;pointer-events:none}
+.mkv-gl i{position:absolute;top:0;bottom:0;width:1px;background:var(--hairline)}
+.mkv-gl i.mj{background:var(--hairline-2)}
+.mkv-gl .mkv-nb{position:absolute;top:-3px;bottom:-3px;box-sizing:border-box;
+  border-inline:1px dashed color-mix(in srgb,var(--crimson) 60%,transparent);
+  background:color-mix(in srgb,var(--crimson) 6%,transparent)}
+.mkv-ln{align-items:center}
+.mkv-lab{font-family:var(--font-mono);font-size:var(--t-label);line-height:22px;color:var(--muted);white-space:nowrap}
+.mkv-ln.nl .mkv-lab{color:var(--teal-text);font-weight:600}
+.mkv-trk{position:relative;display:block;height:22px}
+.mkv-bar{position:absolute;top:50%;height:8px;margin-top:-4px;border-radius:min(var(--r-sm),3px);
+  background:color-mix(in srgb,var(--muted) 75%,transparent);transform-origin:0 50%;transition:opacity var(--t-hover)}
+.mkv-ln.nl .mkv-bar{height:10px;margin-top:-5px;background:var(--crimson)}   /* our range is the red one: in cream it was the faintest bar of the four (2026-12-22) */
+/* "+": no ceiling, so the bar fades out instead of ending. It is solid up
+   to the range's stated top (--solid, its share of the bar, set by the
+   script) and fades only past it, so the fade never shortens the range */
+.mkv-bar.open{-webkit-mask-image:linear-gradient(90deg,#000 var(--solid,50%),transparent);mask-image:linear-gradient(90deg,#000 var(--solid,50%),transparent)}
+html[dir="rtl"] .mkv-bar.open{-webkit-mask-image:linear-gradient(270deg,#000 var(--solid,50%),transparent);mask-image:linear-gradient(270deg,#000 var(--solid,50%),transparent)}
+html[dir="rtl"] .mkv-bar{transform-origin:100% 50%}
+/* hover (a mouse): the lane under the pointer stays, the rest step back */
+.mkv-plot.hov .mkv-ln:not(.hl) .mkv-bar{opacity:.4}
+.mkv-ln.hl .mkv-lab{color:var(--ice)}
+/* Pinned on its inline-start side (the right in Arabic) and moved only by
+   its transform: a new label is a new width, and a box pinned by its other
+   edge would move its start corner with every change of text, which Chrome
+   counts as a layout shift (a mouse move or a scroll is not an input). */
+.mkv-tip{position:absolute;top:0;inset-inline-start:0;z-index:3;display:grid;gap:var(--s-1);padding:var(--s-2) var(--s-3);pointer-events:none;
+  opacity:0;transition:opacity var(--m-quick) var(--m-ease-exit);border:1px solid var(--hairline-2);border-radius:var(--r-sm);
+  background:var(--plum);box-shadow:var(--shadow-lift);
+  font-family:var(--font-display);font-size:var(--t-small);line-height:1.5;color:var(--body-strong);
+  font-variant-numeric:tabular-nums}
+/* no wider than the plot: on a 320px chart the heading wraps at its spaces,
+   and each range holds together (no-break spaces) */
+.mkv-tip b{font-weight:600;color:var(--ice)}
+.mkv-tip.on{opacity:1;transition:opacity var(--m-hover) var(--m-ease-enter)}   /* 250 in on the enter curve, 167 out on the exit curve, as the other small things */
+.mkv-cap{margin-top:var(--s-4);max-width:62em;color:var(--muted);font-size:var(--t-small);line-height:1.6}
+@container (min-width:520px){.mkv-tk .mn{display:block}}
+/* A narrow chart (a phone: 180-290px) gives the names a line of their own
+   above each bar instead of a column beside it, so the bars keep the whole
+   width: beside a 66px name column a 320px phone had 100px of scale, and the
+   Arabic "100 ألف" and "1 مليون" touched. The gridlines and Numidea's band
+   are masked off the name lines, so no name has a line struck through it. */
+@container (max-width:479px){
+  .mkv-plot{grid-template-columns:minmax(0,1fr)}
+  /* the unit on a line of its own above the scale, at the start: at the end
+     of the scale's line it printed over the last label ("10 M" under "DA") */
+  .mkv-ax{grid-template-rows:auto auto;row-gap:var(--s-1)}
+  .mkv-ax>*{grid-column:1}
+  .mkv-unit{grid-row:1;justify-self:start}
+  .mkv-tk{grid-row:2}
+  .mkv-ax.bot .mkv-unit{grid-row:2}
+  .mkv-ax.bot .mkv-tk{grid-row:1}
+  /* the scale's last label ends on its tick instead of straddling it, so it
+     never runs past a narrow plot (the class is app.js's; the last child is
+     the same label until it lands; the minor labels are hidden here, so
+     nothing sits under it) */
+  .mkv-tk span:last-child,.mkv-tk .last{transform:translateX(-100%)}
+  html[dir="rtl"] .mkv-tk span:last-child,html[dir="rtl"] .mkv-tk .last{transform:translateX(100%)}
+  /* each name 4px over its own bar and 14px under the bar before it: centred
+     in two equal rows, a name sat as near the previous bar as its own
+     (5px and 5px), and read as either's */
+  .mkv-g{grid-template-rows:auto repeat(4,44px)}
+  .mkv-gl{grid-column:1;
+    -webkit-mask-image:repeating-linear-gradient(transparent 0 18px,#000 18px 44px);
+    mask-image:repeating-linear-gradient(transparent 0 18px,#000 18px 44px)}
+  .mkv-ln{grid-template-rows:18px 26px;align-items:stretch}
+  .mkv-lab{grid-row:1;line-height:18px}
+  .mkv-trk{grid-row:2;height:26px}
+  .mkv-bar{top:4px;margin-top:0}
+  .mkv-ln.nl .mkv-bar{top:3px;margin-top:0}
+  /* the hover label in the label size, so its longest range fits a 180px plot */
+  .mkv-tip{padding:var(--s-2) var(--s-2);font-size:var(--t-label)}
+}
+/* entrance: the gridlines and Numidea's band settle, then each range draws
+   from its low end, group by group */
+.mkv.vz-arm .mkv-gl{opacity:0}
+.mkv.vz-arm .mkv-bar{transform:scaleX(0)}
+.mkv.vz-arm.vz-go .mkv-gl{opacity:1;transition:opacity var(--m-enter) var(--m-ease-enter)}
+.mkv.vz-arm.vz-go .mkv-bar{transform:none;transition:transform var(--m-reveal) var(--m-ease-enter) var(--d,0s),opacity var(--t-hover)}
+@media (forced-colors:active){
+  :is(.mkv-bar,.mkv-nv::before){forced-color-adjust:none;background:GrayText}
+  .mkv-ln.nl .mkv-bar{forced-color-adjust:none;background:Highlight}
+  .mkv-gl i{forced-color-adjust:none;background:GrayText;opacity:.35}   /* gridlines stay quieter than the bars they measure */
+  .mkv-gl i.mj{opacity:.6}
+  .mkv-gl .mkv-nb{forced-color-adjust:none;background:none;border-color:Highlight}
+}
+
 /* the jump row's height, for whatever sticks under it (styles.css's
    estimate panel reads it); 0 where the row is not sticky (below) */
 #pricing{--jump-h:60px}
@@ -338,9 +462,10 @@ html[dir="rtl"] .t-pl::after{text-align:start;
 /* 2026-11-28 mobile pass: one order at every width, Essentiel, Studio, Moteur
    (owner's decision 5): on a tablet the three stack, each card across the
    page (styles.css "the tiers on a tablet"); Studio no longer jumps first */
-/* the hero's two buttons stack in the narrower column of a tablet */
-@media screen and (min-width:960px) and (max-width:959px){
-  .tarifs-top{grid-template-columns:1fr}
+/* the hero's two buttons share a line when the column holds both, and stack when it doesn't */
+@media (min-width:600px){
+  .tarifs-top{display:flex;flex-wrap:wrap;max-width:none}
+  .tarifs-top .btn{flex:1 1 auto;width:auto}
 }
 
 /* ---- the models and what moves a quote, shorter on a phone (T5) ---- */
@@ -420,3 +545,32 @@ html[dir="rtl"] .t-jump a{letter-spacing:0;text-transform:none}
 /* On a phone the questions come first (2026-12-22): the bar at the foot of the screen already carries the live figure, so
    the panel above them told the answer twice before asking anything. It closes the block now, under the last option. */
 @media (max-width:599px){#pricing .est-grid>.est-out{order:1;position:relative;top:auto;max-height:none}}
+
+/* ---- section pass (2026-12-22): the parts share one heading rhythm, and what is ours is marked ---- */
+.t-est>summary{margin-bottom:var(--s-2)}
+#pricing .models h2.sec{margin-bottom:var(--s-3)}
+/* the market's currency switch is the tiers' own */
+.mk-cur legend{float:inline-start;line-height:48px;margin-inline-end:var(--s-4);padding:0}
+.mk-cur .est-chips{display:inline-flex;gap:0;border:2px solid var(--edge)}
+.mk-cur .echip{min-height:44px;padding:0 14px;border:0;border-radius:0;background:transparent;color:var(--ice);font-family:var(--font-mono);font-weight:700}
+.mk-cur .echip+.echip{border-inline-start:2px solid var(--edge)}
+.mk-cur .echip:has(input:checked){background:var(--ice);color:var(--void)}
+.mk-scroll{border:0}
+.mk-table td.mk-nl,.mk-table thead .mk-nl{background:var(--navy)}
+.mk-day{border-color:var(--crimson)}
+.mk-src{margin-top:var(--s-5)}
+.md-card{border:2px solid var(--hairline-2);border-radius:0}
+.md-ours{background:var(--navy);border-color:var(--edge);box-shadow:var(--cast-m)}
+.md-ours .md-tag{border-radius:0}
+.estimator .est-head p{max-width:none}
+@media (min-width:960px){
+  #pricing .models{grid-template-rows:auto auto 1fr}
+  .mk-table caption{padding-inline:0}
+  .tarifs-next:not(.tarifs-top){display:flex}
+  .tarifs-next:not(.tarifs-top) .btn{width:auto}
+}
+@media (max-width:959px){.mk-table td.mk-nl::after{background:var(--crimson)}}
+@media (max-width:599px){
+  .t-console{width:168px}
+  .mk-cur legend{float:none;line-height:1.5;margin-bottom:var(--s-2)}
+}

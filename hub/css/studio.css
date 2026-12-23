@@ -157,38 +157,67 @@ html.js .st-brand__dl > div:not(.is-active){display:none}
   .st-brand__dl > div.is-active{flex:1 1 auto;gap:12px;padding:24px 24px 26px;background:var(--floor);border:2px solid var(--ink);box-shadow:var(--shadow);border-radius:var(--cut) 0;corner-shape:bevel}
   .st-brand__aside{margin-top:26px}
 }
-.st-grid--tech{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.st-tcard{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px 22px;background:var(--floor);border:2px solid var(--ink)}
-.st-tcard > p:not(.st-label):not(.st-tcard__foot):not(.st-aside){font-size:var(--t-card);line-height:1.55}
-/* the stopwatch takes the card's spare height (the other two cards are full; the figure the design printed here is not ours to invent), centred between the text and the foot */
-.st-speed{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;margin:4px 0;min-height:84px}
-.st-speed__bar{position:relative;height:24px;overflow:hidden;background:var(--paper);border:2px solid var(--ink)}
-.st-speed__bar i{position:absolute;inset:0;background:var(--teal);transform-origin:left center;transform:scaleX(.033);transition:transform var(--m-beat) var(--m-ease-enter)}
-html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
-.st-speed__ticks{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:var(--t-label);color:var(--muted)}
-.st-speed__ticks span{padding-top:5px;border-top:2px solid var(--ink)}
-.st-speed__ticks span:first-child{padding-inline-start:0}
-.st-parts{display:flex;align-items:stretch;gap:6px;margin:4px 0}
-.st-parts li{flex:1 1 auto;display:flex;flex-direction:column;gap:4px;padding:10px 8px;border:2px solid var(--ink);background:var(--paper)}
-.st-parts li:nth-child(2){background:var(--stone)}
-.st-parts li:nth-child(3){background:var(--ink);color:var(--cream)}
-.st-parts b{font-family:var(--f-mono);font-weight:600;font-size:var(--t-label);letter-spacing:.02em}
-.st-parts span{font-size:var(--fs-small);line-height:1.3}
-.st-rank{display:flex;flex-direction:column;gap:5px;margin:4px 0}
-/* the ranking is a drawing of a results page, said so (2026-11-23): no position is promised */
-.st-rank__ex{align-self:flex-start;margin:4px 0 -2px;padding:1px 8px;border:1.5px dashed var(--line);font:600 var(--t-label)/1.5 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-:lang(ar) .st-rank__ex{letter-spacing:0;text-transform:none}
-.st-rank li{display:flex;align-items:center;gap:10px;padding:6px 10px;border:2px solid var(--line);color:var(--ink-2);font-size:var(--fs-small)}
-.st-rank li span:first-child{font-family:var(--f-mono);font-size:var(--t-label)}
-.st-rank li.is-you{padding:8px 10px;background:var(--teal);border-color:var(--ink);color:var(--cream);font-size:var(--t-small)}
-.st-rank li.is-you b{font-weight:600}
-.st-rank li.is-you span:last-child{margin-inline-start:auto}
-.st-tcard__foot{display:flex;align-items:baseline;gap:12px;margin-top:auto;padding-top:14px;padding-bottom:6px;border-top:2px solid var(--ink);font-size:var(--fs-small);line-height:1.4;color:var(--ink-2)}
-.st-tcard__aside{position:absolute;top:18px;inset-inline-end:16px;font-size:var(--fs-lead);white-space:nowrap;transform:rotate(5deg)}
-@media (max-width:959.98px) {
-  .st-tcard__aside{position:static;order:-1;align-self:flex-end}
+/* ---------------- 08 the bench ---------------- one frame: the switches on paper, the client's screen on ink */
+.st-bench{border:2px solid var(--ink);box-shadow:var(--shadow);background:var(--cream);border-radius:var(--cut) 0;corner-shape:bevel}
+.st-bench__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:10px 18px;background:var(--ink);color:var(--cream);font:600 var(--t-label)/1.5 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+.st-bench__ex{padding:0 8px;border:1px dashed var(--on-dark-2);color:var(--on-dark-2)}
+.st-bench__l{margin:0;padding:0;list-style:none}
+.st-bench__r + .st-bench__r{border-top:2px solid var(--ink)}
+.st-bench__t{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:4px 20px;padding:14px 18px;transition:background-color var(--m-hover) var(--m-ease-enter)}
+.st-bench__t > *{grid-column:1}
+.st-bench__t .st-h3{font-size:var(--fs-h4)}
+.st-bench__d{font-size:var(--fs-small);line-height:1.5;color:var(--ink-2)}
+.st-bench__s{grid-area:1/2/4/3;align-self:center;width:68px;height:44px;padding:0;background:none;border:0;cursor:pointer}
+/* the whole cell is the switch's target */
+.st-bench__s::after{content:"";position:absolute;inset:0}
+.st-bench__s i{display:block;height:34px;padding:3px;background:var(--stone);border:2px solid var(--ink);transition:background-color var(--m-hover) var(--m-ease-enter)}
+.st-bench__s i::before{content:"";display:block;width:28px;height:100%;background:var(--cream);border:2px solid var(--ink);transition:translate var(--m-hover) var(--m-ease-enter)}
+.st-bench__s[aria-checked="true"] i{background:var(--teal)}
+.st-bench__s[aria-checked="true"] i::before{translate:30px 0}
+[dir="rtl"] .st-bench__s[aria-checked="true"] i::before{translate:-30px 0}
+.st-bench__s:focus-visible{outline:0}
+.st-bench__s:focus-visible::after{outline:3px solid var(--red);outline-offset:-5px}
+.st-bench__v{position:relative;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:136px;padding:14px 18px;background:var(--ink);color:var(--cream)}
+.st-bench__c{padding-inline-end:184px;font-size:var(--fs-small);line-height:1.4;color:var(--on-dark)}
+.is-off .st-bench__c{color:var(--nl-brass)}
+.st-bench__a{position:absolute;inset-inline-end:14px;bottom:8px;color:var(--nl-brass)}
+.st-bench__a[hidden]{display:none}
+@media (max-width:599.98px){
+  .st-bench__a{position:static;align-self:flex-end}
+  .st-bench__c{padding-inline-end:0}
 }
-[dir="rtl"] .st-tcard__aside{transform:rotate(-5deg)}
+/* found: your line climbs from third to first */
+.st-bench__rank{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.st-bench__rank li{height:24px;padding:0 10px;border:1px solid var(--on-dark-2);font-size:var(--fs-small);line-height:22px;color:var(--on-dark-2);transition:translate var(--m-reveal) var(--m-ease-move),background-color var(--m-hover) var(--m-ease-enter)}
+.st-bench__rank .is-you{background:var(--teal);border-color:var(--cream);color:var(--cream)}
+.is-off .st-bench__rank li{translate:0 -28px}
+.is-off .st-bench__rank .is-you{translate:0 56px;background:var(--ink)}
+/* solid: the address, the land, the house */
+.st-bench__parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.st-bench__parts li{display:grid;gap:2px;padding:8px 7px;background:var(--paper);border:2px solid var(--paper);color:var(--ink);font-size:var(--fs-small);line-height:1.3;transition:background-color var(--m-hover) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter)}
+.st-bench__parts b{font:600 var(--t-label)/1.4 var(--f-mono)}
+.is-off .st-bench__parts li:nth-child(2){background:none;border-style:dashed;color:var(--on-dark-2)}
+/* fast: a tenth of a second, or a bar still running at three */
+.st-bench__speed{position:relative;display:flex;justify-content:space-between;padding-top:30px;font:var(--t-label)/1.4 var(--f-mono);color:var(--on-dark-2)}
+.st-bench__speed::before{content:"";position:absolute;inset:0 0 auto;height:24px;border:2px solid var(--cream)}
+.st-bench__speed i{position:absolute;inset:4px 4px auto;height:16px;background:var(--nl-amber);transform-origin:0 50%;transform:scaleX(.033);transition:transform var(--m-hover) var(--m-ease-enter)}
+.is-off .st-bench__speed i{background:var(--red);transform:none;transition:transform 3s linear}
+.st-bench__end{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding:14px 18px;border-top:2px solid var(--ink);background:var(--paper)}
+.st-bench__say{flex:1 1 15em;font-family:var(--f-disp);font-weight:900;font-size:var(--fs-lead);line-height:1.2}
+/* Kūro, one post further for each switch; at the last one he sits (the map's own walk sheet, six cells) */
+.st-bench__walk{container-type:inline-size;position:relative;flex:2 1 260px;display:flex;justify-content:flex-end;height:58px;border-bottom:2px solid var(--ink)}
+.st-bench__walk i{flex:0 0 calc((100% - 66px)/3);align-self:flex-end;height:14px;border-inline-end:2px solid var(--ink)}
+.st-bench__walk b{position:absolute;inset-inline-start:0;bottom:-3px;width:66px;height:56px;background:url(../../carte/img/kuro-walk.webp) 0 0/600% 100% no-repeat;translate:calc(var(--n)*(100cqi - 66px)/3) 0;transition:translate var(--m-reveal) var(--m-ease-move)}
+[dir="rtl"] .st-bench__walk b{translate:calc(var(--n)*(66px - 100cqi)/3) 0;scale:-1 1}
+[data-n="3"] .st-bench__walk b{background-position-x:100%}
+@media (min-width:960px){
+  .st-bench__top{padding-inline-start:calc(46% + 18px)}
+  .st-bench__r{display:grid;grid-template-columns:46% minmax(0,1fr)}
+  .st-bench__t,.st-bench__v{padding-inline:22px}
+}
+@media (hover:hover){
+  .st-bench__t:hover{background:var(--paper)}
+}
 /* ---------------- 09 proof ---------------- */
 .st-own{margin:-12px 0 36px;font-size:var(--t-small);line-height:1.6;color:var(--ink-2)}
 .st-own a{display:inline-flex;align-items:center;min-height:44px;color:var(--red-text);font-weight:600;text-underline-offset:3px}
@@ -288,14 +317,12 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 }
 /* what I make: the old page's three roles, each drawing on its own sheet */
 .st-make{margin-top:clamp(44px,6vw,80px);padding-top:clamp(28px,4vw,44px);border-top:2px solid var(--ink)}
-.st-make__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;margin-bottom:clamp(20px,3vw,32px)}
 .st-make__aside{font-size:var(--t-hand)}
 .st-make__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
 .st-make__card{display:flex;flex-direction:column;gap:10px;min-width:0}
 /* each pose stands on a drawn floor line (2026-11-19: the drawings end at the chair, and floating they read as
    cut off): the picture sits on the sheet's bottom, the line runs under it edge to edge */
-.st-make__fig{position:relative;display:grid;place-items:center;aspect-ratio:5/4;min-height:0;overflow:hidden;padding:clamp(10px,1.6vw,18px) clamp(10px,1.6vw,18px) 22px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow-s);border-radius:var(--cut-s) 0;corner-shape:bevel}
-.st-make__fig::after{content:"";position:absolute;inset-inline:0;bottom:20px;height:2px;background:var(--ink)}
+.st-make__fig{position:relative;display:grid;place-items:center;aspect-ratio:5/4;min-height:0;overflow:hidden;padding:clamp(10px,1.6vw,18px) clamp(10px,1.6vw,18px) 0;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow-s);border-radius:var(--cut-s) 0;corner-shape:bevel}
 .st-make__fig img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:50% 100%}
 .st-make__role{margin-top:6px;font-family:var(--f-disp);font-weight:900;font-size:clamp(1.25rem,2vw,1.75rem);line-height:1;text-transform:uppercase}
 :lang(ar) .st-make__role{letter-spacing:0;line-height:1.3}
@@ -567,12 +594,6 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
 }
 @media (max-width:599px) {
   /* (8px: tilted, it touched the price label above it, vbugs OVERLAP 2026-11-28) */
-  /* techs */
-  .st-grid--tech{grid-template-columns:minmax(0,1fr);gap:16px}
-  .st-tcard{padding:16px 16px 18px;gap:10px}
-  .st-tcard__aside{margin-bottom:8px}
-  .st-parts{flex-wrap:wrap}
-  .st-parts li{flex:1 1 90px}
   .st-proc{flex:none;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
   .st-proc li{flex-direction:column;gap:6px;padding:14px 16px 18px;border:2px solid var(--ink);background:var(--floor);box-shadow:var(--shadow-s);border-radius:var(--cut-s) 0;corner-shape:bevel}
   .st-proc li.is-active{background:var(--cream)}
@@ -621,8 +642,7 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
   /* the founder */
   .st-plate{margin-bottom:28px}
   .st-make{margin-top:32px;padding-top:24px}
-  .st-make__head{margin-bottom:16px}
-  .st-make__grid{max-width:none;gap:14px}
+    .st-make__grid{max-width:none;gap:14px}
   .st-make__fig{aspect-ratio:3/2}
   .st-make__card{gap:8px}
   .st-make__links a{min-height:44px}
@@ -758,23 +778,43 @@ html.js .st-speed__bar i:not(.is-on){transform:scaleX(0)}
   .st-intro .st-actions{grid-area:a}
   .st-intro .st-hero__aside{grid-area:x;margin:0}
 }
-@media (min-width:960px){
-.st-bento.st-grid--tech{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto;gap:18px}
-.st-bento>.st-tcard{box-shadow:var(--shadow-s)}
-/* 2026-12-22: speed and address share the first row, the SEO figure stands beside the SEO card it counts; the speed
-   card two rows tall was mostly empty, and the address card said its figure before its name */
-.st-bento>.st-tcard:first-child{background:var(--ink);color:var(--cream)}
-.st-bento>.st-tcard:first-child :is(.st-h3,p){color:var(--cream)}
-.st-bento>.st-tcard:first-child .st-tcard__foot{border-top-color:var(--on-dark-2);color:var(--on-dark-2)}
-.st-bento>.st-tcard:first-child .st-speed__ticks{color:var(--on-dark-2)}
-.st-bento>.st-tcard:first-child .st-speed__ticks span{border-top-color:var(--on-dark-2)}
-.st-bento>.st-tcard:first-child .st-aside{color:var(--cream)}
-.st-bento>.st-tcard:first-child .st-speed{flex:1;justify-content:center;gap:12px}
-.st-bento>.st-tcard:first-child .st-speed__bar{height:44px;border-color:var(--cream)}
-.st-bento>.st-tcard--stat{justify-content:center}
-.st-bento>.st-tcard--stat .st-tcard__foot{flex-direction:column;align-items:flex-start;gap:8px;margin:0;padding:0;border:0;font-size:var(--fs-body)}
-.st-bento>.st-tcard:nth-child(2) .st-tcard__foot{padding-bottom:16px}
-.st-bento>.st-tcard:is(:nth-child(2),:last-child){grid-column:span 2}
-.st-bento .st-stat{font-size:var(--t-mega);line-height:.9}
-}
 /* <<< 21st picks */
+/* ---------------- section pass, 2026-12-22 ---------------- */
+.st-brand__more{display:flex;flex-wrap:wrap;gap:14px}
+/* a closed dossier is one line: its button stands in the bar, not under it */
+.case-traveler.is-folded + .st-proj__see--case{display:none}
+.st-own{margin:0}
+.st-cases + .st-own{margin-top:36px}
+@media (min-width:600px){
+  .st-case.is-folded .st-case__bar{flex-wrap:nowrap}
+  .st-case.is-folded .st-case__unfold{flex:none}
+  .st-case.is-folded .st-case__id{flex:1 1 auto}
+  .st-proof .st-cases{gap:28px}
+  /* a tablet holds the three roles side by side: one per row left half the page empty and cost two screens */
+  .st-make__grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+}
+@media (min-width:600px) and (max-width:959.98px){
+  /* a tablet's closed dossier keeps the file's whole name; the barcode and the small print come back when it opens */
+  .case-traveler.is-folded :is(.ct-barcode,.ct-hud){display:none}
+}
+@media (min-width:960px){
+  /* the three paintings end on one line (5:4, 1:1 and 3:4 of three widths less their borders ended 3px apart) */
+  .st-street__row .st-bay__art{aspect-ratio:auto;height:calc(100cqw / 3)}
+  /* the plates now start on that same line, so the drawn kerb would only strike through the pictures */
+  .st-street__row::after{display:none}
+  .st-bay--a .st-bay__d{font-size:var(--fs-lead)}
+  /* the widest bay has the shortest words: its four links stand as two ruled rows, not one line under a hole */
+  .st-bay--a .st-bay__more{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-self:stretch}
+  .st-bay--a .st-bay__more li{border-top:1px solid var(--line)}
+  .st-bay--a .st-bay__more a{display:flex;justify-content:flex-start;min-height:48px}
+  .st-brand__more .st-btn{padding-inline:20px}
+  .st-intro .st-hero__aside{margin-top:12px}
+  .st-contact__copy .st-h2--mega{font-size:var(--fs-h2)}
+  .st-founder__poster .st-make__aside{margin-top:10px}
+}
+@media (min-width:1100px){
+  .st-plate__l img{aspect-ratio:1920/1010;object-fit:cover;object-position:50% 42%}
+}
+@media (min-width:960px) and (pointer:fine){
+  .st-bay:not(.st-bay--a) .st-bay__more a{min-height:30px}
+}

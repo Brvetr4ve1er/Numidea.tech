@@ -24,6 +24,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, PAGES } from './site.mjs';
+import { ICONS, icon } from './lib/carte-icons.mjs';
 
 const W = 1000, H = 1100;
 export const X = (lon) => +(60 + (lon + 8.67) * 42.62).toFixed(1);
@@ -254,6 +255,8 @@ export function audit() {
   const bad = [], pinned = new Set(REG.pins.map((p) => p.page));
   for (const p of REG.pins) {
     if (!ORDER.includes(p.city)) bad.push(`${p.page}: no city ${p.city}`);
+    if (!ICONS[p.icon]) bad.push(`${p.page}: no icon (draw one in scripts/lib/carte-icons.mjs and name it in the pin)`);
+    if (REG.groups[p.city] && !REG.groups[p.city].some((g) => g.kinds.includes(p.kind))) bad.push(`${p.page}: kind ${p.kind} is on no shelf of ${p.city} (groups)`);
     if (!REG.kinds[p.kind]) bad.push(`${p.page}: no kind ${p.kind}`);
     if (!p.page.startsWith('#') && !PAGES.includes(p.page)) bad.push(`${p.page}: pinned, but not a page (PAGES in scripts/site.mjs)`);
     for (const l of ['fr', 'en', 'ar']) if (!p.t || !p.t[l]) bad.push(`${p.page}: no ${l} title`);
@@ -262,11 +265,18 @@ export function audit() {
   return bad;
 }
 export const count = (c) => REG.pins.filter((p) => p.city === c).length + (c === 'hq' ? 0 : 1);
-const log = '<ol class="ct-log">\n' + ORDER.map((c) => {
-  const items = REG.pins.filter((p) => p.city === c).map((p) => `<li><a href="${esc(p.href)}">${tr(REG.kinds[p.kind], 'ct-k')} ${tr(p.t)}</a></li>`);
-  if (c !== 'hq') items.push(`<li><a href="https://tr4velerz.studio/?from=numidea&amp;city=${c}" target="_blank" rel="noopener"><span class="ct-k" data-t="kStore">Boutique</span> <span data-t="${c}What">${FR[c + 'What']}</span><span class="sr-only" data-t="newTab"> (nouvel onglet)</span></a></li>`);
-  return `<li data-city="${c}"><img class="ct-log__art" src="../hub/img/lanterne/plates/${PLATE[c]}-600.webp" width="600" height="800" alt="" loading="lazy" decoding="async"><span class="ct-seal" aria-hidden="true" lang="ja">${SEAL[c]}</span><span class="ct-log__t"><b data-t="${c}Name">${FR[c + 'Name']}</b> <span class="ct-lab" data-t="${c}City">${FR[c + 'City']}</span> <span class="ct-log__n">${count(c)} <span data-t="places">lieux</span></span></span><ul class="ct-log__l">\n${items.join('\n')}\n</ul></li>`;
-}).join('\n') + '\n</ol>';
+/* 2026-12-22 (owner, on the before/after sheet: « icons for each », « there has to be a better way to arrange this »):
+   the inventory is a game bag. One tab a city, one bag open at a time (carte.js; without script all four are open),
+   its street plate on the start side, its places as slots, each with its own drawing, on one or two named shelves.
+   The kind stays in every link for a screen reader and for the dossier, which shows it. */
+const STORE_ICON = { oran: 'tee', ghardaia: 'appbag', tamanrasset: 'gamepad' };
+const slot = (p) => `<li><a href="${esc(p.href)}">${icon(p.icon)}${tr(REG.kinds[p.kind], 'ct-k')} ${tr(p.t, 'ct-slot__t')}</a></li>`;
+const store = (c) => `<li><a href="https://tr4velerz.studio/?from=numidea&amp;city=${c}" target="_blank" rel="noopener">${icon(STORE_ICON[c])}<span class="ct-k" data-t="kStore">Boutique</span> <span class="ct-slot__t" data-t="${c}What">${FR[c + 'What']}</span><span class="sr-only" data-t="newTab"> (nouvel onglet)</span></a></li>`;
+const inCity = (c, g) => REG.pins.filter((p) => p.city === c && g.kinds.includes(p.kind));
+const tabs = '<div class="ct-tabs" id="ct-tabs">\n' + ORDER.map((c) => `<button type="button" class="ct-tab" id="ct-tab-${c}" data-city="${c}" aria-controls="ct-bag-${c}"><span class="ct-seal" aria-hidden="true" lang="ja">${SEAL[c]}</span><span class="ct-tab__t"><b data-t="${c}Name">${FR[c + 'Name']}</b><span class="ct-tab__n ct-num">${count(c)}</span></span></button>`).join('\n') + '\n</div>\n';
+const log = tabs + '<div class="ct-log">\n' + ORDER.map((c) => `<section class="ct-bag" id="ct-bag-${c}" data-city="${c}" aria-labelledby="ct-bag-h-${c}"><div class="ct-bag__side"><img class="ct-bag__art" src="../hub/img/lanterne/plates/${PLATE[c]}-600.webp" width="600" height="800" alt="" loading="lazy" decoding="async"><div class="ct-bag__t"><h3 id="ct-bag-h-${c}" data-t="${c}Name">${FR[c + 'Name']}</h3><p class="ct-lab"><span data-t="${c}City">${FR[c + 'City']}</span> · ${count(c)} <span data-t="places">lieux</span></p></div></div><div class="ct-bag__in">
+${REG.groups[c].map((g) => `<div class="ct-shelf"><h4 class="ct-shelf__h">${tr(g.t)}</h4><ul class="ct-slots">\n${inCity(c, g).map(slot).concat(g.kinds.includes('store') ? [store(c)] : []).join('\n')}\n</ul></div>`).join('\n')}
+</div></section>`).join('\n') + '\n</div>';
 const LSTART = '<!-- LOG:start (scripts/build-carte.mjs, from carte/registry.json) -->', LEND = '<!-- LOG:end -->';
 export function withLog(html) {
   const a = html.indexOf(LSTART), b = html.indexOf(LEND);

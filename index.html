@@ -282,14 +282,14 @@
      in the stylesheet alone it was not yet read when a fast arrival showed its
      first frame ("opt-in disabled"), and the lift was skipped, a hard cut. -->
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:page}}</style>
-<link rel="stylesheet" href="assets/fonts.css?v=202612221952">
+<link rel="stylesheet" href="assets/fonts.css?v=202612231303">
 <!-- themes first: theme blocks are :root[data-theme] (0,2,0); styles.css only reads them -->
-<link rel="stylesheet" href="assets/themes.css?v=202612221952">
+<link rel="stylesheet" href="assets/themes.css?v=202612231303">
 <!-- the rules of styles.css that reach above <main> (scripts/build-first.mjs);
      the full sheet loads right before <main>, below -->
-<link rel="stylesheet" href="assets/home-first.css?v=202612221952">
+<link rel="stylesheet" href="assets/home-first.css?v=202612231303">
 <!-- the home intro's overlay (owner, 2026-12-06): covers the first paint, the page loads under it -->
-<link rel="stylesheet" href="hub/css/intro.css?v=202612221952">
+<link rel="stylesheet" href="hub/css/intro.css?v=202612231303">
 <noscript><style>
   /* JS disabled: never hide content behind scroll-reveal, draw all glyphs */
   .reveal{opacity:1!important;transform:none!important}
@@ -439,8 +439,8 @@
      (the empty script makes Firefox wait too). scripts/build-first.mjs says
      more. (menu.css came again after it until 2026-11-28, when the menu
      moved to the Studio.) -->
-<link rel="stylesheet" href="assets/styles.css?v=202612221952">
-<link rel="stylesheet" href="assets/hero/hero.css?v=202612221952">
+<link rel="stylesheet" href="assets/styles.css?v=202612231303">
+<link rel="stylesheet" href="assets/hero/hero.css?v=202612231303">
 <script> </script>
 <main id="main" class="wrap" tabindex="-1">
 
@@ -599,9 +599,9 @@
           <ol class="ws-ix"></ol>
         </nav>
         <div class="ws-crt" aria-hidden="true" hidden>
-          <!-- restraint pass (2026-12-13): the monitor dressing (Rec, channel, timecode, bars, ruler, corner marks, cursor bubble) is gone; one flat capture of the chosen project -->
           <div class="ws-stage"></div>
         </div>
+        <div class="ws-ctl" hidden><button type="button" class="ws-prev" data-chat-clear aria-label="Projet précédent" data-i18n-aria="ws.prevA"><span aria-hidden="true">↑</span> <span data-i18n="ws.prev">Préc.</span></button><span class="ws-pos" dir="ltr" aria-hidden="true"></span><button type="button" class="ws-next" data-chat-clear aria-label="Projet suivant" data-i18n-aria="ws.nextA"><span data-i18n="ws.next">Suiv.</span> <span aria-hidden="true">↓</span></button></div>
         <div class="work-grid ws-dossier">
         <article id="w-bordjsteel" class="proj-ws proj--lead" data-st="live" data-host="bordjsteelb2b.netlify.app" data-shot="assets/previews/bordjsteel-references-720.webp" data-shot2="assets/previews/bordjsteel-references.webp">
           <h3><a href="scene/#bordjsteel"><span class="ws-t" dir="ltr">Bordj Steel</span> <span class="arr" aria-hidden="true">→</span><span class="sr-only" data-i18n="work.sheet">Voir le projet en détail</span></a></h3>
@@ -670,7 +670,6 @@
           <p class="ws-desc" data-i18n="ws.numidea.desc">Notre propre site, celui que vous lisez : en français, en anglais et en arabe, avec un guide des prix publiés, le Studio et les dossiers des clients, la Librairie Lanterne et ses leçons gratuites, et les enquêtes de nuit, un jeu.</p>
           <div class="actions"></div>
         </article>
-          <div class="ws-ctl" hidden><button type="button" class="ws-prev" data-chat-clear aria-label="Projet précédent" data-i18n-aria="ws.prevA"><span aria-hidden="true">↑</span> <span data-i18n="ws.prev">Préc.</span></button><button type="button" class="ws-next" data-chat-clear aria-label="Projet suivant" data-i18n-aria="ws.nextA"><span data-i18n="ws.next">Suiv.</span> <span aria-hidden="true">↓</span></button></div>
         </div>
       </div></div>
     </div>
@@ -697,8 +696,8 @@
       <p class="nsp-kick" data-i18n="atelier.kicker">Bordj Bou Arréridj · 36°04′N 4°46′E</p>
       <h2 class="nsp-h" id="nsp-h" data-i18n="atelier.title">L’atelier de nuit.</h2>
       <p class="nsp-line" data-i18n="atelier.line">Atelier de nuit, Bordj Bou Arréridj. Un ingénieur, un chat noir, une règle : votre page d’accueil existe avant que vous ayez payé quoi que ce soit. Chaque projet livré ajoute une porte au monde. Personne n’a encore trouvé la dernière.</p>
-      <a class="nsp-go" href="hub/" data-i18n="atelier.cta">Entrer dans l’atelier <span aria-hidden="true">→</span></a>
       <p class="nsp-sub" data-i18n="atelier.sub">Marques, illustrations, personnages et dossiers clients</p>
+      <a class="nsp-go" href="hub/" data-i18n="atelier.cta">Entrer dans l’atelier <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -1078,15 +1077,6 @@
       </div>
 
 
-      <ul class="fd-links" data-i18n-aria="founder.linksAria" aria-label="Profils du fondateur">
-        <li><a href="https://www.linkedin.com/in/mohamed-yasser-hamisse-553437277/" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">in</span>LinkedIn</a></li>
-        <li><a href="https://github.com/Brvetr4ve1er" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">GH</span>GitHub</a></li>
-        <!-- Be + U+0304 as an entity, never the precomposed U+0113: that one letter, the page's only Latin Extended glyph, fetched a 14.7 KB font file -->
-        <li><a href="https://www.behance.net/br4vetr4aveler1" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">Be&#x304;</span>Behance</a></li>
-        <!-- the Linktree (2026-11-29): one page for every link; restyled in the Studio palette -->
-        <li><a href="https://linktr.ee/stickitty" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">LT</span>Linktree</a></li>
-        <li><a href="mailto:hamissemedyasser@numedialab.dev"><span class="fl-b" aria-hidden="true">@</span><span data-i18n="form.email">Email</span></a></li>
-      </ul>
 
       <!-- the Studio (hub/) has one door on the page, the night workshop's
            (2026-12-23; it was here too). The CV
@@ -1096,6 +1086,16 @@
       <div class="fd-actions">
         <button type="button" class="btn btn-teal js-only" id="cv-toggle" aria-expanded="false" aria-controls="cv-panel" data-i18n="founder.cvBtn">Voir le parcours <span aria-hidden="true">↓</span></button>
       </div>
+
+      <ul class="fd-links" data-i18n-aria="founder.linksAria" aria-label="Profils du fondateur">
+        <li><a href="https://www.linkedin.com/in/mohamed-yasser-hamisse-553437277/" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">in</span>LinkedIn</a></li>
+        <li><a href="https://github.com/Brvetr4ve1er" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">GH</span>GitHub</a></li>
+        <!-- Be + U+0304 as an entity, never the precomposed U+0113: that one letter, the page's only Latin Extended glyph, fetched a 14.7 KB font file -->
+        <li><a href="https://www.behance.net/br4vetr4aveler1" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">Be&#x304;</span>Behance</a></li>
+        <!-- the Linktree (2026-11-29): one page for every link; restyled in the Studio palette -->
+        <li><a href="https://linktr.ee/stickitty" target="_blank" rel="noopener"><span class="fl-b" aria-hidden="true">LT</span>Linktree</a></li>
+        <li><a href="mailto:hamissemedyasser@numedialab.dev"><span class="fl-b" aria-hidden="true">@</span><span data-i18n="form.email">Email</span></a></li>
+      </ul>
 
       <div class="cv-panel" id="cv-panel">
         <div class="cv-clip"><div class="cv-inner">
@@ -1193,16 +1193,15 @@
 
       <img class="pk pk-faq" src="hub/bible/art/pose-flagstack.webp" alt="" width="560" height="427" loading="lazy" decoding="async">
     </div>
-    <!-- The section's next step: its question (faq.ask), then the two ways
-         in again, under the last answer, so a reader who got this far is not
-         left at a hairline. -->
+    <!-- The section's next step: another question goes to WhatsApp; the
+         Aperçu is the second way in. -->
     <p class="faq-ask">
       <strong data-i18n="faq.ask">Une autre question ?</strong>
-      <a class="btn btn-primary" href="#contact" data-apercu data-i18n="prev.cta">Demander mon Aperçu gratuit <span aria-hidden="true">→</span></a>
-      <a class="btn wa-link btn-teal" data-wa-text="prev.waText" href="https://wa.me/213672412578?text=Bonjour%20Numedia%20Labs%2C%20je%20souhaite%20l%E2%80%99Aper%C3%A7u%20gratuit%20de%20mon%20futur%20site.%0AEntreprise%E2%80%AF%3A%20%0AActivit%C3%A9%20et%20ville%E2%80%AF%3A%20%0ASite%20actuel%20(s%E2%80%99il%20existe)%E2%80%AF%3A%20" target="_blank" rel="noopener">
+      <a class="btn wa-link btn-primary" href="https://wa.me/213672412578?text=Bonjour%20Numedia%20Labs%2C%20j%E2%80%99aimerais%20vous%20parler%20d%E2%80%99un%20projet." target="_blank" rel="noopener">
         <span class="wa-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/><path d="M8.9 8.4c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.4 0 .7a6 6 0 0 0 2.8 2.4c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.3.5.5 0 .9-.6 1.7-1.4 1.9a3 3 0 0 1-1.6 0 11 11 0 0 1-6.4-5.4 3.4 3.4 0 0 1-.2-2.6Z"/></svg></span>
         <span data-i18n="prev.wa">Écrire sur WhatsApp</span>
       </a>
+      <a class="btn btn-teal" href="#contact" data-apercu data-i18n="prev.cta">Demander mon Aperçu gratuit <span aria-hidden="true">→</span></a>
     </p>
   </section>
 
@@ -1334,11 +1333,11 @@
 
 <!-- this page's dictionary (one language), then the script that reads it;
      both deferred, so they run in this order -->
-<script src="assets/i18n/fr.js?v=202612221952" defer></script>
+<script src="assets/i18n/fr.js?v=202612231303" defer></script>
 
-<script src="assets/app.js?v=202612221952" defer></script>
-<script src="hub/intro.js?v=202612221952" defer></script>
-<script src="assets/carry.js?v=202612221952" defer></script>
+<script src="assets/app.js?v=202612231303" defer></script>
+<script src="hub/intro.js?v=202612231303" defer></script>
+<script src="assets/carry.js?v=202612231303" defer></script>
 <!-- FAQ structured data, written from the page's dictionary by
      scripts/build-lang.mjs; applyLang() writes it again on load. -->
 <script type="application/ld+json" id="ld-faq">

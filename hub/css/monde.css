@@ -2,16 +2,13 @@
    Cut from hub/style.css (2026-11-30); loads after it, on the pages scripts/lib/studio-sheets.mjs names. */
 .st-actor--duo{width:380px;max-width:100%;aspect-ratio:673/520}
 /* ---------------- motion: "Le mouvement" (hub/app.js 14) ----------------
-   The reel (in the Lab since 2026-11-16, on ink: .st-reel--dark): the head
+   The reel (in the Lab since 2026-11-16): the head
    and five landscape tiles in two columns, the portrait clip tall beside
    them. A tile is its poster until the pointer rests on it or it is pressed.
    The motion offer itself is la carte's motion card since 2026-11-21 (hub/css/carte.css); the reel is in la fabrique. */
-.st-lab .st-reel,.st-services .st-reel{margin-top:clamp(40px,5vw,72px);scroll-margin-top:90px}
+.st-lab .st-reel{margin-top:clamp(40px,5vw,72px);scroll-margin-top:90px}
 /* under the motion line since the Lab left for the world's page (2026-11-18) */
 .st-reel__go{margin-top:var(--s-2) !important}
-.st-reel--dark .st-reel__b.is-on,.st-reel--dark .st-reel__b[aria-pressed="true"]{box-shadow:var(--cast-s)}
-.st-reel--dark .st-btn--primary{background:var(--red);box-shadow:var(--cast-m)}
-.st-reel--dark :focus-visible{outline-color:var(--cream)}
 .st-reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
 .st-reel__head{grid-column:1;display:flex;flex-direction:column;gap:10px;min-width:0;padding-block:6px}
 .st-reel__head p{margin:0}
@@ -21,12 +18,9 @@
 .st-reel__tile{min-width:0}
 .st-reel__tile--tall{grid-column:3;grid-row:1 / span 3;align-self:stretch}
 .st-reel__tile--tall .st-reel__b video{object-position:50% 35%}
-.st-reel__b{position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:2px solid var(--ink);background:var(--ink);color:var(--cream);box-shadow:var(--shadow);text-align:start;cursor:pointer;transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter);border-radius:var(--cut) 0;corner-shape:bevel}
+.st-reel__b{position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:2px solid var(--ink);background:var(--ink);color:var(--cream);box-shadow:var(--shadow);text-align:start;cursor:pointer;transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter)}
 /* a tile lifts like every card; a press answers in an eighth; the play mark shrinks away while the clip runs */
 .st-reel__b:active{transition-duration:var(--m-press)}
-@media (hover:hover) {
-  .st-reel--dark .st-reel__b:hover{box-shadow:var(--cast-l)}
-}
 .st-reel__b video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;background:var(--tile-dark);transition:opacity var(--m-quick) var(--m-ease-enter)}
 /* a clip that stops dips out before its poster comes back (hub/app.js 14) */
 .st-reel__b.is-stop video{opacity:0;transition-timing-function:var(--m-ease-exit)}
@@ -82,7 +76,7 @@
 }
 .st-ls__ask{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:var(--t-body);line-height:1.35}
 .st-ls__as{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px var(--s-3);padding:0 3px 3px 0}
-.st-ls__a{min-height:48px;padding:10px 14px;border:2px solid var(--ink);background:var(--white);color:var(--ink);box-shadow:var(--cast-s);font-family:var(--f-body);font-size:var(--t-small);line-height:1.3;text-align:start;cursor:pointer;transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter);border-radius:var(--cut-s) 0;corner-shape:bevel}
+.st-ls__a{min-height:48px;padding:10px 14px;border:2px solid var(--ink);background:var(--white);color:var(--ink);box-shadow:var(--cast-s);font-family:var(--f-body);font-size:var(--t-small);line-height:1.3;text-align:start;cursor:pointer;transition:transform var(--m-press) var(--m-ease-enter),box-shadow var(--m-press) var(--m-ease-enter),background-color var(--m-hover) var(--m-ease-enter),color var(--m-hover) var(--m-ease-enter)}
 .st-ls__a.is-right{background:var(--teal);color:var(--cream);box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
 .st-ls__a.is-wrong{background:var(--paper);border-style:dashed;box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
 .st-ls__fb{min-height:1.5em;font-size:var(--t-small);line-height:1.45}
@@ -164,15 +158,8 @@
 .st-proj__strip--posters li:nth-child(2){--r:.6672}
 .st-proj__strip--posters li:nth-child(3),.st-proj__strip--posters li:nth-child(4){--r:.75}
 .st-proj__strip--posters li:nth-child(5){--r:.8}
-/* wide screens: the two reference sheets share their row half and half (2026-11-20; alone at the posters' width they
-   left three empty columns), each square sheet whole on a band of its own paper colour, sampled from the file's edge */
-@media (min-width:600px) {
-  .st-proj__strip--posters li:nth-child(n+6){flex:1 1 0}
-  .st-proj__strip--posters li:nth-child(n+6) .st-proj__poster{background:var(--sheet)}
-  .st-proj__strip--posters li:nth-child(n+6) .st-proj__poster img{inline-size:100%;block-size:clamp(220px,25vw,380px);object-fit:contain}
-  .st-proj__strip--posters li:nth-child(6){--sheet:var(--nl-kraft)}
-  .st-proj__strip--posters li:nth-child(7){--sheet:var(--nl-on-navy)}
-}
+/* the raven and the rat: two sheets beside the text from 1100, a pair under it before */
+.st-proj__crew{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .st-proj__zoom{display:block;color:inherit;text-decoration:none;border-radius:var(--rad-2)}
 .st-proj__zoom:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .st-proj__poster{aspect-ratio:auto;background:var(--ink);transition:transform var(--m-hover) var(--m-ease-enter),box-shadow var(--m-hover) var(--m-ease-enter)}
@@ -234,7 +221,7 @@
   .st-be__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .st-story__in{display:flex;flex-direction:column;gap:clamp(40px,5vw,72px);padding:clamp(16px,2.4vw,32px)}
-.st-story__cover{position:relative;display:block;border:2px solid var(--ink);box-shadow:var(--cast-m);background:var(--floor);color:var(--cream);text-decoration:none;border-radius:var(--cut) 0;corner-shape:bevel}
+.st-story__cover{position:relative;display:block;border:2px solid var(--ink);box-shadow:var(--cast-m);background:var(--floor);color:var(--cream);text-decoration:none}
 .st-story__cover img{display:block;width:100%;height:auto}
 .st-story__go{position:absolute;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);padding:10px var(--s-4);background:var(--ink);border:2px solid var(--cream);font-family:var(--f-disp);font-weight:900;font-size:var(--fs-h3);line-height:1;text-transform:uppercase}
 [dir="rtl"] .st-story__go{left:auto;right:clamp(12px,2vw,24px)}
@@ -323,7 +310,7 @@ figure.st-tile{margin:0}
 .st-pos-m2{object-position:62% 30%}
 /* the duo's floor is a framed panel (2026-11-18): their feet on its bottom edge, a label on its top edge */
 /* the frame is as wide as the duo (2026-11-19: a full-width frame left its far side empty paper), centred under the photo */
-.st-founder__floor{position:relative;display:flex;justify-content:center;width:fit-content;max-width:100%;margin-inline:auto;padding:18px 18px 0;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow);border-radius:var(--cut) 0;corner-shape:bevel}
+.st-founder__floor{position:relative;display:flex;justify-content:center;width:fit-content;max-width:100%;margin-inline:auto;padding:18px 18px 0;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow)}
 .st-founder__floor .st-actor{margin-bottom:-2px}
 :lang(ar) .st-founder__floorl{letter-spacing:0}
 .st-polas{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;padding-bottom:var(--s-5)}
@@ -333,7 +320,7 @@ figure.st-tile{margin:0}
 .st-pola img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .st-pola figcaption{padding-top:6px;font-family:var(--f-hand);font-size:var(--fs-lead)}
 /* start here, above the dossiers (night plate) and the see-also lines */
-.st-start{display:grid;gap:18px;padding:clamp(20px,2.6vw,36px);background:var(--nl-navy);color:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow);scroll-margin-top:90px;border-radius:var(--cut) 0;corner-shape:bevel}
+.st-start{display:grid;gap:18px;padding:clamp(20px,2.6vw,36px);background:var(--nl-navy);color:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow);scroll-margin-top:90px}
 .st-start .st-kick{color:var(--on-dark)}
 .st-start :focus-visible,.st-start:focus-visible{outline-color:var(--cream)}
 .st-start__t{font-family:var(--f-disp);font-weight:900;font-size:clamp(1.5rem,3.2vw,2.5rem);line-height:1;text-transform:uppercase;letter-spacing:-.01em;margin-top:10px}
@@ -344,7 +331,7 @@ figure.st-tile{margin:0}
 :lang(ar) .st-start__l b{letter-spacing:0}
 .st-start__l > span{display:block}
 /* W1: the crew on the ledge (2026-11-19), a cream plate in an ink frame with the hard shadow; its file is 830 px, so never wider than 415 */
-.st-start__crew{margin:0;justify-self:start;inline-size:100%;max-inline-size:415px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--cast-m);border-radius:var(--cut) 0;corner-shape:bevel}
+.st-start__crew{margin:0;justify-self:start;inline-size:100%;max-inline-size:415px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--cast-m)}
 .st-start__crew img{display:block;inline-size:100%;block-size:auto;object-fit:cover;object-position:50% 100%}
 /* wide screens: the three layers stacked at the start, the crew beside them at the end (2026-11-20: under the three
    columns it sat alone with 830 px of empty navy to its side) */
@@ -381,10 +368,6 @@ figure.st-tile{margin:0}
 @media (max-width:599.98px) {
   .st-codex__g{grid-template-columns:minmax(0,1fr)}
   .st-codex__e summary{padding:6px 10px}
-}
-.st-start__go{display:flex;flex-wrap:wrap;gap:var(--s-2)}
-@media (hover:hover) {
-  .st-start__go a:hover{background:var(--cream);color:var(--nl-navy)}
 }
 @media (max-width:959.98px) {
   .st-start__p{grid-template-columns:1fr}
@@ -478,7 +461,6 @@ figure.st-tile{margin:0}
 @media (max-width:599px) {
   .st-reel{grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
   .st-reel__b{box-shadow:var(--cast-m)}
-  .st-reel--dark .st-reel__b{box-shadow:var(--cast-s)}
 }
 /* six links here (three sets of lessons, the services, the radio, the Studio): a label never breaks in two, and the kana waits for the width that holds it */
 .st-manual .st-nav__links a,.st-monde .st-nav__links a,.st-fab .st-nav__links a{white-space:nowrap}
@@ -544,12 +526,12 @@ figure.st-tile{margin:0}
 .st-fabhead .st-h2{max-inline-size:14ch}
 .st-scenes{padding-top:clamp(28px,4vw,48px)}
 .st-scenes__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px);align-items:start}
-.st-scene{position:relative;display:flex;flex-direction:column;gap:var(--s-4);min-width:0;padding-bottom:18px;background:var(--floor);border:2px solid var(--ink);box-shadow:var(--shadow);scroll-margin-top:84px;border-radius:var(--cut) 0;corner-shape:bevel}
+.st-scene{position:relative;display:flex;flex-direction:column;gap:var(--s-4);min-width:0;padding-bottom:18px;background:var(--floor);border:2px solid var(--ink);box-shadow:var(--shadow);scroll-margin-top:84px}
 .st-scene > :not(.st-svc__bar){margin-inline:var(--s-4)}
 .st-scene__h{margin:0;font-family:var(--f-disp);font-weight:900;font-size:clamp(1.75rem,3.1vw,2.5rem);line-height:.95;letter-spacing:-.015em;text-transform:uppercase;text-wrap:balance;max-inline-size:14ch}
 .st-scene__fig{margin-block:0;container-type:inline-size;display:flex;flex-direction:column;gap:10px;min-width:0}
 /* the plate: a framed scene, cream paper or night navy, its ground line at about 9 % of the frame's height from the foot */
-.st-scene__plate{--g:7cqw;position:relative;min-block-size:77cqw;padding:52px 14px calc(var(--g) + 12px);border:2px solid var(--ink);box-shadow:var(--shadow-l);background:var(--nl-navy);color:var(--cream);overflow:hidden;border-radius:var(--cut) 0;corner-shape:bevel}
+.st-scene__plate{--g:7cqw;position:relative;min-block-size:77cqw;padding:52px 14px calc(var(--g) + 12px);border:2px solid var(--ink);box-shadow:var(--shadow-l);background:var(--nl-navy);color:var(--cream);overflow:hidden}
 .st-scene__plate::after{content:"";position:absolute;inset-inline:0;inset-block-end:var(--g);block-size:2px;background:rgb(243 236 225 / .5);pointer-events:none}
 .st-scene__plate--cream{background:var(--cream);color:var(--ink)}
 .st-scene__plate--cream::after{background:rgb(33 30 27 / .5)}
@@ -682,7 +664,7 @@ html:not(.js) .st-crop__frame{display:none}
 .st-tracks__nav{display:flex;flex-wrap:wrap;gap:var(--s-1) 20px;margin-bottom:22px;font-family:var(--f-mono);font-size:var(--t-mono);letter-spacing:.1em;text-transform:uppercase}
 .st-tracks__nav a{display:inline-flex;align-items:center;min-block-size:44px;color:var(--ink);text-underline-offset:4px}
 .st-tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);align-items:stretch}
-.st-track{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow);overflow:hidden;border-radius:var(--cut) 0;corner-shape:bevel}
+.st-track{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow);overflow:hidden}
 .st-track::after{content:"";position:absolute;inset-inline:0;inset-block-end:16px;block-size:2px;background:rgb(33 30 27 / .35);pointer-events:none}
 .st-track__body{flex:1;display:flex;flex-direction:column;gap:var(--s-3);padding-block:18px 40px;padding-inline:18px 36%;min-block-size:240px}
 .st-track__body p{margin:0;font-size:var(--t-small);line-height:1.5}
@@ -706,7 +688,7 @@ html:not(.js) .st-crop__frame{display:none}
 .st-ch__more > p{margin:0 0 10px!important;max-width:74ch;font-size:var(--t-card);line-height:1.55}
 .st-ch__more b{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;color:var(--red-text)}
 /* the labs: the booking request, the receipt; three cells per state */
-.st-tlab{padding:14px;background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow-s);border-radius:var(--cut-s) 0;corner-shape:bevel}
+.st-tlab{padding:14px;background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow-s)}
 .st-tlab__t{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-1) 10px}
 .st-tlab__t b{font-family:var(--f-disp);font-weight:900;font-size:clamp(1rem,1.7vw,1.5rem);line-height:1.1}
 .st-tlab .st-pick__p{padding:var(--s-3);max-width:none}
@@ -731,10 +713,10 @@ html:not(.js) .st-tlab .st-pick__p[hidden]{display:block}
 .st-fabend__in{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .st-fabend__in .st-h2{max-inline-size:18ch}
 .st-fabend__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);counter-reset:fab;inline-size:100%}
-.st-fabend__list li{counter-increment:fab;padding:var(--s-4) var(--s-4) 18px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow-s);font-size:var(--t-card);line-height:1.5;border-radius:var(--cut-s) 0;corner-shape:bevel}
+.st-fabend__list li{counter-increment:fab;padding:var(--s-4) var(--s-4) 18px;background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow-s);font-size:var(--t-card);line-height:1.5}
 .st-fabend__list li::before{content:counter(fab,decimal-leading-zero);display:block;margin-bottom:6px;font-family:var(--f-mono);font-size:var(--t-label);font-weight:600;letter-spacing:.12em;color:var(--red-text)}
 .st-fabend__review{max-width:80ch;padding:14px var(--s-4);border:2px dashed var(--ink);font-size:var(--t-card);line-height:1.55}
-.st-fabrefs__card{padding:clamp(18px,2.4vw,28px);background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow);border-radius:var(--cut) 0;corner-shape:bevel}
+.st-fabrefs__card{padding:clamp(18px,2.4vw,28px);background:var(--cream);border:2px solid var(--ink);box-shadow:var(--shadow)}
 .st-fabrefs .st-h3{margin:0 0 var(--s-2)}
 .st-fabrefs__note{max-width:80ch;margin:0 0 14px;font-size:var(--t-small);color:var(--ink-2)}
 .st-fabrefs__list{list-style:decimal;margin:0;padding-inline-start:30px;display:flex;flex-direction:column;gap:var(--s-1);font-size:var(--t-small);line-height:1.5}
@@ -817,7 +799,7 @@ html.js .st-chap:not(.is-on),html.js .st-nojs{display:none}
 .st-wpath__say:empty{display:none}
 .st-chaps{display:flex;flex-direction:column;gap:var(--s-3);margin:0 0 28px}
 .st-chaps__h{margin:0}
-.st-chaps__buy{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-1) 14px;min-height:56px;padding:var(--s-3) var(--s-4);background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--shadow-s);text-decoration:none;font-size:var(--t-small);border-radius:var(--cut-s) 0;corner-shape:bevel}
+.st-chaps__buy{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-1) 14px;min-height:56px;padding:var(--s-3) var(--s-4);background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--shadow-s);text-decoration:none;font-size:var(--t-small)}
 .st-chaps__buy b{font-family:var(--f-disp);font-weight:900;font-size:clamp(1rem,1.6vw,1.5rem);line-height:1.1;text-transform:uppercase}
 .st-chaps__n{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.06em;color:var(--muted);unicode-bidi:isolate}
 .st-chaps__buy .st-chaps__n{margin-inline-start:auto}
@@ -863,7 +845,7 @@ html.js .st-chap:not(.is-on),html.js .st-nojs{display:none}
 .st-chap--mod{display:flex;flex-direction:column;gap:18px;scroll-margin-top:calc(var(--nav-h,74px) + 12px)}
 .st-chap [data-ls-tab],.st-chap [data-ls-panel],.st-chap .st-fiche{scroll-margin-top:calc(var(--nav-h,74px) + 12px)}
 .st-chap__pic{margin:0}
-.st-chap__pic img{display:block;inline-size:100%;block-size:auto;aspect-ratio:1200 / 520;border:2px solid var(--ink);box-shadow:var(--shadow);background:var(--nl-navy);border-radius:var(--cut) 0;corner-shape:bevel}
+.st-chap__pic img{display:block;inline-size:100%;block-size:auto;aspect-ratio:1200 / 520;border:2px solid var(--ink);box-shadow:var(--shadow);background:var(--nl-navy)}
 .st-chap__head{display:flex;flex-direction:column;gap:10px}
 .st-chap__head .st-mny__note{margin:0}
 .st-chap__h{margin:0;max-inline-size:30ch;text-wrap:balance}
@@ -896,3 +878,44 @@ html.js .st-chap:not(.is-on),html.js .st-nojs{display:none}
 /* the bar from 1160 (measured 2026-11-28 and again 2026-11-29 with the Menu kept and the action in the bar): the
    kana waits for 1440 and the doors close up under it (the max-width:1439px rule by the manual's), the bar's gap and
    the action step down from 1160 (the min-width:1160px rule at the bar's top); no new width (design-check ratchet) */
+/* ---------------- section pass, 2026-12-22 ---------------- */
+.st-story__go{white-space:nowrap}
+.st-story__in{gap:24px}
+.st-story__in .st-story__lead{margin-bottom:0;max-width:none}
+/* thirteen entries: the last one, the rumour, closes the codex on its full width */
+.st-codex__e:last-child{grid-column:1 / -1}
+@media (max-width:599.98px){
+  .st-story__go{font-size:var(--fs-lead);white-space:normal}
+}
+@media (min-width:600px) and (max-width:959.98px){
+  .st-be__art img{aspect-ratio:7/5;object-fit:cover;object-position:50% 100%}
+  .st-proj__crew .st-proj__poster{background:var(--paper)}
+  .st-proj__crew img{aspect-ratio:3/2;object-fit:contain}
+}
+@media (min-width:960px){
+  .st-monde .st-mondehead__note{margin:6px 0 0}
+  .st-monde .st-mondehead .st-head{align-items:flex-start}
+  .st-monde .st-mondehead__lead{padding-top:58px}
+  .st-start > .st-start__head{grid-area:1/1}
+  .st-start > .st-start__p{grid-row:2}
+  .st-start > .st-start__crew{grid-row:1 / 3}
+  .st-proj__tile{aspect-ratio:1}
+  /* the story: its words beside its cover, not above and below it */
+  .st-story__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto auto 1fr;gap:20px clamp(24px,3vw,44px)}
+  .st-story__lead{font-size:var(--fs-h4);line-height:1.15}
+  .st-story__cover{grid-area:1/2/4/3;align-self:start}
+  .st-story__in .st-proj__see{align-self:end}
+  .st-be__art img{aspect-ratio:1280/520;object-position:50% 88%}
+  .st-diary__art img{aspect-ratio:1600/720;object-fit:cover;object-position:50% 30%}
+  .st-diary__end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch;margin-top:44px}
+  .st-diary__end .st-founder__floor{width:auto;max-width:none}
+  .st-diary__end .st-polas{max-width:none}
+  .st-monde .st-back img{width:clamp(260px,27vw,390px)}
+}
+@media (min-width:1100px){
+  .st-proj--film .st-proj__body{grid-template-columns:minmax(0,320px) minmax(0,1fr) minmax(0,240px);align-items:stretch}
+  .st-proj--film .st-proj__copy{justify-content:center}
+  .st-proj__crew{grid-column:auto;grid-template-columns:minmax(0,1fr);align-content:space-between}
+}
+.st-reel__b,.st-story__cover,.st-founder__floor,.st-start,.st-start__crew,.st-scene,.st-scene__plate,.st-track,.st-fabrefs__card,.st-chap__pic img{border-radius:var(--cut) 0;corner-shape:bevel}
+.st-ls__a,.st-tlab,.st-fabend__list li,.st-chaps__buy{border-radius:var(--cut-s) 0;corner-shape:bevel}

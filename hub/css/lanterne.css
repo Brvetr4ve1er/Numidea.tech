@@ -57,7 +57,6 @@ html.js .note-nojs,html.js .board__nojs{display:none}
 .lang .ayn{width:1.2em;height:1.2em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--shadow-s);font:800 var(--fs-body)/1.2 var(--f-body);text-decoration:none;text-align:start}
 .btn--amber{background:var(--amber);color:#241B16}
-.btn--ink{background:var(--ink);color:var(--cream)}
 .btn--down::after{content:"↓"}
 .btn[data-lt-next]::after,.to-ex::after{content:"→"}
 .btn[data-lt-next]:dir(rtl)::after{content:"←"}
@@ -765,10 +764,8 @@ html.motion-off{scroll-behavior:auto}
 .lt-tools-in__art{grid-row:1/span 3;width:96px;height:auto;align-self:center}
 .lt-tools-in .st-btn{justify-self:start}
 
-/* ---- the tree of knowledge (aesthetics megathread, 2026-11-24): the passport as a talent tree, drawn in the shop's
-   one language (2px ink, paper, a hard shadow); a branch in its atlas's spine colour up to its share of leaves won, a
-   leaf won filled and ringed in amber. The pointer names a leaf in the caption and dims the other branches. Nothing
-   loops; the lit ink draws once when the shelf paints, and under reduced motion it is in place at once. ---- */
+/* ---- the tree of knowledge (2026-11-24): the passport as a talent tree. Nothing loops; the lit ink draws once, and
+   under reduced motion it is in place at once. ---- */
 .tree__scroll:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .tree{margin:0 0 28px;padding:clamp(12px,2vw,24px) clamp(8px,2vw,24px) 16px;background:var(--cream) radial-gradient(ellipse at 50% 62%,color-mix(in srgb,var(--amber) 14%,transparent),transparent 62%);border:2px solid var(--ink);box-shadow:var(--shadow)}
 .tree__svg{display:block;width:100%;height:auto;max-height:640px;overflow:visible}
@@ -942,11 +939,8 @@ html.motion-off .lt-panel--wait{opacity:1;translate:none}
 :lang(ar) :is(.book__go,.book__start,.tape span){font-size:var(--fs-small)}
 :lang(ar) .book__vol b{font-size:var(--fs-lead);line-height:1.3}
 
-/* ---------------- the game layer (hub/game.js, 2026-11-26) ----------------
-   The rank chip in the atlas bar, and the card that lands on a finish: one slam on the beat (a quick scale down with one
-   shake, --m-reveal long), nothing that loops; under reduced motion or « Mouvement » off it is simply there. The card
-   never takes the focus and never covers the bar: it sits at the foot of the screen, inline-end, and closes on its button
-   or Escape. Words in the type system's roles: DISPLAY for the gain, UI for the buttons, LABEL for the rank and counts. */
+/* ---- the game layer (hub/game.js): the rank chip, and the card on a finish (one slam, no loop; still under reduced
+   motion). The card never takes the focus or covers the bar; it closes on its button or Escape. ---- */
 .gm-chip,.gm-card{--gm-amber:var(--nl-amber);--gm-navy:var(--nl-navy);--gm-on-navy:var(--nl-on-navy)}
 .gm-num{font-family:"Archivo Condensed","Archivo","Arial Narrow",sans-serif;font-weight:900;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .gm-label{font:500 var(--fs-micro)/1.2 var(--f-mono);letter-spacing:var(--tr-label,.14em);text-transform:uppercase}
@@ -1113,5 +1107,8 @@ html:not(.motion-off) .gm-chip--ping{animation:gm-ping 900ms ease-out 1}
 /* comfort (2026-12-04): the Menu's two switches under the text size */
 .lt-comfort .cmf-btn{min-height:44px;padding:0 12px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);font-size:var(--fs-body);font-weight:800;cursor:pointer}
 .lt-comfort .cmf-btn[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+/* 2026-12-22: phones, one swipe row per shelf; desktop atlases, journal and bag side by side */
+@media (max-width:599.98px){.hero--shelf .hero__stage{order:-1}.rayon>.books{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--gut) * -1);padding:4px var(--gut) 16px;scroll-padding-inline:var(--gut);scrollbar-width:thin}.rayon>.books>.book{flex:0 0 min(84%,320px);scroll-snap-align:start}}
+@media (min-width:960px){.lt-atlas #journal,.lt-atlas #sac{display:inline-block;vertical-align:top;width:calc(50% - 20px)}.lt-atlas #journal{margin-inline-end:32px}.lt-atlas .sac--carnet{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hero,.dio__frame,.terrain,.menu,.zoom,.book,.tree,.gm-card__in{border-radius:var(--cut) 0;corner-shape:bevel}
 .btn,.sit__next a,.kbtn,.book__start,.lt-rchip,.lo,.lt-panel,.gm-btn{border-radius:var(--cut-s) 0;corner-shape:bevel}

@@ -140,3 +140,55 @@ html[dir="rtl"] .proj-ws h3{font-family:var(--font-ar-display)}
 .ws-card::after{content:none}
 @media (max-width:719px){.ws-stage{inset:var(--s-2)}}
 @media (prefers-reduced-motion:reduce){.ws-card,.ws-card.ws-on{transition:none}}
+/* ============================================================
+   Section critique (2026-12-22). One look with the navbar's HUD and the service cards: square night-ink panels and amber
+   corner brackets, no rounded monitor. Préc./Suiv. stand under the capture they turn (they were at the foot of the dossier,
+   with a dead band above and below the picture); the live site is the one filled button.
+   ============================================================ */
+.ws-pin{--ws-box:min(604px,calc(100svh - 24px))}
+.ws{--ws-ink3:var(--nl-hud-ink);--ws-line:color-mix(in srgb,var(--nl-on-dark) 22%,transparent);--ws-glow:none}
+.ws--on .ws-mon{position:relative;grid-template-rows:minmax(0,1fr) auto;gap:var(--s-2);padding:var(--s-4);background:var(--nl-hud-ink-2);border:1px solid var(--ws-line);border-radius:0;box-shadow:none}
+.ws--on .ws-mon::before,.ws--on .ws-mon::after{content:"";position:absolute;width:18px;height:18px;border:solid var(--nl-amber);pointer-events:none}
+.ws--on .ws-mon::before{top:-5px;left:-5px;border-width:2px 0 0 2px}
+.ws--on .ws-mon::after{bottom:-5px;right:-5px;border-width:0 2px 2px 0}
+.ws-side,.ws--on .ws-dossier,.ws-crt{border-color:var(--ws-line);border-radius:0}
+.ws--on .ws-index,.ws--on .ws-dossier{grid-row:1/-1}
+.ws--on .ws-ctl{align-items:stretch}
+.ws-ctl button{flex:1;border-radius:0;border-color:var(--ws-line);background:var(--nl-hud-ink);font-size:var(--fs-small)}
+.ws-pos{display:grid;place-items:center;min-width:92px;font:700 var(--fs-small)/1 var(--font-mono);color:var(--nl-hud-cyan)}
+.ws-ix button{border-radius:0}
+.ws-ix button[aria-current="true"]{background:var(--nl-amber)}
+.ws-st{border-radius:0}
+.proj-ws h3{font-size:1.75rem;line-height:1}
+.ws--on .ws-dossier>.proj-ws.ws-now{gap:var(--s-2)}
+.ws-dl{row-gap:var(--s-1)}
+.proj-ws h3 a{display:block;min-height:44px;padding-block:8px}
+html[dir="rtl"] .proj-ws h3 .ws-t{font-family:"Archivo","Archivo Fallback",sans-serif}   /* the names are Latin in the three languages; this face is already on the Arabic page, the condensed one would be 13 kB more */
+.ws--on .proj-ws .actions a{display:block;padding:10px var(--s-2);font-size:var(--fs-body);line-height:24px;border:0;border-radius:0;background:var(--nl-amber);color:var(--nl-hud-ink);font-weight:700}
+.proj-ws .gain{color:var(--nl-on-dark);padding:0 0 0 var(--s-3);margin:0;border-inline-start:2px solid var(--nl-hud-cyan)}
+html[dir="rtl"] .proj-ws .gain{padding:0 var(--s-3) 0 0}
+@media (hover:hover){.ws--on .proj-ws .actions a:hover{background:var(--nl-cream);color:var(--nl-hud-ink)}}
+@media (min-width:720px){
+  .ws--on .ws-mon>.ws-crt{grid-row:1}.ws--on .ws-mon>.ws-ctl{grid-row:2}
+  .ws--on .ws-index~.ws-crt,.ws--on .ws-index~.ws-ctl{grid-column:2}
+}
+/* tablets: the capture across the frame, the dossier under it in two columns (side by side the capture was a third of the frame) */
+@media (min-width:720px) and (max-width:1020px){
+  .ws-pin{--ws-box:min(740px,calc(100svh - 24px))}
+  .ws--on .ws-mon{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto 176px}
+  .ws--on .ws-index~.ws-crt,.ws--on .ws-index~.ws-ctl{grid-column:1}
+  .ws--on .ws-dossier{grid-column:1;grid-row:3}
+  .ws--on .ws-dossier>.proj-ws.ws-now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto 1fr;gap:var(--s-2) var(--s-5)}
+  .ws--on .proj-ws .ws-dl{grid-column:2;grid-row:1/-1;align-content:start}
+  .ws--on .proj-ws .ws-st{justify-self:start}
+  .ws--on .proj-ws .actions{align-self:end}
+  .ws--on .ws-opt,.ws--on .ws-desc,.ws--on .proj-ws .gain{display:none}
+}
+@media (max-width:719px){
+  .ws--on .ws-mon{grid-template-rows:minmax(0,1fr) auto auto;padding:var(--s-4)}
+  .ws--on .ws-dossier{grid-row:auto}
+  .ws--on .ws-dossier>.proj-ws{gap:var(--s-2)}
+  .proj-ws h3{font-size:1.25rem}
+  .ws--on .proj-ws .actions a{border:0;border-radius:0}
+  .ws-tab b{display:none}   /* the dossier's title says it, right below; the address was cut to make room for both */
+}

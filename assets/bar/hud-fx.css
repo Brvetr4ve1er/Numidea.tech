@@ -9,7 +9,7 @@
 :is(.navbar,.st-nav,.mast,.nlb-hud){--hx-a:#F0B05A;--hx-c:#5FE3D6;--hx-h:#D9406E}
 
 /* the light that passes: one slow scan across the bar, once, after arrival (it starts at 2 s and is over by 5 s, owner's rule) */
-.hx-sweep{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.hx-sweep{position:absolute;inset:0;z-index:1;overflow:clip;pointer-events:none}
 .hx-sweep::before{content:"";position:absolute;inset:0 auto 0 0;width:22%;background:linear-gradient(90deg,transparent,#5FE3D612 45%,#F0B05A1f 55%,transparent);mix-blend-mode:screen;transform:translateX(-110%);animation:hx-sweep 3s cubic-bezier(.5,0,.5,1) 2s 1 both}
 @keyframes hx-sweep{0%{transform:translateX(-110%)}33%,100%{transform:translateX(560%)}}
 
