@@ -1366,7 +1366,7 @@ oldMail.length ? bad(`the retired Gmail is back in ${oldMail.length} files; use 
     'assets/cv_yasser_hamisse_2026.pdf': 378 * kB,   // 343,053 on 2026-10-31
     // the Librairie's shell and kit, its sheet and the radio moved out of hub/app.js (2026-11-21, measured + 10%)
     'hub/lanterne.js': 63 * kB,        // 2026-12-05: 62,269, the Menu's comfort switches (9tf75d; owner: raise the small ones); before: 61 kB at 60,302
-    'hub/css/lanterne.css': 99 * kB,   // 2026-12-22: 98,625, the section pass (phone shelf swipe rows, journal and bag side by side)
+    'hub/css/lanterne.css': 98 * kB,   // 2026-12-05: 97,080, the comfort switches' rules (9tf75d; owner: raise the small ones); before: 97 kB at 96,269
     // the Studio's sheet cut in five (2026-11-30, scripts/lib/studio-sheets.mjs): hub/style.css (the shell, under 'hub') and its four pieces
     'hub/css/studio.css': 99 * kB,  // 98,042 on 2026-12-17 merged (21st picks + Studio intro band): 98 -> 99 kB, owner's choice 2026-12-17
     'hub/css/monde.css': 76 * kB,   // 74,198 on 2026-11-30, cut from hub/style.css
