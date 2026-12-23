@@ -1,0 +1,110 @@
+/* ============================================================
+   "La lampe" (owner's pick, 2026-12-23): the night workshop's light as the site's depth. A night ground, cut-corner
+   plates with one lit edge, and one lamp that lights the card being read, in place of the flat offset drops.
+   First places: the three price cards (home and /tarifs/) and the night workshop band. assets/carry.js loads this
+   sheet and assets/lamp.js when they come near, so neither counts in a first load. It lands before styles.css, so its
+   selectors start from an id. Screen only: print and forced colours keep the paper cards of styles.css.
+
+   The pieces, to reuse on the next night sections:
+     --lk-plate / --lk-plate-lit   a card's frame: border-image: var(--lk-plate) 30 fill / 30px
+     --lk-cut                      the cut corner of a button
+     .lk-lamp                      the lamp; lamp.js sets --x --y --cw --h from the card it lights
+   The space the lamp hangs in is kept by styles.css (#pricing .tiers), so nothing moves when this lands.
+   ============================================================ */
+#pricing .lk-lamp{display:none}
+@media screen and (forced-colors:none){
+:root{
+  --lk-deep:color-mix(in srgb,var(--nl-navy) 72%,black);--lk-line:color-mix(in srgb,var(--nl-white) 26%,var(--nl-navy-2));
+  --lk-key:color-mix(in srgb,var(--nl-white) 11%,var(--nl-navy-2));
+  --lk-cut:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  --lk-lamp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='15 100 190 106'%3E%3Cpath d='M96 104h28l5 22H91z' fill='%236E4B33' stroke='%230a0908' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M90 124h40c6 24 44 30 58 62H32c14-32 52-38 58-62z' fill='%233B332C' stroke='%230a0908' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M96 129c-6 26-42 32-54 54h14c10-20 44-28 48-54z' fill='%23F0B05A'/%3E%3Cpath d='M150 160c12 6 22 12 28 22h-20c-2-8-4-14-8-22z' fill='%23211E1B'/%3E%3Cellipse cx='110' cy='187' rx='80' ry='15' fill='%23FFE2B8' stroke='%230a0908' stroke-width='5'/%3E%3Cellipse cx='110' cy='189' rx='42' ry='8' fill='%23fff'/%3E%3C/svg%3E");
+  --lk-plate:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cpath d='M27 1H239V213L213 239H1V27Z' fill='%231A2D45' stroke='%235b6b80' stroke-width='2'/%3E%3Cpath d='M30 7H233V210L210 233H7V30Z' fill='none' stroke='%235b6b80' stroke-opacity='.28'/%3E%3Cpath d='M1 149V27L27 1H168' fill='none' stroke='%23CFBFAB' stroke-width='3.5'/%3E%3Cpath d='M239 219L219 239H239Z' fill='%235b6b80'/%3E%3C/svg%3E");
+  --lk-plate-lit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cpath d='M27 1H239V213L213 239H1V27Z' fill='%2324395a' stroke='%23F0B05A' stroke-width='2'/%3E%3Cpath d='M30 7H233V210L210 233H7V30Z' fill='none' stroke='%23F0B05A' stroke-opacity='.28'/%3E%3Cpath d='M1 149V27L27 1H168' fill='none' stroke='%23FFE2B8' stroke-width='3.5'/%3E%3Cpath d='M239 219L219 239H239Z' fill='%23F0B05A'/%3E%3C/svg%3E");
+}
+
+/* ---------- the night ground, and the roles the text and rules read on it ---------- */
+main:not(.tarifs)>#pricing,.tarifs>#pricing>.tiers,main.wrap>#atelier.nsp{
+  --void:var(--nl-navy);--navy:var(--nl-navy-2);--ice:var(--nl-cream);--body:var(--nl-on-dark);--body-strong:var(--nl-on-dark);
+  --muted:var(--nl-on-dark-2);--faint:var(--nl-on-dark-2);--edge:var(--nl-on-dark-2);--hairline:var(--lk-line);--hairline-2:var(--lk-line);
+  --trace:var(--lk-line);--crimson-text:var(--nl-amber);--teal-text:var(--nl-amber);--drop:transparent;color:var(--body)}
+main:not(.tarifs)>#pricing{padding-bottom:var(--s-8);
+  --ruler:linear-gradient(var(--edge),var(--edge)) 0 100%/100% 2px no-repeat,repeating-linear-gradient(90deg,var(--trace) 0 1px,transparent 1px 8px) 0 calc(100% - 2px)/100% 4px no-repeat,repeating-linear-gradient(90deg,var(--edge) 0 2px,transparent 2px 64px) 0 calc(100% - 2px)/100% 9px no-repeat}
+main:not(.tarifs)>#pricing::before,.tarifs>#pricing>.tiers::before{content:"";position:absolute;z-index:-2;display:block;inset:0 calc(50% - 50vw);width:auto;height:auto;transform:none;opacity:1;
+  background:radial-gradient(90% 60% at 50% 100%,color-mix(in srgb,var(--nl-white) 5%,var(--nl-navy-2)),transparent),linear-gradient(var(--lk-deep),var(--nl-navy))}
+.tarifs>#pricing>.tiers{isolation:isolate}
+.tarifs>#pricing>.tiers::before{inset-block:-172px calc(-1 * var(--s-8))}
+#pricing :focus-visible{outline-color:var(--nl-amber)}
+main:not(.tarifs)>#pricing :is(h2.sec,.sec-lead,.pr-cur){z-index:5}
+main:not(.tarifs)>#pricing h2.sec em{color:var(--nl-amber)}
+main:not(.tarifs)>#pricing :is(.price-incl,.price-note,.price-est>summary){border-color:var(--lk-line)}
+#pricing>.pk-price{display:none!important}   /* the picture over the third card stands where the lamp travels */
+
+/* ---------- the lamp ---------- */
+#pricing>.tiers{position:relative}
+#pricing .lk-lamp{display:block;position:absolute;z-index:3;left:0;top:calc(var(--y,0px) - 134px);width:0;height:0;pointer-events:none;
+  transform:translateX(var(--x,50vw));transition:transform 417ms cubic-bezier(.3,1.35,.5,1)}
+#pricing .lk-lamp i{position:absolute;left:-3px;bottom:0;width:6px;height:var(--cord,320px);background:linear-gradient(transparent,var(--nl-ink) 60%)}
+.tarifs #pricing .lk-lamp i{--cord:24px;background:var(--nl-ink)}
+#pricing .lk-lamp::before{content:"";position:absolute;z-index:1;left:-82px;top:0;width:164px;height:91px;background:var(--lk-lamp) center/100% 100%}
+#pricing .lk-lamp::after{content:"";position:absolute;--w:var(--cw,398px);left:calc(var(--w) / -2);top:77px;width:var(--w);height:calc(var(--h,700px) + 57px);
+  background:linear-gradient(rgb(255 214 150/.55),rgb(240 176 90/.16) 57px,transparent 58px),radial-gradient(75% 62% at 50% 57px,rgb(255 206 130/.34),rgb(240 176 90/.12) 55%,transparent);
+  clip-path:polygon(calc(50% - 66px) 0,calc(50% + 66px) 0,100% 57px,100% 100%,0 100%,0 83px,26px 57px);mix-blend-mode:screen}
+
+/* ---------- the cards ---------- */
+#pricing .tiers>.tier{opacity:1;animation:none;background:none!important;border:2px solid transparent!important;border-image:var(--lk-plate) 30 fill/30px!important;
+  box-shadow:none!important;transform:none;transition:transform var(--m-enter) var(--m-ease-enter),filter var(--m-enter);filter:brightness(.9)}
+#pricing .tiers>.tier::before{content:"";display:block!important;position:absolute;inset:100% -14px auto;height:44px;border:0!important;box-shadow:none;
+  background:radial-gradient(50% 100% at 50% 0,rgb(0 0 0/.7),transparent);pointer-events:none}
+#pricing .tiers>.tier.lit{border-image-source:var(--lk-plate-lit)!important;filter:none}
+#pricing .tiers>.tier.lit::before{height:62px;background:radial-gradient(50% 100% at 50% 0,rgb(240 176 90/.5),transparent)}
+#pricing .tiers>.tier.lit{--muted:var(--nl-on-dark)}
+#pricing .tier.lit :is(h3,.t-range b,.t-quote){color:var(--nl-on-navy)}
+#pricing .tier .t-list li::before{background:var(--nl-amber)!important}
+/* the tag hangs from the lit edge */
+#pricing .tier-pop .t-pop{top:-2px;inset-inline:auto 30px;padding-inline:var(--s-4);background:var(--nl-amber);color:var(--nl-ink);border-color:transparent;box-shadow:none;transform:none;
+  clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,8px 100%)}
+#pricing .tier-pop .t-pop::before{background:var(--nl-ink);box-shadow:none}
+/* sixteen weeks, sixteen lights */
+#pricing .t-wk{height:10px;background:var(--lk-line);-webkit-mask:var(--lk-wk);mask:var(--lk-wk);--lk-wk:repeating-linear-gradient(90deg,#000 0 calc(6.25% - 3px),transparent 0 6.25%)}
+html[dir="rtl"] #pricing .t-wk{--lk-wk:repeating-linear-gradient(270deg,#000 0 calc(6.25% - 3px),transparent 0 6.25%)}
+#pricing .t-wk b{background:var(--nl-amber)!important}
+#pricing .t-wk::after,#pricing .t-wk b::before,#pricing .t-wk b::after{display:none}
+/* the buttons: the lit card's is the light */
+#pricing .tiers .actions-row .btn{background:var(--lk-key);color:var(--nl-cream);border-color:transparent;box-shadow:none;background-clip:border-box;clip-path:var(--lk-cut);transform:none;text-decoration:none}
+#pricing .tiers .lit .actions-row .btn{background:linear-gradient(105deg,var(--nl-amber) 40%,var(--nl-on-navy) 50%,var(--nl-amber) 60%) 100% 0/300% 100%;background-origin:border-box;color:var(--nl-ink)}
+#pricing .tiers .actions-row .btn:active{filter:brightness(.82)}
+#pricing .tiers .actions-row .btn:focus-visible{clip-path:none}
+@media (hover:hover){
+  #pricing .tiers .lit .actions-row .btn:hover{background-position:0 0;transition:background-position var(--m-reveal) var(--m-ease-enter)}
+}
+@media (min-width:960px){
+  #pricing .tiers>.tier.lit{transform:translateY(-12px)}
+}
+@media (max-width:959.98px){
+  #pricing .lk-lamp i,.tarifs #pricing .lk-lamp i{--cord:24px;background:linear-gradient(transparent,var(--nl-ink))}
+  #pricing .tiers .actions-row .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-inline:0;text-align:center}
+}
+
+/* ---------- the light comes on, once: the lamp swings, the cards wake under it (lamp.js) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  #pricing .tiers.lk-dark>.tier{filter:brightness(.25)}
+  #pricing .tiers.lk-dark .lk-lamp::after{opacity:0}
+  #pricing .tiers.lk-go>.tier{animation:lk-wake 583ms steps(1,end) backwards}
+  #pricing .tiers.lk-go .lk-lamp{animation:lk-swing 1333ms cubic-bezier(.3,0,.3,1) backwards;transform-origin:0 -400px}
+  #pricing .tiers.lk-go .lk-lamp::after{animation:lk-flick 667ms steps(1,end) backwards}
+}
+@media (prefers-reduced-motion:reduce){#pricing .lk-lamp,#pricing .tiers>.tier,#pricing .tiers .actions-row .btn{transition:none!important}}
+@keyframes lk-swing{0%{rotate:9deg}30%{rotate:-6deg}58%{rotate:3deg}80%{rotate:-1deg}100%{rotate:0deg}}
+@keyframes lk-flick{0%{opacity:0}22%{opacity:.9}30%{opacity:.1}48%{opacity:1}56%{opacity:.35}70%{opacity:1}}
+@keyframes lk-wake{0%{filter:brightness(.25)}22%{filter:brightness(.8)}30%{filter:brightness(.3)}48%{filter:brightness(.8)}56%{filter:brightness(.5)}}
+
+/* ---------- the night workshop band ---------- */
+main.wrap>#atelier.nsp{background:var(--nl-navy)!important;border:0!important;box-shadow:none!important;clip-path:polygon(26px 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%,0 26px)}
+#atelier .nsp-scene{margin:0;border:0!important;border-block-end:3px solid var(--nl-amber)!important;box-shadow:none;transform:none}
+#atelier .nsp-scene::after{content:"";display:block;position:absolute;inset:0;width:auto;height:auto;border:0;background:radial-gradient(34% 80% at 38% 45%,rgb(255 190 100/.5),transparent);mix-blend-mode:soft-light;pointer-events:none}
+#atelier .nsp-kick{border-color:var(--lk-line)}
+#atelier .nsp-kick::before{background:var(--nl-amber)}
+#atelier .nsp-go{background:var(--nl-amber);color:var(--nl-ink);border-color:transparent;transform:none;box-shadow:0 0 34px rgb(240 176 90/.42);transition:box-shadow var(--m-hover) var(--m-ease-enter)}
+@media (hover:hover){#atelier .nsp-go:hover{box-shadow:0 0 52px rgb(240 176 90/.7)}}
+@media (min-width:960px){#atelier .nsp-scene{border-block-end:0!important;border-inline-end:3px solid var(--nl-amber)!important}}
+}

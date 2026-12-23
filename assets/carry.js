@@ -208,6 +208,25 @@
   io.observe(ws);
 })();
 
+/* La lampe (assets/lamp.css + lamp.js, 2026-12-23): the night light on the price cards and the workshop band. On the
+   price guide at once (the cards are the page's first screens); on the home when either is within two screens. */
+(function () {
+  var me = document.currentScript, set = document.querySelector('#pricing .tiers');
+  if (!me || !me.src || !set || window.__numideaLamp) return;
+  window.__numideaLamp = 1;
+  var url = function (p) { return me.src.replace(/carry\.js(\?|$)/, p + '$1'); };
+  var go = function () {
+    if (go.done) return; go.done = 1;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = url('lamp.css');
+    l.onload = function () { var s = document.createElement('script'); s.src = url('lamp.js'); s.async = true; document.head.appendChild(s); };
+    document.head.appendChild(l);
+  };
+  if (document.querySelector('main.tarifs') || /^#(pricing|atelier)$/.test(location.hash) || !('IntersectionObserver' in window)) return go();
+  var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: '200% 0px' });
+  io.observe(set);
+  var band = document.getElementById('atelier'); if (band) io.observe(band);
+})();
+
 /* « Chercher » (2026-12-05, navbar round two, step 3): a [data-jump] button or Ctrl/⌘K opens the jump list, fetched
    on that first use (assets/nav/jump.js, its index and its look: nothing on a first load). For a player only (a game
    key on this device), the same file comes once the page is idle, to show the rank and the Encre (the game chip). */

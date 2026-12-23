@@ -5539,3 +5539,12 @@ html.menu-open .nc-pill{visibility:hidden}   /* the open Menu ends on its own tw
 }
 @media (max-width:1099.98px){#apercu .pk-apercu,#pricing>.pk-price{display:none}}
 .faq-list>.pk,.contact-grid>.pk{filter:drop-shadow(0 0 2px var(--ice))}   /* the black cat on the dark page, lit as the Menu's */
+
+/* the room the lamp hangs in (assets/lamp.css, 2026-12-23), kept from the first paint so nothing moves when it lands */
+html.js #pricing>.tiers{margin:154px 0 var(--s-8)}
+html.js .tarifs>#pricing>.tiers{margin-block:188px var(--s-10)}
+@media (max-width:959.98px){
+  html.js #pricing>.tiers{margin-top:var(--s-4);row-gap:var(--s-7)}
+  html.js .tarifs>#pricing>.tiers{margin-top:calc(172px + var(--s-4))}
+  html.js #pricing>.tiers>.tier-pop{margin-top:124px}
+}
