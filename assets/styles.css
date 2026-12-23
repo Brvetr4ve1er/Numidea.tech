@@ -1664,7 +1664,8 @@ html[dir="rtl"] .esc-nm span{transform:translateX(50%)}
   :is(.esc-band,.ptl-build .ptl-m i,.ptl-dec .ptl-m){
     forced-color-adjust:none;background:GrayText}
   .esc-band{box-shadow:none}
-  :is(.esc-band.on::after,.esc-bar,.t-wk b){forced-color-adjust:none;background:Highlight}
+  /* a pseudo-element cannot sit inside :is(), where the lit band was dropped: it stands on its own */
+  .esc-band.on::after,:is(.esc-bar,.t-wk b){forced-color-adjust:none;background:Highlight}
   /* the weeks ruler is an outline, so its empty part never takes the
      colour of the delivery window */
   .t-wk{forced-color-adjust:none;background:Canvas;box-shadow:inset 0 0 0 1px GrayText}
