@@ -885,7 +885,7 @@ html.js .st-chap:not(.is-on),html.js .st-nojs{display:none}
 /* thirteen entries: the last one, the rumour, closes the codex on its full width */
 .st-codex__e:last-child{grid-column:1 / -1}
 @media (max-width:599.98px){
-  .st-story__go{font-size:var(--fs-lead)}
+  .st-story__go{font-size:var(--fs-lead);white-space:normal}
 }
 @media (min-width:600px) and (max-width:959.98px){
   .st-be__art img{aspect-ratio:7/5;object-fit:cover;object-position:50% 100%}

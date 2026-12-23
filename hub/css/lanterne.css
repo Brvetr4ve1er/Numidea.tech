@@ -1109,4 +1109,4 @@ html:not(.motion-off) .gm-chip--ping{animation:gm-ping 900ms ease-out 1}
 .lt-comfort .cmf-btn[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
 /* 2026-12-22: phones, one swipe row per shelf; desktop atlases, journal and bag side by side */
 @media (max-width:599.98px){.hero--shelf .hero__stage{order:-1}.rayon>.books{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--gut) * -1);padding:4px var(--gut) 16px;scroll-padding-inline:var(--gut);scrollbar-width:thin}.rayon>.books>.book{flex:0 0 min(84%,320px);scroll-snap-align:start}}
-@media (min-width:960px){.lt-atlas #journal,.lt-atlas #sac{display:inline-block;vertical-align:top;width:calc(50% - 20px)}.lt-atlas #journal{margin-inline-end:32px}}
+@media (min-width:960px){.lt-atlas #journal,.lt-atlas #sac{display:inline-block;vertical-align:top;width:calc(50% - 20px)}.lt-atlas #journal{margin-inline-end:32px}.lt-atlas .sac--carnet{grid-template-columns:repeat(3,minmax(0,1fr))}}
