@@ -5331,7 +5331,8 @@ html.js .tarifs>#pricing>.tiers{margin-block:188px var(--s-10)}
 :is(.btn,.nsp-go,.work-foot .scene-link,.to-top){border-radius:var(--cut-s) 0!important;corner-shape:bevel}
 :is(.tr4c,#apercu.preview,.price-est>summary,.estimator,#founder .founder-card,#contact .contact-grid,.fds-art,.md-card){border-radius:var(--cut) 0!important;corner-shape:bevel}
 #faq .faq-list .faq-item{border-radius:var(--cut-s) 0!important;corner-shape:bevel}
-@media (prefers-reduced-motion:no-preference){
-  .js-ready .reveal.in:is(.preview,.founder-card,.faq-item){animation:reveal-soft var(--m-reveal) var(--m-ease-enter) var(--rd,0ms) backwards,lamp-on var(--m-draw) var(--m-ease-enter) var(--rd,0ms) backwards}
+@media screen and (prefers-reduced-motion:no-preference){
+  .dim:not(:focus-within){filter:brightness(.6)}
+  .lamp-on{animation:lamp-on var(--m-draw) var(--m-ease-enter)!important}
 }
-@keyframes lamp-on{from{filter:brightness(.5);box-shadow:none}}
+@keyframes lamp-on{from{filter:brightness(.6);box-shadow:none}}

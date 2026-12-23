@@ -1349,7 +1349,8 @@ html[dir="rtl"] .st-here__in li+li::before{content:"‹"}
 .st-bench__end{border-bottom-right-radius:var(--cut-in);corner-shape:bevel}
 .st-case.is-folded>.st-case__bar{border-radius:var(--cut-in) 0!important}
 :is(.st-plate,.st-layers,.st-reel__b,.st-start__crew,.st-story__cover,.bq-hero__fig,.bq-mod__fig,.bq-p__fig){overflow:clip}
-@media (prefers-reduced-motion:no-preference){
-  .st-rv.is-in:is(.st-svc,.st-scene,.st-case,.st-proj,.st-ls,.st-start,.st-mny__card,.st-brand__card,.st-plate,.tl-card,.book){animation:m-reveal var(--m-reveal) var(--m-ease-enter) var(--d,0ms) backwards,lamp-on var(--m-draw) var(--m-ease-enter) var(--d,0ms) backwards}
+@media screen and (prefers-reduced-motion:no-preference){
+  .dim:not(:focus-within){filter:brightness(.6)}
+  .lamp-on{animation:lamp-on var(--m-draw) var(--m-ease-enter)!important}
 }
-@keyframes lamp-on{from{filter:brightness(.5);box-shadow:none}}
+@keyframes lamp-on{from{filter:brightness(.6);box-shadow:none}}

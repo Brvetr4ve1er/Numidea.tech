@@ -609,6 +609,17 @@
     else if (el._rv.at) fn(el._rv.at);
     else el._rv.q.push(fn);
   };
+  // the lamp by day: a raised block waits dim and is lit once, when its top is a fifth of a screen up
+  if (!reduce && IO) {
+    var lamp = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var up = e.isIntersecting && e.target.classList.contains('dim');
+        if (e.isIntersecting) { lamp.unobserve(e.target); e.target.classList.remove('dim'); if (up) e.target.classList.add('lamp-on'); }
+        else if (!e.boundingClientRect.width || e.boundingClientRect.top > innerHeight) e.target.classList.add('dim');
+      });
+    }, { rootMargin: '0px 0px -20% 0px' });
+    document.querySelectorAll('.st-svc,.st-scene,.st-case,.st-proj,.st-ls,.st-start,.st-mny__card,.st-brand__card,.st-plate,.st-bench,.tl-card,.book').forEach(function (el) { lamp.observe(el); });
+  }
   if (!reduce && IO) {
     var rio = new IntersectionObserver(function (es) {
       var i = 0;
