@@ -201,7 +201,6 @@
     if (go.done) return; go.done = 1;
     var run = function () { var s = document.createElement('script'); s.src = url('work-stack.js'); s.async = true; document.head.appendChild(s); };
     var css = function (f) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = url(f); document.head.appendChild(l); return l; };
-    css('home-services.css');   // the service cards' type, the section under it
     var l = css('work-stack.css'); l.onload = l.onerror = run;   // the stack's script after its sheet
   };
   if (/^#w-/.test(location.hash) || !('IntersectionObserver' in window)) return go();
