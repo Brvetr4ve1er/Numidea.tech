@@ -188,3 +188,30 @@ html[dir="rtl"] #apercu .prev-stub .ptl-zero{line-height:1.4}
   #apercu .prev-stub{grid-row:2/span 2;margin-top:var(--s-5)}
   #apercu .nh-letter{grid-column:1;grid-row:3}
 }
+
+/* The home's empty corners (owner, 2026-12-23: « the pages now feel empty »): the site's own art stands on the cards, beside
+   headings that had nothing next to them, and the page ends over the city it opened on. Everything here is already published
+   elsewhere on the site; decorative, lazy, wide screens only. Here, in the home's own sheet, so the
+   pages that share styles.css do not carry them; and after the Aperçu card's rules above, so the letter gives the art its column. */
+.pk{display:none}
+@media (min-width:960px){
+  .pk{display:block;height:auto;margin:0;pointer-events:none}
+  .faq-list,.contact-grid{position:relative}
+  .faq-list>.pk,.contact-grid>.pk{position:absolute;bottom:100%;inset-inline-end:var(--s-5);z-index:1}
+  .faq-list>.pk-faq{width:200px;margin-bottom:-6px}
+  #faq:has(>.faq-list>.pk-faq)>.sec-lead{max-width:min(44em,100% - 200px - 2*var(--s-5))}   /* the lead's line stops short of the cat standing at its end */
+  .contact-grid>.pk-contact{width:104px;margin-bottom:-4px}
+  #contact{position:relative}
+  #contact::after{content:"";position:absolute;z-index:-1;top:auto;bottom:calc(-1*var(--s-8));height:640px;inset-inline:calc(50% - 50vw);
+    background:url(sky-1920.avif) 50% 100%/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}
+}
+@media (min-width:1100px){
+  main.wrap>#pricing:has(>.pk-price)>.pk-price{grid-column:10/-1;grid-row:2/span 2;align-self:end;justify-self:end;width:200px;margin:-48px var(--s-5) -4px 0;margin-inline:0 var(--s-5);z-index:1}
+  main.wrap>#pricing:has(>.pk-price)>h2.sec{grid-row:2}
+  main.wrap>#pricing:has(>.pk-price)>.sec-lead{grid-column:7/span 3;grid-row:2;align-self:start}   /* one column in from the art, which stands on cols 10-12 and would cover the lead's last words below 1500px */
+  main.wrap>#pricing:has(>.pk-price)>.pr-cur{grid-column:1/span 9;grid-row:3;margin-top:var(--head-gap)}
+  #apercu .nh-letter{grid-column:1/span 5}
+  #apercu .pk-apercu{grid-column:6/span 2;grid-row:3;align-self:end;justify-self:end;width:min(18vw,256px);max-width:none;margin-bottom:calc(-1*var(--s-6))}
+}
+@media (max-width:1099.98px){#apercu .pk-apercu,#pricing>.pk-price{display:none}}
+.faq-list>.pk,.contact-grid>.pk{filter:drop-shadow(0 0 2px var(--ice))}   /* the black cat on the dark page, lit as the Menu's */
