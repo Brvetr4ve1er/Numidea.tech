@@ -14,6 +14,17 @@
   if (!eps.length) return;
   book.setAttribute('data-s1-on', '');
 
+  // Optional investigation. Resolve from this script for all three locale roots.
+  var locale = d.documentElement.lang.split('-')[0];
+  var cases = { en: 'Night case · The Missing 48,000 DA', fr: 'Enquête · Les 48 000 DA disparus', ar: 'تحقيق ليلي · لغز الـ 48 ألف دج' };
+  if (d.currentScript && cases[locale]) {
+    var entry = el('a', 'btn btn--amber', cases[locale]);
+    entry.href = new URL('case48/?lang=' + locale, d.currentScript.src).href;
+    var row = el('p', 's1-row');
+    row.appendChild(entry);
+    book.insertBefore(row, book.firstChild);
+  }
+
   /* ---- passed tests, from the books' own keys ---- */
   var keys = {};
   var ms = function (b) { if (keys[b] === undefined) { try { keys[b] = JSON.parse(localStorage.getItem('numidea-lanterne-' + b + '-ms') || 'null') || {}; } catch (e) { keys[b] = {}; } } return keys[b]; };

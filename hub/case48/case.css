@@ -1,0 +1,82 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#10161e;--mint:#81f3cd;--line:#34414c;--dim:#b6c1c9;--hot:#ffac64}
+body{margin:0;background:linear-gradient(#8494b407 1px,transparent 1px),linear-gradient(90deg,#8494b407 1px,transparent 1px),#0c1118;background-size:32px 32px;color:#f5f4e9;font:16px/1.55 Arial,sans-serif}
+main{width:min(1160px,94%);margin:auto;padding-bottom:5em}
+header,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+strong,small,header,nav,.tag{font:bold 13px/1.6 monospace;letter-spacing:.05em}
+:lang(ar){letter-spacing:normal;line-height:1.75}
+:lang(ar) small,:lang(ar) strong{font: bold 15px Arial}
+small,strong,a{color:var(--mint)}
+a{text-decoration:none}
+h1,h2,h3,p{margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,70px);line-height:1.12;letter-spacing:-.045em;max-width:760px}
+h1:lang(ar){letter-spacing:0;line-height:1.55}
+h2{line-height:1.3;font-size:26px}
+p{max-width:70ch}
+button,input,textarea,select{font:inherit;max-width:100%;color:inherit;background:#17212c;border:1px solid #445462;border-radius:7px;padding:10px 14px;min-height:44px}
+button{cursor:pointer;font-weight:bold}
+button:hover,button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+button:disabled{opacity:.52;cursor:default}
+button.go{background:var(--mint);color:var(--ink);border:0}
+button.go:hover{background:#adffe5}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+label{display:block;margin:14px 0}
+input,textarea,select{width:100%;display:block;margin-top:5px}
+textarea{min-height:100px;resize:vertical}
+.banner,.layout,.pair,.files{display:grid;gap:20px;align-items:start}
+.banner{grid-template-columns:1fr 290px;align-items:center;margin:28px 0}
+.layout{grid-template-columns:minmax(0,1fr) 290px}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+section,aside,.pet,details{background:var(--ink);padding:22px;border:1px solid var(--line);border-radius:12px;min-width:0;overflow-wrap:anywhere}
+details{padding:13px;margin-top:12px}
+summary{cursor:pointer;font-weight:bold;color:var(--mint)}
+details p{margin:12px 0 0}
+.pet{position:relative;background:radial-gradient(ellipse at 20% 80%,#245056,transparent 65%),#141e29;padding:12px;display:flex;align-items:center;gap:10px}
+.pet svg{width:44%;flex:none}
+.pet i{display:block;height:5px;background:#41505a;margin-top:8px}
+.pet i b{display:block;height:100%;background:var(--mint)}
+.pet>div{flex:1;min-width:0}
+.pet h3{margin:0}
+nav{margin-bottom:18px}
+nav button{flex:auto}
+.files{gap:7px;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+.files button{text-align:start;font-size:14px;padding:10px}
+.files small{display:block}
+.paper{color:#21252a;background:repeating-linear-gradient(0deg,#30303509 0 1px,transparent 1px 27px),#f2eddc;border-radius:3px;padding:24px;margin:18px 0;border-top:6px solid var(--hot);box-shadow:0 5px 0 #948e82}
+.paper p{white-space:pre-line;line-height:27px}
+.paper small{color:#984218}
+.tag,.notice{color:var(--hot)}
+.notice{padding:12px;border-inline-start:3px solid;background:#ffad640b;margin:12px 0}
+.dim{color:var(--dim)}
+.badge{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.badge b{font-size:25px;color:var(--hot)}
+.badge.lock b{color:#687680}
+.badge span{font-size:14px}
+.pass{max-width:760px;margin:24px auto;border-top:5px solid var(--mint)}
+.pass .pet{max-width:340px;margin:16px 0}
+@media(prefers-reduced-motion:no-preference){
+.tail{transform-origin:35px 37px;animation:wag 2.4s ease-in-out infinite alternate}
+.eye{transform-origin:center;transform-box:fill-box;animation:blink 5s infinite}
+@keyframes wag{to{transform:rotate(-17deg)}}
+@keyframes blink{0%,93%,98%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+}
+@media(max-width:760px){
+.banner,.layout,.pair{grid-template-columns:1fr;gap:12px}
+.banner{margin:18px 0}
+.pet svg{width:88px}
+section,aside{padding:15px}
+.files{grid-template-columns:1fr 1fr}
+nav{gap:5px}
+nav button{padding:8px}
+}
+@media print{
+body,section,.pet{background:white!important;color:black!important}
+header,nav,button,.noprint,.banner,aside{display:none}
+main,.layout,.pass{display:block;width:100%;margin:0;padding:0}
+.pass{break-inside:avoid}
+small,strong,.dim,.badge b{color:#222}
+}
+.unlock{padding:14px;background:var(--mint);font-weight:bold;color:var(--ink);border-radius:7px;margin-bottom:14px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){.unlock{animation:earn .45s ease-out}@keyframes earn{from{opacity:0;transform:translateY(10px)}}}
+@media print{.unlock{display:none}.pass .pet{max-width:260px}.pass .badge{padding:8px 0}}

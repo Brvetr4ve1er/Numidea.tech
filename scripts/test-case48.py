@@ -1,0 +1,68 @@
+"""Run with Python Playwright and Chromium from the repository root."""
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from playwright.sync_api import sync_playwright
+from os import getenv
+import json
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+
+server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
+Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/hub/case48/'
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=getenv('CHROMIUM'))
+    for lang,width in [('en',1280),('fr',390),('ar',360)]:
+        errors=[]
+        p=browser.new_page(viewport={'width':width,'height':850})
+        p.on('pageerror',lambda e:errors.append(str(e)))
+        p.set_default_timeout(3000)
+        def click(k):
+            p.locator(f'[data-act="{k}"]').click()
+            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,k)
+        def fill(k,v): p.locator(f'[data-id="{k}"]').fill(str(v))
+        def pick(k,v): p.locator(f'[data-id="{k}"]').select_option(str(v))
+        def state():return json.loads(p.evaluate("localStorage.getItem('numidea.lanterne.48.v1')"))
+        p.goto(base+'?lang='+lang)
+        assert p.locator('html').get_attribute('dir')==('rtl' if lang=='ar' else 'ltr')
+        fill('name','Traveler <x>');fill('pet','Miso');click('path1');click('begin')
+        fill('notes','PRIVATE')
+        click('check');assert state()['step']==0
+        for i in range(10):
+            click('doc'+str(i))
+            if i in (0,2,5):click('pin')
+        click('check')
+        p.reload()
+        assert state()['step']==1 and p.locator('textarea').input_value()=='PRIVATE'
+        for i in [1,3,4,2,0]:click('event'+str(i))
+        pick('ref',2);click('check')
+        for k,v in [('due',36000),('other',0),('return',1500),('loss',48000)]:fill(k,v)
+        click('check');assert state()['step']==2
+        fill('loss','١٤١٠٠' if lang=='ar' else 14100);click('check')
+        click('call0');click('check');assert state()['step']==3
+        click('call2');click('call1');pick('cause',1);pick('rule',2)
+        fill('report','[B] R82 conflicts with [C] R28. Hold until the 36 000 credit matches order 417.')
+        click('check');assert state()['step']==4
+        click('check');assert state()['step']==4
+        price,dep,disc,fee,short=state()['exam']
+        fill('balance',short);fill('net',price-disc-fee-short);pick('release',int(short>0))
+        click('check');assert state()['step']==5
+        with p.expect_download() as dl:click("export")
+        data=dl.value.path().read_text()
+        assert "<script" not in data and "PRIVATE" not in data and "R82" not in data and "Miso" in data
+        p.context.grant_permissions(['clipboard-read','clipboard-write'])
+        click('share')
+        url=p.evaluate('navigator.clipboard.readText()')
+        assert '#p=' in url and 'PRIVATE' not in url and 'R82' not in url
+        q=browser.new_page()
+        q.goto(url)
+        assert q.locator('.pass .badge:not(.lock)').count()==5
+        assert q.locator('x').count()==0
+        assert not q.evaluate('localStorage.length')
+        click('tab1');click('next');assert state()['step']==5
+        assert not errors,errors
+        print(lang,width,'PASS')
+        q.close();p.close()
+    browser.close()
+server.shutdown()
