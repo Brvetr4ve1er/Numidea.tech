@@ -1,0 +1,87 @@
+.board {
+  max-width: 1120px;
+}
+.board .plate {
+  margin: 12px 0;
+}
+.board h2 {
+  font-size: clamp(26px, 4vw, 46px);
+  margin: 12px 0 20px;
+}
+.board h3 {
+  margin: 18px 0 10px;
+}
+.board article {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  break-inside: avoid;
+}
+.board .tri,
+.board .frames,
+.board .chips,
+.board .gear,
+.board nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 15px 0;
+}
+.board .tri > *,
+.gear > *,
+.chips > * {
+  flex: 1 1 200px;
+  white-space: pre-line;
+}
+.board .chips > * {
+  flex-basis: 90px;
+}
+.board .tri > div {
+  background: #fff7e7;
+  padding: 13px;
+}
+.board figure {
+  margin: 0;
+  flex: 1 1 26%;
+}
+.board figure .duo {
+  width: 100%;
+  animation: none;
+}
+.board section {
+  margin: 24px 0;
+}
+.board nav a {
+  padding: 6px;
+}
+.board #filter {
+  position: sticky;
+  top: 0;
+  background: #f4e5ce;
+  padding: 6px;
+  z-index: 2;
+}
+.board section {
+  scroll-margin: 70px;
+}
+.board .gear .pet {
+  display: flex;
+}
+@media print {
+  .board #filter {
+    display: none;
+  }
+  .board section {
+    break-before: page;
+  }
+  .board .plate,
+  .board .duo,
+  .chips {
+    print-color-adjust: exact;
+  }
+  .board .plate h1 {
+    color: white;
+  }
+  .board details {
+    display: none;
+  }
+}

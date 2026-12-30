@@ -23,30 +23,42 @@ with sync_playwright() as pw:
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,k)
         def fill(k,v): p.locator(f'[data-id="{k}"]').fill(str(v))
         def pick(k,v): p.locator(f'[data-id="{k}"]').select_option(str(v))
-        def state():return json.loads(p.evaluate("localStorage.getItem('numidea.lanterne.48.v1')"))
+        def state():return json.loads(p.evaluate("localStorage.getItem('numidea.lanterne.48.v2')"))
         p.goto(base+'?lang='+lang)
         assert p.locator('html').get_attribute('dir')==('rtl' if lang=='ar' else 'ltr')
         fill('name','Traveler <x>');fill('pet','Miso');click('path1');click('begin')
+        click('line');assert p.locator('.react').count()==1
+        click('ask0');assert not state()['talk']
         fill('notes','PRIVATE')
         click('check');assert state()['step']==0
         for i in range(10):
             click('doc'+str(i))
             if i in (0,2,5):click('pin')
+        click('check');assert state()['step']==0
+        for w,d in enumerate([2,1,3]):
+            click('doc'+str(d));click('ask'+str(w))
         click('check')
         p.reload()
         assert state()['step']==1 and p.locator('textarea').input_value()=='PRIVATE'
         for i in [1,3,4,2,0]:click('event'+str(i))
-        pick('ref',2);click('check')
-        for k,v in [('due',36000),('other',0),('return',1500),('loss',48000)]:fill(k,v)
+        fill('time','09:44');pick('ref',2);click('check')
+        for k,v in [('due',36000),('other',0),('cap',600),('return',1500),('loss',48000)]:fill(k,v)
         click('check');assert state()['step']==2
         fill('loss','١٤١٠٠' if lang=='ar' else 14100);click('check')
-        click('call0');click('check');assert state()['step']==3
-        click('call2');click('call1');pick('cause',1);pick('rule',2)
+        click('call0');assert p.locator('section .notice').count()==0
+        click('check');assert state()['step']==3
+        click('call2');click('call1');pick('counter',1);pick('cause',1);pick('rule',2)
+        for j,pair in enumerate(['FC','ED','DI','CA']):fill('pair'+str(j),pair)
         fill('report','[B] R82 conflicts with [C] R28. Hold until the 36 000 credit matches order 417.')
         click('check');assert state()['step']==4
         click('check');assert state()['step']==4
-        price,dep,disc,fee,short=state()['exam']
-        fill('balance',short);fill('net',price-disc-fee-short);pick('release',int(short>0))
+        case=state()['exam']
+        x=case['bank']+250+case['fee']-case['y']
+        bal=case['price']-case['dep']-case['disc']-x
+        other=case['other']-case['y']
+        fill('hidden',x);fill('balance',bal);fill('second',other)
+        fill('net',case['dep']+x-case['fee'])
+        pick('release',{(True,True):2,(True,False):0,(False,True):1,(False,False):3}[bal==0,other==0])
         click('check');assert state()['step']==5
         with p.expect_download() as dl:click("export")
         data=dl.value.path().read_text()

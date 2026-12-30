@@ -1,0 +1,236 @@
+/* Internal art bible. The game supplies its own assets and every localized line. */
+function renderCourseBoard(data) {
+  const {
+    story,
+    witnesses,
+    docs,
+    radio,
+    badges,
+    titles,
+    events,
+    fields,
+    paths,
+    caseTitles,
+    links,
+    rules,
+    dispatch,
+    pet,
+    t,
+    esc,
+    preview,
+    setup,
+  } = data;
+  setup();
+  const root = document.querySelector("main");
+  root.className = "board";
+  const locales = ["en", "fr", "ar"];
+  let mode = "all";
+  const tri = (x) =>
+    '<div class="tri">' +
+    locales
+      .map(
+        (l, i) =>
+          '<div class="copy ' +
+          l +
+          '" lang="' +
+          l +
+          '" dir="' +
+          (i === 2 ? "rtl" : "ltr") +
+          '"><small>' +
+          l.toUpperCase() +
+          "</small><div>" +
+          esc(x.split("|")[i]) +
+          "</div></div>",
+      )
+      .join("") +
+    "</div>";
+  const spread = (id, title, body) =>
+    '<section id="' +
+    id +
+    '"><small>NUMEDIA LABS &nbsp; / &nbsp; ' +
+    id.toUpperCase() +
+    "</small><h2>" +
+    title +
+    "</h2>" +
+    body +
+    "</section>";
+  const strip = ["Workshop / 11:00", "Van 6 / 11:08", "Close of shift / 17:30"];
+  const art = [
+    "Keep the counter in shadow. A ledger, handset and open shutter establish the shop before any text asks the player to take responsibility.",
+    "Move outside when the decision has a cost. Keep the van at center on phones. The paperwork remains readable in the foreground.",
+    "Use low sun for the second case. The desk stays familiar while the math changes. No evidence is baked into an illustration.",
+  ];
+  const beats = [
+    "Adopt and name a companion. The chosen specialization changes gear. No scores for entry.",
+    "Inspect A–J and interview each witness using the open exhibit. Incorrect evidence opens a different reply. Pin A, C, F. Require all ten reads and all three confirmations.",
+    "Normalize the scanner to office time. Remove a placed event to correct it. Deposit, chat, posted credit, manual flag, loading. R28 and 09:44.",
+    "Separate a receivable from unrecovered cost. Require two order balances, transport, break-even fee and delivery loss. Give feedback on the category that failed.",
+    "Commit a radio instruction. Wrong branches offer a rewind. The successful outcome requires an alternative scenario, cause, new rule, four pairs and a cited memo. Reveal the later failure only after submission.",
+    "Reconstruct a redacted gross credit and two balances. Possible releases are 503, 530, both or neither. Wrong submissions keep the same batch and notes.",
+    "Award once per stage. Local skills are self-reported. Export a static card or print. The hosted snapshot includes alias, pet, path and count only.",
+  ];
+  const stage = (i) =>
+    "<article><small>0" +
+    i +
+    " / " +
+    titles[i].split("|")[0] +
+    "</small><p>" +
+    beats[i] +
+    "</p>" +
+    (story[i]
+      ? [0, 2]
+          .map((k) => "<b>" + story[i][k] + "</b>" + tri(story[i][k + 1]))
+          .join("")
+      : "") +
+    "</article>";
+  const ref = (link, label, why) =>
+    '<article><h3><a target="_blank" rel="noreferrer" href="' +
+    link +
+    '">' +
+    label +
+    " ↗</a></h3><p>" +
+    why +
+    "</p></article>";
+  const plate = (n) => '<div class="plate bg' + n + '"></div>';
+  const gallery = strip
+    .map(
+      (x, i) =>
+        plate(i) + "<article><h3>" + x + "</h3><p>" + art[i] + "</p></article>",
+    )
+    .join("");
+  const cast =
+    '<div class="frames">' +
+    ["Read", "Glance", "Adjust", "Paw up", "Reach", "Pin"]
+      .map(
+        (x, i) =>
+          '<figure><div class="duo" style="background-position:' +
+          (i % 3) * 50 +
+          "% " +
+          Math.floor(i / 3) * 100 +
+          '%"></div><figcaption>0' +
+          (i + 1) +
+          " / " +
+          x +
+          "</figcaption></figure>",
+      )
+      .join("") +
+    "</div>";
+  const witness = (w) =>
+    "<article><h3>" +
+    w[0].split("|")[0] +
+    " / " +
+    String.fromCharCode(65 + w[4]) +
+    "</h3>" +
+    ["Player", "Exhibit matches", "Wrong exhibit"]
+      .map((x, j) => "<b>" + x + "</b>" + tri(w[j + 1]))
+      .join("") +
+    "</article>";
+  const readouts = locales
+    .map(
+      (l) =>
+        '<div class="copy ' +
+        l +
+        '" lang="' +
+        l +
+        '" dir="' +
+        (l === "ar" ? "rtl" : "ltr") +
+        '">' +
+        titles
+          .slice(0, 6)
+          .map(
+            (x, i) =>
+              "<details><summary>" +
+              tFor(x, l) +
+              "</summary><div inert>" +
+              preview(i, l) +
+              "</div></details>",
+          )
+          .join("") +
+        "</div>",
+    )
+    .join("");
+  function tFor(x, l) {
+    return x.split("|")[locales.indexOf(l)];
+  }
+  preview(0, "en");
+  const gear = paths
+    .map((p, i) =>
+      pet({
+        path: i,
+        step: i === 0 ? 2 : i === 1 ? 4 : 5,
+        pet: p.split("|")[0],
+      }),
+    )
+    .join("");
+  root.innerHTML = `<header><strong>THE LANTERN / COURSE 01 &nbsp; • &nbsp; ART & STORY DEPARTMENT</strong><button id="print">Print board</button></header>
+ <div class="plate bg0"><div><strong>FIELD FILE 417 / INTERNAL • SPOILERS</strong><h1>The Missing 48,000 DA</h1></div></div>
+ <nav>${["look", "cast", "script", "interviews", "files", "audit", "sources"].map((n) => '<a href="#' + n + '">' + n.toUpperCase() + "</a>").join("")}</nav>
+ <div class="row" id="filter">${["all", ...locales].map((x) => '<button data-lang="' + x + '">' + x.toUpperCase() + "</button>").join("")} <small>Dialogue & case copy</small></div>
+ ${spread(
+   "look",
+   "01 / A shop at the wrong end of a payment",
+   `<p>It takes a minute to mark a parcel paid and an afternoon to undo it. Frame the player between a noisy shop and a quiet ledger. Let the orange grow warmer as the cost of being wrong becomes clearer.</p>
+ <div class="chips">${["#302119", "#933514", "#c5ad8f", "#f9edda", "#fff6e6"].map((c) => '<div style="border-top:42px solid ' + c + '">' + c + "</div>").join("")}</div>
+ <p>Georgia headlines, Arial reading text and monospaced folios. Keep amounts in isolated left-to-right runs. Always show a text cue with color. The Algerian streetscape is imagined.</p>
+ ${gallery}<a download="bordj.webp" href="bordj.webp">↓ Environment sheet · 1536 × 1024 WebP</a>`,
+ )}
+ ${spread(
+   "cast",
+   "02 / The receipt beat",
+   `<p>Reference · Yasser-Numedia-Full.mp4, 00:03. Keep the tied locs, warm skin, thin glasses, collar headphones and cream work coat. Kūro checks the paper before the humans agree. The learner’s pixel companion has a separate role.</p>
+ ${cast}<div class="scene"><div class="duo react"></div><div><button id="replay">Replay flipbook</button><p>Read 01–02 over 1 s. Reply 02–06 over 1.6 s with a held end pose. Reduced motion uses the final drawing.</p></div></div>
+ <a download="duo.webp" href="duo.webp">↓ Acting sheet · 1536 × 1024 WebP</a><h3>Pet / gear study</h3><div class="gear">${gear}</div>
+ <p>Vector cat · animated blink and tail. Bell at 100 XP, path gear at 200, crown at 400 and sparks at 500. The third badge advances level without a new accessory.</p>
+ ${badges.map(([icon, title, desc]) => "<b>" + icon + " " + title.split("|")[0] + "</b>" + tri(desc)).join("")}`,
+ )}
+ ${spread("script", "03 / Scene order and every exchange", story.map((_, i) => stage(i)).join("") + stage(6))}
+ ${spread("interviews", "04 / Witnesses and consequences", witnesses.map(witness).join("") + radio.map((x, i) => "<article><b>" + ["Release", "Hold", "Return"][i] + "</b>" + tri(x) + "</article>").join(""))}
+ ${spread("files", "05 / Evidence locker", docs.map(([title, body], i) => "<article><b>" + String.fromCharCode(65 + i) + " / " + title.split("|")[0] + "</b>" + tri(body) + "</article>").join("") + "<h3>Cross-examination</h3>" + links.map(([q, ...keys]) => "<article><b>" + keys.join(" or ") + "</b>" + tri(q) + "</article>").join("") + "<h3>In-game copy / sample batch</h3><p>Expand a stage for its field labels, choices and instructions. These are read-only previews.</p>" + readouts)}
+ ${spread(
+   "audit",
+   "06 / Red-team the case",
+   `<article><h3>Control arithmetic</h3><p>417 owes 12 × 4,000 − 12,000 = 36,000 DA. 471 owes 9 × 4,000 − 36,000 = 0. Van loading at 10:02 minus 18 minutes gives 09:44. A return costs 900 + 600 = 1,500. A free collection after a 600 hold charge would tie it. Delivery exposure is 12 × 2,100 + 900 − 12,000 = 14,100.</p>
+ <p>Batch control · cancel 02 with 03. Recover 04 by adding both fees back to the bank deposit and subtracting 01. Only the old 503 deposit enters retained cash outside this batch. Never deduct a merchant fee from customer credit.</p></article>
+ <article><h3>Corrections since the first build</h3><p>Removed the hint that named the three documents. Moved the failure reveal behind submission. Stopped rolling new figures on a wrong answer. Accepted G as well as D for van identity. Separated the v2 assessment from old badge claims. Embedded the image sheets in both offline builds.</p></article>
+ <article><h3>Still open</h3><p>Human pilot required. Observe a novice and an experienced operator independently in each language. Record the first unsupported assumption and time to correct it. If players pass by guessing, ask them to reconstruct a fresh batch aloud. If they fail on wording, repair the prompt before increasing difficulty. Only references and structured responses are scored. No automated assessment of prose or verified identity.</p></article>`,
+ )}
+ ${spread(
+   "sources",
+   "07 / Research and limits",
+   ref(
+     "https://www.poste.dz/uploads/print/presentation_bi_kouli_aman_2024_fr.pdf#page=16",
+     "Algérie Poste · Bi Kouli Aman",
+     "Local context for checking digital transactions. This simulation uses no actual banking interface. Its times, holds, charges and references are invented.",
+   ) +
+     ref(
+       "https://docs.stripe.com/reports/payout-reconciliation",
+       "Stripe · Payout reconciliation",
+       "Reference for matching a payout to a batch and distinguishing gross, fee and net. No assumption that this processor operates the fictional shop.",
+     ) +
+     ref(
+       "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf#page=40",
+       "IES · Organizing Instruction and Study, recommendation 7",
+       "Supports asking for causal explanations. The witness questions, counterfactual and final memo implement that idea. The guide does not validate this game or its badge thresholds.",
+     ) +
+     "<p>Art provenance · newly generated backgrounds and six drawings guided by the approved Numedia video. Ink palette and shot timing are creative decisions. Typography uses system fonts. There is no recorded dialogue or audio track.</p>",
+ )}
+ `;
+  document.querySelector("#filter").onclick = (e) => {
+    if (!e.target.dataset.lang) return;
+    mode = e.target.dataset.lang;
+    root
+      .querySelectorAll(".copy")
+      .forEach(
+        (el) => (el.hidden = mode !== "all" && !el.classList.contains(mode)),
+      );
+    root
+      .querySelectorAll("[data-lang]")
+      .forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === mode));
+  };
+  document.querySelector("[data-lang=all]").click();
+  document.querySelector("#replay").onclick = () => {
+    const el = root.querySelector(".react");
+    el.replaceWith(el.cloneNode());
+  };
+  document.querySelector("#print").onclick = () => window.print();
+}
