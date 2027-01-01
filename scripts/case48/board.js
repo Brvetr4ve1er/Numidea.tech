@@ -1,6 +1,11 @@
 /* Internal art bible. The game supplies its own assets and every localized line. */
 function renderCourseBoard(data) {
   const {
+    lines,
+    requests,
+    claims,
+    endings,
+    challenge,
     story,
     witnesses,
     docs,
@@ -164,7 +169,7 @@ function renderCourseBoard(data) {
     .join("");
   root.innerHTML = `<header><strong>THE LANTERN / COURSE 01 &nbsp; • &nbsp; ART & STORY DEPARTMENT</strong><button id="print">Print board</button></header>
  <div class="plate bg0"><div><strong>FIELD FILE 417 / INTERNAL • SPOILERS</strong><h1>The Missing 48,000 DA</h1></div></div>
- <nav>${["look", "cast", "script", "interviews", "files", "audit", "sources"].map((n) => '<a href="#' + n + '">' + n.toUpperCase() + "</a>").join("")}</nav>
+ <nav>${["look", "cast", "script", "call", "interviews", "files", "audit", "sources"].map((n) => '<a href="#' + n + '">' + n.toUpperCase() + "</a>").join("")}</nav>
  <div class="row" id="filter">${["all", ...locales].map((x) => '<button data-lang="' + x + '">' + x.toUpperCase() + "</button>").join("")} <small>Dialogue & case copy</small></div>
  ${spread(
    "look",
@@ -184,6 +189,19 @@ function renderCourseBoard(data) {
  ${badges.map(([icon, title, desc]) => "<b>" + icon + " " + title.split("|")[0] + "</b>" + tri(desc)).join("")}`,
  )}
  ${spread("script", "03 / Scene order and every exchange", story.map((_, i) => stage(i)).join("") + stage(6))}
+ ${spread(
+   "call",
+   "03B / The second call",
+   `<p>14:10 · After the first hold, let the player decide which speaker to question. The clock stays fixed. The player can inspect all four exhibits before responding. No XP is awarded in practice.</p>
+ <div class="scene"><div class="duo phone"></div><div><button id="ring">Replay pickup</button><p>0–23% ring • 23–41% lift • 41–88% listen and speak • 88–100% hold. The six drawings play in 2.6 seconds. Reduced motion skips to the last frame.</p></div></div>
+ <a href="call.webp" download="call.webp">↓ Phone sheet · 1536 × 1024</a>
+ ${lines.map(([who, line]) => "<article><b>" + who + "</b>" + tri(line) + "</article>").join("")}
+ <h3>New records</h3>${requests.map(([title, copy], i) => "<article><b>" + "KLMN"[i] + "</b>" + tri(title) + tri(copy) + "</article>").join("")}
+ <h3>Three outcomes</h3>${claims.map((claim, i) => "<article>" + tri(claim) + tri(endings[i]) + "</article>").join("")}
+ <h3>Counterfactual</h3>${tri(challenge)}
+ <p>Statement L proves postings. Register N links each reference to an order. K and M cannot replace either record. Subtract only live 417 credits from 36,000. To remove the larger transfer, rebuild from 36,000 using the smaller one only if it remains valid for 417. With 22,000 and 14,000, a cancelled 14,000 leaves 14,000 due in reality and 36,000 in the alternative.</p>
+ <p>Do not infer intent. Samir’s 14:06 observation can be accurate even when the 14:09 correction changes the decision. The new references, registry rules and clock are fictional simulation data.</p>`,
+ )}
  ${spread("interviews", "04 / Witnesses and consequences", witnesses.map(witness).join("") + radio.map((x, i) => "<article><b>" + ["Release", "Hold", "Return"][i] + "</b>" + tri(x) + "</article>").join(""))}
  ${spread("files", "05 / Evidence locker", docs.map(([title, body], i) => "<article><b>" + String.fromCharCode(65 + i) + " / " + title.split("|")[0] + "</b>" + tri(body) + "</article>").join("") + "<h3>Cross-examination</h3>" + links.map(([q, ...keys]) => "<article><b>" + keys.join(" or ") + "</b>" + tri(q) + "</article>").join("") + "<h3>In-game copy / sample batch</h3><p>Expand a stage for its field labels, choices and instructions. These are read-only previews.</p>" + readouts)}
  ${spread(
@@ -228,6 +246,10 @@ function renderCourseBoard(data) {
       .forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === mode));
   };
   document.querySelector("[data-lang=all]").click();
+  document.querySelector("#ring").onclick = () => {
+    const el = root.querySelector(".phone");
+    el.replaceWith(el.cloneNode());
+  };
   document.querySelector("#replay").onclick = () => {
     const el = root.querySelector(".react");
     el.replaceWith(el.cloneNode());

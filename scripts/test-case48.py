@@ -23,7 +23,7 @@ with sync_playwright() as pw:
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,k)
         def fill(k,v): p.locator(f'[data-id="{k}"]').fill(str(v))
         def pick(k,v): p.locator(f'[data-id="{k}"]').select_option(str(v))
-        def state():return json.loads(p.evaluate("localStorage.getItem('numidea.lanterne.48.v2')"))
+        def state():return json.loads(p.evaluate("localStorage.getItem('numidea.lanterne.48.v3')"))
         p.goto(base+'?lang='+lang)
         assert p.locator('html').get_attribute('dir')==('rtl' if lang=='ar' else 'ltr')
         fill('name','Traveler <x>');fill('pet','Miso');click('path1');click('begin')
@@ -50,7 +50,21 @@ with sync_playwright() as pw:
         click('call2');click('call1');pick('counter',1);pick('cause',1);pick('rule',2)
         for j,pair in enumerate(['FC','ED','DI','CA']):fill('pair'+str(j),pair)
         fill('report','[B] R82 conflicts with [C] R28. Hold until the 36 000 credit matches order 417.')
-        click('check');assert state()['step']==4
+        click('check');assert state()['step']==3 and 'hearing' in state()
+        p.reload()
+        def hearing_answer(h):
+            click('voice4');click('proof0');click('proof2');click('proof1');click('proof3')
+            fill('sources','NL')
+            kind,idx=h['kind'],h['target']
+            pick('finding',kind);pick('exclude',idx if kind else 2)
+            valid=[a for j,a in enumerate(h['values']) if not kind or j!=idx]
+            actual=36000-sum(valid)
+            hypothetical=36000-sum(a for a in valid if a<max(h['values']))
+            fill('now',actual);fill('whatIf',9999);pick('action',int(actual==0))
+            click('check');assert state()['step']==3 and state()['hearing']['values']==h['values']
+            fill('whatIf',hypothetical);click('check')
+        hearing_answer(state()['hearing'])
+        assert state()['step']==4
         click('check');assert state()['step']==4
         case=state()['exam']
         x=case['bank']+250+case['fee']-case['y']
@@ -72,6 +86,9 @@ with sync_playwright() as pw:
         assert q.locator('.pass .badge:not(.lock)').count()==5
         assert q.locator('x').count()==0
         assert not q.evaluate('localStorage.length')
+        before=state()
+        click('practice');click('voice2');click('proof0');fill('notes','trial')
+        click('leaveTrial');assert state()==before and p.locator('.pass').count()==1
         click('tab1');click('next');assert state()['step']==5
         assert not errors,errors
         print(lang,width,'PASS')

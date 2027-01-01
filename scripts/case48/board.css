@@ -85,3 +85,11 @@
     display: none;
   }
 }
+.board .duo.phone {
+  animation: answer 2.6s steps(1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .board .duo.phone {
+    animation: none;
+  }
+}

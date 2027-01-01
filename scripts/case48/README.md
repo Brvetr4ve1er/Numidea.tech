@@ -1,8 +1,8 @@
 # Course 01 · investigation production board
 
-From repository root, run `python scripts/case48/build.py`. The default output directory is .tmp/case48. It contains the portable investigation, author board with solutions and the nine preproduction boards. Keep the author files out of the playable site. The two gameplay WebPs are indexed by CSS background position. Preserve both source grids when changing art.
+From repository root, run `python scripts/case48/build.py`. The default output directory is .tmp/case48. It contains the portable investigation, author board with solutions and the nine preproduction boards. Keep the author files out of the playable site. The three gameplay WebPs are indexed by CSS background position. Preserve both source grids when changing art.
 
-Run `python scripts/test-case48.py` with Python Playwright and its Chromium runtime. CHROMIUM can select another installed binary. No network services or actual orders are involved. The test starts a temporary loopback server. The standalone build embeds images and offers a printable or downloadable passport. Hosted copies also support fragment snapshots. The v2 save is separate from v1, whose record is left untouched. Shared v1 cards retain their version.
+Run `python scripts/test-case48.py` with Python Playwright and its Chromium runtime. CHROMIUM can select another installed binary. No network services or actual orders are involved. The test starts a temporary loopback server. The standalone build embeds images and offers a printable or downloadable passport. Hosted copies also support fragment snapshots. V3 has an independent save. Old records stay untouched. V1 and V2 passport links retain their version. Practice mode uses a disposable state and awards nothing. Run `python scripts/case48/build.py .tmp/case48 --case-only` to omit the separate anthology.
 
 ## Repeatable review for each course
 

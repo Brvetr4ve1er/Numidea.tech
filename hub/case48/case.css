@@ -647,3 +647,89 @@ aside textarea {
     color: black;
   }
 }
+nav[hidden] {
+  display: none;
+}
+.practice {
+  margin-top: 10px;
+  text-align: end;
+}
+.practice button {
+  border: 0;
+  background: none;
+  color: #893311;
+  text-decoration: underline;
+}
+.duo.phone {
+  background-image: url(call.webp);
+  background-position: 100% 100%;
+}
+.scene .row {
+  gap: 4px;
+}
+.scene .row button {
+  margin: 0 0 6px;
+  padding: 6px;
+}
+.paper pre {
+  font: 600 clamp(12px, 2.8vw, 17px)/1.8 monospace;
+  white-space: pre-wrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .duo.phone {
+    animation: answer 2.6s steps(1) both;
+  }
+  @keyframes answer {
+    0% {
+      background-position: 0 0;
+    }
+    23% {
+      background-position: 50% 0;
+    }
+    31% {
+      background-position: 100% 0;
+    }
+    41%,
+    67% {
+      background-position: 0 100%;
+    }
+    58%,
+    74% {
+      background-position: 50% 100%;
+    }
+    88%,
+    100% {
+      background-position: 100% 100%;
+    }
+  }
+}
+@media (max-width: 550px) {
+  .scene:has(.phone) {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    align-items: center;
+  }
+  .scene:has(.phone) .phone {
+    width: 100%;
+    align-self: center;
+  }
+  .scene:has(.phone) > div:nth-child(2) {
+    display: contents;
+  }
+  .scene:has(.phone) .phone {
+    grid-row: 1/3;
+  }
+  .scene:has(.phone) .row {
+    grid-column: 1/-1;
+  }
+  .scene:has(.phone) .row button {
+    flex: auto;
+  }
+}
+.practice-exit {
+  align-self: center;
+  text-align: center;
+}
+.scene {
+  scroll-margin-top: 20px;
+}

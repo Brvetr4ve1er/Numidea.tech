@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const main = document.querySelector("main"),
-    key = "numidea.lanterne.48.v2";
+    key = "numidea.lanterne.48.v3";
   const langs = ["en", "fr", "ar"];
   let lang = new URLSearchParams(location.search).get("lang") || "en";
   if (!langs.includes(lang)) lang = "en";
@@ -140,6 +140,7 @@
   }
   panel = s.name && s.pet ? Math.min(6, s.step + 1) : 0;
   function save() {
+    if (practice) return;
     try {
       localStorage.setItem(key, JSON.stringify(s));
     } catch {
@@ -147,7 +148,7 @@
     }
   }
   function snapshot() {
-    return [2, s.name, s.pet, s.path, s.step];
+    return [3, s.name, s.pet, s.path, s.step];
   }
   function decode() {
     shared = null;
@@ -157,7 +158,7 @@
         decodeURIComponent(location.hash.slice(3)),
       );
       if (
-        (v === 1 || v === 2) &&
+        (v === 1 || v === 2 || v === 3) &&
         typeof name === "string" &&
         name.length <= 40 &&
         typeof pet === "string" &&
@@ -318,6 +319,7 @@
   const caseTitles =
     "The Missing 48,000 DA|Les 48 000 DA disparus|لغز الـ 48 ألف دج";
   function scene() {
+    if (trial()) return hearingScene();
     const row = story[panel],
       k = line * 2;
     return `<div class="scene"><div class="duo ${line ? "react" : ""}" role="img" aria-label="Yasser & Kūro"></div><div><strong>${row[k]}</strong><p>${t(row[k + 1])}</p>${btn("line", "→ " + row[2 - k])}</div></div>`;
@@ -454,7 +456,212 @@
     );
   }
 
+  // The shop is fictional. Each variant starts with the same apparent 36,000 DA.
+  const hearingTitle = "The second call|Le deuxième appel|المكالمة الثانية";
+  const lines = [
+    [
+      "Nadia",
+      "I’ve got the parcel. Amari is here. I have until 14:15. What do I tell him?|J’ai le colis. Amari est là. J’ai jusqu’à 14 h 15. Je lui dis quoi ?|الطرد عندي وعماري راه هنا. عندي حتى للزوج وربع. واش نقولّو؟",
+    ],
+    [
+      "Amari",
+      "The first transfer failed. I sent two more. Look, they add up to thirty-six thousand.|Le premier virement a échoué. J’en ai refait deux. Regarde, ça fait trente-six mille.|التحويل الأول ما فاتش. عاودت بعثت زوج. شوف، المجموع ستة وثلاثين ألف.",
+    ],
+    [
+      "Yasser",
+      "I signed the hold. If I’m wrong, he waits. If I’m right and we release it, the shop pays.|C’est moi qui ai bloqué le colis. Si je me trompe, il attend. Si on livre à tort, le magasin paie.|أنا اللي حبست الطرد. إذا غلطت نخليه يستنى، وإذا سلّمنا بالغلط المحل يخلّص.",
+    ],
+    [
+      "Kūro",
+      "Everyone keeps showing me a screen. How many independent records do we have?|Tout le monde me montre un écran. Combien de sources indépendantes on a ?|كل واحد يورّيني شاشة. شحال عندنا من مصدر مستقل؟",
+    ],
+    [
+      "Samir",
+      "I saw two credits at 14:06. Are you saying I read it wrong again?|J’ai vu deux crédits à 14 h 06. Tu dis que je me suis encore trompé ?|شفت زوج دفعات على الزوج وستة. راك تقول عاودت غلطت؟",
+    ],
+  ];
+  const requests = [
+    [
+      "Amari · gallery|Amari · galerie|عماري · الصور",
+      "Both images show “sent”. The receiving account is cropped.|Les deux images indiquent « envoyé ». Le compte bénéficiaire est coupé.|الصورتان تبيّنان «أُرسل». حساب المستفيد مقصوص.",
+    ],
+    [
+      "Merchant · signed statement|Boutique · relevé signé|المتجر · كشف موقّع",
+      "All posted changes since 14:00 through 14:10. Negative rows cancel the referenced credit.|Tous les mouvements comptabilisés de 14 h à 14 h 10. Une ligne négative annule le crédit référencé.|كل القيود من 14:00 إلى 14:10. السطر السالب يلغي الدفعة المشار إليها.",
+    ],
+    [
+      "Nadia · dispatch screen|Nadia · suivi|نادية · شاشة الإرسال",
+      "PAID · entered manually at 09:31. No further status change.|PAYÉ · saisi à la main à 09 h 31. Aucun changement depuis.|مدفوع · تسجيل يدوي عند 09:31. لم تتغير الحالة.",
+    ],
+    [
+      "Till · allocation register|Caisse · affectations|الصندوق · سجل التخصيص",
+      "Each unique reference is reserved for the listed order. A reservation alone does not prove receipt.|Chaque référence est réservée à la commande indiquée. La réservation seule ne prouve pas le paiement.|كل مرجع مخصّص لطلب محدد. التخصيص وحده لا يثبت الاستلام.",
+    ],
+  ];
+  const claims = [
+    "Both credits still count for 417.|Les deux crédits restent acquis à 417.|الدفعتان ما زالتا محسوبتين للطلب 417.",
+    "One credit belongs to a different order.|Un crédit concerne une autre commande.|إحدى الدفعتين تخص طلبًا آخر.",
+    "A later entry cancels one credit.|Une écriture ultérieure annule un crédit.|قيد لاحق ألغى إحدى الدفعتين.",
+  ];
+  const endings = [
+    "Nadia · I checked both references. Amari has his parcel. We nearly asked him to pay twice.|Nadia · Les deux références concordent. Amari a son colis. On a failli le faire payer deux fois.|نادية · تأكدت من المرجعين. عماري دّى الطرد. كدنا نخلّصوه مرتين.",
+    "Nadia · The second order keeps its credit. I’ve held 417 and asked the till to check the allocation with Amari.|Nadia · L’autre commande garde son crédit. Je retiens 417 et la caisse vérifie l’affectation avec Amari.|نادية · الدفعة بقات للطلب الآخر. حبست 417 والصندوق يراجع التخصيص مع عماري.",
+    "Nadia · Samir really saw both credits. The reversal came later. We’ll show Amari the correction before discussing the balance.|Nadia · Samir avait bien vu les deux crédits. L’annulation est venue après. On montre la correction à Amari avant de reparler du solde.|نادية · سمير شاف الدفعتين فعلاً. الإلغاء جا من بعد. نورّيو لعماري التصحيح قبل ما نهدروا على الباقي.",
+  ];
+  const challenge =
+    "Suppose the single larger transfer never happened, including any cancellation of it. How much would 417 still owe?|Si le plus gros des deux virements et son éventuelle annulation n’avaient jamais existé, combien resterait-il à payer sur 417 ?|لو لم يحدث التحويل الأكبر ولا إلغاؤه المحتمل، كم كان سيبقى على الطلب 417؟";
+  const practiceLabel =
+    "Practice the second call|Répéter le deuxième appel|تدريب المكالمة الثانية";
+  let practice = false,
+    held = null;
+  function openHearing(kind = Math.floor(Math.random() * 3)) {
+    const small = (7 + Math.floor(Math.random() * 10)) * 1000;
+    const values =
+      Math.random() < 0.5 ? [small, 36000 - small] : [36000 - small, small];
+    s.hearing = {
+      kind,
+      values,
+      target: Math.floor(Math.random() * 2),
+      opened: [],
+      active: -1,
+      turn: 0,
+      attempts: 0,
+      complete: false,
+    };
+  }
+  const trial = () => panel === 4 && !!s.hearing;
+  const refs = ["K17", "K71"];
+  function receipt(h, i) {
+    const [a, b] = h.values;
+    const order = (n) => (h.kind === 1 && h.target === n ? 4710 : 417);
+    const rows =
+      i === 1
+        ? [
+            "14:03    K17   +" + a,
+            "14:05    K71   +" + b,
+            ...(h.kind === 2
+              ? ["14:09    " + refs[h.target] + "   −" + h.values[h.target]]
+              : []),
+          ]
+        : i === 3
+          ? ["K71   →   № " + order(1), "K17   →   № " + order(0)]
+          : [];
+    return `<article class="paper"><small>${"KLMN"[i]} / ${t(requests[i][0])}</small><p>${t(requests[i][1])}</p>${rows.length ? '<pre dir="ltr">' + rows.join("\n") + "</pre>" : ""}</article>`;
+  }
+  function hearingScene() {
+    const [name, words] = lines[s.hearing.turn];
+    return `<div class="scene"><div class="duo phone" role="img" aria-label="Yasser & Kūro"></div><div><strong>${name} · 14:10</strong><p>${t(words)}</p><div class="row">${lines.map(([who], i) => choice("voice" + i, who, i === s.hearing.turn)).join("")}</div></div></div>`;
+  }
+  function practiceControls() {
+    return `<div class="row">${btn("retryCase", t("Another scenario|Autre scénario|سيناريو آخر"), "go")}${btn("backTrial", t("Back to my case|Retour à ma partie|العودة إلى قضيتي"))}</div>`;
+  }
+  function debrief(h) {
+    const valid = h.values.filter((v, i) => !h.kind || i !== h.target);
+    const alternative = valid.filter((v) => v < Math.max(...h.values));
+    const line = (values) =>
+      '<p dir="ltr">48 000 − 12 000' +
+      values.map((v) => " − " + v).join("") +
+      " = <b>" +
+      values.reduce((due, v) => due - v, 36000) +
+      " DA</b></p>";
+    return (
+      '<article class="paper"><small>' +
+      t("Balance at 14:10|Solde à 14 h 10|المتبقي عند 14:10") +
+      "</small>" +
+      line(valid) +
+      "<small>" +
+      t(
+        "Without the larger transfer|Sans le plus gros virement|دون التحويل الأكبر",
+      ) +
+      "</small>" +
+      line(alternative) +
+      "</article>"
+    );
+  }
+  function hearing() {
+    const h = s.hearing;
+    const lead = `<h2>${t(hearingTitle)}</h2>
+ ${practice ? note("Practice only · no saves or XP|Exercice libre · sans sauvegarde ni XP|تدريب فقط · دون حفظ أو نقاط") : ""}
+ <p>${t("417 costs 48,000 DA. Yesterday’s 12,000 is safe. R82 failed at 14:00. Only posted, uncancelled credits assigned to 417 count. Release immediately if fully paid. Otherwise hold for review.|417 vaut 48 000 DA. Les 12 000 d’hier restent acquis. R82 a échoué à 14 h. Seuls les crédits comptabilisés, non annulés et affectés à 417 comptent. Livrez dès le règlement intégral. Sinon, retenez le colis pour vérification.|قيمة 417 هي 48 ألف دج. دفعة أمس 12 ألف ثابتة. فشل R82 عند 14:00. تُحسب فقط القيود غير الملغاة والمخصصة لـ417. سلّم فور اكتمال الدفع وإلا علّق للمراجعة.")}</p>`;
+    if (h.complete)
+      return (
+        lead +
+        note(endings[h.kind]) +
+        debrief(h) +
+        receipt(h, 1) +
+        receipt(h, 3) +
+        (practice ? practiceControls() : done())
+      );
+    return (
+      lead +
+      `<h3>${t("Which records would you defend?|Quelles pièces défendriez-vous ?|ما الوثائق التي ستدافع عنها؟")}</h3>
+ <div class="files">${requests.map(([title], i) => choice("proof" + i, "KLMN"[i] + " · " + t(title) + (h.opened.includes(i) ? " ✓" : ""), h.active === i)).join("")}</div>
+ ${h.active >= 0 ? receipt(h, h.active) : ""}
+ ${h.opened
+   .filter((i) => i !== h.active)
+   .map(
+     (i) =>
+       "<details><summary>" +
+       "KLMN"[i] +
+       " · " +
+       t(requests[i][0]) +
+       "</summary>" +
+       receipt(h, i) +
+       "</details>",
+   )
+   .join("")}
+ ${field("sources", "Two decisive letters, K–N|Deux lettres décisives, K à N|حرفا الدليلين الحاسمين من K إلى N", s.answers.sources, 6)}
+ ${pick("finding", "What happened?|Que s’est-il passé ?|ماذا حدث؟", claims)}
+ ${pick("exclude", "Which new credit must be excluded from 417?|Quel nouveau crédit faut-il exclure de 417 ?|أي دفعة جديدة يجب استبعادها من 417؟", [...refs, "Neither|Aucun|لا واحدة"])}
+ ${amount("now", "Remaining at 14:10 · DA|Reste à 14 h 10 · DA|الباقي عند 14:10 · دج")}
+ ${amount("whatIf", challenge)}
+ ${pick("action", "Your instruction|Votre instruction|تعليمتك", ["Hold for review|Retenir pour vérification|تعليق للمراجعة", "Release|Livrer|تسليم"])}
+ ${submit()}${practice ? practiceControls() : ""}`
+    );
+  }
+  function defend() {
+    const h = s.hearing,
+      a = s.answers;
+    h.attempts++;
+    if (
+      ![1, 3].every((i) => h.opened.includes(i)) ||
+      (a.sources || "")
+        .toUpperCase()
+        .replace(/[\s,،+]/g, "")
+        .split("")
+        .sort()
+        .join("") !== "LN"
+    )
+      return "Yasser · Show me both receipt and ownership. Which records establish each?|Yasser · Prouve la réception et l’affectation. Quelles pièces établissent chacune ?|ياسر · أثبت الاستلام والتخصيص. أي وثيقة تثبت كل واحد؟";
+    if (
+      a.finding !== String(h.kind) ||
+      a.exclude !== String(h.kind ? h.target : 2)
+    )
+      return "Samir · I checked at 14:06. Compare the final entries with the till before blaming me.|Samir · J’ai vérifié à 14 h 06. Compare la fin du relevé avec la caisse avant de m’accuser.|سمير · شفت على الزوج وستة. قارن آخر القيود بالصندوق قبل ما تلومني.";
+    const due = h.kind ? h.values[h.target] : 0;
+    const smaller = h.values.indexOf(Math.min(...h.values));
+    const hypothetical =
+      36000 - (h.kind && h.target === smaller ? 0 : h.values[smaller]);
+    if (num(a.now) !== String(due) || num(a.whatIf) !== String(hypothetical))
+      return "Kūro · Keep yesterday’s deposit in both timelines. Rebuild each from the remaining entries.|Kūro · Garde l’acompte dans les deux scénarios. Repars des écritures restantes.|كورو · خلّي عربون البارح في الحالتين. عاود احسب بالقيود الباقية.";
+    if (a.action !== String(due ? 0 : 1))
+      return "Nadia · Does your instruction agree with the balance?|Nadia · Ta consigne correspond au solde ?|نادية · القرار يوافق الباقي؟";
+    h.complete = true;
+    return "";
+  }
+
   function verdict() {
+    if (trial())
+      return (
+        hearing() +
+        (!practice
+          ? "<details><summary>" +
+            t("Original handoff|Rapport initial|التقرير الأول") +
+            '</summary><p dir="auto">' +
+            esc(s.answers.report) +
+            "</p></details>"
+          : "")
+      );
     return `<h2>${t("One call to van 6|Un appel au fourgon 6|اتصال واحد بالشاحنة 6")}</h2>
   <p>${t("Protect the stock and minimize avoidable fees. Choose at 11:08.|Protégez le stock en évitant les frais inutiles. Décidez à 11:08.|احمِ المخزون وتجنب التكاليف الزائدة. قرّر عند 11:08.")}</p>
   <div class="row">${["Deliver|Livrer|تسليم", "Hold|Bloquer|تعليق", "Return|Renvoyer|إرجاع"].map((x, i) => choice("call" + i, t(x), s.decision === i)).join("")}</div>
@@ -473,7 +680,7 @@
       )
       .join("");
   function passport(p) {
-    return `<section class="pass"><strong dir="ltr">NUMEDIA LABS / LANTERNE 01 • V${p.v ?? 2}</strong>
+    return `<section class="pass"><strong dir="ltr">NUMEDIA LABS / LANTERNE 01 • V${p.v ?? 3}</strong>
   <h2><bdi>${esc(p.name)}</bdi></h2>${pet(p)}
   <h3>${t("The Missing 48,000 DA|Les 48 000 DA disparus|لغز الـ 48 ألف دج")}</h3>
   <p>${t("Simulated order investigation · self-reported progress, locally scored. Identity and written reasoning unverified.|Enquête simulée · progression déclarée, score local. Identité et raisonnement écrit non vérifiés.|تحقيق محاكى · تقدم مصرّح به وتقييم محلي. لم يتم التحقق من الهوية أو الاستدلال المكتوب.")}</p>
@@ -510,7 +717,11 @@
       if (!eq("loss", 14100))
         return "Use stock cost, outbound only and the retained deposit.|Utilisez le coût du stock, l’aller seul et l’acompte conservé.|استخدم تكلفة المخزون والذهاب فقط واطرح العربون.";
     }
-    if (panel === 4) {
+    if (panel === 4 && trial()) {
+      const message = defend();
+      if (message || practice) return message;
+      newExam();
+    } else if (panel === 4) {
       if (s.decision === null)
         return "Select a radio instruction.|Choisissez une instruction.|اختر تعليمة.";
       if (s.decision !== 1) return radio[s.decision];
@@ -518,14 +729,19 @@
         return "Check the courier terms, Samir’s statement and release policy.|Revoyez les conditions, le vocal et la règle de remise.|راجع شروط الناقل وشهادة سمير وقاعدة التسليم.";
       if (!auditPairs(a))
         return "One or more evidence pairs fail to establish the claim. Recheck the van and reference numbers.|Au moins une paire ne soutient pas la conclusion. Revoyez véhicules et références.|زوج واحد على الأقل لا يدعم الاستنتاج. راجع المركبات والمراجع.";
-      const r = num(a.report || "").toUpperCase();
+      const r = (a.report || "")
+        .toUpperCase()
+        .replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c));
       if (
-        !["[B]", "[C]", "R28", "R82"].every((x) => r.includes(x)) ||
-        !/(^|[^0-9])36000(?![0-9])/.test(r) ||
+        !["[B]", "[C]"].every((x) => r.includes(x)) ||
+        !/\bR28\b/.test(r) ||
+        !/\bR82\b/.test(r) ||
+        !/(^|[^0-9])36[ ,٬\u00a0]?000(?![0-9])/.test(r) ||
         (a.report || "").trim().length < 50
       )
         return "Use at least 50 characters. Cite the chat and ledger in brackets, both IDs and the balance in digits.|50 caractères minimum. Citez chat et relevé entre crochets, les deux références et le solde en chiffres.|اكتب 50 حرفًا على الأقل. اذكر رمزي المحادثة والكشف بين قوسين والمرجعين والرصيد بالأرقام.";
-      newExam();
+      openHearing();
+      return radio[1];
     }
     if (panel === 5) {
       const result = solve(s.exam);
@@ -539,7 +755,7 @@
     reward = panel;
     s.step = panel;
     panel++;
-    return reward === 4 ? radio[1] : "";
+    return reward === 4 ? endings[s.hearing.kind] : "";
   }
   function draw() {
     document.documentElement.lang = lang;
@@ -557,10 +773,13 @@
       main.innerHTML = html + passport(shared);
       return;
     }
-    html += `<div class="banner"><div class="plate bg${panel < 3 ? 0 : panel < 5 ? 1 : 2}"><div><strong dir="ltr">BBA / ${panel < 4 ? "11:00" : panel === 4 ? "11:08" : "17:30"} • № 417</strong><h1>${title}</h1></div></div>${pet(s)}</div>
-  <nav>${titles.map((x, i) => btn("tab" + i, (i > 0 && i <= s.step ? "✓ " : "") + t(x), "", 'aria-pressed="' + (i === panel) + '" ' + (i > 0 && (!s.pet || !s.name || (i === 6 ? s.step === 0 : i > s.step + 1)) ? "disabled" : ""))).join("")}</nav>
+    if (!practice)
+      html +=
+        '<div class="practice">' + btn("practice", t(practiceLabel)) + "</div>";
+    html += `<div class="banner"><div class="plate bg${panel < 3 ? 0 : panel < 5 ? 1 : 2}"><div><strong dir="ltr">BBA / ${panel < 4 ? "11:00" : panel === 4 ? (trial() ? "14:10" : "11:08") : "17:30"} • № 417</strong><h1>${title}</h1></div></div>${practice ? '<div class="practice-exit">' + btn("leaveTrial", t("Exit practice|Quitter l’exercice|مغادرة التدريب")) + "</div>" : pet(s)}</div>
+  <nav ${practice ? "hidden" : ""}>${titles.map((x, i) => btn("tab" + i, (i > 0 && i <= s.step ? "✓ " : "") + t(x), "", 'aria-pressed="' + (i === panel) + '" ' + (i > 0 && (!s.pet || !s.name || (i === 6 ? s.step === 0 : i > s.step + 1)) ? "disabled" : ""))).join("")}</nav>
   ${warning ? note("Storage unavailable. Keep this tab open.|Stockage indisponible. Gardez cet onglet ouvert.|الحفظ غير متاح. أبقِ الصفحة مفتوحة.") : ""}
-  <div role="status">${reward ? '<div class="unlock">' + badges[reward - 1][0] + " " + t(badges[reward - 1][1]) + " · +100 XP · " + esc(s.pet) + " ↑ " + (reward + 1) + "</div>" : ""}${feedback ? note(feedback) : ""}</div>`;
+  <div role="status">${reward ? '<div class="unlock">' + badges[reward - 1][0] + " " + t(badges[reward - 1][1]) + " · +100 XP · " + esc(s.pet) + " ↑ " + (reward + 1) + "</div>" : ""}${feedback ? note(feedback) : ""}${reward === 4 ? debrief(s.hearing) : ""}</div>`;
     if (panel === 6) html += passport(s);
     else
       html += `<div class="layout"><section>${scene()}<small>0${panel} / ${t(titles[panel])}</small>
@@ -568,10 +787,11 @@
   ${[intake, evidence, timeline, accounts, verdict, exam][panel]()}</section>
   <aside>${panel ? area("notes", "Private notebook|Carnet privé|دفتر خاص", s.notes) : ""}
   ${panel >= 2 && panel < 5 ? "<strong>" + t("Case files|Dossier|الملفات") + "</strong>" + docs.map(([x, y], i) => "<details><summary>" + code(i) + " · " + t(x) + '</summary><p style="white-space:pre-line">' + t(y) + "</p></details>").join("") : ""}
-  <h3>${t("Skills|Compétences|المهارات")} · ${s.step}/5</h3>${badgeList(s)}</aside></div>`;
-    main.innerHTML =
-      html +
-      `<details class="noprint"><summary>${t("Local save|Sauvegarde locale|حفظ محلي")}</summary>${btn("reset", t("Erase this run|Effacer la partie|مسح المحاولة"))}</details>`;
+  ${practice ? "" : "<h3>" + t("Skills|Compétences|المهارات") + " · " + s.step + "/5</h3>" + badgeList(s)}</aside></div>`;
+    main.innerHTML = practice
+      ? html
+      : html +
+        `<details class="noprint"><summary>${t("Local save|Sauvegarde locale|حفظ محلي")}</summary>${btn("reset", t("Erase this run|Effacer la partie|مسح المحاولة"))}</details>`;
     if (panel && panel <= s.step)
       main
         .querySelectorAll(
@@ -581,6 +801,11 @@
   }
   if (typeof renderCourseBoard === "function") {
     renderCourseBoard({
+      lines,
+      requests,
+      claims,
+      endings,
+      challenge,
       links,
       story,
       witnesses,
@@ -637,6 +862,31 @@
       old = panel;
     feedback = "";
     reward = 0;
+    const wasTrial = trial();
+    if (a === "practice" || a === "retryCase") {
+      if (!practice) held = { s, panel, line };
+      const prev = practice ? s.hearing.kind : null;
+      practice = true;
+      s = fresh();
+      panel = 4;
+      s.step = 3;
+      openHearing(
+        prev === null
+          ? undefined
+          : (prev + 1 + Math.floor(Math.random() * 2)) % 3,
+      );
+    }
+    if (a === "leaveTrial" || a === "backTrial") {
+      ({ s, panel, line } = held);
+      held = null;
+      practice = false;
+    }
+    if (a.startsWith("voice")) s.hearing.turn = i;
+    if (a.startsWith("proof")) {
+      const h = s.hearing;
+      h.active = i;
+      if (!h.opened.includes(i)) h.opened.push(i);
+    }
     if (a === "export") {
       // Export a script-free, portable card. Never embed storage or freeform case notes.
       const card = main.querySelector(".pass").cloneNode(true);
@@ -729,15 +979,30 @@
     }
     if (panel === 1 && !s.seen.includes(s.doc)) s.seen.push(s.doc);
     if (panel !== old) line = 0;
-    if (!shared) save();
+    if (!shared && a !== "leaveTrial" && a !== "backTrial") save();
     const actor = main.querySelector(".duo");
     draw();
-    if (actor && panel === old) main.querySelector(".duo")?.replaceWith(actor);
+    if (
+      actor &&
+      panel === old &&
+      wasTrial === trial() &&
+      !["retryCase", "practice", "leaveTrial", "backTrial"].includes(a)
+    )
+      main.querySelector(".duo")?.replaceWith(actor);
     if (panel === old)
       main
         .querySelectorAll("aside details")
         .forEach((d, j) => (d.open = !!openFiles[j]));
-    if (a.startsWith("ask"))
+    if (a.startsWith("proof"))
+      main
+        .querySelector("section .paper")
+        ?.scrollIntoView({ block: "nearest" });
+    else if (
+      ["practice", "leaveTrial", "retryCase", "backTrial"].includes(a) ||
+      (practice && s.hearing.complete)
+    )
+      main.querySelector(".scene")?.scrollIntoView();
+    else if (a.startsWith("ask"))
       main
         .querySelector("section .notice")
         ?.scrollIntoView({ block: "nearest" });
