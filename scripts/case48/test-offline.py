@@ -14,7 +14,7 @@ with sync_playwright() as pw:
             errors=[]
             p.on('pageerror',lambda e:errors.append(str(e)))
             lang=['en','fr','ar'][kind]
-            p.goto((out/'Missing-48000-DA-V3.html').as_uri()+'?lang='+lang)
+            p.goto((out/'Missing-48000-DA-V4.html').as_uri()+'?lang='+lang)
             # Fix the random inputs for a small 12,000 and a large 24,000 payment.
             p.evaluate("""([k,i])=>{const v=[(k+.1)/3,.51,.1,(i+.1)/2];Math.random=()=>v.shift()??.5}""",[kind,target])
             p.locator('[data-act=practice]').click()
@@ -31,6 +31,7 @@ with sync_playwright() as pw:
               }
               click('check');
             }""",dict(now=due,whatIf=alt,action=int(due==0),finding=kind,exclude=target if kind else 2,sources='LN'))
+            p.click('[data-act=resume]')
             assert p.locator('section .paper b').all_text_contents()==[str(due)+' DA',str(alt)+' DA'],(kind,target)
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
             p.locator('[data-act=retryCase]').click()
@@ -41,7 +42,7 @@ with sync_playwright() as pw:
             p.close()
     p=b.new_page(offline=True,viewport={'width':360,'height':800})
     p.set_default_timeout(4000)
-    p.goto((out/'Case-417-Moodboard-V3.html').as_uri()+'#call')
+    p.goto((out/'Case-417-Moodboard-V4.html').as_uri()+'#call')
     p.click('#ring')
     p.click('[data-lang=ar]')
     assert p.locator('#call .ar:visible').count()>=18

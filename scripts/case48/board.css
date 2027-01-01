@@ -93,3 +93,16 @@
     animation: none;
   }
 }
+.caststrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+}
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 14px;
+}
+.board .shots .tri {
+  display: block;
+}

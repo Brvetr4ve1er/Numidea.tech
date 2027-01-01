@@ -1,8 +1,8 @@
 # Course 01 · investigation production board
 
-From repository root, run `python scripts/case48/build.py`. The default output directory is .tmp/case48. It contains the portable investigation, author board with solutions and the nine preproduction boards. Keep the author files out of the playable site. The three gameplay WebPs are indexed by CSS background position. Preserve both source grids when changing art.
+From repository root, run `python scripts/case48/build.py`. The default output directory is .tmp/case48. It contains the portable investigation, author board with solutions and the nine preproduction boards. Keep the author files out of the playable site. The five gameplay WebPs are indexed by CSS background position. Preserve all source grids when changing art.
 
-Run `python scripts/test-case48.py` with Python Playwright and its Chromium runtime. CHROMIUM can select another installed binary. No network services or actual orders are involved. The test starts a temporary loopback server. The standalone build embeds images and offers a printable or downloadable passport. Hosted copies also support fragment snapshots. V3 has an independent save. Old records stay untouched. V1 and V2 passport links retain their version. Practice mode uses a disposable state and awards nothing. Run `python scripts/case48/build.py .tmp/case48 --case-only` to omit the separate anthology.
+Run `python scripts/test-case48.py` with Python Playwright and its Chromium runtime. CHROMIUM can select another installed binary. No network services or actual orders are involved. The test starts a temporary loopback server. The standalone build embeds images and offers a printable or downloadable passport. Hosted copies also support fragment snapshots. V4 has an independent save. Old records stay untouched. V1, V2 and V3 passport links retain their version. Practice mode uses a disposable state and awards nothing. Run `python scripts/case48/build.py .tmp/case48 --case-only` to omit the separate anthology.
 
 ## Repeatable review for each course
 
@@ -12,3 +12,12 @@ Run `python scripts/test-case48.py` with Python Playwright and its Chromium runt
 4. Test wrong answers, valid alternatives, rewinds, reloads, reduced motion, Arabic layout, phone width and a fresh-browser passport. A versioned self-report cannot serve as identity verification.
 5. Pilot with humans before claiming difficulty or mastery. Log language, task time, initial interpretation, first unsupported inference, hint usage and a second attempt with new facts. Omit names. Fix ambiguous evidence before adding difficulty. Repeat against the same task and a transfer problem.
 6. For each change record hypothesis, counterexample, correction, regression test and remaining uncertainty. Distinguish a working build from storyboard-only material. The nine follow-on concepts in worlds.js have no assessment implementation here.
+
+
+## V4 desk and shots
+
+Use Enter the desk now for a guest run. The case board stores exhibit IDs independently from their visual positions. Linking two cards fills the active question, replacing any prior link for that question. The Move control swaps physical slots. Drop an exhibit on a witness or present the selected card using their portrait. Ask a follow-up to record their statement. All four supported pairs and the original three pinned documents are required. Review mode leaves these answers locked.
+
+The cast sheet is four columns by three rows. Each witness has a listening, checking, speaking and admitting pose. The outcome sheet is two columns by three rows. The first row and a half cover dispatch and the remaining three shots resolve the second call. A reduced-motion preference switches the cut to its last frame.
+
+After building, run `python scripts/case48/test-offline.py` and `python scripts/case48/test-desk.py`. Both accept a different output directory as the first argument. The desk test requires Chromium touch emulation and covers rapid taps, a physical card swap, witness drag-and-drop, keyboard connection, reload and thread removal. No actual device lab or human learner pilot has been conducted.

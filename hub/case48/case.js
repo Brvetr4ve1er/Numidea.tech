@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const main = document.querySelector("main"),
-    key = "numidea.lanterne.48.v3";
+    key = "numidea.lanterne.48.v4";
   const langs = ["en", "fr", "ar"];
   let lang = new URLSearchParams(location.search).get("lang") || "en";
   if (!langs.includes(lang)) lang = "en";
@@ -110,6 +110,8 @@
     step: 0,
     seen: [],
     pins: [],
+    slots: [0, 3, 5, 7, 4, 1, 8, 2, 6, 9],
+    lead: 0,
     order: [],
     doc: 0,
     notes: "",
@@ -148,7 +150,7 @@
     }
   }
   function snapshot() {
-    return [3, s.name, s.pet, s.path, s.step];
+    return [4, s.name, s.pet, s.path, s.step];
   }
   function decode() {
     shared = null;
@@ -158,7 +160,7 @@
         decodeURIComponent(location.hash.slice(3)),
       );
       if (
-        (v === 1 || v === 2 || v === 3) &&
+        (v === 1 || v === 2 || v === 3 || v === 4) &&
         typeof name === "string" &&
         name.length <= 40 &&
         typeof pet === "string" &&
@@ -211,24 +213,339 @@
       : btn("check", t("Submit findings|Valider|تأكيد النتائج"), "go");
   const code = (i) => String.fromCharCode(65 + i);
   function intake() {
-    return `<h2>${t("The van has already left.|Le fourgon est déjà parti.|غادرت الشاحنة بالفعل.")}</h2>
+    return `${!s.step ? '<div class="lobby">' + witnesses.map(([name], i) => '<div class="face f' + i + '"><b>' + t(name) + "</b></div>").join("") + "</div>" : ""}<h2>${t("The van has already left.|Le fourgon est déjà parti.|غادرت الشاحنة بالفعل.")}</h2>
   <p>${t("Bordj Bou Arréridj, 11:00. A customer says order 417 is paid. Samir agrees. The owner cannot find 48,000 DA in the ledger. You have one radio call before delivery. Time advances only when you choose.|Bordj Bou Arréridj, 11 h. Le client dit avoir payé la commande 417. Samir confirme. Le patron ne retrouve pas les 48 000 DA. Un seul appel avant la livraison. Le temps avance à chaque décision.|برج بوعريريج، الساعة 11:00. يؤكد الزبون وسمير دفع الطلب 417. لم يجد صاحب المتجر مبلغ 48 ألف دج في السجل. لديك اتصال واحد قبل التسليم. الوقت يتقدم بالقرار فقط.")}</p>
   <p class="dim">${t("Simulation · Inspect the files, reconstruct events and defend your decision. Each skill adds 100 XP once. Your companion changes as you progress.|Simulation · Inspectez les pièces, reconstituez les faits et défendez votre décision. Chaque compétence rapporte 100 XP une seule fois. Votre compagnon évolue.|محاكاة · افحص الأدلة ورتّب الوقائع وبرّر قرارك. كل مهارة تمنحك 100 نقطة مرة واحدة ويتطور رفيقك.")}</p>
+  ${!s.step ? btn("quick", t("Enter the desk now|Accéder à l’enquête|ابدأ التحقيق الآن"), "go") + '<p class="dim">' + t("Blank names use Guest and Nox. Edit them here later.|Sans noms, vous jouez avec Invité et Nox. Modifiez-les ici plus tard.|سنستخدم ضيف وNox عند ترك الاسمين فارغين. يمكن تعديلهما لاحقًا.") + "</p>" : ""}
   ${field("name", "Passport alias|Pseudo du passeport|اسم الجواز المستعار", s.name)}
   ${field("pet", "Name your companion|Nom du compagnon|اسم رفيقك", s.pet, 20)}
   <div class="row">${paths.map((x, i) => choice("path" + i, t(x), s.path === i)).join("")}</div>
   <p class="dim">${t("Choose your gear at level 3. All paths earn the same skills.|Votre choix détermine l’équipement au niveau 3. Mêmes compétences pour tous.|اختيارك يحدد العتاد في المستوى الثالث. المهارات واحدة للجميع.")}</p>
   ${btn("begin", t("Open file 417|Ouvrir le dossier 417|فتح الملف 417"), "go")}`;
   }
+  // Exhibit identities stay stable even when a player rearranges the desk.
+  const leads = [
+    "Who owns R28?|À qui appartient R28 ?|لمن يعود R28؟",
+    "Who changed the status?|Qui a changé le statut ?|من غيّر الحالة؟",
+    "The duplicate label|Le double tirage|الملصق المكرر",
+    "The actual balance|Le vrai solde|الرصيد الحقيقي",
+  ];
+  const follow = [
+    [
+      "Did you compare the order IDs?|Tu as comparé les commandes ?|قارنت أرقام الطلبات؟",
+      "The six and the zeros matched. I didn’t open the row until you showed me the statement.|Le six et les zéros correspondaient. Je n’ai ouvert la ligne qu’en voyant ton relevé.|شفت الستة والصفار كيف كيف. ما فتحتش السطر حتى ورّيتني الكشف.",
+    ],
+    [
+      "When did you expect the money to arrive?|Quand devais-tu recevoir la confirmation ?|وقتاش كنت تستنى التأكيد؟",
+      "I expected confirmation after lunch. I sent the picture before the scheduled time.|J’attendais la confirmation après le déjeuner. J’ai envoyé la photo avant l’heure prévue.|كنت نستنى التأكيد بعد الغدا. بعثت الصورة قبل الوقت المبرمج.",
+    ],
+    [
+      "Does the same offset apply to the label?|Même décalage sur l’étiquette ?|حتى الملصق عندو نفس الفرق؟",
+      "No. The loading scan is the only entry I’d correct. The van number on it is reliable.|Non. Je corrigerais seulement l’heure du chargement. Le numéro du fourgon est bon.|لا. صحّح غير ساعة التحميل. رقم الشاحنة صحيح.",
+    ],
+  ];
+  const marks = [
+    "417",
+    "R82",
+    "R28",
+    "10:02",
+    "10:21",
+    "471",
+    "10:56",
+    "× 12",
+    "09:52",
+    "§ 01",
+  ];
+  const moveTip =
+    "Drag a card onto another to answer the selected question, or select a card and press Connect. Show a card to a witness, then ask a follow-up to record their statement.|Glissez une pièce sur une autre pour répondre à la question, ou sélectionnez une pièce puis Relier. Présentez une pièce à un témoin puis relancez-le pour consigner sa réponse.|اسحب وثيقة فوق أخرى للإجابة عن السؤال، أو اختر وثيقة واضغط ربط. اعرضها على شاهد واطرح سؤال المتابعة لتسجيل الشهادة.";
+  let pending = null,
+    moveMode = false,
+    drag = null,
+    cut = null;
+  function collect(i) {
+    s.doc = i;
+    s.reply = null;
+    if (!s.seen.includes(i)) s.seen.push(i);
+  }
+  function desk() {
+    const i = s.doc,
+      q = s.lead,
+      review = s.step > 0;
+    const count = links.filter((_, j) => s.answers["pair" + j]).length;
+    return `<div class="casebar"><strong>№ 417 / ${t("Evidence desk|Table d’enquête|مكتب التحقيق")}</strong><span>${t("Read|Lus|قراءة")} ${s.seen.length}/10 · ${t("Statements|Témoignages|شهادات")} ${s.talk.length}/3 · ${t("Links|Liens|روابط")} ${count}/4</span></div>
+ <div class="deskgrid"><div>
+ <div class="leadnav">${leads.map((label, j) => choice("lead" + j, `<b>0${j + 1} ${esc(s.answers["pair" + j] || "··")}</b> ${t(label)}`, j === q)).join("")}</div>
+ <div class="leadtext">${t(links[q][0])}</div>
+ <div class="felt" dir="ltr"><svg class="yarn" aria-hidden="true"></svg>
+ ${s.slots
+   .map(
+     (
+       j,
+     ) => `<button type="button" data-act="doc${j}" data-card="${j}" class="slip s${j}" aria-pressed="${i === j}" ${pending === j ? 'data-from="1"' : ""}>
+ <span class="tack"></span><b>${code(j)} <i>${s.pins.includes(j) ? "◆" : ""}${s.seen.includes(j) ? "✓" : ""}</i></b><span class="mark">${marks[j]}</span><span dir="auto">${t(docs[j][0])}</span></button>`,
+   )
+   .join("")}</div>
+ ${
+   review
+     ? ""
+     : `<div class="tools row">${btn("connect", pending === null ? t("Connect|Relier|ربط") + " · " + code(i) : code(pending) + " → " + t("Pick another|Autre pièce|اختر الثانية"), "go")}${choice("arrange", t("Move|Déplacer|نقل"), moveMode)}${btn("unlink", t("Cut thread|Couper le fil|قطع الخيط"), " ", s.answers["pair" + q] ? "" : "disabled")}</div>
+ <p role="status" class="tip">${t(moveMode ? "Drop one card on another to swap their places.|Glissez une fiche sur une autre pour échanger leurs places.|اسحب بطاقة فوق أخرى لتبديل مكانيهما." : moveTip)}</p>`
+ }
+ <div class="suspects">${witnesses.map(([who], j) => btn("ask" + j, `<span class="face f${j}"></span><b>${t(who)} ${s.talk.includes(j) ? "✓" : ""}</b>`, "person", 'data-person="' + j + '"')).join("")}</div>
+ </div><div class="reader">
+ <article class="paper"><small>${code(i)} / ${t(docs[i][0])}</small><p dir="auto">${t(docs[i][1])}</p>
+ ${review ? "" : btn("pin", t(s.pins.includes(i) ? "Unpin|Détacher|إلغاء التثبيت" : "◆ Pin|◆ Épingler|◆ تثبيت"))}</article>
+ <div class="tray" data-tray="1"><strong>${t("Case file|Dossier|ملف القضية")} · ${s.pins.length}/3</strong><p>${t("Pin three originals proving the price, payments and owner of the matching credit.|Épinglez trois originaux établissant le prix, les paiements et l’affectation du crédit.|ثبّت ثلاث وثائق أصلية تثبت السعر والدفعات ولمن يعود المبلغ.")}</p>
+ <div class="row">${s.pins.map((j) => btn("file" + j, code(j) + " · " + marks[j])).join("")}</div></div>
+ ${s.talk.map((j) => "<details><summary>" + t(witnesses[j][0]) + "</summary>" + t(witnesses[j][2]) + "<p>" + t(follow[j][1]) + "</p></details>").join("")}
+ <div class="row">${submit()}</div>
+ </div></div>`;
+  }
+  function wire() {
+    const board = main.querySelector(".felt");
+    if (!board) return;
+    const rect = board.getBoundingClientRect();
+    const point = (c) => {
+      const el = board.querySelector(
+        '[data-card="' + (c.charCodeAt(0) - 65) + '"] .tack',
+      );
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return [
+        r.left + r.width / 2 - rect.left,
+        r.top + r.height / 2 - rect.top,
+      ];
+    };
+    const yarn = board.querySelector(".yarn");
+    yarn.innerHTML = links
+      .map((_, j) => {
+        const pair = s.answers["pair" + j];
+        if (!/^[A-J]{2}$/.test(pair || "")) return "";
+        const [x, y] = point(pair[0]),
+          [u, v] = point(pair[1]);
+        const bend = (j % 2 ? -1 : 1) * (24 + 9 * j);
+        return `<path d="M${x},${y} Q${(x + u) / 2},${(y + v) / 2 + bend} ${u},${v}" class="${j === s.lead ? "current" : ""}"/>`;
+      })
+      .join("");
+  }
+  function joinPair(a, b) {
+    if (a === b || s.step > 0) return;
+    if (moveMode) {
+      const i = s.slots.indexOf(a),
+        j = s.slots.indexOf(b);
+      [s.slots[i], s.slots[j]] = [b, a];
+    } else {
+      s.answers["pair" + s.lead] = [code(a), code(b)].sort().join("");
+      collect(b);
+    }
+    pending = null;
+  }
+  function deskClick(a, i) {
+    if (a.startsWith("lead")) {
+      s.lead = i;
+      pending = null;
+      moveMode = false;
+    }
+    if (a === "unlink") {
+      delete s.answers["pair" + s.lead];
+      pending = null;
+    }
+    if (a === "connect") {
+      pending = pending === null ? s.doc : null;
+      moveMode = false;
+    }
+    if (a === "arrange") {
+      moveMode = !moveMode;
+      pending = moveMode ? s.doc : null;
+    }
+    if (a.startsWith("doc") || a.startsWith("file")) {
+      if (pending !== null && pending !== i) {
+        joinPair(pending, i);
+        moveMode = false;
+      } else {
+        collect(i);
+        pending = null;
+        moveMode = false;
+      }
+    }
+  }
+  function installDesk() {
+    // A kinetic drag can suppress the next synthetic mouse click. For a stationary
+    // single-finger tap on a desk control use the same action as the keyboard.
+    let tap = null;
+    document.addEventListener(
+      "touchstart",
+      (e) => {
+        const b = e.target.closest(
+          ".desk button:not([data-card]),.theatre button",
+        );
+        tap =
+          b && e.touches.length === 1
+            ? { b, x: e.touches[0].clientX, y: e.touches[0].clientY }
+            : null;
+      },
+      { passive: true },
+    );
+    document.addEventListener("touchcancel", () => (tap = null));
+    document.addEventListener(
+      "touchend",
+      (e) => {
+        const start = tap;
+        tap = null;
+        if (!start || e.touches.length || !e.cancelable || !start.b.isConnected)
+          return;
+        const { clientX: x, clientY: y } = e.changedTouches[0];
+        if (
+          Math.hypot(x - start.x, y - start.y) > 7 ||
+          !start.b.contains(document.elementFromPoint(x, y))
+        )
+          return;
+        e.preventDefault();
+        start.b.click();
+      },
+      { passive: false },
+    );
+    window.addEventListener("resize", wire);
+    if (window.ResizeObserver) new ResizeObserver(wire).observe(main);
+    const clearDrag = () => {
+      if (!drag) return;
+      drag.ghost?.remove();
+      main
+        .querySelectorAll(".over,.lifted")
+        .forEach((e) => e.classList.remove("over", "lifted"));
+      drag = null;
+    };
+    function target(e) {
+      return document
+        .elementFromPoint(e.clientX, e.clientY)
+        ?.closest("[data-card],[data-person],[data-tray]");
+    }
+    main.addEventListener("pointerdown", (e) => {
+      const el = e.target.closest("[data-card]");
+      if (!el || s.step > 0 || drag || e.button !== 0) return;
+      drag = {
+        el,
+        id: e.pointerId,
+        i: +el.dataset.card,
+        x: e.clientX,
+        y: e.clientY,
+      };
+      el.setPointerCapture(e.pointerId);
+    });
+    main.addEventListener("pointermove", (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      if (!drag.ghost) {
+        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 7) return;
+        drag.ghost = drag.el.cloneNode(true);
+        drag.ghost.classList.add("floating");
+        drag.ghost.removeAttribute("data-act");
+        drag.ghost.setAttribute("aria-hidden", "true");
+        drag.el.classList.add("lifted");
+        document.body.append(drag.ghost);
+      }
+      drag.ghost.style.left = e.clientX + "px";
+      drag.ghost.style.top = e.clientY + "px";
+      main.querySelector(".over")?.classList.remove("over");
+      target(e)?.classList.add("over");
+    });
+    main.addEventListener("pointerup", (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      if (!drag.ghost) {
+        clearDrag();
+        return;
+      }
+      const zone = target(e),
+        from = drag.i;
+      clearDrag();
+      e.preventDefault();
+      // Redraw detaches the captured element so the synthetic click cannot open a second exhibit.
+      collect(from);
+      pending = null;
+      if (zone?.hasAttribute("data-card")) joinPair(from, +zone.dataset.card);
+      moveMode = false;
+      const act = zone?.hasAttribute("data-person")
+        ? "ask" + zone.dataset.person
+        : zone?.hasAttribute("data-tray") && !s.pins.includes(from)
+          ? "pin"
+          : "";
+      save();
+      draw();
+      if (act) main.querySelector('[data-act="' + act + '"]')?.click();
+    });
+    for (const k of ["pointercancel", "lostpointercapture"])
+      main.addEventListener(k, clearDrag);
+  }
+  function popup(markup) {
+    const dlg = document.createElement("dialog");
+    dlg.className = "theatre";
+    dlg.innerHTML = markup;
+    document.body.append(dlg);
+    dlg.addEventListener("close", () => dlg.remove(), { once: true });
+    dlg.showModal();
+    return dlg;
+  }
+  function interrogate(j, ok) {
+    const w = witnesses[j];
+    const dlg =
+      popup(`<div class="interview"><div role="img" aria-label="${t(w[0])}" class="face f${j} acting ${ok ? "admit" : "doubt"}"></div>
+ <div class="speech"><small>${t("Exhibit|Pièce|وثيقة")} ${code(s.doc)} · ${t(docs[s.doc][0])}</small><h2>${t(w[0])}</h2><b>${t(w[1])}</b><p aria-live="polite">${t(w[ok ? 2 : 3])}</p>
+ ${ok ? btn("press", t(follow[j][0]), "go") : ""}
+ ${btn("exit", t("Back to desk|Retour au bureau|العودة للمكتب"))}</div></div>`);
+    dlg.setAttribute("aria-label", t(w[0]));
+    dlg.addEventListener(
+      "close",
+      () =>
+        main
+          .querySelector('[data-act="ask' + j + '"]')
+          ?.focus({ preventScroll: true }),
+      { once: true },
+    );
+    dlg.onclick = (e) => {
+      const a = e.target.closest("button")?.dataset.act;
+      if (a === "exit") dlg.close();
+      if (a === "press") {
+        if (!s.talk.includes(j)) {
+          s.talk.push(j);
+          save();
+          draw();
+        }
+
+        dlg.querySelector("b").textContent = t(follow[j][0]);
+        dlg.querySelector("p").textContent = t(follow[j][1]);
+        dlg.querySelector("[data-act=press]").remove();
+        const face = dlg.querySelector(".face");
+        face.replaceWith(face.cloneNode());
+        dlg.querySelector("button").focus();
+      }
+    };
+  }
+  const cutTitles = [
+    "Gone too soon|Parti trop tôt|تسليم مبكر",
+    "The hold|En attente|تعليق التسليم",
+    "Return to sender|Retour à l’atelier|العودة للورشة",
+    "Released|Remis au client|تم التسليم",
+    "Two orders|Deux commandes|طلبان",
+    "Reversal|Contre-passation|عكس القيد",
+  ];
+  function playCut(n) {
+    const caption = n < 3 ? radio[n] : endings[n - 3];
+    const dlg =
+      popup(`<div class="reel"><div class="film"><div class="establish plate bg1"></div><div class="still shot${n}"></div><b dir="ltr">BBA &nbsp; / &nbsp; ${["11:15", "11:08", "11:08", "14:10", "14:10", "14:10"][n]} &nbsp; • &nbsp; 417</b></div>
+ <div class="credits"><h2>${t(cutTitles[n])}</h2><p>${t(caption)}</p><div class="row">${btn("resume", t(n === 0 || n === 2 ? "Rewind|Revenir en arrière|إعادة القرار" : "Continue|Continuer|متابعة"), "go")}${btn("again", t("Replay|Revoir|إعادة المشهد"))}</div></div></div>`);
+    dlg.setAttribute("aria-label", t(cutTitles[n]));
+    dlg.onclick = (e) => {
+      const a = e.target.closest("button")?.dataset.act;
+      if (a === "resume") dlg.close();
+      if (a === "again") {
+        const reel = dlg.querySelector(".reel");
+        reel.replaceWith(reel.cloneNode(true));
+        dlg.querySelector("[data-act=again]").focus({ preventScroll: true });
+      }
+    };
+  }
+
   function evidence() {
-    const i = s.doc;
-    return `<h2>${t("Which two orders overlap?|Quelles commandes se croisent ?|ما الطلبان المتداخلان؟")}</h2>
-  <p>${t("Read ten files and obtain three witness statements. Pin exactly three original records that establish the price of 417, the credits received and who owns the matching amount.|Lisez dix pièces et obtenez trois témoignages. Épinglez trois originaux établissant le prix de 417, les crédits reçus et le destinataire du montant identique.|اقرأ الملفات العشرة واجمع ثلاث شهادات. ثبّت ثلاث وثائق أصلية تحدد سعر 417 والدفعات المستلمة ولأي طلب يعود المبلغ المطابق.")}</p>
-  <div class="files">${docs.map(([x], j) => choice("doc" + j, `<small>${code(j)} ${s.seen.includes(j) ? "✓" : ""} ${s.pins.includes(j) ? "◆" : ""}</small>${t(x)}`, i === j)).join("")}</div>
-  <article class="paper"><small>№ ${code(i)} / ${t(docs[i][0])}</small><p>${t(docs[i][1])}</p>
-  ${btn("pin", t(s.pins.includes(i) ? "Unpin|Détacher|إلغاء التثبيت" : "◆ Pin|◆ Épingler|◆ تثبيت"))}</article>${question()}<br>
-  <div class="row">${submit()} <strong>${s.seen.length}/10 · ◆ ${s.pins.map(code).join(" ")}</strong></div>
-  ${hint("A statement describes what someone believes. A posted entry identifies what the shop recorded. Look for an independent document tying it to an order.|Un témoignage décrit une conviction. Une écriture indique ce que le magasin a enregistré. Cherchez une pièce indépendante qui la relie à une commande.|الشهادة تنقل اعتقادًا. القيد يبيّن ما سجله المتجر. ابحث عن وثيقة مستقلة تربطه بطلب.")}`;
+    return desk();
   }
   const events = [
     "Parcel loaded|Chargement|تحميل الطرد",
@@ -323,12 +640,6 @@
     const row = story[panel],
       k = line * 2;
     return `<div class="scene"><div class="duo ${line ? "react" : ""}" role="img" aria-label="Yasser & Kūro"></div><div><strong>${row[k]}</strong><p>${t(row[k + 1])}</p>${btn("line", "→ " + row[2 - k])}</div></div>`;
-  }
-  function question() {
-    return `<h3>${t("Show a witness the open file|Présenter la pièce ouverte|اعرض الوثيقة المفتوحة")}</h3>
- <div class="row">${witnesses.map(([name, q], j) => btn("ask" + j, (s.talk.includes(j) ? "✓ " : "") + t(name) + " · " + t(q))).join("")}</div>
- ${s.reply ? note(witnesses[s.reply[0]][s.reply[1]]) : ""}
- ${s.talk.map((j) => "<details><summary>" + t(witnesses[j][0]) + "</summary>" + t(witnesses[j][2]) + "</details>").join("")}`;
   }
   const clock =
     "Van scanner time in office time · HH:MM|Chargement à l’heure du bureau · HH:MM|التحميل بتوقيت المكتب · HH:MM";
@@ -429,18 +740,22 @@
   ];
   function matrix() {
     return (
-      "<h3>" +
+      "<details><summary>" +
       t(
-        "Test the competing explanations|Confronter les hypothèses|اختبر الفرضيات المتنافسة",
+        "Review the four links|Revoir les quatre liens|مراجعة الروابط الأربعة",
       ) +
-      "</h3><p>" +
-      t(
-        "For each claim, enter two exhibit letters in either order, e.g. AB.|Pour chaque point, saisissez deux lettres dans un ordre libre, ex. AB.|لكل عبارة أدخل حرفي وثيقتين بأي ترتيب مثل AB.",
-      ) +
-      "</p>" +
-      links
-        .map(([q], i) => field("pair" + i, q, s.answers["pair" + i], 6))
-        .join("")
+      "</summary>" +
+      leads
+        .map(
+          (x, i) =>
+            "<p>" +
+            t(x) +
+            " · <bdi>" +
+            esc(s.answers["pair" + i]) +
+            "</bdi></p>",
+        )
+        .join("") +
+      "</details>"
     );
   }
   function auditPairs(a) {
@@ -680,7 +995,7 @@
       )
       .join("");
   function passport(p) {
-    return `<section class="pass"><strong dir="ltr">NUMEDIA LABS / LANTERNE 01 • V${p.v ?? 3}</strong>
+    return `<section class="pass"><strong dir="ltr">NUMEDIA LABS / LANTERNE 01 • V${p.v ?? 4}</strong>
   <h2><bdi>${esc(p.name)}</bdi></h2>${pet(p)}
   <h3>${t("The Missing 48,000 DA|Les 48 000 DA disparus|لغز الـ 48 ألف دج")}</h3>
   <p>${t("Simulated order investigation · self-reported progress, locally scored. Identity and written reasoning unverified.|Enquête simulée · progression déclarée, score local. Identité et raisonnement écrit non vérifiés.|تحقيق محاكى · تقدم مصرّح به وتقييم محلي. لم يتم التحقق من الهوية أو الاستدلال المكتوب.")}</p>
@@ -717,14 +1032,24 @@
       if (!eq("loss", 14100))
         return "Use stock cost, outbound only and the retained deposit.|Utilisez le coût du stock, l’aller seul et l’acompte conservé.|استخدم تكلفة المخزون والذهاب فقط واطرح العربون.";
     }
+    if (panel === 1 && !auditPairs(a)) {
+      s.lead = links.findIndex(
+        ([, ...keys], j) => !keys.includes(a["pair" + j]),
+      );
+      return "Check the highlighted question. Your two records must support the same conclusion.|Revoyez la question sélectionnée. Les deux pièces doivent soutenir la même conclusion.|راجع السؤال المحدد. يجب أن تدعم الوثيقتان الاستنتاج نفسه.";
+    }
     if (panel === 4 && trial()) {
       const message = defend();
+      if (!message) cut = 3 + s.hearing.kind;
       if (message || practice) return message;
       newExam();
     } else if (panel === 4) {
       if (s.decision === null)
         return "Select a radio instruction.|Choisissez une instruction.|اختر تعليمة.";
-      if (s.decision !== 1) return radio[s.decision];
+      if (s.decision !== 1) {
+        cut = s.decision;
+        return radio[s.decision];
+      }
       if (a.counter !== "1" || a.cause !== "1" || a.rule !== "2")
         return "Check the courier terms, Samir’s statement and release policy.|Revoyez les conditions, le vocal et la règle de remise.|راجع شروط الناقل وشهادة سمير وقاعدة التسليم.";
       if (!auditPairs(a))
@@ -740,6 +1065,7 @@
         (a.report || "").trim().length < 50
       )
         return "Use at least 50 characters. Cite the chat and ledger in brackets, both IDs and the balance in digits.|50 caractères minimum. Citez chat et relevé entre crochets, les deux références et le solde en chiffres.|اكتب 50 حرفًا على الأقل. اذكر رمزي المحادثة والكشف بين قوسين والمرجعين والرصيد بالأرقام.";
+      cut = 1;
       openHearing();
       return radio[1];
     }
@@ -758,6 +1084,7 @@
     return reward === 4 ? endings[s.hearing.kind] : "";
   }
   function draw() {
+    main.classList.remove("investigating");
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     const title = t(caseTitles);
@@ -780,7 +1107,15 @@
   <nav ${practice ? "hidden" : ""}>${titles.map((x, i) => btn("tab" + i, (i > 0 && i <= s.step ? "✓ " : "") + t(x), "", 'aria-pressed="' + (i === panel) + '" ' + (i > 0 && (!s.pet || !s.name || (i === 6 ? s.step === 0 : i > s.step + 1)) ? "disabled" : ""))).join("")}</nav>
   ${warning ? note("Storage unavailable. Keep this tab open.|Stockage indisponible. Gardez cet onglet ouvert.|الحفظ غير متاح. أبقِ الصفحة مفتوحة.") : ""}
   <div role="status">${reward ? '<div class="unlock">' + badges[reward - 1][0] + " " + t(badges[reward - 1][1]) + " · +100 XP · " + esc(s.pet) + " ↑ " + (reward + 1) + "</div>" : ""}${feedback ? note(feedback) : ""}${reward === 4 ? debrief(s.hearing) : ""}</div>`;
-    if (panel === 6) html += passport(s);
+    if (panel === 1)
+      html +=
+        '<section class="desk">' +
+        desk() +
+        '</section><div class="below">' +
+        scene() +
+        area("notes", "Private notebook|Carnet privé|دفتر خاص", s.notes) +
+        "</div>";
+    else if (panel === 6) html += passport(s);
     else
       html += `<div class="layout"><section>${scene()}<small>0${panel} / ${t(titles[panel])}</small>
   ${panel > 0 && panel <= s.step ? note("Completed · review only|Validé · lecture seule|اكتمل · للمراجعة فقط") : ""}
@@ -792,15 +1127,21 @@
       ? html
       : html +
         `<details class="noprint"><summary>${t("Local save|Sauvegarde locale|حفظ محلي")}</summary>${btn("reset", t("Erase this run|Effacer la partie|مسح المحاولة"))}</details>`;
+    main.classList.toggle("investigating", panel === 1);
+    if (panel === 1) wire();
     if (panel && panel <= s.step)
       main
         .querySelectorAll(
-          'section input,section select,section textarea,section button:not([data-act="line"]):not([data-act="next"]):not([data-act^="doc"])',
+          'section input,section select,section textarea,section button:not([data-act="line"]):not([data-act="next"]):not([data-act^="doc"]):not([data-act^="lead"]):not([data-act^="ask"])',
         )
         .forEach((e) => (e.disabled = true));
   }
   if (typeof renderCourseBoard === "function") {
     renderCourseBoard({
+      follow,
+      leads,
+      cutTitles,
+      moveTip,
       lines,
       requests,
       claims,
@@ -839,6 +1180,7 @@
     });
     return;
   }
+  installDesk();
   main.addEventListener("input", (e) => {
     const k = e.target.dataset.id;
     if (!k) return;
@@ -935,6 +1277,11 @@
     if (a.startsWith("lang")) lang = langs[i];
     if (a.startsWith("path")) s.path = i;
     if (a.startsWith("tab")) panel = i;
+    if (a === "quick") {
+      s.name = s.name.trim() || t("Guest|Invité|ضيف");
+      s.pet = s.pet.trim() || "Nox";
+      panel = 1;
+    }
     if (a === "begin") {
       s.name = s.name.trim();
       s.pet = s.pet.trim();
@@ -948,13 +1295,14 @@
       main.querySelector('[data-act="line"]').focus({ preventScroll: true });
       return;
     }
-    if (a.startsWith("doc")) {
-      s.doc = i;
-      s.reply = null;
+    if (panel === 1) deskClick(a, i);
+    if (panel !== old) {
+      pending = null;
+      moveMode = false;
     }
     if (a.startsWith("ask") && panel === 1) {
       const matched = s.doc === witnesses[i][4];
-      if (matched && !s.talk.includes(i)) s.talk.push(i);
+
       s.reply = [i, matched ? 2 : 3];
     }
     if (a === "pin") {
@@ -978,7 +1326,11 @@
       panel = 0;
     }
     if (panel === 1 && !s.seen.includes(s.doc)) s.seen.push(s.doc);
-    if (panel !== old) line = 0;
+    if (panel !== old) {
+      line = 0;
+      pending = null;
+      moveMode = false;
+    }
     if (!shared && a !== "leaveTrial" && a !== "backTrial") save();
     const actor = main.querySelector(".duo");
     draw();
@@ -993,7 +1345,20 @@
       main
         .querySelectorAll("aside details")
         .forEach((d, j) => (d.open = !!openFiles[j]));
-    if (a.startsWith("proof"))
+    if (cut !== null) {
+      const n = cut;
+      cut = null;
+      if (!practice) main.querySelector("[role=status]")?.scrollIntoView();
+      playCut(n);
+      if (practice)
+        document
+          .querySelector("dialog[open]")
+          .addEventListener(
+            "close",
+            () => main.querySelector(".scene")?.scrollIntoView(),
+            { once: true },
+          );
+    } else if (a.startsWith("proof"))
       main
         .querySelector("section .paper")
         ?.scrollIntoView({ block: "nearest" });
@@ -1002,11 +1367,15 @@
       (practice && s.hearing.complete)
     )
       main.querySelector(".scene")?.scrollIntoView();
-    else if (a.startsWith("ask"))
-      main
-        .querySelector("section .notice")
-        ?.scrollIntoView({ block: "nearest" });
-    else if (a.startsWith("doc"))
+    else if (a.startsWith("ask") && panel === 1)
+      interrogate(i, s.reply[1] === 2);
+    else if (
+      a.startsWith("doc") &&
+      panel === 1 &&
+      matchMedia("(max-width:800px)").matches &&
+      !s.answers["pair" + s.lead] &&
+      !pending
+    )
       main.querySelector(".paper")?.scrollIntoView({ block: "nearest" });
     else if (panel !== old || feedback)
       main.querySelector(feedback ? "[role=status]" : "nav")?.scrollIntoView();

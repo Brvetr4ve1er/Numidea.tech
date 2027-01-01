@@ -1,6 +1,10 @@
 /* Internal art bible. The game supplies its own assets and every localized line. */
 function renderCourseBoard(data) {
   const {
+    follow,
+    leads,
+    cutTitles,
+    moveTip,
     lines,
     requests,
     claims,
@@ -67,7 +71,7 @@ function renderCourseBoard(data) {
   ];
   const beats = [
     "Adopt and name a companion. The chosen specialization changes gear. No scores for entry.",
-    "Inspect A–J and interview each witness using the open exhibit. Incorrect evidence opens a different reply. Pin A, C, F. Require all ten reads and all three confirmations.",
+    "Inspect A–J and interview each witness using the open exhibit. Incorrect evidence opens a different reply. Pin A, C, F. Require all ten reads, three follow-ups and the four supported links.",
     "Normalize the scanner to office time. Remove a placed event to correct it. Deposit, chat, posted credit, manual flag, loading. R28 and 09:44.",
     "Separate a receivable from unrecovered cost. Require two order balances, transport, break-even fee and delivery loss. Give feedback on the category that failed.",
     "Commit a radio instruction. Wrong branches offer a rewind. The successful outcome requires an alternative scenario, cause, new rule, four pairs and a cited memo. Reveal the later failure only after submission.",
@@ -169,7 +173,7 @@ function renderCourseBoard(data) {
     .join("");
   root.innerHTML = `<header><strong>THE LANTERN / COURSE 01 &nbsp; • &nbsp; ART & STORY DEPARTMENT</strong><button id="print">Print board</button></header>
  <div class="plate bg0"><div><strong>FIELD FILE 417 / INTERNAL • SPOILERS</strong><h1>The Missing 48,000 DA</h1></div></div>
- <nav>${["look", "cast", "script", "call", "interviews", "files", "audit", "sources"].map((n) => '<a href="#' + n + '">' + n.toUpperCase() + "</a>").join("")}</nav>
+ <nav>${["look", "cast", "script", "desk", "call", "interviews", "files", "audit", "sources"].map((n) => '<a href="#' + n + '">' + n.toUpperCase() + "</a>").join("")}</nav>
  <div class="row" id="filter">${["all", ...locales].map((x) => '<button data-lang="' + x + '">' + x.toUpperCase() + "</button>").join("")} <small>Dialogue & case copy</small></div>
  ${spread(
    "look",
@@ -202,7 +206,19 @@ function renderCourseBoard(data) {
  <p>Statement L proves postings. Register N links each reference to an order. K and M cannot replace either record. Subtract only live 417 credits from 36,000. To remove the larger transfer, rebuild from 36,000 using the smaller one only if it remains valid for 417. With 22,000 and 14,000, a cancelled 14,000 leaves 14,000 due in reality and 36,000 in the alternative.</p>
  <p>Do not infer intent. Samir’s 14:06 observation can be accurate even when the 14:09 correction changes the decision. The new references, registry rules and clock are fictional simulation data.</p>`,
  )}
- ${spread("interviews", "04 / Witnesses and consequences", witnesses.map(witness).join("") + radio.map((x, i) => "<article><b>" + ["Release", "Hold", "Return"][i] + "</b>" + tri(x) + "</article>").join(""))}
+ ${spread(
+   "desk",
+   "04 / Evidence desk & acting",
+   `<p>Four questions share ten movable cards. A thread assigns the current pair to the highlighted question. Move swaps positions without changing identity. A file dropped on a witness triggers the same interview as a tap. The follow-up records the testimony.</p>
+ ${tri(moveTip)}${leads.map((l, i) => "<article><b>0" + (i + 1) + " · " + links[i].slice(1).join(" / ") + "</b>" + tri(l) + "</article>").join("")}
+ <h3>Witness performance</h3>
+ ${witnesses.map(([who], i) => '<article><div class="caststrip">' + [0, 1, 2, 3].map((k) => '<div class="face f' + i + '" style="background-position-x:' + (k * 100) / 3 + '%"></div>').join("") + "</div><h3>" + who.split("|")[0] + "</h3>" + tri(follow[i][0]) + tri(follow[i][1]) + "</article>").join("")}
+ <a href="cast.webp" download="cast.webp">↓ Witness atlas · 12 drawings</a>
+ <h3>Consequence edit</h3><p>Begin with the street. Cut at 24% to a detail and ease into a hold. Captions remain until dismissed. Reduced motion reveals the final frame immediately.</p>
+ <div class="shots">${cutTitles.map((label, i) => '<article><div class="still shot' + i + '"></div><b>' + label.split("|")[0] + "</b>" + tri(i < 3 ? radio[i] : endings[i - 3]) + "</article>").join("")}</div>
+ <a href="cuts.webp" download="cuts.webp">↓ Outcome sheet · six shots</a>`,
+ )}
+ ${spread("interviews", "04B / Witnesses and consequences", witnesses.map(witness).join("") + radio.map((x, i) => "<article><b>" + ["Release", "Hold", "Return"][i] + "</b>" + tri(x) + "</article>").join(""))}
  ${spread("files", "05 / Evidence locker", docs.map(([title, body], i) => "<article><b>" + String.fromCharCode(65 + i) + " / " + title.split("|")[0] + "</b>" + tri(body) + "</article>").join("") + "<h3>Cross-examination</h3>" + links.map(([q, ...keys]) => "<article><b>" + keys.join(" or ") + "</b>" + tri(q) + "</article>").join("") + "<h3>In-game copy / sample batch</h3><p>Expand a stage for its field labels, choices and instructions. These are read-only previews.</p>" + readouts)}
  ${spread(
    "audit",

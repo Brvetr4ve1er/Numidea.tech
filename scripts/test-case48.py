@@ -23,12 +23,12 @@ with sync_playwright() as pw:
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,k)
         def fill(k,v): p.locator(f'[data-id="{k}"]').fill(str(v))
         def pick(k,v): p.locator(f'[data-id="{k}"]').select_option(str(v))
-        def state():return json.loads(p.evaluate("localStorage.getItem('numidea.lanterne.48.v3')"))
+        def state():return json.loads(p.evaluate("localStorage.getItem('numidea.lanterne.48.v4')"))
         p.goto(base+'?lang='+lang)
         assert p.locator('html').get_attribute('dir')==('rtl' if lang=='ar' else 'ltr')
         fill('name','Traveler <x>');fill('pet','Miso');click('path1');click('begin')
         click('line');assert p.locator('.react').count()==1
-        click('ask0');assert not state()['talk']
+        click('ask0');click('exit');assert not state()['talk']
         fill('notes','PRIVATE')
         click('check');assert state()['step']==0
         for i in range(10):
@@ -36,7 +36,16 @@ with sync_playwright() as pw:
             if i in (0,2,5):click('pin')
         click('check');assert state()['step']==0
         for w,d in enumerate([2,1,3]):
-            click('doc'+str(d));click('ask'+str(w))
+            click('doc'+str(d));click('ask'+str(w));click('press');click('exit')
+        click('check');assert state()['step']==0
+        for j,(a,b) in enumerate([(5,2),(4,3),(3,8),(2,0)]):
+            click('lead'+str(j))
+            if j==0:
+                p.locator('[data-card="5"]').drag_to(p.locator('[data-card="2"]'))
+            else:
+                click('doc'+str(a));click('connect');click('doc'+str(b))
+            assert state()['answers']['pair'+str(j)] in ['CF','DE','DI','AC']
+        assert p.locator('.yarn path').count()==4
         click('check')
         p.reload()
         assert state()['step']==1 and p.locator('textarea').input_value()=='PRIVATE'
@@ -46,11 +55,11 @@ with sync_playwright() as pw:
         click('check');assert state()['step']==2
         fill('loss','١٤١٠٠' if lang=='ar' else 14100);click('check')
         click('call0');assert p.locator('section .notice').count()==0
-        click('check');assert state()['step']==3
-        click('call2');click('call1');pick('counter',1);pick('cause',1);pick('rule',2)
-        for j,pair in enumerate(['FC','ED','DI','CA']):fill('pair'+str(j),pair)
+        click('check');click('again');click('resume');assert state()['step']==3
+        click('call2');click('check');click('resume');click('call1');pick('counter',1);pick('cause',1);pick('rule',2)
+
         fill('report','[B] R82 conflicts with [C] R28. Hold until the 36 000 credit matches order 417.')
-        click('check');assert state()['step']==3 and 'hearing' in state()
+        click('check');click('resume');assert state()['step']==3 and 'hearing' in state()
         p.reload()
         def hearing_answer(h):
             click('voice4');click('proof0');click('proof2');click('proof1');click('proof3')
@@ -63,7 +72,7 @@ with sync_playwright() as pw:
             fill('now',actual);fill('whatIf',9999);pick('action',int(actual==0))
             click('check');assert state()['step']==3 and state()['hearing']['values']==h['values']
             fill('whatIf',hypothetical);click('check')
-        hearing_answer(state()['hearing'])
+        hearing_answer(state()['hearing']);click('resume')
         assert state()['step']==4
         click('check');assert state()['step']==4
         case=state()['exam']
