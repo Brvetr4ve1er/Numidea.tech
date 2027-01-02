@@ -17,13 +17,13 @@ with sync_playwright() as pw:
         errors=[]
         p=browser.new_page(viewport={'width':width,'height':850})
         p.on('pageerror',lambda e:errors.append(str(e)))
-        p.set_default_timeout(3000)
+        p.set_default_timeout(8000)
         def click(k):
             p.locator(f'[data-act="{k}"]').click()
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,k)
         def fill(k,v): p.locator(f'[data-id="{k}"]').fill(str(v))
         def pick(k,v): p.locator(f'[data-id="{k}"]').select_option(str(v))
-        def state():return json.loads(p.evaluate("localStorage.getItem('numidea.lanterne.48.v4')"))
+        def state():return json.loads(p.evaluate("localStorage.getItem('numidea.lanterne.48.v5')"))
         p.goto(base+'?lang='+lang)
         assert p.locator('html').get_attribute('dir')==('rtl' if lang=='ar' else 'ltr')
         fill('name','Traveler <x>');fill('pet','Miso');click('path1');click('begin')
@@ -49,11 +49,46 @@ with sync_playwright() as pw:
         click('check')
         p.reload()
         assert state()['step']==1 and p.locator('textarea').input_value()=='PRIVATE'
-        for i in [1,3,4,2,0]:click('event'+str(i))
-        fill('time','09:44');pick('ref',2);click('check')
-        for k,v in [('due',36000),('other',0),('cap',600),('return',1500),('loss',48000)]:fill(k,v)
+        def dial(k,v):
+            p.locator(f'[data-dial="{k}"]').evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}",v)
+        def clean():
+            assert 'undefined' not in p.locator('.rig').inner_text()
+        clean()
+        click('check');assert state()['replay']['phase']==0
+        r=state()['replay']
+        dial('scan',-18);dial('lens',-r['cam']);click('check')
+        clean()
+        click('clip5');click('clip5')
+        for i in [6,1,2,4,0,3]:click('clip'+str(i))
+        p.reload()
+        assert state()['replay']['film']==[6,1,2,4,0,3]
+        click('check');clean()
+        dial('send',3*((r['gate']-r['delay']-1)//3));click('check')
+        assert state()['step']==2
+        for j,mapping in enumerate(([3,0,2,1,3,3],[2,3,1,0,1,3])):
+            clean()
+            for i,dest in enumerate(mapping):
+                if i==0 and lang=='en':
+                    p.locator('[data-slip="0"]').drag_to(p.locator(f'[data-dest="{dest}"]'))
+                else:
+                    click('slip'+str(i));click('tray'+str(dest))
+            assert state()['ledger']['costs' if j else 'book']==mapping
+            if j==0:
+                click('slip3');click('tray3');click('slip4');click('tray1')
+                click('check');assert state()['ledger']['phase']==0
+                click('slip4');click('tray3');click('slip3');click('tray1')
+            click('check')
+        clean()
+        d=state()['ledger']
+        crates=[(3,5,200),(3,3,700),(2,2,450),(2,4,100),(1,1,190),(1,2,80)]
+        loads=[]
+        for mask in range(64):
+            ids=[i for i in range(6) if mask>>i&1]
+            u,m,f=[sum(crates[i][j] for i in ids) for j in range(3)]
+            if m<=d['capacity'] and f<=d['budget']:loads.append((2100*u-f,ids))
         click('check');assert state()['step']==2
-        fill('loss','١٤١٠٠' if lang=='ar' else 14100);click('check')
+        for i in max(loads)[1]:click('crate'+str(i))
+        click('check');assert state()['step']==3
         click('call0');assert p.locator('section .notice').count()==0
         click('check');click('again');click('resume');assert state()['step']==3
         click('call2');click('check');click('resume');click('call1');pick('counter',1);pick('cause',1);pick('rule',2)

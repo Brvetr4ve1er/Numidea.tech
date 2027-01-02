@@ -16,7 +16,8 @@ function renderCourseBoard(data) {
     radio,
     badges,
     titles,
-    events,
+    stageNames,
+    gameTitles,
     fields,
     paths,
     caseTitles,
@@ -72,8 +73,8 @@ function renderCourseBoard(data) {
   const beats = [
     "Adopt and name a companion. The chosen specialization changes gear. No scores for entry.",
     "Inspect A–J and interview each witness using the open exhibit. Incorrect evidence opens a different reply. Pin A, C, F. Require all ten reads, three follow-ups and the four supported links.",
-    "Normalize the scanner to office time. Remove a placed event to correct it. Deposit, chat, posted credit, manual flag, loading. R28 and 09:44.",
-    "Separate a receivable from unrecovered cost. Require two order balances, transport, break-even fee and delivery loss. Give feedback on the category that failed.",
+    "Sync the scanner and camera. Splice message, R28, manual flag, label, loading and exit. Reject the scheduled credit and the unrelated van. Find the last relay tick whose arrival strictly precedes the gate.",
+    "Route originals and isolate copies. Allocate costs to both outcomes. Optimise one salvage trip under independent weight and fee limits.",
     "Commit a radio instruction. Wrong branches offer a rewind. The successful outcome requires an alternative scenario, cause, new rule, four pairs and a cited memo. Reveal the later failure only after submission.",
     "Reconstruct a redacted gross credit and two balances. Possible releases are 503, 530, both or neither. Wrong submissions keep the same batch and notes.",
     "Award once per stage. Local skills are self-reported. Export a static card or print. The hosted snapshot includes alias, pet, path and count only.",
@@ -151,7 +152,19 @@ function renderCourseBoard(data) {
               "<details><summary>" +
               tFor(x, l) +
               "</summary><div inert>" +
-              preview(i, l) +
+              (i === 2 || i === 3
+                ? stageNames[i - 2]
+                    .map(
+                      (title, k) =>
+                        "<h3>" +
+                        tFor(gameTitles[i - 2], l) +
+                        " / " +
+                        tFor(title, l) +
+                        "</h3>" +
+                        preview(i, l, k),
+                    )
+                    .join("")
+                : preview(i, l)) +
               "</div></details>",
           )
           .join("") +
@@ -225,6 +238,10 @@ function renderCourseBoard(data) {
    "06 / Red-team the case",
    `<article><h3>Control arithmetic</h3><p>417 owes 12 × 4,000 − 12,000 = 36,000 DA. 471 owes 9 × 4,000 − 36,000 = 0. Van loading at 10:02 minus 18 minutes gives 09:44. A return costs 900 + 600 = 1,500. A free collection after a 600 hold charge would tie it. Delivery exposure is 12 × 2,100 + 900 − 12,000 = 14,100.</p>
  <p>Batch control · cancel 02 with 03. Recover 04 by adding both fees back to the bank deposit and subtracting 01. Only the old 503 deposit enters retained cash outside this batch. Never deduct a merchant fee from customer credit.</p></article>
+ <article><h3>V5 / Worked rounds</h3>
+ <p>For a 09:53 crossing and a four-minute relay delay, 09:48 reaches the gate at 09:52. Even 09:49 must wait for the 09:51 relay and arrives two minutes late. The replay cannot change the original 11:00 case.</p>
+ <p>File A11 with 417, R28 with 471 and C14 with 412. Quarantine R82, the manual status and the R28 copy. Outbound applies twice across the two models, once each. Return freight only applies on return. Consumed stock and retained deposit only apply on delivery.</p>
+ <p>The depot drill is independent. At 5 kg and 800 DA, A alone saves 6,100 DA. C + E saves 5,660 DA for the same three units. Check every legal subset before accepting a load. All dispatch and depot constraints are invented for play.</p></article>
  <article><h3>Corrections since the first build</h3><p>Removed the hint that named the three documents. Moved the failure reveal behind submission. Stopped rolling new figures on a wrong answer. Accepted G as well as D for van identity. Separated the v2 assessment from old badge claims. Embedded the image sheets in both offline builds.</p></article>
  <article><h3>Still open</h3><p>Human pilot required. Observe a novice and an experienced operator independently in each language. Record the first unsupported assumption and time to correct it. If players pass by guessing, ask them to reconstruct a fresh batch aloud. If they fail on wording, repair the prompt before increasing difficulty. Only references and structured responses are scored. No automated assessment of prose or verified identity.</p></article>`,
  )}

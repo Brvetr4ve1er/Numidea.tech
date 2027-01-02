@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=getenv('CHROMIUM'))
     p=browser.new_page(has_touch=True,offline=True,viewport={'width':390,'height':844})
     p.set_default_timeout(6000)
-    p.goto((out/'Missing-48000-DA-V4.html').as_uri()+'?lang=ar')
+    p.goto((out/'Missing-48000-DA-V5.html').as_uri()+'?lang=ar')
     p.locator('[data-act=quick]').tap()
     client=p.context.new_cdp_session(p)
     def drag(src,dst):
@@ -27,7 +27,7 @@ with sync_playwright() as pw:
         # Simulate a rapid tap after a drag.
         p.wait_for_timeout(80)
     def state():
-        return p.evaluate("JSON.parse(localStorage.getItem('numidea.lanterne.48.v4'))")
+        return p.evaluate("JSON.parse(localStorage.getItem('numidea.lanterne.48.v5'))")
     drag('[data-card="5"]','[data-card="2"]')
     assert state()['answers']['pair0']=='CF'
     p.locator('[data-act=arrange]').tap()

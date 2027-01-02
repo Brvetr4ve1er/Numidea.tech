@@ -6,7 +6,7 @@ src=Path('hub/case48')
 editor=Path(__file__).parent
 out=Path(sys.argv[1] if len(sys.argv)>1 else '.tmp/case48')
 out.mkdir(parents=True,exist_ok=True)
-for board,name in [(False,'Missing-48000-DA-V4'),(True,'Case-417-Moodboard-V4')]:
+for board,name in [(False,'Missing-48000-DA-V5'),(True,'Case-417-Moodboard-V5')]:
     css=(src/'case.css').read_text()
     js=(src/'case.js').read_text()
     if board:

@@ -1408,3 +1408,463 @@ body:has(.investigating) {
     background-position: 50% 9%;
   }
 }
+/* Dispatch console and cash desk */
+.practice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.practice button {
+  background: #f9edda;
+  border: 1px solid #bc9e7c;
+  text-decoration: none;
+}
+.rig {
+  margin: 10px -8px 26px;
+  padding: 18px;
+  background: #202a2a;
+  color: #fff0d6;
+  box-shadow: 0 5px 0 #130f09;
+  border-radius: 6px;
+  scroll-margin-top: 12px;
+  --signal: #ffd37d;
+}
+.rig.bank {
+  background:
+    repeating-linear-gradient(88deg, #3418050c 0 1px, transparent 1px 5px),
+    #412820;
+}
+.rig h2 {
+  font-size: clamp(24px, 3vw, 37px);
+  margin: 0;
+}
+.rig p {
+  margin: 12px 0;
+}
+.rig b,
+.rig small,
+.rig summary {
+  color: var(--signal);
+}
+.rig button {
+  border: 1px solid #b89568;
+  min-height: 42px;
+  line-height: 1.25;
+}
+.rig button:hover,
+.rig button[aria-pressed="true"] {
+  background: #ffce7d;
+  color: #281708;
+}
+.rig .go {
+  background: #ffd37d;
+  color: #271d11;
+}
+.rig .go:hover {
+  background: #ffe6b4;
+}
+.phases,
+.reelstrip,
+.till,
+.drawers,
+.totals,
+.bins,
+.flow {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.phases,
+.till,
+.crates {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.phases b {
+  border-top: 3px solid #fff3;
+  color: #f0dabf;
+  padding-top: 7px;
+  font-size: 13px;
+}
+.phases .active {
+  border-color: #ff9f54;
+  color: #ffbd78;
+}
+.monitor {
+  background: #120f0e;
+  position: relative;
+  border: 3px solid #141617;
+  overflow: hidden;
+  height: 154px;
+}
+.monitor .still {
+  width: 100%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  filter: saturate(0.65);
+}
+.monitor:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(#0002 0 1px, transparent 1px 4px);
+}
+.monitor span {
+  position: absolute;
+  left: 12px;
+  bottom: 9px;
+  background: #120e0bd1;
+  color: #fff4d4;
+  padding: 5px 9px;
+  font: bold 14px monospace;
+}
+.scope,
+.totals > div {
+  padding: 13px;
+  color: #cdf4da;
+  background: #0d1818;
+  border: 1px solid #506057;
+  font: 15px/1.6 monospace;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.dial {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.dial label {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+.dial output {
+  float: right;
+  color: #ffcb7b;
+  font: bold 16px monospace;
+}
+.dial input {
+  appearance: auto;
+  accent-color: #ffbd78;
+  padding: 0;
+  min-height: 36px;
+  margin: 0;
+  touch-action: pan-y;
+}
+.dial .row {
+  flex-wrap: nowrap;
+  gap: 4px;
+  direction: ltr;
+}
+.dial button {
+  padding: 5px 10px;
+}
+.command,
+.drills {
+  margin-top: 16px;
+}
+.rig details {
+  background: #f3dfbf;
+  color: #27190c;
+  margin: 12px 0;
+}
+.rig details summary,
+.rig details strong {
+  color: #823114;
+}
+.rig details p {
+  white-space: pre-line;
+  unicode-bidi: plaintext;
+}
+.reelstrip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #130f0c;
+  padding: 14px 7px;
+  position: relative;
+}
+.reelstrip:before,
+.reelstrip:after {
+  content: "";
+  height: 5px;
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    #e7d6b4 0 9px,
+    transparent 9px 17px
+  );
+}
+.reelstrip:after {
+  top: auto;
+  bottom: 4px;
+}
+.reelstrip > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px dashed #aa9568;
+  min-height: 64px;
+  font-size: 14px;
+  padding: 5px;
+}
+.rig .reelstrip small,
+.rig .bins small {
+  color: #8a371a;
+  font-family: monospace;
+}
+.bins button {
+  text-align: start;
+  font-size: 15px;
+}
+.flow {
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  font-size: 13px;
+  align-items: center;
+  text-align: center;
+  margin: 8px 0 0;
+}
+.flow b {
+  display: block;
+  font-size: 17px;
+}
+.track {
+  height: 76px;
+  position: relative;
+  margin: 0 8px;
+  background: repeating-linear-gradient(
+      90deg,
+      #9aa899 0 1px,
+      transparent 1px 2.25%
+    )
+    0 50% / 100% 10px no-repeat;
+}
+.track i,
+.track em {
+  position: absolute;
+  top: 29px;
+  height: 18px;
+  width: 2px;
+  background: #fae6b4;
+}
+.track b {
+  position: absolute;
+  font: 11px monospace;
+  top: -19px;
+  transform: translateX(-50%);
+}
+.track i:nth-child(even) b {
+  top: 22px;
+}
+.track em {
+  background: #ff753e;
+  box-shadow: 0 0 9px #fe5429;
+  height: 34px;
+  top: 21px;
+  width: 4px;
+}
+.totals > div {
+  margin: 0;
+}
+.totals b,
+.totals small {
+  display: block;
+  color: #ecffdf;
+}
+.totals b {
+  font-size: clamp(15px, 2vw, 22px);
+}
+.guide {
+  font-size: 14px;
+  color: #edd6b9;
+}
+.receipt,
+.drawer,
+.crates button {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+}
+.rig .receipt,
+.ticketghost {
+  padding: 9px 4px;
+  font-size: 14px;
+  background: #fff0cf;
+  border-radius: 0;
+  border-block: 2px dashed #9b795a;
+  box-shadow: 1px 3px #14090566;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  color: #271d14;
+}
+.rig .receipt b,
+.rig .receipt small,
+.ticketghost b,
+.ticketghost small,
+.rig .crates button b {
+  color: #532718;
+}
+.receipt i {
+  font-size: 12px;
+  color: #933514;
+}
+.ticketghost {
+  position: fixed;
+  width: 130px;
+  transform: translate(-50%, -70%) rotate(6deg);
+  z-index: 100;
+  pointer-events: none;
+}
+.rig .drawer {
+  background: #201b16;
+  border: 1px solid #cca069;
+  color: #fff0d5;
+  padding: 8px;
+  box-shadow: inset 0 5px 0 #090706;
+  min-height: 68px;
+}
+.rig .drawer b {
+  color: #ffd481;
+}
+.rig .drawer:hover,
+.rig .drawer.aim {
+  background: #703b28;
+  outline: 2px solid #ffc050;
+  color: white;
+}
+.drawer span {
+  font: 12px monospace;
+}
+.cargo {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  gap: 16px;
+  background: #1e1712;
+  padding: 10px;
+}
+.cargo meter,
+.cargo b {
+  display: block;
+  width: 100%;
+  direction: ltr;
+}
+.cargo.overload b {
+  color: #ff9075;
+}
+.rig .crates button {
+  background: linear-gradient(90deg, #e9bc89 43%, #d5a46e 43% 57%, #e9bc89 57%);
+  padding: 14px 5px;
+  border: 2px solid #b57b46;
+}
+.rig .crates button[aria-pressed="true"] {
+  background: #ffe6ab;
+  outline: 2px solid #ffd26b;
+  transform: translateY(-3px);
+}
+@media (max-width: 580px) {
+  .rig {
+    padding: 12px;
+  }
+  .phases,
+  .bins,
+  .reelstrip,
+  .till,
+  .drawers,
+  .totals {
+    gap: 5px;
+  }
+  .receipt,
+  .rig .receipt,
+  .bins button,
+  .rig .crates button {
+    font-size: 12px;
+  }
+  .rig .receipt small,
+  .rig .receipt i {
+    font-size: 11px;
+  }
+  .reelstrip > * {
+    flex-direction: column;
+    font-size: 12px;
+  }
+  .dial {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .dial label {
+    flex-basis: 100%;
+  }
+  .flow {
+    font-size: 11px;
+    gap: 2px;
+  }
+  .scope {
+    padding: 9px;
+  }
+  .cargo {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .practice > * {
+    flex: auto;
+  }
+  .phases b {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .monitor .still {
+    animation: drift 6s ease-in-out both;
+  }
+  @keyframes drift {
+    from {
+      transform: translateY(-50%) scale(1.08);
+    }
+  }
+  .crates button,
+  .track em {
+    transition:
+      transform 0.16s,
+      left 0.1s;
+  }
+}
+.projector .cell {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.projector .cell:last-child {
+  visibility: visible;
+}
+.projector .cell span {
+  font: 600 16px/1.4 system-ui;
+  max-width: 92%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .projector .cell:not(:last-child) {
+    animation: frameHold 0.8s var(--start) step-end;
+    z-index: 1;
+    background: #171a1c;
+  }
+  .projector .cell .still {
+    animation: none;
+  }
+  @keyframes frameHold {
+    from {
+      visibility: visible;
+    }
+    to {
+      visibility: hidden;
+    }
+  }
+}
